@@ -130,5 +130,6 @@ template const cReaction* rTbl2<cReaction>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cReaction>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cReaction>::~rTbl2();
 

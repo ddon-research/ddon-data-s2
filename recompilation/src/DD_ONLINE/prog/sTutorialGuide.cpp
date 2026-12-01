@@ -81,6 +81,7 @@ __attribute__((weak)) void sTutorialGuide::loadGuideArc(u32 GuideNo) {
 }
 
 bool sTutorialGuide::isFinishLoadGuideData(u32 GuideNo) {
+    // Approximate from the ELF
     if (mOpenGuideList.mLength != 0) {
         u32 i = 0;
         do {
@@ -109,6 +110,7 @@ void sTutorialGuide::createGuideData(u32 GuideNo) {
 }
 
 sTutorialGuide::cOpenGuideNo* sTutorialGuide::getOpenGuideData(u32 GuideNo) {
+    // Approximate from the ELF
     if (mOpenGuideList.mLength != 0) {
         u32 i = 0;
         do {
@@ -122,6 +124,7 @@ sTutorialGuide::cOpenGuideNo* sTutorialGuide::getOpenGuideData(u32 GuideNo) {
 }
 
 MT_CTSTR sTutorialGuide::getGuideName(u32 GuideNo) {
+    // Approximate from the ELF
     if (mpTutorialList != nullptr) {
         u32 v0_3 = mpTutorialList->mArray.mLength;
         if (v0_3 != 0) {
@@ -148,6 +151,7 @@ MT_CTSTR sTutorialGuide::getGuideName(u32 GuideNo) {
 }
 
 u32 sTutorialGuide::getCategory(u32 GuideNo) {
+    // Approximate from the ELF
     unsigned int v2_0;
     if (mpTutorialList == nullptr) {
         v2_0 = 0;
@@ -199,6 +203,7 @@ __attribute__((weak)) void sTutorialGuide::addOpenGuideNo(u32 openGuideNo) {
 }
 
 void sTutorialGuide::finalGame() {
+    // Approximate from the ELF
     if (mpTutorialDetail != nullptr) {
         mpTutorialDetail->release();
         mpTutorialDetail = nullptr;
@@ -259,6 +264,7 @@ sTutorialGuide::sTutorialGuide() {
 }
 
 sTutorialGuide::~sTutorialGuide() {
+    // Approximate from the ELF
     if (mOpenGuideList.mLength != 0) {
         u32 v0_0 = mOpenGuideList.mLength;
         unsigned int i0_3 = 0;
@@ -306,6 +312,7 @@ const MtDTI& sTutorialGuide::cOpenGuideNo::getDTI() const {
 }
 
 sTutorialGuide::cOpenGuideNo::~cOpenGuideNo() {
+    // Approximate from the ELF
     if (mpMessage != nullptr) {
         mpMessage->release();
         mpMessage = nullptr;
@@ -337,6 +344,7 @@ __attribute__((weak)) void sTutorialGuide::cOpenGuideNo::move() {
 }
 
 u32 sTutorialGuide::cOpenGuideNo::getImageId(u32 PageIdx) {
+    // Approximate from the ELF
     if (mpDialogMsg != nullptr) {
         if (PageIdx < mpDialogMsg->mPageInfo.mLength) {
             return static_cast<rTutorialDialogMessage::cDialogPage*>(mpDialogMsg->mPageInfo.getBuffer()[static_cast<int>(PageIdx)])->mImageId;

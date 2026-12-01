@@ -180,6 +180,7 @@ const MtDTI& nSoundOcclusion::cFreeWorkContents::getDTI() const {
 }
 
 nSoundOcclusion::cFreeWorkContents::~cFreeWorkContents() {
+    // Approximate from the ELF
 }
 
 MtUI* nSoundOcclusion::cFreeWorkContents::createUI(MtProperty& prop) {
@@ -256,10 +257,12 @@ cSoundZoneListener* uSoundOcclusion::getZoneListener() {
 }
 
 MtVector3 uSoundOcclusion::getZoneListenerPos() {
+    // Approximate from the ELF
     return (&mZoneListener)->myPos();
 }
 
 void uSoundOcclusion::setZoneListenerPos(const MtVector3& NewListenerPos) {
+    // Approximate from the ELF
     (&mZoneListener)->setMyPos(NewListenerPos);
 }
 

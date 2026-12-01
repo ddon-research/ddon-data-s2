@@ -106,6 +106,7 @@ uModel::Joint* uCnsLookAt::getDependentJoint(u32 Idx) {
 }
 
 void uCnsLookAt::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
+    // Approximate from the ELF
     if (Num == 0) {
         return;
     }
@@ -129,6 +130,7 @@ __attribute__((weak)) void uCnsLookAt::setCnsLookAtRes(rCnsLookAt* pRes) {
 }
 
 bool uCnsLookAt::setJoint(u32 JntNo) {
+    // Approximate from the ELF
     if (uConstraint::checkJointNo(getModel(), static_cast<s32>(JntNo))) {
         mJoint = JntNo;
         update();
@@ -146,6 +148,7 @@ __attribute__((weak)) MtVector3 uCnsLookAt::getTargetWPos() {
 }
 
 void uCnsLookAt::setTargetWPos(const MtVector3& pos) {
+    // Approximate from the ELF
     const f32 t0 = pos.x;
     const f32 t1 = pos.y;
     const f32 t2 = pos.z;
@@ -240,6 +243,7 @@ void uCnsLookAt::setTargetJoint(u32 JntNo) {
 static auto ddon_emit_0x01b676a0 __attribute__((used)) = &uCnsLookAt::getTargetJoint;
 
 void uCnsLookAt::setDirection(u32 dir) {
+    // Approximate from the ELF
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 200);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 200) = static_cast<unsigned int>((t0 & 0xFFFFFF00ul) | static_cast<unsigned long>(static_cast<unsigned char>(dir)));
     switch (static_cast<unsigned char>(dir)) {
@@ -283,6 +287,7 @@ void uCnsLookAt::setDirection(u32 dir) {
 static auto ddon_emit_0x01b67680 __attribute__((used)) = &uCnsLookAt::getDirection;
 
 void uCnsLookAt::setUpvector(u32 up) {
+    // Approximate from the ELF
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 200);
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 200) = static_cast<unsigned int>((t0 & 0xFFFF00FFul) | static_cast<unsigned long>(static_cast<unsigned short>(up * 256u)));
     switch (static_cast<unsigned char>(up)) {
@@ -326,6 +331,7 @@ void uCnsLookAt::setUpvector(u32 up) {
 static auto ddon_emit_0x01b67690 __attribute__((used)) = &uCnsLookAt::getUpvector;
 
 void uCnsLookAt::setJointForProperty(u32 JntNo) {
+    // Approximate from the ELF
     if (!uConstraint::checkJointNo(getModel(), static_cast<s32>(JntNo))) {
         return;
     }

@@ -40,6 +40,7 @@ const MtDTI& rJobMasterCtrl::getDTI() const {
 }
 
 rJobMasterCtrl::~rJobMasterCtrl() {
+    // Approximate from the ELF
 }
 
 bool rJobMasterCtrl::loadData(MtDataReader& r, cJobMasterCtrl* pData) {
@@ -88,11 +89,13 @@ template cJobMasterCtrl* rTbl2<cJobMasterCtrl>::getData(unsigned int);
 
 template bool rTbl2<cJobMasterCtrl>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cJobMasterCtrl>::loadCore(MtDataReader&);
 
 template const cJobMasterCtrl* rTbl2<cJobMasterCtrl>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cJobMasterCtrl>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cJobMasterCtrl>::~rTbl2();
 

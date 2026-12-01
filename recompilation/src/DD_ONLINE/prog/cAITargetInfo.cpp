@@ -67,6 +67,7 @@ __attribute__((weak)) void cAITargetInfoArray::addInfoPoint(cGeneralPoint* pGp, 
 }
 
 cGeneralPoint* cAITargetInfoArray::getHitPoint(u32 idx) {
+    // Approximate from the ELF
     if (idx < mLength) {
         if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 24)) + (static_cast<unsigned long>(idx) * 8)) + 0)) != 0) {
             return reinterpret_cast<cGeneralPoint*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 24)) + (static_cast<unsigned long>(idx) * 8)) + 0)) + 16));

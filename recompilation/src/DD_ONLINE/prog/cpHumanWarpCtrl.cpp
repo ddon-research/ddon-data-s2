@@ -31,6 +31,7 @@ void* cpHumanWarpCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpHumanWarpCtrl::cpHumanWarpCtrl() {
+    // Approximate from the ELF
     const f32 t0 = MtVector3::Zero.y;
     const f32 t1 = MtVector3::Zero.z;
     mHumanWarpInfo.elems[0].mWarpWorldPos.x = MtVector3::Zero.x;
@@ -68,6 +69,7 @@ __attribute__((weak)) void cpHumanWarpCtrl::after() {
 }
 
 void cpHumanWarpCtrl::setOwner(MtObject* pOwner) {
+    // Approximate from the ELF
     mpOwner = pOwner;
     const MtDTI& t0 = pOwner->getDTI();
     MT_CTSTR v0_1 = uHuman::DTI.mName;
@@ -104,6 +106,7 @@ inline cpHumanWarpCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cpHumanWarpCtrl::MyDTI cpHumanWarpCtrl::DTI("cpHumanWarpCtrl", &::cpComponent::DTI, 128ul, 0u, 0u);
 
 MtObject* cpHumanWarpCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpHumanWarpCtrl;
 }
 

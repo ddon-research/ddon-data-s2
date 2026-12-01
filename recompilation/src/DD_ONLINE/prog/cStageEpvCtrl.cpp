@@ -42,6 +42,7 @@ __attribute__((weak)) void cStageEpvCtrl::updatePtr() {
 }
 
 void cStageEpvCtrl::deleteEffect() {
+    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_9;

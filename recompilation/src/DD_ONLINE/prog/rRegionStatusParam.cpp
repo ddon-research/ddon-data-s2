@@ -30,6 +30,7 @@ inline cChildRegionStatusParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cChildRegionStatusParam::MyDTI cChildRegionStatusParam::DTI("cChildRegionStatusParam", &::MtObject::DTI, 352ul, 0u, 0u);
 
 MtObject* cChildRegionStatusParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cChildRegionStatusParam;
 }
 
@@ -271,9 +272,12 @@ template unsigned int rTbl2<cChildRegionStatusParamList>::getDataNum() const;
 
 template unsigned int rTbl2<cParentRegionStatusParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cChildRegionStatusParam>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cChildRegionStatusParamList>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cParentRegionStatusParam>::~rTbl2();
 

@@ -105,6 +105,7 @@ inline cIKHandle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cIKHandle::MyDTI cIKHandle::DTI("cIKHandle", &::MtObject::DTI, 160ul, 0u, 0u);
 
 MtObject* cIKHandle::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cIKHandle;
 }
 
@@ -132,6 +133,7 @@ __attribute__((weak)) void cpIKCtrl::init() {
 }
 
 void cpIKCtrl::setActive(bool active) {
+    // Approximate from the ELF
     mActive = active;
     if (mpCnsIK[0] != nullptr) {
         mpCnsIK[0]->setConstraintEnable(active);
@@ -164,6 +166,7 @@ void cpIKCtrl::setActive(bool active) {
 }
 
 void cpIKCtrl::setOwner(MtObject* pOwner) {
+    // Approximate from the ELF
     mpOwner = pOwner;
     const MtDTI& t0 = pOwner->getDTI();
     MT_CTSTR v0_1 = uDDOModel::DTI.mName;
@@ -213,6 +216,7 @@ void cpIKCtrl::move() {
 }
 
 void cpIKCtrl::after() {
+    // Approximate from the ELF
     uFullbodyIKHumanDDO* v2_4;
     if (isIKCtrlActive()) {
         if (mpFBIK != nullptr) {
@@ -292,6 +296,7 @@ void cpIKCtrl::setResource(rIKCtrl* pRes) {
 static auto ddon_emit_0x01a5a210 __attribute__((used)) = &cpIKCtrl::getResource;
 
 void cpIKCtrl::checkResetIKHandle() {
+    // Approximate from the ELF
     if (!mIsReset) {
         return;
     }
@@ -555,6 +560,7 @@ __attribute__((weak)) void cpIKCtrl::updateChestMatrix(MtMatrix& Result) {
 }
 
 void cpIKCtrl::enableConstraint(bool enable) {
+    // Approximate from the ELF
     if (mpCnsIKHandle[0] != nullptr) {
         mpCnsIKHandle[0]->::uConstraint::mEnable = enable;
         mpCnsIKTarget[0]->::uConstraint::mEnable = enable;
@@ -610,6 +616,7 @@ __attribute__((weak)) MtVector3 cpIKCtrl::calcUpVectorLeg(const MtMatrix& RootMa
 }
 
 __attribute__((weak)) void cpIKCtrl::updateIKBlend() {
+    // Approximate from the ELF
     uCnsDDOIK* v0_0 = mpCnsIK[mIKHandle[0].mType];
     if (v0_0 != nullptr) {
         if (mIKHandle[0].mActive) {

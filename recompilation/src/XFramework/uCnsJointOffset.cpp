@@ -75,6 +75,7 @@ void uCnsJointOffset::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
 static auto ddon_emit_0x01b67450 __attribute__((used)) = &uCnsJointOffset::getJoint;
 
 void uCnsJointOffset::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpCnsJointOffsetRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::getResource), reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "Joint", reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::getJoint), reinterpret_cast<MT_MFUNC>(&::uCnsJointOffset::setJointForProperty), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));

@@ -70,6 +70,7 @@ __attribute__((weak)) void cpTransparencyCtrl::before() {
 }
 
 void cpTransparencyCtrl::update() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (mIsActive) {
             f32 t0 = mBaseTrp;

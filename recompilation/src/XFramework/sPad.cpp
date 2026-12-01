@@ -40,6 +40,7 @@ __attribute__((weak)) void sPad::move() {
 }
 
 void sPad::setRepeat(u32 no, u32 start_time, u32 next_time) {
+    // Approximate from the ELF
     mPad[no].Repeat.Start = static_cast<unsigned short>(start_time);
     mPad[no].Repeat.Next2 = static_cast<unsigned short>(start_time + (((start_time < next_time) ? start_time : next_time) * 0xFFFFu));
     mPad[no].Repeat.Timer[20] = 0;

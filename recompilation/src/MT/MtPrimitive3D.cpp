@@ -11,6 +11,7 @@
 #endif
 
 bool MtAABB::getSurfaceVertex(MtVector3& p0, MtVector3& p1, MtVector3& p2, MtVector3& p3, u32 VoronoiID) const {
+    // Approximate from the ELF
     if (static_cast<int>(VoronoiID) <= 31) {
         if (static_cast<int>(VoronoiID) <= 15) {
             switch (VoronoiID - 1u) {
@@ -184,6 +185,7 @@ bool MtAABB::getSurfaceVertex(MtVector3& p0, MtVector3& p1, MtVector3& p2, MtVec
 }
 
 bool MtAABB::getEdge(MtVector3& p0, MtVector3& p1, u32 VoronoiID) const {
+    // Approximate from the ELF
     if (static_cast<int>(VoronoiID) <= 16) {
         switch (VoronoiID - 5u) {
             case 0:

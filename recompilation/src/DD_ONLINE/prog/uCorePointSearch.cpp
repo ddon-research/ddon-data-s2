@@ -126,6 +126,7 @@ inline uCorePointSearch::cCoreSearchInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 uCorePointSearch::cCoreSearchInfo::MyDTI uCorePointSearch::cCoreSearchInfo::DTI("uCorePointSearch::cCoreSearchInfo", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* uCorePointSearch::cCoreSearchInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uCorePointSearch::cCoreSearchInfo;
 }
 

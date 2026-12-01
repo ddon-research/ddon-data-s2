@@ -1113,6 +1113,7 @@ inline sEffectExt::cEfcCameraQuakeDataSmall::cEfcCameraQuakeDataSmall() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
+#include "../../XFramework/cZoneLayout.h"
 #include "../../XFramework/rTexture.h"
 
 inline void cVfxLightInfluence::operator delete[](void* p_addr) {
@@ -1160,8 +1161,16 @@ inline void sEffectExt::cStatusAilmentsTexture::setSpecularMap(rTexture* tex) {
     tex->::cResource::addRef();
 }
 
+inline void* sEffectExt::cZoneEpvStack::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sEffectExt::cZoneEpvStack::DTI)->memAlloc(sz, align, ::sEffectExt::cZoneEpvStack::DTI.::MtDTI::getID());
+}
+
 inline void sEffectExt::cZoneEpvStack::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sEffectExt::cZoneEpvStack::DTI)->memFree(p_addr);
+}
+
+inline sEffectExt::cZoneEpvStack::cZoneEpvStack() {
+    this->mHandle = ::cZoneLayout::INVALID_HANDLE;
 }
 
 inline void* sEffectExt::cZoneEffectUnitLayout::operator new(size_t sz, u32 align) {

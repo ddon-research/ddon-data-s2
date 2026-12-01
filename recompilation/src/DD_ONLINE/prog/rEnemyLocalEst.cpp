@@ -73,11 +73,13 @@ template cEnemyLocalEstTable* rTbl2<cEnemyLocalEstTable>::getData(unsigned int);
 
 template bool rTbl2<cEnemyLocalEstTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEnemyLocalEstTable>::loadCore(MtDataReader&);
 
 template const cEnemyLocalEstTable* rTbl2<cEnemyLocalEstTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEnemyLocalEstTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEnemyLocalEstTable>::~rTbl2();
 

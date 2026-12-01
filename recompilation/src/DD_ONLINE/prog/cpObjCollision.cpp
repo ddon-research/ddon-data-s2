@@ -140,6 +140,7 @@ void cModelList::clear() {
 }
 
 void cModelList::add_unsafe(uDDOModel* pModel) {
+    // Approximate from the ELF
     u32 v0_0 = mModelList.mLength;
     if (v0_0 == 0) {
         u32 t1 = mModelList.mBufsiz;
@@ -223,6 +224,7 @@ void cModelList::add_unsafe(uDDOModel* pModel) {
 }
 
 void cModelList::remove_unsafe(uDDOModel* pModel) {
+    // Approximate from the ELF
     u32 v0_0 = mModelList.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mModelList.getBuffer();
@@ -242,6 +244,7 @@ void cModelList::remove_unsafe(uDDOModel* pModel) {
 }
 
 bool cModelList::find_unsafe(uDDOModel* pModel) {
+    // Approximate from the ELF
     if (mModelList.mLength != 0) {
         u32 i = 0;
         do {
@@ -255,6 +258,7 @@ bool cModelList::find_unsafe(uDDOModel* pModel) {
 }
 
 bool cModelList::isEmpty_unsafe() {
+    // Approximate from the ELF
     u32 v0_1 = mModelList.mLength;
     bool b0_0;
     if (v0_1 == 0) {
@@ -279,6 +283,7 @@ bool cModelList::isEmpty_unsafe() {
 }
 
 void cModelList::clear_unsafe() {
+    // Approximate from the ELF
     u32 v0_0 = mModelList.mLength;
     if (v0_0 != 0) {
         for (unsigned int i0_1 = 0;;) {
@@ -363,6 +368,7 @@ __attribute__((weak)) bool cpObjCollisionBase::isFriendHitAttr(u32 AtkHitGroup, 
 }
 
 void cpObjCollisionBase::allHangedRemove() {
+    // Approximate from the ELF
     u32 v0_8 = mHangedList.mModelList.mLength;
     if (v0_8 != 0) {
         for (u32 i = 0;;) {
@@ -394,6 +400,7 @@ __attribute__((weak)) void cpObjCollisionBase::setLayerOn(u32 no, bool on) {
 }
 
 bool cpObjCollisionBase::isLayerOn(u32 no) {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mLayer) >> static_cast<unsigned long>(no & 63u)) & 1ul) != 0;
 }
 
@@ -434,6 +441,7 @@ __attribute__((weak)) bool cpObjCollisionBase::isAttackHitSub(u32 filter, bool t
 }
 
 nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupAtk(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo != nullptr) {
         if (pHitInfo->mpAtkModel != nullptr) {
             if (pHitInfo->mpAtkModel->getObjCollisionPtr() != nullptr) {
@@ -445,6 +453,7 @@ nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupAtk(cHitInfo* pHitIn
 }
 
 nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupDfd(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo != nullptr) {
         if (pHitInfo->mpDfdModel != nullptr) {
             if (pHitInfo->mpDfdModel->getObjCollisionPtr() != nullptr) {
@@ -456,6 +465,7 @@ nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupDfd(cHitInfo* pHitIn
 }
 
 nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupAtk(cHitInfoAfter* pHitInfoAfter) {
+    // Approximate from the ELF
     if (pHitInfoAfter != nullptr) {
         if (pHitInfoAfter->mCommonInfo.getAttckerPtr() != nullptr) {
             uDDOModel* t1 = pHitInfoAfter->mCommonInfo.getAttckerPtr();
@@ -475,6 +485,7 @@ nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupAtk(cHitInfoAfter* p
 }
 
 nObjCollision::HIT_GROUP_BIT cpObjCollisionBase::getHitGroupDfd(cHitInfoAfter* pHitInfoAfter) {
+    // Approximate from the ELF
     if (pHitInfoAfter != nullptr) {
         if (pHitInfoAfter->mCommonInfo.mpDfdModel != nullptr) {
             if (pHitInfoAfter->mCommonInfo.mpDfdModel->getObjCollisionPtr() != nullptr) {
@@ -613,6 +624,7 @@ void cpObjCollisionBase::killNode(cHitNode* pNode) {
 }
 
 void cpObjCollisionBase::killNodeAll() {
+    // Approximate from the ELF
     if (mNodeArray.mLength != 0) {
         u32 v0_0 = mNodeArray.mLength;
         for (MtObject* * p0_1 = mNodeArray.mpArray;;) {
@@ -640,6 +652,7 @@ __attribute__((weak)) void cpObjCollisionBase::callbackSequenceRelease(cpSequenc
 }
 
 void cpObjCollisionBase::callbackSetMotion(u32 blend, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
+    // Approximate from the ELF
     if (blend == 0) {
         if (mNodeArray.mLength != 0) {
             u32 v0_0 = mNodeArray.mLength;
@@ -701,6 +714,7 @@ __attribute__((weak)) void cpObjCollisionBase::updateNode() {
 }
 
 void cpObjCollisionBase::deleteNodeAll() {
+    // Approximate from the ELF
     u32 v0_8 = mNodeArray.mLength;
     if (v0_8 == 0) {
         if (mNodeArray.mpArray != nullptr) {
@@ -764,6 +778,7 @@ __attribute__((weak)) void cpObjCollisionBase::callbackNodeHit(sCollision::CALLB
 }
 
 void cpObjCollisionBase::initCache() {
+    // Approximate from the ELF
     if (mHitCacheSize == 0) {
         initTmpCache();
         return;
@@ -822,6 +837,7 @@ __attribute__((weak)) void cpObjCollisionBase::syncCache() {
 }
 
 bool cpObjCollisionBase::isCollisionGeomActive(u32 regionNo) const {
+    // Approximate from the ELF
     u32 nodeNum = mNodeArray.mLength;
     if (nodeNum != 0) {
         MtObject* * v0_4 = mNodeArray.mpArray;

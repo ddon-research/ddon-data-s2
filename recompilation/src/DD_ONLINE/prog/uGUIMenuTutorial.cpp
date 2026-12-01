@@ -194,6 +194,7 @@ __attribute__((weak)) void uGUIMenuTutorial::updateScrollListCaption() {
 }
 
 void uGUIMenuTutorial::updateScrollListDispCtgr(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    // Approximate from the ELF
     if (pDispItem == nullptr) {
         return;
     }
@@ -210,6 +211,7 @@ void uGUIMenuTutorial::updateScrollListDispCtgr(uGUIBase::cScrollListItemBase* p
 }
 
 void uGUIMenuTutorial::updateScrollListDispCaption(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    // Approximate from the ELF
     if (pDispItem == nullptr) {
         return;
     }
@@ -225,8 +227,7 @@ __attribute__((weak)) void uGUIMenuTutorial::updateScrollListHide(uGUIBase::cScr
 }
 
 __attribute__((weak)) MtObject* uGUIMenuTutorial::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMenuTutorial::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIMenuTutorial;
 }
 
 const MtDTI& uGUIMenuTutorial::cCaption::getDTI() const {

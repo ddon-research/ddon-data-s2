@@ -96,6 +96,7 @@ __attribute__((weak)) void cpCorePointCtrl::setup() {
 }
 
 void cpCorePointCtrl::kill() {
+    // Approximate from the ELF
     if (static_cast<int>(mActiveCorePointArray.mLength) > 0) {
         u32 v0_0 = mActiveCorePointArray.mLength;
         s32 i = 0;
@@ -134,6 +135,7 @@ void cpCorePointCtrl::setOwner(MtObject* pOwner) {
 }
 
 void cpCorePointCtrl::updatePtr() {
+    // Approximate from the ELF
     this->cpComponent::updatePtr();
     if (mpEnemy != nullptr) {
         if (!mpEnemy->isEnable()) {
@@ -160,6 +162,7 @@ void cpCorePointCtrl::updatePtr() {
 }
 
 void cpCorePointCtrl::updateEfcHandle() {
+    // Approximate from the ELF
     if (static_cast<int>(mActiveCorePointArray.mLength) > 0) {
         for (s32 i = 0;;) {
             MtObject* t0 = mActiveCorePointArray.getBuffer()[i];
@@ -199,6 +202,7 @@ __attribute__((weak)) bool cpCorePointCtrl::isCorePoint(u32 regionNo, nRegionSta
 }
 
 bool cpCorePointCtrl::isCorePointActive(u32 regionNo, nRegionStatus::CORE_POINT_TYPE coreType) const {
+    // Approximate from the ELF
     u32 v3_1 = mActiveCorePointArray.mLength;
     bool b12_0;
     if (v3_1 == 0) {
@@ -311,6 +315,7 @@ bool cpCorePointCtrl::isCorePointActive(u32 regionNo, nRegionStatus::CORE_POINT_
 }
 
 bool cpCorePointCtrl::isCorePointActive(nRegionStatus::CORE_POINT_TYPE coreType) const {
+    // Approximate from the ELF
     u32 v0_1 = mActiveCorePointArray.mLength;
     bool b5_0;
     if (v0_1 == 0) {
@@ -445,6 +450,7 @@ __attribute__((weak)) void cpCorePointCtrl::checkOwnerStatus() {
 }
 
 void cpCorePointCtrl::checkSlaveMsg() {
+    // Approximate from the ELF
     if (mIsWaitTimerActive) {
         f32 t0 = sWorkRate::getInstance()->calc(3u);
         mSlaveMsgWaitTimer = mSlaveMsgWaitTimer - t0;

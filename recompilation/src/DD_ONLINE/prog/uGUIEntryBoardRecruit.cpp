@@ -38,6 +38,7 @@ const MtDTI& uGUIEntryBoardRecruit::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIEntryBoardRecruit::~uGUIEntryBoardRecruit() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -113,6 +114,7 @@ __attribute__((weak)) s32 uGUIEntryBoardRecruit::getSMenuCursorY() {
 }
 
 void uGUIEntryBoardRecruit::setupRecruitMemberNum() {
+    // Approximate from the ELF
     u32 v0_1;
     if (sMenu::getInstance()->mMenuEntryBoardItem.mpBoardInfo == nullptr) {
         v0_1 = 1;
@@ -189,6 +191,7 @@ __attribute__((weak)) void uGUIEntryBoardRecruit::moveEvent() {
 }
 
 void uGUIEntryBoardRecruit::itemSizeReset() {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(mpVCtrl->getCurrentPos() - 4)) {
         case 0:
         {
@@ -246,6 +249,7 @@ __attribute__((weak)) void uGUIEntryBoardRecruit::evDecide() {
 }
 
 void uGUIEntryBoardRecruit::evNumBoxMoveL() {
+    // Approximate from the ELF
     if (mpVCtrl == nullptr) {
         return;
     }
@@ -285,6 +289,7 @@ void uGUIEntryBoardRecruit::evNumBoxMoveL() {
 }
 
 void uGUIEntryBoardRecruit::evNumBoxMoveR() {
+    // Approximate from the ELF
     if (mpVCtrl == nullptr) {
         return;
     }
@@ -353,6 +358,7 @@ u32 uGUIEntryBoardRecruit::evCtrlUpDown(cControl::Message* msg) {
 }
 
 u32 uGUIEntryBoardRecruit::evCtrlCursorLeft(cControl::Message* msg) {
+    // Approximate from the ELF
     for (unsigned int i0_2 = 0; i0_2 <= 1u; i0_2 += 1u) {
         if (mRefNumBoxs.elems[i0_2].mMode == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
             return 1;
@@ -367,6 +373,7 @@ u32 uGUIEntryBoardRecruit::evCtrlCursorLeft(cControl::Message* msg) {
 }
 
 u32 uGUIEntryBoardRecruit::evCtrlCursorRight(cControl::Message* msg) {
+    // Approximate from the ELF
     for (unsigned int i0_2 = 0; i0_2 <= 1u; i0_2 += 1u) {
         if (mRefNumBoxs.elems[i0_2].mMode == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
             return 1;
@@ -386,14 +393,17 @@ __attribute__((weak)) u32 uGUIEntryBoardRecruit::evCtrlClick(cControl::Message* 
 }
 
 u32 uGUIEntryBoardRecruit::evCtrlOver(cControl::Message* msg) {
+    // Approximate from the ELF
     return static_cast<unsigned int>(msg->mouse_hit_id - 5) > 6;
 }
 
 u32 uGUIEntryBoardRecruit::evCtrlOut(cControl::Message* msg) {
+    // Approximate from the ELF
     return static_cast<unsigned int>(msg->mouse_hit_id - 5) > 6;
 }
 
 u32 uGUIEntryBoardRecruit::evCtrlStart(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mpVCtrl->getCurrentPos() != 5) {
         if (static_cast<unsigned int>(mpVCtrl->getCurrentPos() - 2) <= 1) {
             setInputEvent(69u);
@@ -419,7 +429,6 @@ inline uGUIEntryBoardRecruit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 uGUIEntryBoardRecruit::MyDTI uGUIEntryBoardRecruit::DTI("uGUIEntryBoardRecruit", &::uGUIsMenuBase::DTI, 11408ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIEntryBoardRecruit::MyDTI::newInstance() const {
-    DDON_STUB("uGUIEntryBoardRecruit::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIEntryBoardRecruit;
 }
 

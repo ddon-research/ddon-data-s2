@@ -96,6 +96,7 @@ u32 cFSMUnit::stateUpdateSetWait(MtObject* pParam, MtObject* pCaller) {
 }
 
 __attribute__((weak)) u32 cFSMUnit::stateSetWait(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (getOwner() == nullptr) {
         return 0;
     }
@@ -199,6 +200,7 @@ __attribute__((weak)) u32 cFSMUnit::stateSetGoto(MtObject* pParam, MtObject* pCa
 }
 
 u32 cFSMUnit::stateExitSetGoto(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (getOwner() != nullptr) {
         MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
         const MtDTI& t0 = v0_3->getDTI();
@@ -276,6 +278,7 @@ __attribute__((weak)) u32 cFSMUnit::stateSetNeck(MtObject* pParam, MtObject* pCa
 }
 
 u32 cFSMUnit::stateExitSetNeck(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMUnit::cParamSetNeck::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -377,6 +380,7 @@ __attribute__((weak)) u32 cFSMUnit::stateSetWaypoint(MtObject* pParam, MtObject*
 }
 
 u32 cFSMUnit::stateExitSetWaypoint(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (getOwner() != nullptr) {
         MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
         const MtDTI& t0 = v0_3->getDTI();
@@ -424,6 +428,7 @@ __attribute__((weak)) u32 cFSMUnit::stateUpdateSetDisableTouchAction(MtObject* p
 }
 
 u32 cFSMUnit::stateUpdateSetOpenDoor(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamSetOpenDoor::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -456,6 +461,7 @@ u32 cFSMUnit::stateUpdateSetOpenDoor(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetDispWeapon(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -504,6 +510,7 @@ u32 cFSMUnit::stateUpdateSetDispWeapon(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetShadowCast(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -547,6 +554,7 @@ u32 cFSMUnit::stateUpdateSetCallSeUnit(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateSetCallSeUnit(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (pParam != nullptr) {
         if (mRnoSE == 0) {
             cParamSetCallSe* pParamSetCallSe = static_cast<cParamSetCallSe*>(pParam);
@@ -604,6 +612,7 @@ __attribute__((weak)) u32 cFSMUnit::stateUpdateSetEmMontage(MtObject* pParam, Mt
 }
 
 u32 cFSMUnit::stateUpdateSetHeadCtrl(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -632,6 +641,7 @@ u32 cFSMUnit::stateUpdateSetHeadCtrl(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetEyeClose(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -661,6 +671,7 @@ u32 cFSMUnit::stateUpdateSetEyeClose(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetDispMiniMap(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -690,6 +701,7 @@ u32 cFSMUnit::stateUpdateSetDispMiniMap(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMUnit::stateUpdateSetIK(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     if (pParam != nullptr) {
         if (getOwner() != nullptr) {
             MtObject* v0_9 = static_cast<cpComponent*>(getOwner())->getOwner();
@@ -759,6 +771,7 @@ __attribute__((weak)) bool cFSMUnit::isGoalWaypoint() const {
 }
 
 u32 cFSMUnit::getHp() const {
+    // Approximate from the ELF
     HP_DATATYPE v2_8;
     if (getOwner() == nullptr) {
         v2_8 = 0;
@@ -830,6 +843,7 @@ bool cFSMUnit::isExistEnemyUnit() const {
 }
 
 bool cFSMUnit::isTouchActionFromPlayer() const {
+    // Approximate from the ELF
     if (getOwner() != nullptr) {
         MtObject* v0_3 = static_cast<cpComponent*>(getOwner())->getOwner();
         const MtDTI& t0 = v0_3->getDTI();
@@ -951,6 +965,7 @@ inline cFSMUnit::uEvHeadTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cFSMUnit::uEvHeadTarget::MyDTI cFSMUnit::uEvHeadTarget::DTI("cFSMUnit::uEvHeadTarget", &::uCoord::DTI, 336ul, 0u, 0u);
 
 MtObject* cFSMUnit::uEvHeadTarget::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMUnit::uEvHeadTarget;
 }
 
@@ -992,6 +1007,7 @@ inline cFSMUnit::cParamSetMotion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 cFSMUnit::cParamSetMotion::MyDTI cFSMUnit::cParamSetMotion::DTI("cFSMUnit::cParamSetMotion", &::cAICopiableParameter::DTI, 96ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetMotion::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetMotion;
 }
 
@@ -1040,6 +1056,7 @@ inline cFSMUnit::cParamSetNeck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cFSMUnit::cParamSetNeck::MyDTI cFSMUnit::cParamSetNeck::DTI("cFSMUnit::cParamSetNeck", &::cAICopiableParameter::DTI, 64ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetNeck::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetNeck;
 }
 
@@ -1063,6 +1080,7 @@ inline cFSMUnit::cParamSetWait::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cFSMUnit::cParamSetWait::MyDTI cFSMUnit::cParamSetWait::DTI("cFSMUnit::cParamSetWait", &::cAICopiableParameter::DTI, 48ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetWait::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetWait;
 }
 
@@ -1090,6 +1108,7 @@ inline cFSMUnit::cParamSetGoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cFSMUnit::cParamSetGoto::MyDTI cFSMUnit::cParamSetGoto::DTI("cFSMUnit::cParamSetGoto", &::cAICopiableParameter::DTI, 80ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetGoto::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetGoto;
 }
 
@@ -1146,6 +1165,7 @@ inline cFSMUnit::cParamSetMotionGoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 cFSMUnit::cParamSetMotionGoto::MyDTI cFSMUnit::cParamSetMotionGoto::DTI("cFSMUnit::cParamSetMotionGoto", &::cFSMUnit::cParamSetMotion::DTI, 176ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetMotionGoto::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetMotionGoto;
 }
 
@@ -1194,6 +1214,7 @@ inline cFSMUnit::cParamSetEyeBall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 cFSMUnit::cParamSetEyeBall::MyDTI cFSMUnit::cParamSetEyeBall::DTI("cFSMUnit::cParamSetEyeBall", &::cAICopiableParameter::DTI, 48ul, 0u, 0u);
 
 MtObject* cFSMUnit::cParamSetEyeBall::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMUnit::cParamSetEyeBall;
 }
 

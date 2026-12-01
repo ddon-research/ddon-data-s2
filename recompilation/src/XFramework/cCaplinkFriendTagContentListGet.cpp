@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::FriendTagContentListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mContentTagInfoTbl.mAutoDelete = true;
     if (mContentTagInfoTbl.mLength != 0) {
@@ -78,6 +79,7 @@ inline nCaplink::FriendTagContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name
 nCaplink::FriendTagContentListGetReqCtx::MyDTI nCaplink::FriendTagContentListGetReqCtx::DTI("FriendTagContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
 MtObject* nCaplink::FriendTagContentListGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendTagContentListGetReqCtx;
 }
 
@@ -219,6 +221,7 @@ __attribute__((weak)) void nCaplink::FriendTagContentListGetReqCtx::JsonParser::
 }
 
 void nCaplink::FriendTagContentListGetReqCtx::JsonParser::number(s64 value) {
+    // Approximate from the ELF
     if (mbTotal) {
         mpParent->mTotal = static_cast<s32>(static_cast<unsigned int>(value));
     } else {

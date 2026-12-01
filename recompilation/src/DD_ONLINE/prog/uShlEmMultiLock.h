@@ -363,7 +363,10 @@ inline uShlEmMultiLock::uShlEmMultiLock() {
     this->mShlSetNumGrp[0] = 0;
     this->mShlSetNumGrp[1] = 0;
     this->mLockNum = 1;
-    this->mBaseVec = ::MtVector3::Zero;
+    this->mBaseVec.x = ::MtVector3::Zero.x;
+    this->mBaseVec.y = ::MtVector3::Zero.y;
+    this->mBaseVec.z = ::MtVector3::Zero.z;
+    this->mBaseVec.pad_ = 0.0f;
     this->mTmpTargetArray.::MtArray::mpArray = nullptr;
     this->mTmpTargetArray.::MtArray::mBufsiz = 0;
     this->mTmpTargetArray.::MtArray::mLength = 0;

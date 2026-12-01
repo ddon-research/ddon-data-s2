@@ -48,6 +48,7 @@ const MtDTI& uGUIRimStone::getDTI() const {
 }
 
 void uGUIRimStone::RequestSearchResultSe(uGUIBase* base) {
+    // Approximate from the ELF
     if (base == nullptr) {
         return;
     }
@@ -132,6 +133,7 @@ s32 uGUIRimStone::getSMenuCursorYOrder(s32 orderId) {
         6,
         7,
     };
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(orderId - 1)) {
         case 0:
         {
@@ -219,6 +221,7 @@ __attribute__((weak)) void uGUIRimStone::moveInput() {
 }
 
 void uGUIRimStone::moveEvent() {
+    // Approximate from the ELF
     const u32 event_id = getInputEvent();
     mPageListSearchCategory.moveEvent(event_id);
     mPageListSearchPawn.moveEvent(event_id);
@@ -343,8 +346,7 @@ inline uGUIRimStone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 uGUIRimStone::MyDTI uGUIRimStone::DTI("uGUIRimStone", &::uGUIBase::DTI, 14800ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIRimStone::MyDTI::newInstance() const {
-    DDON_STUB("uGUIRimStone::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIRimStone;
 }
 
 __attribute__((weak)) void uGUIRimStone::DispPawn::setup(s32 index, uGUIRimStone* guiRimStone, cGUIInstNull* pINST_Null, cGUIInstance* pINST_duplicated) {
@@ -380,6 +382,7 @@ __attribute__((weak)) void uGUIRimStone::cGUIPageListSearchCategory::getMouseCol
 }
 
 u32 uGUIRimStone::cGUIPageListSearchCategory::evCtrlMouseSelect(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (mOwner != nullptr) {
             if (mControlMgr != nullptr) {
@@ -407,6 +410,7 @@ u32 uGUIRimStone::cGUIPageListSearchCategory::evCtrlMouseSelect(cControl::Messag
 }
 
 u32 uGUIRimStone::cGUIPageListSearchCategory::evCtrlMouseDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (mOwner != nullptr) {
             if (mControlMgr != nullptr) {

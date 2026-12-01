@@ -37,6 +37,7 @@ const MtDTI& uMovie::getDTI() const {
 }
 
 uMovie::uMovie() {
+    // Approximate from the ELF
     mDrawMode = 1;
     mStatus = EMPTY;
     mSoundThread = nullptr;
@@ -244,6 +245,7 @@ inline uMovie::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 uMovie::MyDTI uMovie::DTI("uMovie", &::cUnit::DTI, 712ul, 0u, 0u);
 
 MtObject* uMovie::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uMovie;
 }
 
@@ -261,6 +263,7 @@ __attribute__((weak)) void* uMovie::soundDecode::threadEntry(void* pArg) {
 }
 
 void uMovie::soundDecode::threadExecute() {
+    // Approximate from the ELF
     mSoundLatestFrameTimeStamp = 0;
     mVideoLatestFrameTimeStamp = 0;
     STATE v1_0;

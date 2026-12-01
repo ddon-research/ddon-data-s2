@@ -80,6 +80,7 @@ uGUIGaugeNpc::uGUIGaugeNpc() {
 }
 
 __attribute__((noinline)) uGUIGaugeNpc::~uGUIGaugeNpc() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIGaugeNpc::setup() {
@@ -109,6 +110,7 @@ void uGUIGaugeNpc::resetMode(uGUIGaugeNpcBase::MODE mode) {
 }
 
 void uGUIGaugeNpc::setObjectName(MT_CTSTR name) {
+    // Approximate from the ELF
     if (name != nullptr) {
         if (name != (&mObjectName.mStr[0])) {
             size_t t0 = strlen(name);
@@ -127,6 +129,7 @@ void uGUIGaugeNpc::setObjectName(MT_CTSTR name) {
 }
 
 void uGUIGaugeNpc::setTitleName(MT_CTSTR name) {
+    // Approximate from the ELF
     if (name != nullptr) {
         if (name != (&mTitleName.mStr[0])) {
             size_t t0 = strlen(name);
@@ -186,6 +189,7 @@ __attribute__((weak)) void uGUIGaugeNpc::updateOmWarpNames() {
 }
 
 void uGUIGaugeNpc::setOmWarpName(u32 warpIndex) {
+    // Approximate from the ELF
     if (mOmWarpNum != 0) {
         if (warpIndex < mOmWarpNum) {
             MtString::STRING* t0 = mOmWarpNames.elems[(warpIndex <= 2u) ? warpIndex : 0u].value;
@@ -221,6 +225,7 @@ void uGUIGaugeNpc::setOmWarpName(u32 warpIndex) {
 }
 
 void uGUIGaugeNpc::setNameColor() {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(mMode - 1)) {
         case 0:
         {
@@ -292,6 +297,7 @@ void uGUIGaugeNpc::setNameColor() {
 }
 
 bool uGUIGaugeNpc::isVisibleAreaMasterIcon(u32 npcId) {
+    // Approximate from the ELF
     if (sNpcManager::getInstance()->isHaveEnableFunction(npcId, 21u)) {
         if (mpUnit != nullptr) {
             uControlNpc* t0 = mpUnit->getCtrlNpc();
@@ -503,6 +509,7 @@ uGUITouchTargetSelector::uGUITouchTargetSelector() {
 }
 
 uGUITouchTargetSelector::~uGUITouchTargetSelector() {
+    // Approximate from the ELF
 }
 
 void uGUITouchTargetSelector::setup() {

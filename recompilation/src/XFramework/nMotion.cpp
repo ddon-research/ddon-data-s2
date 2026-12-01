@@ -7,6 +7,7 @@
 #endif
 
 f32 nMotion::fromFloat16(f32 t, const void* pkey, f32 bottom, f32 range) {
+    // Approximate from the ELF
     if (t == 0.0f) {
         return bottom + (range * (1.5262516e-5f * static_cast<float>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(pkey) + 0)) - 8)));
     } else {
@@ -15,6 +16,7 @@ f32 nMotion::fromFloat16(f32 t, const void* pkey, f32 bottom, f32 range) {
 }
 
 f32 nMotion::fromFloat8(f32 t, const void* pkey, f32 bottom, f32 range) {
+    // Approximate from the ELF
     if (t == 0.0f) {
         return bottom + (range * (0.004166667f * static_cast<float>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pkey) + 0)) - 8)));
     } else {

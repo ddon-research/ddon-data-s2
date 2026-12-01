@@ -25,6 +25,7 @@ uCnsGroup::uCnsGroup() {
 }
 
 uCnsGroup::~uCnsGroup() {
+    // Approximate from the ELF
     if (mGroupNum != 0) {
         u32 v0_0 = mGroupNum;
         unsigned int i0_3 = 0;
@@ -88,6 +89,7 @@ cResource* uCnsGroup::getResource() {
 }
 
 void uCnsGroup::remove() {
+    // Approximate from the ELF
     if (mGroupNum == 0) {
         removeConstraint();
         return;
@@ -101,6 +103,7 @@ void uCnsGroup::remove() {
 }
 
 void uCnsGroup::update() {
+    // Approximate from the ELF
     remove();
     uModel* pModel = getModel();
     if (pModel != nullptr) {
@@ -263,6 +266,7 @@ void uCnsGroup::cGroup::setPri(u32 pri) {
 }
 
 bool uCnsGroup::cGroup::update(bool resetFlg) {
+    // Approximate from the ELF
     mIsReady = false;
     uModel* pModel = mpCnsGroup->getModel();
     if (pModel != nullptr) {
@@ -291,6 +295,7 @@ bool uCnsGroup::cGroup::update(bool resetFlg) {
 }
 
 void uCnsGroup::cGroup::remove(bool resetFlg) {
+    // Approximate from the ELF
     if (mNodeNum == 0) {
         mIsReady = false;
         if (resetFlg) {

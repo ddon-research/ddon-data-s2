@@ -31,6 +31,7 @@ void* cpShakeCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpShakeCtrl::cpShakeCtrl() {
+    // Approximate from the ELF
     mpIKCtrl = nullptr;
     mpBank[3] = nullptr;
     mpBank[2] = nullptr;
@@ -48,6 +49,7 @@ cpShakeCtrl::cpShakeCtrl() {
 }
 
 __attribute__((noinline)) cpShakeCtrl::~cpShakeCtrl() {
+    // Approximate from the ELF
     if (mCnsShakeCtrlArray.mLength != 0) {
         u32 v0_0 = mCnsShakeCtrlArray.mLength;
         unsigned int i0_3 = 0;
@@ -144,6 +146,7 @@ __attribute__((weak)) void cpShakeCtrl::initShakeCtrl() {
 }
 
 void cpShakeCtrl::updateShakeCtrl() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         u32 v2_0;
         if (mCnsShakeCtrlArray.mLength == 0) {
@@ -205,6 +208,7 @@ void cpShakeCtrl::updateShakeCtrl() {
 }
 
 void cpShakeCtrl::shake(u32 JntNo, const MtVector3& shakeDir, s32 ResourceNo) {
+    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
@@ -323,6 +327,7 @@ void cpShakeCtrl::shake(cHitInfoAfter* pHitInfo, bool force_shake, s32 ResourceN
 }
 
 __attribute__((weak)) uCnsShakeCtrl* cpShakeCtrl::findNearestCnsShakeCtrl(s32 JntNo) {
+    // Approximate from the ELF
     MtObject* v5_9;
     if (mpModel == nullptr) {
         v5_9 = nullptr;
@@ -376,6 +381,7 @@ __attribute__((weak)) uCnsShakeCtrl* cpShakeCtrl::findNearestCnsShakeCtrl(s32 Jn
 }
 
 void cpShakeCtrl::enableConstraint(bool enable) {
+    // Approximate from the ELF
     if (mCnsShakeCtrlArray.mLength != 0) {
         u32 v0_0 = mCnsShakeCtrlArray.mLength;
         unsigned int i0_3 = 0;
@@ -407,6 +413,7 @@ inline cpShakeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cpShakeCtrl::MyDTI cpShakeCtrl::DTI("cpShakeCtrl", &::cpComponent::DTI, 208ul, 0u, 0u);
 
 MtObject* cpShakeCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpShakeCtrl;
 }
 

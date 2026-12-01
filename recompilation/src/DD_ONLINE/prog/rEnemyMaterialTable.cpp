@@ -66,11 +66,13 @@ template cEnemyMaterialTable* rTbl2<cEnemyMaterialTable>::getData(unsigned int);
 
 template bool rTbl2<cEnemyMaterialTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEnemyMaterialTable>::loadCore(MtDataReader&);
 
 template const cEnemyMaterialTable* rTbl2<cEnemyMaterialTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEnemyMaterialTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEnemyMaterialTable>::~rTbl2();
 

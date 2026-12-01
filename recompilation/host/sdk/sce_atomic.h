@@ -5,6 +5,10 @@
 #pragma once
 
 #include <stdint.h>
+// `sce_atomic/sce_atomic_orbis.h` includes `<x86intrin.h>`, so a unit that
+// includes `<sce_atomic.h>` sees the vector types (`__m128`) on the PS4, as
+// the recorded `uShlEnchant::update` does: the host's header gives the same.
+#include <x86intrin.h>
 
 static inline int32_t sceAtomicAdd32Relaxed(volatile int32_t* ptr, int32_t value) {
     return __atomic_fetch_add(ptr, value, __ATOMIC_RELAXED);

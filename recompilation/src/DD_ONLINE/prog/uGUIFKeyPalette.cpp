@@ -81,6 +81,7 @@ void* uGUIFKeyPalette::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIFKeyPalette::~uGUIFKeyPalette() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -136,6 +137,7 @@ void uGUIFKeyPalette::draw(cDraw* pDraw) {
 }
 
 void uGUIFKeyPalette::adjustScale() {
+    // Approximate from the ELF
     const f32 scale = getScaleForDefaultResolution(1.0f);
     cGUIInstNull* t0 = mpInstNullGuideRoot;
     if (t0 != nullptr) {
@@ -185,6 +187,7 @@ void uGUIFKeyPalette::adjustScale() {
 }
 
 bool uGUIFKeyPalette::isForceSamplerLinear(cGUIObject* pObj) const {
+    // Approximate from the ELF
     if (!this->uGUIBase::isForceSamplerLinear(pObj)) {
         if (mpInstNullGuideRoot != nullptr) {
             if (mpInstNullGuideRoot->mScale.x > 1.0f) {
@@ -297,7 +300,6 @@ inline uGUIFKeyPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUIFKeyPalette::MyDTI uGUIFKeyPalette::DTI("uGUIFKeyPalette", &::uGUIBase::DTI, 10144ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIFKeyPalette::MyDTI::newInstance() const {
-    DDON_STUB("uGUIFKeyPalette::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIFKeyPalette;
 }
 

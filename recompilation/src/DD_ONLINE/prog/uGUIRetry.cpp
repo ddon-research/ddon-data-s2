@@ -71,6 +71,7 @@ __attribute__((weak)) void uGUIRetry::setup() {
 }
 
 void uGUIRetry::kill() {
+    // Approximate from the ELF
     if (mpGUIAnnounce != nullptr) {
         mpGUIAnnounce->kill();
         mpGUIAnnounce = nullptr;
@@ -173,6 +174,7 @@ __attribute__((weak)) void uGUIRetry::setNum(u32 index, u64 num) {
 }
 
 void uGUIRetry::setEnable(u32 index, bool isEnable) {
+    // Approximate from the ELF
     if (index <= 4u) {
         mItem[index].isEnable = isEnable;
         cVerticalList* t0 = mpListCtrl;
@@ -209,6 +211,7 @@ __attribute__((weak)) void uGUIRetry::updateInit() {
 }
 
 void uGUIRetry::updateList() {
+    // Approximate from the ELF
     sGUI* t0 = sGUI::getInstance();
     u8 t1 = static_cast<sGUIExt*>(t0)->mSCM.mRno0;
     if (t1 == 2) {
@@ -424,6 +427,7 @@ __attribute__((weak)) u32 uGUIRetry::evCtrlMouseClick(cControl::Message* msg) {
 }
 
 void uGUIRetry::clearItem() {
+    // Approximate from the ELF
     for (unsigned int i0_3 = 0; i0_3 != 320; i0_3 = i0_3 + 64u) {
         setInstanceVisible(reinterpret_cast<cGUIInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i0_3) + 2304)), false);
         setInstanceVisible(reinterpret_cast<cGUIInstance*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i0_3) + 2312)), false);

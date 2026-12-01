@@ -45,6 +45,7 @@ u16 cpKeepAtkAdjust::getCurrentUniqueId() {
 }
 
 void cpKeepAtkAdjust::setAtkAdjust(f32 atkRate, f32 blowRate, f32 shrinkRate) {
+    // Approximate from the ELF
     mActive = true;
     u32 t0 = mNowIndex;
     mKeepAtkAdjust[t0].mType = 0;
@@ -69,6 +70,7 @@ void cpKeepAtkAdjust::setMgcAdjust(f32 mgcRate) {
 }
 
 void cpKeepAtkAdjust::setMgcBowAdjust(f32 atkRate, f32 healRate, f32 ocdRate) {
+    // Approximate from the ELF
     mActive = true;
     u32 t0 = mNowIndex;
     mKeepAtkAdjust[t0].mType = 0;
@@ -107,6 +109,7 @@ __attribute__((weak)) f32 cpKeepAtkAdjust::getShrinkRate(u16 uniqueId) const {
 }
 
 void cpKeepAtkAdjust::setOcdAdjust(f32 value, u32 type) {
+    // Approximate from the ELF
     mActive = true;
     u32 t0 = mNowIndex;
     mKeepAtkAdjust[t0].mType = type;

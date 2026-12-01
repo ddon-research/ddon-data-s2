@@ -115,6 +115,7 @@ __attribute__((weak)) bool nNetwork::Connect::tryFinal() {
 }
 
 void nNetwork::Connect::sendMessage(s32 index, cRemoteCall& call) {
+    // Approximate from the ELF
     u8 buffer[1024];
     MtMemoryStream stream(static_cast<void*>(buffer), 1024u, 2u);
     ::cRemoteCall::writeOut(stream, call);
@@ -125,6 +126,7 @@ void nNetwork::Connect::sendMessage(s32 index, cRemoteCall& call) {
 }
 
 void nNetwork::Connect::recvMessage(s32 index, const void* data_ptr, u32 data_size) {
+    // Approximate from the ELF
     MtMemoryStream stream(const_cast<void*>(data_ptr), data_size, 1u);
     cRemoteCall* prpc = ::cRemoteCall::newInstance(stream);
     if (prpc == nullptr) {

@@ -51,11 +51,13 @@ template cEmDmgTimerTbl* rTbl2<cEmDmgTimerTbl>::getData(unsigned int);
 
 template bool rTbl2<cEmDmgTimerTbl>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmDmgTimerTbl>::loadCore(MtDataReader&);
 
 template const cEmDmgTimerTbl* rTbl2<cEmDmgTimerTbl>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmDmgTimerTbl>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmDmgTimerTbl>::~rTbl2();
 

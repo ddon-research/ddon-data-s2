@@ -49,14 +49,14 @@ __attribute__((weak)) bool rPlantTree::load(MtStream& in) {
     const u32 nSizeBinary = r.readU32();
     void* pBinaryTreeXml = MtMemoryAllocator::getAllocator(rPlantTree::DTI)->memAlloc(nSizeBinary, 16);
     u8* pBinaryCursor = static_cast<u8*>(pBinaryTreeXml) + nTreeXmlNum * sizeof(Tree);
-    pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~15ul);
+    pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~size_t(15));
     for (u32 i = 0; i < nTreeXmlNum; ++i) {
         Tree* pBinary = new (&static_cast<Tree*>(pBinaryTreeXml)[i]) Tree;
         nDDOIO::readData(r, pBinary->mOmId);
         const u32 nPointNum = r.readU32();
         void* pPointTreeXml = pBinaryCursor;
         pBinaryCursor += nPointNum * sizeof(Tree::Point);
-        pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~15ul);
+        pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~size_t(15));
         for (u32 e = 0; e < nPointNum; ++e) {
             Tree::Point* pBinary = new (&static_cast<Tree::Point*>(pPointTreeXml)[e]) Tree::Point;
             nDDOIO::readData(r, pBinary->mPosition);
@@ -163,6 +163,7 @@ inline rPlantTree::Tree::Point::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 rPlantTree::Tree::Point::MyDTI rPlantTree::Tree::Point::DTI("rPlantTree::Tree::Point", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* rPlantTree::Tree::Point::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rPlantTree::Tree::Point;
 }
 

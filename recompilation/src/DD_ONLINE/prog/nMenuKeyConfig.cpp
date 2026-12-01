@@ -83,8 +83,14 @@ nMenuKeyConfig::KeyCustomManagers::~KeyCustomManagers() {
 }
 
 __attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::init() {
-    DDON_STUB("nMenuKeyConfig::KeyCustomManagers::init")
-    /* stub */
+    for (u32 i = 0; i < sizeof(mKeyCustomManagers) / sizeof(mKeyCustomManagers[0]); ++i) {
+        cKeyCustomManager* const new_key_custom_manager = new (16u) cKeyCustomManager;
+        if (new_key_custom_manager != nullptr) {
+            mKeyCustomManagers[i] = new_key_custom_manager;
+            ::sInputManager::getInstance()->editCancel(*new_key_custom_manager, i);
+            new_key_custom_manager->checkOverlap();
+        }
+    }
 }
 
 __attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::init(const nMenuKeyConfig::KeyCustomManagers& source) {
@@ -350,6 +356,7 @@ nKeyCustom::KB_CUSTOM nMenuKeyConfig::KeyListItems::getKeyCustom(u32 itemIndex) 
 }
 
 cKeyCustom* nMenuKeyConfig::KeyListItems::getKeyCustomData(u32 itemIndex, u32 categoryListIndex) const {
+    // Approximate from the ELF
     if (mResTextTable != nullptr) {
         const nKeyConfigTextTable::cKeyText* t0 = mResTextTable->getSortedData(itemIndex);
         if (t0 != nullptr) {

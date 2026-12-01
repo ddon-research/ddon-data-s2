@@ -29,6 +29,7 @@ const MtDTI& rEmblemColorTable::getDTI() const {
 }
 
 bool rEmblemColorTable::loadData(MtDataReader& r, cEmblemColorTable* pData) {
+    // Approximate from the ELF
     s32 rr = r.readS32();
     s32 gg = r.readS32();
     s32 bb = r.readS32();
@@ -57,11 +58,13 @@ template cEmblemColorTable* rTbl2<cEmblemColorTable>::getData(unsigned int);
 
 template bool rTbl2<cEmblemColorTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmblemColorTable>::loadCore(MtDataReader&);
 
 template const cEmblemColorTable* rTbl2<cEmblemColorTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmblemColorTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmblemColorTable>::~rTbl2();
 

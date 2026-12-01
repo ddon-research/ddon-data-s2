@@ -235,6 +235,7 @@ __attribute__((weak)) MtNet::Utility::PS4::ReqCtxPtr MtNet::Utility::PS4::WebApi
 }
 
 bool MtNet::Utility::PS4::WebApi::pollInitialize(MtNet::Utility::PS4::ReqCtxPtr req_ptr, s32& result, int32_t& normal_filter_id, int32_t& service_handle_id, int32_t& service_filter_id) {
+    // Approximate from the ELF
     bool b9_0;
     if (req_ptr->mIsComplete) {
         if (req_ptr->mErrorNo != 0) {
@@ -308,6 +309,7 @@ __attribute__((weak)) MtNet::Utility::PS4::ReqCtxPtr MtNet::Utility::PS4::WebApi
 }
 
 bool MtNet::Utility::PS4::WebApi::pollGetFriendList(MtNet::Utility::PS4::ReqCtxPtr req_ptr, s32& result, MtNet::Utility::PS4::Json::FriendList& list) {
+    // Approximate from the ELF
     bool b9_0;
     if (req_ptr->mIsComplete) {
         s32 v0_0;
@@ -380,6 +382,7 @@ __attribute__((weak)) MtNet::Utility::PS4::ReqCtxPtr MtNet::Utility::PS4::WebApi
 }
 
 bool MtNet::Utility::PS4::WebApi::pollGetBlockList(MtNet::Utility::PS4::ReqCtxPtr req_ptr, s32& result, MtNet::Utility::PS4::Json::BlockList& list) {
+    // Approximate from the ELF
     bool b9_0;
     if (req_ptr->mIsComplete) {
         s32 v0_0;
@@ -484,6 +487,7 @@ __attribute__((weak)) void MtNet::Utility::PS4::WebApi::execute(void* param_ptr)
 }
 
 __attribute__((weak)) bool MtNet::Utility::PS4::WebApi::pollCommon(MtNet::Utility::PS4::ReqCtxPtr req_ptr, s32& result) {
+    // Approximate from the ELF
     bool b8_0;
     if (req_ptr->mIsComplete) {
         result = req_ptr->mErrorNo;

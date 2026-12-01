@@ -122,6 +122,7 @@ __attribute__((weak)) void cPlActWpnBow::final() {
 }
 
 void cPlActWpnBow::updateEfcHandle() {
+    // Approximate from the ELF
     if (mpEfcHandleCharge != nullptr) {
         if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcHandleCharge)) {
             mpEfcHandleCharge->mpOwner = nullptr;
@@ -161,6 +162,7 @@ void cPlActWpnBow::updateEfcHandle() {
 }
 
 void cPlActWpnBow::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     const MtVector3& t1 = t0->getBowNetAimPos();
     const f32 t2 = t1.x;
@@ -208,6 +210,7 @@ __attribute__((weak)) bool cPlActWpnBow::checkLow_Jump() {
 }
 
 bool cPlActWpnBow::checkLow_Fall() {
+    // Approximate from the ELF
     if ((static_cast<unsigned int>(mLowActNo - 5) > 1) && !mpHuman->getScrCollisionPtr()->isHitLand()) {
         return true;
     }
@@ -250,6 +253,7 @@ void cPlActWpnBow::moveLow_Wait() {
 }
 
 void cPlActWpnBow::initLow_Turn() {
+    // Approximate from the ELF
     if (mTurnType != TURN_LEFT) {
         mpHuman->setDDOMotion(MOT_BASE, static_cast<u32>(static_cast<unsigned long>(getActParam()->motTurnR) | 1024), true, 0u, 10.0f, 0.0f, 1.0f);
         mTurnFrame = mpHuman->getMotionFrame(0u);
@@ -311,6 +315,7 @@ void cPlActWpnBow::moveLow_Run() {
 }
 
 void cPlActWpnBow::initLow_JumpBgn() {
+    // Approximate from the ELF
     mIdealAccurate = getActParam()->accurateJump;
     mpHuman->setDDOMotion(MOT_BASE, static_cast<u32>(static_cast<unsigned long>(getActParam()->motJumpBgn[mJumpType]) | 1024), true, 0u, 10.0f, 0.0f, 1.0f);
     mpHuman->getSlavePtr()->setInterpolateType(2u);
@@ -325,6 +330,7 @@ void cPlActWpnBow::moveLow_JumpBgn() {
 }
 
 void cPlActWpnBow::initLow_Jump() {
+    // Approximate from the ELF
     mpHuman->setDDOMotion(MOT_BASE, static_cast<u32>(static_cast<unsigned long>(getActParam()->motJumpNow[mJumpType]) | 1024), true, 0u, 10.0f, 0.0f, 1.0f);
     mMoveRadian = mJumpInitMoveRad;
     mIsCheckLand = true;
@@ -336,6 +342,7 @@ void cPlActWpnBow::initLow_Jump() {
 }
 
 void cPlActWpnBow::moveLow_Jump() {
+    // Approximate from the ELF
     mJumpParamCtrl.updateParam(mpHuman);
     mJumpParamCtrl.updatePadAdjustPos(mpHuman);
     if (mUpActNo != UP_ACT_END) {
@@ -347,6 +354,7 @@ void cPlActWpnBow::moveLow_Jump() {
 }
 
 void cPlActWpnBow::initLow_Fall() {
+    // Approximate from the ELF
     f32 accy = mpHuman->getComAdjustParam(0u);
     mpHuman->mAcceleration.x = 0.0f;
     mpHuman->mAcceleration.y = accy;
@@ -368,6 +376,7 @@ __attribute__((weak)) void cPlActWpnBow::moveLow_Fall() {
 }
 
 void cPlActWpnBow::initLow_Land() {
+    // Approximate from the ELF
     f32 t0 = getMoveSpeed();
     MtVector3 frame56(nDDOMath::calcVelocityXZ(t0, mMoveRadian));
     mpHuman->setDDOMotion(MOT_BASE, static_cast<u32>(static_cast<unsigned long>(getActParam()->motJumpEnd[mJumpType]) | 1024), true, 0u, 10.0f, 0.0f, 1.0f);
@@ -413,6 +422,7 @@ __attribute__((weak)) void cPlActWpnBow::moveShijimScopeFilter() {
 }
 
 void cPlActWpnBow::requestScopeSeBgn() {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;
@@ -435,6 +445,7 @@ void cPlActWpnBow::requestScopeSeBgn() {
 }
 
 void cPlActWpnBow::requestScopeSeEnd() {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;
@@ -659,6 +670,7 @@ bool cPlActWpnBow::canSetShl() {
 }
 
 void cPlActWpnBow::setShlSubAfter(uShlBase* pShl) {
+    // Approximate from the ELF
     if (pShl != nullptr) {
         const MtDTI& t0 = pShl->getDTI();
         MT_CTSTR v0_1 = uShlArrowRainCtrl::DTI.mName;
@@ -858,6 +870,7 @@ f32 cPlActWpnBow::getChargeFrame() const {
 }
 
 void cPlActWpnBow::setChargeCompEfct() {
+    // Approximate from the ELF
     uDDOModel* pParent = mpHuman;
     if ((getActParam()->efOption & 2u) != 0) {
         if (pParent->mpEquip != nullptr) {
@@ -913,6 +926,7 @@ __attribute__((weak)) void cPlActWpnBow::checkCriticalRange() {
 }
 
 void cPlActWpnBow::requestMgcBowKamaeSe() {
+    // Approximate from the ELF
     static_cast<sSoundExt*>(sSound::mpInstance)->requestSeEx(static_cast<sSoundExt*>(sSound::mpInstance)->getMagicResource(), 500u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
     if (getActParam()->customId != 0) {
         switch (static_cast<unsigned int>(getActParam()->castType - 1)) {
@@ -1041,6 +1055,7 @@ __attribute__((weak)) void cPlActWpnBow::requestBowCamera() {
 }
 
 __attribute__((weak)) void cPlActWpnBow::explosionReload(MOT_TYPE type) {
+    // Approximate from the ELF
     if (mUpActNo != UP_ACT_SHOT) {
         return;
     }

@@ -31,6 +31,7 @@ void cpEfcFootSmoke::updatePtr() {
 }
 
 void cpEfcFootSmoke::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
+    // Approximate from the ELF
     if (page != 2) {
         return;
     }

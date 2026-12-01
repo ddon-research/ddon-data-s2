@@ -54,11 +54,13 @@ template cBitTable* rTbl2<cBitTable>::getData(unsigned int);
 
 template bool rTbl2<cBitTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cBitTable>::loadCore(MtDataReader&);
 
 template const cBitTable* rTbl2<cBitTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cBitTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cBitTable>::~rTbl2();
 

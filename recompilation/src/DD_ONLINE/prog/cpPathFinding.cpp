@@ -57,11 +57,37 @@ void cpPathFinding::setOwner(MtObject* pOwner) {
 }
 
 __attribute__((weak)) void cpPathFinding::setup() {
-    DDON_STUB("cpPathFinding::setup")
-    /* stub */
+    cpComponent::setup();
+    mpModel = static_cast<uDDOModel*>(mpOwner);
+    cAISvNavPathFinding* p_sv = static_cast<sAIExt*>(sAI::getInstance())->getNavigationMeshService();
+    if (p_sv == nullptr) {
+        return;
+    }
+    
+    cAINavPathTrace* p_nav = mpNavTrace;
+    if (p_nav == nullptr) {
+        p_nav = new (16u) cAINavPathTrace;
+        if (p_nav != nullptr) {
+            p_nav->mpPath = p_sv;
+            p_nav->mMatrixIndex = 0;
+            p_nav->mSizeEnable = true;
+            p_nav->mPathRevision = true;
+            // workaround
+            *reinterpret_cast<bool*>(reinterpret_cast<u8*>(p_nav) + 0x321) = true;
+            p_nav->mBackCheck = false;
+            p_nav->mSecurityCost = 400.0f;
+            p_nav->mInterruption = true;
+            p_nav->mInterruptionAttribute = cAIPathTrace::INTERRUPTION_LINK;
+            p_nav->mOffset = 50.0f;
+            // workaround
+            *reinterpret_cast<f32*>(reinterpret_cast<u8*>(p_nav) + 0x2ec) = 100.0f;
+        }
+    }
+    mpNavTrace = p_nav;
 }
 
 void cpPathFinding::move() {
+    // Approximate from the ELF
     sAI* t0 = sAI::getInstance();
     MtVector3 frame72(sWorldOffset::getInstance()->getOffsetPos(mOldOwnerRealPos));
     MtVector3 frame88(sWorldOffset::getInstance()->getOffsetPos(mOldTargetRealPos));

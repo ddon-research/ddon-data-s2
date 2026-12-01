@@ -20,6 +20,7 @@ const MtDTI& cZoneContents::getDTI() const {
 }
 
 cZoneContents::cZoneContents() {
+    // Approximate from the ELF
     mFlgUse = false;
     mIsNativeData = false;
 }
@@ -88,6 +89,7 @@ inline cZoneContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cZoneContents::MyDTI cZoneContents::DTI("cZoneContents", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cZoneContents::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cZoneContents;
 }
 

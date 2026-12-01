@@ -49,6 +49,7 @@ __attribute__((noinline)) uModel::~uModel() {
 }
 
 MT_CTSTR uModel::getName() {
+    // Approximate from the ELF
     rModel* v0_0 = mpModel;
     unsigned int i0_1;
     int v0_3;
@@ -80,6 +81,7 @@ void uModel::move() {
 }
 
 void uModel::draw(cDraw* pdraw) {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pdraw) + 560)) & 0xFF00000000ul) ^ 0x900000000ul) == 0) {
         if (mpModel != nullptr) {
             if (mpModel->mRCNInfo.map_vertex_base != nullptr) {
@@ -160,6 +162,7 @@ __attribute__((weak)) void uModel::calcJointDependency() {
 static auto ddon_emit_0x01b63360 __attribute__((used)) = &uModel::getJointNum;
 
 void uModel::initJointLocalMatrix() {
+    // Approximate from the ELF
     if ((mMotionCalcFlag & 0x10000000u) != 0) {
         u32 v0_0 = mJointNum;
         if (v0_0 != 0) {
@@ -245,6 +248,7 @@ __attribute__((weak)) void uModel::recomputeLocalMatrix() {
 static auto ddon_emit_0x01b63310 __attribute__((used)) = &uModel::getKeyFrameNum;
 
 bool uModel::isJointInitIdentity() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 4603)) & 16) >> 4);
 }
 
@@ -414,6 +418,7 @@ __attribute__((weak)) void uModel::updateNormal(cDraw* pdraw) {
 }
 
 bool uModel::isInterpolating() {
+    // Approximate from the ELF
     u32 v0_1 = mBlendNum;
     bool b2_0;
     if (v0_1 == 0) {
@@ -514,6 +519,7 @@ MtUI* uModel::Joint::createUI(MtProperty& prop) {
 }
 
 void uModel::Joint::setQuat(const MtQuaternion& quat) {
+    // Approximate from the ELF
     mQuat.x = quat.x;
     mQuat.y = quat.y;
     mQuat.z = quat.z;
@@ -562,6 +568,7 @@ __attribute__((weak)) u32 uModel::Joint::getType() const {
 static auto ddon_emit_0x01b63600 __attribute__((used)) = &uModel::Joint::setType;
 
 void uModel::Joint::setConstraint(uModel::Constraint* pc) {
+    // Approximate from the ELF
     mpConstraint = pc;
     uModel* t0 = mpModel;
     if (t0 != nullptr) {
@@ -597,6 +604,7 @@ inline uModel::Joint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uModel::Joint::MyDTI uModel::Joint::DTI("uModel::Joint", &::MtObject::DTI, 192ul, 0u, 0u);
 
 MtObject* uModel::Joint::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uModel::Joint;
 }
 
@@ -662,6 +670,7 @@ static auto ddon_emit_0x01b63820 __attribute__((used)) = &uModel::Motion::setFra
 static auto ddon_emit_0x01b63810 __attribute__((used)) = &uModel::Motion::getPrevFrame;
 
 bool uModel::Motion::isMotionEnd() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 10)) & 4) >> 2);
 }
 
@@ -697,6 +706,7 @@ u16 uModel::Motion::getKeyFrameWork(u32 idx) const {
 }
 
 u32 uModel::Motion::getKeyFrame(u32 idx) const {
+    // Approximate from the ELF
     if (idx < mKeyFrameNum) {
         return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mpKeyFrameData[idx]) + 4);
     } else {
@@ -705,6 +715,7 @@ u32 uModel::Motion::getKeyFrame(u32 idx) const {
 }
 
 u32 uModel::Motion::getPrevKeyFrame(u32 idx) const {
+    // Approximate from the ELF
     return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mpKeyFrameData[idx]) + 8);
 }
 

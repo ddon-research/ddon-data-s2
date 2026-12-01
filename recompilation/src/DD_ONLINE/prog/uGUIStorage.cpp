@@ -124,8 +124,26 @@ __attribute__((weak)) void uGUIStorage::adjustScale() {
 }
 
 __attribute__((weak)) u32 uGUIStorage::evCtrlCatch(cControl::Message* msg) {
-    DDON_STUB("uGUIStorage::evCtrlCatch")
-    return {};
+    uGUIItemBase01::evCtrlCatch(msg);
+    if (!isCatchMode()) {
+        nGUIItem::cItem* pItem = getSelectItem();
+        if (pItem == nullptr || !pItem->isEnableData()) {
+            uGUIItemBase01* pUnit = static_cast<uGUIItemBase01*>(mpShareUnit);
+            if (pUnit != nullptr && pUnit->isCheckMode()) {
+                pUnit->evCheckModeClear(nullptr);
+            }
+            return 0;
+        }
+        if (mpShareUnit != nullptr) {
+            // workaround
+            nGUIItem::cItem& tmpItem = reinterpret_cast<sGUIExt::stSendItemParam&>(
+                reinterpret_cast<u8*>(sGUI::getInstance())[0x368]).mTmpItem;
+            tmpItem.copy(*pItem);
+            setShareUnitStorageChange(pItem);
+        }
+    }
+    evCatch(nullptr, nullptr);
+    return 0;
 }
 
 u32 uGUIStorage::evCtrlDecide(cControl::Message* msg) {
@@ -161,6 +179,7 @@ bool uGUIStorage::isChangeRow() {
 }
 
 void uGUIStorage::loadItem() {
+    // Approximate from the ELF
     loadItemEx();
     if (!mIsResetTab) {
         return;
@@ -201,6 +220,7 @@ void uGUIStorage::updateInit() {
 }
 
 void uGUIStorage::updateDetail() {
+    // Approximate from the ELF
     if (mpDetail != nullptr) {
         if (isFocus()) {
             sItemManager::cItemBag::ITEM_CATEGORY t0 = getTab2Category();

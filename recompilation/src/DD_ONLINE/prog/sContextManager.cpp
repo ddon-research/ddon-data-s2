@@ -92,6 +92,7 @@ __attribute__((weak)) void sContextManager::reset() {
 }
 
 void sContextManager::removeAllContext() {
+    // Approximate from the ELF
     u32 i = 0;
     cContext* v1_5;
     for (;;) {
@@ -127,6 +128,7 @@ __attribute__((weak)) cContextInstance* sContextManager::requestCreateContextIns
 }
 
 cContextInstance* sContextManager::getContextInstFromUniqueId(u32 UniqueId) {
+    // Approximate from the ELF
     unsigned int i0_8 = 5;
     cContext* v1_3;
     const MtDTI* v2_0;
@@ -173,6 +175,7 @@ __attribute__((weak)) cContextInstance* sContextManager::createContextInstance(u
 }
 
 void sContextManager::onSyncContextInstance(u32 uniqueId) {
+    // Approximate from the ELF
     unsigned int i0_8 = 5;
     cContext* v1_3;
     const MtDTI* v2_0;
@@ -214,6 +217,7 @@ void sContextManager::onSyncContextInstance(u32 uniqueId) {
 }
 
 cContext* sContextManager::createContext(u32 id) {
+    // Approximate from the ELF
     const MtDTI* t0 = MtDTI::from(((id * 0x10000u) & 0xFF0000u) + 0x50000000u);
     MtObject* v2_2;
     if (t0 == nullptr) {
@@ -255,6 +259,7 @@ __attribute__((weak)) bool sContextManager::removeContext(cContext* pContext) {
 }
 
 cContextInstHm* sContextManager::searchContext(u32 unitUniqId) {
+    // Approximate from the ELF
     cContext* v2_8;
     if (mList[2].getTop() == nullptr) {
         v2_8 = nullptr;
@@ -291,6 +296,7 @@ cContextInstHm* sContextManager::getContextMyPlayer() {
 }
 
 cContextInstHm* sContextManager::getMyPawnPartyContextSequential(u32& cur, u32 pawnType) {
+    // Approximate from the ELF
     cContextInstHm* v5_8;
     if ((cur) > 7u) {
         v5_8 = nullptr;
@@ -361,6 +367,7 @@ __attribute__((weak)) void sContextManager::updateContextInstanceCore(sContextMa
 }
 
 bool sContextManager::isMemberContext(const cContextInstHm* pContext) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -440,6 +447,7 @@ __attribute__((weak)) cContextInstHm* sContextManager::entryContextPartyPlayer(s
 }
 
 __attribute__((weak)) void sContextManager::removeContextPartyPlayer(s32 memberIndex, bool bRemoveUI) {
+    // Approximate from the ELF
     if (memberIndex > -1) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -471,6 +479,7 @@ __attribute__((weak)) void sContextManager::removeContextPartyPlayer(s32 memberI
 }
 
 __attribute__((weak)) void sContextManager::removeAllContextPartyPlayer(bool bRemoveUI) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -493,6 +502,7 @@ __attribute__((weak)) void sContextManager::removeAllContextPartyPlayer(bool bRe
 }
 
 cContextInstHm* sContextManager::getContextPartyPlayer(u32 characterId, u32 pawnId) {
+    // Approximate from the ELF
     u32 i = 0;
     cContextInstHm* * p8 = &mpContextPartyPlayerList[0];
     do {
@@ -530,6 +540,7 @@ cContextInstHm* sContextManager::getContextPartyPlayerIndex(u32 index, bool vali
 }
 
 cContextInstHm* sContextManager::getContextPartyPlayerFromMemberIndex(s32 memberIndex) {
+    // Approximate from the ELF
     if (memberIndex != -1) {
         u32 i = 0;
         for (cContextInstHm* * p0_8 = &mpContextPartyPlayerList[0]; i <= 7u; i += 1u, p0_8 += 1) {
@@ -556,6 +567,7 @@ __attribute__((weak)) const cContextInstHm* sContextManager::getContextPartyLead
 }
 
 bool sContextManager::isPartyMember(u32 characterId, u32 pawnId) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -581,6 +593,7 @@ bool sContextManager::isPartyMember(u32 characterId, u32 pawnId) {
 }
 
 bool sContextManager::isPartyMember(const cContextInstHm* pContext) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -641,6 +654,7 @@ __attribute__((weak)) void sContextManager::initChargeInfoAllContext() {
 }
 
 cContextInstance* sContextManager::searchContextInstance(nGroup::ID_CONTEXT Type, u32 UniqueId) {
+    // Approximate from the ELF
     cContext* v1_0;
     if (static_cast<int>(Type) > 12) {
         v1_0 = nullptr;
@@ -668,6 +682,7 @@ cContextInstance* sContextManager::searchContextInstance(nGroup::ID_CONTEXT Type
 }
 
 cContextInstNpc* sContextManager::searchContextNpc(u32 UniqueId) {
+    // Approximate from the ELF
     cContext* v0_2 = mList[10].getTop();
     cContext* v1_0;
     for (;;) {
@@ -712,6 +727,7 @@ __attribute__((weak)) bool sContextManager::isDeadEnemy(u32 uniqueId) {
 }
 
 void sContextManager::getContextEnemytList(u32 stageNo, u32 groupNo, MtArray& list) {
+    // Approximate from the ELF
     s32 stageId = static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(static_cast<s32>(stageNo));
     cContext* v0_3;
     if (stageId > 0) {
@@ -805,6 +821,7 @@ __attribute__((weak)) bool sContextManager::removeContextEnemytList(u32 stageNo,
 }
 
 cContextInstance* sContextManager::getContextEnemyAlive(nLayout::stLayoutID layoutID, u32 setNo) {
+    // Approximate from the ELF
     s32 stageId = static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(static_cast<s32>(layoutID.mLayoutID & 1023u));
     cContext* v0_3;
     if (stageId > 0) {

@@ -562,6 +562,22 @@ inline void* uGUIClanStatusBase::cScrollListInfoMember::operator new(size_t sz, 
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIClanStatus::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanStatus::DTI);
+}
+
+inline void* uGUIClanStatus::operator new(size_t sz, u32 align) {
+    return uGUIClanStatus::getAllocator()->memAlloc(sz, align, uGUIClanStatus::DTI.getID());
+}
+
+inline MtAllocator* uGUIClanStatusBase::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanStatusBase::DTI);
+}
+
+inline void* uGUIClanStatusBase::operator new(size_t sz, u32 align) {
+    return uGUIClanStatusBase::getAllocator()->memAlloc(sz, align, uGUIClanStatusBase::DTI.getID());
+}
+
 inline void uGUIClanStatus::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIClanStatus::DTI)->memFree(p_addr);
 }

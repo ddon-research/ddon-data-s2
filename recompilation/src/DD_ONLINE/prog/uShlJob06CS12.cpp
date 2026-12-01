@@ -55,9 +55,11 @@ void cShlParamJob06CS12::createProperty(MtPropertyList& s) {
 }
 
 cShlParamJob06CS12::~cShlParamJob06CS12() {
+    // Approximate from the ELF
 }
 
 void cShlParamJob06CS12::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     const cShlParamJob06CS12* pParam = static_cast<const cShlParamJob06CS12*>(pParamBase);
     finishTimingFrame = pParam->finishTimingFrame;
@@ -89,6 +91,7 @@ uShlJob06CS12::~uShlJob06CS12() {
 }
 
 void uShlJob06CS12::setup() {
+    // Approximate from the ELF
     const cShlParamBase* j0;
     this->uShlBase::setup();
     const cShlParamBase* t0 = getShlParamBase();

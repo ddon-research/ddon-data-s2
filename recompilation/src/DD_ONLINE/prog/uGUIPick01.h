@@ -306,6 +306,14 @@ inline void* uGUIPick01::cGUIItem::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIPick01::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPick01::DTI);
+}
+
+inline void* uGUIPick01::operator new(size_t sz, u32 align) {
+    return uGUIPick01::getAllocator()->memAlloc(sz, align, uGUIPick01::DTI.getID());
+}
+
 inline void uGUIPick01::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPick01::DTI)->memFree(p_addr);
 }

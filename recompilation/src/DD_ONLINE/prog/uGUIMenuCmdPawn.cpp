@@ -169,7 +169,6 @@ __attribute__((weak)) void uGUIMenuCmdPawn::updateScrollListHide(uGUIBase::cScro
 }
 
 __attribute__((weak)) MtObject* uGUIMenuCmdPawn::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMenuCmdPawn::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIMenuCmdPawn;
 }
 

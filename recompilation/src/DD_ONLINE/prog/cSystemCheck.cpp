@@ -32,6 +32,7 @@ __attribute__((weak)) bool cSystemCheck::createSystemWindow(u32 msgNo) {
 }
 
 bool cSystemCheck::checkFreeSpace() {
+    // Approximate from the ELF
     switch (mRno2) {
         case 0:
         {
@@ -105,8 +106,18 @@ bool cSystemCheck::checkFreeSpace() {
 }
 
 __attribute__((weak)) void cSystemCheck::setValueParam(uGUISystemMsg* pMsg, s32 Val) {
-    DDON_STUB("cSystemCheck::setValueParam")
-    /* stub */
+    if (pMsg == nullptr || Val <= 0) {
+        return;
+    }
+    
+    MtString tmpStr;
+    if (Val < 1024) {
+        tmpStr.format("%dKB", Val);
+    } else {
+        tmpStr.format("%dMB", (Val + 1023) / 1024);
+    }
+    
+    pMsg->setMsgAnalyzeWorkText(0u, tmpStr.ptr(), -1);
 }
 
 cSystemCheck::cSystemCheck() {
@@ -144,6 +155,7 @@ cSystemCheck::~cSystemCheck() {
 }
 
 void cSystemCheck::loadResource() {
+    // Approximate from the ELF
     if (mpSystemRes == nullptr) {
         sArchiveManager* t0 = sArchiveManager::getInstance();
         ARC_TAGID t1 = rArchiveListArray::convTagId("systemFlow");

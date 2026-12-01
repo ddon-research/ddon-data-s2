@@ -58,11 +58,13 @@ template cGUIDogmaOrbRes* rTbl2<cGUIDogmaOrbRes>::getData(unsigned int);
 
 template bool rTbl2<cGUIDogmaOrbRes>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cGUIDogmaOrbRes>::loadCore(MtDataReader&);
 
 template const cGUIDogmaOrbRes* rTbl2<cGUIDogmaOrbRes>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cGUIDogmaOrbRes>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cGUIDogmaOrbRes>::~rTbl2();
 

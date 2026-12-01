@@ -144,6 +144,7 @@ __attribute__((weak)) void uGUIArisenCard::setup() {
 }
 
 void uGUIArisenCard::kill() {
+    // Approximate from the ELF
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
@@ -315,6 +316,7 @@ __attribute__((weak)) void uGUIArisenCard::updateWait() {
 }
 
 void uGUIArisenCard::updateMatching() {
+    // Approximate from the ELF
     nMenu::MENU_RET t0 = sMenu::getInstance()->mMatchingProfile.moveMatchingProfile();
     if (t0 != nMenu::MENU_RET_SUCCESS) {
         if (t0 != nMenu::MENU_RET_CANCEL) {
@@ -406,6 +408,7 @@ u32 uGUIArisenCard::evCtrlStartSubMenu(cControl::Message* pMsg) {
 }
 
 u32 uGUIArisenCard::evCtrlSKABMoveLR(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (pMsg->reason == nGUIExt::TRG_LEFT) {
             s32 t0 = mSKABControls.getOldPos(0u);
@@ -473,6 +476,7 @@ __attribute__((weak)) void uGUIArisenCard::initMockup() {
 }
 
 void uGUIArisenCard::initItemDetail() {
+    // Approximate from the ELF
     cGUIInstance* t0 = getInstance(264u, false);
     mpItemDetailNull = static_cast<cGUIInstNull*>(t0);
     uGUIPopDetail01* t2 = mpItemDetail;
@@ -605,6 +609,7 @@ __attribute__((weak)) void uGUIArisenCard::setElementIcon(cGUIInstAnimation* pIc
 }
 
 void uGUIArisenCard::setupCustomSkillIcon(u32 Index, cGUIInstance* pInst) {
+    // Approximate from the ELF
     if (Index <= 9u) {
         if (Index != 0) {
             if (pInst != nullptr) {
@@ -825,6 +830,7 @@ __attribute__((weak)) void uGUIArisenCard::updateCustomSkillIcon(u32 Index, uGUI
 }
 
 void uGUIArisenCard::setupAbilityIcon(uGUIArisenCard::cScrollDispAbilityList& List, cGUIInstNull* pInst, f32 PosX, bool IsOrg) {
+    // Approximate from the ELF
     List.mpInstPointerTarget = static_cast<cGUIInstance*>(pInst);
     if (pInst != nullptr) {
         pInst->setPositionX(PosX);
@@ -878,6 +884,7 @@ void uGUIArisenCard::setupAbilityIcon(uGUIArisenCard::cScrollDispAbilityList& Li
 }
 
 void uGUIArisenCard::updateSkillDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    // Approximate from the ELF
     if (pDispItem == nullptr) {
         return;
     }
@@ -978,13 +985,81 @@ __attribute__((weak)) u32 uGUIArisenCard::startEditPawnProfile(MtObject* pDummy,
 }
 
 __attribute__((weak)) u32 uGUIArisenCard::startEditBG(MtObject* pDummy, MtObject* pUnit) {
-    DDON_STUB("uGUIArisenCard::startEditBG")
-    return {};
+    if (mpCardPop != nullptr) {
+        mpCardPop->mEndType = ENDTYPE_KILL;
+        mpCardPop->end();
+    }
+    mpCardPop = nullptr;
+    mpCardPop = new (16u) uGUIArisenCardPop();
+    if (mpCardPop != nullptr) {
+        mpCardPop->setMode(uGUIArisenCardPop::MODE_IMAGE);
+        uGUIArisenCardPop* t9 = mpCardPop;
+        t9->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        t9->mPointerPrioRange = 1;
+        MtVector4 pos(getInstancePositionRoot(mpItemDetailNull, nullptr));
+        uGUIArisenCardPop* t1 = mpCardPop;
+        f32 t2 = pos.x;
+        f32 t3 = pos.y;
+        f32 t4 = pos.z;
+        t1->mPos.x = t2;
+        t1->mPos.y = t3;
+        t1->mPos.z = t4;
+        t1->mPos.pad_ = 0.0f;
+        t1->setArisenCard(this);
+        sUnit* t5 = sUnit::getInstance();
+        u32 t6 = t5->getNextMoveLineId(getMoveLine());
+        uGUIArisenCardPop* t7 = mpCardPop;
+        u64 t8 = getUnitGroup();
+        t5->addBottom(static_cast<MOVE_LINE>(t6), t7, t8);
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 uGUIArisenCard::startEditPose(MtObject* pDummy, MtObject* pUnit) {
-    DDON_STUB("uGUIArisenCard::startEditPose")
-    return {};
+    if (mpMockup == nullptr) {
+        return 0;
+    }
+    if (mpCardPop != nullptr) {
+        mpCardPop->mEndType = ENDTYPE_KILL;
+        mpCardPop->end();
+    }
+    mpCardPop = nullptr;
+    mpCardPop = new (16u) uGUIArisenCardPop();
+    if (mpCardPop != nullptr) {
+        mpCardPop->setMode(uGUIArisenCardPop::MODE_EMOTION);
+        uGUIArisenCardPop* t1 = mpCardPop;
+        u32 t2 = mEditData.m_usMotionID;
+        u32 t3 = mEditData.m_unMotionFrameNo;
+        bool t4 = mIsMan;
+        // workaround
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t1) + 0x2df8) = t2;
+        // workaround
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t1) + 0x2e00) = t2;
+        // workaround
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t1) + 0x2dfc) = t3;
+        // workaround
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t1) + 0x2e04) = t3;
+        // workaround
+        *reinterpret_cast<bool*>(reinterpret_cast<u8*>(t1) + 0x90d) = t4;
+        t1->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        t1->mPointerPrioRange = 1;
+        MtVector4 pos(getInstancePositionRoot(mpItemDetailNull, nullptr));
+        t1 = mpCardPop;
+        f32 t5 = pos.x;
+        f32 t6 = pos.y;
+        f32 t7 = pos.z;
+        t1->mPos.x = t5;
+        t1->mPos.y = t6;
+        t1->mPos.z = t7;
+        t1->mPos.pad_ = 0.0f;
+        t1->setArisenCard(this);
+        sUnit* t8 = sUnit::getInstance();
+        u32 t9 = t8->getNextMoveLineId(getMoveLine());
+        uGUIArisenCardPop* t10 = mpCardPop;
+        u64 t11 = getUnitGroup();
+        t8->addBottom(static_cast<MOVE_LINE>(t9), t10, t11);
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 uGUIArisenCard::startEditTitle(MtObject* pDummy, MtObject* pUnit) {
@@ -1054,6 +1129,7 @@ __attribute__((weak)) void uGUIArisenCard::updateBGDisp(u16 BgNo, bool IsSave, b
 }
 
 void uGUIArisenCard::updateAchievementDisp(u32 Uid, u32 Index, bool IsSave, bool IsInit) {
+    // Approximate from the ELF
     if (!mIsPlayer) {
         return;
     }
@@ -1162,6 +1238,7 @@ void uGUIArisenCard::mgrMockup() {
 }
 
 void uGUIArisenCard::startSubMenu() {
+    // Approximate from the ELF
     f32 j0;
     f32 j1;
     if (mpSubMenu != nullptr) {

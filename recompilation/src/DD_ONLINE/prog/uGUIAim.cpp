@@ -125,6 +125,7 @@ void uGUIAim::onMagicBowShot() {
 }
 
 u32 uGUIAim::setTargetMarker(nGUIAim::TARGET_MARKER_TYPE targetMarkerType, nDDOModel::LOCKON_TARGET_TYPE lockOnTargetType, const MtVector3& targetPos) {
+    // Approximate from the ELF
     for (unsigned int i0_0 = 0; i0_0 <= 15u; i0_0 = i0_0 + 1u) {
         if (mTargetMarkers.elems[i0_0].mpINST_current != nullptr) {
             if (mTargetMarkers.elems[i0_0].mState == uGUIAim::cTargetMarker::STATE_NUM) {
@@ -173,6 +174,7 @@ __attribute__((weak)) bool uGUIAim::fixCameraRelatedScreenPos() {
 }
 
 void uGUIAim::adjustScale() {
+    // Approximate from the ELF
     f32 fScaleRate = getScaleForDefaultResolution(1.0f);
     switch (static_cast<unsigned int>(mMode - 2)) {
         case 0:
@@ -306,11 +308,11 @@ inline uGUIAim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 uGUIAim::MyDTI uGUIAim::DTI("uGUIAim", &::uGUIBase::DTI, 3456ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIAim::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAim::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIAim;
 }
 
 void uGUIAim::cTargetMarker::setup(uGUIBase* guiBase, cGUIInstAnimation* pINST_maker, cGUIInstAnimation* pINST_seaker_maker, cGUIInstAnimation* pINST_earcher_maker) {
+    // Approximate from the ELF
     if (guiBase != nullptr) {
         if (pINST_maker != nullptr) {
             cGUIInstance* t0 = guiBase->ManageDuplicate(static_cast<cGUIInstance*>(pINST_maker), pINST_maker->getParent());

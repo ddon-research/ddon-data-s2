@@ -56,11 +56,13 @@ template cEnemyBloodStain* rTbl2<cEnemyBloodStain>::getData(unsigned int);
 
 template bool rTbl2<cEnemyBloodStain>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEnemyBloodStain>::loadCore(MtDataReader&);
 
 template const cEnemyBloodStain* rTbl2<cEnemyBloodStain>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEnemyBloodStain>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEnemyBloodStain>::~rTbl2();
 

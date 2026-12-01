@@ -41,8 +41,10 @@ void sGuideBase::removeUser(s32 user_index, s32 user_id) {
 }
 
 __attribute__((weak)) void sGuideBase::onSystemService(const char* pparam, const u32 size, const u8* parg, nPlatformUtil::nSystemService::CALL_TYPE::TYPE call_type) {
-    DDON_STUB("sGuideBase::onSystemService")
-    /* stub */
+    const SceNpSessionInvitationEventParam* p = reinterpret_cast<const SceNpSessionInvitationEventParam*>(pparam);
+    MtNetCore::onGuideInviteAccepted(0, const_cast<SceNpSessionInvitationEventParam*>(p));
+    // workaround
+    this->onInviteAccepted(*reinterpret_cast<const s32*>(pparam + 0x8c));
 }
 
 __attribute__((weak)) void sGuideBase::initUser() {

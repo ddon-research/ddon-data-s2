@@ -155,6 +155,7 @@ void cpErosionEnemy::before() {
 }
 
 void cpErosionEnemy::update() {
+    // Approximate from the ELF
     this->cpErosionEnemyBase::update();
     if (!mErosionRegionArray.elems[0].isInvalid()) {
         mErosionRegionArray.elems[0].updateErosionRegion();
@@ -304,6 +305,7 @@ f32 cpErosionEnemy::getErosionCancelTime() const {
 }
 
 __attribute__((weak)) void cpErosionEnemy::updateErosionRegenerateTimer() {
+    // Approximate from the ELF
     if (mpEnemy->getThinkMode() != 1) {
         return;
     }
@@ -475,6 +477,7 @@ void cpErosionSuperEnemy::requestTentacleNoticeSe(s32 joint) {
 }
 
 bool cpErosionSuperEnemy::isAllTentacleOff() {
+    // Approximate from the ELF
     unsigned int i0_1 = 0;
     bool b1_0;
     for (;;) {
@@ -493,6 +496,7 @@ bool cpErosionSuperEnemy::isAllTentacleOff() {
 }
 
 void cpErosionSuperEnemy::updateTentacle() {
+    // Approximate from the ELF
     switch (mTentacleState - 1u) {
         case 0:
         {
@@ -708,6 +712,7 @@ __attribute__((weak)) void cpErosionSuperEnemy::setupCameraEffect() {
 }
 
 void cpErosionSuperEnemy::updateCameraEffect() {
+    // Approximate from the ELF
     if (static_cast<int>(getErosionCurrentLevel()) > 3) {
         if (!mEfcCameraSeted) {
             setupCameraEffect();

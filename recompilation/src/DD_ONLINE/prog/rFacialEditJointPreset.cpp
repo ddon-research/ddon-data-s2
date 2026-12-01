@@ -32,6 +32,7 @@ inline cFacialEditJointPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 cFacialEditJointPreset::MyDTI cFacialEditJointPreset::DTI("cFacialEditJointPreset", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cFacialEditJointPreset::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFacialEditJointPreset;
 }
 
@@ -73,5 +74,6 @@ template const cFacialEditJointPreset* rTbl2<cFacialEditJointPreset>::getData(un
 
 template unsigned int rTbl2<cFacialEditJointPreset>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cFacialEditJointPreset>::~rTbl2();
 

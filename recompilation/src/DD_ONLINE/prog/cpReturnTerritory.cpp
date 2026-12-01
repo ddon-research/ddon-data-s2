@@ -24,6 +24,7 @@ void* cpReturnTerritory::operator new(size_t sz, u32 align) {
 }
 
 cpReturnTerritory::cpReturnTerritory() {
+    // Approximate from the ELF
     mpModel = nullptr;
     mIsIntoReturn = false;
     mReturnTerritoryLimitTime = 1200.0f;
@@ -77,6 +78,7 @@ void cpReturnTerritory::applyWorldOffset(const MtVector3& offset, const MtVector
 }
 
 void cpReturnTerritory::setHomePoint() {
+    // Approximate from the ELF
     uDDOModel* t0 = mpModel;
     uControl* pCtrl = t0->getCtrl();
     if (pCtrl != nullptr) {
@@ -124,6 +126,7 @@ inline cpReturnTerritory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cpReturnTerritory::MyDTI cpReturnTerritory::DTI("cpReturnTerritory", &::cpComponent::DTI, 144ul, 0u, 0u);
 
 MtObject* cpReturnTerritory::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpReturnTerritory;
 }
 

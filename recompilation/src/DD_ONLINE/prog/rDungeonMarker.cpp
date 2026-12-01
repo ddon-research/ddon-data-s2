@@ -22,6 +22,7 @@ const MtDTI& rDungeonMarker::getDTI() const {
 }
 
 u32 rDungeonMarker::getWarpPosNum(s32 groupNo, u32 targetStageNo, s32 targetGroupNo) const {
+    // Approximate from the ELF
     if (mWarpInfoList.mLength != 0) {
         u32 i = 0;
         do {
@@ -39,6 +40,7 @@ u32 rDungeonMarker::getWarpPosNum(s32 groupNo, u32 targetStageNo, s32 targetGrou
 }
 
 const MtVector3& rDungeonMarker::getWarpPos(s32 groupNo, u32 targetStageNo, s32 targetGroupNo, u32 index) const {
+    // Approximate from the ELF
     const u32 num = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 120);
     const MtVector3* v3_0;
     if (num == 0) {
@@ -74,6 +76,7 @@ MT_CTSTR rDungeonMarker::getExt() const {
 }
 
 __attribute__((noinline)) rDungeonMarker::~rDungeonMarker() {
+    // Approximate from the ELF
     if (mWarpInfoList.mLength != 0) {
         u32 v0_0 = mWarpInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -179,6 +182,7 @@ const MtDTI& rDungeonMarker::cWarpInfo::getDTI() const {
 }
 
 rDungeonMarker::cWarpInfo::~cWarpInfo() {
+    // Approximate from the ELF
     if (mPosIndex.mLength != 0) {
         u32 v0_0 = mPosIndex.mLength;
         unsigned int i0_3 = 0;
@@ -253,6 +257,7 @@ inline rDungeonMarker::cPosition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 rDungeonMarker::cPosition::MyDTI rDungeonMarker::cPosition::DTI("rDungeonMarker::cPosition", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* rDungeonMarker::cPosition::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rDungeonMarker::cPosition;
 }
 

@@ -86,6 +86,7 @@ __attribute__((weak)) void MtMatrix::setPerspectiveFovRH(f32 near_plane, f32 far
 }
 
 void MtMatrix::setPerspectiveFovLH(f32 near_plane, f32 far_plane, f32 fov, f32 aspect) {
+    // Approximate from the ELF
     float t0 = tanf(0.5f * fov);
     m[0].x = MtMatrix::Identity.m[0].x;
     m[0].y = MtMatrix::Identity.m[0].y;

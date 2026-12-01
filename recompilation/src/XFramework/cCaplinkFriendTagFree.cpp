@@ -52,6 +52,7 @@ inline nCaplink::FriendTagFreeReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 nCaplink::FriendTagFreeReqCtx::MyDTI nCaplink::FriendTagFreeReqCtx::DTI("FriendTagFreeReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::FriendTagFreeReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendTagFreeReqCtx;
 }
 

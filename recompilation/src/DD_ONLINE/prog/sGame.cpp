@@ -180,6 +180,7 @@ __attribute__((weak)) void cChargeEffectUID::setUIDNum(u32 num) {
 }
 
 void cChargeEffectUID::resetChargeCount() {
+    // Approximate from the ELF
     for (unsigned int i0_0 = 0;;) {
         if (mpRefChargeEffectUID != nullptr) {
             if (i0_0 >= mNum) {
@@ -516,6 +517,7 @@ bool sGame::isMySelfCharacterId(u32 characterId) {
 }
 
 bool sGame::isPawn(s32 memberIndex) {
+    // Approximate from the ELF
     u32 v0_0;
     MtObject* * v0_1;
     int i0_2;
@@ -585,6 +587,7 @@ __attribute__((weak)) void sGame::onEnteredLand(u32 StageNo) {
 }
 
 bool sGame::isEnteredLand(u32 LandId) {
+    // Approximate from the ELF
     if (mpLandInfo != nullptr) {
         if (mpLandInfo->mLandInfo.mLength < LandId) {
             return false;
@@ -619,6 +622,7 @@ void sGame::sendContextFreeMarker() {
 }
 
 void sGame::resetChargeFlagAll() {
+    // Approximate from the ELF
     if (mChargeCourseParam.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             setChargeCourse(static_cast<chargeCourseParam*>(mChargeCourseParam.getBuffer()[static_cast<int>(i0_3)])->mCourseId, false, 0ul, false, false, 0u);
@@ -644,6 +648,7 @@ void sGame::resetChargeFlagAll() {
 }
 
 void sGame::clearChargeCourse() {
+    // Approximate from the ELF
     if (mPacketGPCourseInfo.m_CourseInfo.mLength != 0) {
         u32 v0_0 = mPacketGPCourseInfo.m_CourseInfo.mLength;
         unsigned int i0_3 = 0;
@@ -707,6 +712,7 @@ __attribute__((weak)) void sGame::setChargeCourse(u32 courseId, bool flag, u64 e
 }
 
 sGame::chargeCourseParam* sGame::getChargeCourse(u32 courseId) {
+    // Approximate from the ELF
     if (mChargeCourseParam.mLength != 0) {
         u32 i = 0;
         do {
@@ -720,6 +726,7 @@ sGame::chargeCourseParam* sGame::getChargeCourse(u32 courseId) {
 }
 
 sGame::chargeCourseParam* sGame::getChargeCourseIndex(u32 index) {
+    // Approximate from the ELF
     if (index < mChargeCourseParam.mLength) {
         return static_cast<chargeCourseParam*>(mChargeCourseParam.getBuffer()[static_cast<int>(index)]);
     } else {
@@ -728,6 +735,7 @@ sGame::chargeCourseParam* sGame::getChargeCourseIndex(u32 index) {
 }
 
 u64 sGame::getChargeCourseEndTime(u32 courseId) {
+    // Approximate from the ELF
     if (mChargeCourseParam.mLength != 0) {
         unsigned int i1 = 0;
         do {
@@ -745,6 +753,7 @@ u64 sGame::getChargeCourseEndTime(u32 courseId) {
 }
 
 bool sGame::isChargeCourseEnable(u32 courseId) {
+    // Approximate from the ELF
     if (mChargeCourseParam.mLength != 0) {
         unsigned int i0 = 0;
         do {
@@ -762,6 +771,7 @@ bool sGame::isChargeCourseEnable(u32 courseId) {
 }
 
 bool sGame::isChargeCourseEnableIndex(u32 index) {
+    // Approximate from the ELF
     if (index < mChargeCourseParam.mLength) {
         if (mChargeCourseParam.getBuffer()[static_cast<int>(index)] != nullptr) {
             return static_cast<chargeCourseParam*>(mChargeCourseParam.getBuffer()[static_cast<int>(index)])->mIsEnable;
@@ -771,6 +781,7 @@ bool sGame::isChargeCourseEnableIndex(u32 index) {
 }
 
 void sGame::setChargeCourseEndRserve() {
+    // Approximate from the ELF
     u32 v0_0 = getChargeCourseNum();
     if (v0_0 != 0) {
         MtObject* * v0_1 = mChargeCourseParam.getBuffer();
@@ -790,6 +801,7 @@ void sGame::setChargeCourseEndRserve() {
 }
 
 void sGame::setChargeCourseEnd() {
+    // Approximate from the ELF
     if (getChargeCourseNum() != 0) {
         u32 v0_0 = getChargeCourseNum();
         unsigned int i0_3 = 0;
@@ -861,6 +873,7 @@ __attribute__((weak)) u32 sGame::getChargeEffectParam0(nGpCourse::E_GP_COURSE_EF
 }
 
 const CGPCourseInfo* sGame::getChargeInfo(u32 CourseId) {
+    // Approximate from the ELF
     if (mPacketGPCourseInfo.m_CourseInfo.mLength != 0) {
         u32 idx = 0;
         do {
@@ -874,6 +887,7 @@ const CGPCourseInfo* sGame::getChargeInfo(u32 CourseId) {
 }
 
 void sGame::setChargeEffectFlagContext(u32 charId, u32 chargeUID, bool flag) {
+    // Approximate from the ELF
     cContextInstHm* v1_10;
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId == charId) {
         v1_10 = sContextManager::getInstance()->getContextMyPlayer();
@@ -938,11 +952,13 @@ u32 sGame::getGameTime() const {
 }
 
 u32 sGame::getGameHour() const {
+    // Approximate from the ELF
     u32 t0 = mGameTime.getGameTimeMSec();
     return static_cast<u32>((static_cast<unsigned long>(static_cast<unsigned int>((((((static_cast<unsigned long>(t0) * 0x10624DD3) >> 38) * 0xC22E4507ul) >> 48) * 0x1517FFFFEAE80ul) + ((static_cast<unsigned long>(t0) * 0x10624DD3) >> 38))) * 0x91A2B3C5ul) >> 43);
 }
 
 u32 sGame::getGameMinute() const {
+    // Approximate from the ELF
     u32 t0 = mGameTime.getGameTimeMSec();
     return static_cast<u32>((static_cast<unsigned long>(static_cast<unsigned int>(((((((static_cast<unsigned long>(t0) * 0x10624DD3) >> 38) * 0xC22E4507ul) >> 48) * 0xFFFEAE80ul) + ((static_cast<unsigned long>(t0) * 0x10624DD3) >> 38)) + (((static_cast<unsigned long>(static_cast<unsigned int>((((((static_cast<unsigned long>(t0) * 0x10624DD3) >> 38) * 0xC22E4507ul) >> 48) * 0x1517FFFFEAE80ul) + ((static_cast<unsigned long>(t0) * 0x10624DD3) >> 38))) * 0x91A2B3C5ul) >> 43) * 0xE0FFFFFF1F0ul))) * 0x88888889ul) >> 37);
 }
@@ -962,8 +978,13 @@ __attribute__((weak)) void sGame::reqMoonAge(s32 age) {
 }
 
 __attribute__((weak)) void sGame::fadeOut(f32 frame, u32 type) {
-    DDON_STUB("sGame::fadeOut")
-    /* stub */
+    if (mpFade) {
+        mpFade->kill();
+        mpFade = nullptr;
+    }
+    u32 fade_type = (type == 1) ? uFade::TYPE_WHITE_OUT : uFade::TYPE_FADE_OUT;
+    mpFade = new (16u) uFade(fade_type, frame);
+    sUnit::getInstance()->addBottom(LINE_24, mpFade, u64(0));
 }
 
 __attribute__((weak)) void sGame::fadeIn(f32 frame, u32 type) {
@@ -981,6 +1002,7 @@ bool sGame::isFadeEnd() {
 }
 
 bool sGame::isFadeOut() {
+    // Approximate from the ELF
     if (mpFade != nullptr) {
         if (mpFade->isEnd() && mpFade->isFadeOut()) {
             return true;
@@ -998,6 +1020,7 @@ void sGame::eraseFade() {
 }
 
 bool sGame::isFadeBlack() {
+    // Approximate from the ELF
     if (mpFade != nullptr) {
         if (mpFade->isEnd() && mpFade->isFadeOut()) {
             return true;
@@ -1052,6 +1075,7 @@ void sGame::lostPawn(uDDOModel* pLostPawn) {
 }
 
 __attribute__((weak)) void sGame::lostPawn(cContextInstance* pLostPawn) {
+    // Approximate from the ELF
     u8 t0 = cContextInterface::getPawnType(pLostPawn);
     cNetGameServer* t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     u32 t2 = cContextInterface::getPawnId(pLostPawn);
@@ -1114,6 +1138,7 @@ __attribute__((weak)) void sGame::lostPawn(cContextInstance* pLostPawn) {
 }
 
 void sGame::reqPawnTalkLost(uDDOModel* pLostPawn) {
+    // Approximate from the ELF
     if (pLostPawn == nullptr) {
         return;
     }
@@ -1167,6 +1192,7 @@ void sGame::setPartnerPawnPersonality(u32 personality) {
 }
 
 void sGame::createHumanParam() {
+    // Approximate from the ELF
     if (mpBaseParam == nullptr) {
         sArchiveManager* t0 = sArchiveManager::getInstance();
         ARC_TAGID t1 = rArchiveListArray::convTagId("base");
@@ -1223,6 +1249,7 @@ void sGame::createHumanParam() {
 }
 
 void sGame::deleteHumanParam() {
+    // Approximate from the ELF
     if (mpBaseParam != nullptr) {
         mpBaseParam->release();
         mpBaseParam = nullptr;
@@ -1291,6 +1318,7 @@ rWeaponResTable* sGame::getWepResTable() {
 }
 
 void sGame::createWepArcParam() {
+    // Approximate from the ELF
     sArchiveManager* t0 = sArchiveManager::getInstance();
     ARC_TAGID t1 = rArchiveListArray::convTagId("wep_res_table");
     cResource* t2 = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_PARAM"), 1u, false);
@@ -1341,6 +1369,7 @@ __attribute__((weak)) void sGame::createWepResIndex() {
 }
 
 cWeaponResTable* sGame::getWepResData(u32 tagId, u32 sex) {
+    // Approximate from the ELF
     if (mpWepResIndexTbl != nullptr) {
         if (mpWepResTable != nullptr) {
             u32 t0 = mpWepResIndexTbl[tagId * 3u];
@@ -1367,6 +1396,7 @@ cWeaponResTable* sGame::getWepResData(u32 tagId, u32 sex) {
 }
 
 cWeaponResTable* sGame::getWepResData(rWeaponResTable* pWepResTable, u32 tagId, u32 sex) {
+    // Approximate from the ELF
     if (pWepResTable != nullptr) {
         if (tagId != 0) {
             sGame* t0 = sGame::getInstance();
@@ -1449,6 +1479,7 @@ __attribute__((weak)) u32 sGame::getArea(s32 stageNo, MtVector3* pPos) {
 }
 
 u32 sGame::getAreaIdFromIdx(u32 index) {
+    // Approximate from the ELF
     if (mpAreaInfo != nullptr) {
         if (index < mpAreaInfo->mAreaInfo.mLength) {
             return static_cast<rAreaInfo::cAreaInfo*>(mpAreaInfo->mAreaInfo.getBuffer()[static_cast<int>(index)])->mAreaId;
@@ -1458,6 +1489,7 @@ u32 sGame::getAreaIdFromIdx(u32 index) {
 }
 
 u32 sGame::getAreaIndexFromId(u32 AreaId) {
+    // Approximate from the ELF
     u32 v2_0;
     if (mpAreaInfo == nullptr) {
         v2_0 = 0;
@@ -1514,6 +1546,7 @@ __attribute__((weak)) u32 sGame::getEnableAreaNumInLand(u32 landId) {
 }
 
 u32 sGame::getLandIdFromIdx(u32 index) {
+    // Approximate from the ELF
     if (mpLandInfo != nullptr) {
         if (index < mpLandInfo->mLandInfo.mLength) {
             return static_cast<rLandInfo::cLandInfo*>(mpLandInfo->mLandInfo.getBuffer()[static_cast<int>(index)])->mLandId;
@@ -1528,6 +1561,7 @@ __attribute__((weak)) u32 sGame::getLandIdFromStage(s32 stageNo) {
 }
 
 void sGame::loadCommonData() {
+    // Approximate from the ELF
     cTalkMsgData* t0 = mpCommonMsgData;
     if (t0 != nullptr) {
         delete t0;
@@ -1613,6 +1647,7 @@ void sGame::releaseCommonData() {
 }
 
 cStageToSpot* sGame::getStageToSpot(u32 stageNo) {
+    // Approximate from the ELF
     cStageToSpot* v2_0;
     if (mpStageToSpot == nullptr) {
         v2_0 = nullptr;
@@ -1641,6 +1676,7 @@ cStageToSpot* sGame::getStageToSpot(u32 stageNo) {
 }
 
 void sGame::setOpeningMovieLook(bool isLook, bool isSave) {
+    // Approximate from the ELF
     mIsOpeningMovieLook = isLook;
     if (isLook) {
         if (isSave) {
@@ -1718,6 +1754,7 @@ __attribute__((weak)) bool sGame::keepArc(rArchive* arc_ptr) {
 }
 
 bool sGame::releaseKeepArc(rArchive* arc_ptr) {
+    // Approximate from the ELF
     if (arc_ptr == nullptr) {
         return false;
     }
@@ -1779,6 +1816,7 @@ __attribute__((weak)) void sGame::keepArcGUI() {
 }
 
 void sGame::releaseKeepGUI() {
+    // Approximate from the ELF
     for (u32 i = 0; i != 16; i = i + 1u) {
         if (mKeepGUI[i] != nullptr) {
             mKeepGUI[i]->cResource::release();
@@ -1793,6 +1831,7 @@ __attribute__((weak)) void sGame::keepArcTex() {
 }
 
 void sGame::releaseKeepTex() {
+    // Approximate from the ELF
     for (u32 i = 0; i != 32; i = i + 1u) {
         if (mKeepTex[i] != nullptr) {
             mKeepTex[i]->cResource::release();
@@ -1807,6 +1846,7 @@ __attribute__((weak)) void sGame::keepArcOm() {
 }
 
 void sGame::releaseKeepOm() {
+    // Approximate from the ELF
     if (mKeepOm.mLength == 0) {
         if (mKeepOm.mpArray != nullptr) {
             MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mKeepOm.mpArray));

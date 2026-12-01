@@ -27,6 +27,7 @@ void nPhysics::Callback::initialize(MtAllocator* allocator) {
 }
 
 void nPhysics::Callback::add(MtObject* object, MT_MFUNC function) {
+    // Approximate from the ELF
     if (Size != 0) {
         if (Size == Num) {
             nPhysics::Callback::INFO* work = static_cast<nPhysics::Callback::INFO*>(Allocator->memAlloc(static_cast<size_t>(Size) * 48, 16u));

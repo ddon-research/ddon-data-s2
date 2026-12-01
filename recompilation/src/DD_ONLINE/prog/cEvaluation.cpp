@@ -65,6 +65,7 @@ __attribute__((weak)) void cEvaluationName::cEvaluation::deleteCategory(uDDOMode
 }
 
 void cEvaluationName::cEvaluation::deleteCategory(u32 category) {
+    // Approximate from the ELF
     if (category > 17u) {
         return;
     } else {
@@ -165,6 +166,7 @@ __attribute__((weak)) bool cEvaluationName::cEvaluation::addEvaluationLimitHeigh
 }
 
 void cEvaluationName::cEvaluation::updatePtr() {
+    // Approximate from the ELF
     if (mpMyObj != nullptr) {
         if (!mpMyObj->isEnable()) {
             mpMyObj = nullptr;
@@ -228,6 +230,7 @@ __attribute__((weak)) void cEvaluationName::cEvaluation::calcAllEvaValue() {
 }
 
 void cEvaluationName::cEvaluation::perNeverEvaValue(MtObject* pSrcObject, f32 perData) {
+    // Approximate from the ELF
     if (::scePthreadMutexLock(&mCS.mCSection) == 0) {
         for (u32 i = 0;;) {
             if (pSrcObject == mEvaList[i].mpObject) {
@@ -255,6 +258,7 @@ __attribute__((weak)) void cEvaluationName::cEvaluation::setResource(rEvaluation
 }
 
 cEvaluationName::cEvaluation::EVALUATION_RESULT cEvaluationName::cEvaluation::getCategoryData(u32 categorys) {
+    // Approximate from the ELF
     cEvaluationName::cEvaluation::EVALUATION_RESULT resultdata;
     resultdata.mEvalutionCategoryEizokuHosei = 0.0f;
     resultdata.mEvalutionCategoryDecPer = 0.0f;

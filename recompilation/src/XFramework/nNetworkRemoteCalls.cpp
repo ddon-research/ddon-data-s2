@@ -94,8 +94,18 @@ const MtDTI& nNetwork::RpcNetSystem_HealthCheck::getDTI() const {
 }
 
 __attribute__((weak)) void nNetwork::RpcNetSystem_HealthCheck::serialize(MtStream& stream) {
-    DDON_STUB("nNetwork::RpcNetSystem_HealthCheck::serialize")
-    /* stub */
+    u8 t1;
+    nNetwork::Coder cod(stream);
+    t1 = static_cast<u8>(mLossRate * 255.0f);
+    // workaround
+    MtStream*& t2 = *reinterpret_cast<MtStream**>(&reinterpret_cast<u8*>(&cod)[0x8]);
+    bool& t3 = *reinterpret_cast<bool*>(&reinterpret_cast<u8*>(&cod)[0x3d]);
+    if (!t3 && reinterpret_cast<u32 (*)(MtStream*)>((*reinterpret_cast<void***>(t2))[0x98 / sizeof(void*)])(t2) <
+        reinterpret_cast<u32 (*)(MtStream*)>((*reinterpret_cast<void***>(t2))[0x50 / sizeof(void*)])(t2) + static_cast<u32>(sizeof(t1))) {
+        t3 = true;
+    } else {
+        reinterpret_cast<u32 (*)(MtStream*, const void*, u32)>((*reinterpret_cast<void***>(t2))[0x88 / sizeof(void*)])(t2, &t1, sizeof(t1));
+    }
 }
 
 __attribute__((weak)) void nNetwork::RpcNetSystem_HealthCheck::deserialize(MtStream& stream) {

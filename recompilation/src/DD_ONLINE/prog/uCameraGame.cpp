@@ -164,6 +164,7 @@ __attribute__((weak)) void cCamExParam::createPropertyEx(MtPropertyList& s) {
 }
 
 cCamExParam::~cCamExParam() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) cCamExParam* cCamExParam::createParamInstanceFromType() {
@@ -205,6 +206,7 @@ void cCamExParamSdr::createProperty(MtPropertyList& s) {
 }
 
 cCamExParamSdr::~cCamExParamSdr() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamSdr::createCamImpInstance(uCameraGame* pCamera) const {
@@ -273,6 +275,7 @@ void cCamExParamTarget::createProperty(MtPropertyList& s) {
 }
 
 cCamExParamTarget::~cCamExParamTarget() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamTarget::createCamImpInstance(uCameraGame* pCamera) const {
@@ -522,6 +525,7 @@ __attribute__((weak)) void cCamImpTarget::ctrlSub(MtVector3& idealCam, MtVector3
 }
 
 void cCamImpTarget::moveSub(MtVector3& idealCam, MtVector3& idealTar, f32& angX, f32& angY) {
+    // Approximate from the ELF
     mLastTargetPos.x = idealTar.x;
     mLastTargetPos.y = idealTar.y;
     mLastTargetPos.z = idealTar.z;
@@ -666,6 +670,7 @@ __attribute__((weak)) void uCameraGame::update(const f32 deltaTime, const f32 de
 }
 
 void uCameraGame::updatePtr() {
+    // Approximate from the ELF
     if (mpCameraReqOwner != nullptr) {
         if (!mpCameraReqOwner->isEnable()) {
             mpCameraReqOwner = nullptr;
@@ -728,6 +733,7 @@ __attribute__((weak)) void uCameraGame::copy(const uCameraGame* pParam) {
 }
 
 bool uCameraGame::isStageCamera(u32 no) const {
+    // Approximate from the ELF
     aStage* pStage = static_cast<sAreaExt*>(sArea::getInstance())->getCurrentStage();
     if (pStage != nullptr) {
         const cCamExParam* t0 = pStage->getCameraParamFld(no);
@@ -747,6 +753,7 @@ bool uCameraGame::isStageCamera(u32 no) const {
 }
 
 bool uCameraGame::isEventCamera(u32 no) const {
+    // Approximate from the ELF
     if (sEventManager::getInstance() != nullptr) {
         const cCamExParam* t0 = sEventManager::getInstance()->getEventCameraParam(no);
         if (mpImple->mpParam != t0) {

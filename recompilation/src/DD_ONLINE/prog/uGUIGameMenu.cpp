@@ -159,6 +159,7 @@ __attribute__((noinline)) uGUIGameMenu::~uGUIGameMenu() {
 }
 
 f32 uGUIGameMenu::getMenuIconFixFrameFromMsgIdx(u32 uMsgIdx) {
+    // Approximate from the ELF
     float v0_4 = -1.0f;
     u32 i = 0;
     unsigned int i1_0;
@@ -198,6 +199,7 @@ s32 uGUIGameMenu::getMsgIdxFromSCMMenuId(u32 uSCMMenuId) {
 }
 
 u32 uGUIGameMenu::getSCMMenuIdFromMsgIdx(u32 uMsgIdx) {
+    // Approximate from the ELF
     u32 i = 0;
     const int* p2 = tblMsgIdxGameMenu;
     do {
@@ -221,6 +223,7 @@ void uGUIGameMenu::evSelectPawnOrder() {
 }
 
 void uGUIGameMenu::evSelectOptionSys() {
+    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIOption), 18u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -229,6 +232,7 @@ void uGUIGameMenu::evSelectOptionSys() {
 }
 
 void uGUIGameMenu::evSelectOptionChr() {
+    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIOption), 18u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -237,6 +241,7 @@ void uGUIGameMenu::evSelectOptionChr() {
 }
 
 void uGUIGameMenu::evSelectMap() {
+    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMap), 18u, sUnitExt::GPT_UI_SUB);
     uGUIMap* pMap = static_cast<uGUIMap*>(mUnitWatcher.getUnit());
     if (pMap == nullptr) {
@@ -273,6 +278,7 @@ __attribute__((weak)) void uGUIGameMenu::evSelectReturnExitGame() {
 }
 
 void uGUIGameMenu::evSelectTutorial() {
+    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMenuTutorial), 18u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -338,6 +344,7 @@ void uGUIGameMenu::evSelectPSStore() {
 }
 
 void uGUIGameMenu::evSelectMenuCommMyPhrase() {
+    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMenuComm), 18u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -346,6 +353,7 @@ void uGUIGameMenu::evSelectMenuCommMyPhrase() {
 }
 
 void uGUIGameMenu::evSelectMenuCommTmpPhrase() {
+    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMenuComm), 18u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -354,6 +362,7 @@ void uGUIGameMenu::evSelectMenuCommTmpPhrase() {
 }
 
 void uGUIGameMenu::evSelectMenuCommEmotion() {
+    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUIMenuComm), 18u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -366,6 +375,7 @@ void uGUIGameMenu::evSelectMenuBoughtBox() {
 }
 
 void uGUIGameMenu::evSelectLoginBonus() {
+    // Approximate from the ELF
     mUnitWatcher.addUnit(static_cast<uGUIBase*>(new (16u) uGUILoginBonus), 19u, sUnitExt::GPT_UI_SUB);
     if (mUnitWatcher.getUnit() == nullptr) {
         return;
@@ -607,6 +617,7 @@ __attribute__((weak)) void uGUIGameMenu::wakeupBanner() {
 }
 
 void uGUIGameMenu::jumpSetPosSizeCallback(s32& PosX, s32& PosY, s32& Width, s32& Height, MT_CTSTR Url) {
+    // Approximate from the ELF
     s32 t0 = Width;
     s32 t1 = Height;
     mIsBrowser = true;
@@ -665,8 +676,12 @@ void uGUIGameMenu::updateWakeup() {
 }
 
 __attribute__((weak)) void uGUIGameMenu::evSelectClanManager() {
-    DDON_STUB("uGUIGameMenu::evSelectClanManager")
-    /* stub */
+    cGUIClanExecutor* const gui_clan_executor = new (16u) cGUIClanExecutor;
+    if (gui_clan_executor != nullptr) {
+        gui_clan_executor->start(cGUIClanExecutor::FLAG_GAME_MENU);
+        mpGUIClanExecutor = gui_clan_executor;
+        mIsClanManager = true;
+    }
 }
 
 __attribute__((weak)) void uGUIGameMenu::updateClanManager() {
@@ -795,8 +810,7 @@ inline uGUIGameMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 uGUIGameMenu::MyDTI uGUIGameMenu::DTI("uGUIGameMenu", &::uGUIBase::DTI, 10592ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGameMenu::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGameMenu::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIGameMenu;
 }
 
 uGUIGameMenu::stCategoryItem::stCategoryItem() {

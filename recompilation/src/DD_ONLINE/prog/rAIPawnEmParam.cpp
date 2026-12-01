@@ -38,9 +38,11 @@ const MtDTI& rAIPawnEmParam::getDTI() const {
 }
 
 rAIPawnEmParam::~rAIPawnEmParam() {
+    // Approximate from the ELF
 }
 
 bool rAIPawnEmParam::loadData(MtDataReader& r, cAIPawnEmNode* pData) {
+    // Approximate from the ELF
     pData->mEmStatusNo = r.readU32();
     cAIPawnActionGroupFlag* held0 = &pData->mWeakAttrFlag;
     u32 t0 = r.readU32();
@@ -101,5 +103,6 @@ template const cAIPawnEmNode* rTbl2<cAIPawnEmNode>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cAIPawnEmNode>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cAIPawnEmNode>::~rTbl2();
 

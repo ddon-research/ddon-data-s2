@@ -42,6 +42,7 @@ const MtDTI& uWeapon::getDTI() const {
 }
 
 __attribute__((noinline)) uWeapon::~uWeapon() {
+    // Approximate from the ELF
     if (mCnsWeapon.mLength != 0) {
         u32 v0_0 = mCnsWeapon.mLength;
         unsigned int i0_3 = 0;
@@ -78,6 +79,7 @@ __attribute__((noinline)) uWeapon::~uWeapon() {
 }
 
 uWeapon* uWeapon::createWeaponModel(nWeapon::WEAPON_CATEGORY wepCategory, cWeaponResTable* pWepResData, uModel* pParent, nWeapon::MODEL_TYPE model_type, u8 partsPatern, s8 colorPatern) {
+    // Approximate from the ELF
     uWeapon* pWpn = uWeapon::createWeaponModelCore(static_cast<u32>(wepCategory), pWepResData, pParent, model_type, partsPatern, static_cast<s8>(static_cast<unsigned int>(colorPatern)));
     if (pWpn != nullptr) {
         pWpn->mWepCategory = wepCategory;
@@ -86,6 +88,7 @@ uWeapon* uWeapon::createWeaponModel(nWeapon::WEAPON_CATEGORY wepCategory, cWeapo
 }
 
 uWeapon* uWeapon::createWeaponModel(nWeapon::OTHER_MODEL_INDEX index, cWeaponResTable* pWepResData, uModel* pParent, u8 partsPatern, s8 colorPatern) {
+    // Approximate from the ELF
     return uWeapon::createWeaponModelCore(static_cast<u32>(index), pWepResData, pParent, nWeapon::MODEL_TYPE_OTHER, partsPatern, static_cast<s8>(static_cast<unsigned int>(colorPatern)));
 }
 
@@ -187,6 +190,7 @@ inline uWeapon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 uWeapon::MyDTI uWeapon::DTI("uWeapon", &::uDDOModel::DTI, 9696ul, 0u, 0u);
 
 MtObject* uWeapon::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uWeapon;
 }
 

@@ -113,6 +113,7 @@ void uGUICaplinkImageSelect::updateExit() {
 }
 
 void uGUICaplinkImageSelect::setupTab() {
+    // Approximate from the ELF
     u32 t0 = static_cast<sGUIExt*>(sGUI::getInstance())->mCaplinkIcon.mLength;
     mMain.mTabNum = static_cast<unsigned int>(((static_cast<unsigned long>(t0) * 0x38E38E39) >> 33) + (t0 != static_cast<unsigned int>(((static_cast<unsigned long>(t0) * 0x38E38E39) >> 33) * 9ul)));
     mMain.mTab.setVisibleTabMax(static_cast<unsigned int>(((static_cast<unsigned long>(t0) * 0x38E38E39) >> 33) + (t0 != static_cast<unsigned int>(((static_cast<unsigned long>(t0) * 0x38E38E39) >> 33) * 9ul))));

@@ -43,6 +43,7 @@ sLockOnManager::sLockOnManager() {
 }
 
 sLockOnManager::~sLockOnManager() {
+    // Approximate from the ELF
     if (mTargetArray.mpArray != nullptr) {
         MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mTargetArray.mpArray));
     }
@@ -72,6 +73,7 @@ void sLockOnManager::createProperty(MtPropertyList& s) {
 }
 
 void sLockOnManager::add(cpLockOn::cLockOnTarget* pLockOnTarget) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

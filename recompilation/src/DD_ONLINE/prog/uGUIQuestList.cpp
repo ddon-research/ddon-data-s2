@@ -66,6 +66,7 @@ void* uGUIQuestList::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIQuestList::~uGUIQuestList() {
+    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->setMapMapType(0u, 0u);
     if (mpGMDRes != nullptr) {
         mpGMDRes->release();
@@ -211,6 +212,7 @@ void uGUIQuestList::updateExit() {
 }
 
 void uGUIQuestList::initCallback(u32 ErrorCode) {
+    // Approximate from the ELF
     if (ErrorCode != 0) {
         mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQuestList::updateExit);
     } else {
@@ -316,6 +318,7 @@ __attribute__((weak)) u32 uGUIQuestList::evCtrlMouseClick(cControl::Message* msg
 }
 
 bool uGUIQuestList::evCtrlScrl(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->pSender != nullptr) {
             nGUIExt::MSG_REASON t0 = msg->reason;
@@ -492,6 +495,7 @@ __attribute__((weak)) void uGUIQuestList::setupItemIcon(u32& count, u32 id, u32 
 }
 
 void uGUIQuestList::setupBonusPos(uGUIQuestList::stBonusItem& bonus, s32& bonus_pos, s32& list_pos, s32& length) {
+    // Approximate from the ELF
     u32 j0;
     setInstanceVisible(static_cast<cGUIInstance*>(bonus.mpInstNull), true);
     if (bonus.mpInstNull != nullptr) {
@@ -576,6 +580,7 @@ __attribute__((weak)) void uGUIQuestList::updateDetail() {
 }
 
 bool uGUIQuestList::questListSort(const nQuest::cGUIListData* pA, const nQuest::cGUIListData* pB, u32 param) {
+    // Approximate from the ELF
     u32 t0 = pA->getBaseLevel();
     if (t0 == pB->getBaseLevel()) {
         nQuest::SCHEDULE_ID frame72(pA->getScheduleId());
@@ -590,8 +595,7 @@ bool uGUIQuestList::questListSort(const nQuest::cGUIListData* pA, const nQuest::
 }
 
 __attribute__((weak)) MtObject* uGUIQuestList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestList::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIQuestList;
 }
 
 uGUIQuestList::stList::stList() {
@@ -638,8 +642,23 @@ inline uGUIQuestList::cDetailInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 uGUIQuestList::cDetailInfo::MyDTI uGUIQuestList::cDetailInfo::DTI("uGUIQuestList::cDetailInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIQuestList::cDetailInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestList::cDetailInfo::MyDTI::newInstance")
-    return nullptr;
+    void* t1 = MtMemoryAllocator::getAllocator(uGUIQuestList::cDetailInfo::DTI)->memAlloc(sizeof(uGUIQuestList::cDetailInfo), 16u, uGUIQuestList::cDetailInfo::DTI.getID());
+    uGUIQuestList::cDetailInfo* t2 = static_cast<uGUIQuestList::cDetailInfo*>(t1);
+    t2->mpItem = nullptr;
+    t2->mTopPos = 0.0f;
+    t2->mBottomPos = 0.0f;
+    t2->mMouseTopPos = 0.0f;
+    t2->mMouseBottomPos = 0.0f;
+    t2->mItemType = 0;
+    t2->mIsVisible = false;
+    t2->mIsMouseCheck = false;
+    t2->mIsCheckScroll = true;
+    t2->mIsDisable = false;
+    new (t1) uGUIQuestList::cDetailInfo(*t2);
+    t2->mpInstPointerTarget = nullptr;
+    t2->mpObjPointerTarget = nullptr;
+    t2->mIsReward = false;
+    return t2;
 }
 
 template MtTypedArray<nQuest::cGUIListData>::~MtTypedArray();

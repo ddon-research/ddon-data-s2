@@ -6,10 +6,12 @@
 #endif
 
 bool nRegionStatus::isCorePointErosion(nRegionStatus::CORE_POINT_TYPE type) {
+    // Approximate from the ELF
     return static_cast<unsigned int>(type - 2) <= 3;
 }
 
 bool nRegionStatus::isCorePointErosionTentacle(nRegionStatus::CORE_POINT_TYPE type) {
+    // Approximate from the ELF
     return static_cast<unsigned int>(type - 6) <= 3;
 }
 

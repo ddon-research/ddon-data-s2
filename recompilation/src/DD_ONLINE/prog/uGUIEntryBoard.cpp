@@ -42,6 +42,7 @@ const MtDTI& uGUIEntryBoard::getDTI() const {
 }
 
 uGUIEntryBoard::~uGUIEntryBoard() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -75,6 +76,7 @@ void uGUIEntryBoard::kill() {
 }
 
 bool uGUIEntryBoard::isItemEnable(u32 index) {
+    // Approximate from the ELF
     if (index < mDataArray.mLength) {
         return static_cast<cData*>(mDataArray.getBuffer()[static_cast<int>(index)])->mIsEnable;
     } else {
@@ -183,8 +185,7 @@ inline uGUIEntryBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uGUIEntryBoard::MyDTI uGUIEntryBoard::DTI("uGUIEntryBoard", &::uGUIsMenuBase::DTI, 4160ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIEntryBoard::MyDTI::newInstance() const {
-    DDON_STUB("uGUIEntryBoard::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIEntryBoard;
 }
 
 const MtDTI& uGUIEntryBoard::cData::getDTI() const {

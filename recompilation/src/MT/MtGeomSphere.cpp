@@ -43,6 +43,7 @@ __attribute__((weak)) void MtGeomSphere::createProperty(MtPropertyList& s) {
 }
 
 void MtGeomSphere::getBoundingAABB(MtAABB& aabb) const {
+    // Approximate from the ELF
     const f32 t0 = mSphere.r;
     const f32 t1 = mSphere.pos.y;
     const f32 t2 = mSphere.pos.z;
@@ -59,6 +60,7 @@ void MtGeomSphere::getBoundingAABB(MtAABB& aabb) const {
 }
 
 void MtGeomSphere::getBoundingSphere(MtSphere& sphere) const {
+    // Approximate from the ELF
     sphere.pos.x = mSphere.pos.x;
     sphere.pos.y = mSphere.pos.y;
     sphere.pos.z = mSphere.pos.z;

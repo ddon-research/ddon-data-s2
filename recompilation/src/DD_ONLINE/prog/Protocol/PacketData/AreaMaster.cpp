@@ -129,6 +129,7 @@ inline CDataBorderSupplyItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataBorderSupplyItem::MyDTI CDataBorderSupplyItem::DTI("CDataBorderSupplyItem", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataBorderSupplyItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataBorderSupplyItem;
 }
 

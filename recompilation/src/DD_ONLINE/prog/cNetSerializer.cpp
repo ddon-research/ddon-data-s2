@@ -87,6 +87,7 @@ __attribute__((weak)) void BitWriter::writeBytes(const void* psrc, u32 nBytes) {
 }
 
 void BitWriter::flushBits() {
+    // Approximate from the ELF
     mStream.write(static_cast<const void*>(&mBits[0]), (mBitPos + 7u) >> 3);
     mBits[60] = 0;
     mBits[61] = 0;

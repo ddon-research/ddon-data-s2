@@ -96,6 +96,7 @@ __attribute__((weak)) void cFurniture::copyInfo(MtTypedArray<cFurniture::Info>& 
 }
 
 bool cFurniture::isSetOm(u32 om_id) {
+    // Approximate from the ELF
     if (mInfoDisp.mLength != 0) {
         u32 i = 0;
         do {
@@ -111,6 +112,7 @@ bool cFurniture::isSetOm(u32 om_id) {
 }
 
 void cFurniture::setRoomWear() {
+    // Approximate from the ELF
     if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
         return;
     }
@@ -132,6 +134,7 @@ void cFurniture::setRoomWear() {
 }
 
 void cFurniture::setRoomWearTrial() {
+    // Approximate from the ELF
     if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
         return;
     }
@@ -158,6 +161,7 @@ __attribute__((weak)) void cFurniture::change(u32 item_id, bool onoff) {
 }
 
 __attribute__((weak)) void cFurniture::release() {
+    // Approximate from the ELF
     if (mInfoDisp.mLength != 0) {
         u32 v0_0 = mInfoDisp.mLength;
         unsigned int i0_3 = 0;
@@ -266,6 +270,7 @@ inline cFurniture::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cFurniture::Info::MyDTI cFurniture::Info::DTI("cFurniture::Info", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cFurniture::Info::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFurniture::Info;
 }
 

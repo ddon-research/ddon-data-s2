@@ -170,6 +170,7 @@ cShlParamBase::cShlParamBase() {
 }
 
 cShlParamBase::~cShlParamBase() {
+    // Approximate from the ELF
 }
 
 void cShlParamBase::createProperty(MtPropertyList& s) {
@@ -280,6 +281,7 @@ inline cShlParamBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cShlParamBase::MyDTI cShlParamBase::DTI("cShlParamBase", &::MtObject::DTI, 352ul, 0u, 0u);
 
 MtObject* cShlParamBase::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamBase;
 }
 
@@ -297,6 +299,7 @@ uShlBase::uShlBase() {
 }
 
 uShlBase::~uShlBase() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uShlBase::setup() {
@@ -310,6 +313,7 @@ __attribute__((weak)) void uShlBase::kill() {
 }
 
 void uShlBase::updatePtr() {
+    // Approximate from the ELF
     this->uDDOModel::updatePtr();
     if (mpParent != nullptr) {
         if (!mpParent->isEnable()) {
@@ -688,6 +692,7 @@ __attribute__((weak)) bool uShlBase::isCollisionWall(sCollision::TriangleInfo& i
 }
 
 __attribute__((weak)) void uShlBase::setCollision() {
+    // Approximate from the ELF
     if (mpParent != nullptr) {
         if (mpOwner != nullptr) {
             goto region_cc43fe;
@@ -742,6 +747,7 @@ __attribute__((weak)) void uShlBase::setCollision() {
 }
 
 void uShlBase::setCollisionSub(s32 seqNo, s32 groupNo, s32 attackNo, s32 shared_uid) {
+    // Approximate from the ELF
     if (mCreateSeqNo == seqNo) {
         return;
     }
@@ -817,6 +823,7 @@ __attribute__((weak)) uShlBase* uShlBase::createNextShl(u32 index, u32 shotSts, 
 }
 
 void uShlBase::addShlDamage(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     const cShlParamBase* v0_1 = getShlParamBase();
     u32 v0_0 = v0_1->shlOption;
     if (((v0_0 >> 8) & 4u) != 0) {
@@ -923,8 +930,21 @@ __attribute__((weak)) void uShlBase::adjustDirToTarget(const cGeneralPoint* pTar
 }
 
 __attribute__((weak)) void uShlBase::adjustDirToMove() {
-    DDON_STUB("uShlBase::adjustDirToMove")
-    /* stub */
+    MtVector3 vec = mPos - mOldPos;
+    const u32 indexUp = (getShlParamBase()->getShlAxis() & 0xfu) <= 2u
+        ? (getShlParamBase()->getShlAxis() & 0xfu) : 2u;
+    const u32 indexSub = indexUp;
+    MtVector3 t1;
+    t1.x = mMoveMat.m[indexUp].x;
+    t1.y = mMoveMat.m[indexUp].y;
+    t1.z = mMoveMat.m[indexUp].z;
+    t1.pad_ = mMoveMat.m[indexUp].w;
+    MtVector3 t2;
+    t2.x = mMoveMat.m[indexSub].x;
+    t2.y = mMoveMat.m[indexSub].y;
+    t2.z = mMoveMat.m[indexSub].z;
+    t2.pad_ = mMoveMat.m[indexSub].w;
+    setAngle(vec, t1, t2, getShlParamBase()->getShlAxis());
 }
 
 inline uShlBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -932,7 +952,6 @@ inline uShlBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 uShlBase::MyDTI uShlBase::DTI("uShlBase", &::uDDOModel::DTI, 10928ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uShlBase::MyDTI::newInstance() const {
-    DDON_STUB("uShlBase::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uShlBase;
 }
 

@@ -62,11 +62,13 @@ template cEquipPresetPalette* rTbl2<cEquipPresetPalette>::getData(unsigned int);
 
 template bool rTbl2<cEquipPresetPalette>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEquipPresetPalette>::loadCore(MtDataReader&);
 
 template const cEquipPresetPalette* rTbl2<cEquipPresetPalette>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEquipPresetPalette>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEquipPresetPalette>::~rTbl2();
 

@@ -33,6 +33,7 @@ void rGeometry3::createProperty(MtPropertyList& s) {
 }
 
 void rGeometry3::clear() {
+    // Approximate from the ELF
     if (mGroupArray.mLength != 0) {
         u32 v0_0 = mGroupArray.mLength;
         unsigned int i0_3 = 0;

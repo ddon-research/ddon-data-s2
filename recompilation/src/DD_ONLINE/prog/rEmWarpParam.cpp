@@ -19,6 +19,7 @@ inline cEmWarpParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cEmWarpParam::MyDTI cEmWarpParam::DTI("cEmWarpParam", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cEmWarpParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cEmWarpParam;
 }
 
@@ -55,11 +56,13 @@ template cEmWarpParam* rTbl2<cEmWarpParam>::getData(unsigned int);
 
 template bool rTbl2<cEmWarpParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmWarpParam>::loadCore(MtDataReader&);
 
 template const cEmWarpParam* rTbl2<cEmWarpParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmWarpParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmWarpParam>::~rTbl2();
 

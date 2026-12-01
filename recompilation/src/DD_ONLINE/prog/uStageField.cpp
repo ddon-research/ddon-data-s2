@@ -70,6 +70,7 @@ __attribute__((weak)) void uStageFieldCtrl::kill() {
 }
 
 void uStageFieldCtrl::updatePtr() {
+    // Approximate from the ELF
     u32 idx = 0;
     if (mSplitLotAry.mLength != 0) {
         do {
@@ -82,6 +83,7 @@ void uStageFieldCtrl::updatePtr() {
 }
 
 void uStageFieldCtrl::initSplitData(s32 stageNo) {
+    // Approximate from the ELF
     u32 i = 0;
     const stStageSplitData* p1 = uStageFieldCtrl::mSplitDataTbl;
     do {

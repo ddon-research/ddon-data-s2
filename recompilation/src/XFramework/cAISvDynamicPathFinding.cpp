@@ -58,6 +58,7 @@ MtUI* cAISvDynamicPathFinding::createUI(MtProperty& prop) {
 }
 
 void cAISvDynamicPathFinding::setTrace(cAIPathTrace* pTrace) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCs.mCSection) != 0) {
         abort();
     }
@@ -68,6 +69,7 @@ void cAISvDynamicPathFinding::setTrace(cAIPathTrace* pTrace) {
 }
 
 void cAISvDynamicPathFinding::removeTrace(cAIPathTrace* pTrace) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCs.mCSection) != 0) {
         abort();
     }
@@ -113,6 +115,7 @@ static auto ddon_emit_0x01b6b770 __attribute__((used)) = &cAISvDynamicPathFindin
 static auto ddon_emit_0x01b6b760 __attribute__((used)) = &cAISvDynamicPathFinding::GroupManagement::getRange;
 
 bool cAISvDynamicPathFinding::GroupManagement::MergeToPos() {
+    // Approximate from the ELF
     u32 v0_1 = mUnit.mNumberOfUnit;
     if (mAttribute) {
         if (v0_1 == 0) {
@@ -223,6 +226,7 @@ inline cAISvDynamicPathFinding::UnitManagement::Unit::MyDTI::MyDTI(MT_CTSTR clas
 cAISvDynamicPathFinding::UnitManagement::Unit::MyDTI cAISvDynamicPathFinding::UnitManagement::Unit::DTI("cAISvDynamicPathFinding::UnitManagement::Unit", &::MtObject::DTI, 128ul, 0u, 0u);
 
 MtObject* cAISvDynamicPathFinding::UnitManagement::Unit::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAISvDynamicPathFinding::UnitManagement::Unit;
 }
 

@@ -47,6 +47,7 @@ inline cMyRoomActParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMyRoomActParam::MyDTI cMyRoomActParam::DTI("cMyRoomActParam", &::MtObject::DTI, 80ul, 0u, 0u);
 
 MtObject* cMyRoomActParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMyRoomActParam;
 }
 
@@ -104,5 +105,6 @@ template const cMyRoomActParam* rTbl2<cMyRoomActParam>::getData(unsigned int) co
 
 template unsigned int rTbl2<cMyRoomActParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cMyRoomActParam>::~rTbl2();
 

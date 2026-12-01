@@ -26,6 +26,7 @@ __attribute__((weak)) void cSoundLimitter::execute(f32* pBuffer, const u32 sampl
 }
 
 void cSoundLimitter::setEnable(const bool enable) {
+    // Approximate from the ELF
     mEnable = enable;
     if (scePthreadMutexLock(&mParamSection.mCSection) != 0) {
         abort();

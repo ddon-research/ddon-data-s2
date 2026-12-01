@@ -20,8 +20,12 @@ __attribute__((weak)) void MtPerformance::start() {
 }
 
 __attribute__((weak)) void MtPerformance::peek() {
-    DDON_STUB("MtPerformance::peek")
-    /* stub */
+    // workaround
+    auto& t1 = *reinterpret_cast<MtPerformanceCounter::PerfTime*>(reinterpret_cast<char*>(&mPerfCtr) + sizeof(MtObject));
+    t1.app_ticks = static_cast<s64>(sceKernelReadTsc());
+    t1.app_d_ticks = static_cast<s32>(t1.app_ticks - t1.last_ticks);
+    mPerfTime.app_time = static_cast<f64>(t1.app_ticks) * mPerfInfo.secs_per_tick;
+    mPerfTime.app_d_time = static_cast<f32>(mPerfTime.app_time - mPerfTime.last_time);
 }
 
 inline MtPerformance::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -49,6 +49,7 @@ void cSetInfoEnemy::createProperty(MtPropertyList& s) {
 }
 
 bool cSetInfoEnemy::load(MtDataReader& r) {
+    // Approximate from the ELF
     s32 t0 = r.readS32();
     mGroup = t0;
     s32 t2 = r.readS32();
@@ -81,6 +82,7 @@ bool cSetInfoEnemy::load(MtDataReader& r) {
 }
 
 bool cSetInfoEnemy::save(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeS32(mGroup);
     w.writeS32(mPresetKind);
     w.writeU32(mEmReactNo);
@@ -100,6 +102,7 @@ __attribute__((weak)) bool cSetInfoEnemy::applyInfo(cUnit* pu) const {
 }
 
 void cSetInfoEnemy::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoCharacter::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoEnemy::DTI.mName;

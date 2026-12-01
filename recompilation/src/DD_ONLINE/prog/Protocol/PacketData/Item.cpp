@@ -80,6 +80,7 @@ inline CDataEquipBindNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataEquipBindNotice::MyDTI CDataEquipBindNotice::DTI("CDataEquipBindNotice", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataEquipBindNotice::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataEquipBindNotice;
 }
 
@@ -160,6 +161,7 @@ inline CDataEquipPreset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 CDataEquipPreset::MyDTI CDataEquipPreset::DTI("CDataEquipPreset", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataEquipPreset::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataEquipPreset;
 }
 
@@ -280,6 +282,7 @@ inline CDataItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 CDataItemList::MyDTI CDataItemList::DTI("CDataItemList", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* CDataItemList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataItemList;
 }
 
@@ -320,6 +323,7 @@ inline CDataItemUpdateResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataItemUpdateResult::MyDTI CDataItemUpdateResult::DTI("CDataItemUpdateResult", &::CPacketDataBase::DTI, 104ul, 0u, 0u);
 
 MtObject* CDataItemUpdateResult::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataItemUpdateResult;
 }
 
@@ -360,6 +364,7 @@ inline CDataMoveItemUIDFromTo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 CDataMoveItemUIDFromTo::MyDTI CDataMoveItemUIDFromTo::DTI("CDataMoveItemUIDFromTo", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataMoveItemUIDFromTo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataMoveItemUIDFromTo;
 }
 
@@ -380,6 +385,7 @@ inline CDataPresetEquipInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataPresetEquipInfo::MyDTI CDataPresetEquipInfo::DTI("CDataPresetEquipInfo", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* CDataPresetEquipInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPresetEquipInfo;
 }
 
@@ -420,6 +426,7 @@ inline CDataS2CPawnEquipInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataS2CPawnEquipInfo::MyDTI CDataS2CPawnEquipInfo::DTI("CDataS2CPawnEquipInfo", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* CDataS2CPawnEquipInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataS2CPawnEquipInfo;
 }
 

@@ -101,6 +101,7 @@ void uGUITelop::setMessageIndex(u32 n) {
 }
 
 u32 uGUITelop::getPageNum() {
+    // Approximate from the ELF
     unsigned int i0_1 = 0;
     for (bool* v0_2 = &mPage[0].mEnable; i0_1 <= 63u; i0_1 += 1u, v0_2 += 32) {
         if (!(*v0_2)) {
@@ -111,6 +112,7 @@ u32 uGUITelop::getPageNum() {
 }
 
 u32 uGUITelop::getFinalPageIdx() {
+    // Approximate from the ELF
     unsigned int i0_1 = 0;
     for (bool* v0_2 = &mPage[0].mEnable; i0_1 <= 63u; i0_1 += 1u, v0_2 += 32) {
         if (!(*v0_2)) {

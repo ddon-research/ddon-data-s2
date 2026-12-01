@@ -37,6 +37,7 @@ void* cpHmHeadCtrl::operator new(size_t sz, u32 align) {
 }
 
 void cpHmHeadCtrl::setOwner(MtObject* pOwner) {
+    // Approximate from the ELF
     mpOwner = pOwner;
     const MtDTI& t0 = pOwner->getDTI();
     MT_CTSTR v0_1 = uHuman::DTI.mName;
@@ -77,6 +78,7 @@ __attribute__((weak)) void cpHmHeadCtrl::move() {
 }
 
 void cpHmHeadCtrl::compMoveAfter() {
+    // Approximate from the ELF
     if (!isActive()) {
         return;
     }
@@ -172,6 +174,7 @@ void cpHmHeadCtrl::compMoveAfter() {
 }
 
 void cpHmHeadCtrl::setActive(bool active) {
+    // Approximate from the ELF
     mActive = active;
     if (!active) {
         mWaitTimer = mWaitTime;
@@ -208,8 +211,7 @@ inline cpHmHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cpHmHeadCtrl::MyDTI cpHmHeadCtrl::DTI("cpHmHeadCtrl", &::cpComponent::DTI, 1648ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpHmHeadCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpHmHeadCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cpHmHeadCtrl;
 }
 
 const MtDTI& cpHmHeadCtrl::cActParam::getDTI() const {

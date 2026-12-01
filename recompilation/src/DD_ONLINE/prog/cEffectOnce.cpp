@@ -17,6 +17,7 @@ const MtDTI& cOnceRequestEffectType::getDTI() const {
 }
 
 cOnceRequestEffectType::~cOnceRequestEffectType() {
+    // Approximate from the ELF
     if (mORETD.mLength != 0) {
         u32 v0_0 = mORETD.mLength;
         unsigned int i0_3 = 0;
@@ -45,6 +46,7 @@ cOnceRequestEffectType::~cOnceRequestEffectType() {
 }
 
 void cOnceRequestEffectType::init() {
+    // Approximate from the ELF
     if (mORETD.mLength != 0) {
         u32 v0_0 = mORETD.mLength;
         unsigned int i0_3 = 0;
@@ -73,6 +75,7 @@ void cOnceRequestEffectType::init() {
 }
 
 void cOnceRequestEffectType::release() {
+    // Approximate from the ELF
     if (mORETD.mLength != 0) {
         u32 v0_0 = mORETD.mLength;
         unsigned int i0_3 = 0;
@@ -114,9 +117,9 @@ inline cOnceRequestEffectType::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 cOnceRequestEffectType::MyDTI cOnceRequestEffectType::DTI("cOnceRequestEffectType", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cOnceRequestEffectType::MyDTI::newInstance() const {
-    DDON_STUB("cOnceRequestEffectType::MyDTI::newInstance")
-    return nullptr;
+MtObject* cOnceRequestEffectType::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cOnceRequestEffectType;
 }
 
 const MtDTI& cOnceRequestEffectTypeData::getDTI() const {
@@ -186,8 +189,7 @@ inline cOnceRequestEffectTypeSuperErosionCamData::MyDTI::MyDTI(MT_CTSTR class_na
 cOnceRequestEffectTypeSuperErosionCamData::MyDTI cOnceRequestEffectTypeSuperErosionCamData::DTI("cOnceRequestEffectTypeSuperErosionCamData", &::cOnceRequestEffectTypeData::DTI, 32ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cOnceRequestEffectTypeSuperErosionCamData::MyDTI::newInstance() const {
-    DDON_STUB("cOnceRequestEffectTypeSuperErosionCamData::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cOnceRequestEffectTypeSuperErosionCamData::DTI)->memAlloc(sizeof(cOnceRequestEffectTypeSuperErosionCamData), 16u, cOnceRequestEffectTypeSuperErosionCamData::DTI.getID())) cOnceRequestEffectTypeSuperErosionCamData;
 }
 
 template MtTypedArray<cOnceRequestEffectTypeData>::~MtTypedArray();

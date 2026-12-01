@@ -36,6 +36,7 @@ void* uGUIPopListDialog::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIPopListDialog::~uGUIPopListDialog() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -59,6 +60,7 @@ __attribute__((weak)) void uGUIPopListDialog::setup() {
 }
 
 void uGUIPopListDialog::kill() {
+    // Approximate from the ELF
     if (mTempInfo.mLength != 0) {
         u32 v0_0 = mTempInfo.mLength;
         unsigned int i0_3 = 0;
@@ -125,6 +127,7 @@ __attribute__((weak)) void uGUIPopListDialog::moveEvent() {
 }
 
 void uGUIPopListDialog::updateMove() {
+    // Approximate from the ELF
     mList.mListCtrl.uGUIBase::cScrollList::update(getDeltaTime());
     (&mList.mButton[0])->update();
     (&mList.mButton[1])->update();

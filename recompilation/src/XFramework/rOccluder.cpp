@@ -129,6 +129,7 @@ inline rOccluder::cQuad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 rOccluder::cQuad::MyDTI rOccluder::cQuad::DTI("rOccluder::cQuad", &::MtObject::DTI, 96ul, 0u, 0u);
 
 MtObject* rOccluder::cQuad::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rOccluder::cQuad;
 }
 

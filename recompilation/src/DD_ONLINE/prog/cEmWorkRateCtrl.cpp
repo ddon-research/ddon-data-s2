@@ -45,6 +45,7 @@ void cEmWorkRateCtrl::setOwner(uEnemy* pEnemy) {
 }
 
 void cEmWorkRateCtrl::changeWorkRateNo(u32 statusNo, nStatusEnemy::WORKRATE_CHANGE_TYPE changeType) {
+    // Approximate from the ELF
     if (mStatusNo == statusNo) {
         return;
     }

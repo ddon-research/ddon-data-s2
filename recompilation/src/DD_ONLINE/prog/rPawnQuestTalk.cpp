@@ -31,6 +31,7 @@ MT_CTSTR rPawnQuestTalk::getExt() const {
 }
 
 rPawnQuestTalk::~rPawnQuestTalk() {
+    // Approximate from the ELF
     if (mTalkDataList.mLength != 0) {
         u32 v0_0 = mTalkDataList.mLength;
         unsigned int i0_3 = 0;
@@ -101,6 +102,7 @@ const MtDTI& rPawnQuestTalk::cTalkData::getDTI() const {
 }
 
 rPawnQuestTalk::MSGTYPE rPawnQuestTalk::cTalkData::getMsgType() const {
+    // Approximate from the ELF
     return static_cast<MSGTYPE>(mMsgType);
 }
 
@@ -110,6 +112,7 @@ __attribute__((weak)) void rPawnQuestTalk::cTalkData::setMsgType(u8 msgType) {
 }
 
 void rPawnQuestTalk::cTalkData::load(MtDataReader& r) {
+    // Approximate from the ELF
     nDDOIO::readData(r, mGroupSerial);
     nDDOIO::readData(r, mMsgType);
     mResType = r.readU8();

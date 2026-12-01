@@ -19,6 +19,7 @@ __attribute__((weak)) u32 sCoprocessor::coprocessorLoop(sCoprocessor::COPROCESSO
 }
 
 sCoprocessor::QUEUE_WORK32* sCoprocessor::getCoprocessorJob(sCoprocessor::QUEUE_KIND kind) {
+    // Approximate from the ELF
     if (kind == QUEUE_FRAME) {
         if (mCoprocessorFrameQueueReadPt != mCoprocessorFrameQueueWritePt) {
             if (mThreadSafe || (cSystem::mJobSafe)) {

@@ -85,6 +85,7 @@ __attribute__((weak)) void uStageMyRoom::move() {
 }
 
 void uStageMyRoom::kill() {
+    // Approximate from the ELF
     releaseFurniture();
     if (mpAnimalData != nullptr) {
         mpAnimalData->release();
@@ -125,6 +126,7 @@ void uStageMyRoom::kill() {
 }
 
 void uStageMyRoom::updatePtr() {
+    // Approximate from the ELF
     mFurnitureMenuFlow.updatePtr();
     u32 v0_0 = mAnimalList.mLength;
     if (v0_0 != 0) {
@@ -290,6 +292,7 @@ __attribute__((weak)) void uStageMyRoom::initAnimal() {
 }
 
 __attribute__((weak)) void uStageMyRoom::clearAnimal() {
+    // Approximate from the ELF
     if (mAnimalList.mLength == 0) {
         if (mAnimalList.mpArray != nullptr) {
             MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAnimalList.mpArray));

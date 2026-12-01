@@ -26,6 +26,7 @@ const MtDTI& rSwingModel::getDTI() const {
 }
 
 rSwingModel::~rSwingModel() {
+    // Approximate from the ELF
     PRIMITIVE_QUANT_INFO* t0 = mpPrimQuantInfo;
     if (t0 != nullptr) {
         MtMemoryAllocator::getAllocator(rSwingModel::DTI)->memFree(static_cast<void*>(t0));

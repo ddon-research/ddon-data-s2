@@ -55,6 +55,8 @@ class CDataMainQuestList;
 class CDataMainQuestOrderList;
 class CDataOrderConditionInfo;
 class CDataPartyQuestProgressInfo;
+class CDataPawnDungeonNoticeData;
+class CDataPawnDungeonPlayStartData;
 class CDataPawnDungeonReward;
 class CDataPriorityQuest;
 class CDataPriorityQuestSetting;
@@ -2566,6 +2568,72 @@ public:
     static MyDTI DTI;
 };
 
+class CDataPawnDungeonNoticeData : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataPawnDungeonNoticeData();
+    explicit CDataPawnDungeonNoticeData(const CCycleContentsNoticeData&);
+public:
+    CCycleContentsNoticeData m_Common;  // offset: 0x8
+    static MyDTI DTI;
+};
+
+class CDataPawnDungeonPlayStartData : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataPawnDungeonPlayStartData();
+    explicit CDataPawnDungeonPlayStartData(const CCycleContentsPlayStartData&, u32, b8);
+public:
+    CCycleContentsPlayStartData m_Common;  // offset: 0x8
+    u32 m_unStageId;  // offset: 0x88
+    b8 m_bIsExistNewPawn;  // offset: 0x8c
+    static MyDTI DTI;
+};
+
 class CDataQuestList : public CPacketDataBase
 {
 public:
@@ -3547,8 +3615,15 @@ inline void* CDataFortDefenseNoticeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataFortDefenseNoticeData::CDataFortDefenseNoticeData() {
+}
+
 inline void* CDataFortDefensePlayStartData::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataFortDefensePlayStartData::CDataFortDefensePlayStartData() {
+    this->m_unWarSituationLevel = 0;
 }
 
 inline void* CDataGetRewardBoxItem::operator new(size_t sz, void* p_addr) {
@@ -3592,16 +3667,29 @@ inline void* CDataLightQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataLightQuestList::CDataLightQuestList() {
+}
+
 inline void* CDataLightQuestOrderList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataLightQuestOrderList::CDataLightQuestOrderList() {
 }
 
 inline void* CDataLotQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataLotQuestList::CDataLotQuestList() {
+}
+
 inline void* CDataLotQuestOrderList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataLotQuestOrderList::CDataLotQuestOrderList() {
+    this->m_ucLotQuestType = 0;
 }
 
 inline void* CDataMainQuestCompleteInfo::operator new(size_t sz, void* p_addr) {
@@ -3616,8 +3704,14 @@ inline void* CDataMainQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataMainQuestList::CDataMainQuestList() {
+}
+
 inline void* CDataMainQuestOrderList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataMainQuestOrderList::CDataMainQuestOrderList() {
 }
 
 inline void* CDataOrderConditionInfo::operator new(size_t sz, void* p_addr) {
@@ -3634,6 +3728,22 @@ inline void* CDataPartyQuestProgressInfo::operator new(size_t sz, void* p_addr) 
 }
 
 inline CDataPartyQuestProgressInfo::CDataPartyQuestProgressInfo() {
+}
+
+inline void* CDataPawnDungeonNoticeData::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataPawnDungeonNoticeData::CDataPawnDungeonNoticeData() {
+}
+
+inline void* CDataPawnDungeonPlayStartData::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataPawnDungeonPlayStartData::CDataPawnDungeonPlayStartData() {
+    this->m_unStageId = 0;
+    this->m_bIsExistNewPawn = false;
 }
 
 inline void* CDataPawnDungeonReward::operator new(size_t sz, void* p_addr) {
@@ -3840,6 +3950,9 @@ inline void* CDataQuestPointDetail::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataQuestPointDetail::CDataQuestPointDetail() {
+}
+
 inline void* CDataQuestPointDetailRecord::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3851,6 +3964,12 @@ inline CDataQuestPointDetailRecord::CDataQuestPointDetailRecord() {
 
 inline void* CDataQuestProcessState::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataQuestProcessState::CDataQuestProcessState() {
+    this->m_usProcessNo = 0;
+    this->m_usSequenceNo = 0;
+    this->m_usBlockNo = 0;
 }
 
 inline void* CDataQuestProgressWork::operator new(size_t sz, void* p_addr) {
@@ -3911,6 +4030,11 @@ inline void* CDataRaidBossNoticeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataRaidBossNoticeData::CDataRaidBossNoticeData() {
+    this->m_unRaidBossType = 0;
+    this->m_unPlayTimeSec = 0;
+}
+
 inline void* CDataRaidBossPlayStartData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3921,6 +4045,10 @@ inline void* CDataRankingRewardRecord::operator new(size_t sz, void* p_addr) {
 
 inline void* CDataRecommendedQuestInfoList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataRecommendedQuestInfoList::CDataRecommendedQuestInfoList() {
+    this->m_unAreaId = 0;
 }
 
 inline void* CDataRewardAbility::operator new(size_t sz, void* p_addr) {
@@ -4021,12 +4149,24 @@ inline void* CDataSetQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataSetQuestList::CDataSetQuestList() {
+}
+
 inline void* CDataSetQuestOpenDate::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataSetQuestOpenDate::CDataSetQuestOpenDate() {
+    this->m_ullOpenDate = 0;
+    this->m_unAreaId = 0;
+}
+
 inline void* CDataSetQuestOrderList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataSetQuestOrderList::CDataSetQuestOrderList() {
+    this->m_unDistributeId = 0;
 }
 
 inline void* CDataTimeGainQuestList::operator new(size_t sz, void* p_addr) {
@@ -4037,28 +4177,55 @@ inline void* CDataTimeGainQuestPlayStartData::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
+inline CDataTimeGainQuestPlayStartData::CDataTimeGainQuestPlayStartData() {
+}
+
 inline void* CDataTimeLimitedQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataTimeLimitedQuestList::CDataTimeLimitedQuestList() {
+    this->m_unBannerId = 0;
+    this->m_unTextId = 0;
 }
 
 inline void* CDataTimeLimitedQuestOrderList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataTimeLimitedQuestOrderList::CDataTimeLimitedQuestOrderList() {
+}
+
 inline void* CDataTutorialQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataTutorialQuestList::CDataTutorialQuestList() {
+    this->m_ucEnableCancel = 0;
 }
 
 inline void* CDataTutorialQuestOrderList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataTutorialQuestOrderList::CDataTutorialQuestOrderList() {
+    this->m_ucEnableCancel = 0;
+}
+
 inline void* CDataWorldManageQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataWorldManageQuestList::CDataWorldManageQuestList() {
+    this->m_ucIsTutorialGuide = 0;
+}
+
 inline void* CDataWorldManageQuestOrderList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataWorldManageQuestOrderList::CDataWorldManageQuestOrderList() {
+    this->m_ucIsTutorialGuide = 0;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -4161,6 +4328,10 @@ inline MtAllocator* CDataFortDefensePlayStartData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataFortDefensePlayStartData::DTI);
 }
 
+inline void* CDataFortDefensePlayStartData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataFortDefensePlayStartData::DTI)->memAlloc(sz, align, ::CDataFortDefensePlayStartData::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataGetRewardBoxItem::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGetRewardBoxItem::DTI);
 }
@@ -4223,6 +4394,22 @@ inline MtAllocator* CDataPartyQuestProgressInfo::getAllocator() {
 
 inline void* CDataPartyQuestProgressInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataPartyQuestProgressInfo::DTI)->memAlloc(sz, align, ::CDataPartyQuestProgressInfo::DTI.::MtDTI::getID());
+}
+
+inline void* CDataPawnDungeonNoticeData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataPawnDungeonNoticeData::DTI)->memAlloc(sz, align, ::CDataPawnDungeonNoticeData::DTI.::MtDTI::getID());
+}
+
+inline void CDataPawnDungeonNoticeData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataPawnDungeonNoticeData::DTI)->memFree(p_addr);
+}
+
+inline void* CDataPawnDungeonPlayStartData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataPawnDungeonPlayStartData::DTI)->memAlloc(sz, align, ::CDataPawnDungeonPlayStartData::DTI.::MtDTI::getID());
+}
+
+inline void CDataPawnDungeonPlayStartData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataPawnDungeonPlayStartData::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataPawnDungeonReward::getAllocator() {
@@ -4337,6 +4524,10 @@ inline MtAllocator* CDataQuestPointDetail::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataQuestPointDetail::DTI);
 }
 
+inline void* CDataQuestPointDetail::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataQuestPointDetail::DTI)->memAlloc(sz, align, ::CDataQuestPointDetail::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataQuestPointDetailRecord::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataQuestPointDetailRecord::DTI);
 }
@@ -4439,6 +4630,10 @@ inline MtAllocator* CDataTimeGainQuestList::getAllocator() {
 
 inline MtAllocator* CDataTimeGainQuestPlayStartData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataTimeGainQuestPlayStartData::DTI);
+}
+
+inline void* CDataTimeGainQuestPlayStartData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataTimeGainQuestPlayStartData::DTI)->memAlloc(sz, align, ::CDataTimeGainQuestPlayStartData::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataTimeLimitedQuestList::getAllocator() {

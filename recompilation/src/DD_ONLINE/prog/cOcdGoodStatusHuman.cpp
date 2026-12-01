@@ -70,6 +70,7 @@ f32 cOcdElementCover::getAdjustDamageRate() const {
 }
 
 void cOcdElementCover::callbackHitShlCondition_Catch(const cShlConditionInfo* pShlInfo) {
+    // Approximate from the ELF
     this->cOcdBase::callbackHitShlCondition_Catch(pShlInfo);
     if (pShlInfo == nullptr) {
         return;

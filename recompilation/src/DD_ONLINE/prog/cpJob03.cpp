@@ -117,6 +117,7 @@ cpJob03::cpJob03() {
 }
 
 __attribute__((noinline)) cpJob03::~cpJob03() {
+    // Approximate from the ELF
     if (mpLandEfcUnit != nullptr) {
         sUnit::getInstance()->remove(static_cast<cUnit*>(mpLandEfcUnit));
         if (mpLandEfcUnit != nullptr) {
@@ -165,6 +166,7 @@ void cpJob03::setup() {
 }
 
 void cpJob03::kill() {
+    // Approximate from the ELF
     if (mpCstmSkillShlSeList.elems[0] != nullptr) {
         mpCstmSkillShlSeList.elems[0]->cResource::release();
         mpCstmSkillShlSeList.elems[0] = nullptr;
@@ -370,6 +372,7 @@ __attribute__((weak)) void cpJob03::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void cpJob03::callbackAttack(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     uDDOModel* t0 = pHitInfo->mpAtkModel;
     if (t0 == nullptr) {
         return;

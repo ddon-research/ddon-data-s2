@@ -26,6 +26,7 @@ const MtDTI& cStageMap::getDTI() const {
 }
 
 cStageMap::~cStageMap() {
+    // Approximate from the ELF
     if (mParamList.mLength != 0) {
         u32 v0_0 = mParamList.mLength;
         unsigned int i0_3 = 0;
@@ -93,6 +94,7 @@ inline cStageMap::cParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cStageMap::cParam::MyDTI cStageMap::cParam::DTI("cStageMap::cParam", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cStageMap::cParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cStageMap::cParam;
 }
 
@@ -128,6 +130,7 @@ u32 rStageMap::getDataVersion() const {
 }
 
 bool rStageMap::isField(u32 stageNo) {
+    // Approximate from the ELF
     u32 t0 = getDataNum();
     unsigned int i3 = 0;
     if (t0 != 0) {
@@ -145,6 +148,7 @@ bool rStageMap::isField(u32 stageNo) {
 }
 
 bool rStageMap::isPartsStage(u32 stageNo) {
+    // Approximate from the ELF
     u32 t0 = getDataNum();
     unsigned int i3 = 0;
     if (t0 != 0) {
@@ -200,6 +204,7 @@ template cStageMap* rTbl2<cStageMap>::getData(unsigned int);
 
 template bool rTbl2<cStageMap>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cStageMap>::loadCore(MtDataReader&);
 
 template const cStageMap* rTbl2<cStageMap>::getData(unsigned int) const;

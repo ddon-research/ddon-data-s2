@@ -17,6 +17,7 @@ const MtDTI& rNPCMotionSet::getDTI() const {
 }
 
 rNPCMotionSet::~rNPCMotionSet() {
+    // Approximate from the ELF
     unsigned int i0_8 = 0;
     unsigned int i1_3;
     for (;;) {
@@ -58,7 +59,7 @@ __attribute__((weak)) bool rNPCMotionSet::load(MtStream& in) {
         const u32 nSizeBinary = r.readU32();
         void* pBinaryInfo = MtMemoryAllocator::getAllocator(rNPCMotionSet::DTI)->memAlloc(nSizeBinary, 16);
         u8* pBinaryCursor = static_cast<u8*>(pBinaryInfo) + nInfoNum * sizeof(InfoBinary);
-        pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~15ul);
+        pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~size_t(15));
         for (u32 i = 0; i < nInfoNum; ++i) {
             InfoBinary* pBinary = new (&static_cast<InfoBinary*>(pBinaryInfo)[i]) InfoBinary;
             pBinary->mTransOff = r.readU8() == 1;
@@ -83,7 +84,7 @@ __attribute__((weak)) bool rNPCMotionSet::load(MtStream& in) {
                 pBinary->mDisableCancel = r.readU8() != 0;
             }
             pBinaryCursor += nMotDataNum * sizeof(InfoBinary::MotDataBinary);
-            pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~15ul);
+            pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~size_t(15));
             pBinary->mpMotList = static_cast<InfoBinary::MotDataBinary*>(pMotData);
             pBinary->mMotListNum = nMotDataNum;
         }
@@ -174,6 +175,7 @@ inline rNPCMotionSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 rNPCMotionSet::MyDTI rNPCMotionSet::DTI("rNPCMotionSet", &::cResource::DTI, 208ul, 0u, 0u);
 
 MtObject* rNPCMotionSet::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rNPCMotionSet;
 }
 

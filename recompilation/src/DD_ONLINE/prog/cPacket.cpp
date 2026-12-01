@@ -33,6 +33,7 @@ __attribute__((weak)) int nPacket::Read(CPacket& packet, u8& v) {
 }
 
 __attribute__((weak)) int nPacket::Read(CPacket& packet, u32& v) {
+    // Approximate from the ELF
     if (packet.m_pWriter >= (&packet.m_pReader[4])) {
         v = (((([](const void* p) -> unsigned int { typedef const unsigned int t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) & 255) * 0x1000000u) | ((([](const void* p) -> unsigned int { typedef const unsigned int t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 8) & 255u) * 0x10000u)) | ((([](const void* p) -> unsigned int { typedef const unsigned int t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 16) & 255u) * 256u)) | (([](const void* p) -> unsigned int { typedef const unsigned int t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 24) & 255u);
         packet.m_pReader = &packet.m_pReader[4];
@@ -43,6 +44,7 @@ __attribute__((weak)) int nPacket::Read(CPacket& packet, u32& v) {
 }
 
 __attribute__((weak)) int nPacket::Read(CPacket& packet, u64& v) {
+    // Approximate from the ELF
     if (packet.m_pWriter >= (&packet.m_pReader[8])) {
         v = static_cast<u64>(([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) * 0x100000000000000ul) + (((((((([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) & 0xFF00) * 0x10000000000ul) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) & 0xFF0000) * 0x1000000ul)) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) * 256) & 0xFF00000000ul)) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 8) & 0xFF000000ul)) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 24) & 0xFF0000ul)) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 40) & 0xFF00ul)) | ([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 56)));
         packet.m_pReader = &packet.m_pReader[8];
@@ -53,6 +55,7 @@ __attribute__((weak)) int nPacket::Read(CPacket& packet, u64& v) {
 }
 
 int nPacket::Read(CPacket& packet, s8& v) {
+    // Approximate from the ELF
     if (packet.m_pWriter >= (&packet.m_pReader[1])) {
         v = static_cast<s8>(*packet.m_pReader);
         packet.m_pReader = &packet.m_pReader[1];
@@ -63,6 +66,7 @@ int nPacket::Read(CPacket& packet, s8& v) {
 }
 
 __attribute__((weak)) int nPacket::Read(CPacket& packet, s32& v) {
+    // Approximate from the ELF
     if (packet.m_pWriter >= (&packet.m_pReader[4])) {
         v = static_cast<s32>((((([](const void* p) -> unsigned int { typedef const unsigned int t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) & 255) * 0x1000000u) | ((([](const void* p) -> unsigned int { typedef const unsigned int t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 8) & 255u) * 0x10000u)) | ((([](const void* p) -> unsigned int { typedef const unsigned int t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 16) & 255u) * 256u)) | (([](const void* p) -> unsigned int { typedef const unsigned int t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 24) & 255u));
         packet.m_pReader = &packet.m_pReader[4];
@@ -73,6 +77,7 @@ __attribute__((weak)) int nPacket::Read(CPacket& packet, s32& v) {
 }
 
 __attribute__((weak)) int nPacket::Read(CPacket& packet, s64& v) {
+    // Approximate from the ELF
     if (packet.m_pWriter >= (&packet.m_pReader[8])) {
         v = static_cast<s64>(([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) * 0x100000000000000ul) + (((((((([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) & 0xFF00) * 0x10000000000ul) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) & 0xFF0000) * 0x1000000ul)) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) * 256) & 0xFF00000000ul)) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 8) & 0xFF000000ul)) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 24) & 0xFF0000ul)) | (([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 40) & 0xFF00ul)) | ([](const void* p) -> unsigned long { typedef const unsigned long t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader)) >> 56)));
         packet.m_pReader = &packet.m_pReader[8];
@@ -83,6 +88,7 @@ __attribute__((weak)) int nPacket::Read(CPacket& packet, s64& v) {
 }
 
 __attribute__((weak)) int nPacket::Read(CPacket& packet, bool& v) {
+    // Approximate from the ELF
     if (packet.m_pWriter >= (&packet.m_pReader[1])) {
         v = static_cast<bool>(*packet.m_pReader);
         packet.m_pReader = &packet.m_pReader[1];
@@ -109,6 +115,7 @@ __attribute__((weak)) int nPacket::Read(CPacket& packet, f64& v) {
 }
 
 __attribute__((weak)) int nPacket::Read(CPacket& packet, u16& v) {
+    // Approximate from the ELF
     if (packet.m_pWriter >= (&packet.m_pReader[2])) {
         v = __builtin_bswap16(static_cast<unsigned short>([](const void* p) -> unsigned short { typedef const unsigned short t __attribute__((aligned(1))); return *static_cast<t*>(p); }(&(*packet.m_pReader))));
         packet.m_pReader = &packet.m_pReader[2];
@@ -139,6 +146,7 @@ int nPacket::Write(CPacket& packet, u8 v) {
 }
 
 int nPacket::Write(CPacket& packet, u32 v) {
+    // Approximate from the ELF
     if (packet.Capacity() > 3ul) {
         [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(((((v & 255u) * 0x1000000u) | (((v >> 8) & 255u) * 0x10000u)) | (((v >> 16) & 255u) * 256u)) | ((v >> 24) & 255u), &(*packet.m_pWriter));
         packet.m_pWriter = &packet.m_pWriter[4];
@@ -149,6 +157,7 @@ int nPacket::Write(CPacket& packet, u32 v) {
 }
 
 int nPacket::Write(CPacket& packet, u64 v) {
+    // Approximate from the ELF
     if (packet.Capacity() > 7ul) {
         [](unsigned long v, void* p) { typedef unsigned long t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(static_cast<unsigned long>((v * 0x100000000000000ul) + ((((((((v & 0xFF00ul) * 0x10000000000ul) | ((v & 0xFF0000ul) * 0x1000000ul)) | ((v * 256ul) & 0xFF00000000ul)) | ((v >> 8) & 0xFF000000ul)) | ((v >> 24) & 0xFF0000ul)) | ((v >> 40) & 0xFF00ul)) | (v >> 56))), &(*packet.m_pWriter));
         packet.m_pWriter = &packet.m_pWriter[8];
@@ -159,6 +168,7 @@ int nPacket::Write(CPacket& packet, u64 v) {
 }
 
 int nPacket::Write(CPacket& packet, s8 v) {
+    // Approximate from the ELF
     if (packet.m_pWriter != packet.m_pEnd) {
         *packet.m_pWriter = static_cast<unsigned char>(v);
         packet.m_pWriter = &packet.m_pWriter[1];
@@ -169,6 +179,7 @@ int nPacket::Write(CPacket& packet, s8 v) {
 }
 
 int nPacket::Write(CPacket& packet, s32 v) {
+    // Approximate from the ELF
     if (packet.Capacity() > 3ul) {
         [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(static_cast<unsigned int>(((static_cast<unsigned long>((v & 255) * 16777216) | static_cast<unsigned long>(((static_cast<unsigned int>(v) >> 8) & 255u) * 0x10000u)) | static_cast<unsigned long>(((static_cast<unsigned int>(v) >> 16) & 255u) * 256u)) | static_cast<unsigned long>((static_cast<unsigned int>(v) >> 24) & 255u)), &(*packet.m_pWriter));
         packet.m_pWriter = &packet.m_pWriter[4];
@@ -179,6 +190,7 @@ int nPacket::Write(CPacket& packet, s32 v) {
 }
 
 int nPacket::Write(CPacket& packet, s64 v) {
+    // Approximate from the ELF
     if (packet.Capacity() > 7ul) {
         [](unsigned long v, void* p) { typedef unsigned long t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }((v * 72057594037927936l) + ((((((static_cast<unsigned long>((v & 0xFF00l) * 1099511627776l) | static_cast<unsigned long>((v & 0xFF0000l) * 16777216l)) | static_cast<unsigned long>((v * 256l) & 0xFF00000000l)) | ((static_cast<unsigned long>(v) >> 8) & 0xFF000000ul)) | ((static_cast<unsigned long>(v) >> 24) & 0xFF0000ul)) | ((static_cast<unsigned long>(v) >> 40) & 0xFF00ul)) | (static_cast<unsigned long>(v) >> 56)), &(*packet.m_pWriter));
         packet.m_pWriter = &packet.m_pWriter[8];
@@ -189,6 +201,7 @@ int nPacket::Write(CPacket& packet, s64 v) {
 }
 
 int nPacket::Write(CPacket& packet, bool v) {
+    // Approximate from the ELF
     unsigned char* t0 = packet.m_pWriter;
     if (t0 != packet.m_pEnd) {
         *t0 = static_cast<unsigned char>(v);
@@ -200,6 +213,7 @@ int nPacket::Write(CPacket& packet, bool v) {
 }
 
 int nPacket::Write(CPacket& packet, const unsigned char* pBuf, int size) {
+    // Approximate from the ELF
     if (static_cast<unsigned long>(packet.Capacity()) >= static_cast<unsigned long>(size)) {
         memcpy(static_cast<void*>(packet.m_pWriter), static_cast<const void*>(pBuf), size);
         packet.m_pWriter = &packet.m_pWriter[size];
@@ -220,6 +234,7 @@ __attribute__((weak)) int nPacket::Write(CPacket& packet, f64 v) {
 }
 
 int nPacket::Write(CPacket& packet, u16 v) {
+    // Approximate from the ELF
     if (packet.Capacity() > 1ul) {
         [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(v)), &(*packet.m_pWriter));
         packet.m_pWriter = &packet.m_pWriter[2];

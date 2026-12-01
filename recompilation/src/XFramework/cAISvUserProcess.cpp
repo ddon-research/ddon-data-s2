@@ -19,6 +19,7 @@ const MtDTI& cAISvUserProcess::getDTI() const {
 }
 
 cAISvUserProcess::~cAISvUserProcess() {
+    // Approximate from the ELF
     if (mpContainerListTop != nullptr) {
         for (cAIUserProcessContainer* v0_5 = mpContainerListTop;;) {
             cAIUserProcessContainer* t0 = v0_5->mpNext;
@@ -68,6 +69,7 @@ __attribute__((weak)) void cAISvUserProcess::addContainer(cAIUserProcessContaine
 }
 
 u32 cAISvUserProcess::getContainerNum() {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (cAIUserProcessContainer* pc = mpContainerListTop;;) {
         if (pc == nullptr) {
@@ -84,6 +86,7 @@ __attribute__((weak)) void cAISvUserProcess::setContainerNum(u32 num) {
 }
 
 cAIUserProcessContainer* cAISvUserProcess::getContainer(u32 index) {
+    // Approximate from the ELF
     cAIUserProcessContainer* v1_0;
     if (index == 0) {
         v1_0 = mpContainerListTop;
@@ -112,6 +115,7 @@ cAIUserProcessContainer* cAISvUserProcess::getContainer(u32 index) {
 }
 
 cAIUserProcessContainer* cAISvUserProcess::searchContainer(MT_CTSTR n) {
+    // Approximate from the ELF
     cAIUserProcessContainer* v2_8;
     if (mpContainerListTop == nullptr) {
         v2_8 = nullptr;
@@ -166,6 +170,7 @@ __attribute__((weak)) void cAISvUserProcess::entryUserObject(const MtDTI* pDTI, 
 }
 
 cAISvUserProcess::UserObjectInfo* cAISvUserProcess::searchUserObjectInfo(MT_CTSTR n) {
+    // Approximate from the ELF
     UserObjectInfo* v2_8;
     if (mpUserObjectInfoListTop == nullptr) {
         v2_8 = nullptr;

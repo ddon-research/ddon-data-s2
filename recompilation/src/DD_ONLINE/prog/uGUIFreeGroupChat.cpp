@@ -36,6 +36,7 @@ const MtDTI& uGUIFreeGroupChat::getDTI() const {
 }
 
 uGUIFreeGroupChat::~uGUIFreeGroupChat() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -134,6 +135,7 @@ void uGUIFreeGroupChat::updateExit() {
 }
 
 void uGUIFreeGroupChat::changeDisp() {
+    // Approximate from the ELF
     if (mDispMode != 0) {
         mGUIFreeGrpChatObj.msg_slct_union->setVisible(false);
         cGUIObjMessage* t0 = mGUIFreeGrpChatObj.msg_slct_lobby;
@@ -217,8 +219,7 @@ u32 uGUIFreeGroupChat::evCtrlBtnClick(cControl::Message* msg) {
 }
 
 __attribute__((weak)) MtObject* uGUIFreeGroupChat::MyDTI::newInstance() const {
-    DDON_STUB("uGUIFreeGroupChat::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIFreeGroupChat;
 }
 
 const MtDTI& uGUIFreeGroupChat::cPlInfo::getDTI() const {

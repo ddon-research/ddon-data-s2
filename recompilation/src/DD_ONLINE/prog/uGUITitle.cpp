@@ -49,6 +49,7 @@ void* uGUITitle::operator new(size_t sz, u32 align) {
 }
 
 uGUITitle::uGUITitle() : uGUIBase(0u, false) {
+    // Approximate from the ELF
     mpInstAnimLogoBack = nullptr;
     mpInstAnimFixLogo = nullptr;
     mpInstScr = nullptr;
@@ -230,6 +231,7 @@ __attribute__((weak)) void uGUITitle::updateGameExit() {
 }
 
 u32 uGUITitle::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
             switch ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) - 1u) {
@@ -466,6 +468,7 @@ inline uGUITitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 uGUITitle::MyDTI uGUITitle::DTI("uGUITitle", &::uGUIBase::DTI, 2640ul, 0u, 0u);
 
 MtObject* uGUITitle::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUITitle;
 }
 

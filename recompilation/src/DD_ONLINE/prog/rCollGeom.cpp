@@ -108,5 +108,6 @@ template const cCollGeom* rTbl2<cCollGeom>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCollGeom>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCollGeom>::~rTbl2();
 

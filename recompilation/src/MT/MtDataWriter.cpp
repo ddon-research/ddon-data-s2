@@ -38,6 +38,7 @@ MtDataWriter::~MtDataWriter() {
 }
 
 void MtDataWriter::writeU16(u16 n) {
+    // Approximate from the ELF
     if ((mSeekPt + 1u) >= mBufsiz) {
         flush();
     }
@@ -46,6 +47,7 @@ void MtDataWriter::writeU16(u16 n) {
 }
 
 void MtDataWriter::writeU32(u32 n) {
+    // Approximate from the ELF
     if ((mSeekPt + 3u) >= mBufsiz) {
         flush();
     }
@@ -54,6 +56,7 @@ void MtDataWriter::writeU32(u32 n) {
 }
 
 void MtDataWriter::writeU64(u64 n) {
+    // Approximate from the ELF
     if ((mSeekPt + 7u) >= mBufsiz) {
         flush();
     }
@@ -62,6 +65,7 @@ void MtDataWriter::writeU64(u64 n) {
 }
 
 void MtDataWriter::writeS16(s16 n) {
+    // Approximate from the ELF
     if ((mSeekPt + 1u) >= mBufsiz) {
         flush();
     }
@@ -70,6 +74,7 @@ void MtDataWriter::writeS16(s16 n) {
 }
 
 void MtDataWriter::writeS32(s32 n) {
+    // Approximate from the ELF
     if ((mSeekPt + 3u) >= mBufsiz) {
         flush();
     }
@@ -78,6 +83,7 @@ void MtDataWriter::writeS32(s32 n) {
 }
 
 void MtDataWriter::writeS64(s64 n) {
+    // Approximate from the ELF
     if ((mSeekPt + 7u) >= mBufsiz) {
         flush();
     }
@@ -86,6 +92,7 @@ void MtDataWriter::writeS64(s64 n) {
 }
 
 void MtDataWriter::writeF32(f32 n) {
+    // Approximate from the ELF
     if ((mSeekPt + 3u) >= mBufsiz) {
         flush();
     }
@@ -94,6 +101,7 @@ void MtDataWriter::writeF32(f32 n) {
 }
 
 void MtDataWriter::writeF64(f64 n) {
+    // Approximate from the ELF
     if ((mSeekPt + 7u) >= mBufsiz) {
         flush();
     }
@@ -253,6 +261,7 @@ __attribute__((weak)) void MtDataWriter::writeLabel(const void* addr) {
 }
 
 void MtDataWriter::pushLabel() {
+    // Approximate from the ELF
     s32 t0 = mFramePt;
     mFrameStack[t0 + 1] = mFrameStack[t0];
     s32 t1 = mFramePt;
@@ -283,10 +292,12 @@ u32 MtDataWriter::getLength() {
 }
 
 void MtDataWriter::setU32(u32 bufofs, u32 value) {
+    // Approximate from the ELF
     [](unsigned int v, void* p) { typedef unsigned int t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(value, &mBuffer[bufofs]);
 }
 
 void MtDataWriter::setU64(u32 bufofs, u64 value) {
+    // Approximate from the ELF
     [](unsigned long v, void* p) { typedef unsigned long t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(static_cast<unsigned long>(value), &mBuffer[bufofs]);
 }
 

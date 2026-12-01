@@ -29,6 +29,7 @@ void* uSkyCloudModel::operator new(size_t sz, u32 align) {
 }
 
 uSkyCloudModel::uSkyCloudModel() {
+    // Approximate from the ELF
     mWeatherID = -1;
     mDayOnly = false;
     mViewType = 0;
@@ -100,6 +101,7 @@ inline uSkyCloudModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uSkyCloudModel::MyDTI uSkyCloudModel::DTI("uSkyCloudModel", &::uBaseModel::DTI, 4640ul, 0u, 0u);
 
 MtObject* uSkyCloudModel::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uSkyCloudModel;
 }
 

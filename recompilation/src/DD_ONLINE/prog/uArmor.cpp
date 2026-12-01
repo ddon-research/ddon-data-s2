@@ -139,6 +139,7 @@ __attribute__((weak)) void uArmor::createComponent() {
 }
 
 void uArmor::callbackUpdateMatrix() {
+    // Approximate from the ELF
     updateLocalMatrix();
     updateWorldMatrix();
     uModel* v0_8 = mpOwner;

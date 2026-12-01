@@ -309,6 +309,7 @@ u32 rMaterial::getTextureNum() {
 }
 
 u32 rMaterial::getMaterialIndexFromName(MT_CTSTR name) {
+    // Approximate from the ELF
     unsigned int v2_8;
     if (mpHeader == nullptr) {
         v2_8 = 0x7FFFFFFF;

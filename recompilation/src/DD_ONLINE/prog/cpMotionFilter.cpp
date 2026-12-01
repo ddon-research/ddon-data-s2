@@ -50,6 +50,7 @@ cpMotionFilter::cpMotionFilter() {
 }
 
 cpMotionFilter::~cpMotionFilter() {
+    // Approximate from the ELF
     for (unsigned int i0_3 = 0; i0_3 != 10; i0_3 = i0_3 + 1u) {
         if (mpMotFilter[i0_3] != nullptr) {
             mpMotFilter[i0_3]->remove();
@@ -70,6 +71,7 @@ void cpMotionFilter::setup() {
 }
 
 void cpMotionFilter::move() {
+    // Approximate from the ELF
     if (mActive) {
         if (mpModel != nullptr) {
             if (!mSleep) {
@@ -147,6 +149,7 @@ __attribute__((weak)) void cpMotionFilter::createConstraint() {
 }
 
 void cpMotionFilter::removeConstraint() {
+    // Approximate from the ELF
     for (u32 i = 0; i != 10; i = i + 1u) {
         if (mpMotFilter[i] != nullptr) {
             mpMotFilter[i]->remove();

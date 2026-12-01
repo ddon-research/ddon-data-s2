@@ -33,6 +33,7 @@ const MtDTI& rBakeJoint::getDTI() const {
 }
 
 rBakeJoint::~rBakeJoint() {
+    // Approximate from the ELF
 }
 
 bool rBakeJoint::loadData(MtDataReader& r, cBakeJoint* pData) {
@@ -93,5 +94,6 @@ template const cBakeJoint* rTbl2<cBakeJoint>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cBakeJoint>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cBakeJoint>::~rTbl2();
 

@@ -174,6 +174,7 @@ inline cSoundTriggerLayoutInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cSoundTriggerLayoutInfo::MyDTI cSoundTriggerLayoutInfo::DTI("cSoundTriggerLayoutInfo", &::cSoundLayoutInfo::DTI, 128ul, 0u, 0u);
 
 MtObject* cSoundTriggerLayoutInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cSoundTriggerLayoutInfo;
 }
 
@@ -185,6 +186,7 @@ cSoundTriggerListener::~cSoundTriggerListener() {
 }
 
 void cSoundTriggerListener::notified(const nZone::cLayoutElement& e) {
+    // Approximate from the ELF
     MtObject* v0_3 = e.getExtendObj();
     if (v0_3 != nullptr) {
         const MtDTI& t0 = e.mpShapeInfo->getDTI();
@@ -275,6 +277,7 @@ const MtDTI& nSoundTrigger::cCurveSetContents::getDTI() const {
 }
 
 nSoundTrigger::cCurveSetContents::~cCurveSetContents() {
+    // Approximate from the ELF
     if (mpCurveSetA != nullptr) {
         mpCurveSetA->release();
         mpCurveSetA = nullptr;
@@ -322,6 +325,7 @@ const MtDTI& nSoundTrigger::cDirectionalSetContents::getDTI() const {
 }
 
 nSoundTrigger::cDirectionalSetContents::~cDirectionalSetContents() {
+    // Approximate from the ELF
     if (mpDirectionalSetA != nullptr) {
         mpDirectionalSetA->release();
         mpDirectionalSetA = nullptr;
@@ -369,6 +373,7 @@ const MtDTI& nSoundTrigger::cEQContents::getDTI() const {
 }
 
 nSoundTrigger::cEQContents::~cEQContents() {
+    // Approximate from the ELF
     if (mpEQA != nullptr) {
         mpEQA->release();
         mpEQA = nullptr;
@@ -441,6 +446,7 @@ void nSoundTrigger::cFreeWorkContents::createProperty(MtPropertyList& s) {
 }
 
 void nSoundTrigger::cFreeWorkContents::copyAToB() {
+    // Approximate from the ELF
     mFreeWorkB[0] = mFreeWorkA[0];
     mFreeWorkB[1] = mFreeWorkA[1];
     mFreeWorkB[2] = mFreeWorkA[2];
@@ -448,6 +454,7 @@ void nSoundTrigger::cFreeWorkContents::copyAToB() {
 }
 
 void nSoundTrigger::cFreeWorkContents::copyBToA() {
+    // Approximate from the ELF
     mFreeWorkA[0] = mFreeWorkB[0];
     mFreeWorkA[1] = mFreeWorkB[1];
     mFreeWorkA[2] = mFreeWorkB[2];
@@ -467,6 +474,7 @@ const MtDTI& nSoundTrigger::cPlaySeqSeContents::getDTI() const {
 }
 
 nSoundTrigger::cPlaySeqSeContents::~cPlaySeqSeContents() {
+    // Approximate from the ELF
     if (mpSequenceSeA != nullptr) {
         mpSequenceSeA->release();
         mpSequenceSeA = nullptr;
@@ -514,6 +522,7 @@ const MtDTI& nSoundTrigger::cReverbContents::getDTI() const {
 }
 
 nSoundTrigger::cReverbContents::~cReverbContents() {
+    // Approximate from the ELF
     if (mpReverbA != nullptr) {
         mpReverbA->release();
         mpReverbA = nullptr;
@@ -566,6 +575,7 @@ const MtDTI& nSoundTrigger::cSeContents::getDTI() const {
 }
 
 nSoundTrigger::cSeContents::~cSeContents() {
+    // Approximate from the ELF
     if (mpRequestA != nullptr) {
         mpRequestA->release();
         mpRequestA = nullptr;
@@ -614,6 +624,7 @@ const MtDTI& nSoundTrigger::cStopSeqSeContents::getDTI() const {
 }
 
 nSoundTrigger::cStopSeqSeContents::~cStopSeqSeContents() {
+    // Approximate from the ELF
 }
 
 MtUI* nSoundTrigger::cStopSeqSeContents::createUI(MtProperty& prop) {
@@ -656,6 +667,7 @@ const MtDTI& nSoundTrigger::cStreamContents::getDTI() const {
 }
 
 nSoundTrigger::cStreamContents::~cStreamContents() {
+    // Approximate from the ELF
     if (mpStreamRequestA != nullptr) {
         mpStreamRequestA->release();
         mpStreamRequestA = nullptr;
@@ -704,6 +716,7 @@ const MtDTI& nSoundTrigger::cSubMixerContents::getDTI() const {
 }
 
 nSoundTrigger::cSubMixerContents::~cSubMixerContents() {
+    // Approximate from the ELF
     if (mpSubMixerA != nullptr) {
         mpSubMixerA->release();
         mpSubMixerA = nullptr;
@@ -807,14 +820,17 @@ cSoundZoneListener* uSoundTrigger::getZoneListener() {
 }
 
 MtVector3 uSoundTrigger::getZoneListenerPos() {
+    // Approximate from the ELF
     return (&mZoneListener)->myPos();
 }
 
 void uSoundTrigger::setZoneListenerPos(const MtVector3& NewListenerPos) {
+    // Approximate from the ELF
     (&mZoneListener)->setMyPos(NewListenerPos);
 }
 
 void uSoundTrigger::clearZoneHit() {
+    // Approximate from the ELF
     this->uSoundZoneBase::clearZoneHit();
     cZoneLayout* t0 = getZoneLayout();
     if (t0 != nullptr) {
@@ -858,6 +874,7 @@ __attribute__((weak)) void uSoundTrigger::checkHitPanel() {
 }
 
 __attribute__((weak)) void uSoundTrigger::initPanel() {
+    // Approximate from the ELF
     cZoneLayout* pZone = getZoneLayout();
     if (pZone != nullptr) {
         const u32 layoutNum = pZone->getLayoutElementNum();

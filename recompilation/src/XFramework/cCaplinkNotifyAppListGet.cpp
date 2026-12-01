@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::NotifyAppListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mNotifyAppInfoTbl.mAutoDelete = true;
     if (mNotifyAppInfoTbl.mLength != 0) {
@@ -78,6 +79,7 @@ inline nCaplink::NotifyAppListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 nCaplink::NotifyAppListGetReqCtx::MyDTI nCaplink::NotifyAppListGetReqCtx::DTI("NotifyAppListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
 MtObject* nCaplink::NotifyAppListGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::NotifyAppListGetReqCtx;
 }
 

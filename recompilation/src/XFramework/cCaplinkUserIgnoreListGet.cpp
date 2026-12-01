@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::UserIgnoreListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mIgnoreUserInfoTbl.mAutoDelete = true;
     if (mIgnoreUserInfoTbl.mLength != 0) {
@@ -78,6 +79,7 @@ inline nCaplink::UserIgnoreListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 nCaplink::UserIgnoreListGetReqCtx::MyDTI nCaplink::UserIgnoreListGetReqCtx::DTI("UserIgnoreListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::UserIgnoreListGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::UserIgnoreListGetReqCtx;
 }
 

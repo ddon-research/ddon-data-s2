@@ -78,9 +78,11 @@ void cShlParamAlchemyObj::createPropertySE(MtPropertyList& s) {
 }
 
 cShlParamAlchemyObj::~cShlParamAlchemyObj() {
+    // Approximate from the ELF
 }
 
 void cShlParamAlchemyObj::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     const cShlParamAlchemyObj* pParam = static_cast<const cShlParamAlchemyObj*>(pParamBase);
     mHp = pParam->mHp;
@@ -161,6 +163,7 @@ __attribute__((weak)) void uShlAlchemyObj::callbackDamage(cHitInfo* pInfo) {
 }
 
 void uShlAlchemyObj::requestAngle(const MtQuaternion& quat) {
+    // Approximate from the ELF
     mQuat.x = quat.x;
     mQuat.y = quat.y;
     mQuat.z = quat.z;

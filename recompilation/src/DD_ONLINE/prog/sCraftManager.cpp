@@ -83,6 +83,7 @@ void sCraftManager::move() {
 }
 
 void sCraftManager::reset() {
+    // Approximate from the ELF
     mCraftCtrl.mRecipeId = 0;
     mCraftRecipe.clearRecipeList();
     if (mRequest.mLength != 0) {
@@ -188,6 +189,7 @@ u32 sCraftManager::getSupportNumFromPassNum(u32 passNum) {
 }
 
 sCraftManager::cCraftRecipeControl* sCraftManager::getCraftRecipeCtrl(sCraftManager::RECIPE_TYPE type, nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category) {
+    // Approximate from the ELF
     if (type == RECIPE_TYPE_UPGRADE) {
         return &mGradeupRecipeControl[(static_cast<unsigned int>(category - 1) <= 26) ? static_cast<unsigned int>(category - 1) : 0u];
     } else {
@@ -200,6 +202,7 @@ sCraftManager::cCraftRecipeControl* sCraftManager::getCraftRecipeCtrl(sCraftMana
 }
 
 u32 sCraftManager::getPawnSkillLv(u32 pawnId, u32 skill) {
+    // Approximate from the ELF
     cNetGameServer* v0_3 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     u32 v0_4 = v0_3->mMyPawnList.mLength;
     MtObject* v4_1;
@@ -267,6 +270,7 @@ u32 sCraftManager::getPawnSkillLv(u32 pawnId, u32 skill) {
 }
 
 u32 sCraftManager::getMyPawnTotalSkillLv(u32 PawnId) {
+    // Approximate from the ELF
     u32 v0_3 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength;
     unsigned int v9_0;
     if (v0_3 == 0) {
@@ -384,6 +388,7 @@ __attribute__((weak)) u32 sCraftManager::getPawnCraftExp(u32 pawnId) {
 }
 
 u32 sCraftManager::getPawnCraftNextExp(rCraftElementExp* pCraftExp, u32 rank) {
+    // Approximate from the ELF
     if (pCraftExp != nullptr) {
         if (rank < pCraftExp->getDataNum()) {
             cCraftElementExpData* pData = pCraftExp->getData(rank);
@@ -420,6 +425,7 @@ s32 sCraftManager::getMyPawnNum() {
 }
 
 u8 sCraftManager::getMyPawnState(u32 index) {
+    // Approximate from the ELF
     if (index < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength) {
         return static_cast<cPawnListParam*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.getBuffer()[static_cast<int>(index)])->getState();
     } else {
@@ -438,6 +444,7 @@ __attribute__((weak)) u32 sCraftManager::getMyPawnRankAll() {
 }
 
 u32 sCraftManager::getMyPawnId(u32 index) {
+    // Approximate from the ELF
     if (index < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength) {
         return static_cast<u32>(static_cast<cPawnListParam*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.getBuffer()[static_cast<int>(index)])->m_nPawnId);
     } else {
@@ -446,6 +453,7 @@ u32 sCraftManager::getMyPawnId(u32 index) {
 }
 
 bool sCraftManager::isMyPawn(u32 pawnId) {
+    // Approximate from the ELF
     u32 v0_4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength;
     int v2_0;
     if (v0_4 == 0) {
@@ -474,6 +482,7 @@ s32 sCraftManager::getRentalPawnNum() {
 }
 
 u32 sCraftManager::getRentalPawnId(u32 index) {
+    // Approximate from the ELF
     if (index < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mRentedPawnList.mLength) {
         return static_cast<u32>(static_cast<cPawnListParam*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mRentedPawnList.getBuffer()[static_cast<int>(index)])->m_nPawnId);
     } else {
@@ -511,6 +520,7 @@ void sCraftManager::reqCraftColorRegulateItemList() {
 }
 
 void sCraftManager::setCraftColorRegulateItemList(void* packet) {
+    // Approximate from the ELF
     if (packet != nullptr) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(packet) + 12)) != 0) {
             mCraftColorRegulateState = COLOR_REGULATE_STATE_ERROR;
@@ -556,6 +566,7 @@ void sCraftManager::initCraftIrReductionData() {
 }
 
 void sCraftManager::reqCraftIrReductionDataList() {
+    // Approximate from the ELF
     u32 i;
     if (mCraftIrReductionDataState != IR_REDUCTION_DATA_STATE_NONE) {
         if (mCraftIrReductionDataState != IR_REDUCTION_DATA_STATE_CANCEL) {
@@ -648,6 +659,7 @@ __attribute__((weak)) u8 sCraftManager::getCraftIrReductionData(u8 pawnType, u8 
 }
 
 void sCraftManager::releaseCraftIrReductionDataList() {
+    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_3;
@@ -779,6 +791,7 @@ nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE sCraftManager::convRecipeCategory(u32 itemI
         static_cast<const nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE>(20),
         static_cast<const nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE>(21),
     };
+    // Approximate from the ELF
     rItemList::rItemParam* pItemParam = sItemManager::getInstance()->getItemParam(itemId);
     if (pItemParam != nullptr) {
         switch (static_cast<unsigned int>(pItemParam->mCategory - 1)) {
@@ -869,6 +882,7 @@ __attribute__((weak)) sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitC
 }
 
 void sCraftManager::clearCreateRecipeToBaggage() {
+    // Approximate from the ELF
     if (!sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_CRAFT_BAGGAGE_EXTEND)) {
         u32 category = 0;
         u32 i;
@@ -908,6 +922,7 @@ __attribute__((weak)) sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitU
 }
 
 void sCraftManager::clearGradeRecipeToBaggage() {
+    // Approximate from the ELF
     u32 category = 0;
     u32 i;
     for (;;) {
@@ -950,6 +965,7 @@ __attribute__((weak)) sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitB
 }
 
 void sCraftManager::clearPlusItemList() {
+    // Approximate from the ELF
     if (mAddItemList.mLength != 0) {
         u32 v0_0 = mAddItemList.mLength;
         unsigned int i0_3 = 0;
@@ -978,11 +994,13 @@ void sCraftManager::clearPlusItemList() {
 }
 
 void sCraftManager::createPlusItemList(u32 type, u32 rank) {
+    // Approximate from the ELF
     mMaterialCache = static_cast<unsigned char>(static_cast<unsigned long>(mMaterialCache) | static_cast<unsigned long>((type == 0) ? 1 : 2));
     createPlusItemListSub(static_cast<rItemList::MATERIAL_CATEGORY>(static_cast<unsigned long>(type != 0) | 26), rank);
 }
 
 void sCraftManager::createElementItemList(u32 type) {
+    // Approximate from the ELF
     if (type != 0) {
         mMaterialCache = mMaterialCache | 8;
     } else {
@@ -1010,6 +1028,7 @@ __attribute__((weak)) rItemList::rItemParam* sCraftManager::getPlusItemListToIte
 }
 
 void sCraftManager::clearProcessItemListAll() {
+    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -1053,6 +1072,7 @@ __attribute__((weak)) void sCraftManager::createProcessItemList(u32 listType) {
 }
 
 u32 sCraftManager::convEquipCategoryToIndex(nCharacterData::EQUIP_CATEGORY category) {
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_CATEGORY* p2 = sCraftManager::mEquipCategoryTbl;
     do {
@@ -1066,6 +1086,7 @@ u32 sCraftManager::convEquipCategoryToIndex(nCharacterData::EQUIP_CATEGORY categ
 }
 
 u32 sCraftManager::getProcessItemCategoryNum(nCharacterData::EQUIP_CATEGORY category) {
+    // Approximate from the ELF
     const nCharacterData::EQUIP_CATEGORY* p0_0 = sCraftManager::mEquipCategoryTbl;
     unsigned int i0_1 = 0;
     u32 index;
@@ -1119,6 +1140,7 @@ __attribute__((weak)) u32 sCraftManager::getCapPassNum(u32 cap, rCraftCapPass* p
 }
 
 cCraftCapPassData* sCraftManager::getCraftCapDataFromStartLv(rCraftCapPass* pCapRes, u32 startLv) {
+    // Approximate from the ELF
     cCraftCapPassData* v2_0;
     if (pCapRes == nullptr) {
         v2_0 = nullptr;
@@ -1147,6 +1169,7 @@ cCraftCapPassData* sCraftManager::getCraftCapDataFromStartLv(rCraftCapPass* pCap
 }
 
 cCraftCapPassData* sCraftManager::getCraftCapDataFromCapLv(rCraftCapPass* pCapRes, u32 capLv) {
+    // Approximate from the ELF
     cCraftCapPassData* v2_0;
     if (pCapRes == nullptr) {
         v2_0 = nullptr;
@@ -1185,8 +1208,16 @@ __attribute__((weak)) u32 sCraftManager::getCapRecipeToPawnId(u32 pawnId) {
 }
 
 __attribute__((weak)) void sCraftManager::addCraftNotice(u32 pawnId) {
-    DDON_STUB("sCraftManager::addCraftNotice")
-    /* stub */
+    if (mNoticeList.length() >= 10u) {
+        return;
+    }
+    
+    cCraftFinishNotice* pNotice = new (16u) cCraftFinishNotice;
+    if (pNotice != nullptr) {
+        // workaround
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(pNotice) + sizeof(MtObject)) = pawnId;
+        mNoticeList.add(pNotice);
+    }
 }
 
 u64 sCraftManager::getCraftUpGradeExpMax(u32 rank) {
@@ -1250,6 +1281,7 @@ bool sCraftManager::getCategoryCraftPlusMaterial(nCharacterData::EQUIP_CATEGORY 
 }
 
 void sCraftManager::setCategoryCraftPlusMaterial(MtTypedArray<CDataCommonU32>& list) {
+    // Approximate from the ELF
     mMasterPlusCategory[12] = 0;
     mMasterPlusCategory[8] = 0;
     mMasterPlusCategory[9] = 0;
@@ -1277,6 +1309,7 @@ void sCraftManager::setCategoryCraftPlusMaterial(MtTypedArray<CDataCommonU32>& l
 }
 
 void sCraftManager::setSupportNumList(MtTypedArray<CDataCommonU32>& list) {
+    // Approximate from the ELF
     u32 i = 0;
     if (list.size() != 0) {
         do {
@@ -1345,9 +1378,9 @@ inline sCraftManager::CreateItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 sCraftManager::CreateItem::MyDTI sCraftManager::CreateItem::DTI("sCraftManager::CreateItem", &::MtObject::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCraftManager::CreateItem::MyDTI::newInstance() const {
-    DDON_STUB("sCraftManager::CreateItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCraftManager::CreateItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) sCraftManager::CreateItem;
 }
 
 const MtDTI& sCraftManager::cCraftPawnCtrl::getDTI() const {
@@ -1778,6 +1811,7 @@ __attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getTimeSavingCost(nChar
 }
 
 void sCraftManager::cCraftPawnCtrl::getCraftItemCallBack(void* param) {
+    // Approximate from the ELF
     if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(param) + 136)) > -1) {
         mCraftReqResult = CRAFT_REQ_RESULT_SUCCESS;
         static_cast<sNetworkExt*>(sNetwork::getInstance())->requestAward(3);
@@ -1864,6 +1898,7 @@ u32 sCraftManager::cCraftPawnCtrl::getCraftProgressListItemNum(u32 index) {
 }
 
 void sCraftManager::cCraftPawnCtrl::startUpGradeCallBack(void* param) {
+    // Approximate from the ELF
     if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(param) + 136)) > -1) {
         mCraftReqResult = CRAFT_REQ_RESULT_SUCCESS;
         static_cast<sNetworkExt*>(sNetwork::getInstance())->requestAward(4);
@@ -2076,6 +2111,7 @@ const MtDTI& sCraftManager::cCraftUpGrade::getDTI() const {
 }
 
 sCraftManager::cCraftUpGrade::~cCraftUpGrade() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void sCraftManager::cCraftUpGrade::init() {
@@ -2097,6 +2133,7 @@ const MtDTI& sCraftManager::cCraftUpGradeItemList::getDTI() const {
 }
 
 sCraftManager::cCraftUpGradeItemList::~cCraftUpGradeItemList() {
+    // Approximate from the ELF
 }
 
 inline sCraftManager::cCraftUpGradeItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2104,6 +2141,7 @@ inline sCraftManager::cCraftUpGradeItemList::MyDTI::MyDTI(MT_CTSTR class_name, M
 sCraftManager::cCraftUpGradeItemList::MyDTI sCraftManager::cCraftUpGradeItemList::DTI("sCraftManager::cCraftUpGradeItemList", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* sCraftManager::cCraftUpGradeItemList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sCraftManager::cCraftUpGradeItemList;
 }
 
@@ -2124,6 +2162,7 @@ const MtDTI& sCraftManager::cCraftRecipeControl::getDTI() const {
 }
 
 __attribute__((noinline)) sCraftManager::cCraftRecipeControl::~cCraftRecipeControl() {
+    // Approximate from the ELF
     if (mMasterRecipeList.mLength != 0) {
         u32 v0_0 = mMasterRecipeList.mLength;
         unsigned int i0_3 = 0;
@@ -2177,6 +2216,7 @@ __attribute__((noinline)) sCraftManager::cCraftRecipeControl::~cCraftRecipeContr
 }
 
 void sCraftManager::cCraftRecipeControl::init() {
+    // Approximate from the ELF
     mRecipeOffsetNum = 0;
     mState = RECIPE_STATE_NONE;
     mMasterRecipeList.mAutoDelete = true;
@@ -2249,6 +2289,7 @@ void sCraftManager::cCraftRecipeControl::setRecipeDesignate(sCraftManager::RECIP
 }
 
 rCraftRecipe::cCraftRecipe* sCraftManager::cCraftRecipeControl::getRecipeDataToRecipeId(u32 recipeId) {
+    // Approximate from the ELF
     if (mMasterRecipeList.mLength != 0) {
         u32 i = 0;
         do {

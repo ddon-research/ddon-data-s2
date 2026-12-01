@@ -57,6 +57,7 @@ __attribute__((noinline)) cShlParamRenmadanCtrl::~cShlParamRenmadanCtrl() {
 }
 
 void cShlParamRenmadanCtrl::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     const cShlParamRenmadanCtrl* pParam = static_cast<const cShlParamRenmadanCtrl*>(pParamBase);
     renmaMainShotNo = pParam->renmaMainShotNo;
@@ -130,6 +131,7 @@ inline cShlParamRenmadanCtrl::cRenmaSubCtrlParam::MyDTI::MyDTI(MT_CTSTR class_na
 cShlParamRenmadanCtrl::cRenmaSubCtrlParam::MyDTI cShlParamRenmadanCtrl::cRenmaSubCtrlParam::DTI("cShlParamRenmadanCtrl::cRenmaSubCtrlParam", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cShlParamRenmadanCtrl::cRenmaSubCtrlParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamRenmadanCtrl::cRenmaSubCtrlParam;
 }
 
@@ -146,6 +148,7 @@ MtDTI& cShlParamRenmadanMain::getShlDTI() const {
 }
 
 cShlParamRenmadanMain::~cShlParamRenmadanMain() {
+    // Approximate from the ELF
 }
 
 inline cShlParamRenmadanMain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -164,6 +167,7 @@ uShlRenmadanCtrl::~uShlRenmadanCtrl() {
 }
 
 void uShlRenmadanCtrl::setup() {
+    // Approximate from the ELF
     this->uShlBase::setup();
     if (static_cast<int>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 352)) > -1) {
         uShlBase* v0_9 = setShl(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 352), MtVector3::Zero, 0.0f, 0.0f, mTargetUId, mLockOnIndex);

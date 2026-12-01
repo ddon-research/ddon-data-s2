@@ -212,9 +212,14 @@ __attribute__((weak)) void uHumanEnemy::registResourceCore(u32 resType, cResourc
     /* stub */
 }
 
-__attribute__((weak)) void uHumanEnemy::setEnemyEnumID(nEnemy::ENEMY_ID id) {
-    DDON_STUB("uHumanEnemy::setEnemyEnumID")
-    /* stub */
+void uHumanEnemy::setEnemyEnumID(nEnemy::ENEMY_ID id) {
+    if (static_cast<unsigned int>(id) <= 385) {
+        mEnemyResID = id;
+        mEnemyID = nEnemy::emBaseInfoTbl[static_cast<unsigned int>(id)].id;
+    } else {
+        mEnemyResID = nEnemy::EM_INVALID_ID;
+        mEnemyID = 0xFFFFFFFF;
+    }
 }
 
 u32 uHumanEnemy::getEnemyID() const {
@@ -254,6 +259,7 @@ __attribute__((weak)) void uHumanEnemy::setHumanEnemyParam() {
 }
 
 bool uHumanEnemy::checkCalc(const cAttackParam* pAtkParam) {
+    // Approximate from the ELF
     if (pAtkParam->mAttackID == 5) {
         sEnemyManager* t0 = sEnemyManager::getInstance();
         if (!t0->isCategoryActive(nEnemy::EM_CATEGORY_ZOMBIE, getEnemyID())) {
@@ -297,6 +303,7 @@ void uHumanEnemy::callbackDamageAfter_calc(cHitInfoAfter* pHitInfo) {
 }
 
 void uHumanEnemy::callbackShrink(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (isMaster()) {
         mShrinkCnt = mShrinkCnt + 1u;
         mShrinkCntResetTimer = 300.0f;

@@ -66,6 +66,7 @@ inline cShlParamMultiLock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cShlParamMultiLock::MyDTI cShlParamMultiLock::DTI("cShlParamMultiLock", &::cShlParamGenerator::DTI, 608ul, 0u, 0u);
 
 MtObject* cShlParamMultiLock::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamMultiLock;
 }
 
@@ -117,6 +118,7 @@ const MtDTI& uShlEmMultiLock::getDTI() const {
 }
 
 __attribute__((noinline)) uShlEmMultiLock::~uShlEmMultiLock() {
+    // Approximate from the ELF
     if (mTargetArray.mLength != 0) {
         u32 v0_0 = mTargetArray.mLength;
         unsigned int i0_3 = 0;
@@ -159,6 +161,7 @@ MtUI* uShlEmMultiLock::createUI(MtProperty& prop) {
 }
 
 void uShlEmMultiLock::setup() {
+    // Approximate from the ELF
     this->uShlGenerator::setup();
     if (getShlParamBase() != nullptr) {
         mNoCalcTgtDir = static_cast<bool>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(getShlParamBase()) + 396));
@@ -185,6 +188,7 @@ __attribute__((weak)) void uShlEmMultiLock::initSub() {
 }
 
 void uShlEmMultiLock::updatePtr() {
+    // Approximate from the ELF
     this->uShlBase::updatePtr();
     u32 v0_0 = mTargetArray.mLength;
     if (v0_0 != 0) {
@@ -238,6 +242,7 @@ inline uShlEmMultiLock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uShlEmMultiLock::MyDTI uShlEmMultiLock::DTI("uShlEmMultiLock", &::uShlGenerator::DTI, 11072ul, 0u, 0u);
 
 MtObject* uShlEmMultiLock::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uShlEmMultiLock;
 }
 

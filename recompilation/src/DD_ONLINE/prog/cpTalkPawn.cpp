@@ -86,6 +86,7 @@ cTalkMsgData& cpTalkPawn::getTalkMsgData() {
 }
 
 void cpTalkPawn::loadSoundData() {
+    // Approximate from the ELF
     if (mprPawnTalkSoundStreamResource != nullptr) {
         mprPawnTalkSoundStreamResource->release();
         mprPawnTalkSoundStreamResource = nullptr;
@@ -132,6 +133,7 @@ cpTalkPawn::cpTalkPawn() {
 }
 
 __attribute__((noinline)) cpTalkPawn::~cpTalkPawn() {
+    // Approximate from the ELF
     cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
     if (mArcTicketStage != t0) {
         sArchiveManager::getInstance()->returnTicket(mArcTicketStage);
@@ -154,6 +156,7 @@ void cpTalkPawn::move() {
 }
 
 void cpTalkPawn::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
     if (sTalkManager::getInstance()->getStatus() != 0) {
         return;
     }

@@ -23,6 +23,7 @@ class MtString;
 class MtThread;
 class cNetGameServer;
 class cNetLoginServer;
+class cSeedLoginSvConnection;
 
 // Declarations
 class cSeedServerConnection;
@@ -82,6 +83,7 @@ class cSeedServerConnection : public MtObject
 {
     friend class cNetGameServer;
     friend class cNetLoginServer;
+    friend class cSeedLoginSvConnection;
 public:
     enum eConnStatus
     {

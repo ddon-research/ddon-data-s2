@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::WebsocketServerListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mTotal = 0;
     mWebsocketServerInfoTbl.mAutoDelete = true;

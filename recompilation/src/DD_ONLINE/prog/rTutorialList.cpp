@@ -25,6 +25,7 @@ MT_CTSTR rTutorialList::getExt() const {
 }
 
 rTutorialList::~rTutorialList() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -57,6 +58,7 @@ void rTutorialList::createProperty(MtPropertyList& s) {
 }
 
 bool rTutorialList::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     (&w)->writeU32(0x544C54u);
     (&w)->writeU32(5u);

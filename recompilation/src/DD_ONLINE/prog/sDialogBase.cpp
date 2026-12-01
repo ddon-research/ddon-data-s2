@@ -70,6 +70,7 @@ __attribute__((weak)) u32 sDialogBase::request(nDialog::MSG_NO msgNo, nDialog::D
 }
 
 void sDialogBase::setFreeMessage(u32 handle, MT_CTSTR str) {
+    // Approximate from the ELF
     for (int i0_0 = 0; i0_0 <= 7; i0_0 = i0_0 + 1) {
         if (mInfo[i0_0].state != nDialog::STATE_NONE) {
             if (mInfo[i0_0].handle == handle) {
@@ -81,6 +82,7 @@ void sDialogBase::setFreeMessage(u32 handle, MT_CTSTR str) {
 }
 
 void sDialogBase::closeDialog(u32 handle) {
+    // Approximate from the ELF
     for (int i0_0 = 0; i0_0 <= 7; i0_0 = i0_0 + 1) {
         if (mInfo[i0_0].state != nDialog::STATE_NONE) {
             if (mInfo[i0_0].handle == handle) {
@@ -109,6 +111,7 @@ __attribute__((weak)) void sDialogBase::callbackCommonDialog(s32 result) {
 }
 
 nDialog::stInfo* sDialogBase::getInfo(u32 handle) {
+    // Approximate from the ELF
     s32 i = 0;
     nDialog::stInfo* p2 = &mInfo[0];
     do {

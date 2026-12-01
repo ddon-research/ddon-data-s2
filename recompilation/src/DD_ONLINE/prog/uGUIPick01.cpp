@@ -51,6 +51,7 @@ const MtDTI& uGUIPick01::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIPick01::~uGUIPick01() {
+    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->releaseGatheringData(static_cast<MtObject*>(this));
     if (mpGUIRes == nullptr) {
         return;
@@ -108,6 +109,7 @@ __attribute__((weak)) bool uGUIPick01::setProc(uGUIPick01::PR proc, bool force) 
 }
 
 void uGUIPick01::setOM(cOmControl* pOmCtrl, u32 pick_type) {
+    // Approximate from the ELF
     mpOmCtrl = pOmCtrl;
     mPickType = pick_type;
     cGatherItemList* pGatherItemList = pOmCtrl->getGatherItemList();
@@ -248,6 +250,7 @@ void uGUIPick01::updateWaitServer() {
 }
 
 void uGUIPick01::updateWaitOM() {
+    // Approximate from the ELF
     cOmControl* t0 = mpOmCtrl;
     if (t0 != nullptr) {
         if (t0->getGatherItemList() != nullptr) {
@@ -326,6 +329,7 @@ __attribute__((weak)) u32 uGUIPick01::evCtrlCancel(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlMoveFocusCtrl(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mProc != PR_PICK) {
         return 0;
     }
@@ -406,6 +410,7 @@ u32 uGUIPick01::evCtrlMoveFocusCtrl(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlMove(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
         s32 v0_11 = msg->current;
@@ -434,6 +439,7 @@ u32 uGUIPick01::evCtrlMove(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlMouseOver(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
         s32 v0_11 = msg->mouse_hit_id;
@@ -463,6 +469,7 @@ u32 uGUIPick01::evCtrlMouseOver(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlMouseOverBtn(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg == nullptr) {
         return 0;
     }
@@ -488,6 +495,7 @@ u32 uGUIPick01::evCtrlMouseOverBtn(cControl::Message* msg) {
 }
 
 u32 uGUIPick01::evCtrlMouseDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg->reason == nGUIExt::MOUSE_LCLICK) {
         if (mProc == PR_PICK) {
             if (mpMatCtrl != nullptr) {
@@ -538,8 +546,7 @@ inline uGUIPick01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 uGUIPick01::MyDTI uGUIPick01::DTI("uGUIPick01", &::uGUIUseItemBase::DTI, 5200ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPick01::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPick01::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPick01;
 }
 
 const MtDTI& uGUIPick01::cGUIUseItem::getDTI() const {

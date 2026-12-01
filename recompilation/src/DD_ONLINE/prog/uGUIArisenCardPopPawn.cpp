@@ -36,6 +36,7 @@ uGUIArisenCardPopPawn::uGUIArisenCardPopPawn() : uGUIBase(1u, false), mSelectBut
 }
 
 uGUIArisenCardPopPawn::~uGUIArisenCardPopPawn() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -151,6 +152,7 @@ void uGUIArisenCardPopPawn::moveEvent() {
 }
 
 void uGUIArisenCardPopPawn::updateWait() {
+    // Approximate from the ELF
     (&mButtonOK)->update();
     (&mButtonNG)->update();
     mTextBox.uGUIBase::cReferenceUITextBox::update();
@@ -186,6 +188,7 @@ u32 uGUIArisenCardPopPawn::evCtrlCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIArisenCardPopPawn::evCtrlCursorLR(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (mpCtrl != nullptr) {
         if (mpCtrl->mCurrentPos == 1) {
             mSelectButton = static_cast<u32>(mSelectButton == 0);
@@ -197,6 +200,7 @@ u32 uGUIArisenCardPopPawn::evCtrlCursorLR(cControl::Message* pMsg) {
 }
 
 u32 uGUIArisenCardPopPawn::evCtrlMouseClick(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (pMsg->mouse_hit_id == 1) {
             mSelectButton = static_cast<u32>(pMsg->click_vol != 0);

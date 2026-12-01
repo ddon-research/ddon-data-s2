@@ -160,6 +160,7 @@ __attribute__((weak)) void sScene::setToneMapState(cDraw* pdraw) {
 }
 
 void sScene::attach(cUnit* punit) {
+    // Approximate from the ELF
     if (punit == nullptr) {
         return;
     }
@@ -204,6 +205,7 @@ void sScene::attach(cUnit* punit) {
 }
 
 void sScene::detach(cUnit* punit) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -310,8 +312,35 @@ __attribute__((weak)) void sScene::setupLightGroup(cDraw* pdraw, u32 light_group
 }
 
 __attribute__((weak)) void sScene::detachNode(sScene::Node& node) {
-    DDON_STUB("sScene::detachNode")
-    /* stub */
+    if (node.handle == nullptr) {
+        return;
+    }
+    
+    u32 type = node.attr & 0xfu;
+    if (type > 1u) {
+        return;
+    }
+    
+    cDynamicBVHCollision* t = mpTree[type];
+    if (t != nullptr && t->isEnableRoot()) {
+        cDynamicBVHCollision::Node* n = static_cast<cDynamicBVHCollision::Node*>(node.handle);
+        if (mThreadSafe | cSystem::mJobSafe) {
+            mCS.lock();
+        }
+    
+        u32 pn = t->getInsertLeafNum();
+        t->removeLeaf(n);
+        if (pn != 0 && !t->isEnableRoot()) {
+            t->removeAll();
+        }
+    
+        if (mThreadSafe | cSystem::mJobSafe) {
+            mCS.unlock();
+        }
+    }
+    
+    node.attr = 0;
+    node.handle = nullptr;
 }
 
 __attribute__((weak)) s32 sScene::compare(const void* p1, const void* p2) {
@@ -350,6 +379,7 @@ __attribute__((weak)) bool sScene::isMultiShadowUnit() {
 }
 
 uShadow* sScene::getShadowUnit(uLight* light) {
+    // Approximate from the ELF
     cUnit* v2_8;
     if (light == nullptr) {
         v2_8 = nullptr;
@@ -378,6 +408,7 @@ uShadow* sScene::getShadowUnit(uLight* light) {
 }
 
 bool sScene::attachNode(uLight* light, sScene::Node& node) {
+    // Approximate from the ELF
     if (light != nullptr) {
         if ((light->mBound & 1u) != 0) {
             if (mpTree[0] != nullptr) {

@@ -117,11 +117,13 @@ template cRoomWearParam* rTbl2<cRoomWearParam>::getData(unsigned int);
 
 template bool rTbl2<cRoomWearParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cRoomWearParam>::loadCore(MtDataReader&);
 
 template const cRoomWearParam* rTbl2<cRoomWearParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cRoomWearParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cRoomWearParam>::~rTbl2();
 

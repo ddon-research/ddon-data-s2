@@ -26,6 +26,7 @@ inline cConstModelParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cConstModelParam::MyDTI cConstModelParam::DTI("cConstModelParam", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cConstModelParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cConstModelParam;
 }
 

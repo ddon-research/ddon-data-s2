@@ -1105,6 +1105,10 @@ inline void cCharacterData::stPawnData::setLv(u16 lv) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cNetSerializer.h"
 
+inline void* cCharacterData::operator new(size_t sz, u32 align) {
+    return cCharacterData::getAllocator()->memAlloc(sz, align, cCharacterData::DTI.getID());
+}
+
 inline MtAllocator* cCharacterData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCharacterData::DTI);
 }

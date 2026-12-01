@@ -42,6 +42,7 @@ MtUI* cCraftRecipe::createUI(MtProperty& prop) {
 }
 
 u32 cCraftRecipe::convCategoryToIndex(rItemList::ITEM_CATEGORY category) {
+    // Approximate from the ELF
     u32 index = 0;
     const rItemList::ITEM_CATEGORY* p2 = cCraftRecipe::mCategoryTbl;
     do {
@@ -63,6 +64,7 @@ rItemList::ITEM_CATEGORY cCraftRecipe::convIndexToCategory(u32 index) {
 }
 
 u32 cCraftRecipe::convEquipCategoryToIndex(nCharacterData::EQUIP_CATEGORY category) {
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_CATEGORY* p2 = cCraftRecipe::mEquipCategoryTbl;
     do {
@@ -94,6 +96,7 @@ __attribute__((weak)) rCraftRecipe::cCraftRecipe* cCraftRecipe::getCapRecipeFrom
 }
 
 void cCraftRecipe::clearRecipeList() {
+    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -132,6 +135,7 @@ void cCraftRecipe::clearRecipeList() {
 }
 
 void cCraftRecipe::createRecipeList(u32 rankCap, nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE category) {
+    // Approximate from the ELF
     unsigned int i0_10 = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -205,6 +209,7 @@ void cCraftRecipe::createRecipeList(u32 rankCap, nCraft::E_CRAFT_RECIPE_CATEGORY
 }
 
 void cCraftRecipe::clearUpGradeList() {
+    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -258,6 +263,7 @@ __attribute__((weak)) u32 cCraftRecipe::getCategoryNum() {
 }
 
 u32 cCraftRecipe::getItemCategoyNum(rItemList::ITEM_CATEGORY category) {
+    // Approximate from the ELF
     const rItemList::ITEM_CATEGORY* p0_0 = cCraftRecipe::mCategoryTbl;
     unsigned int i0_1 = 0;
     u32 index;
@@ -287,6 +293,7 @@ u32 cCraftRecipe::getEquipCategoryNum() {
 }
 
 u32 cCraftRecipe::getEquipItemCategoyNum(nCharacterData::EQUIP_CATEGORY category) {
+    // Approximate from the ELF
     const nCharacterData::EQUIP_CATEGORY* p0_0 = cCraftRecipe::mEquipCategoryTbl;
     unsigned int i0_1 = 0;
     u32 index;
@@ -312,6 +319,7 @@ u32 cCraftRecipe::getEquipItemCategoyNum(nCharacterData::EQUIP_CATEGORY category
 }
 
 rCraftRecipe::cCraftRecipe* cCraftRecipe::getRecipeList(u32 itemCate, u32 index) {
+    // Approximate from the ELF
     rCraftRecipe::cCraftRecipe* v2_0;
     if (mRecipeType != RECIPE_TYPE_UPGRADE) {
         if (mRecipeType == RECIPE_TYPE_CREATE) {
@@ -367,6 +375,7 @@ __attribute__((weak)) rCraftRecipe::cCraftRecipe* cCraftRecipe::getRecipeList(u3
 }
 
 u32 cCraftRecipe::getRecipeIndex(u32 itemCate, u32 recipeId) {
+    // Approximate from the ELF
     if (itemCate <= 8u) {
         if (mRecipeList[itemCate].mLength == 0) {
             return 0;

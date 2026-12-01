@@ -74,6 +74,7 @@ __attribute__((noinline)) nDraw::Animation::~Animation() {
 }
 
 s32 nDraw::Animation::getNo(MT_CTSTR name) const {
+    // Approximate from the ELF
     u32 crc = ::MtCRC::getCRC(name, 0xFFFFFFFFu);
     nDraw::Animation::ANIMATION_LIST* v0_1 = mpList;
     u32 v0_2 = v0_1->animation_num;
@@ -359,6 +360,7 @@ __attribute__((weak)) void nDraw::Material::setTechniqueState(cDraw* pdraw, u32 
 static auto ddon_emit_0x01b83080 __attribute__((used)) = &nDraw::Material::setStencilRef;
 
 u8 nDraw::Material::getStencilRef() const {
+    // Approximate from the ELF
     return static_cast<u8>(mStencilRef);
 }
 
@@ -462,6 +464,7 @@ __attribute__((weak)) void nDraw::Material::setAnimationData(nDraw::Animation* p
 }
 
 void nDraw::Material::setAnimation(nDraw::Material::SLOT_TYPE slot, s32 no) {
+    // Approximate from the ELF
     mAnimationState[slot].frame = 0.0f;
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mAnimationState[slot]) + 0) = static_cast<unsigned short>(no);
 }

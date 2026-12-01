@@ -350,6 +350,14 @@ inline void* cCamImpAnimTar::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cCamImpAnim::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cCamImpAnim::DTI);
+}
+
+inline void* cCamImpAnim::operator new(size_t sz, u32 align) {
+    return cCamImpAnim::getAllocator()->memAlloc(sz, align, cCamImpAnim::DTI.getID());
+}
+
 inline MtAllocator* cCamExParamAnim::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamExParamAnim::DTI);
 }

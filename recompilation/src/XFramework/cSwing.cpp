@@ -161,6 +161,7 @@ __attribute__((weak)) void cSwingModel::setup(cDraw* pdraw, const MtAABB& aabb) 
 }
 
 void cSwingModel::initContext(cSwingModel::SWING_CONTEXT& context) {
+    // Approximate from the ELF
     context.p_depth_bias_texture = nullptr;
     context.state[1].use_high_precision = false;
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&context) + 73) = 0;

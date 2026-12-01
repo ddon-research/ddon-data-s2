@@ -61,6 +61,7 @@ __attribute__((weak)) void cHumanActEnemyClimb::move() {
 }
 
 void cHumanActEnemyClimb::final() {
+    // Approximate from the ELF
     this->cHumanActBase::final();
     mpHuman->setMotionBlendRate(0u, 1.0f);
     mpHuman->setMotionBlendRate(1u, 0.0f);

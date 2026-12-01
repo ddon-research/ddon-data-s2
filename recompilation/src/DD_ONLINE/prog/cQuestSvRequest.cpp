@@ -338,6 +338,7 @@ bool cQuestSvReqQuestCancel::isScheduleIdSame(nQuest::SCHEDULE_ID scheduleId) co
 }
 
 void cQuestSvReqQuestCancel::resetParam() {
+    // Approximate from the ELF
     MtObject* v0_3 = mpFromClass;
     if (v0_3 != nullptr) {
         const MtDTI& t0 = v0_3->getDTI();
@@ -439,6 +440,7 @@ bool cQuestSvReqQuestProgress::isScheduleIdSame(nQuest::SCHEDULE_ID scheduleId) 
 }
 
 void cQuestSvReqQuestProgress::resetParam() {
+    // Approximate from the ELF
     MtObject* v0_3 = mpFromClass;
     if (v0_3 != nullptr) {
         const MtDTI& t0 = v0_3->getDTI();
@@ -480,6 +482,7 @@ bool cQuestSvReqSendLeaderQuestOrderConditionInfo::serverRequest() const {
 }
 
 cQuestSvReqSendLeaderQuestOrderConditionInfo::~cQuestSvReqSendLeaderQuestOrderConditionInfo() {
+    // Approximate from the ELF
     if (mOrderConditionInfoList.mLength != 0) {
         u32 v0_0 = mOrderConditionInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -528,6 +531,7 @@ bool cQuestSvReqSendLeaderWaitOrderQuestList::serverRequest() const {
 }
 
 cQuestSvReqSendLeaderWaitOrderQuestList::~cQuestSvReqSendLeaderWaitOrderQuestList() {
+    // Approximate from the ELF
     if (mScheduleIdList.mLength != 0) {
         u32 v0_0 = mScheduleIdList.mLength;
         unsigned int i0_3 = 0;
@@ -560,8 +564,7 @@ inline cQuestSvReqSendLeaderWaitOrderQuestList::MyDTI::MyDTI(MT_CTSTR class_name
 cQuestSvReqSendLeaderWaitOrderQuestList::MyDTI cQuestSvReqSendLeaderWaitOrderQuestList::DTI("cQuestSvReqSendLeaderWaitOrderQuestList", &::cQuestSvRequest::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cQuestSvReqSendLeaderWaitOrderQuestList::MyDTI::newInstance() const {
-    DDON_STUB("cQuestSvReqSendLeaderWaitOrderQuestList::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cQuestSvReqSendLeaderWaitOrderQuestList::DTI)->memAlloc(sizeof(cQuestSvReqSendLeaderWaitOrderQuestList), 16u, cQuestSvReqSendLeaderWaitOrderQuestList::DTI.getID())) cQuestSvReqSendLeaderWaitOrderQuestList;
 }
 
 const MtDTI& cQuestSvReqStartQuestTime::getDTI() const {

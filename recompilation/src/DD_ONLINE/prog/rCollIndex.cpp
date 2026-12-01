@@ -68,11 +68,13 @@ template cCollIndex* rTbl2<cCollIndex>::getData(unsigned int);
 
 template bool rTbl2<cCollIndex>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCollIndex>::loadCore(MtDataReader&);
 
 template const cCollIndex* rTbl2<cCollIndex>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCollIndex>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCollIndex>::~rTbl2();
 

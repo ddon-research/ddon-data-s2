@@ -76,8 +76,16 @@ __attribute__((weak)) bool aMenu::load() {
 }
 
 __attribute__((weak)) void aMenu::init() {
-    DDON_STUB("aMenu::init")
-    /* stub */
+    cAreaExt::init();
+    if (mIsBgmCall) {
+        static_cast<sSoundExt*>(sSound::getInstance())->setNoStopStream(mprTitleBGM, &aMenu::DTI);
+        static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mprTitleBGM, 0x1e, reinterpret_cast<uintptr>(this), nullptr, nullptr);
+    }
+    if (mLoadNgFlag) {
+        mRno0 = MOVE_R0_TO_TITLE;
+    }
+    // workaround
+    reinterpret_cast<unsigned char*>(sGame::getInstance())[0x34d0] = true;
 }
 
 __attribute__((weak)) void aMenu::move() {

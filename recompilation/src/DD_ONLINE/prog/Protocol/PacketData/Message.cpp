@@ -29,6 +29,7 @@ inline CDataErrorMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 CDataErrorMessage::MyDTI CDataErrorMessage::DTI("CDataErrorMessage", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataErrorMessage::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataErrorMessage;
 }
 

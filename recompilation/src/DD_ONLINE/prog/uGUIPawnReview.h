@@ -208,6 +208,14 @@ inline void* uGUIPawnReview::operator new(size_t sz, void* p_addr) {
 #include "../../XFramework/cGUIInstance.h"
 #include "uUIMockUp.h"
 
+inline MtAllocator* uGUIPawnReview::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPawnReview::DTI);
+}
+
+inline void* uGUIPawnReview::operator new(size_t sz, u32 align) {
+    return uGUIPawnReview::getAllocator()->memAlloc(sz, align, uGUIPawnReview::DTI.getID());
+}
+
 inline void uGUIPawnReview::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPawnReview::DTI)->memFree(p_addr);
 }

@@ -34,6 +34,7 @@
 #include "../PacketData/Message.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
+#include "../../../../MT/MtStream.h"
 #include "../../../../MT/MtString.h"
 #include "../PacketData/Party.h"
 #include "../PacketData/Pawn.h"
@@ -58,9 +59,12 @@ class CDataAbilityLevelBaseParam;
 class CDataAbilityParam;
 class CDataAchieveCategoryStatus;
 class CDataAchieveRewardCommon;
+class CDataAchievementCategory;
 class CDataAchievementFurnitureReward;
 class CDataAchievementProgress;
 class CDataAchievementRewardProgress;
+class CDataActiveJobOrder;
+class CDataAllContextPlayer;
 class CDataAreaBaseInfo;
 class CDataAreaBonus;
 class CDataAreaInfoList;
@@ -81,6 +85,7 @@ class CDataBoxGachaInfo;
 class CDataBoxGachaItemInfo;
 class CDataCAPtoGPChangeElement;
 class CDataCharacterEquipData;
+class CDataCharacterInfo;
 class CDataCharacterJobData;
 class CDataCharacterLevelParam;
 class CDataCharacterListElement;
@@ -93,6 +98,7 @@ class CDataClanFunctionInfo;
 class CDataClanHistoryElement;
 class CDataClanJoinRequest;
 class CDataClanMemberInfo;
+class CDataClanNoticePackage;
 class CDataClanParam;
 class CDataClanPartnerPawnInfo;
 class CDataClanScoutEntryInviteInfo;
@@ -117,6 +123,7 @@ class CDataCraftPawnList;
 class CDataCraftProduct;
 class CDataCraftProductInfo;
 class CDataCraftProgress;
+class CDataCraftRankLimitBreakRecipe;
 class CDataCraftSkillAnalyzeResult;
 class CDataCraftSkillRate;
 class CDataCraftTimeSaveCost;
@@ -146,6 +153,7 @@ class CDataEquipElementParam;
 class CDataEquipItemInfo;
 class CDataEquipJobItem;
 class CDataEquipPreset;
+class CDataEventAchievementData;
 class CDataExpiredQuestList;
 class CDataFavoriteWarpPoint;
 class CDataFortDefenseNoticeData;
@@ -153,6 +161,7 @@ class CDataFortDefensePlayStartData;
 class CDataFreeRentalPawnList;
 class CDataFriendInfo;
 class CDataFurnitureLayout;
+class CDataFurnitureLayoutData;
 class CDataGPCourseAvailable;
 class CDataGPCourseValid;
 class CDataGPDetail;
@@ -164,6 +173,8 @@ class CDataGPShopDisplayType;
 class CDataGPShopLineupElementCourse;
 class CDataGPShopLineupElementItem;
 class CDataGPShopLineupElementPawn;
+class CDataGPShopLineupElementPawnVoice;
+class CDataGPShopPickupElement;
 class CDataGachaInfo;
 class CDataGachaItemInfo;
 class CDataGameItemStorageInfo;
@@ -224,11 +235,15 @@ class CDataOrbPageStatus;
 class CDataOrderConditionInfo;
 class CDataPartnerPawnData;
 class CDataPartnerPawnReward;
+class CDataPartyContextPawn;
+class CDataPartyContextPlayer;
 class CDataPartyListInfo;
 class CDataPartyMember;
 class CDataPartyMemberMinimum;
 class CDataPartyQuestProgressInfo;
 class CDataPawnCraftSkill;
+class CDataPawnDungeonNoticeData;
+class CDataPawnDungeonPlayStartData;
 class CDataPawnDungeonReward;
 class CDataPawnExpeditionClanSallySpotInfo;
 class CDataPawnExpeditionInformation;
@@ -307,6 +322,7 @@ class CDataUnlockPawnTalk;
 class CDataUpdateMatchingProfileInfo;
 class CDataUpdateWalletPoint;
 class CDataUseSupportPointRes;
+class CDataWallet;
 class CDataWarpPoint;
 class CDataWeatherForecast;
 class CDataWeatherLoop;
@@ -317,6 +333,7 @@ class CDataWorldManageQuestOrderList;
 class CPacket;
 class MtAllocator;
 class MtDTI;
+class MtMemoryStream;
 class MtObject;
 class MtString;
 class cEndContentsManager;
@@ -365,6 +382,7 @@ namespace nUserSession { class CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES; }
 namespace nUserSession { class CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES; }
 namespace nUserSession { class CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_BAZAAR_GET_ITEM_PRICE_LIMIT_RES; }
+namespace nUserSession { class CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES; }
 namespace nUserSession { class CPacket_S2C_BAZAAR_PROCEEDS_NTC; }
 namespace nUserSession { class CPacket_S2C_BAZAAR_PROCEEDS_RES; }
 namespace nUserSession { class CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES; }
@@ -376,12 +394,14 @@ namespace nUserSession { class CPacket_S2C_BOX_GACHA_RESET_RES; }
 namespace nUserSession { class CPacket_S2C_BUY_AREA_QUEST_HINT_RES; }
 namespace nUserSession { class CPacket_S2C_BUY_SHOP_GOODS_RES; }
 namespace nUserSession { class CPacket_S2C_CANCEL_CRAFT_RES; }
+namespace nUserSession { class CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC; }
 namespace nUserSession { class CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES; }
 namespace nUserSession { class CPacket_S2C_CANCEL_PRIORITY_QUEST_RES; }
 namespace nUserSession { class CPacket_S2C_CHANGE_CAP_TO_GP_RES; }
 namespace nUserSession { class CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE; }
 namespace nUserSession { class CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES; }
 namespace nUserSession { class CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE; }
+namespace nUserSession { class CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE; }
 namespace nUserSession { class CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES; }
 namespace nUserSession { class CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES; }
 namespace nUserSession { class CPacket_S2C_CHANGE_JOB_NOTICE; }
@@ -413,6 +433,7 @@ namespace nUserSession { class CPacket_S2C_CLAN_BASE_RELEASE_RES; }
 namespace nUserSession { class CPacket_S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_CANCEL_JOIN_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_CANCEL_JOIN_RES; }
+namespace nUserSession { class CPacket_S2C_CLAN_CAN_CREATE_RES; }
 namespace nUserSession { class CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_CLAN_CONCIERGE_UPDATE_RES; }
 namespace nUserSession { class CPacket_S2C_CLAN_CREATE_RES; }
@@ -464,6 +485,7 @@ namespace nUserSession { class CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES; }
 namespace nUserSession { class CPacket_S2C_CLAN_SHOP_BUY_ITEM_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_SHOP_GET_BUFF_ITEM_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_CLAN_UPDATE_COMMON_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_UPDATE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_UPDATE_RES; }
 namespace nUserSession { class CPacket_S2C_CLIENT_CHALLENGE_RES; }
@@ -487,14 +509,19 @@ namespace nUserSession { class CPacket_S2C_CYCLE_CONTENTS_END_NOTICE; }
 namespace nUserSession { class CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE; }
 namespace nUserSession { class CPacket_S2C_CYCLE_CONTENTS_PLAY_END_RES; }
 namespace nUserSession { class CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES; }
+namespace nUserSession { class CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES; }
 namespace nUserSession { class CPacket_S2C_DEBUG_COMMAND_RES; }
 namespace nUserSession { class CPacket_S2C_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_RES; }
 namespace nUserSession { class CPacket_S2C_DEBUG_ENEMY_SET_PRESET_FIX_RES; }
 namespace nUserSession { class CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES; }
 namespace nUserSession { class CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES; }
+namespace nUserSession { class CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE; }
 namespace nUserSession { class CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES; }
+namespace nUserSession { class CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE; }
 namespace nUserSession { class CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES; }
 namespace nUserSession { class CPacket_S2C_DEBUG_QUEST_RESET_RES; }
+namespace nUserSession { class CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES; }
+namespace nUserSession { class CPacket_S2C_DECIDE_CHARACTER_ID_RES; }
 namespace nUserSession { class CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE; }
 namespace nUserSession { class CPacket_S2C_DECIDE_DELIVERY_ITEM_RES; }
 namespace nUserSession { class CPacket_S2C_DELETE_FAVORITE_PAWN_RES; }
@@ -539,10 +566,13 @@ namespace nUserSession { class CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE; }
 namespace nUserSession { class CPacket_S2C_ENTRY_BOARD_ITEM_TIMEOUT_TIMER_NOTICE; }
 namespace nUserSession { class CPacket_S2C_ENTRY_BOARD_ITEM_UNREADY_NOTICE; }
 namespace nUserSession { class CPacket_S2C_EQUIP_BIND_NOTICE; }
+namespace nUserSession { class CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_EVENT_CODE_INPUT_RES; }
 namespace nUserSession { class CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES; }
 namespace nUserSession { class CPacket_S2C_EXCHANGE_OM_INSTANT_KEY_VALUE_RES; }
 namespace nUserSession { class CPacket_S2C_EXTEND_EQUIP_SLOT_NTC; }
+namespace nUserSession { class CPacket_S2C_EXTEND_ITEM_SLOT_NTC; }
 namespace nUserSession { class CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC; }
 namespace nUserSession { class CPacket_S2C_EXTEND_SUPPORT_PAWN_SLOT_NTC; }
 namespace nUserSession { class CPacket_S2C_FAVORITE_WARP_RES; }
@@ -560,6 +590,7 @@ namespace nUserSession { class CPacket_S2C_GACHA_BUY_RES; }
 namespace nUserSession { class CPacket_S2C_GACHA_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GAIN_CHARACTER_PARAM_NTC; }
 namespace nUserSession { class CPacket_S2C_GAIN_PAWN_PARAM_NTC; }
+namespace nUserSession { class CPacket_S2C_GAME_SERVER_CERT_NOTICE; }
 namespace nUserSession { class CPacket_S2C_GAME_TIME_BASEINFO_NTC; }
 namespace nUserSession { class CPacket_S2C_GAME_TIME_GET_BASEINFO_RES; }
 namespace nUserSession { class CPacket_S2C_GATHERING_ENEMY_APPEAR_NOTICE; }
@@ -569,6 +600,8 @@ namespace nUserSession { class CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES;
 namespace nUserSession { class CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE; }
+namespace nUserSession { class CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AREA_BONUS_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AREA_INFO_LIST_RES; }
@@ -576,9 +609,11 @@ namespace nUserSession { class CPacket_S2C_GET_AREA_MASTER_INFO_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AREA_POINT_DEBUG_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AREA_RELEASE_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_GET_AREA_REWARD_INFO_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AREA_SUPPLY_INFO_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AREA_SUPPLY_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_GET_ARISEN_PROFILE_RES; }
 namespace nUserSession { class CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_BLACK_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_RES; }
@@ -639,6 +674,7 @@ namespace nUserSession { class CPacket_S2C_GET_ITEM_SET_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES; }
 namespace nUserSession { class CPacket_S2C_GET_ITEM_STORAGE_INFO_RES; }
 namespace nUserSession { class CPacket_S2C_GET_JOB_CHANGE_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES; }
 namespace nUserSession { class CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES; }
@@ -646,6 +682,7 @@ namespace nUserSession { class CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_LEARNED_SKILL_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_LEGEND_PAWN_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_LIGHT_QUEST_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES; }
 namespace nUserSession { class CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE; }
 namespace nUserSession { class CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES; }
 namespace nUserSession { class CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES; }
@@ -668,9 +705,17 @@ namespace nUserSession { class CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LI
 namespace nUserSession { class CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_OM_INSTANT_KEY_VALUE_RES; }
 namespace nUserSession { class CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES; }
+namespace nUserSession { class CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE; }
+namespace nUserSession { class CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES; }
 namespace nUserSession { class CPacket_S2C_GET_PARTY_PAWN_DATA_RES; }
+namespace nUserSession { class CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE; }
+namespace nUserSession { class CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES; }
 namespace nUserSession { class CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES; }
+namespace nUserSession { class CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE; }
+namespace nUserSession { class CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES; }
 namespace nUserSession { class CPacket_S2C_GET_PAWN_ABILITY_COST_RES; }
+namespace nUserSession { class CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_PAWN_EQUIP_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC; }
 namespace nUserSession { class CPacket_S2C_GET_PAWN_HISTORY_LIST_RES; }
@@ -758,6 +803,8 @@ namespace nUserSession { class CPacket_S2C_GP_SHOP_GET_CAP_CHARGE_URL_RES; }
 namespace nUserSession { class CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES; }
 namespace nUserSession { class CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES; }
 namespace nUserSession { class CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES; }
+namespace nUserSession { class CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES; }
+namespace nUserSession { class CPacket_S2C_GP_SHOP_GET_PICKUP_RES; }
 namespace nUserSession { class CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC; }
 namespace nUserSession { class CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC; }
@@ -766,6 +813,8 @@ namespace nUserSession { class CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_NTC; }
 namespace nUserSession { class CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_RES; }
 namespace nUserSession { class CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_NTC; }
 namespace nUserSession { class CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES; }
+namespace nUserSession { class CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC; }
+namespace nUserSession { class CPacket_S2C_GROUP_CHAT_SEND_MSG_RES; }
 namespace nUserSession { class CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES; }
 namespace nUserSession { class CPacket_S2C_INSTANCE_AREA_RESET_NTC; }
 namespace nUserSession { class CPacket_S2C_JOB_ORDER_COMPLETE_NTC; }
@@ -788,6 +837,7 @@ namespace nUserSession { class CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES; }
 namespace nUserSession { class CPacket_S2C_LOADING_GET_INFO_RES; }
 namespace nUserSession { class CPacket_S2C_LOBBY_CHAT_MSG_NOTICE; }
 namespace nUserSession { class CPacket_S2C_LOBBY_CHAT_MSG_RES; }
+namespace nUserSession { class CPacket_S2C_LOBBY_DATA_MSG_NOTICE; }
 namespace nUserSession { class CPacket_S2C_LOBBY_JOIN_RES; }
 namespace nUserSession { class CPacket_S2C_LOBBY_LEAVE_RES; }
 namespace nUserSession { class CPacket_S2C_LOGIN_RES; }
@@ -815,9 +865,11 @@ namespace nUserSession { class CPacket_S2C_MY_ROOM_BGM_UPDATE_RES; }
 namespace nUserSession { class CPacket_S2C_MY_ROOM_RELEASE_RES; }
 namespace nUserSession { class CPacket_S2C_NETCAFE_ERROR_NTC; }
 namespace nUserSession { class CPacket_S2C_NG_WORD_GET_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_NONE; }
 namespace nUserSession { class CPacket_S2C_NORMAL_SKILL_LEARN_NTC; }
 namespace nUserSession { class CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_NOTICE; }
 namespace nUserSession { class CPacket_S2C_OPEN_UI_NTC; }
+namespace nUserSession { class CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES; }
 namespace nUserSession { class CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES; }
 namespace nUserSession { class CPacket_S2C_PARTNER_PAWN_SET_RES; }
 namespace nUserSession { class CPacket_S2C_PARTY_BREAKUP_NTC; }
@@ -842,6 +894,7 @@ namespace nUserSession { class CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_NTC; }
 namespace nUserSession { class CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_RES; }
 namespace nUserSession { class CPacket_S2C_PARTY_INVITE_REFUSE_RES; }
 namespace nUserSession { class CPacket_S2C_PARTY_INVITE_RES; }
+namespace nUserSession { class CPacket_S2C_PARTY_INVITE_SUCCESS_NTC; }
 namespace nUserSession { class CPacket_S2C_PARTY_JOIN_NTC; }
 namespace nUserSession { class CPacket_S2C_PARTY_JOIN_RES; }
 namespace nUserSession { class CPacket_S2C_PARTY_LEAVE_NTC; }
@@ -858,7 +911,12 @@ namespace nUserSession { class CPacket_S2C_PARTY_SEARCH_RES; }
 namespace nUserSession { class CPacket_S2C_PARTY_WARP_RES; }
 namespace nUserSession { class CPacket_S2C_PAWN_ABILITY_SET_NTC; }
 namespace nUserSession { class CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC; }
+namespace nUserSession { class CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE; }
+namespace nUserSession { class CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE; }
+namespace nUserSession { class CPacket_S2C_PAWN_DUNGEON_NOTICE; }
+namespace nUserSession { class CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE; }
 namespace nUserSession { class CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES; }
 namespace nUserSession { class CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES; }
 namespace nUserSession { class CPacket_S2C_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_RES; }
 namespace nUserSession { class CPacket_S2C_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_RES; }
@@ -927,6 +985,8 @@ namespace nUserSession { class CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_NTC; }
 namespace nUserSession { class CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_RES; }
 namespace nUserSession { class CPacket_S2C_QUICK_PARTY_REGISTER_RES; }
 namespace nUserSession { class CPacket_S2C_QUICK_PARTY_UNREADY_NTC; }
+namespace nUserSession { class CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE; }
+namespace nUserSession { class CPacket_S2C_RAID_BOSS_DEAD_NOTICE; }
 namespace nUserSession { class CPacket_S2C_RAID_BOSS_INFO_NOTICE; }
 namespace nUserSession { class CPacket_S2C_RAID_BOSS_NOTICE; }
 namespace nUserSession { class CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE; }
@@ -937,6 +997,8 @@ namespace nUserSession { class CPacket_S2C_RANKING_BOARD_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES; }
 namespace nUserSession { class CPacket_S2C_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_RES; }
 namespace nUserSession { class CPacket_S2C_RANKING_DATA_RANK_RES; }
+namespace nUserSession { class CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE; }
+namespace nUserSession { class CPacket_S2C_RECV_BINARY_MSG_NOTICE; }
 namespace nUserSession { class CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES; }
 namespace nUserSession { class CPacket_S2C_REGISTER_FAVORITE_WARP_RES; }
 namespace nUserSession { class CPacket_S2C_REGISTER_PRESET_ABILITY_RES; }
@@ -967,6 +1029,7 @@ namespace nUserSession { class CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INF
 namespace nUserSession { class CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_RES; }
 namespace nUserSession { class CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE; }
 namespace nUserSession { class CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_SEND_TELL_MSG_NOTICE; }
 namespace nUserSession { class CPacket_S2C_SEND_TELL_MSG_RES; }
 namespace nUserSession { class CPacket_S2C_SERVER_UI_COMMAND_RES; }
 namespace nUserSession { class CPacket_S2C_SESSION_STATUS_NTC; }
@@ -1038,6 +1101,7 @@ namespace nUserSession { class CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_TRANING_ROOM_SET_ENEMY_RES; }
 namespace nUserSession { class CPacket_S2C_UPDATE_ARISEN_PROFILE_SHARE_RANGE_RES; }
 namespace nUserSession { class CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES; }
+namespace nUserSession { class CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE; }
 namespace nUserSession { class CPacket_S2C_UPDATE_CHARACTER_JOB_POINT_NOTICE; }
 namespace nUserSession { class CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE; }
 namespace nUserSession { class CPacket_S2C_UPDATE_EQUIP_COLOR_NOTICE; }
@@ -1047,6 +1111,8 @@ namespace nUserSession { class CPacket_S2C_UPDATE_EQUIP_HIDE_NOTICE; }
 namespace nUserSession { class CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES; }
 namespace nUserSession { class CPacket_S2C_UPDATE_EQUIP_PRESET_RES; }
 namespace nUserSession { class CPacket_S2C_UPDATE_EXP_MODE_RES; }
+namespace nUserSession { class CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES; }
+namespace nUserSession { class CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES; }
 namespace nUserSession { class CPacket_S2C_UPDATE_HIDE_PAWN_HEAD_ARMOR_RES; }
 namespace nUserSession { class CPacket_S2C_UPDATE_HIDE_PAWN_LANTERN_RES; }
 namespace nUserSession { class CPacket_S2C_UPDATE_MATCHING_PROFILE_NOTICE; }
@@ -1071,10 +1137,13 @@ namespace nUserSession { class CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC; }
 namespace nUserSession { class CPacket_S2C_WEATHER_UPDATE_NOTICE; }
 
 // Type aliases from DWARF
+using ActiveJobOrderVec = MtTypedArray<CDataActiveJobOrder>;
+using CAllContextPlayer = CDataAllContextPlayer;
 using CAreaSpotSet = CDataAreaSpotSet;
 using CArisenProfile = CDataArisenProfile;
 using CBattleResultInfo = CDataBattleResultInfo;
 using CCharacterEquipData = CDataCharacterEquipData;
+using CCharacterInfo = CDataCharacterInfo;
 using CCharacterJobData = CDataCharacterJobData;
 using CCharacterLevelParam = CDataCharacterLevelParam;
 using CCharacterListElement = CDataCharacterListElement;
@@ -1084,6 +1153,7 @@ using CClanDungeonInfo = CDataClanDungeonInfo;
 using CClanFunctionInfo = CDataClanFunctionInfo;
 using CClanJoinRequest = CDataClanJoinRequest;
 using CClanMemberInfo = CDataClanMemberInfo;
+using CClanNoticePackage = CDataClanNoticePackage;
 using CClanParam = CDataClanParam;
 using CClanPartnerPawnInfo = CDataClanPartnerPawnInfo;
 using CClanSearchResult = CDataClanSearchResult;
@@ -1124,9 +1194,12 @@ using CNoraPawnInfo = CDataNoraPawnInfo;
 using COmData = CDataOmData;
 using COrbGainExtendParam = CDataOrbGainExtendParam;
 using CPartnerPawnData = CDataPartnerPawnData;
+using CPartyContextPawn = CDataPartyContextPawn;
+using CPartyContextPlayer = CDataPartyContextPlayer;
 using CPartyListInfo = CDataPartyListInfo;
 using CPartyMember = CDataPartyMember;
 using CPartyQuestProgressInfo = CDataPartyQuestProgressInfo;
+using CPawnDungeonPlayStartData = CDataPawnDungeonPlayStartData;
 using CPawnDungeonReward = CDataPawnDungeonReward;
 using CPawnExpeditionInformation = CDataPawnExpeditionInformation;
 using CPawnInfo = CDataPawnInfo;
@@ -1143,6 +1216,7 @@ using CStageLayoutID = CDataStageLayoutID;
 using CStatusInfo = CDataStatusInfo;
 using CTimeGainQuestPlayStartData = CDataTimeGainQuestPlayStartData;
 using CUpdateWalletPoint = CDataUpdateWalletPoint;
+using CWallet = CDataWallet;
 using CWorldInfo = CDataWorldInfo;
 using LightQuestClearListVec = MtTypedArray<CDataLightQuestClearList>;
 using MT_CHAR = char;
@@ -2429,6 +2503,51 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES();
+        s32 WritePacket(CPacket*, s32, u32, u32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        u32 Tax() const;
+        u32 Price() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u32 m_unTax;  // offset: 0x10
+        u32 m_unPrice;  // offset: 0x14
+        bool m_bIsReceived;  // offset: 0x18
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_BAZAAR_PROCEEDS_NTC : public ::CPacketDataBase
     {
     public:
@@ -2911,6 +3030,47 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC();
+        s32 WritePacket(CPacket*, u32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unCharacterId;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES : public ::CPacketDataBase
     {
     public:
@@ -3174,6 +3334,53 @@ namespace nUserSession {
         MtTypedArray<CDataEquipItemInfo> m_EquipItemList;  // offset: 0x18
         MtTypedArray<CDataEquipItemInfo> m_VisualEquipItemList;  // offset: 0x38
         bool m_bIsReceived;  // offset: 0x58
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE();
+        s32 WritePacket(CPacket*, u32, const MtTypedArray<CDataEquipItemInfo>&, const MtTypedArray<CDataEquipItemInfo>&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u32 CharacterID() const;
+        const MtTypedArray<CDataEquipItemInfo>& EquipItemList() const;
+        MtTypedArray<CDataEquipItemInfo>& EquipItemList();
+        const MtTypedArray<CDataEquipItemInfo>& VisualEquipItemList() const;
+        MtTypedArray<CDataEquipItemInfo>& VisualEquipItemList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unCharacterID;  // offset: 0xc
+        MtTypedArray<CDataEquipItemInfo> m_EquipItemList;  // offset: 0x10
+        MtTypedArray<CDataEquipItemInfo> m_VisualEquipItemList;  // offset: 0x30
+        bool m_bIsReceived;  // offset: 0x50
     public:
         static MyDTI DTI;
     };
@@ -4649,6 +4856,47 @@ namespace nUserSession {
         CPacket_S2C_CLAN_CANCEL_JOIN_RES();
         s32 WritePacket(CPacket*, s32);
         s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        s32 Result() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_CLAN_CAN_CREATE_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_CLAN_CAN_CREATE_RES();
+        s32 WritePacket(CPacket*, s32);
+        s32 ReadPacket(CPacket*);
         u16 Error() const;
         s32 Result() const;
         bool isReceived() const;
@@ -6910,6 +7158,48 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_CLAN_UPDATE_COMMON_NTC : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_CLAN_UPDATE_COMMON_NTC();
+        s32 WritePacket(CPacket*, const CClanNoticePackage&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CClanNoticePackage& Notice() const;
+        CClanNoticePackage& Notice();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        CClanNoticePackage m_Notice;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x30
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_CLAN_UPDATE_NTC : public ::CPacketDataBase
     {
     public:
@@ -7908,6 +8198,47 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES();
+        s32 WritePacket(CPacket*, s32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_DEBUG_COMMAND_RES : public ::CPacketDataBase
     {
     public:
@@ -8119,6 +8450,51 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE();
+        s32 WritePacket(CPacket*, const MtTypedArray<CDataMainQuestList>&, const MtTypedArray<CDataWorldManageQuestList>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataMainQuestList>& MainQuestList() const;
+        MtTypedArray<CDataMainQuestList>& MainQuestList();
+        const MtTypedArray<CDataWorldManageQuestList>& WorldManageQuestList() const;
+        MtTypedArray<CDataWorldManageQuestList>& WorldManageQuestList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        MtTypedArray<CDataMainQuestList> m_MainQuestList;  // offset: 0x10
+        MtTypedArray<CDataWorldManageQuestList> m_WorldManageQuestList;  // offset: 0x30
+        bool m_bIsReceived;  // offset: 0x50
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES : public ::CPacketDataBase
     {
     public:
@@ -8154,6 +8530,49 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x8
         s32 m_nResult;  // offset: 0xc
         bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE();
+        s32 WritePacket(CPacket*, u32, u32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        u32 Num() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unQuestScheduleId;  // offset: 0xc
+        u32 m_unNum;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x14
     public:
         static MyDTI DTI;
     };
@@ -8238,6 +8657,97 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x8
         s32 m_nResult;  // offset: 0xc
         bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES();
+        s32 WritePacket(CPacket*, s32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_DECIDE_CHARACTER_ID_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_DECIDE_CHARACTER_ID_RES();
+        s32 WritePacket(CPacket*, s32, u32, const CCharacterInfo&, b8, const u8(&)[1024]);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        s32 Result() const;
+        u32 CharacterID() const;
+        const CCharacterInfo& CharacterInfo() const;
+        CCharacterInfo& CharacterInfo();
+        b8 IsReturnPrepare() const;
+        auto Bin() -> u8(&)[1024];
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u32 m_unCharacterID;  // offset: 0x10
+        CCharacterInfo m_CharacterInfo;  // offset: 0x18
+        b8 m_bIsReturnPrepare;  // offset: 0x2e0
+        u8 m_ucBin[1024];  // offset: 0x2e1
+        bool m_bIsReceived;  // offset: 0x6e1
     public:
         static MyDTI DTI;
     };
@@ -10152,6 +10662,96 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES();
+        s32 WritePacket(CPacket*, s32, const MtTypedArray<CDataAchievementCategory>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        const MtTypedArray<CDataAchievementCategory>& List() const;
+        MtTypedArray<CDataAchievementCategory>& List();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        MtTypedArray<CDataAchievementCategory> m_List;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x30
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES();
+        s32 WritePacket(CPacket*, s32, u8, const MtTypedArray<CDataEventAchievementData>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        u8 CategoryId() const;
+        const MtTypedArray<CDataEventAchievementData>& List() const;
+        MtTypedArray<CDataEventAchievementData>& List();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u8 m_ucCategoryId;  // offset: 0x10
+        MtTypedArray<CDataEventAchievementData> m_List;  // offset: 0x18
+        bool m_bIsReceived;  // offset: 0x38
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_EVENT_CODE_INPUT_RES : public ::CPacketDataBase
     {
     public:
@@ -10326,6 +10926,51 @@ namespace nUserSession {
         u8 m_ucAddNum;  // offset: 0xb
         u8 m_ucTotalNum;  // offset: 0xc
         bool m_bIsReceived;  // offset: 0xd
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_EXTEND_ITEM_SLOT_NTC : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_EXTEND_ITEM_SLOT_NTC();
+        s32 WritePacket(CPacket*, u8, u16, u16);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u8 Category() const;
+        u16 AddNum() const;
+        u16 TotalNum() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u8 m_ucCategory;  // offset: 0xa
+        u16 m_usAddNum;  // offset: 0xc
+        u16 m_usTotalNum;  // offset: 0xe
+        bool m_bIsReceived;  // offset: 0x10
     public:
         static MyDTI DTI;
     };
@@ -11079,6 +11724,51 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_GAME_SERVER_CERT_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GAME_SERVER_CERT_NOTICE();
+        s32 WritePacket(CPacket*, const u8(&)[256], const u8(&)[16], const u32(&)[5]);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        auto OpenModulo() -> u8(&)[256];
+        auto OpenExpo() -> u8(&)[16];
+        auto OpenHash() -> u32(&)[5];
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u8 m_ucOpenModulo[256];  // offset: 0xa
+        u8 m_ucOpenExpo[16];  // offset: 0x10a
+        u32 m_unOpenHash[5];  // offset: 0x11c
+        bool m_bIsReceived;  // offset: 0x130
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_GAME_TIME_BASEINFO_NTC : public ::CPacketDataBase
     {
     public:
@@ -11494,6 +12184,96 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE();
+        s32 WritePacket(CPacket*, u32, const CAllContextPlayer&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u32 CharacterID() const;
+        const CAllContextPlayer& Context() const;
+        CAllContextPlayer& Context();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unCharacterID;  // offset: 0xc
+        CAllContextPlayer m_Context;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x358
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES();
+        s32 WritePacket(CPacket*, s32, u32, const CAllContextPlayer&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        s32 Result() const;
+        u32 CharacterID() const;
+        const CAllContextPlayer& Context() const;
+        CAllContextPlayer& Context();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u32 m_unCharacterID;  // offset: 0x10
+        CAllContextPlayer m_Context;  // offset: 0x18
+        bool m_bIsReceived;  // offset: 0x360
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES : public ::CPacketDataBase
     {
     public:
@@ -11821,6 +12601,50 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_GET_AREA_REWARD_INFO_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_AREA_REWARD_INFO_RES();
+        s32 WritePacket(CPacket*, s32, const MtTypedArray<CDataRewardItemInfo>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        const MtTypedArray<CDataRewardItemInfo>& RewardItemInfoListList() const;
+        MtTypedArray<CDataRewardItemInfo>& RewardItemInfoListList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        MtTypedArray<CDataRewardItemInfo> m_RewardItemInfoListList;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x30
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_GET_AREA_SUPPLY_INFO_RES : public ::CPacketDataBase
     {
     public:
@@ -11946,6 +12770,50 @@ namespace nUserSession {
         s32 m_nResult;  // offset: 0xc
         MtTypedArray<CDataAreaWarpPoint> m_AreaWarpPointList;  // offset: 0x10
         bool m_bIsReceived;  // offset: 0x30
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GET_ARISEN_PROFILE_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_ARISEN_PROFILE_RES();
+        s32 WritePacket(CPacket*, s32, const CArisenProfile&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        const CArisenProfile& ArisenProfile() const;
+        CArisenProfile& ArisenProfile();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        CArisenProfile m_ArisenProfile;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x38
     public:
         static MyDTI DTI;
     };
@@ -14787,6 +15655,52 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES();
+        s32 WritePacket(CPacket*, s32, u8, const ActiveJobOrderVec&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        s32 Result() const;
+        u8 JobID() const;
+        const ActiveJobOrderVec& ActiveJobOrderList() const;
+        ActiveJobOrderVec& ActiveJobOrderList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u8 m_ucJobID;  // offset: 0x10
+        ActiveJobOrderVec m_ActiveJobOrderList;  // offset: 0x18
+        bool m_bIsReceived;  // offset: 0x38
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES : public ::CPacketDataBase
     {
     public:
@@ -15101,6 +16015,50 @@ namespace nUserSession {
         u8 m_ucGpCompletePriceGp;  // offset: 0x39
         b8 m_bGpCompleteEnable;  // offset: 0x3a
         bool m_bIsReceived;  // offset: 0x3b
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES();
+        s32 WritePacket(CPacket*, s32, const MtTypedArray<CDataCraftRankLimitBreakRecipe>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        const MtTypedArray<CDataCraftRankLimitBreakRecipe>& LimitBreakRecipeList() const;
+        MtTypedArray<CDataCraftRankLimitBreakRecipe>& LimitBreakRecipeList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        MtTypedArray<CDataCraftRankLimitBreakRecipe> m_LimitBreakRecipeList;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x30
     public:
         static MyDTI DTI;
     };
@@ -16102,6 +17060,96 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE();
+        s32 WritePacket(CPacket*, u32, const CPartyContextPawn&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u32 PawnID() const;
+        const CPartyContextPawn& Context() const;
+        CPartyContextPawn& Context();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unPawnID;  // offset: 0xc
+        CPartyContextPawn m_Context;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x380
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES();
+        s32 WritePacket(CPacket*, s32, u32, const CPartyContextPawn&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        s32 Result() const;
+        u32 PawnID() const;
+        const CPartyContextPawn& Context() const;
+        CPartyContextPawn& Context();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u32 m_unPawnID;  // offset: 0x10
+        CPartyContextPawn m_Context;  // offset: 0x18
+        bool m_bIsReceived;  // offset: 0x388
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_GET_PARTY_PAWN_DATA_RES : public ::CPacketDataBase
     {
     public:
@@ -16144,6 +17192,96 @@ namespace nUserSession {
         u32 m_unPawnId;  // offset: 0x14
         CPawnInfo m_PawnInfo;  // offset: 0x18
         bool m_bIsReceived;  // offset: 0x248
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE();
+        s32 WritePacket(CPacket*, u32, const CPartyContextPlayer&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u32 CharacterID() const;
+        const CPartyContextPlayer& Context() const;
+        CPartyContextPlayer& Context();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unCharacterID;  // offset: 0xc
+        CPartyContextPlayer m_Context;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x358
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES();
+        s32 WritePacket(CPacket*, s32, u32, const CPartyContextPlayer&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        s32 Result() const;
+        u32 CharacterID() const;
+        const CPartyContextPlayer& Context() const;
+        CPartyContextPlayer& Context();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u32 m_unCharacterID;  // offset: 0x10
+        CPartyContextPlayer m_Context;  // offset: 0x18
+        bool m_bIsReceived;  // offset: 0x360
     public:
         static MyDTI DTI;
     };
@@ -16195,6 +17333,96 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE();
+        s32 WritePacket(CPacket*, u32, const CPartyContextPawn&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u32 PawnID() const;
+        const CPartyContextPawn& Context() const;
+        CPartyContextPawn& Context();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unPawnID;  // offset: 0xc
+        CPartyContextPawn m_Context;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x380
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES();
+        s32 WritePacket(CPacket*, s32, u32, const CPartyContextPawn&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        s32 Result() const;
+        u32 PawnID() const;
+        const CPartyContextPawn& Context() const;
+        CPartyContextPawn& Context();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u32 m_unPawnID;  // offset: 0x10
+        CPartyContextPawn m_Context;  // offset: 0x18
+        bool m_bIsReceived;  // offset: 0x388
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_GET_PAWN_ABILITY_COST_RES : public ::CPacketDataBase
     {
     public:
@@ -16234,6 +17462,104 @@ namespace nUserSession {
         u32 m_unPawnID;  // offset: 0x10
         u32 m_unCostMax;  // offset: 0x14
         bool m_bIsReceived;  // offset: 0x18
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES();
+        s32 WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataSetAcquirementParam>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        u32 PawnID() const;
+        const MtTypedArray<CDataSetAcquirementParam>& SetAcquirementParamList() const;
+        MtTypedArray<CDataSetAcquirementParam>& SetAcquirementParamList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u32 m_unPawnID;  // offset: 0x10
+        MtTypedArray<CDataSetAcquirementParam> m_SetAcquirementParamList;  // offset: 0x18
+        bool m_bIsReceived;  // offset: 0x38
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES();
+        s32 WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataNormalSkillParam>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataSetAcquirementParam>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        u32 PawnID() const;
+        const MtTypedArray<CDataNormalSkillParam>& NormalSkillList() const;
+        MtTypedArray<CDataNormalSkillParam>& NormalSkillList();
+        const MtTypedArray<CDataSetAcquirementParam>& SetCustomSkillList() const;
+        MtTypedArray<CDataSetAcquirementParam>& SetCustomSkillList();
+        const MtTypedArray<CDataSetAcquirementParam>& SetAbilityList() const;
+        MtTypedArray<CDataSetAcquirementParam>& SetAbilityList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u32 m_unPawnID;  // offset: 0x10
+        MtTypedArray<CDataNormalSkillParam> m_NormalSkillList;  // offset: 0x18
+        MtTypedArray<CDataSetAcquirementParam> m_SetCustomSkillList;  // offset: 0x38
+        MtTypedArray<CDataSetAcquirementParam> m_SetAbilityList;  // offset: 0x58
+        bool m_bIsReceived;  // offset: 0x78
     public:
         static MyDTI DTI;
     };
@@ -20132,6 +21458,94 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES();
+        s32 WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopLineupElementPawnVoice>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Result() const;
+        const MtTypedArray<CDataGPShopLineupElementPawnVoice>& Items() const;
+        MtTypedArray<CDataGPShopLineupElementPawnVoice>& Items();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unResult;  // offset: 0xc
+        MtTypedArray<CDataGPShopLineupElementPawnVoice> m_Items;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x30
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GP_SHOP_GET_PICKUP_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GP_SHOP_GET_PICKUP_RES();
+        s32 WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopPickupElement>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Result() const;
+        const MtTypedArray<CDataGPShopPickupElement>& Items() const;
+        MtTypedArray<CDataGPShopPickupElement>& Items();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unResult;  // offset: 0xc
+        MtTypedArray<CDataGPShopPickupElement> m_Items;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x30
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC : public ::CPacketDataBase
     {
     public:
@@ -20462,6 +21876,95 @@ namespace nUserSession {
         CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES();
         s32 WritePacket(CPacket*, s32);
         s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        s32 Result() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC();
+        s32 WritePacket(CPacket*, u64, u32, const CCharacterName&, const char*);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 GroupID() const;
+        u32 SpeakerCharacterID() const;
+        const CCharacterName& SpeakerName() const;
+        CCharacterName& SpeakerName();
+        const char* Message() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u64 m_ullGroupID;  // offset: 0x10
+        u32 m_unSpeakerCharacterID;  // offset: 0x18
+        CCharacterName m_SpeakerName;  // offset: 0x20
+        MtString m_wstrMessage;  // offset: 0x38
+        bool m_bIsReceived;  // offset: 0x40
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_GROUP_CHAT_SEND_MSG_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_GROUP_CHAT_SEND_MSG_RES();
+        s32 WritePacket(CPacket*, s32);
+        s32 ReadPacket(CPacket*);
         u16 Error() const;
         s32 Result() const;
         bool isReceived() const;
@@ -21514,6 +23017,54 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x8
         s32 m_nResult;  // offset: 0xc
         bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_LOBBY_DATA_MSG_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_LOBBY_DATA_MSG_NOTICE();
+        s32 WritePacket(CPacket*, u8, u32, const MtMemoryStream&, u8);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u8 Type() const;
+        u32 CharacterID() const;
+        const MtMemoryStream& Data() const;
+        MtMemoryStream& Data();
+        u8 OnlineStatus() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u8 m_ucType;  // offset: 0xa
+        u32 m_unCharacterID;  // offset: 0xc
+        MtMemoryStream m_Data;  // offset: 0x10
+        u8 m_ucOnlineStatus;  // offset: 0x38
+        bool m_bIsReceived;  // offset: 0x39
     public:
         static MyDTI DTI;
     };
@@ -22684,6 +24235,45 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_NONE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_NONE();
+        s32 WritePacket(CPacket*);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xa
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_NORMAL_SKILL_LEARN_NTC : public ::CPacketDataBase
     {
     public:
@@ -22818,6 +24408,57 @@ namespace nUserSession {
         MtTypedArray<CDataUIListCommand> m_Commands;  // offset: 0x30
         MtTypedArray<CDataUIListElement> m_Elements;  // offset: 0x50
         bool m_bIsReceived;  // offset: 0x70
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES();
+        s32 WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataFurnitureLayoutData>&, u32, const CNoraPawnInfo&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        u32 CharacterId() const;
+        const MtTypedArray<CDataFurnitureLayoutData>& LayoutList() const;
+        MtTypedArray<CDataFurnitureLayoutData>& LayoutList();
+        u32 BgmAcquirementNo() const;
+        const CNoraPawnInfo& PawnInfo() const;
+        CNoraPawnInfo& PawnInfo();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        u32 m_unCharacterId;  // offset: 0x10
+        MtTypedArray<CDataFurnitureLayoutData> m_LayoutList;  // offset: 0x18
+        u32 m_unBgmAcquirementNo;  // offset: 0x38
+        CNoraPawnInfo m_PawnInfo;  // offset: 0x40
+        bool m_bIsReceived;  // offset: 0x108
     public:
         static MyDTI DTI;
     };
@@ -23853,6 +25494,49 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_PARTY_INVITE_SUCCESS_NTC : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_PARTY_INVITE_SUCCESS_NTC();
+        s32 WritePacket(CPacket*, u16, u32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u16 ServerId() const;
+        u32 PartyId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u16 m_usServerId;  // offset: 0xa
+        u32 m_unPartyId;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_PARTY_JOIN_NTC : public ::CPacketDataBase
     {
     public:
@@ -24552,6 +26236,177 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE();
+        s32 WritePacket(CPacket*, u32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 GroupId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unGroupId;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE();
+        s32 WritePacket(CPacket*, u32, u32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 GroupId() const;
+        u32 Point() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unGroupId;  // offset: 0xc
+        u32 m_unPoint;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x14
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_PAWN_DUNGEON_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_PAWN_DUNGEON_NOTICE();
+        s32 WritePacket(CPacket*, const MtTypedArray<CDataPawnDungeonNoticeData>&, const MtTypedArray<CDataQuestContentsSituationInfoDetail>&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataPawnDungeonNoticeData>& PawnDungeonNoticeDataList() const;
+        MtTypedArray<CDataPawnDungeonNoticeData>& PawnDungeonNoticeDataList();
+        const MtTypedArray<CDataQuestContentsSituationInfoDetail>& QuestContentsSituationInfoDetailList() const;
+        MtTypedArray<CDataQuestContentsSituationInfoDetail>& QuestContentsSituationInfoDetailList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        MtTypedArray<CDataPawnDungeonNoticeData> m_PawnDungeonNoticeDataList;  // offset: 0x10
+        MtTypedArray<CDataQuestContentsSituationInfoDetail> m_QuestContentsSituationInfoDetailList;  // offset: 0x30
+        bool m_bIsReceived;  // offset: 0x50
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE();
+        s32 WritePacket(CPacket*, const CPawnDungeonPlayStartData&);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CPawnDungeonPlayStartData& PawnDungeonPlayStartData() const;
+        CPawnDungeonPlayStartData& PawnDungeonPlayStartData();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        CPawnDungeonPlayStartData m_PawnDungeonPlayStartData;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0xa0
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES : public ::CPacketDataBase
     {
     public:
@@ -24593,6 +26448,47 @@ namespace nUserSession {
         CPawnDungeonReward m_PawnDungeonRewardList1;  // offset: 0x10
         CPawnDungeonReward m_PawnDungeonRewardList2;  // offset: 0x48
         bool m_bIsReceived;  // offset: 0x80
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES();
+        s32 WritePacket(CPacket*, s32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        s32 m_nResult;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
     public:
         static MyDTI DTI;
     };
@@ -27580,6 +29476,94 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE();
+        s32 WritePacket(CPacket*, u32, u32, u32, u32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 RaidBossID() const;
+        u32 RegionNo() const;
+        u32 HP() const;
+        u32 Damage() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unRaidBossID;  // offset: 0xc
+        u32 m_unRegionNo;  // offset: 0x10
+        u32 m_unHP;  // offset: 0x14
+        u32 m_unDamage;  // offset: 0x18
+        bool m_bIsReceived;  // offset: 0x1c
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_RAID_BOSS_DEAD_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_RAID_BOSS_DEAD_NOTICE();
+        s32 WritePacket(CPacket*, u32);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 RaidBossID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unRaidBossID;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_RAID_BOSS_INFO_NOTICE : public ::CPacketDataBase
     {
     public:
@@ -28022,6 +30006,98 @@ namespace nUserSession {
         MtTypedArray<CDataRankingData> m_RankingData;  // offset: 0x18
         s64 m_llModified;  // offset: 0x38
         bool m_bIsReceived;  // offset: 0x40
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE();
+        s32 WritePacket(CPacket*, u32, const MtMemoryStream&, u8);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u32 CharacterID() const;
+        const MtMemoryStream& Data() const;
+        MtMemoryStream& Data();
+        u8 OnlineStatus() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unCharacterID;  // offset: 0xc
+        MtMemoryStream m_Data;  // offset: 0x10
+        u8 m_ucOnlineStatus;  // offset: 0x38
+        bool m_bIsReceived;  // offset: 0x39
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_RECV_BINARY_MSG_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_RECV_BINARY_MSG_NOTICE();
+        s32 WritePacket(CPacket*, u32, const MtMemoryStream&, u8);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u32 CharacterID() const;
+        const MtMemoryStream& Data() const;
+        MtMemoryStream& Data();
+        u8 OnlineStatus() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unCharacterID;  // offset: 0xc
+        MtMemoryStream m_Data;  // offset: 0x10
+        u8 m_ucOnlineStatus;  // offset: 0x38
+        bool m_bIsReceived;  // offset: 0x39
     public:
         static MyDTI DTI;
     };
@@ -29334,6 +31410,50 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x8
         s32 m_nResult;  // offset: 0xc
         bool m_bIsReceived;  // offset: 0x10
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_SEND_TELL_MSG_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_SEND_TELL_MSG_NOTICE();
+        s32 WritePacket(CPacket*, const CCommunityCharacterBaseInfo&, const char*);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CCommunityCharacterBaseInfo& CharacterBaseInfo() const;
+        CCommunityCharacterBaseInfo& CharacterBaseInfo();
+        const char* Message() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        CCommunityCharacterBaseInfo m_CharacterBaseInfo;  // offset: 0x10
+        MtString m_wstrMessage;  // offset: 0x40
+        bool m_bIsReceived;  // offset: 0x48
     public:
         static MyDTI DTI;
     };
@@ -32449,6 +34569,53 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE();
+        s32 WritePacket(CPacket*, u16, const MtTypedArray<CDataItemUpdateResult>&, const CWallet&);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u16 UpdateType() const;
+        const MtTypedArray<CDataItemUpdateResult>& UpdateItemList() const;
+        MtTypedArray<CDataItemUpdateResult>& UpdateItemList();
+        const CWallet& UpdateWallet() const;
+        CWallet& UpdateWallet();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u16 m_usUpdateType;  // offset: 0xa
+        MtTypedArray<CDataItemUpdateResult> m_UpdateItemList;  // offset: 0x10
+        CWallet m_UpdateWallet;  // offset: 0x30
+        bool m_bIsReceived;  // offset: 0x58
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_S2C_UPDATE_CHARACTER_JOB_POINT_NOTICE : public ::CPacketDataBase
     {
     public:
@@ -32862,6 +35029,92 @@ namespace nUserSession {
         s32 m_nResult;  // offset: 0xc
         MtTypedArray<CDataJobPlayPoint> m_PlayPointList;  // offset: 0x10
         bool m_bIsReceived;  // offset: 0x30
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES();
+        s32 WritePacket(CPacket*, u32, b8);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u32 Result() const;
+        b8 Hide() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unResult;  // offset: 0xc
+        b8 m_bHide;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x11
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES();
+        s32 WritePacket(CPacket*, u32, b8);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        u32 Result() const;
+        b8 Hide() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u32 m_unResult;  // offset: 0xc
+        b8 m_bHide;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x11
     public:
         static MyDTI DTI;
     };
@@ -33912,6 +36165,12 @@ inline void* nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::operator 
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline const MtTypedArray<CDataAchieveRewardCommon>& nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::RewardList() const {
     return this->m_RewardList;
 }
@@ -33951,16 +36210,39 @@ inline void* nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::operator new(size_t 
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::CPacket_S2C_APPLY_FRIEND_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_APPLY_FRIEND_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_APPLY_FRIEND_RES::CPacket_S2C_APPLY_FRIEND_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::CPacket_S2C_APPROVE_FRIEND_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsApproved = false;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::CPacket_S2C_APPROVE_FRIEND_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_AREA_CHANGE_RES::operator new(size_t sz, void* p_addr) {
@@ -34123,6 +36405,18 @@ inline nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_PRICE_LIMIT_RES::CPacket_S2C_BA
     this->m_unItemId = 0;
 }
 
+inline void* nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+    this->m_unPrice = 0;
+    this->m_nResult = 0;
+    this->m_unTax = 0;
+}
+
 inline void* nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -34244,6 +36538,16 @@ inline nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::CPacket_S2C_CANCEL_CRAFT_RES(
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC() {
+    this->m_usError = 0;
+    this->m_unCharacterId = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -34317,6 +36621,16 @@ inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::CPacket_S2
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE() {
+    this->m_usError = 0;
+    this->m_unCharacterID = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -34347,6 +36661,12 @@ inline MtTypedArray<CDataS2CCharacterEquipInfo>& nUserSession::CPacket_S2C_CHANG
 
 inline void* nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::CPacket_S2C_CHANGE_JOB_NOTICE() {
+    this->m_usError = 0;
+    this->m_unCharacterID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline MtTypedArray<CDataEquipItemInfo>& nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::EquipItemList() {
@@ -34415,6 +36735,13 @@ inline MtTypedArray<CDataS2CCharacterEquipInfo>& nUserSession::CPacket_S2C_CHANG
 
 inline void* nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE() {
+    this->m_usError = 0;
+    this->m_unCharacterID = 0;
+    this->m_unPawnID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline MtTypedArray<CDataEquipItemInfo>& nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::EquipItemList() {
@@ -34659,6 +36986,16 @@ inline nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::CPacket_S2C_CLAN_CANCEL_J
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::CPacket_S2C_CLAN_CAN_CREATE_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -34684,6 +37021,12 @@ inline nUserSession::CPacket_S2C_CLAN_CONCIERGE_UPDATE_RES::CPacket_S2C_CLAN_CON
 
 inline void* nUserSession::CPacket_S2C_CLAN_CREATE_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CLAN_CREATE_RES::CPacket_S2C_CLAN_CREATE_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
 }
 
 inline CClanParam& nUserSession::CPacket_S2C_CLAN_CREATE_RES::ClanParam() {
@@ -34795,6 +37138,12 @@ inline void* nUserSession::CPacket_S2C_CLAN_INVITE_NTC::operator new(size_t sz, 
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_CLAN_INVITE_NTC::CPacket_S2C_CLAN_INVITE_NTC() {
+    this->m_usError = 0;
+    this->m_unClanId = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_CLAN_INVITE_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -34811,6 +37160,12 @@ inline void* nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::operator new(si
 
 inline void* nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::CPacket_S2C_CLAN_JOIN_MEMBER_NTC() {
+    this->m_usError = 0;
+    this->m_unClanID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline CClanMemberInfo& nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::MemberInfo() {
@@ -34831,6 +37186,11 @@ inline void* nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::operator new(size_t s
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::CPacket_S2C_CLAN_JOIN_SELF_NTC() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
 inline CClanParam& nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::ClanParam() {
     return this->m_ClanParam;
 }
@@ -34841,6 +37201,12 @@ inline MtTypedArray<CDataClanMemberInfo>& nUserSession::CPacket_S2C_CLAN_JOIN_SE
 
 inline void* nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC() {
+    this->m_usError = 0;
+    this->m_unClanID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_RES::operator new(size_t sz, void* p_addr) {
@@ -34866,6 +37232,12 @@ inline nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::CPacket_S2C_CLAN_LEVEL_UP_NT
 
 inline void* nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC() {
+    this->m_usError = 0;
+    this->m_unClanID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::operator new(size_t sz, void* p_addr) {
@@ -34924,6 +37296,11 @@ inline nUserSession::CPacket_S2C_CLAN_QUEST_CLEAR_NTC::CPacket_S2C_CLAN_QUEST_CL
 
 inline void* nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::CPacket_S2C_CLAN_REGISTER_JOIN_NTC() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::operator new(size_t sz, void* p_addr) {
@@ -35168,6 +37545,14 @@ inline u32 nUserSession::CPacket_S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES::ClanP
 
 inline const CClanShopInfo& nUserSession::CPacket_S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES::ShopInfo() const {
     return this->m_ShopInfo;
+}
+
+inline void* nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::CPacket_S2C_CLAN_UPDATE_COMMON_NTC() {
+    this->m_usError = 0;
 }
 
 inline void* nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::operator new(size_t sz, void* p_addr) {
@@ -35454,6 +37839,11 @@ inline void* nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE::operator 
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -35469,6 +37859,16 @@ inline void* nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::operator n
 }
 
 inline nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES() {
     this->m_usError = 0;
     this->m_nResult = 0;
     this->m_bIsReceived = false;
@@ -35523,6 +37923,15 @@ inline nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::CPacket_S2C_DE
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -35530,6 +37939,17 @@ inline void* nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::operator new(s
 inline nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES() {
     this->m_usError = 0;
     this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE() {
+    this->m_usError = 0;
+    this->m_unQuestScheduleId = 0;
+    this->m_unNum = 0;
     this->m_bIsReceived = false;
 }
 
@@ -35552,6 +37972,20 @@ inline nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::CPacket_S2C_DEBUG_QUEST_
     this->m_usError = 0;
     this->m_nResult = 0;
     this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::operator new(size_t sz, void* p_addr) {
@@ -35773,6 +38207,12 @@ inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::op
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE() {
+    this->m_usError = 0;
+    this->m_bEntryFlag = false;
+    this->m_bIsReceived = false;
+}
+
 inline CEntryMemberData& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::MemberData() {
     return this->m_MemberData;
 }
@@ -35983,6 +38423,27 @@ inline nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::CPacket_S2C_EQUIP_BIND_NOTIC
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_ucCategoryId = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_EVENT_CODE_INPUT_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -36029,6 +38490,18 @@ inline nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::CPacket_S2C_EXTEND_EQUIP
     this->m_usError = 0;
     this->m_ucSlot = 0;
     this->m_ucAddNum = 0;
+}
+
+inline void* nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::CPacket_S2C_EXTEND_ITEM_SLOT_NTC() {
+    this->m_usError = 0;
+    this->m_ucCategory = 0;
+    this->m_usAddNum = 0;
+    this->m_usTotalNum = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC::operator new(size_t sz, void* p_addr) {
@@ -36126,6 +38599,11 @@ inline void* nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::operator 
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -36219,6 +38697,10 @@ inline nUserSession::CPacket_S2C_GAIN_PAWN_PARAM_NTC::CPacket_S2C_GAIN_PAWN_PARA
     this->m_unAttackGain = 0;
     this->m_unPawnId = 0;
     this->m_unHpMaxGain = 0;
+}
+
+inline void* nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::operator new(size_t sz, void* p_addr) {
@@ -36339,6 +38821,14 @@ inline nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::CPacket_S2C_GET_A
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -36425,6 +38915,16 @@ inline nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::CPacket_S2C_GET_AREA
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::CPacket_S2C_GET_AREA_REWARD_INFO_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -36451,6 +38951,16 @@ inline void* nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::operator ne
 }
 
 inline nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::CPacket_S2C_GET_ARISEN_PROFILE_RES() {
     this->m_usError = 0;
     this->m_nResult = 0;
     this->m_bIsReceived = false;
@@ -36573,6 +39083,14 @@ inline CClanParam& nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::ClanPara
 
 inline void* nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC() {
+    this->m_usError = 0;
+    this->m_unCharacterID = 0;
+    this->m_ucJobID = 0;
+    this->m_unAbilityCostMax = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::operator new(size_t sz, void* p_addr) {
@@ -36751,6 +39269,12 @@ inline void* nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::operator 
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -36780,12 +39304,26 @@ inline void* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NOW_POINT_LIST_RES::op
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NOW_POINT_LIST_RES::CPacket_S2C_GET_CYCLE_CONTENTS_NOW_POINT_LIST_RES() {
+    this->m_usError = 0;
+    this->m_unResult = 0;
+    this->m_unCycleContentsScheduleId = 0;
+    this->m_bIsReceived = false;
+}
+
 inline u32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NOW_POINT_LIST_RES::Result() const {
     return this->m_unResult;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_POINT_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_POINT_LIST_RES::CPacket_S2C_GET_CYCLE_CONTENTS_POINT_LIST_RES() {
+    this->m_usError = 0;
+    this->m_unResult = 0;
+    this->m_unCycleContentsScheduleId = 0;
+    this->m_bIsReceived = false;
 }
 
 inline u32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_POINT_LIST_RES::Result() const {
@@ -37043,6 +39581,12 @@ inline void* nUserSession::CPacket_S2C_GET_GAME_SETTING_RES::operator new(size_t
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_GET_GAME_SETTING_RES::CPacket_S2C_GET_GAME_SETTING_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_GATHERING_ITEM_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -37163,6 +39707,12 @@ inline void* nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::operator new(siz
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::CPacket_S2C_GET_JOB_CHANGE_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline s32 nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::Result() const {
     return this->m_nResult;
 }
@@ -37177,6 +39727,17 @@ inline const MtTypedArray<CDataJobChangeInfo>& nUserSession::CPacket_S2C_GET_JOB
 
 inline const MtTypedArray<CDataPawnJobChangeInfo>& nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::PawnJobChangeInfoList() const {
     return this->m_PawnJobChangeInfoList;
+}
+
+inline void* nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_ucJobID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::operator new(size_t sz, void* p_addr) {
@@ -37281,12 +39842,35 @@ inline MtTypedArray<CDataLightQuestList>& nUserSession::CPacket_S2C_GET_LIGHT_QU
     return this->m_LightQuestList;
 }
 
+inline void* nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE() {
+    this->m_usError = 0;
+    this->m_unCharacterID = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_unCharacterID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::operator new(size_t sz, void* p_addr) {
@@ -37398,6 +39982,13 @@ inline nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::CPacket_S2C_GET_MESSAGE_SE
 
 inline void* nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::CPacket_S2C_GET_MYPAWN_DATA_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_unPawnID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline CPawnInfo& nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::PawnInfo() {
@@ -37528,12 +40119,36 @@ inline nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::CPacket_S2C_GET_
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::CPacket_S2C_GET_PARTY_PAWN_DATA_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_unCharacterId = 0;
+    this->m_unPawnId = 0;
+    this->m_bIsReceived = false;
+}
+
 inline CPawnInfo& nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::PawnInfo() {
     return this->m_PawnInfo;
+}
+
+inline void* nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::operator new(size_t sz, void* p_addr) {
@@ -37550,6 +40165,14 @@ inline CPartyQuestProgressInfo& nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRE
     return this->m_PartyQuestProgressInfo;
 }
 
+inline void* nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -37564,6 +40187,28 @@ inline nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::CPacket_S2C_GET_PAWN
 
 inline u32 nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::CostMax() const {
     return this->m_unCostMax;
+}
+
+inline void* nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_unPawnID = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_unPawnID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES::operator new(size_t sz, void* p_addr) {
@@ -37815,6 +40460,12 @@ inline void* nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::operator new(s
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -37884,6 +40535,13 @@ inline nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::CPacket_S2
 
 inline void* nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_unPawnID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline CPawnInfo& nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::PawnInfo() {
@@ -37964,6 +40622,13 @@ inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_GET_RELEASE_WARP_
 
 inline void* nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::CPacket_S2C_GET_RENTED_PAWN_DATA_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_unPawnID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline CPawnInfo& nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::PawnInfo() {
@@ -38269,8 +40934,20 @@ inline void* nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::operato
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_USER_LIST_RES::operator new(size_t sz, void* p_addr) {
@@ -38572,6 +41249,26 @@ inline nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::CPacket_S2C_GP_SHO
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES() {
+    this->m_usError = 0;
+    this->m_unResult = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::CPacket_S2C_GP_SHOP_GET_PICKUP_RES() {
+    this->m_usError = 0;
+    this->m_unResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -38594,6 +41291,12 @@ inline nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::CPacket_S2C_GRO
 
 inline void* nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC() {
+    this->m_usError = 0;
+    this->m_ullGroupID = 0;
+    this->m_bIsReceived = false;
 }
 
 inline CCharacterListElement& nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::VisitorInfo() {
@@ -38660,6 +41363,20 @@ inline void* nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::operator 
 }
 
 inline nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES() {
     this->m_usError = 0;
     this->m_nResult = 0;
     this->m_bIsReceived = false;
@@ -38756,6 +41473,11 @@ inline nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::CPacket_S2C_JOIN_PARTY_M
 
 inline void* nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
 }
 
 inline CPartyMember& nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::PartyMember() {
@@ -38933,6 +41655,10 @@ inline nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::CPacket_S2C_LOBBY_CHAT_MSG_
     this->m_usError = 0;
     this->m_nResult = 0;
     this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* nUserSession::CPacket_S2C_LOBBY_JOIN_RES::operator new(size_t sz, void* p_addr) {
@@ -39223,6 +41949,15 @@ inline nUserSession::CPacket_S2C_NG_WORD_GET_LIST_RES::CPacket_S2C_NG_WORD_GET_L
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_NONE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_NONE::CPacket_S2C_NONE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -39249,6 +41984,18 @@ inline void* nUserSession::CPacket_S2C_OPEN_UI_NTC::operator new(size_t sz, void
 
 inline u32 nUserSession::CPacket_S2C_OPEN_UI_NTC::Id() const {
     return this->m_unId;
+}
+
+inline void* nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_unCharacterId = 0;
+    this->m_unBgmAcquirementNo = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::operator new(size_t sz, void* p_addr) {
@@ -39526,6 +42273,17 @@ inline nUserSession::CPacket_S2C_PARTY_INVITE_RES::CPacket_S2C_PARTY_INVITE_RES(
     this->m_usServerId = 0;
 }
 
+inline void* nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC() {
+    this->m_bIsReceived = false;
+    this->m_usError = 0;
+    this->m_usServerId = 0;
+    this->m_unPartyId = 0;
+}
+
 inline void* nUserSession::CPacket_S2C_PARTY_JOIN_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -39724,8 +42482,63 @@ inline nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::CPacket_S2C_PAWN_CUS
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE() {
+    this->m_usError = 0;
+    this->m_unGroupId = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE() {
+    this->m_usError = 0;
+    this->m_unGroupId = 0;
+    this->m_unPoint = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::CPacket_S2C_PAWN_DUNGEON_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES::operator new(size_t sz, void* p_addr) {
@@ -40038,6 +42851,11 @@ inline nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::CPacket_S2C_PLAY_ADD_TIM
 
 inline void* nUserSession::CPacket_S2C_PLAY_END_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_PLAY_END_NOTICE::CPacket_S2C_PLAY_END_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_PLAY_END_RES::operator new(size_t sz, void* p_addr) {
@@ -40482,6 +43300,29 @@ inline nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::CPacket_S2C_QUICK_PART
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+    this->m_unHP = 0;
+    this->m_unDamage = 0;
+    this->m_unRaidBossID = 0;
+    this->m_unRegionNo = 0;
+}
+
+inline void* nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::CPacket_S2C_RAID_BOSS_DEAD_NOTICE() {
+    this->m_usError = 0;
+    this->m_unRaidBossID = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -40506,6 +43347,12 @@ inline void* nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::operator new
 
 inline void* nUserSession::CPacket_S2C_RAID_BOSS_POINT_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_RAID_BOSS_POINT_NOTICE::CPacket_S2C_RAID_BOSS_POINT_NOTICE() {
+    this->m_usError = 0;
+    this->m_unCycleContentsScheduleId = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES::operator new(size_t sz, void* p_addr) {
@@ -40597,6 +43444,14 @@ inline const MtTypedArray<CDataRankingData>& nUserSession::CPacket_S2C_RANKING_D
 
 inline s64 nUserSession::CPacket_S2C_RANKING_DATA_RANK_RES::Modified() const {
     return this->m_llModified;
+}
+
+inline void* nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* nUserSession::CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES::operator new(size_t sz, void* p_addr) {
@@ -40916,6 +43771,10 @@ inline nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::CPacket_
     this->m_bIsReceived = false;
 }
 
+inline void* nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -41004,6 +43863,11 @@ inline nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::CPacket_S2C_SET_CONTEX
 
 inline void* nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::CPacket_S2C_SET_CONTEXT_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::operator new(size_t sz, void* p_addr) {
@@ -41642,6 +44506,11 @@ inline void* nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::operat
     return p_addr;
 }
 
+inline nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -41694,6 +44563,16 @@ inline nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::CPacket_S2C_UP
     this->m_usError = 0;
     this->m_nResult = 0;
     this->m_unGP = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE() {
+    this->m_usError = 0;
+    this->m_usUpdateType = 0;
     this->m_bIsReceived = false;
 }
 
@@ -41807,6 +44686,28 @@ inline void* nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::operator new(size_t 
 inline nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::CPacket_S2C_UPDATE_EXP_MODE_RES() {
     this->m_usError = 0;
     this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES() {
+    this->m_usError = 0;
+    this->m_unResult = 0;
+    this->m_bHide = false;
+    this->m_bIsReceived = false;
+}
+
+inline void* nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES() {
+    this->m_usError = 0;
+    this->m_unResult = 0;
+    this->m_bHide = false;
     this->m_bIsReceived = false;
 }
 
@@ -42131,16 +45032,32 @@ inline MtAllocator* nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::getAllocator(
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_APPLY_FRIEND_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_APPLY_FRIEND_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_APPLY_FRIEND_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_APPLY_FRIEND_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_APPLY_FRIEND_RES::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_AREA_CHANGE_RES::getAllocator() {
@@ -42243,6 +45160,14 @@ inline void* nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_PRICE_LIMIT_RES::operator
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_PRICE_LIMIT_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_PRICE_LIMIT_RES::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_NTC::DTI);
 }
@@ -42315,6 +45240,14 @@ inline void* nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::operator new(size_t sz,
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::DTI);
 }
@@ -42355,6 +45288,14 @@ inline void* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::oper
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::DTI.::MtDTI::getID());
 }
 
+inline MtAllocator* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::DTI);
 }
@@ -42373,6 +45314,10 @@ inline void* nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::opera
 
 inline MtAllocator* nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_CHANGE_JOB_RES::getAllocator() {
@@ -42413,6 +45358,10 @@ inline void* nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::operator new(size_
 
 inline MtAllocator* nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::getAllocator() {
@@ -42571,6 +45520,14 @@ inline void* nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::operator new(size_t
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::DTI);
 }
@@ -42585,6 +45542,10 @@ inline void* nUserSession::CPacket_S2C_CLAN_CONCIERGE_UPDATE_RES::operator new(s
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_CREATE_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_CREATE_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_CLAN_CREATE_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_CREATE_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_CREATE_RES::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_EXPEL_MEMBER_RES::getAllocator() {
@@ -42647,6 +45608,10 @@ inline MtAllocator* nUserSession::CPacket_S2C_CLAN_INVITE_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_INVITE_NTC::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_CLAN_INVITE_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_INVITE_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_INVITE_NTC::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_INVITE_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_INVITE_RES::DTI);
 }
@@ -42659,8 +45624,25 @@ inline MtAllocator* nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::getAlloc
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::DTI.::MtDTI::getID());
+}
+
+inline nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+    this->m_JoinReq.m_llCreated = 0;
+    this->m_JoinReq.m_CommunityCharacterBaseInfo.m_wstrClanName.value = nullptr;
+    this->m_JoinReq.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName.value = nullptr;
+    this->m_JoinReq.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_JOIN_NOTICE::getAllocator() {
@@ -42675,8 +45657,16 @@ inline MtAllocator* nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::getAllocator()
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_RES::getAllocator() {
@@ -42697,6 +45687,10 @@ inline void* nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::operator new(size_t sz
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::getAllocator() {
@@ -42741,6 +45735,10 @@ inline void* nUserSession::CPacket_S2C_CLAN_QUEST_CLEAR_NTC::operator new(size_t
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::getAllocator() {
@@ -42910,6 +45908,10 @@ inline MtAllocator* nUserSession::CPacket_S2C_CLAN_SHOP_GET_BUFF_ITEM_LIST_RES::
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::getAllocator() {
@@ -43084,6 +46086,14 @@ inline void* nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::operator n
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_DEBUG_COMMAND_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_COMMAND_RES::DTI);
 }
@@ -43116,12 +46126,28 @@ inline MtAllocator* nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::g
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::DTI);
 }
 
 inline void* nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::DTI.::MtDTI::getID());
+}
+
+inline void* nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES::getAllocator() {
@@ -43138,6 +46164,18 @@ inline MtAllocator* nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::getAllocato
 
 inline void* nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::DTI.::MtDTI::getID());
+}
+
+inline void* nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::DTI)->memFree(p_addr);
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::DTI);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::getAllocator() {
@@ -43296,6 +46334,10 @@ inline MtAllocator* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOT
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::DTI);
 }
@@ -43436,6 +46478,22 @@ inline void* nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::operator new(size_t sz
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::DTI)->memFree(p_addr);
+}
+
+inline void* nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_EVENT_CODE_INPUT_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_EVENT_CODE_INPUT_RES::DTI);
 }
@@ -43462,6 +46520,14 @@ inline MtAllocator* nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::getAllocato
 
 inline void* nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC::getAllocator() {
@@ -43536,6 +46602,10 @@ inline MtAllocator* nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::ge
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::DTI);
 }
@@ -43578,6 +46648,10 @@ inline MtAllocator* nUserSession::CPacket_S2C_GAIN_PAWN_PARAM_NTC::getAllocator(
 
 inline void* nUserSession::CPacket_S2C_GAIN_PAWN_PARAM_NTC::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GAIN_PAWN_PARAM_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GAIN_PAWN_PARAM_NTC::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::DTI);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::getAllocator() {
@@ -43632,6 +46706,14 @@ inline void* nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::operator ne
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::DTI.::MtDTI::getID());
 }
 
+inline MtAllocator* nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::DTI);
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::DTI);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::DTI);
 }
@@ -43672,6 +46754,14 @@ inline void* nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::operator new(s
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::DTI);
 }
@@ -43686,6 +46776,14 @@ inline void* nUserSession::CPacket_S2C_GET_AREA_SUPPLY_RES::operator new(size_t 
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES::getAllocator() {
@@ -43766,6 +46864,10 @@ inline MtAllocator* nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::getAllo
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::getAllocator() {
@@ -43854,6 +46956,10 @@ inline void* nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::operato
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::getAllocator() {
@@ -44052,6 +47158,14 @@ inline MtAllocator* nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::getAlloca
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::DTI);
 }
 
+inline MtAllocator* nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::DTI);
 }
@@ -44088,12 +47202,28 @@ inline MtAllocator* nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::getAlloc
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::getAllocator() {
@@ -44228,16 +47358,60 @@ inline void* nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::operator n
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::DTI.::MtDTI::getID());
 }
 
+inline MtAllocator* nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::DTI);
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::DTI);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::DTI);
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::DTI);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::DTI);
 }
 
+inline MtAllocator* nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::DTI);
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::DTI);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::DTI)->memFree(p_addr);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES::getAllocator() {
@@ -44350,6 +47524,10 @@ inline MtAllocator* nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::getAl
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::getAllocator() {
@@ -44568,8 +47746,16 @@ inline MtAllocator* nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GET_USER_LIST_RES::getAllocator() {
@@ -44748,6 +47934,22 @@ inline void* nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::operator new
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::DTI)->memFree(p_addr);
+}
+
+inline void* nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::DTI);
 }
@@ -44766,6 +47968,10 @@ inline void* nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::operator 
 
 inline MtAllocator* nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES::getAllocator() {
@@ -44806,6 +48012,27 @@ inline MtAllocator* nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::ge
 
 inline void* nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::DTI.::MtDTI::getID());
+}
+
+inline void* nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::DTI.::MtDTI::getID());
+}
+
+inline nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC() {
+    this->m_usError = 0;
+    this->m_ullGroupID = 0;
+    this->m_unSpeakerCharacterID = 0;
+    this->m_bIsReceived = false;
+    this->m_SpeakerName.m_wstrLastName.value = nullptr;
+    this->m_SpeakerName.m_wstrFirstName.value = nullptr;
+}
+
+inline void* nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::getAllocator() {
@@ -44854,6 +48081,10 @@ inline void* nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::operator new(size_
 
 inline MtAllocator* nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::getAllocator() {
@@ -44964,6 +48195,10 @@ inline MtAllocator* nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::getAllocator()
 
 inline void* nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::DTI);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_LOBBY_JOIN_RES::getAllocator() {
@@ -45189,6 +48424,14 @@ inline void* nUserSession::CPacket_S2C_NG_WORD_GET_LIST_RES::operator new(size_t
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_NG_WORD_GET_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_NG_WORD_GET_LIST_RES::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_NONE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_NONE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_NONE::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_NONE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_NONE::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::DTI);
 }
@@ -45207,6 +48450,14 @@ inline void* nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_N
 
 inline MtAllocator* nUserSession::CPacket_S2C_OPEN_UI_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_OPEN_UI_NTC::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::getAllocator() {
@@ -45393,6 +48644,14 @@ inline void* nUserSession::CPacket_S2C_PARTY_INVITE_RES::operator new(size_t sz,
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PARTY_INVITE_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_PARTY_INVITE_RES::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_PARTY_JOIN_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PARTY_JOIN_NTC::DTI);
 }
@@ -45513,8 +48772,48 @@ inline void* nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::operator new(s
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::DTI)->memFree(p_addr);
+}
+
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::DTI)->memFree(p_addr);
+}
+
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::DTI)->memFree(p_addr);
+}
+
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES::getAllocator() {
@@ -45977,6 +49276,22 @@ inline void* nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::operator new(siz
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::DTI)->memFree(p_addr);
+}
+
+inline void* nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::DTI.::MtDTI::getID());
+}
+
+inline void nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::DTI);
 }
@@ -46027,6 +49342,14 @@ inline MtAllocator* nUserSession::CPacket_S2C_RANKING_DATA_RANK_BY_QUEST_SCHEDUL
 
 inline MtAllocator* nUserSession::CPacket_S2C_RANKING_DATA_RANK_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_RANKING_DATA_RANK_RES::DTI);
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::DTI);
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::DTI);
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES::getAllocator() {
@@ -46249,6 +49572,18 @@ inline void* nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::op
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::DTI.::MtDTI::getID());
 }
 
+inline void* nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::DTI.::MtDTI::getID());
+}
+
+inline nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::CPacket_S2C_SEND_TELL_MSG_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+    this->m_CharacterBaseInfo.m_wstrClanName.value = nullptr;
+    this->m_CharacterBaseInfo.m_CharacterName.m_wstrLastName.value = nullptr;
+    this->m_CharacterBaseInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::DTI);
 }
@@ -46332,6 +49667,10 @@ inline void* nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::operator new(siz
 
 inline MtAllocator* nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::getAllocator() {
@@ -46757,6 +50096,10 @@ inline MtAllocator* nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE:
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::DTI);
 }
 
+inline void* nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::DTI);
 }
@@ -46791,6 +50134,14 @@ inline MtAllocator* nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::g
 
 inline void* nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_UPDATE_CHARACTER_JOB_POINT_NOTICE::getAllocator() {
@@ -46863,6 +50214,22 @@ inline MtAllocator* nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::getAllocator(
 
 inline void* nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::DTI.::MtDTI::getID());
+}
+
+inline MtAllocator* nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::DTI);
+}
+
+inline void* nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::DTI)->memAlloc(sz, align, ::nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_HEAD_ARMOR_RES::getAllocator() {

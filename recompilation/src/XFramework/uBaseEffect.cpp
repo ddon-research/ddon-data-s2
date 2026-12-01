@@ -45,6 +45,7 @@ u64 uBaseEffect::getSystemUnitGroup() const {
 }
 
 MT_CTSTR uBaseEffect::getName() {
+    // Approximate from the ELF
     rEffectList* v0_0 = mpEffectList;
     unsigned int i0_1;
     unsigned int v0_3;
@@ -88,6 +89,7 @@ void uBaseEffect::setEffectParent(uCoord* pParent) {
 }
 
 bool uBaseEffect::getSleepMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 2) >> 1);
 }
 
@@ -96,42 +98,49 @@ void uBaseEffect::setSleepMode(bool Mode) {
 }
 
 bool uBaseEffect::getSchedulerMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 4) >> 2);
 }
 
 static auto ddon_emit_0x01b659f0 __attribute__((used)) = &uBaseEffect::setSchedulerMode;
 
 bool uBaseEffect::getEventMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 8) >> 3);
 }
 
 static auto ddon_emit_0x01b65a20 __attribute__((used)) = &uBaseEffect::setEventMode;
 
 bool uBaseEffect::getTimerControlMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 64) >> 6);
 }
 
 static auto ddon_emit_0x01b65a40 __attribute__((used)) = &uBaseEffect::setTimerControlMode;
 
 bool uBaseEffect::getTextureOmitMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) >> 7);
 }
 
 static auto ddon_emit_0x01b65ae0 __attribute__((used)) = &uBaseEffect::setTextureOmitMode;
 
 bool uBaseEffect::getVBInvalidMode() const {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 1);
 }
 
 static auto ddon_emit_0x01b65b10 __attribute__((used)) = &uBaseEffect::setVBInvalidMode;
 
 bool uBaseEffect::getNoFogMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 2) >> 1);
 }
 
 static auto ddon_emit_0x01b65b40 __attribute__((used)) = &uBaseEffect::setNoFogMode;
 
 bool uBaseEffect::getRestartFlag() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 16) >> 4);
 }
 
@@ -150,6 +159,7 @@ static auto ddon_emit_0x01b65cc0 __attribute__((used)) = &uBaseEffect::setTimer;
 static auto ddon_emit_0x01b65d50 __attribute__((used)) = &uBaseEffect::getLoopFrame;
 
 void uBaseEffect::setLoopFrame(u32 LoopFrame) {
+    // Approximate from the ELF
     if (LoopFrame == 0) {
         return;
     }
@@ -271,6 +281,7 @@ void uBaseEffect::doRestart() {
 }
 
 void uBaseEffect::doClear() {
+    // Approximate from the ELF
     if (mpEffectList != nullptr) {
         mpEffectList->release();
         mpEffectList = nullptr;
@@ -313,6 +324,7 @@ __attribute__((weak)) void uBaseEffect::calcPolygonVertexPos(MtVector3* pPos, u3
 }
 
 void uBaseEffect::restart() {
+    // Approximate from the ELF
     mStatus = (mStatus & 0xE0FFFFCCu) | 1u;
     mTimeInterpolationRate = 1.0f;
     mIntTimeInterpolationRate = 256;
@@ -322,6 +334,7 @@ void uBaseEffect::restart() {
 }
 
 bool uBaseEffect::finish() {
+    // Approximate from the ELF
     u32 t0 = mStatus;
     mStatus = t0 & 0xFFFFFFDFu;
     if ((mStatus & 4u) != 0) {

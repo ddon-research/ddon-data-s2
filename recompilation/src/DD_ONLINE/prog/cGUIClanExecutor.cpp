@@ -45,6 +45,7 @@ cGUIClanExecutor::cGUIClanExecutor() {
 }
 
 cGUIClanExecutor::~cGUIClanExecutor() {
+    // Approximate from the ELF
     if ((sUnit::mpInstance) != nullptr) {
         if (mpUnitTopSel != nullptr) {
             mpUnitTopSel->kill();
@@ -85,6 +86,7 @@ void cGUIClanExecutor::updateUnitPtr() {
 }
 
 void cGUIClanExecutor::start(u32 flags) {
+    // Approximate from the ELF
     mFlags = flags;
     mOldProc = mProc;
     mProc = PR_INIT;

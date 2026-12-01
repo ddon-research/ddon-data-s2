@@ -171,6 +171,7 @@ __attribute__((weak)) void uGUIGauge::addGauge(s32 memberIndex) {
 }
 
 void uGUIGauge::removeGauge(s32 memberIndex) {
+    // Approximate from the ELF
     for (u32 gauge_id = 1; gauge_id <= 7u; gauge_id += 1u) {
         if (mTblGaugeInfo[gauge_id].mEnable) {
             if (mTblGaugeInfo[gauge_id].mMemberIndex == memberIndex) {
@@ -208,6 +209,7 @@ __attribute__((weak)) void uGUIGauge::updateHunterArrow(uHuman* human) {
 }
 
 void uGUIGauge::setupAura() {
+    // Approximate from the ELF
     cGUIInstAnimation* inst_msg_job04 = static_cast<cGUIInstAnimation*>(getInstance(206u, false));
     if (inst_msg_job04 == nullptr) {
         return;
@@ -325,8 +327,40 @@ __attribute__((weak)) void uGUIGauge::updateAbilityLine(const cContextInstHm& co
 }
 
 __attribute__((weak)) bool uGUIGauge::updateLostTimer(uGUIGauge::GaugePtr& gaugePtr, uGUIGauge::cGaugeInfo& gaugeInfo, const cContextInstHm& contextInstHm) {
-    DDON_STUB("uGUIGauge::updateLostTimer")
-    return {};
+    bool is_down = false;
+    const u32 state_live = cContextInterface::getStateLive(&contextInstHm, nullptr);
+    if (state_live == cState::STATE_INJURED) {
+        f32 rate = 0.0f;
+        const sGUIExt::cLifeGaugeWork* const life_gauge_work =
+            static_cast<sGUIExt*>(sGUI::getInstance())->refLifeGaugeWork(gaugeInfo.mMemberIndex);
+        if (life_gauge_work) {
+            rate = life_gauge_work->getLostTimerRate();
+        }
+        if (gaugePtr.mpTimerObj) {
+            u16 t1;
+            // workaround
+            memcpy(&t1, reinterpret_cast<const u8*>(gaugePtr.mpTimerObj) + 0x5c, sizeof t1);
+            const f32 gauge_frame_count = t1;
+            const f32 frame = (1.0f - rate) * gauge_frame_count;
+            gaugePtr.mpTimerObj->setCurrentFrame(frame, true);
+        }
+        gaugeInfo.mLostTimerRateLatest = rate;
+        is_down = true;
+    } else {
+        if (state_live != gaugeInfo.mStateLiveLatest && gaugePtr.mpTimerObj) {
+            u16 t2;
+            // workaround
+            memcpy(&t2, reinterpret_cast<const u8*>(gaugePtr.mpTimerObj) + 0x5c, sizeof t2);
+            const f32 gauge_frame_count = t2;
+            gaugePtr.mpTimerObj->setCurrentFrame(gauge_frame_count, true);
+        }
+        gaugeInfo.mLostTimerRateLatest = -1.0f;
+    }
+    if (gaugePtr.mpTimerObj) {
+        gaugePtr.mpTimerObj->setVisible(is_down);
+    }
+    gaugeInfo.mStateLiveLatest = state_live;
+    return is_down;
 }
 
 __attribute__((weak)) void uGUIGauge::updateRescueGauge(uGUIGauge::GaugePtr& gaugePtr, const cContextInstHm& contextInstHm) {
@@ -349,8 +383,7 @@ inline uGUIGauge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 uGUIGauge::MyDTI uGUIGauge::DTI("uGUIGauge", &::uGUIBase::DTI, 7072ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGauge::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGauge::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIGauge;
 }
 
 const MtDTI& uGUIGauge::cGaugeInfo::getDTI() const {

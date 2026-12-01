@@ -161,6 +161,7 @@ __attribute__((weak)) bool uGUIBaseExt::loadArchive() {
 }
 
 bool uGUIBaseExt::loadResource() {
+    // Approximate from the ELF
     const nGUIBaseExt::ResInfo* t0 = getGuiResInfo();
     if (t0 != nullptr) {
         const MT_CTSTR t1 = t0->mSearchName;
@@ -236,6 +237,7 @@ __attribute__((weak)) void uGUIBaseExt::moveEvent() {
 }
 
 __attribute__((weak)) void uGUIBaseExt::releaseResources() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -287,6 +289,7 @@ const MtDTI& uGUIBaseExtHud::getDTI() const {
 }
 
 uGUIBaseExtHud::~uGUIBaseExtHud() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIBaseExtHud::onSetupAfterLoad() {
@@ -357,6 +360,7 @@ const MtDTI& uGUIBaseExtWindow::getDTI() const {
 }
 
 uGUIBaseExtWindow::~uGUIBaseExtWindow() {
+    // Approximate from the ELF
 }
 
 inline uGUIBaseExtWindow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

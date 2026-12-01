@@ -118,8 +118,25 @@ void sMain::resetFrame() {
 }
 
 __attribute__((weak)) void sMain::resetTimer() {
-    DDON_STUB("sMain::resetTimer")
-    /* stub */
+    PROCESS* pWk = &mProcess;
+    
+    MT_CHAR* t1 = reinterpret_cast<MT_CHAR*>(&pWk->perf);
+    
+    MtPerformanceCounter::PerfTime* t2 = reinterpret_cast<MtPerformanceCounter::PerfTime*>(t1 + 0x20 + 0x8);
+    
+    MtPerformance::PerfTime* t3 = reinterpret_cast<MtPerformance::PerfTime*>(t1 + 0x8);
+    
+    MtPerformance::PerfInfo* t4 = reinterpret_cast<MtPerformance::PerfInfo*>(t1 + 0x50);
+    
+    t2->last_ticks = MtPerformanceCounter::getCurrent();
+    t2->app_d_ticks = static_cast<s32>(t2->last_ticks - t2->app_ticks);
+    t2->app_ticks = t2->last_ticks;
+    t3->last_time = static_cast<f64>(t2->last_ticks) * t4->secs_per_tick;
+    t3->app_d_time = static_cast<f32>(t3->last_time - t3->app_time);
+    t3->app_time = t3->last_time;
+    mStartTime = t2->last_ticks;
+    mTimer = 0;
+    mFrameTimer = 0;
 }
 
 bool sMain::isPausePrivate() const {
@@ -195,6 +212,7 @@ void sMain::skip() {
 }
 
 u32 sMain::jobLoop(sMain::JOB_THREAD* ph) {
+    // Approximate from the ELF
     ph->active = true;
     const u64 wakeup_bit = 1ul << static_cast<unsigned long>(static_cast<unsigned char>(ph->job_index * 2u) & 63);
     for (const u64 sleep_bit = 1ul << static_cast<unsigned long>(static_cast<unsigned char>((ph->job_index * 2u) + 1u) & 63);;) {
@@ -230,6 +248,7 @@ __attribute__((weak)) void sMain::jobProc(const sMain::JOB_THREAD* ph) {
 }
 
 sMain::JOB_WORK_PARAM* sMain::getDelayJob(JOBHANDLE* phandle) {
+    // Approximate from the ELF
     sceKernelWaitSema(mDelayJobSemaphore.mHandle, 1, static_cast<SceKernelUseconds*>(nullptr));
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {

@@ -30,6 +30,7 @@ MT_CTSTR rEffectStrip::getExt() const {
 }
 
 bool rEffectStrip::load(MtStream& in) {
+    // Approximate from the ELF
     u32 fileSize = in.getLength();
     if (fileSize != 0) {
         u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(fileSize, 16u));

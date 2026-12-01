@@ -143,6 +143,7 @@ MtUI* uFullbodyIKHumanDDO::createUI(MtProperty& prop) {
 }
 
 __attribute__((weak)) void uFullbodyIKHumanDDO::updateFullbodyIK() {
+    // Approximate from the ELF
     if (mpTargetModel == nullptr) {
         return;
     }
@@ -255,6 +256,7 @@ void uFullbodyIKHumanDDO::updateTargetModel(bool Update) {
 }
 
 uFullbodyIKHumanDDO::Node* uFullbodyIKHumanDDO::getNode(uFullbodyIKHumanDDO::FBIK_JOINT JointNo) {
+    // Approximate from the ELF
     if (static_cast<int>(JointNo) <= 254) {
         if (static_cast<int>(JointNo) <= 9) {
             switch (JointNo) {
@@ -546,6 +548,7 @@ inline uFullbodyIKHumanDDO::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 uFullbodyIKHumanDDO::Node::MyDTI uFullbodyIKHumanDDO::Node::DTI("uFullbodyIKHumanDDO::Node", &::MtObject::DTI, 272ul, 0u, 0u);
 
 MtObject* uFullbodyIKHumanDDO::Node::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uFullbodyIKHumanDDO::Node;
 }
 
@@ -665,6 +668,7 @@ inline uFullbodyIKHumanDDO::uCnsFBIKMatrix::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 uFullbodyIKHumanDDO::uCnsFBIKMatrix::MyDTI uFullbodyIKHumanDDO::uCnsFBIKMatrix::DTI("uFullbodyIKHumanDDO::uCnsFBIKMatrix", &::uConstraint::DTI, 256ul, 0u, 2u);
 
 MtObject* uFullbodyIKHumanDDO::uCnsFBIKMatrix::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uFullbodyIKHumanDDO::uCnsFBIKMatrix;
 }
 

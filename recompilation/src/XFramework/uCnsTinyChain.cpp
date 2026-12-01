@@ -127,6 +127,7 @@ __attribute__((weak)) void uCnsTinyChain::applyWorldOffset(const MtVector3& offs
 }
 
 void uCnsTinyChain::setResource(cResource* pRes) {
+    // Approximate from the ELF
     if (pRes != nullptr) {
         const MtDTI& t0 = pRes->getDTI();
         MT_CTSTR v0_1 = rCnsTinyChain::DTI.mName;
@@ -228,6 +229,7 @@ void uCnsTinyChain::setModelCol(uModel* pModel) {
 static auto ddon_emit_0x01b681d0 __attribute__((used)) = &uCnsTinyChain::getModelCol;
 
 void uCnsTinyChain::setTransParent(uModel* parent_model_ptr) {
+    // Approximate from the ELF
     if (parent_model_ptr == mpTransParent) {
         return;
     }
@@ -281,6 +283,7 @@ __attribute__((weak)) const MtOBB uCnsTinyChain::getOBB(const nChain::ColInfo& d
 }
 
 void uCnsTinyChain::registCollider() {
+    // Approximate from the ELF
     if (mGroupNum != 0) {
         u32 v0_0 = mGroupNum;
         unsigned int i0_3 = 0;
@@ -318,8 +321,7 @@ inline uCnsTinyChain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uCnsTinyChain::MyDTI uCnsTinyChain::DTI("uCnsTinyChain", &::uCnsGroup::DTI, 992ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uCnsTinyChain::MyDTI::newInstance() const {
-    DDON_STUB("uCnsTinyChain::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uCnsTinyChain;
 }
 
 const MtDTI& uCnsTinyChain::cChainGroup::getDTI() const {
@@ -472,6 +474,7 @@ static auto ddon_emit_0x01b68190 __attribute__((used)) = &uCnsTinyChain::cChainG
 static auto ddon_emit_0x01b681a0 __attribute__((used)) = &uCnsTinyChain::cChainGroup::setAttrForce;
 
 u32 uCnsTinyChain::cChainGroup::getAttrCollision() {
+    // Approximate from the ELF
     return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 44);
 }
 
@@ -555,6 +558,7 @@ __attribute__((weak)) void uCnsTinyChain::cChainNode::setAngleLimit(f32 lim) {
 static auto ddon_emit_0x01b68150 __attribute__((used)) = &uCnsTinyChain::cChainNode::getAngleLimit;
 
 void uCnsTinyChain::cChainNode::setShapeObject(u32 shape) {
+    // Approximate from the ELF
     mShapeObject = shape;
     mpChainGroup->mResetColliderNode = true;
 }

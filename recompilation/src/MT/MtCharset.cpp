@@ -25,6 +25,7 @@ __attribute__((weak)) bool MtCharset::isAsciiString(MT_CTSTR pString, s32 nLengt
 }
 
 u32 MtCharset::getCharLengthUTF8(const u8 c) {
+    // Approximate from the ELF
     if ((c & 224) != 192) {
         if ((c & 240) != 224) {
             if ((c & 248) != 240) {
@@ -108,6 +109,7 @@ bool MtCharset::cMultiByteSolver::isDividable() const {
 }
 
 bool MtCharset::cMultiByteSolver::isLeadByte() const {
+    // Approximate from the ELF
     if (mEncoding != MtCharset::ET_ASCII) {
         if (static_cast<unsigned int>(mEncoding - 2) <= 2) {
             if (mByteLength != 0) {

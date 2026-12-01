@@ -38,6 +38,7 @@ __attribute__((weak)) u32 cpBakeJoint::getSkinJointNum() const {
 }
 
 bool cpBakeJoint::setRenewalEnvelope() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         sScene::getInstance()->releaseEnvelope(mpModel->getEnvelopeHandle());
         uModel* t0 = mpModel;
@@ -123,6 +124,7 @@ void cpBakeJoint::upadatePtr() {
 }
 
 void cpBakeJoint::setOwner(MtObject* pOwner) {
+    // Approximate from the ELF
     mpOwner = pOwner;
     mpModel = static_cast<uModel*>(pOwner);
     const MtDTI& t0 = pOwner->getDTI();

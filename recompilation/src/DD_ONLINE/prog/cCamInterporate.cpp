@@ -94,9 +94,9 @@ inline cCamInterAll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cCamInterAll::MyDTI cCamInterAll::DTI("cCamInterAll", &::MtObject::DTI, 320ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCamInterAll::MyDTI::newInstance() const {
-    DDON_STUB("cCamInterAll::MyDTI::newInstance")
-    return nullptr;
+MtObject* cCamInterAll::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cCamInterAll;
 }
 
 const MtDTI& cCamInterporateAng::getDTI() const {
@@ -191,6 +191,7 @@ __attribute__((weak)) const MtVector3& cCamInterporateRange::interporateTransfor
 }
 
 MtObject* cCamInterporateRange::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCamInterporateRange;
 }
 
@@ -239,6 +240,7 @@ __attribute__((weak)) const MtVector3& cCamInterporateVec3::interporateRot(const
 }
 
 MtObject* cCamInterporateVec3::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCamInterporateVec3;
 }
 

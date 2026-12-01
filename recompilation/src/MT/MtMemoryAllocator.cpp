@@ -21,6 +21,7 @@ MtAllocator* MtMemoryAllocator::getAllocator(const MtDTI& dti) {
 }
 
 void MtMemoryAllocator::setMtMemoryAllocator(const MtMemoryAllocator::Initializer& init) {
+    // Approximate from the ELF
     MT_CTSTR t0 = MtObject::DTI.mName;
     u32 idx = init.getAllocatorID(t0);
     if (idx != 0x7FFFFFFF) {
@@ -77,6 +78,7 @@ MtMemoryAllocator::Initializer::Initializer(u32 max_entry) {
 }
 
 MtMemoryAllocator::Initializer::~Initializer() {
+    // Approximate from the ELF
     if (mEntryNum != 0) {
         u32 v0_0 = mEntryNum;
         unsigned int i0_3 = 0;
@@ -122,6 +124,7 @@ __attribute__((weak)) s32 MtMemoryAllocator::Initializer::addAllocatorInfo(MT_CT
 }
 
 u32 MtMemoryAllocator::Initializer::getAllocatorID(MT_CTSTR obj_name) const {
+    // Approximate from the ELF
     u32 v0_8 = mEntryNum;
     u32 v2_0;
     if (v0_8 == 0) {

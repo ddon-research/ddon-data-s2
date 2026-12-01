@@ -51,6 +51,7 @@ __attribute__((weak)) void cpEnemySound::setResource(rEmSoundTable* pRes) {
 }
 
 void cpEnemySound::playSoundIdx(u32 idx) {
+    // Approximate from the ELF
     if (mpEmSoundTableRes != nullptr) {
         if (mpEmSoundTableRes->getDataNum() != 0) {
             for (unsigned int i0_3 = 0;;) {

@@ -64,11 +64,13 @@ template cEvaluationTable* rTbl2<cEvaluationTable>::getData(unsigned int);
 
 template bool rTbl2<cEvaluationTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEvaluationTable>::loadCore(MtDataReader&);
 
 template const cEvaluationTable* rTbl2<cEvaluationTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEvaluationTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEvaluationTable>::~rTbl2();
 

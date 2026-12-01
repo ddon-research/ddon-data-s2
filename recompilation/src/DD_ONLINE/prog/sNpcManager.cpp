@@ -106,6 +106,7 @@ void* sNpcManager::operator new(size_t sz, u32 align) {
 }
 
 sNpcManager::sNpcManager() {
+    // Approximate from the ELF
     mIsDispNpcId = false;
     mDispLineNpcId = 0;
     memset(static_cast<void*>(&mpLedgerList), 0, 288ul);
@@ -140,6 +141,7 @@ sNpcManager::sNpcManager() {
 }
 
 __attribute__((noinline)) sNpcManager::~sNpcManager() {
+    // Approximate from the ELF
     releaseResource();
     if (mpNpcClassNameMsg != nullptr) {
         mpNpcClassNameMsg->release();
@@ -188,6 +190,7 @@ __attribute__((weak)) MT_CTSTR sNpcManager::getNpcName(u32 NpcId) {
 }
 
 MT_CTSTR sNpcManager::getNpcClassName(u32 NpcId) {
+    // Approximate from the ELF
     if (mpLedgerList != nullptr) {
         const rNpcLedgerList::cItem* pNpcInfo = mpLedgerList->searchNpcInfo(NpcId);
         if (pNpcInfo != nullptr) {
@@ -293,6 +296,7 @@ __attribute__((weak)) u32 sNpcManager::getNPCMotion(u8 category, u8 no, s32& ind
 }
 
 bool sNpcManager::isTransOff(u8 category, u8 no) {
+    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->isTransOff();
@@ -302,6 +306,7 @@ bool sNpcManager::isTransOff(u8 category, u8 no) {
 }
 
 bool sNpcManager::isRandomOn(u8 category, u8 no) {
+    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->isRandomOn();
@@ -324,6 +329,7 @@ s16 sNpcManager::getTalkMot(u8 category, u8 no) {
 }
 
 s16 sNpcManager::getHeadCtrl(u8 category, u8 no) {
+    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->getHeadCtrl();
@@ -333,6 +339,7 @@ s16 sNpcManager::getHeadCtrl(u8 category, u8 no) {
 }
 
 u8 sNpcManager::getTurnType(u8 category, u8 no) {
+    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->getTurnType();
@@ -342,6 +349,7 @@ u8 sNpcManager::getTurnType(u8 category, u8 no) {
 }
 
 bool sNpcManager::isDisableCancel(u8 category, u8 no, s32 index) {
+    // Approximate from the ELF
     rNPCMotionSet::InfoBinary* pInfo = mpNPCMotionSet->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
         return pInfo->getDisableCancel(static_cast<u32>(index));
@@ -351,6 +359,7 @@ bool sNpcManager::isDisableCancel(u8 category, u8 no, s32 index) {
 }
 
 u32 sNpcManager::getMotionListNum(u8 category, u8 no) {
+    // Approximate from the ELF
     rNPCMotionSet* t0 = mpNPCMotionSet;
     rNPCMotionSet::InfoBinary* pInfo = t0->getInfo(static_cast<s32>(category), static_cast<u32>(no));
     if (pInfo != nullptr) {
@@ -405,6 +414,7 @@ bool sNpcManager::isMotionCancelMyRoom(u8 no, s32 index) {
 }
 
 bool sNpcManager::isMotionFinishMyRoom(u8 no, s32 index) {
+    // Approximate from the ELF
     if (mpNPCMotMyRoom != nullptr) {
         rNPCMotMyRoom::InfoBinary* pInfo = mpNPCMotMyRoom->getInfo(no);
         if (pInfo != nullptr) {
@@ -453,6 +463,7 @@ bool sNpcManager::isTransOffEmoMyRoom(u8 no) {
 }
 
 u32 sNpcManager::getIndexFromUIDEmoMyRoom(u32 uid) {
+    // Approximate from the ELF
     unsigned int v2_8;
     if (mpNPCEmoMyRoom == nullptr) {
         v2_8 = 0;
@@ -501,6 +512,7 @@ bool sNpcManager::isMotionCancelEmoMyRoom(u8 no, s32 index) {
 }
 
 bool sNpcManager::isMotionFinishEmoMyRoom(u8 no, s32 index) {
+    // Approximate from the ELF
     if (mpNPCEmoMyRoom != nullptr) {
         rNPCEmoMyRoom::InfoBinary* pInfo = mpNPCEmoMyRoom->getInfo(no);
         if (pInfo != nullptr) {
@@ -515,6 +527,7 @@ bool sNpcManager::isMotionFinishEmoMyRoom(u8 no, s32 index) {
 }
 
 u32 sNpcManager::getNPCEmoMyRoom(u8 no, s32& index, s32& cancel, s16& fingerMotNo, s16& loop, u8 sex) {
+    // Approximate from the ELF
     if (mpNPCEmoMyRoom != nullptr) {
         rNPCEmoMyRoom::InfoBinary* pInfo = mpNPCEmoMyRoom->getInfo(no);
         if (pInfo != nullptr) {
@@ -564,6 +577,7 @@ __attribute__((weak)) const uControlNpc* sNpcManager::checkPlayNpcMusic(uHuman* 
 }
 
 cNpcCustomSkill* sNpcManager::getNpcCustomSkill(u16 thinkIndex) const {
+    // Approximate from the ELF
     cNpcCustomSkill* v2_0;
     if (mpNpcCustomSkill == nullptr) {
         v2_0 = nullptr;
@@ -601,6 +615,7 @@ cNpcConstItem* sNpcManager::getNpcConstItem(u32 index) const {
 }
 
 __attribute__((weak)) bool sNpcManager::isHaveFunction(u32 NpcId, u32 FunctionId) {
+    // Approximate from the ELF
     rNpcLedgerList* t0 = mpLedgerList;
     if (t0 != nullptr) {
         const rNpcLedgerList::cItem* pNpcInfo = t0->searchNpcInfo(NpcId);
@@ -645,6 +660,7 @@ __attribute__((weak)) bool sNpcManager::isHaveFunction(u32 NpcId, u32 FunctionId
 }
 
 bool sNpcManager::isHaveFunction(u32 NpcId) {
+    // Approximate from the ELF
     if (mpLedgerList != nullptr) {
         const rNpcLedgerList::cItem* pNpcInfo = mpLedgerList->searchNpcInfo(NpcId);
         if (pNpcInfo != nullptr) {
@@ -730,6 +746,7 @@ void sNpcManager::clearNoraPawnList() {
 }
 
 cTalkMsgData* sNpcManager::getPawnTalkMsgData(const uDDOModel* pModel) {
+    // Approximate from the ELF
     if (pModel != nullptr) {
         if (pModel->getCtrl() != nullptr) {
             if (pModel->getCtrl()->mCtrlType == 16) {
@@ -796,6 +813,7 @@ void sNpcManager::releaseExMotArc() {
 }
 
 cNpcMeetingPlace* sNpcManager::getMeetingPlace(u32 NpcId) {
+    // Approximate from the ELF
     if (mpNpcMeetingPlace != nullptr) {
         if (mpNpcMeetingPlace->getDataNum() != 0) {
             for (unsigned int i0_3 = 0;;) {
@@ -815,6 +833,7 @@ cNpcMeetingPlace* sNpcManager::getMeetingPlace(u32 NpcId) {
 }
 
 void sNpcManager::initStage() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()) + 356)) <= 4u) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()) + 356)) != 1) {
             if (!mIsRegisterdNoraPawnList) {
@@ -827,6 +846,7 @@ void sNpcManager::initStage() {
 }
 
 void sNpcManager::loadCoMotionArc() {
+    // Approximate from the ELF
     s32 t0 = sGame::getInstance()->getStageNo();
     if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isPartyLargeStage()) {
         if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 350)) == 0) {
@@ -1101,6 +1121,7 @@ void sNpcManager::releaseCoFullMotionArc() {
 }
 
 bool sNpcManager::isFinishLoadCoMotionArc() {
+    // Approximate from the ELF
     s32 t0 = sGame::getInstance()->getStageNo();
     if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isPartyLargeStage()) {
         if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 350)) == 0) {
@@ -1166,6 +1187,7 @@ bool sNpcManager::isUseLiteMotion() {
 }
 
 void sNpcManager::loadFsmMotionArc() {
+    // Approximate from the ELF
     TICKET t0 = mLiteTicket;
     cArcLoaderBase* const t1 = sArchiveManager::INVALID_TICKET;
     if (t0 != t1) {
@@ -1210,6 +1232,7 @@ bool sNpcManager::isFinishLoadFsmMotionArc() {
 }
 
 void sNpcManager::releaseCoMotionArc() {
+    // Approximate from the ELF
     TICKET t0 = mLiteTicket;
     cArcLoaderBase* const t1 = sArchiveManager::INVALID_TICKET;
     if (t0 != t1) {
@@ -1254,6 +1277,7 @@ bool sNpcManager::isExistNpc(u32 NpcId) {
 }
 
 void sNpcManager::checkCheckCollision() {
+    // Approximate from the ELF
     if (sControlManager::getInstance()->mRefArray.mLength != 0) {
         sControlManager* v0_0 = sControlManager::getInstance();
         for (unsigned int i0_3 = 0;;) {
@@ -1304,6 +1328,7 @@ __attribute__((weak)) bool sNpcManager::isNpcUseJobParamEx(u16 stageNo, u16 grou
 }
 
 bool sNpcManager::isNpcNoSetPS3(u16 stageNo, u16 groupNo, u8 unitNo, u32 questId) {
+    // Approximate from the ELF
     if (mpNpcIsNoSetPS3 != nullptr) {
         const u32 noOfNpcs = mpNpcIsNoSetPS3->getDataNum();
         if (noOfNpcs != 0) {
@@ -1331,6 +1356,7 @@ __attribute__((weak)) u32 sNpcManager::getCommonVoiceCategory(u32 voiceType) {
 }
 
 MT_CTSTR sNpcManager::getCommonVoiceArcName(u32 voiceCategory) {
+    // Approximate from the ELF
     u32 idx = 0;
     const nNpc::voiceLoadTbl* p1 = nNpc::voiceCateArcLoadData;
     do {

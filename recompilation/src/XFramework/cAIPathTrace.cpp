@@ -65,6 +65,7 @@ __attribute__((weak)) u32 cAINavPathTrace::trace(MtVector3& dest, const MtVector
 }
 
 cAISvPathFinding::Node* cAINavPathTrace::getResultNode(u32 index) {
+    // Approximate from the ELF
     if (mEnableCurve) {
         if (index < mTracePoint.mLength) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mTracePoint.mpArray[index]) + 16)) < mNumberOfAStar) {
@@ -304,6 +305,7 @@ inline cAIPathTrace::TracePoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cAIPathTrace::TracePoint::MyDTI cAIPathTrace::TracePoint::DTI("cAIPathTrace::TracePoint", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cAIPathTrace::TracePoint::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAIPathTrace::TracePoint;
 }
 

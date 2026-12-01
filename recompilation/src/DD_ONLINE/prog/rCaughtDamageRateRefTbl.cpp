@@ -60,11 +60,13 @@ template cCaughtDamageRateReference* rTbl2<cCaughtDamageRateReference>::getData(
 
 template bool rTbl2<cCaughtDamageRateReference>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCaughtDamageRateReference>::loadCore(MtDataReader&);
 
 template const cCaughtDamageRateReference* rTbl2<cCaughtDamageRateReference>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCaughtDamageRateReference>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCaughtDamageRateReference>::~rTbl2();
 

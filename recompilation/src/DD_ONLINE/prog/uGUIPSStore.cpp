@@ -43,6 +43,7 @@ void* uGUIPSStore::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIPSStore::~uGUIPSStore() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -99,6 +100,7 @@ void uGUIPSStore::kill() {
 }
 
 void uGUIPSStore::moveInput() {
+    // Approximate from the ELF
     mClose.execute();
     if (!mIsSetup) {
         return;
@@ -226,6 +228,7 @@ __attribute__((weak)) void uGUIPSStore::setupStationWindow() {
 }
 
 void uGUIPSStore::setupHistoryCommon() {
+    // Approximate from the ELF
     cGUIInstance* t0 = getInstance(56u, false);
     if (t0 != nullptr) {
         cGUIObject* t1 = getObjectFromId(t0, 2u);
@@ -365,6 +368,7 @@ __attribute__((weak)) void uGUIPSStore::setupStationScrollInfo() {
 }
 
 void uGUIPSStore::updateStationItemDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    // Approximate from the ELF
     if (pListItem == nullptr) {
         return;
     }
@@ -502,6 +506,7 @@ __attribute__((weak)) void uGUIPSStore::setupItemUseDialog() {
 }
 
 void uGUIPSStore::psstoreEventShiftStation() {
+    // Approximate from the ELF
     if (mStationItemNum != 0) {
         s32 posIndex = mCategoryCtrlMgr.getCurrentPos(0u);
         if (static_cast<unsigned int>(posIndex) <= 1) {
@@ -522,6 +527,7 @@ void uGUIPSStore::psstoreEventShiftStation() {
 }
 
 void uGUIPSStore::psstoreEventShiftHistory() {
+    // Approximate from the ELF
     if (mHistoryItemNum != 0) {
         s32 posIndex = mCategoryCtrlMgr.getCurrentPos(0u);
         if (static_cast<unsigned int>(posIndex) <= 1) {
@@ -652,6 +658,7 @@ void uGUIPSStore::initHisotryCallback() {
 }
 
 void uGUIPSStore::initRequestCallback() {
+    // Approximate from the ELF
     cGUIInstAnimation* t0 = mpStationScrollBar;
     cGUIInstance* t1 = getInstance(27u, false);
     cGUIObject* t2 = getObjectFromId(25u, 3u);
@@ -719,8 +726,7 @@ inline uGUIPSStore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 uGUIPSStore::MyDTI uGUIPSStore::DTI("uGUIPSStore", &::uGUIBase::DTI, 18304ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPSStore::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPSStore::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPSStore;
 }
 
 const MtDTI& uGUIPSStore::cStationListItem::getDTI() const {
@@ -765,6 +771,7 @@ const MtDTI& uGUIPSStore::cHistoryListInfo::getDTI() const {
 }
 
 uGUIPSStore::cHistoryListInfo::~cHistoryListInfo() {
+    // Approximate from the ELF
 }
 
 inline uGUIPSStore::cHistoryListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

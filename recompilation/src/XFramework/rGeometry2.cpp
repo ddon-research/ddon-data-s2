@@ -170,8 +170,33 @@ __attribute__((weak)) void rGeometry2::cGeometryArray::copy(const nCollision::cO
 }
 
 __attribute__((weak)) void rGeometry2::cGeometryArray::move() {
-    DDON_STUB("rGeometry2::cGeometryArray::move")
-    /* stub */
+    if (mFlgEnableSequence && mpAttachModel != nullptr) {
+        // workaround
+        rMotionList* pTargetMotionResource = reinterpret_cast<rMotionList**>(reinterpret_cast<u8*>(mpAttachModel) + 0x1e58)[mMotionListIndex];
+        if (pTargetMotionResource != nullptr) {
+            // workaround
+            uModel::Motion* pTargetMotion = &reinterpret_cast<uModel::Motion*>(reinterpret_cast<u8*>(mpAttachModel) + 0x1200)[mMotionListIndex];
+            u32 NowMotionNo = pTargetMotion->getMotionNo();
+            f32 NowMotionFrame = pTargetMotion->getFrame();
+            u32 SequenceBit;
+            if (NowMotionNo != mBeforeSequenceMotionNo) {
+                SequenceBit = pTargetMotion->calcSequence(mSequenceIndex, 0, static_cast<s32>(NowMotionFrame));
+            } else if (NowMotionFrame > mBeforeSequenceFrameIndex) {
+                SequenceBit = pTargetMotion->calcSequence(mSequenceIndex, mBeforeSequenceFrameIndex, static_cast<s32>(NowMotionFrame));
+            } else {
+                // workaround
+                SequenceBit = reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(pTargetMotion) + 0x140)[mSequenceIndex];
+            }
+            mBeforeSequenceMotionNo = NowMotionNo;
+            mBeforeSequenceFrameIndex = static_cast<s32>(NowMotionFrame);
+            if ((SequenceBit & (1u << mTargetSequenceBitIndex)) != 0) {
+                setActive(true);
+            } else {
+                setActive(false);
+            }
+        }
+    }
+    this->nCollision::cCollisionNode::move();
 }
 
 bool rGeometry2::cGeometryArray::isActive() const {
@@ -179,6 +204,7 @@ bool rGeometry2::cGeometryArray::isActive() const {
 }
 
 void rGeometry2::cGeometryArray::setActive(bool FlgSetActive) {
+    // Approximate from the ELF
     if (!isActive()) {
         if (!!FlgSetActive) {
             u32 v0_10 = mGeometryArray.mLength;
@@ -422,6 +448,7 @@ inline rGeometry2::cGeometry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 rGeometry2::cGeometry::MyDTI rGeometry2::cGeometry::DTI("rGeometry2::cGeometry", &::nCollision::cGeometry::DTI, 112ul, 0u, 0u);
 
 MtObject* rGeometry2::cGeometry::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rGeometry2::cGeometry;
 }
 

@@ -36,6 +36,7 @@ void* uGUIPopEventTop::operator new(size_t sz, u32 align) {
 }
 
 uGUIPopEventTop::uGUIPopEventTop() : uGUIsMenuBase(2u, false) {
+    // Approximate from the ELF
     mEndType = 0;
     memset(static_cast<void*>(&mDataInst), 0, 740ul);
     mbSetupInfo = false;
@@ -118,6 +119,7 @@ inline uGUIPopEventTop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUIPopEventTop::MyDTI uGUIPopEventTop::DTI("uGUIPopEventTop", &::uGUIsMenuBase::DTI, 3168ul, 0u, 0u);
 
 MtObject* uGUIPopEventTop::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIPopEventTop;
 }
 

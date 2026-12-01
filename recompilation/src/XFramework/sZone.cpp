@@ -60,6 +60,7 @@ void sZone::createProperty(MtPropertyList& s) {
 }
 
 void sZone::reset() {
+    // Approximate from the ELF
     if (mZoneLayoutArray.mLength != 0) {
         u32 v0_0 = mZoneLayoutArray.mLength;
         unsigned int i0_3 = 0;
@@ -88,6 +89,7 @@ void sZone::reset() {
 }
 
 void sZone::move() {
+    // Approximate from the ELF
     if (mZoneLayoutArray.mLength != 0) {
         u32 v0_0 = mZoneLayoutArray.mLength;
         u32 i = 0;
@@ -108,6 +110,7 @@ void sZone::move() {
 }
 
 void sZone::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    // Approximate from the ELF
     if (mZoneLayoutArray.mLength != 0) {
         u32 v0_0 = mZoneLayoutArray.mLength;
         u32 i = 0;
@@ -139,6 +142,7 @@ __attribute__((weak)) void sZone::setup() {
 }
 
 u32 sZone::addZoneLayout(rZone* pSourceResource, const MtDTI* pGroupManagerDTI) {
+    // Approximate from the ELF
     u32 retHandle = cZoneLayout::INVALID_HANDLE;
     if (pSourceResource != nullptr) {
         if (mFlgRuntimeLock[0]) {
@@ -223,8 +227,34 @@ bool sZone::deleteZoneHandle(u32 handle) {
 }
 
 __attribute__((weak)) bool sZone::deleteZoneHandleByIndex(u32 index) {
-    DDON_STUB("sZone::deleteZoneHandleByIndex")
-    return {};
+    if (index == cZoneLayout::INVALID_INDEX) {
+        return false;
+    }
+    
+    if (mFlgRuntimeLock[LOCK_TYPE_DELETE_ZONE_RESOURCE] && (mThreadSafe | cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    
+    bool ret;
+    if (index < mZoneLayoutArray.mLength && mZoneLayoutArray.mpArray[index] != nullptr) {
+        delete mZoneLayoutArray.mpArray[static_cast<s32>(index)];
+        mZoneLayoutArray.mpArray[static_cast<s32>(index)] = nullptr;
+        if (--mZoneLayoutNum == 0) {
+            mZoneLayoutArray.clear(true);
+        }
+        ret = true;
+    } else {
+        ret = false;
+    }
+    
+    if (mFlgRuntimeLock[LOCK_TYPE_DELETE_ZONE_RESOURCE] && (mThreadSafe | cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    return ret;
 }
 
 bool sZone::addListener(cZoneListener* pTargetListener, u32 HitTargetZoneHandle) {

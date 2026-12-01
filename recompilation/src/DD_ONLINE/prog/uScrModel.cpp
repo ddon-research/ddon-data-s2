@@ -22,6 +22,7 @@ const MtDTI& uScrBaseModel::getDTI() const {
 }
 
 uScrBaseModel::uScrBaseModel() {
+    // Approximate from the ELF
     mDisableZone = false;
     mOffsetPos = MtVector3::Zero;
     mMoveSkip = false;
@@ -114,6 +115,7 @@ inline uScrBaseModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uScrBaseModel::MyDTI uScrBaseModel::DTI("uScrBaseModel", &::uBaseModel::DTI, 4592ul, 0u, 0u);
 
 MtObject* uScrBaseModel::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uScrBaseModel;
 }
 

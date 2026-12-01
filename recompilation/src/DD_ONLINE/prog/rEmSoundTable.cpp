@@ -33,6 +33,7 @@ inline cEmSoundTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cEmSoundTable::MyDTI cEmSoundTable::DTI("cEmSoundTable", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cEmSoundTable::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cEmSoundTable;
 }
 
@@ -72,11 +73,13 @@ template cEmSoundTable* rTbl2<cEmSoundTable>::getData(unsigned int);
 
 template bool rTbl2<cEmSoundTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmSoundTable>::loadCore(MtDataReader&);
 
 template const cEmSoundTable* rTbl2<cEmSoundTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmSoundTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmSoundTable>::~rTbl2();
 

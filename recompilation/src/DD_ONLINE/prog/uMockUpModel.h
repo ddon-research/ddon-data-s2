@@ -194,6 +194,14 @@ inline void uMockUpModel::updateBodyReq() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uMockUpModel::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uMockUpModel::DTI);
+}
+
+inline void* uMockUpModel::operator new(size_t sz, u32 align) {
+    return uMockUpModel::getAllocator()->memAlloc(sz, align, uMockUpModel::DTI.getID());
+}
+
 inline void uMockUpModel::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uMockUpModel::DTI)->memFree(p_addr);
 }

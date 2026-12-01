@@ -480,6 +480,7 @@ __attribute__((noinline)) rEffectProvider::EffectElement::~EffectElement() {
 }
 
 void rEffectProvider::EffectElement::setEffectList(rEffectList* pEffectList, u32 no) {
+    // Approximate from the ELF
     if (no <= 7u) {
         if (pEffectList != mpEffectList[no]) {
             if (mpEffectList[no] != nullptr) {

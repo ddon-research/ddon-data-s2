@@ -163,6 +163,7 @@ void* sSoundExt::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) sSoundExt::~sSoundExt() {
+    // Approximate from the ELF
     if (mVoiceRequest.mLength != 0) {
         u32 v0_0 = mVoiceRequest.mLength;
         unsigned int i0_3 = 0;
@@ -225,6 +226,7 @@ void sSoundExt::setup() {
 }
 
 void sSoundExt::reset() {
+    // Approximate from the ELF
     if (mVoiceRequest.mLength != 0) {
         u32 v0_0 = mVoiceRequest.mLength;
         unsigned int i0_3 = 0;
@@ -490,6 +492,7 @@ __attribute__((weak)) bool sSoundExt::checkStreamVoice(rSoundStreamRequest* pr, 
 }
 
 bool sSoundExt::isEventStreamReady() {
+    // Approximate from the ELF
     u32 snum = mStreamVoiceNum;
     bool b2_0;
     if (snum == 0) {
@@ -571,6 +574,7 @@ __attribute__((weak)) void sSoundExt::loadHitSeTableResource() {
 }
 
 __attribute__((weak)) void sSoundExt::releaseHitSeSrqResource() {
+    // Approximate from the ELF
     if (mprHitSeRequest[0] != nullptr) {
         mprHitSeRequest[0]->cResource::release();
         mprHitSeRequest[0] = nullptr;
@@ -674,6 +678,7 @@ __attribute__((weak)) void sSoundExt::requestEnchantSe(u32 enchantType, nWeapon:
 }
 
 void sSoundExt::loadGameCommon() {
+    // Approximate from the ELF
     sArchiveManager* t0 = sArchiveManager::getInstance();
     ARC_TAGID t1 = rArchiveListArray::convTagId("sound_game_common");
     cResource* t2 = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_HM_OFFSET"), 1u, false);
@@ -726,6 +731,7 @@ __attribute__((weak)) void sSoundExt::loadBgmResource(bool isLobby, bool isSplit
 }
 
 void sSoundExt::loadBattleCommon() {
+    // Approximate from the ELF
     loadHitSeSrqResource();
     loadHitSeTableResource();
     sArchiveManager* t0 = sArchiveManager::getInstance();
@@ -813,6 +819,7 @@ void sSoundExt::releaseBgmResource() {
 }
 
 void sSoundExt::releaseBattleCommon() {
+    // Approximate from the ELF
     releaseHitSeSrqResource();
     for (unsigned int i0_3 = 0; i0_3 != 15; i0_3 = i0_3 + 1u) {
         if (mprHitInfoResource[i0_3] != nullptr) {
@@ -861,6 +868,7 @@ __attribute__((weak)) rSoundAreaInfo* sSoundExt::getSoundAreaInfo(const MtVector
 }
 
 rSoundAreaInfo* sSoundExt::getSoundAreaInfo(s8 areaNo) {
+    // Approximate from the ELF
     unsigned int v0_4 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sSound::getInstance()) + 295384);
     unsigned long v3_0;
     if (v0_4 == 0) {
@@ -891,6 +899,7 @@ __attribute__((weak)) rSoundAreaInfo* sSoundExt::getSAR(const MtVector3& targetP
 }
 
 rSoundAreaInfo* sSoundExt::getSoundAreaInfoToInn() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sArea::getInstance()) + 28728)) + 184)) != 0) {
         return reinterpret_cast<rSoundAreaInfo*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sArea::getInstance()) + 28728)) + 184)) + 328));
     } else {
@@ -937,6 +946,7 @@ __attribute__((weak)) void sSoundExt::loadCommonData() {
 }
 
 void sSoundExt::releaseCommonData() {
+    // Approximate from the ELF
     setSoundCurveSet(static_cast<rSoundCurveSet*>(nullptr));
     setSoundDirectionalSet(static_cast<rSoundDirectionalSet*>(nullptr));
     setReverb(static_cast<rSoundReverb*>(nullptr));
@@ -1104,6 +1114,7 @@ __attribute__((weak)) void sSoundExt::requestPresetChatVoice(u32 voiceId, s32 me
 }
 
 void sSoundExt::resumeVoice(const u32 handleId) {
+    // Approximate from the ELF
     u32 v0_0;
     MtObject* * v0_1;
     u32 i;
@@ -1164,6 +1175,7 @@ void sSoundExt::resumeVoice(const u32 handleId) {
 }
 
 u32 sSoundExt::getVoiceStatus(const u32 handleId) {
+    // Approximate from the ELF
     u32 v0_0;
     MtObject* * v0_1;
     u32 i;
@@ -1290,6 +1302,7 @@ __attribute__((weak)) void sSoundExt::releaseBgmSplitAreaResource(uintptr thisId
 }
 
 cSplitBgm* sSoundExt::getSplitAreaBgmInfo(s8 areaNo) {
+    // Approximate from the ELF
     if (mStageSplitAreaResource.mLength != 0) {
         u32 i = 0;
         do {
@@ -1331,6 +1344,7 @@ __attribute__((weak)) void sSoundExt::moveWeatherVolumeChange(sSound::VoiceAcces
 }
 
 void sSoundExt::changeSubMixer(u32 no) {
+    // Approximate from the ELF
     if (mpSoundSubMixer != nullptr) {
         rSoundSubMixerSet::BasicSubMixers* pBasicSubMixer = getSoundSubMixerSetResource()->getBasicSubMixers(no);
         if (pBasicSubMixer != nullptr) {
@@ -1394,6 +1408,7 @@ void sSoundExt::setSeVolumeOfAllRatio(rSoundRequest* pRequest, const u32 reqNo, 
 }
 
 rSoundStreamRequest* sSoundExt::getNoStopStream(const MtDTI* pdti) {
+    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 7u; i0_1 = i0_1 + 1u) {
         if (pdti == mNoStopStream[i0_1].mpNoStopStreamDTI) {
             return mNoStopStream[i0_1].getStreamRequest();
@@ -1423,6 +1438,7 @@ void sSoundExt::returnTicketNoStopAtream() {
 }
 
 bool sSoundExt::setNoStopStream(rSoundStreamRequest* pRequest, const MtDTI* pdti) {
+    // Approximate from the ELF
     unsigned int v2_0;
     if (pRequest != nullptr) {
         for (unsigned int i0_1 = 0; i0_1 <= 7u; i0_1 = i0_1 + 1u) {
@@ -1442,6 +1458,7 @@ bool sSoundExt::setNoStopStream(rSoundStreamRequest* pRequest, const MtDTI* pdti
 }
 
 bool sSoundExt::releaseNoStopStream(rSoundStreamRequest* pRequest) {
+    // Approximate from the ELF
     bool b2_0;
     if (pRequest == nullptr) {
         b2_0 = false;
@@ -1504,6 +1521,7 @@ __attribute__((weak)) void sSoundExt::releaseNoStopStreamAll() {
 }
 
 sSoundExt::cNonStopStream* sSoundExt::checkNoStopStream(rSoundStreamRequest* pRequest) {
+    // Approximate from the ELF
     u32 i = 0;
     cNonStopStream* p2 = &mNoStopStream[0];
     if (pRequest != nullptr) {

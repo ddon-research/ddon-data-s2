@@ -59,6 +59,7 @@ MtProperty::MtProperty(MtObject* pthis, MT_CTSTR name, MT_CTSTR custom, MT_MFUNC
 }
 
 MtProperty::TYPE MtProperty::getType(MT_CTSTR name) {
+    // Approximate from the ELF
     for (u32 i = 0; i <= 74u; i = i + 1u) {
         if (strcmp(MtProperty::mTypeName[i], name) == 0) {
             return static_cast<TYPE>(i);
@@ -2790,6 +2791,7 @@ __attribute__((weak)) void MtProperty::callEvent() const {
 }
 
 void MtProperty::registCustom(MtProperty::Custom* pcustom) {
+    // Approximate from the ELF
     Custom* * p0 = MtProperty::mpCustom;
     u32 i = 0;
     do {
@@ -2803,6 +2805,7 @@ void MtProperty::registCustom(MtProperty::Custom* pcustom) {
 }
 
 MtProperty::Custom* MtProperty::getCustom(MT_CTSTR name) {
+    // Approximate from the ELF
     u32 i = 0;
     for (Custom* * p0_8 = MtProperty::mpCustom; i <= 15u; i += 1u, p0_8 += 1) {
         if ((*p0_8) != nullptr) {

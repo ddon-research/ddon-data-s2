@@ -8,8 +8,6 @@
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSynchronize.h"
-#include "nNetworkCallback.h"
-#include "nNetworkProtocol.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

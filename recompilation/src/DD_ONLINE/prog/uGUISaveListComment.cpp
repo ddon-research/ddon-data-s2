@@ -111,6 +111,7 @@ void uGUISaveListComment::updateInit() {
 }
 
 void uGUISaveListComment::updateWait() {
+    // Approximate from the ELF
     cVerticalList* t0 = mpCtrlV;
     if (t0 != nullptr) {
         s32 vPos = t0->getCurrentPos();
@@ -161,6 +162,7 @@ void uGUISaveListComment::updateWait() {
 }
 
 void uGUISaveListComment::updateCnacelDialog() {
+    // Approximate from the ELF
     if (mRoutine == 1) {
         if (mpGUISystemMsg != nullptr) {
             if (mpGUISystemMsg->mResult == RESULT_EXIT) {

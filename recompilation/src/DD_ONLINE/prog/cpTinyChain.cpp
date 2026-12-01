@@ -107,6 +107,7 @@ void cpTinyChain::initActiveSequence(s32 pageNo, s32 indexNo, f32 blendSpeed) {
 }
 
 void cpTinyChain::updateActiveSequence() {
+    // Approximate from the ELF
     float j0;
     if (!isActive()) {
         return;

@@ -37,6 +37,7 @@ __attribute__((weak)) void cpEfcSequenceGeneral::updateEfcHandle() {
 }
 
 void cpEfcSequenceGeneral::callbackSequenceTrigger(cpSequenceCtrl* pSeqCtrl, u32 page, u32 bit, u16 work) {
+    // Approximate from the ELF
     if (page != 2) {
         return;
     }

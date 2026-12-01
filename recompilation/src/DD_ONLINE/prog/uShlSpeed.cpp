@@ -41,6 +41,7 @@ MtDTI& cShlParamSpeed::getShlDTI() const {
 }
 
 cShlParamSpeed::~cShlParamSpeed() {
+    // Approximate from the ELF
 }
 
 void cShlParamSpeed::createProperty(MtPropertyList& s) {

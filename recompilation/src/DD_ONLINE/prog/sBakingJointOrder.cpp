@@ -57,6 +57,7 @@ __attribute__((weak)) void sBakingJointOrder::asyncBakeJointOrder() {
 }
 
 void sBakingJointOrder::syncBakeJointOrder() {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (BakedQueue* p0_2 = &mBakeModelQueue[0]; i0_0 <= 159u; i0_0 = i0_0 + 1u, p0_2 += 1) {
         if (p0_2->getState() == BakedQueue::BAKED_STATE::SYNC) {
@@ -159,6 +160,7 @@ __attribute__((weak)) bool sBakingJointOrder::setBakeSoftModels(const sBakingJoi
 }
 
 bool sBakingJointOrder::orderBakeQueue(const sBakingJointOrder::BAKE_HANDLE handle, uModel* pOriginModel, sBakingJointOrder::ORDER_PRIORITY::DECL priority) {
+    // Approximate from the ELF
     if (handle != 0xFFFFFFFFu) {
         if (mBakeModelQueue[handle].mLock == 1) {
             if (mThreadSafe || (cSystem::mJobSafe)) {
@@ -227,6 +229,7 @@ __attribute__((weak)) void sBakingJointOrder::buildInverseMatrix(BakedQueue* pbq
 }
 
 void sBakingJointOrder::removeProtectUnits(cUnit* punit) {
+    // Approximate from the ELF
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -247,6 +250,7 @@ __attribute__((weak)) void sBakingJointOrder::checkProtectUnits() {
 }
 
 void sBakingJointOrder::addDeleteUnitsQueue(cUnit* punit) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -285,6 +289,7 @@ __attribute__((weak)) void sBakingJointOrder::terminateThread() {
 }
 
 void sBakingJointOrder::flushAllCache() {
+    // Approximate from the ELF
     u32 i;
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         i = 0;

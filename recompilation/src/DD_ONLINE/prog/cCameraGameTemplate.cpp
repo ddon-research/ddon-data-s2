@@ -47,6 +47,7 @@ void cCamExParamTemplate::createProperty(MtPropertyList& s) {
 }
 
 cCamExParamTemplate::~cCamExParamTemplate() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamTemplate::createCamImpInstance(uCameraGame* pCamera) const {

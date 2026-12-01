@@ -40,6 +40,7 @@ bool nFsm::cCameraCtrl::isCameraEnded() const {
 }
 
 void nFsm::cCameraCtrl::start(const cFSMOrderParamCamera* const pParamCamera) {
+    // Approximate from the ELF
     mRno0 = 1;
     mRno1 = 0;
     mCamId = static_cast<u32>(pParamCamera->mCamId);
@@ -77,6 +78,7 @@ void nFsm::cCameraCtrl::end() {
 }
 
 void nFsm::cCameraCtrl::move() {
+    // Approximate from the ELF
     if (isDisable()) {
         if (::sArea::getInstance()->mpArea[2] != nullptr) {
             if (::sEventManager::getInstance() != nullptr) {
@@ -195,6 +197,7 @@ nFsm::cCameraCtrl::cCameraCtrl() {
 }
 
 void nFsm::cCameraCtrl::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
     s << ::MtProperty(reinterpret_cast<MtObject*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 0))), "mCamId", &mCamId, 0u, 0u);
     s << ::MtProperty(reinterpret_cast<MtObject*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 0))), "mRno0", &mRno0, 1u, 0u);
     s << ::MtProperty(reinterpret_cast<MtObject*>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 0))), "mRno1", &mRno1, 1u, 0u);
@@ -209,7 +212,6 @@ inline nFsm::cCameraCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 nFsm::cCameraCtrl::MyDTI nFsm::cCameraCtrl::DTI("nFsm::cCameraCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nFsm::cCameraCtrl::MyDTI::newInstance() const {
-    DDON_STUB("nFsm::cCameraCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cCameraCtrl;
 }
 

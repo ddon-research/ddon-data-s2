@@ -16,11 +16,14 @@ class MtDTI;
 class MtObject;
 
 // Declarations
+class CDataActiveJobOrder;
 class CDataJobChangeInfo;
+class CDataJobOrderProgress;
 class CDataPawnJobChangeInfo;
 class CDataReleaseElement;
 
 // Type aliases from DWARF
+using JobOrderProgressVec = MtTypedArray<CDataJobOrderProgress>;
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
@@ -58,6 +61,42 @@ public:
 public:
     u8 m_ucJobID;  // offset: 0x8
     MtTypedArray<CDataEquipItemInfo> m_EquipItemList;  // offset: 0x10
+    static MyDTI DTI;
+};
+
+class CDataJobOrderProgress : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataJobOrderProgress();
+    explicit CDataJobOrderProgress(u8, u32, u32, u32, u32);
+public:
+    u8 m_ucConditionType;  // offset: 0x8
+    u32 m_unTargetID;  // offset: 0xc
+    u32 m_unTargetRank;  // offset: 0x10
+    u32 m_unTargetNum;  // offset: 0x14
+    u32 m_unCurrentNum;  // offset: 0x18
     static MyDTI DTI;
 };
 
@@ -130,6 +169,51 @@ public:
     static MyDTI DTI;
 };
 
+class CDataActiveJobOrder : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataActiveJobOrder();
+    explicit CDataActiveJobOrder(u8, u32, u8, const JobOrderProgressVec&);
+public:
+    u8 m_ucReleaseType;  // offset: 0x8
+    u32 m_unReleaseID;  // offset: 0xc
+    u8 m_ucReleaseLv;  // offset: 0x10
+    JobOrderProgressVec m_JobOrderProgressList;  // offset: 0x18
+    static MyDTI DTI;
+};
+
+inline void* CDataActiveJobOrder::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataActiveJobOrder::CDataActiveJobOrder() {
+    this->m_ucReleaseType = 0;
+    this->m_unReleaseID = 0;
+    this->m_ucReleaseLv = 0;
+}
+
 inline void* CDataJobChangeInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -138,8 +222,25 @@ inline CDataJobChangeInfo::CDataJobChangeInfo() {
     this->m_ucJobID = 0;
 }
 
+inline void* CDataJobOrderProgress::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataJobOrderProgress::CDataJobOrderProgress() {
+    this->m_ucConditionType = 0;
+    this->m_unTargetNum = 0;
+    this->m_unCurrentNum = 0;
+    this->m_unTargetID = 0;
+    this->m_unTargetRank = 0;
+}
+
 inline void* CDataPawnJobChangeInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataPawnJobChangeInfo::CDataPawnJobChangeInfo() {
+    this->m_ucSlotNo = 0;
+    this->m_unPawnId = 0;
 }
 
 inline void* CDataReleaseElement::operator new(size_t sz, void* p_addr) {
@@ -155,8 +256,16 @@ inline CDataReleaseElement::CDataReleaseElement() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* CDataActiveJobOrder::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::CDataActiveJobOrder::DTI);
+}
+
 inline MtAllocator* CDataJobChangeInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataJobChangeInfo::DTI);
+}
+
+inline MtAllocator* CDataJobOrderProgress::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::CDataJobOrderProgress::DTI);
 }
 
 inline MtAllocator* CDataPawnJobChangeInfo::getAllocator() {

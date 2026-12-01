@@ -91,6 +91,7 @@ inline cShlParamSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cShlParamSpline::MyDTI cShlParamSpline::DTI("cShlParamSpline", &::cShlParamBase::DTI, 512ul, 0u, 0u);
 
 MtObject* cShlParamSpline::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamSpline;
 }
 
@@ -119,6 +120,7 @@ inline cShlParamSpline::cSplineShlNodeParam::MyDTI::MyDTI(MT_CTSTR class_name, M
 cShlParamSpline::cSplineShlNodeParam::MyDTI cShlParamSpline::cSplineShlNodeParam::DTI("cShlParamSpline::cSplineShlNodeParam", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cShlParamSpline::cSplineShlNodeParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamSpline::cSplineShlNodeParam;
 }
 

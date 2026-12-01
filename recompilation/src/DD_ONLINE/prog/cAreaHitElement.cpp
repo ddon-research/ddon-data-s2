@@ -39,6 +39,7 @@ __attribute__((weak)) AreaHitShape& AHShapeBox::operator=(const AreaHitShape& sh
 }
 
 bool AHShapeBox::hitCheck(const MtVector3& pos) const {
+    // Approximate from the ELF
     if (((((pos.x - mCircleCenter.x) * (pos.x - mCircleCenter.x)) + ((pos.y - mCircleCenter.y) * (pos.y - mCircleCenter.y))) + ((pos.z - mCircleCenter.z) * (pos.z - mCircleCenter.z))) > mCircleRadSq) {
         return false;
     } else {
@@ -248,6 +249,7 @@ inline AHShapeCone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 AHShapeCone::MyDTI AHShapeCone::DTI("AHShapeCone", &::AreaHitShape::DTI, 112ul, 0u, 0u);
 
 MtObject* AHShapeCone::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) AHShapeCone;
 }
 
@@ -297,6 +299,7 @@ inline AHShapeCylinder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 AHShapeCylinder::MyDTI AHShapeCylinder::DTI("AHShapeCylinder", &::AreaHitShape::DTI, 112ul, 0u, 0u);
 
 MtObject* AHShapeCylinder::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) AHShapeCylinder;
 }
 
@@ -310,6 +313,7 @@ AHShapePolygon::AHShapePolygon() {
 }
 
 __attribute__((noinline)) AHShapePolygon::~AHShapePolygon() {
+    // Approximate from the ELF
     if (mPosList.mLength != 0) {
         u32 v0_0 = mPosList.mLength;
         unsigned int i0_3 = 0;
@@ -486,6 +490,7 @@ inline AHShapeSphere::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 AHShapeSphere::MyDTI AHShapeSphere::DTI("AHShapeSphere", &::AreaHitShape::DTI, 112ul, 0u, 0u);
 
 MtObject* AHShapeSphere::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) AHShapeSphere;
 }
 

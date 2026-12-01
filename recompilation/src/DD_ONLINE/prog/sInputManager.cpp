@@ -94,6 +94,7 @@ void sInputManager::loadResource() {
 }
 
 __attribute__((weak)) void sInputManager::releaseResource() {
+    // Approximate from the ELF
     if (mprCommonPresetKey != nullptr) {
         mprCommonPresetKey->release();
         mprCommonPresetKey = nullptr;
@@ -238,6 +239,7 @@ __attribute__((weak)) u32 sInputManager::getCustomKeySkillDerive(nKeyCustom::KB_
 }
 
 void sInputManager::writeData(MtDataWriter& w, u32 SaveVersion) {
+    // Approximate from the ELF
     if (SaveVersion > 0x1000004u) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -284,6 +286,7 @@ __attribute__((weak)) void sInputManager::readData(MtDataReader& r, u32 CurrentV
 }
 
 void sInputManager::editApply(cKeyCustomManager& cmn, u32 categoryNo) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -302,6 +305,7 @@ void sInputManager::editApply(cKeyCustomManager& cmn, u32 categoryNo) {
 }
 
 void sInputManager::editCancel(cKeyCustomManager& cmn, u32 categoryNo) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -317,6 +321,7 @@ void sInputManager::editCancel(cKeyCustomManager& cmn, u32 categoryNo) {
 }
 
 bool sInputManager::editCompare(cKeyCustomManager& cmn, u32 categoryNo, bool isCheckName) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -361,6 +366,7 @@ __attribute__((weak)) void sInputManager::editDefault(cKeyCustomManager& cmn, nK
 }
 
 bool sInputManager::editCompare(cKeyCustomManager& cmn, u32 categoryNo, nKeyCustom::KB_CUSTOM kb) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -488,6 +494,7 @@ bool sInputManager::editCompare(cKeyCustomManager& cmn, u32 categoryNo, nKeyCust
 }
 
 bool sInputManager::editCompareDefault(cKeyCustomManager& cmn, nKeyCustom::KB_CUSTOM kb) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

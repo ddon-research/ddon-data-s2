@@ -5,7 +5,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cAIObject.h"
 #include "../../XFramework/cResource.h"
@@ -51,6 +50,7 @@ inline cAIPawnAutoWordNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cAIPawnAutoWordNode::MyDTI cAIPawnAutoWordNode::DTI("cAIPawnAutoWordNode", &::cAIResource::DTI, 96ul, 0u, 0u);
 
 MtObject* cAIPawnAutoWordNode::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAIPawnAutoWordNode;
 }
 
@@ -62,6 +62,7 @@ rAIPawnAutoMotionTbl::~rAIPawnAutoMotionTbl() {
 }
 
 bool rAIPawnAutoMotionTbl::isMatchMotType(u32 motGroup, u32 motType) {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -79,6 +80,7 @@ bool rAIPawnAutoMotionTbl::isMatchMotType(u32 motGroup, u32 motType) {
 }
 
 cAIPawnAutoMotionNode* rAIPawnAutoMotionTbl::getData(u32 idx) {
+    // Approximate from the ELF
     if (idx < mArray.mLength) {
         return static_cast<cAIPawnAutoMotionNode*>(mArray.getBuffer()[static_cast<int>(idx)]);
     } else {
@@ -169,5 +171,6 @@ template const cAIPawnAutoWordNode* rTbl2<cAIPawnAutoWordNode>::getData(unsigned
 
 template unsigned int rTbl2<cAIPawnAutoWordNode>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cAIPawnAutoWordNode>::~rTbl2();
 

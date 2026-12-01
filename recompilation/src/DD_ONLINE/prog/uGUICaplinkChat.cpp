@@ -48,6 +48,7 @@ void* uGUICaplinkChat::operator new(size_t sz, u32 align) {
 }
 
 uGUICaplinkChat::~uGUICaplinkChat() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -97,6 +98,7 @@ void uGUICaplinkChat::draw(cDraw* pDraw) {
 }
 
 void uGUICaplinkChat::setData(s32 idType, MT_CTSTR id) {
+    // Approximate from the ELF
     mIdType = idType;
     if (id != nullptr) {
         if (id != (&mId.mStr[0])) {

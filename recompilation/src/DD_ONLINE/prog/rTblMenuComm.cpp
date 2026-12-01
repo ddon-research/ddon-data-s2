@@ -19,6 +19,7 @@ const MtDTI& rTblMenuComm::getDTI() const {
 }
 
 rTblMenuComm::~rTblMenuComm() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -70,6 +71,7 @@ bool rTblMenuComm::save(MtStream& out) {
 }
 
 void rTblMenuComm::clear() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -132,6 +134,7 @@ u32 rTblMenuComm::getCtgrNum() {
 }
 
 u32 rTblMenuComm::getMsgNum(u32 uCtgrIdx) {
+    // Approximate from the ELF
     if (uCtgrIdx < mArray.mLength) {
         return static_cast<cDataList*>(mArray.getBuffer()[static_cast<int>(uCtgrIdx)])->mList.mLength;
     } else {
@@ -152,6 +155,7 @@ const MtDTI& rTblMenuComm::cDataList::getDTI() const {
 }
 
 rTblMenuComm::cDataList::~cDataList() {
+    // Approximate from the ELF
     if (mList.mLength != 0) {
         u32 v0_0 = mList.mLength;
         unsigned int i0_3 = 0;

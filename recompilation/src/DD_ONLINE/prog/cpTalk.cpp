@@ -60,6 +60,7 @@ __attribute__((weak)) bool cpTalk::isEnableTalkMotion() {
 }
 
 bool cpTalk::isDisableCancel() {
+    // Approximate from the ELF
     if (getOwner() != nullptr) {
         if (static_cast<uDDOModel*>(getOwner())->isNpc() && static_cast<uNpc*>(getOwner())->isDisableTalkMotCancel()) {
             return true;
@@ -84,6 +85,7 @@ __attribute__((weak)) void cpTalk::callGreetingVoice() {
 }
 
 void cpTalk::callVoice(u32 reqNo) {
+    // Approximate from the ELF
     if (mpVoice == nullptr) {
         return;
     }
@@ -115,6 +117,7 @@ void cpTalk::startFaceMot(u32 MotType, f32 SetFrame, u32 handle) {
 }
 
 s16 cpTalk::getTalkMotNo() {
+    // Approximate from the ELF
     uDDOModel* pModel = static_cast<uDDOModel*>(getOwner());
     if (pModel != nullptr) {
         uControlNpc* pCtrlNpc = pModel->getCtrlNpc();
@@ -154,6 +157,7 @@ cpTalk::cpTalk() {
 }
 
 cpTalk::~cpTalk() {
+    // Approximate from the ELF
     if (mpVoice != nullptr) {
         mpVoice->release();
         mpVoice = nullptr;

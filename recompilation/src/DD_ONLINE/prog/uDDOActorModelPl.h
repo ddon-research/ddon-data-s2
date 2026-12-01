@@ -215,6 +215,14 @@ inline void* uDDOActorModelPl::cColorCtrl::operator new(size_t sz, void* p_addr)
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uDDOActorModelPl::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uDDOActorModelPl::DTI);
+}
+
+inline void* uDDOActorModelPl::operator new(size_t sz, u32 align) {
+    return uDDOActorModelPl::getAllocator()->memAlloc(sz, align, uDDOActorModelPl::DTI.getID());
+}
+
 inline void uDDOActorModelPl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uDDOActorModelPl::DTI)->memFree(p_addr);
 }

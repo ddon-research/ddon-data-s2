@@ -192,6 +192,7 @@ void cpCharacterEdit::setOwner(MtObject* pOwner) {
 }
 
 void cpCharacterEdit::setup() {
+    // Approximate from the ELF
     this->cpComponent::setup();
     const MtDTI& t0 = mpBodyModel->getDTI();
     MT_CTSTR v0_1 = uDDOModel::DTI.mName;
@@ -297,6 +298,7 @@ __attribute__((weak)) void cpCharacterEdit::updateAll() {
 }
 
 rCharacterEdit* cpCharacterEdit::createBodyPresetResource(u32 body_type) {
+    // Approximate from the ELF
     u32 PresetID = rArchiveListArray::convSearchId("RES_ID_HUMAN_M_PRESET_EDT");
     if (body_type == 1) {
         ARC_SEARCHID t0 = rArchiveListArray::convSearchId("RES_ID_HUMAN_F_PRESET_EDT");
@@ -385,6 +387,7 @@ __attribute__((weak)) rCharacterEditVoicePalette* cpCharacterEdit::getVoicePalet
 }
 
 bool cpCharacterEdit::isLoading() {
+    // Approximate from the ELF
     u32 i = 0;
     bool* p2 = &mArcLoadReq[0];
     do {
@@ -461,6 +464,7 @@ __attribute__((weak)) void cpCharacterEdit::calcMemoto() {
 }
 
 void cpCharacterEdit::calcHoho() {
+    // Approximate from the ELF
     f32 v0_2 = mpResource->mpEditParam->mHanakuchijyouge.mValue;
     f32 v0_3 = mpResource->mpEditParam->mAgosakihaba.mValue;
     f32 v0_1 = mpResource->mpEditParam->mAgozengo.mValue;
@@ -573,6 +577,7 @@ __attribute__((weak)) void cpCharacterEdit::calcHana() {
 }
 
 void cpCharacterEdit::calcKuchi() {
+    // Approximate from the ELF
     f32 v0_1 = mpResource->mpEditParam->mKuchihaba.mValue;
     f32 v0_2 = mpResource->mpEditParam->mKuchiatsusa.mValue;
     if (mpCnsEdit[96] != nullptr) {
@@ -684,6 +689,7 @@ __attribute__((weak)) void cpCharacterEdit::requestArcLoad(u32 type) {
 }
 
 void cpCharacterEdit::waitArcLoad() {
+    // Approximate from the ELF
     for (u32 i = 0; i != 9; i = i + 1u) {
         if (mArcLoadReq[i]) {
             if (sArchiveManager::getInstance()->isTicketLoadFinish(mArcTicket[i])) {

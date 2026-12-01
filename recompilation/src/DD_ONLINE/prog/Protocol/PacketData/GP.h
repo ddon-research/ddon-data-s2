@@ -33,6 +33,8 @@ class CDataGPShopLineupElementBase;
 class CDataGPShopLineupElementCourse;
 class CDataGPShopLineupElementItem;
 class CDataGPShopLineupElementPawn;
+class CDataGPShopLineupElementPawnVoice;
+class CDataGPShopPickupElement;
 
 // Type aliases from DWARF
 using CGPShopLineupElementBase = CDataGPShopLineupElementBase;
@@ -583,6 +585,78 @@ public:
     static MyDTI DTI;
 };
 
+class CDataGPShopLineupElementPawnVoice : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataGPShopLineupElementPawnVoice();
+    explicit CDataGPShopLineupElementPawnVoice(const CGPShopLineupElementBase&);
+public:
+    CGPShopLineupElementBase m_Base;  // offset: 0x8
+    static MyDTI DTI;
+};
+
+class CDataGPShopPickupElement : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataGPShopPickupElement();
+    explicit CDataGPShopPickupElement(u32, u32, u32, u32, u32, u8, const char*, const char*, b8);
+public:
+    u32 m_unID;  // offset: 0x8
+    u32 m_unCategory;  // offset: 0xc
+    u32 m_unGP;  // offset: 0x10
+    u32 m_unInitialGP;  // offset: 0x14
+    u32 m_unDiscountGP;  // offset: 0x18
+    u8 m_ucIconId;  // offset: 0x1c
+    MtString m_wstrName;  // offset: 0x20
+    MtString m_wstrComment;  // offset: 0x28
+    b8 m_bCanBuy;  // offset: 0x30
+    static MyDTI DTI;
+};
+
 inline void* CDataCAPtoGPChangeElement::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -723,6 +797,27 @@ inline void* CDataGPShopLineupElementPawn::operator new(size_t sz, void* p_addr)
 inline CDataGPShopLineupElementPawn::CDataGPShopLineupElementPawn() {
 }
 
+inline void* CDataGPShopLineupElementPawnVoice::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataGPShopLineupElementPawnVoice::CDataGPShopLineupElementPawnVoice() {
+}
+
+inline void* CDataGPShopPickupElement::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataGPShopPickupElement::CDataGPShopPickupElement() {
+    this->m_ucIconId = 0;
+    this->m_unDiscountGP = 0;
+    this->m_unGP = 0;
+    this->m_unInitialGP = 0;
+    this->m_unID = 0;
+    this->m_unCategory = 0;
+    this->m_bCanBuy = false;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
@@ -789,4 +884,12 @@ inline MtAllocator* CDataGPShopLineupElementItem::getAllocator() {
 
 inline MtAllocator* CDataGPShopLineupElementPawn::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGPShopLineupElementPawn::DTI);
+}
+
+inline void* CDataGPShopLineupElementPawnVoice::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataGPShopLineupElementPawnVoice::DTI)->memAlloc(sz, align, ::CDataGPShopLineupElementPawnVoice::DTI.::MtDTI::getID());
+}
+
+inline void* CDataGPShopPickupElement::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataGPShopPickupElement::DTI)->memAlloc(sz, align, ::CDataGPShopPickupElement::DTI.::MtDTI::getID());
 }

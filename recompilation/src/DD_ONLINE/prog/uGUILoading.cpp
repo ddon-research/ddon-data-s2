@@ -63,8 +63,30 @@ uGUILoading::uGUILoading() : uGUIBase(0u, false) {
 }
 
 __attribute__((noinline)) uGUILoading::~uGUILoading() {
-    DDON_STUB("uGUILoading::~uGUILoading")
-    /* stub */
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpLoadingParam != nullptr) {
+        mpLoadingParam->release();
+        mpLoadingParam = nullptr;
+    }
+    
+    const TICKET t1 = mArcTicket;
+    const TICKET t2 = sArchiveManager::INVALID_TICKET;
+    if (t1 != t2) {
+        sArchiveManager::getInstance()->returnTicket(t1);
+        mArcTicket = t2;
+    }
+    
+    if (mpTexImg != nullptr) {
+        mpTexImg->release();
+        mpTexImg = nullptr;
+    }
+    if (mpLoadingMsg != nullptr) {
+        mpLoadingMsg->release();
+        mpLoadingMsg = nullptr;
+    }
 }
 
 bool uGUILoading::loadResource() {
@@ -83,6 +105,7 @@ __attribute__((weak)) void uGUILoading::setup() {
 }
 
 void uGUILoading::kill() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;

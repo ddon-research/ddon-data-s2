@@ -77,11 +77,13 @@ template cPartnerReactParam* rTbl2<cPartnerReactParam>::getData(unsigned int);
 
 template bool rTbl2<cPartnerReactParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cPartnerReactParam>::loadCore(MtDataReader&);
 
 template const cPartnerReactParam* rTbl2<cPartnerReactParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cPartnerReactParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cPartnerReactParam>::~rTbl2();
 

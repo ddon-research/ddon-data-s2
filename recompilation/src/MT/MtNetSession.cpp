@@ -12,6 +12,7 @@
 #endif
 
 void MtNetSession::clearMember(MtNetSession::Member* member) {
+    // Approximate from the ELF
     if (member == nullptr) {
         return;
     }

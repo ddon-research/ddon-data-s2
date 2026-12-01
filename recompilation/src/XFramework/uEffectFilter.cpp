@@ -59,8 +59,13 @@ __attribute__((weak)) f32 uMultiBloomFilter::calcTransparency(cDraw* pdraw, nEff
 }
 
 __attribute__((weak)) s32 uMultiBloomFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
-    DDON_STUB("uMultiBloomFilter::getFilterOrder")
-    return {};
+    // workaround
+    const uBloomFilter::BloomParam* pParam =
+        reinterpret_cast<const uBloomFilter::BloomParam*>(getFilterParam(No) + 1);
+    const MtVector4 t1 = ViewVec;
+    return static_cast<s32>(__builtin_fabsf(t1.x * pParam->mPos.x +
+                                           t1.y * pParam->mPos.y +
+                                           t1.z * pParam->mPos.z + ViewVec.w));
 }
 
 __attribute__((weak)) void uMultiBloomFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {

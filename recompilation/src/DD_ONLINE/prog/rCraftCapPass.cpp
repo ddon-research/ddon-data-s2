@@ -67,11 +67,13 @@ template cCraftCapPassData* rTbl2<cCraftCapPassData>::getData(unsigned int);
 
 template bool rTbl2<cCraftCapPassData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCraftCapPassData>::loadCore(MtDataReader&);
 
 template const cCraftCapPassData* rTbl2<cCraftCapPassData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCraftCapPassData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCraftCapPassData>::~rTbl2();
 

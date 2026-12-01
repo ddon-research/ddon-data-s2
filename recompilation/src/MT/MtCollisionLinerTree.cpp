@@ -15,6 +15,7 @@ const MtDTI& MtCollisionUtil::MtLinerTree::getDTI() const {
 }
 
 MtCollisionUtil::MtLinerTree::MtLinerTree() {
+    // Approximate from the ELF
     mTreeMode = eMODE_QUADTREE;
     mRegistElemNum = 0;
     mTreeLevel = 0;
@@ -85,6 +86,7 @@ __attribute__((weak)) bool MtCollisionUtil::MtLinerTree::setTreeStatus(const MtA
 }
 
 void MtCollisionUtil::MtLinerTree::resetDataAll() {
+    // Approximate from the ELF
     if (mElemNumTotal != 0) {
         u32 v0_0 = mElemNumTotal;
         for (u32 i = 0;;) {
@@ -132,6 +134,7 @@ inline MtCollisionUtil::MtLinerTree::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 MtCollisionUtil::MtLinerTree::MyDTI MtCollisionUtil::MtLinerTree::DTI("MtCollisionUtil::MtLinerTree", &::MtObject::DTI, 208ul, 0u, 0u);
 
 MtObject* MtCollisionUtil::MtLinerTree::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::MtCollisionUtil::MtLinerTree;
 }
 

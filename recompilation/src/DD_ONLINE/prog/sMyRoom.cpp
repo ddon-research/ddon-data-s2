@@ -80,6 +80,7 @@ bool sMyRoom::isReqPlayerChangeWear(const cContextInstance* pContext) {
 }
 
 bool sMyRoom::isChangePlayerWear(u32 category, const cContextInstance* pContext) {
+    // Approximate from the ELF
     if (sArea::getInstance()->mpArea[2] != nullptr) {
         if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isMyRoomStage()) {
             if (pContext == sContextManager::getInstance()->getContextMyPlayer()) {
@@ -131,6 +132,7 @@ u16 sMyRoom::getItemIdPlayerWearNow(u32 category, const cContextInstance* pConte
 }
 
 __attribute__((weak)) u16 sMyRoom::getItemIdPlayerWearSub(u32 category, const cContextInstance* pContext, bool isNow) {
+    // Approximate from the ELF
     if (sArea::getInstance()->mpArea[2] != nullptr) {
         if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isMyRoomStage()) {
             if ((category - 3u) <= 6u) {
@@ -272,6 +274,7 @@ __attribute__((weak)) u16 sMyRoom::getResRoomWear(u32 index, u32 category, u32 s
 }
 
 void sMyRoom::checkRoomWear(u32 itemId) {
+    // Approximate from the ELF
     if (mprRoomWear != nullptr) {
         u32 num = mprRoomWear->getDataNum();
         if (num != 0) {
@@ -355,6 +358,7 @@ s32 sMyRoom::getPawnWear() {
 }
 
 bool sMyRoom::isPawnChanging() {
+    // Approximate from the ELF
     if (!sNpcManager::getInstance()->isReqChangeEquipMyRoom()) {
         uNpc* pNpc = sNpcManager::getInstance()->getNpcUnit(7100u);
         if (pNpc != nullptr) {

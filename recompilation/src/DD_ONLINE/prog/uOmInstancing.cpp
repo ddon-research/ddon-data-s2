@@ -57,6 +57,7 @@ __attribute__((weak)) void uOmSwingInstancing::createProperty(MtPropertyList& s)
 }
 
 bool uOmSwingInstancing::delInstance(u64 resID) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) == 0) {
         if (mHoldNum != 0) {
             u32 v0_0 = mHoldNum;
@@ -111,6 +112,7 @@ __attribute__((weak)) void uOmSwingInstancing::init(s32 omNumber) {
 }
 
 void uOmSwingInstancing::setup() {
+    // Approximate from the ELF
     this->uOmSwingModel::setup();
     (&mInstance)->setup();
 }
@@ -168,5 +170,6 @@ template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::kill();
 
 template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::move();
 
+// Approximate from the ELF
 template void uInstancing<uOmSwingModel, cInstancingFromMatrices>::setup();
 

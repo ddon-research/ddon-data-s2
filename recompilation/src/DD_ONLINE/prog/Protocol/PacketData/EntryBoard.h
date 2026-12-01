@@ -304,6 +304,11 @@ inline void* CDataEntryMemberData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataEntryMemberData::CDataEntryMemberData() {
+    this->m_usID = 0;
+    this->m_bIsReady = false;
+}
+
 inline void* CDataEntryRecruitData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

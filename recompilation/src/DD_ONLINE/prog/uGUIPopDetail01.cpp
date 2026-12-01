@@ -54,6 +54,7 @@ void* uGUIPopDetail01::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIPopDetail01::~uGUIPopDetail01() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -129,6 +130,7 @@ __attribute__((weak)) void uGUIPopDetail01::move() {
 }
 
 void uGUIPopDetail01::setItemParam(nGUIItem::cItem* p, nCharacterData::EQUIP_SLOT_TYPE equipSlotType) {
+    // Approximate from the ELF
     mEquipSlotType = equipSlotType;
     if (p != nullptr) {
         if (mItem.isSameData(*p)) {

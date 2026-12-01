@@ -80,6 +80,7 @@ bool cPlDeadFlow::move() {
 }
 
 void cPlDeadFlow::moveWait() {
+    // Approximate from the ELF
     if (mpTouchPawn != nullptr) {
         if (!mpTouchPawn->isEnable()) {
             mpTouchPawn = nullptr;

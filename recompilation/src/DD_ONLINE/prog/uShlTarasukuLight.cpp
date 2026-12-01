@@ -30,6 +30,7 @@ MtDTI& cShlParamTarasukuLight::getShlDTI() const {
 }
 
 cShlParamTarasukuLight::~cShlParamTarasukuLight() {
+    // Approximate from the ELF
 }
 
 void cShlParamTarasukuLight::createProperty(MtPropertyList& s) {

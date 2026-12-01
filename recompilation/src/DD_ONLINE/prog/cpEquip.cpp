@@ -81,6 +81,7 @@ __attribute__((weak)) void cpEquip::setup() {
 }
 
 void cpEquip::move() {
+    // Approximate from the ELF
     if (!mActive) {
         return;
     } else {
@@ -131,6 +132,7 @@ void cpEquip::kill() {
 }
 
 void cpEquip::updatePtr() {
+    // Approximate from the ELF
     this->cpComponent::updatePtr();
     if (mpModel != nullptr) {
         if (!mpModel->isEnable()) {
@@ -285,6 +287,7 @@ void cpEquip::createProperty(MtPropertyList& s) {
 }
 
 void cpEquip::callbackSetMotion(u32 src, u32 mot_no, f32 hokan, f32 frame, f32 speed, u32 attr) {
+    // Approximate from the ELF
     if (!mActive) {
         return;
     } else {
@@ -393,6 +396,7 @@ __attribute__((weak)) void cpEquip::setWeapon(u32 index, uWeapon* pWpn) {
 }
 
 uWeapon* cpEquip::getWeapon(u32 index) {
+    // Approximate from the ELF
     uModel* v2_0;
     if (index > 3u) {
         v2_0 = nullptr;
@@ -428,6 +432,7 @@ __attribute__((weak)) void cpEquip::setArmor(u32 index, uArmor* pArmor) {
 }
 
 uArmor* cpEquip::getArmor(u32 index) {
+    // Approximate from the ELF
     uModel* v2_0;
     if (index > 6u) {
         v2_0 = nullptr;
@@ -458,6 +463,7 @@ uArmor* cpEquip::getArmor(u32 index) {
 }
 
 void cpEquip::setHair(uArmor* pHair) {
+    // Approximate from the ELF
     if (mHair.mpModel != nullptr) {
         mHair.mpModel->kill();
         mHair.mpModel = nullptr;
@@ -479,6 +485,7 @@ void cpEquip::setHair(uArmor* pHair) {
 }
 
 uArmor* cpEquip::getHair() {
+    // Approximate from the ELF
     uModel* v2_0;
     if (mHair.mpModel == nullptr) {
         v2_0 = nullptr;
@@ -505,6 +512,7 @@ uArmor* cpEquip::getHair() {
 }
 
 void cpEquip::setBeard(uArmor* pBeard) {
+    // Approximate from the ELF
     if (mBeard.mpModel != nullptr) {
         mBeard.mpModel->kill();
         mBeard.mpModel = nullptr;
@@ -526,6 +534,7 @@ void cpEquip::setBeard(uArmor* pBeard) {
 }
 
 uArmor* cpEquip::getBeard() {
+    // Approximate from the ELF
     uModel* v2_0;
     if (mBeard.mpModel == nullptr) {
         v2_0 = nullptr;
@@ -552,6 +561,7 @@ uArmor* cpEquip::getBeard() {
 }
 
 void cpEquip::setMakeup(uArmor* pMakeup) {
+    // Approximate from the ELF
     if (mMakeup.mpModel != nullptr) {
         mMakeup.mpModel->kill();
         mMakeup.mpModel = nullptr;
@@ -573,6 +583,7 @@ void cpEquip::setMakeup(uArmor* pMakeup) {
 }
 
 uArmor* cpEquip::getMakeup() {
+    // Approximate from the ELF
     uModel* v2_0;
     if (mMakeup.mpModel == nullptr) {
         v2_0 = nullptr;
@@ -599,6 +610,7 @@ uArmor* cpEquip::getMakeup() {
 }
 
 void cpEquip::setUnderwear(uArmor* pUnderwear) {
+    // Approximate from the ELF
     if (mUnderwear.mpModel != nullptr) {
         mUnderwear.mpModel->kill();
         mUnderwear.mpModel = nullptr;
@@ -620,6 +632,7 @@ void cpEquip::setUnderwear(uArmor* pUnderwear) {
 }
 
 uArmor* cpEquip::getUnderwear() {
+    // Approximate from the ELF
     uModel* v2_0;
     if (mUnderwear.mpModel == nullptr) {
         v2_0 = nullptr;
@@ -646,6 +659,7 @@ uArmor* cpEquip::getUnderwear() {
 }
 
 void cpEquip::setUnderwear2(uArmor* pUnderwear2) {
+    // Approximate from the ELF
     if (mUnderwear2.mpModel != nullptr) {
         mUnderwear2.mpModel->kill();
         mUnderwear2.mpModel = nullptr;
@@ -667,6 +681,7 @@ void cpEquip::setUnderwear2(uArmor* pUnderwear2) {
 }
 
 uArmor* cpEquip::getUnderwear2() {
+    // Approximate from the ELF
     uModel* v2_0;
     if (mUnderwear2.mpModel == nullptr) {
         v2_0 = nullptr;
@@ -707,6 +722,7 @@ void cpEquip::setLantern(uWeapon* pLantern) {
 }
 
 uWeapon* cpEquip::getLantern() {
+    // Approximate from the ELF
     uModel* v2_0;
     if (mLantern.mpModel == nullptr) {
         v2_0 = nullptr;
@@ -746,6 +762,7 @@ void cpEquip::setNpcItem(uWeapon* pNpcItem) {
 }
 
 uWeapon* cpEquip::getNpcItem() {
+    // Approximate from the ELF
     uModel* v2_0;
     if (mNpcItem.mpModel == nullptr) {
         v2_0 = nullptr;
@@ -887,6 +904,7 @@ __attribute__((weak)) void cpEquip::resetWeaponCtrl() {
 }
 
 bool cpEquip::checkUpdateArmor() {
+    // Approximate from the ELF
     bool b0_0;
     if (mArmor[0].mUpdate) {
         b0_0 = false;
@@ -1005,6 +1023,7 @@ __attribute__((weak)) void cpEquip::changeArmor(u64 ResId, u32 index, u8 partsPa
 }
 
 void cpEquip::changeWeapon(nWeapon::WEAPON_CATEGORY wepCategory, u64 ResId, u32 index, u8 partsPatern, s8 colorPatern) {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (mpWeaponResTable != nullptr) {
             if (mpWeaponResTable->getDataNum() != 0) {

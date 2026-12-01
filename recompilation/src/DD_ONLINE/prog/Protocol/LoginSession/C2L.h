@@ -3,17 +3,99 @@
 #include <cstdint>
 #include <cstddef>
 
+// Dependencies
+#include "../PacketData/CharacterParam.h"
+#include "../../../../MT/MtString.h"
+
 // Forward declarations
+class CDataCharacterInfo;
 class CPacket;
+class MtString;
 
 // Declarations
+namespace nLoginSession { class CPacket_C2L_CLIENT_CHALLENGE_REQ; }
+namespace nLoginSession { class CPacket_C2L_CREATE_CHARACTER_DATA_REQ; }
+namespace nLoginSession { class CPacket_C2L_DECIDE_CANCEL_CHARACTER_REQ; }
 namespace nLoginSession { class CPacket_C2L_DECIDE_CHARACTER_ID_REQ; }
+namespace nLoginSession { class CPacket_C2L_DELETE_CHARACTER_INFO_REQ; }
+namespace nLoginSession { class CPacket_C2L_GET_CHARACTER_LIST_REQ; }
+namespace nLoginSession { class CPacket_C2L_GET_ERROR_MESSAGE_LIST_REQ; }
+namespace nLoginSession { class CPacket_C2L_GET_GAME_SERVER_LIST_REQ; }
+namespace nLoginSession { class CPacket_C2L_GET_GAME_SESSION_KEY_REQ; }
+namespace nLoginSession { class CPacket_C2L_GET_LOGIN_SETTING_REQ; }
+namespace nLoginSession { class CPacket_C2L_GP_COURSE_GET_INFO_REQ; }
+namespace nLoginSession { class CPacket_C2L_LOGIN_REQ; }
+namespace nLoginSession { class CPacket_C2L_LOGOUT_REQ; }
+namespace nLoginSession { class CPacket_C2L_PING_REQ; }
 
 // Type aliases from DWARF
+using CCharacterInfo = CDataCharacterInfo;
 using s32 = int;
 using u16 = unsigned short;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+namespace nLoginSession {
+    class CPacket_C2L_CLIENT_CHALLENGE_REQ
+    {
+    public:
+        CPacket_C2L_CLIENT_CHALLENGE_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_CommonKeySrcSize, const u8(&in_CommonKeyEnc)[259], u8 in_PasswordSrcSize, u8 in_PasswordEncSize, const u8(&in_PasswordEnc)[62]);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 CommonKeySrcSize() const;
+        auto CommonKeyEnc() -> u8(&)[259];
+        u8 PasswordSrcSize() const;
+        u8 PasswordEncSize() const;
+        auto PasswordEnc() -> u8(&)[62];
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucCommonKeySrcSize;  // offset: 0x2
+        u8 m_ucCommonKeyEnc[259];  // offset: 0x3
+        u8 m_ucPasswordSrcSize;  // offset: 0x106
+        u8 m_ucPasswordEncSize;  // offset: 0x107
+        u8 m_ucPasswordEnc[62];  // offset: 0x108
+        bool m_bIsReceived;  // offset: 0x146
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_CREATE_CHARACTER_DATA_REQ
+    {
+    public:
+        CPacket_C2L_CREATE_CHARACTER_DATA_REQ();
+        s32 WritePacket(CPacket* pPacket, const CCharacterInfo& in_CharacterInfo, u32 in_WaitNum, u8 in_RotationServerID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CCharacterInfo& CharacterInfo() const;
+        CCharacterInfo& CharacterInfo();
+        u32 WaitNum() const;
+        u8 RotationServerID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CCharacterInfo m_CharacterInfo;  // offset: 0x8
+        u32 m_unWaitNum;  // offset: 0x2d0
+        u8 m_ucRotationServerID;  // offset: 0x2d4
+        bool m_bIsReceived;  // offset: 0x2d5
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_DECIDE_CANCEL_CHARACTER_REQ
+    {
+    public:
+        CPacket_C2L_DECIDE_CANCEL_CHARACTER_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nLoginSession
 
 namespace nLoginSession {
     class CPacket_C2L_DECIDE_CHARACTER_ID_REQ
@@ -41,3 +123,189 @@ namespace nLoginSession {
         bool m_bIsReceived;  // offset: 0x15
     };
 }  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_DELETE_CHARACTER_INFO_REQ
+    {
+    public:
+        CPacket_C2L_DELETE_CHARACTER_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_GET_CHARACTER_LIST_REQ
+    {
+    public:
+        CPacket_C2L_GET_CHARACTER_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_GET_ERROR_MESSAGE_LIST_REQ
+    {
+    public:
+        CPacket_C2L_GET_ERROR_MESSAGE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_GET_GAME_SERVER_LIST_REQ
+    {
+    public:
+        CPacket_C2L_GET_GAME_SERVER_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_GET_GAME_SESSION_KEY_REQ
+    {
+    public:
+        CPacket_C2L_GET_GAME_SESSION_KEY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_GET_LOGIN_SETTING_REQ
+    {
+    public:
+        CPacket_C2L_GET_LOGIN_SETTING_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_GP_COURSE_GET_INFO_REQ
+    {
+    public:
+        CPacket_C2L_GP_COURSE_GET_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_LOGIN_REQ
+    {
+    public:
+        CPacket_C2L_LOGIN_REQ();
+        s32 WritePacket(CPacket* pPacket, const char* in_strOnetimeToken, u8 in_Platform);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const char* OnetimeToken() const;
+        u8 Platform() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtString m_wstrOnetimeToken;  // offset: 0x8
+        u8 m_ucPlatform;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x11
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_LOGOUT_REQ
+    {
+    public:
+        CPacket_C2L_LOGOUT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_C2L_PING_REQ
+    {
+    public:
+        CPacket_C2L_PING_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nLoginSession
+
+inline nLoginSession::CPacket_C2L_DECIDE_CANCEL_CHARACTER_REQ::CPacket_C2L_DECIDE_CANCEL_CHARACTER_REQ() {
+}
+
+inline nLoginSession::CPacket_C2L_DELETE_CHARACTER_INFO_REQ::CPacket_C2L_DELETE_CHARACTER_INFO_REQ() {
+}
+
+inline nLoginSession::CPacket_C2L_GET_CHARACTER_LIST_REQ::CPacket_C2L_GET_CHARACTER_LIST_REQ() {
+}
+
+inline nLoginSession::CPacket_C2L_GET_ERROR_MESSAGE_LIST_REQ::CPacket_C2L_GET_ERROR_MESSAGE_LIST_REQ() {
+}
+
+inline nLoginSession::CPacket_C2L_GET_GAME_SERVER_LIST_REQ::CPacket_C2L_GET_GAME_SERVER_LIST_REQ() {
+}
+
+inline nLoginSession::CPacket_C2L_GET_GAME_SESSION_KEY_REQ::CPacket_C2L_GET_GAME_SESSION_KEY_REQ() {
+}
+
+inline nLoginSession::CPacket_C2L_GET_LOGIN_SETTING_REQ::CPacket_C2L_GET_LOGIN_SETTING_REQ() {
+}
+
+inline nLoginSession::CPacket_C2L_GP_COURSE_GET_INFO_REQ::CPacket_C2L_GP_COURSE_GET_INFO_REQ() {
+}
+
+inline nLoginSession::CPacket_C2L_LOGOUT_REQ::CPacket_C2L_LOGOUT_REQ() {
+}
+
+inline nLoginSession::CPacket_C2L_PING_REQ::CPacket_C2L_PING_REQ() {
+}

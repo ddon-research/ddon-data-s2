@@ -11,25 +11,9 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
 #include "../../XFramework/cArea.h"
-#include "../../XFramework/cGUIInstance.h"
-#include "cStaminaCtrl.h"
-#include "cpHumanWarpCtrl.h"
-#include "cpInput.h"
 #include "../../XFramework/sArea.h"
 #include "sFlag.h"
-#include "uEnemy.h"
 #include "uGUIBase.h"
-#include "uGUICharacterEdit.h"
-#include "uGUIChat.h"
-#include "uGUIGauge.h"
-#include "uGUIGaugeArts.h"
-#include "uGUIGaugeArtsV01_03.h"
-#include "uGUIKeyConfig.h"
-#include "uGUIPawnReview.h"
-#include "uGUIPopTopSel.h"
-#include "uGUIQuestActive.h"
-#include "uHuman.h"
-
 inline void* nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::DTI)->memAlloc(sz, align, nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::DTI.getID());
 }
@@ -109,11 +93,13 @@ nDDOUtility::cKeyFrameValue<float, MtObject>::MyDTI nDDOUtility::cKeyFrameValue<
 MtObject* nDDOUtility::cKeyFrameValue<float, MtObject>::MyDTI::newInstance() const {
     return new (16u) nDDOUtility::cKeyFrameValue<float, MtObject>;
 }
+
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
 void nDDOUtility::requestOnTutorialFlg(s32 questTarget) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) != 550) {
         return;
     }

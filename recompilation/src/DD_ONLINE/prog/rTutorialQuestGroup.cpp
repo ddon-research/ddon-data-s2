@@ -22,6 +22,7 @@ const MtDTI& rTutorialQuestGroup::getDTI() const {
 }
 
 const rTutorialQuestGroup::cGroup* rTutorialQuestGroup::getGroup(u32 groupId) const {
+    // Approximate from the ELF
     if (mGroups.mLength != 0) {
         u32 i = 0;
         do {
@@ -41,6 +42,7 @@ MT_CTSTR rTutorialQuestGroup::getExt() const {
 }
 
 rTutorialQuestGroup::~rTutorialQuestGroup() {
+    // Approximate from the ELF
     if (mGroups.mLength != 0) {
         u32 v0_0 = mGroups.mLength;
         unsigned int i0_3 = 0;
@@ -116,6 +118,7 @@ __attribute__((weak)) u32 rTutorialQuestGroup::cGroup::getQuestId(u32 idx) const
 }
 
 rTutorialQuestGroup::cGroup::~cGroup() {
+    // Approximate from the ELF
     if (mQuestIds.mLength != 0) {
         u32 v0_0 = mQuestIds.mLength;
         unsigned int i0_3 = 0;
@@ -149,6 +152,7 @@ void rTutorialQuestGroup::cGroup::createProperty(MtPropertyList& s) {
 }
 
 void rTutorialQuestGroup::cGroup::save(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeU32(mGroupId);
     w.writeU32(mQuestIds.mLength);
     unsigned int i3 = 0;

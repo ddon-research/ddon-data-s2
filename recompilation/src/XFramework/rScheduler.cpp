@@ -60,6 +60,7 @@ rScheduler::TRACK* rScheduler::getBaseTrack() const {
 }
 
 bool rScheduler::isFloorFrame() const {
+    // Approximate from the ELF
     if (mpHeader != nullptr) {
         return static_cast<bool>(mpHeader->floor_frame);
     } else {

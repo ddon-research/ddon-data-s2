@@ -33,6 +33,7 @@ const MtDTI& rCharacterEditVoicePalette::getDTI() const {
 }
 
 rCharacterEditVoicePalette::~rCharacterEditVoicePalette() {
+    // Approximate from the ELF
 }
 
 bool rCharacterEditVoicePalette::loadData(MtDataReader& r, cCharacterEditVoicePalette* pData) {
@@ -95,5 +96,6 @@ template const cCharacterEditVoicePalette* rTbl2<cCharacterEditVoicePalette>::ge
 
 template unsigned int rTbl2<cCharacterEditVoicePalette>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCharacterEditVoicePalette>::~rTbl2();
 

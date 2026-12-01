@@ -165,6 +165,7 @@ bool cpErosionEnemySmall::isErosionRegionActiveAll() const {
 }
 
 void cpErosionEnemySmall::callbackChecked(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (!mpEnemy->isMaster()) {
         return;
     }
@@ -269,6 +270,7 @@ bool cpErosionEnemySmall::isErosionCancelStatus(bool isCheckOcdCnacel) const {
 }
 
 __attribute__((weak)) void cpErosionEnemySmall::checkReciveMsg() {
+    // Approximate from the ELF
     if (mpEnemy->isMaster()) {
         return;
     }
@@ -286,6 +288,7 @@ __attribute__((weak)) void cpErosionEnemySmall::checkReciveMsg() {
 }
 
 __attribute__((weak)) void cpErosionEnemySmall::activeteErosion() {
+    // Approximate from the ELF
     nErosionEnemySmall::EROSION_SMALL_MODE t0 = mErosionSmallMode;
     nErosionEnemyBase::EROSION_LEVEL t1 = getErosionCurrentLevel();
     if (t0 != nErosionEnemySmall::EROSION_SMALL_MODE_NORMAL) {

@@ -39,6 +39,7 @@ __attribute__((weak)) void cSoundPicolaPitchShift::executeProcess(f32* pData, co
 }
 
 void cSoundPicolaPitchShift::initBuffer() {
+    // Approximate from the ELF
     mFundamentalPeriod = 0;
     mFundamentalFrequency = 0.0f;
     mLoopCounter = 0;

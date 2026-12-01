@@ -39,6 +39,7 @@ MT_CTSTR rStageConnect::getName() const {
 }
 
 __attribute__((weak)) void rStageConnect::destruct() {
+    // Approximate from the ELF
     if (mConnectorNum != 0) {
         for (unsigned int i0_3 = 0;;) {
             mpConnectorArray[i0_3].~Data();
@@ -152,6 +153,7 @@ inline rStageConnect::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 rStageConnect::Data::MyDTI rStageConnect::Data::DTI("rStageConnect::Data", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* rStageConnect::Data::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rStageConnect::Data;
 }
 
@@ -171,6 +173,7 @@ inline rStageConnect::Connect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 rStageConnect::Connect::MyDTI rStageConnect::Connect::DTI("rStageConnect::Connect", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* rStageConnect::Connect::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rStageConnect::Connect;
 }
 

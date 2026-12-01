@@ -65,6 +65,7 @@ const MtDTI& uShlComponentCtrl::getDTI() const {
 }
 
 uShlComponentCtrl::~uShlComponentCtrl() {
+    // Approximate from the ELF
     if (mShlComponent.mLength != 0) {
         u32 v0_0 = mShlComponent.mLength;
         unsigned int i0_3 = 0;
@@ -98,6 +99,7 @@ __attribute__((weak)) void uShlComponentCtrl::initSub() {
 }
 
 void uShlComponentCtrl::updateSub() {
+    // Approximate from the ELF
     u32 i = 0;
     if (mShlComponent.mLength != 0) {
         do {
@@ -118,6 +120,7 @@ __attribute__((weak)) u32 uShlComponentCtrl::getCollisionIndex() const {
 }
 
 void uShlComponentCtrl::kill() {
+    // Approximate from the ELF
     if (mShlComponent.mLength == 0) {
         this->uShlBase::kill();
         return;
@@ -131,6 +134,7 @@ void uShlComponentCtrl::kill() {
 }
 
 void uShlComponentCtrl::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     u32 i = 0;
     if (mShlComponent.mLength != 0) {
         do {
@@ -148,6 +152,7 @@ void uShlComponentCtrl::setEffectEpvTimer(f32 timer) {
 }
 
 const cShlParamCompCondition* uShlComponentCtrl::getParamCondition() const {
+    // Approximate from the ELF
     const cShlParamComponent* v4_0;
     if (mShlComponent.mLength == 0) {
         v4_0 = nullptr;
@@ -198,6 +203,7 @@ __attribute__((weak)) bool uShlComponentCtrl::hasCondition() const {
 }
 
 u32 uShlComponentCtrl::getOwnerSkillLv() const {
+    // Approximate from the ELF
     unsigned int v4_10;
     if (mShlComponent.mLength == 0) {
         v4_10 = 1;

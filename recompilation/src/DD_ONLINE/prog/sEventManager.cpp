@@ -154,6 +154,7 @@ void sEventManager::releaseCmnResource() {
 }
 
 s32 sEventManager::getEventID(s32 stage, s32 no) {
+    // Approximate from the ELF
     unsigned int v3_10;
     if (mprEventParam == nullptr) {
         v3_10 = 0xFFFFFFFF;
@@ -184,6 +185,7 @@ s32 sEventManager::getEventID(s32 stage, s32 no) {
 }
 
 void sEventManager::reqPlay(s32 no) {
+    // Approximate from the ELF
     if (no > -1) {
         if (mprEventParam != nullptr) {
             cEventParam* param = mprEventParam->getData(static_cast<u32>(no));
@@ -212,6 +214,7 @@ void sEventManager::reqPlay(s32 no) {
 }
 
 void sEventManager::getEventStage(s32 eventID, s32& stage, s32& no) {
+    // Approximate from the ELF
     if (mprEventParam == nullptr) {
         return;
     }
@@ -242,8 +245,55 @@ __attribute__((weak)) bool sEventManager::reserveEvent(s32 stageNo, s32 evNo, s3
 }
 
 __attribute__((weak)) void sEventManager::reserveEventExec() {
-    DDON_STUB("sEventManager::reserveEventExec")
-    /* stub */
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+        return;
+    }
+    
+    aStage* t1 = static_cast<aStage*>(sArea::getInstance()->getArea(2));
+    if (!t1->isInit() || t1->isRequestJump()) {
+        return;
+    }
+    
+    if (mprEventParam == nullptr) {
+        return;
+    }
+    s32 eventId = mReserveEventParam.mEventId;
+    if (eventId < 0) {
+        return;
+    }
+    
+    s32 evNo = -1;
+    s32 stageNo = -1;
+    if (static_cast<s32>(mprEventParam->getDataNum()) > eventId) {
+        cEventParam* t2 = mprEventParam->getData(static_cast<u32>(eventId));
+        if (t2 != nullptr) {
+            stageNo = t2->mStage;
+            evNo = t2->mEvNo;
+        }
+    }
+    
+    if (mRno0 != 0) {
+        if (mprEventParam == nullptr) {
+            return;
+        }
+        s32 t3 = mEventNo;
+        if (t3 >= 0 && static_cast<s32>(mprEventParam->getDataNum()) > t3) {
+            mprEventParam->getData(static_cast<u32>(t3));
+        }
+        return;
+    }
+    
+    if (mReqEventNo >= 0) {
+        if (mprEventParam != nullptr && static_cast<s32>(mprEventParam->getDataNum()) > eventId) {
+            mprEventParam->getData(static_cast<u32>(eventId));
+        }
+    } else if (sGame::getInstance()->getStageNo() == stageNo) {
+        bool ret = requestEvent(stageNo, evNo, mReserveEventParam.mStartStage, mReserveEventParam.mStartPosNo);
+        if (!ret) {
+            return;
+        }
+    }
+    mReserveEventParam.mEventId = -1;
 }
 
 __attribute__((weak)) bool sEventManager::requestEvent(s32 stageNo, s32 evNo, s32 startStage, s32 startPosNo) {
@@ -262,6 +312,7 @@ __attribute__((weak)) bool sEventManager::finishEvent() {
 }
 
 cEventParam* sEventManager::getEventParam(s32 event_id) {
+    // Approximate from the ELF
     if (event_id > -1) {
         if (mprEventParam != nullptr) {
             if (static_cast<unsigned int>(event_id) < mprEventParam->getDataNum()) {
@@ -278,6 +329,7 @@ __attribute__((weak)) bool sEventManager::isSyncEventAll(sEventManager::SYNC_FLA
 }
 
 void sEventManager::setSyncReadyEvent() {
+    // Approximate from the ELF
     s32 t0 = sGame::getInstance()->getSelfMemberIndex();
     if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->isLogin()) {
         static_cast<sNetworkExt*>(sNetwork::getInstance())->clrNotifySync(mFinishBit, t0);
@@ -339,6 +391,7 @@ bool sEventManager::isSyncReadyEventAll() {
 }
 
 bool sEventManager::isSyncFinishEventAll() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 152)) != 0) {
         return false;
     } else {
@@ -401,6 +454,7 @@ __attribute__((weak)) bool sEventManager::checkCancelButton() {
 }
 
 void sEventManager::setEfcHandle(u32 id, cEfcHandle* pHandle, uDDOModel* pModel) {
+    // Approximate from the ELF
     EvtEPV* p0 = &mEvtEPV[0];
     int i1 = 0;
     if (id != 0) {
@@ -420,6 +474,7 @@ void sEventManager::setEfcHandle(u32 id, cEfcHandle* pHandle, uDDOModel* pModel)
 }
 
 s32 sEventManager::getEfcHandleIndex(u32 id) {
+    // Approximate from the ELF
     s32 i = 0;
     EvtEPV* p2 = &mEvtEPV[0];
     do {
@@ -467,6 +522,7 @@ void sEventManager::releaseEventSoundRequest() {
 }
 
 void sEventManager::callEventSe(u32 se, uCoord* pModel, s32 jointNo) {
+    // Approximate from the ELF
     if (mprSndReq == nullptr) {
         return;
     }
@@ -474,6 +530,7 @@ void sEventManager::callEventSe(u32 se, uCoord* pModel, s32 jointNo) {
 }
 
 void sEventManager::callEventSe(u32 se, MtVector3& pos) {
+    // Approximate from the ELF
     if (mprSndReq == nullptr) {
         return;
     }
@@ -510,6 +567,7 @@ u32 sEventManager::getEfcPvdIndex(u32 type) {
         1,
         3,
     };
+    // Approximate from the ELF
     u32 i = 0;
     unsigned int* p2 = EfcIdxTbl;
     do {

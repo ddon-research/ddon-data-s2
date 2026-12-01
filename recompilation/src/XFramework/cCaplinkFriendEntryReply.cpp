@@ -49,6 +49,7 @@ inline nCaplink::FriendEntryReplyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 nCaplink::FriendEntryReplyReqCtx::MyDTI nCaplink::FriendEntryReplyReqCtx::DTI("FriendEntryReplyReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
 
 MtObject* nCaplink::FriendEntryReplyReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendEntryReplyReqCtx;
 }
 

@@ -37,6 +37,7 @@ void* uGUIPopFilter::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIPopFilter::~uGUIPopFilter() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -211,6 +212,7 @@ __attribute__((weak)) bool uGUIPopFilter::addJobIcon(s32 def, s32 strid, bool al
 }
 
 bool uGUIPopFilter::addReferenceMaxMin(s32 defmax, s32 defmin, s32 max, s32 min, s32 titleid, s32 strmaxid, s32 strminid, uGUIPopFilter::TITLE_PRE style) {
+    // Approximate from the ELF
     if (addReference(REF_NUMBOX, defmin, titleid, style, strminid, max, min, ATTR_MIN)) {
         u32 t0 = mData.mLength;
         if (addReference(REF_NUMBOX, defmax, -1, style, strmaxid, max, min, ATTR_MAX)) {
@@ -236,6 +238,7 @@ bool uGUIPopFilter::addCheckBox(MT_CTSTR name, s32 def, MT_CTSTR title, uGUIPopF
 }
 
 void uGUIPopFilter::setCheckBoxTitle(u32 idx, s32 titleid, s32 val) {
+    // Approximate from the ELF
     if (mData.mLength >= idx) {
         if (static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mType == REF_CHECKBOX) {
             static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mTitleId = titleid;
@@ -250,6 +253,7 @@ bool uGUIPopFilter::addNumBox(s32 def, s32 max, s32 min, MT_CTSTR name, MT_CTSTR
 }
 
 bool uGUIPopFilter::addPullDown(s32 def, MT_CTSTR title, s32 listsize, uGUIPopFilter::TITLE_PRE style) {
+    // Approximate from the ELF
     if (addReference(REF_PULLDOWN, def, title, style, 0, 0, "", ATTR_NONE)) {
         static_cast<cData*>(mData.getBuffer()[static_cast<int>(mData.mLength - 1u)])->mPullDownSize = listsize;
         return true;
@@ -269,6 +273,7 @@ __attribute__((weak)) void uGUIPopFilter::addPullDownList(u32 idx, s32 id) {
 }
 
 void uGUIPopFilter::setReferenceEnable(u32 idx, bool enable) {
+    // Approximate from the ELF
     if (idx < mData.mLength) {
         static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mEnable = enable;
         mRefresh = true;
@@ -276,6 +281,7 @@ void uGUIPopFilter::setReferenceEnable(u32 idx, bool enable) {
 }
 
 void uGUIPopFilter::setGrayOut(u32 idx, bool flag) {
+    // Approximate from the ELF
     if (idx < mData.mLength) {
         static_cast<cData*>(mData.getBuffer()[static_cast<int>(idx)])->mGrayOut = flag;
         mRefresh = true;
@@ -312,6 +318,7 @@ void uGUIPopFilter::setBtnDefautPos(u32 pos) {
 }
 
 void uGUIPopFilter::updateInit() {
+    // Approximate from the ELF
     cHorizontalList* t0 = mpHCtrl;
     if (t0 != nullptr) {
         s32 t1 = t0->getCurrentPos();
@@ -468,6 +475,7 @@ __attribute__((weak)) void uGUIPopFilter::updateWait() {
 }
 
 void uGUIPopFilter::updateNone() {
+    // Approximate from the ELF
     if (mWaitReq == true) {
         return;
     }
@@ -485,6 +493,7 @@ void uGUIPopFilter::updateExit() {
 }
 
 void uGUIPopFilter::moveInput() {
+    // Approximate from the ELF
     if (!mWaitReq) {
         if (mBtnCtrl) {
             if (mpHCtrl != nullptr) {

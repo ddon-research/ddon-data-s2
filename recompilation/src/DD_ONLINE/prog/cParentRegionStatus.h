@@ -120,6 +120,10 @@ inline void* cParentRegionStatus::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool cParentRegionStatus::isDamageToMain() const {
+    return this->mIsDamageToMain;
+}
+
 inline void cParentRegionStatus::setModel(uDDOModel* pOwnerModel) {
     this->mpOwnerModel = pOwnerModel;
 }

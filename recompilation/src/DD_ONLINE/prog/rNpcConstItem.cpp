@@ -61,11 +61,13 @@ template cNpcConstItem* rTbl2<cNpcConstItem>::getData(unsigned int);
 
 template bool rTbl2<cNpcConstItem>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cNpcConstItem>::loadCore(MtDataReader&);
 
 template const cNpcConstItem* rTbl2<cNpcConstItem>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cNpcConstItem>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cNpcConstItem>::~rTbl2();
 

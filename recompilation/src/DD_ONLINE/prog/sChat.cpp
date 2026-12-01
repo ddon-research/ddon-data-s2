@@ -112,6 +112,7 @@ __attribute__((weak)) void sChat::sendPawnMessage(s32 pawnIndex, u32 msgNo) {
 }
 
 bool sChat::sendClanNtcMessage(MT_CTSTR message) {
+    // Approximate from the ELF
     if (sGame::getInstance()->mCharData.mCharData.mOption.mIsClanNtc) {
         bool t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->isBelongClan();
         if (message != nullptr) {
@@ -163,6 +164,7 @@ __attribute__((weak)) u32 sChat::getMsgQueue(sChat::stMsgQueue* * queueArray, u3
 }
 
 bool sChat::checkFilter(s32 filterGroup, s32 filterBit) {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(static_cast<unsigned int>(filterBit)) >> static_cast<unsigned long>(static_cast<unsigned int>(filterGroup) & 31)) & 1ul) != 0;
 }
 
@@ -172,6 +174,7 @@ __attribute__((weak)) void sChat::clearTellChat() {
 }
 
 void sChat::setTellChat(u32 characterId, MT_CTSTR firstName, MT_CTSTR lastName, MT_CTSTR clanName) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

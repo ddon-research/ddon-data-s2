@@ -264,6 +264,12 @@ inline void* CDataFriendInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataFriendInfo::CDataFriendInfo() {
+    this->m_ucPendingStatus = 0;
+    this->m_unFriendNo = 0;
+    this->m_bFavorite = false;
+}
+
 inline void* CDataJobBaseInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

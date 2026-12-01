@@ -41,6 +41,7 @@ uEffect2D::uEffect2D() {
 }
 
 __attribute__((noinline)) uEffect2D::~uEffect2D() {
+    // Approximate from the ELF
     if (mGenerator != nullptr) {
         MtMemoryAllocator::getAllocator(uEffect2D::DTI)->memFree(static_cast<void*>(mGenerator));
         mGenerator = nullptr;
@@ -176,6 +177,7 @@ bool uEffect2D::getBoundary(MtSphere* pdst) {
 }
 
 MT_CTSTR uEffect2D::getName() {
+    // Approximate from the ELF
     rEffect2D* v0_0 = mpEffect2D;
     unsigned int i0_1;
     unsigned int v0_3;
@@ -218,6 +220,7 @@ void uEffect2D::setEffectParent(uCoord* pParent) {
 }
 
 bool uEffect2D::getSleepMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 2) >> 1);
 }
 
@@ -230,30 +233,35 @@ void uEffect2D::setSleepMode(bool Mode) {
 }
 
 bool uEffect2D::getSchedulerMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 4) >> 2);
 }
 
 static auto ddon_emit_0x01b66260 __attribute__((used)) = &uEffect2D::setSchedulerMode;
 
 bool uEffect2D::getEventMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 8) >> 3);
 }
 
 static auto ddon_emit_0x01b66290 __attribute__((used)) = &uEffect2D::setEventMode;
 
 bool uEffect2D::getTimerControlMode() const {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 1);
 }
 
 static auto ddon_emit_0x01b662b0 __attribute__((used)) = &uEffect2D::setTimerControlMode;
 
 bool uEffect2D::getWorldPosMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 2) >> 1);
 }
 
 static auto ddon_emit_0x01b662e0 __attribute__((used)) = &uEffect2D::setWorldPosMode;
 
 bool uEffect2D::getRestartFlag() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 272)) & 16) >> 4);
 }
 
@@ -324,6 +332,7 @@ __attribute__((weak)) void uEffect2D::setEffect2D(rEffect2D* pEffect2D) {
 static auto ddon_emit_0x01b664f0 __attribute__((used)) = &uEffect2D::getFlagBitNum;
 
 bool uEffect2D::getGroupFlagBit(u32 No) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mGroupFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
@@ -333,6 +342,7 @@ __attribute__((weak)) void uEffect2D::setGroupFlagBit(bool Flag, u32 No) {
 }
 
 bool uEffect2D::getMaterialFlagBit(u32 No) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
@@ -366,6 +376,7 @@ __attribute__((weak)) void uEffect2D::doFinish() {
 }
 
 void uEffect2D::doRestart() {
+    // Approximate from the ELF
     if (mGeneratorNum == 0) {
         mStatus = (mStatus & 36812u) | 1u;
         mTimeInterpolationRate = 1.0f;
@@ -392,6 +403,7 @@ void uEffect2D::doRestart() {
 }
 
 void uEffect2D::doClear() {
+    // Approximate from the ELF
     releaseGenerator();
     mCreateFlag = 0;
     mRTFlag = 0;
@@ -480,6 +492,7 @@ __attribute__((weak)) bool uEffect2D::moveParticleMoveCustom(cParticle2DGenerato
 }
 
 __attribute__((weak)) void uEffect2D::drawScene(cDraw* pDraw) {
+    // Approximate from the ELF
     s32 intAlphaRate = getDrawAlphaRate(pDraw);
     u8* v0_0;
     cPrim* pPrim;
@@ -522,6 +535,7 @@ __attribute__((weak)) void uEffect2D::drawScene(cDraw* pDraw) {
 }
 
 bool uEffect2D::isSubSceneDraw(cDraw* pDraw) const {
+    // Approximate from the ELF
     return static_cast<bool>(((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pDraw) + 560)) & 0x1000000000000ul) >> 48);
 }
 

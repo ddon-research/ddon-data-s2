@@ -57,6 +57,7 @@ __attribute__((weak)) void cMagicCommandList::createProperty(MtPropertyList& pro
 }
 
 __attribute__((weak)) void cMagicCommandList::clear() {
+    // Approximate from the ELF
     if (mMagicCommandListEasy.mLength != 0) {
         u32 v0_0 = mMagicCommandListEasy.mLength;
         unsigned int i0_3 = 0;
@@ -219,6 +220,7 @@ const MtDTI& rMagicCommandList::getDTI() const {
 }
 
 rMagicCommandList::~rMagicCommandList() {
+    // Approximate from the ELF
     if (mMagicCommandList.mLength != 0) {
         u32 v0_0 = mMagicCommandList.mLength;
         unsigned int i0_3 = 0;
@@ -268,6 +270,7 @@ __attribute__((weak)) bool rMagicCommandList::load(MtStream& in) {
 }
 
 bool rMagicCommandList::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter writer(out, 4096u, 4096u);
     u32 size1 = mMagicCommandList.size();
     (&writer)->writeU32(size1);
@@ -289,6 +292,7 @@ MT_CTSTR rMagicCommandList::getExt() const {
 }
 
 void rMagicCommandList::clear() {
+    // Approximate from the ELF
     if (mMagicCommandList.mLength != 0) {
         u32 v0_0 = mMagicCommandList.mLength;
         unsigned int i0_3 = 0;

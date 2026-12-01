@@ -13,6 +13,7 @@
 #endif
 
 s32 nPrim::calcDepthOrder(const MtVector3& pos, const MtVector4& v_vec, f32 pers_rt) {
+    // Approximate from the ELF
     return static_cast<s32>((static_cast<int>(static_cast<long>(pers_rt * (v_vec.w + (((v_vec.x * pos.x) + (v_vec.y * pos.y)) + (v_vec.z * pos.z))))) <= 32765) ? static_cast<unsigned int>(static_cast<long>(pers_rt * (v_vec.w + (((v_vec.x * pos.x) + (v_vec.y * pos.y)) + (v_vec.z * pos.z))))) : 32765u);
 }
 

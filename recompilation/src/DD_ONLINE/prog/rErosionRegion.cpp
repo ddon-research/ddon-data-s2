@@ -32,6 +32,7 @@ const MtDTI& cErosionRegionRes::getDTI() const {
 }
 
 void cErosionRegionRes::copyParam(const cErosionRegionRes& data) {
+    // Approximate from the ELF
     mRegionCategory = data.mRegionCategory;
     mJointNo = data.mJointNo;
     mBreakShlIndex = data.mBreakShlIndex;
@@ -252,12 +253,15 @@ template bool rTbl2<cErosionSmallInfoRes>::load(MtStream&);
 
 template bool rTbl2<cErosionSuperInfoRes>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cErosionInfoRes>::loadCore(MtDataReader&);
 
 template bool rTbl2<cErosionRegionRes>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cErosionSmallInfoRes>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cErosionSuperInfoRes>::loadCore(MtDataReader&);
 
 template const cErosionInfoRes* rTbl2<cErosionInfoRes>::getData(unsigned int) const;
@@ -276,11 +280,15 @@ template unsigned int rTbl2<cErosionSmallInfoRes>::getDataNum() const;
 
 template unsigned int rTbl2<cErosionSuperInfoRes>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cErosionInfoRes>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cErosionRegionRes>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cErosionSmallInfoRes>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cErosionSuperInfoRes>::~rTbl2();
 

@@ -42,6 +42,7 @@ cThinkMgrName::cThinkMgr::cThinkMgr() {
 }
 
 cThinkMgrName::cThinkMgr::~cThinkMgr() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cThinkMgrName::cThinkMgr::NextThinkTimer(f32 rate) {
@@ -113,9 +114,30 @@ __attribute__((weak)) void cThinkMgrName::cThinkMgr::firsttimeOrderCount(bool& l
     /* stub */
 }
 
-__attribute__((weak)) bool cThinkMgrName::cThinkMgr::setOrder(u32 targetDataIdx, bool setSelectNewTargetEnable) {
-    DDON_STUB("cThinkMgrName::cThinkMgr::setOrder")
-    return {};
+bool cThinkMgrName::cThinkMgr::setOrder(u32 targetDataIdx, bool setSelectNewTargetEnable) {
+    if (targetDataIdx >= 23)
+        return false;
+    
+    u8* t1 = reinterpret_cast<u8*>(&mTargetMgr);
+    cThinkMgrTargetData& t2 = reinterpret_cast<cThinkMgrTargetData*>(t1 + 0x10)[targetDataIdx];
+    if (!t2.mIsTargetData)
+        return false;
+    
+    if (setSelectNewTargetEnable)
+        *reinterpret_cast<u32*>(t1 + 0xdd0) = targetDataIdx;
+    u32& t3 = *reinterpret_cast<u32*>(t1 + 0xdd4);
+    reinterpret_cast<u32*>(t1 + 0xd74)[t3] = targetDataIdx;
+    u32 t4 = t3 + 1;
+    if (t4 > 22)
+        t3 = 0;
+    else
+        t3 = t4;
+    
+    t2.mLinkID = mTargetMgr.mLinkID;
+    u32 t5 = mTargetMgr.mLinkIDIdx;
+    t2.mLinkIdx = t5;
+    mTargetMgr.mLinkIDIdx = t5 + 1;
+    return true;
 }
 
 __attribute__((weak)) void cThinkMgrName::cThinkMgr::Init() {
@@ -216,6 +238,7 @@ inline cThinkMgrName::cThinkMgrTargetData::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 cThinkMgrName::cThinkMgrTargetData::MyDTI cThinkMgrName::cThinkMgrTargetData::DTI("cThinkMgrTargetData", &::MtObject::DTI, 144ul, 0u, 0u);
 
 MtObject* cThinkMgrName::cThinkMgrTargetData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::cThinkMgrName::cThinkMgrTargetData;
 }
 

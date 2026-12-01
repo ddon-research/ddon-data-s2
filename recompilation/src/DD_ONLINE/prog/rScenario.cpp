@@ -56,6 +56,7 @@ const MtDTI& rScenario::getDTI() const {
 }
 
 rScenario::~rScenario() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -112,6 +113,7 @@ bool rScenario::save(MtStream& out) {
 }
 
 void rScenario::clear() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;

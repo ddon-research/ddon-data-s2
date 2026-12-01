@@ -202,6 +202,7 @@ class uPointLightExt;
 class uPointShadow;
 class uShlArrowInc;
 class uShlBase;
+class uShlEmMultiLock;
 class uShlFollowMove;
 class uShlGeneAlongGround;
 class uShlGenerator;
@@ -803,6 +804,7 @@ class alignas(16) MtVector3
     friend class uPointShadow;
     friend class uShlArrowInc;
     friend class uShlBase;
+    friend class uShlEmMultiLock;
     friend class uShlFollowMove;
     friend class uShlGeneAlongGround;
     friend class uShlGenerator;

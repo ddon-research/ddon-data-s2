@@ -126,6 +126,9 @@ const unsigned char* ddon_input_bytes(const MtStream*, std::size_t, std::size_t)
 
 void ddon_note_kept_entry(const char*, std::size_t) {}
 
+// The library keeps no record of a file: nothing to list.
+void ddon_host_extension_built(const char*) {}
+
 void* ddon_host_alloc(std::size_t size, std::size_t align) {
     if (align < alignof(Block)) {
         align = alignof(Block);

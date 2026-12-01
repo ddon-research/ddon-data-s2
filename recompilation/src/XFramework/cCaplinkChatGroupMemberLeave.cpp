@@ -49,6 +49,7 @@ inline nCaplink::ChatGroupMemberLeaveReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, M
 nCaplink::ChatGroupMemberLeaveReqCtx::MyDTI nCaplink::ChatGroupMemberLeaveReqCtx::DTI("ChatGroupMemberLeaveReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
 
 MtObject* nCaplink::ChatGroupMemberLeaveReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ChatGroupMemberLeaveReqCtx;
 }
 

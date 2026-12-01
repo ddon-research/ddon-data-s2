@@ -42,6 +42,7 @@ void* uGUIInfo::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIInfo::~uGUIInfo() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -78,6 +79,7 @@ __attribute__((weak)) void uGUIInfo::beginAnnounce(u32 flag, MT_CTSTR msg, MT_CT
 }
 
 bool uGUIInfo::isEnableAnnounce() {
+    // Approximate from the ELF
     if (mFlowId != 0) {
         if (mFlowId == 1) {
             if (mSubFlowId != 0) {
@@ -156,6 +158,7 @@ void uGUIInfo::moveInput() {
 }
 
 void uGUIInfo::moveEvent() {
+    // Approximate from the ELF
     mInfoResult = 0;
     const u32 input_event = getInputEvent();
     bool t0 = mList.mListCtrl.moveEvent();

@@ -91,6 +91,7 @@ inline CDataCharacterMsgSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataCharacterMsgSet::MyDTI CDataCharacterMsgSet::DTI("CDataCharacterMsgSet", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataCharacterMsgSet::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataCharacterMsgSet;
 }
 
@@ -317,6 +318,22 @@ CDataUpdateWalletPoint::MyDTI CDataUpdateWalletPoint::DTI("CDataUpdateWalletPoin
 __attribute__((weak)) MtObject* CDataUpdateWalletPoint::MyDTI::newInstance() const {
     DDON_STUB("CDataUpdateWalletPoint::MyDTI::newInstance")
     return nullptr;
+}
+
+const MtDTI& CDataWallet::getDTI() const {
+    return CDataWallet::DTI;
+}
+
+__attribute__((weak)) void CDataWallet::operator delete(void* p_addr) {
+    CDataWallet::getAllocator()->memFree(p_addr);
+}
+
+inline CDataWallet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataWallet::MyDTI CDataWallet::DTI("CDataWallet", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
+
+MtObject* CDataWallet::MyDTI::newInstance() const {
+    return new (16u) CDataWallet;
 }
 
 const MtDTI& CDataWalletPoint::getDTI() const {

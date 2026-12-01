@@ -24,6 +24,7 @@ __attribute__((noinline)) MtScalableAllocator::~MtScalableAllocator() {
 }
 
 void MtScalableAllocator::initializeAllocator(MT_CTSTR name, MtAllocator::TYPE type, size_t size, u16 attr) {
+    // Approximate from the ELF
     this->MtAllocator::initializeAllocator(name, type, size, attr);
     mReleaseMem = false;
     mpMemoryTail = nullptr;
@@ -129,6 +130,7 @@ __attribute__((weak)) MtObject* MtScalableAllocator::MyDTI::newInstance() const 
 }
 
 void MtScalableAllocator::CTRLLIST::addSort(MtScalableAllocator::CTRL* p_ctrl) {
+    // Approximate from the ELF
     CTRL* t0 = p_head;
     CTRL* v0_0;
     unsigned int v0_1;

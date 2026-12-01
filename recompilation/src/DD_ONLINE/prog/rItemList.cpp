@@ -158,6 +158,7 @@ __attribute__((weak)) void rItemList::releaseWork() {
 }
 
 rItemList::rItemParam* rItemList::getItemList(u32 no) const {
+    // Approximate from the ELF
     if (mpIndexTbl != nullptr) {
         if (mMaxId >= no) {
             u16 t0 = mpIndexTbl[no];
@@ -183,6 +184,7 @@ rItemList::rItemParam* rItemList::getItemListByIndex(u32 index) const {
 }
 
 rItemList::rItemParam* rItemList::getItemListByArcTagNo(u32 arcTagNo) const {
+    // Approximate from the ELF
     rItemParam* v2_0;
     if (getListNum() == 0) {
         v2_0 = nullptr;
@@ -380,6 +382,7 @@ MT_CTSTR rItemList::rItemParam::getItemName() const {
 }
 
 void rItemList::rItemParam::getItemInfo(MtString& retStr) const {
+    // Approximate from the ELF
     if ((sGUI::mpInstance) == nullptr) {
         return;
     }
@@ -433,6 +436,7 @@ __attribute__((weak)) u32 rItemList::rItemParam::getStackMax(nCharacterData::ITE
 }
 
 bool rItemList::rItemParam::getUseJob(u32 jobType) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mIsUseJob) >> static_cast<unsigned long>(jobType & 31u)) & 1ul) != 0;
 }
 
@@ -450,6 +454,7 @@ u32 rItemList::rItemParam::getWepCategory() const {
 }
 
 u32 rItemList::rItemParam::getEquipCategory() const {
+    // Approximate from the ELF
     if (mCategory == 3) {
         if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) <= 12) {
             return static_cast<u32>(((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) == 12) ? static_cast<unsigned char>(4) : (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)));
@@ -459,6 +464,7 @@ u32 rItemList::rItemParam::getEquipCategory() const {
 }
 
 rItemList::rItemParam::EQUIP_SUB_CATEGORY rItemList::rItemParam::getEquipSubCategory() const {
+    // Approximate from the ELF
     if (mCategory == 3) {
         return static_cast<EQUIP_SUB_CATEGORY>(*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 18));
     } else {
@@ -472,6 +478,7 @@ __attribute__((weak)) bool rItemList::rItemParam::isCanEquip(u32 slotType) {
 }
 
 bool rItemList::rItemParam::isWeapon() const {
+    // Approximate from the ELF
     if (mCategory == 3) {
         if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) <= 12) {
             return sItemManager::getInstance()->isWeaponCategory(static_cast<nCharacterData::EQUIP_CATEGORY>(((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) == 12) ? static_cast<unsigned char>(4) : (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16))));
@@ -481,6 +488,7 @@ bool rItemList::rItemParam::isWeapon() const {
 }
 
 bool rItemList::rItemParam::isArmor() const {
+    // Approximate from the ELF
     if (mCategory == 3) {
         if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) <= 12) {
             return sItemManager::getInstance()->isArmorCategory(static_cast<nCharacterData::EQUIP_CATEGORY>(((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) == 12) ? static_cast<unsigned char>(4) : (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16))));
@@ -490,6 +498,7 @@ bool rItemList::rItemParam::isArmor() const {
 }
 
 bool rItemList::rItemParam::isCostume() const {
+    // Approximate from the ELF
     if ((mCategory == 3) && ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 16)) == 12)) {
         return true;
     }
@@ -552,6 +561,7 @@ u8 rItemList::rItemParam::getEleSlot() const {
 }
 
 s8 rItemList::rItemParam::getMaterialColNo() const {
+    // Approximate from the ELF
     if (mpWeaponParam != nullptr) {
         return static_cast<s8>(mpWeaponParam->mColorNo);
     } else {
@@ -737,6 +747,7 @@ rItemList::rParam* rItemList::rItemParam::getItemParam(u32 no) {
 }
 
 rItemList::rParam* rItemList::rItemParam::getItemParam(rItemList::rParam::PARAM_KIND kind) {
+    // Approximate from the ELF
     rParam* v0_3 = mpItemParamList;
     rParam* v2_0;
     if (v0_3 == nullptr) {
@@ -797,6 +808,7 @@ bool rItemList::rParam::load(MtDataReader& in) {
 }
 
 bool rItemList::rParam::save(MtDataWriter& out) {
+    // Approximate from the ELF
     out.writeU16(static_cast<u16>(mKindType));
     out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 10));
     out.writeU16(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 12));
@@ -833,6 +845,7 @@ bool rItemList::rVsEnemyParam::load(MtDataReader& in) {
 }
 
 bool rItemList::rVsEnemyParam::save(MtDataWriter& out) {
+    // Approximate from the ELF
     u8 t0 = mKindType;
     if (out.mSeekPt >= out.mBufsiz) {
         out.flush();
@@ -1213,6 +1226,7 @@ __attribute__((weak)) bool rItemList::rProtectorParam::load(MtDataReader& in, rI
 }
 
 bool rItemList::rProtectorParam::save(MtDataWriter& out) {
+    // Approximate from the ELF
     out.writeU32(mModelTagId);
     out.writeU32(mPowerRev);
     out.writeU32(mChance);

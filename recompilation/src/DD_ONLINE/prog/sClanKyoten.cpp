@@ -33,6 +33,7 @@ void* sClanKyoten::operator new(size_t sz, u32 align) {
 }
 
 sClanKyoten::sClanKyoten() {
+    // Approximate from the ELF
     sClanKyoten::mpInstance = this;
     mbOpenLot[5] = false;
     mbOpenLot[3] = false;
@@ -105,6 +106,7 @@ bool sClanKyoten::isEnableReleaseTalk() {
 }
 
 void sClanKyoten::clrOpenLot() {
+    // Approximate from the ELF
     mbOpenLot[4] = false;
     mbOpenLot[5] = false;
     mbOpenLot[0] = false;

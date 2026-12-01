@@ -97,8 +97,10 @@ template bool rTbl2<cAchievementData>::load(MtStream&);
 
 template bool rTbl2<cAchievementHeaderData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cAchievementData>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cAchievementHeaderData>::loadCore(MtDataReader&);
 
 template const cAchievementData* rTbl2<cAchievementData>::getData(unsigned int) const;
@@ -109,7 +111,9 @@ template unsigned int rTbl2<cAchievementData>::getDataNum() const;
 
 template unsigned int rTbl2<cAchievementHeaderData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cAchievementData>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cAchievementHeaderData>::~rTbl2();
 

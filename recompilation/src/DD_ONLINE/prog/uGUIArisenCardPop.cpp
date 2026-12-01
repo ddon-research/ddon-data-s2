@@ -43,6 +43,7 @@ void* uGUIArisenCardPop::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIArisenCardPop::~uGUIArisenCardPop() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -117,6 +118,7 @@ void uGUIArisenCardPop::updatePtr() {
 }
 
 void uGUIArisenCardPop::setup() {
+    // Approximate from the ELF
     this->uGUIBase::setup();
     bool t2 = mIsEndLoadResource;
     if (!t2) {
@@ -364,6 +366,7 @@ void uGUIArisenCardPop::updateWaitInit() {
 }
 
 __attribute__((weak)) void uGUIArisenCardPop::updateWait() {
+    // Approximate from the ELF
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     if (mIsSliderMode) {
         if (mpSliderCtrl != nullptr) {
@@ -503,6 +506,7 @@ __attribute__((weak)) void uGUIArisenCardPop::initEmotionList() {
 }
 
 void uGUIArisenCardPop::updateBGDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    // Approximate from the ELF
     s32 j0;
     if (pDispItem == nullptr) {
         return;
@@ -545,6 +549,7 @@ void uGUIArisenCardPop::updateBGHide(uGUIBase::cScrollListItemBase* pDispItem) {
 }
 
 void uGUIArisenCardPop::updateAchieveMenuDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    // Approximate from the ELF
     s32 j0;
     cGUIInstAnimation* pinst = static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget);
     if (pinst != nullptr) {
@@ -577,6 +582,7 @@ void uGUIArisenCardPop::updateAchieveMenuHide(uGUIBase::cScrollListItemBase* pDi
 }
 
 void uGUIArisenCardPop::updateAchieveDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    // Approximate from the ELF
     s32 j0;
     cGUIInstAnimation* pinst = static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget);
     if (pinst != nullptr) {
@@ -618,6 +624,7 @@ void uGUIArisenCardPop::updateAchieveHide(uGUIBase::cScrollListItemBase* pDispIt
 }
 
 void uGUIArisenCardPop::updateEmotionMenuDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    // Approximate from the ELF
     s32 j0;
     cGUIInstAnimation* pinst = static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget);
     if (pinst != nullptr) {
@@ -650,6 +657,7 @@ void uGUIArisenCardPop::updateEmotionMenuHide(uGUIBase::cScrollListItemBase* pDi
 }
 
 void uGUIArisenCardPop::updateEmotionDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
+    // Approximate from the ELF
     s32 j0;
     cGUIInstAnimation* pinst = static_cast<cGUIInstAnimation*>(pDispItem->mpInstPointerTarget);
     if (pinst != nullptr) {
@@ -738,8 +746,7 @@ inline uGUIArisenCardPop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 uGUIArisenCardPop::MyDTI uGUIArisenCardPop::DTI("uGUIArisenCardPop", &::uGUIBase::DTI, 11856ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIArisenCardPop::MyDTI::newInstance() const {
-    DDON_STUB("uGUIArisenCardPop::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIArisenCardPop;
 }
 
 const MtDTI& uGUIArisenCardPop::cScrollDispList::getDTI() const {

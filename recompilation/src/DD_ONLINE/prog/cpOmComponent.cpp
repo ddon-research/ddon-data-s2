@@ -62,6 +62,7 @@ cpOmBase::cpOmBase() {
 }
 
 cpOmBase::~cpOmBase() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         mpModel->uDDOModel::requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_NONE);
     }
@@ -146,6 +147,7 @@ __attribute__((weak)) bool cpOmBase::isUIOpen() {
 }
 
 bool cpOmBase::reqDialog(s32 dialogType, MT_CTSTR mainMsg, s32 defPos, MT_CTSTR choice1, MT_CTSTR choice2, MT_CTSTR choice3, MT_CTSTR choice4) {
+    // Approximate from the ELF
     uGUIBase* t0 = static_cast<sGUIExt*>(sGUI::getInstance())->newSingletonMenu(static_cast<const MtDTI*>(&uGUISystemMsg::DTI));
     bool b2_0;
     if ((mpGUISingleton = t0) != nullptr) {
@@ -201,6 +203,7 @@ bool cpOmBase::reqDialog(s32 dialogType, MT_CTSTR mainMsg, s32 defPos, MT_CTSTR 
 }
 
 bool cpOmBase::reqDialogEx(MT_CTSTR title, s32 defPos, MT_CTSTR* pselect, u32 selectNum) {
+    // Approximate from the ELF
     bool b4_0;
     if (pselect == nullptr) {
         b4_0 = false;
@@ -296,6 +299,7 @@ bool cpOmBase::isEndGUISingleton() {
 }
 
 void cpOmBase::reqTextDialog(cTalkMsgData* pMsgData) {
+    // Approximate from the ELF
     if (pMsgData != nullptr) {
         uGUIBase* t0 = static_cast<sGUIExt*>(sGUI::getInstance())->newSingletonMenu(static_cast<const MtDTI*>(&uGUISystemMsg::DTI));
         if ((mpGUISingleton = t0) != nullptr) {
@@ -351,6 +355,7 @@ __attribute__((weak)) bool cpOmBase::hasKeyNo(u32 keyNo, bool isUse) {
 }
 
 void cpOmBase::setPLAct(u32 actNo, bool isLoop) {
+    // Approximate from the ELF
     uDDOModel* t0 = mpTouchUnit;
     if (t0 == nullptr) {
         return;
@@ -482,9 +487,11 @@ cpOmNav::cpOmNav() {
 }
 
 cpOmNav::~cpOmNav() {
+    // Approximate from the ELF
 }
 
 void cpOmNav::move() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         cOmControl* t0 = mpModel->getOmCtrl();
         if (t0 != nullptr) {
@@ -528,6 +535,7 @@ cpOmSpa::cpOmSpa() {
 }
 
 cpOmSpa::~cpOmSpa() {
+    // Approximate from the ELF
 }
 
 void cpOmSpa::move() {
@@ -541,6 +549,7 @@ void cpOmSpa::move() {
 }
 
 void cpOmSpa::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
     if (pUnit == nullptr) {
         return;
     }

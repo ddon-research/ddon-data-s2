@@ -7,6 +7,7 @@
 #endif
 
 void nCharacterData::stCharacterName::clearName() {
+    // Approximate from the ELF
     mLastName[7] = 0;
     mLastName[8] = 0;
     mLastName[3] = 0;
@@ -32,6 +33,7 @@ void nCharacterData::stCharacterName::clearName() {
 }
 
 bool nCharacterData::stEquipData::checkEquipCategory(nCharacterData::EQUIP_SLOT_TYPE category) const {
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_SLOT_TYPE* p2 = ::nCharacterData::stEquipData::mEquipTbl;
     do {

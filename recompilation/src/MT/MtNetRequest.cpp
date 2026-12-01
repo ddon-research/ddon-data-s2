@@ -136,6 +136,7 @@ __attribute__((weak)) bool MtNetRequestController::isMove(s32 req_id) {
 }
 
 void MtNetRequestController::end(MtNetRequest* req) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             ::abort();
@@ -197,6 +198,7 @@ __attribute__((weak)) bool MtNetRequestController::isExist() {
 }
 
 void MtNetRequestController::abort(u32 req_seq) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) == 0) {
             mLockCount = mLockCount + 1;

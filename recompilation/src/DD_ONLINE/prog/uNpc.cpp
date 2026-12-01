@@ -228,6 +228,7 @@ void uNpc::setHeadCtrlSpeedRate(f32 speedRate) {
 }
 
 void uNpc::setHeadCtrlEnable(bool isEnable, bool isDisableSeq) {
+    // Approximate from the ELF
     if (mpHeadCtrl == nullptr) {
         return;
     }
@@ -246,6 +247,7 @@ __attribute__((weak)) void uNpc::setHeadCtrlParam(bool isDisableSeq, u32 type, c
 }
 
 void uNpc::setHeadCtrlParam(bool isDisableSeq, const MtVector3& pos) {
+    // Approximate from the ELF
     if (mpHeadCtrl == nullptr) {
         return;
     }
@@ -270,6 +272,7 @@ __attribute__((weak)) void uNpc::setHeadCtrl(s16 headCtrl) {
 }
 
 void uNpc::setTouch(uDDOModel* pUnit, bool isTouchSave) {
+    // Approximate from the ELF
     this->uHuman::setTouch(pUnit, isTouchSave);
     if (pUnit == nullptr) {
         return;
@@ -302,8 +305,22 @@ void uNpc::requestReleaseTouch(uDDOModel* pRelease, nDDOModel::TOUCH_RELEASE_TYP
 }
 
 __attribute__((weak)) void uNpc::loadFSM(MT_CTSTR filePath) {
-    DDON_STUB("uNpc::loadFSM")
-    /* stub */
+    if (filePath == nullptr || *filePath == '\0') {
+        return;
+    }
+    
+    cpFsmCtrl* pFsmCtrl = new (16u) cpFsmCtrl;
+    cpComponent* pParentCp = mComponentMgr.getRootComponent();
+    if (pParentCp != nullptr) {
+        if (pParentCp->find(cpInput::DTI, true, true) != nullptr) {
+            pFsmCtrl->setParent(pParentCp->find(cpInput::DTI, true, true));
+        } else {
+            pFsmCtrl->setParent(pParentCp);
+        }
+    }
+    pFsmCtrl->setOwner(this);
+    pFsmCtrl->setupFSM(filePath);
+    mpFsmCtrl = pFsmCtrl;
 }
 
 bool uNpc::isAttend() {
@@ -346,6 +363,7 @@ bool uNpc::isDisableTalkMotCancel() {
 }
 
 bool uNpc::isMotionCancelMyRoom() {
+    // Approximate from the ELF
     if (getActMgrPtr()->getActionNo() == 386) {
         cAction* t0 = getActMgrPtr()->getAction();
         if (t0 != nullptr) {
@@ -365,6 +383,7 @@ bool uNpc::isMotionCancelMyRoom() {
 }
 
 void uNpc::controlLantern(const uControlNpc* pCtrl) {
+    // Approximate from the ELF
     if (pCtrl->mIsFsmEventNpc) {
         return;
     }
@@ -428,6 +447,7 @@ void uNpc::setGripFinger() {
 }
 
 uNpc::~uNpc() {
+    // Approximate from the ELF
 }
 
 void uNpc::createProperty(MtPropertyList& s) {
@@ -444,6 +464,7 @@ __attribute__((weak)) void uNpc::setup() {
 }
 
 void uNpc::update() {
+    // Approximate from the ELF
     if (getCtrl() != nullptr) {
         if (static_cast<uControlNpc*>(getCtrl())->isInvincible()) {
             cpComponent* v0_3 = mComponentMgr.getRootComponent()->find(cpInvincibleCtrl::DTI, true, true);
@@ -518,6 +539,7 @@ __attribute__((weak)) void uNpc::changeThinkToPlayer() {
 }
 
 void uNpc::changeThinkToEnemy() {
+    // Approximate from the ELF
     cpPawnThink* p_pt = static_cast<cpPawnThink*>(mComponentMgr.getRootComponent()->find(cpPawnThink::DTI, true, true));
     cpAISensor* p_sensor = reinterpret_cast<cpAISensor*>(p_pt);
     cpWaypoint* pWaypointCp = reinterpret_cast<cpWaypoint*>(p_pt);

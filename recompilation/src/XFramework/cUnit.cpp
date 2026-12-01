@@ -46,6 +46,7 @@ void cUnit::setup() {
 static auto ddon_emit_0x01b5bc80 __attribute__((used)) = &cUnit::getMoveLine;
 
 bool cUnit::checkUnitGroup(u32 group) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mUnitGroup) >> static_cast<unsigned long>(group & 63u)) & 1ul) != 0;
 }
 
@@ -89,6 +90,7 @@ void cUnit::createProperty(MtPropertyList& s) {
 }
 
 void cUnit::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
         return;
     }
@@ -117,6 +119,7 @@ static auto ddon_emit_0x01b5bc40 __attribute__((used)) = &cUnit::getDrawView;
 static auto ddon_emit_0x01b5bcb0 __attribute__((used)) = &cUnit::getBeFlag;
 
 bool cUnit::isFix() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 17)) & 32) >> 5);
 }
 
@@ -151,6 +154,7 @@ void cUnit::setBeFlag(u32 bf) {
 }
 
 bool cUnit::getTrans() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 17)) & 8) >> 3);
 }
 
@@ -204,10 +208,12 @@ __attribute__((weak)) void cUnit::cHardwareDispCtrl::update() {
 }
 
 bool cUnit::cHardwareDispCtrl::isDispOperateHard() {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mFlag) >> static_cast<unsigned long>(mHard & 31u)) & 1ul) == 0;
 }
 
 bool cUnit::cHardwareDispCtrl::isDispOperateHardOld() {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mOldFlag) >> static_cast<unsigned long>(mHard & 31u)) & 1ul) == 0;
 }
 

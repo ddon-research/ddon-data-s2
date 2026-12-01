@@ -502,6 +502,14 @@ inline uGUIGameMenu::cGameMenuUnitWatcher::cGameMenuUnitWatcher() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIGameMenu::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGameMenu::DTI);
+}
+
+inline void* uGUIGameMenu::operator new(size_t sz, u32 align) {
+    return uGUIGameMenu::getAllocator()->memAlloc(sz, align, uGUIGameMenu::DTI.getID());
+}
+
 inline void uGUIGameMenu::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIGameMenu::DTI)->memFree(p_addr);
 }

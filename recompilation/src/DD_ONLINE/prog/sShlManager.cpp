@@ -45,6 +45,7 @@ sShlManager::sShlManager() {
 }
 
 sShlManager::~sShlManager() {
+    // Approximate from the ELF
     sShlManager::mpInstance = nullptr;
 }
 
@@ -105,6 +106,7 @@ __attribute__((weak)) void sShlManager::searchShlFromShlId(nShlBase::SHL_ID id, 
 }
 
 void sShlManager::createShlLimitResource() {
+    // Approximate from the ELF
     cResource* t0 = sArchiveManager::getInstance()->createRes("game_common", "RES_ID_SHL_LIMIT_SLM", 1u, false);
     if (t0 != nullptr) {
         mprShlLimit = static_cast<rShlLimit*>(t0);

@@ -88,5 +88,6 @@ template const cHeadCtrl* rTbl2<cHeadCtrl>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cHeadCtrl>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cHeadCtrl>::~rTbl2();
 

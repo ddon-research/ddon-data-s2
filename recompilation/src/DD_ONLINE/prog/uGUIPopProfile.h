@@ -143,6 +143,14 @@ inline void* uGUIPopProfile::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIPopProfile::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopProfile::DTI);
+}
+
+inline void* uGUIPopProfile::operator new(size_t sz, u32 align) {
+    return uGUIPopProfile::getAllocator()->memAlloc(sz, align, uGUIPopProfile::DTI.getID());
+}
+
 inline void uGUIPopProfile::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopProfile::DTI)->memFree(p_addr);
 }

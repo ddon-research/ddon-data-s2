@@ -185,6 +185,7 @@ __attribute__((weak)) MtFloat4 MtDataReader::readV4() {
 }
 
 u32 MtDataReader::read(void* ptr, u32 bytes) {
+    // Approximate from the ELF
     u32 rb = bytes;
     if ((bytes + mSeekPt) < mBufsiz) {
         memcpy(ptr, static_cast<const void*>(&mBuffer[mSeekPt]), bytes);
@@ -226,6 +227,7 @@ u32 MtDataReader::getPosition() {
 }
 
 u32 MtDataReader::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
+    // Approximate from the ELF
     MtStream& t0 = mStream;
     unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&t0) + 0)) + 160);
     if (origin == MtStream::ORG_CURRENT) {
@@ -243,6 +245,7 @@ u32 MtDataReader::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
 }
 
 bool MtDataReader::refill() {
+    // Approximate from the ELF
     u32 p = mBufsiz - mSeekPt;
     if (mBufsiz == 0) {
         mBufsiz = mBufsizMax;

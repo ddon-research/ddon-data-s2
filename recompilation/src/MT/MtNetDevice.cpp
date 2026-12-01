@@ -23,10 +23,12 @@ __attribute__((weak)) s32 MtNetBase64Url::decode(const void* pIn, u32 cIn, void*
 }
 
 u16 MtNetByteOrder::netToHost16(u16 net_u16) {
+    // Approximate from the ELF
     return __builtin_bswap16(static_cast<unsigned short>(net_u16));
 }
 
 u16 MtNetByteOrder::hostToNet16(u16 host_u16) {
+    // Approximate from the ELF
     return __builtin_bswap16(static_cast<unsigned short>(host_u16));
 }
 
@@ -84,6 +86,7 @@ bool MtNetServiceError::isExist() {
 }
 
 s32 MtNetServiceError::get(MtNetError* err, s32* index) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -181,6 +184,7 @@ __attribute__((weak)) void MtNetServiceError::clear() {
 }
 
 void MtNetServiceError::addTarget(const void* obj) {
+    // Approximate from the ELF
     s32 idx = 0;
     Target* p1 = &mTarget[0];
     do {
@@ -195,6 +199,7 @@ void MtNetServiceError::addTarget(const void* obj) {
 }
 
 void MtNetServiceError::removeTarget(const void* obj) {
+    // Approximate from the ELF
     s32 idx = 0;
     Target* p1 = &mTarget[0];
     do {

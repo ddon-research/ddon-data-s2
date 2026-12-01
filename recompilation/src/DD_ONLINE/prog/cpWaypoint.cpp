@@ -98,6 +98,7 @@ __attribute__((weak)) void cpWaypoint::openDoor() {
 }
 
 cpWaypoint::cpWaypoint() {
+    // Approximate from the ELF
     mNextPointNo = -1;
     mGotoPointNo = -1;
     mIsGoal = false;
@@ -116,6 +117,7 @@ cpWaypoint::cpWaypoint() {
 }
 
 cpWaypoint::~cpWaypoint() {
+    // Approximate from the ELF
     if (mWork.mLength != 0) {
         u32 v0_0 = mWork.mLength;
         unsigned int i0_3 = 0;
@@ -175,6 +177,7 @@ inline cpWaypoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cpWaypoint::MyDTI cpWaypoint::DTI("cpWaypoint", &::cpComponent::DTI, 176ul, 0u, 0u);
 
 MtObject* cpWaypoint::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpWaypoint;
 }
 

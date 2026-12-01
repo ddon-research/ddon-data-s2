@@ -103,6 +103,7 @@ __attribute__((weak)) void uPointLightExt::applyWorldOffset(const MtVector3& off
 }
 
 void uPointLightExt::resetZoneUnitCtrl() {
+    // Approximate from the ELF
     MtVector3 frame40;
     frame40.x = mPos.x + mOffset.x;
     frame40.y = mPos.y + mOffset.y;

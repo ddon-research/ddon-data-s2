@@ -106,6 +106,7 @@ inline kTHINKDATA::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 kTHINKDATA::MyDTI kTHINKDATA::DTI("kTHINKDATA", &::MtObject::DTI, 168ul, 0u, 0u);
 
 MtObject* kTHINKDATA::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) kTHINKDATA;
 }
 

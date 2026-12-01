@@ -73,6 +73,7 @@ cGatherItemList::cGatherItemList() {
 }
 
 cGatherItemList::~cGatherItemList() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) bool cGatherItemList::move() {
@@ -247,6 +248,7 @@ u32 cGatherItemList::getItemListPosId() {
 }
 
 bool cGatherItemList::getItemList(u32 groupId, u32 layerNo, u32 posId, MT_CTSTR UID) {
+    // Approximate from the ELF
     mItemGetInfo[0].mID = 0;
     mItemGetInfo[0].mItemID = 0;
     mItemGetInfo[0].mNum = 0;
@@ -321,6 +323,7 @@ cpOmGather::cpOmGather() {
 }
 
 cpOmGather::~cpOmGather() {
+    // Approximate from the ELF
 }
 
 void cpOmGather::kill() {
@@ -437,6 +440,7 @@ u32 cpOmGather::getGatherStatus() {
 }
 
 void cpOmGather::setGatherStatus(u32 status) {
+    // Approximate from the ELF
     uOmModel* t0 = mpModel;
     if (t0 == nullptr) {
         return;

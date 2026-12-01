@@ -117,6 +117,7 @@ cCycle04QuestManager::cCycle04QuestManager() : cCycleQuestManagerBase("Grand Mis
 }
 
 __attribute__((noinline)) cCycle04QuestManager::~cCycle04QuestManager() {
+    // Approximate from the ELF
     if (mClearTimeBonusList.mLength != 0) {
         u32 v0_0 = mClearTimeBonusList.mLength;
         unsigned int i0_3 = 0;

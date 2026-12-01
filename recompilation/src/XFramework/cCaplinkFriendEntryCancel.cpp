@@ -49,6 +49,7 @@ inline nCaplink::FriendEntryCancelReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 nCaplink::FriendEntryCancelReqCtx::MyDTI nCaplink::FriendEntryCancelReqCtx::DTI("FriendEntryCancelReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
 
 MtObject* nCaplink::FriendEntryCancelReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendEntryCancelReqCtx;
 }
 

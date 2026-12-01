@@ -5,7 +5,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtDataReader.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
@@ -189,100 +188,146 @@ template nJobParam::cJobInfo* rTbl2<nJobParam::cJobInfo>::getData(unsigned int);
 
 template bool rTbl2<nJobParam::cJobInfo>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<nJobParam::cJobInfo>::loadCore(MtDataReader&);
 
 template const nJobParam::cJobInfo* rTbl2<nJobParam::cJobInfo>::getData(unsigned int) const;
 
 template unsigned int rTbl2<nJobParam::cJobInfo>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<nJobParam::cJobInfo>::~rTbl2();
 
+// Approximate from the ELF
 template void rTbl2<cAIPawnActNoSwitch>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cAIPawnAutoWordNode>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cAIPawnEmNode>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cAIPawnOrderParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cAIPawnSkillParamNode>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cAnimalData>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cAreaMasterSpotDetailData>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cAttackParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cBakeJoint>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cCaughtInfoParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cCharacterEditModelPalette>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cCharacterEditPresetPalette>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cCharacterEditTexturePalette>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cCharacterEditVoicePalette>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cChildRegionStatusParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cChildRegionStatusParamList>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cCollGeom>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cCollNode>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cDmJobAdjParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cEmLvUpParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cEnemyReactRes>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cEquipPreset>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cErosionRegionRes>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cEventParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cFacialEditJointPreset>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cFatAdjust>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cFurnitureData>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cHeadCtrl>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cIKCtrl>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cJointEx2>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cJointOrder>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cJumpParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cLegCtrl>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cMyRoomActParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cParentRegionStatusParam>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cPawnAIAction>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cPrioThkCode>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cReaction>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cShakeCtrl>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cShotReqInfo>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cWeatherInfo>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cWeatherParamEfcInfo>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<rAcquirement::cAbilityAddData>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<rAcquirement::cCustomSkillData>::allocData(unsigned int);
 
 template void rTbl2<cAchievementData>::allocData(unsigned int);
@@ -527,18 +572,25 @@ template void rTbl2<rAcquirement::cAbilityData>::allocData(unsigned int);
 
 template void rTbl2<rAcquirement::cNormalSkillData>::allocData(unsigned int);
 
+// Approximate from the ELF
 template void rTbl2<cCollNode>::deleteData();
 
+// Approximate from the ELF
 template void rTbl2<cEnemyGroup>::deleteData();
 
+// Approximate from the ELF
 template void rTbl2<cJointOrder>::deleteData();
 
+// Approximate from the ELF
 template void rTbl2<cOmLoadList>::deleteData();
 
+// Approximate from the ELF
 template void rTbl2<cStageMap>::deleteData();
 
+// Approximate from the ELF
 template void rTbl2<cWeaponResTable>::deleteData();
 
+// Approximate from the ELF
 template void rTbl2<cWepCateResTbl>::deleteData();
 
 template void rTbl2<cAIPawnActNoSwitch>::deleteData();

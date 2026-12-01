@@ -43,6 +43,7 @@ uGUIMyRoom::uGUIMyRoom() {
 }
 
 uGUIMyRoom::~uGUIMyRoom() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIMyRoom::setPawnInfo(MT_CTSTR name, u32 jobId, u32 jobLevel, u32 craftLevel) {
@@ -109,6 +110,7 @@ __attribute__((weak)) void uGUIMyRoom::onMoveEvent() {
 }
 
 void uGUIMyRoom::onShow() {
+    // Approximate from the ELF
     if (mpINST_Null_main != nullptr) {
         mpINST_Null_main->setVisible(true);
         if (mpINST_Null_main != nullptr) {
@@ -134,6 +136,7 @@ void uGUIMyRoom::onHide() {
 }
 
 void uGUIMyRoom::onUpdateShow() {
+    // Approximate from the ELF
     mList.mScrollList.uGUIBase::cScrollList::update(getDeltaTime());
     u32 i = 0;
     if (mRefrenceUIArray.mLength != 0) {
@@ -203,8 +206,29 @@ const MtDTI& uGUIMyRoom::cList::cItem::getDTI() const {
 }
 
 __attribute__((weak)) void uGUIMyRoom::cList::cItem::setup(uGUIMyRoom& owner, cGUIInstNull* inst_null_list01) {
-    DDON_STUB("uGUIMyRoom::cList::cItem::setup")
-    /* stub */
+    if (inst_null_list01 != nullptr) {
+        cGUIInstNull* inst_copy = static_cast<cGUIInstNull*>(owner.ManageDuplicate(inst_null_list01, inst_null_list01->getParent()));
+        if (inst_copy != nullptr) {
+            mpINST_Null_list01 = inst_copy;
+            cGUIInstAnimation* inst_msg_list00 = static_cast<cGUIInstAnimation*>(inst_copy->getDuplicateInstanceFromId(11u));
+            if (inst_msg_list00 != nullptr) {
+                mpInstFocus = inst_msg_list00;
+                mpInstMouseCollision = inst_msg_list00;
+                mpOBJ_msg_list_m_list = static_cast<cGUIObjMessage*>(owner.getObjectFromId(inst_msg_list00, 2u));
+                cGUIObjPolygon* obj_msg_list_mouseover = static_cast<cGUIObjPolygon*>(owner.getObjectFromId(inst_msg_list00, 12u));
+                if (obj_msg_list_mouseover != nullptr) {
+                    mpObjMouseCollision = obj_msg_list_mouseover;
+                    const s32 mouse_collision_width = owner.getVariableInitParamS32FromId(22u);
+                    const f32 t2 = static_cast<f32>(mouse_collision_width);
+                    const f32 t3 = obj_msg_list_mouseover->getSize().y;
+                    MtFloat2 t1;
+                    t1.x = t2;
+                    t1.y = t3;
+                    obj_msg_list_mouseover->setSize(t1);
+                }
+            }
+        }
+    }
 }
 
 inline uGUIMyRoom::cList::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -220,6 +244,7 @@ const MtDTI& uGUIMyRoom::cList::cInfo::getDTI() const {
 }
 
 uGUIMyRoom::cList::cInfo::~cInfo() {
+    // Approximate from the ELF
 }
 
 inline uGUIMyRoom::cList::cInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -262,6 +287,7 @@ u32 uGUIMyRoomBase::getGmdResNum() const {
 }
 
 void uGUIMyRoomBase::setupAfterLoad() {
+    // Approximate from the ELF
     setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
     setPlay(true);
     setFlowAndInit(3u, false);
@@ -312,9 +338,11 @@ uGUIMyRoomPopup::uGUIMyRoomPopup() {
 }
 
 __attribute__((noinline)) uGUIMyRoomPopup::~uGUIMyRoomPopup() {
+    // Approximate from the ELF
 }
 
 void uGUIMyRoomPopup::setTitle(MT_CTSTR title) {
+    // Approximate from the ELF
     if (!isAttachedResource()) {
         return;
     }
@@ -344,8 +372,18 @@ __attribute__((weak)) void uGUIMyRoomPopup::setupAfterLoad() {
 }
 
 __attribute__((weak)) void uGUIMyRoomPopup::onMoveInput() {
-    DDON_STUB("uGUIMyRoomPopup::onMoveInput")
-    /* stub */
+    mControlMgr.offAllFocus();
+    
+    if (mList.mActiveInfo != nullptr) {
+        auto* const t1 = reinterpret_cast<u8*>(mList.mActiveInfo->mpItem);
+        // workaround
+        if (t1 != nullptr && *reinterpret_cast<const cList::cItem::MODE*>(t1 + 0x58) == cList::cItem::MODE_PULLDOWN) {
+            reinterpret_cast<cReferenceUIPullDown*>(t1 + 0xe0)->execute();
+        }
+    } else {
+        mControlMgr.setCategoryFocus(CONTROL_CATEGORY_DEFAULT, true);
+        mControlMgr.moveInput();
+    }
 }
 
 __attribute__((weak)) void uGUIMyRoomPopup::onMoveEvent() {
@@ -354,6 +392,7 @@ __attribute__((weak)) void uGUIMyRoomPopup::onMoveEvent() {
 }
 
 void uGUIMyRoomPopup::onShow() {
+    // Approximate from the ELF
     if (mpINST_Null_pop != nullptr) {
         mpINST_Null_pop->setVisible(true);
         if (mpINST_Null_pop != nullptr) {
@@ -387,6 +426,7 @@ void uGUIMyRoomPopup::onHide() {
 }
 
 void uGUIMyRoomPopup::onUpdateShow() {
+    // Approximate from the ELF
     mList.mScrollList.uGUIBase::cScrollList::update(getDeltaTime());
     updateFocus();
     u32 i = 0;
@@ -574,6 +614,7 @@ __attribute__((weak)) void uGUIMyRoomPopup::cList::cItem::setup(uGUIMyRoomPopup&
 }
 
 bool uGUIMyRoomPopup::cList::cItem::moveEvent(uGUIMyRoomPopup& owner, uGUIMyRoomPopup::cList& list, uGUIMyRoomPopup::cList::cInfo& info, nGUIMyRoom::cPopupListInputEventHandler* popupListInputEventHandler) {
+    // Approximate from the ELF
     if (mMode == MODE_PULLDOWN) {
         mPulldown.moveEvent();
         if (mPulldown.isDecide()) {

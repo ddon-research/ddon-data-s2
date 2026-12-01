@@ -62,6 +62,7 @@ void* uGUIActionPalette::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIActionPalette::~uGUIActionPalette() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -108,6 +109,7 @@ void uGUIActionPalette::draw(cDraw* pDraw) {
 }
 
 void uGUIActionPalette::adjustScale() {
+    // Approximate from the ELF
     const f32 scale = getScaleForDefaultResolution(1.0f);
     cGUIInstNull* t0 = mpInstNullGuideRoot;
     if (t0 != nullptr) {
@@ -157,6 +159,7 @@ void uGUIActionPalette::adjustScale() {
 }
 
 bool uGUIActionPalette::isForceSamplerLinear(cGUIObject* pObj) const {
+    // Approximate from the ELF
     if (!this->uGUIBase::isForceSamplerLinear(pObj)) {
         if (mpInstNullGuideRoot != nullptr) {
             if (mpInstNullGuideRoot->mScale.x > 1.0f) {
@@ -278,7 +281,6 @@ inline uGUIActionPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 uGUIActionPalette::MyDTI uGUIActionPalette::DTI("uGUIActionPalette", &::uGUIBase::DTI, 10432ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIActionPalette::MyDTI::newInstance() const {
-    DDON_STUB("uGUIActionPalette::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIActionPalette;
 }
 

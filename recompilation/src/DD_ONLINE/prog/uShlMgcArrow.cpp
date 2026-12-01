@@ -40,6 +40,7 @@ MtDTI& cShlParamJob08CS13::getShlDTI() const {
 }
 
 cShlParamJob08CS13::~cShlParamJob08CS13() {
+    // Approximate from the ELF
 }
 
 void cShlParamJob08CS13::createProperty(MtPropertyList& s) {
@@ -74,6 +75,7 @@ MtDTI& cShlParamMgcArrow::getShlDTI() const {
 }
 
 cShlParamMgcArrow::~cShlParamMgcArrow() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cShlParamMgcArrow::createProperty(MtPropertyList& s) {
@@ -148,6 +150,7 @@ uShlJob08CS13::~uShlJob08CS13() {
 }
 
 void uShlJob08CS13::setup() {
+    // Approximate from the ELF
     this->uShlHoming::setup();
     if (mLockOnTarget.get() == nullptr) {
         return;

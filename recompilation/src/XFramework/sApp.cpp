@@ -35,6 +35,7 @@ sApp::sApp(MT_CTSTR remote_config_name) {
 }
 
 __attribute__((noinline)) sApp::~sApp() {
+    // Approximate from the ELF
     this->sApp::saveItem();
     if (mItemNum != 0) {
         u32 v0_0 = mItemNum;
@@ -179,6 +180,7 @@ const MtDTI& sApp::Item::getDTI() const {
 }
 
 void sApp::Item::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(mType - 1)) {
         case 0:
         {
@@ -273,6 +275,7 @@ void sApp::Item::setEnumValue(s32 v) {
 }
 
 MT_CTSTR sApp::Item::getEnumName() {
+    // Approximate from the ELF
     s32 v = mProp.getInteger();
     const MT_ENUM* v0_3 = mpEnum;
     const char* v2_1;

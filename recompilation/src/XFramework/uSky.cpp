@@ -40,6 +40,7 @@ uSky::uSky(u32 depth_map_width, u32 depth_map_height) {
 }
 
 __attribute__((noinline)) uSky::~uSky() {
+    // Approximate from the ELF
     if (mpResource != nullptr) {
         mpResource->release();
         mpResource = nullptr;
@@ -194,6 +195,7 @@ void uSky::setNorthAxis(uSky::NORTH_AXIS n) {
 }
 
 u32 uSky::getHour() const {
+    // Approximate from the ELF
     return static_cast<u32>((static_cast<unsigned long>(mTime) * 0x95217CB1ul) >> 53);
 }
 

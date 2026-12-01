@@ -38,6 +38,7 @@ const MtDTI& SCE_AH_LIST::getDTI() const {
 }
 
 SCE_AH_LIST::~SCE_AH_LIST() {
+    // Approximate from the ELF
 }
 
 void SCE_AH_LIST::createProperty(MtPropertyList& s) {
@@ -62,6 +63,7 @@ inline SCE_AH_LIST::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 SCE_AH_LIST::MyDTI SCE_AH_LIST::DTI("SCE_AH_LIST", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* SCE_AH_LIST::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) SCE_AH_LIST;
 }
 
@@ -79,11 +81,13 @@ sScenario::sScenario() {
 }
 
 sScenario::~sScenario() {
+    // Approximate from the ELF
     final();
     sScenario::mpInstance = nullptr;
 }
 
 void sScenario::init() {
+    // Approximate from the ELF
     for (u32 i = 0;;) {
         if (mArray[i].mpArray != nullptr) {
             MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mArray[i].mpArray));
@@ -105,6 +109,7 @@ void sScenario::init() {
 }
 
 void sScenario::reset() {
+    // Approximate from the ELF
     final();
     for (unsigned int i0_3 = 0;;) {
         if (mArray[i0_3].mpArray != nullptr) {
@@ -132,6 +137,7 @@ __attribute__((weak)) void sScenario::move() {
 }
 
 __attribute__((weak)) void sScenario::final() {
+    // Approximate from the ELF
     unsigned int i0_8 = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -218,6 +224,7 @@ SCE_AH_LIST* sScenario::getAreaHitList(SCENARIO_TASK_ENUM tasktype) {
 }
 
 void sScenario::evEventStart() {
+    // Approximate from the ELF
     unsigned int i0_11 = 0;
     unsigned int i1_9;
     for (;;) {
@@ -247,6 +254,7 @@ void sScenario::evEventStart() {
 }
 
 void sScenario::evEventFinish() {
+    // Approximate from the ELF
     unsigned int i0_11 = 0;
     unsigned int i1_9;
     for (;;) {
@@ -285,6 +293,7 @@ cScenario* sScenario::getScenario(u32 type, u32 no) {
 }
 
 void sScenario::createSystemMsg(u32 textNo) {
+    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         if (mpGUISystemMsg != static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
             mpGUISystemMsg->kill();

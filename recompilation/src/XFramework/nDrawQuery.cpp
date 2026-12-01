@@ -22,6 +22,7 @@ u32 nDraw::OcclusionQuery::get(s32* frame) {
 }
 
 nDraw::OcclusionQuery::~OcclusionQuery() {
+    // Approximate from the ELF
 }
 
 inline nDraw::OcclusionQuery::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

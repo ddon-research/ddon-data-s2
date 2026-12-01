@@ -49,6 +49,7 @@ inline nCaplink::ContentInviteRemoveReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 nCaplink::ContentInviteRemoveReqCtx::MyDTI nCaplink::ContentInviteRemoveReqCtx::DTI("ContentInviteRemoveReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
 
 MtObject* nCaplink::ContentInviteRemoveReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentInviteRemoveReqCtx;
 }
 

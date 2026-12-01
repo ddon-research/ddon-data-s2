@@ -33,6 +33,7 @@ cPartsGroupList::cPartsGroupList() {
 }
 
 cPartsGroupList::~cPartsGroupList() {
+    // Approximate from the ELF
     if (mpGroupParamList != nullptr) {
         mpGroupParamList->release();
         mpGroupParamList = nullptr;

@@ -56,6 +56,7 @@ void cCamExParamPhoto::createProperty(MtPropertyList& s) {
 }
 
 cCamExParamPhoto::~cCamExParamPhoto() {
+    // Approximate from the ELF
 }
 
 void cCamExParamPhoto::copy(const cCamExParam* pParam) {
@@ -91,6 +92,7 @@ __attribute__((weak)) void cCamImpPhoto::ctrlPhoto(MtVector3& camPos) {
 }
 
 void cCamImpPhoto::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
+    // Approximate from the ELF
     f32 j0;
     f32 j1;
     f32 j2;

@@ -85,6 +85,7 @@ __attribute__((weak)) bool uPointShadow::isShadowed(const MtSphere& boundary) co
 }
 
 bool uPointShadow::getLimitRangeOBB(MtOBB* obb) const {
+    // Approximate from the ELF
     if (mLimitRangeEnable) {
         if (obb != nullptr) {
             obb->extent.x = mRangeOBB.extent.x;
@@ -114,6 +115,7 @@ bool uPointShadow::getLimitRangeOBB(MtOBB* obb) const {
 }
 
 void uPointShadow::setLimitRangeOBB(const MtOBB& obb) {
+    // Approximate from the ELF
     mRangeOBB.extent.x = obb.extent.x;
     mRangeOBB.extent.y = obb.extent.y;
     mRangeOBB.extent.z = obb.extent.z;
@@ -312,6 +314,7 @@ uShadow::uShadow() {
 }
 
 __attribute__((noinline)) uShadow::~uShadow() {
+    // Approximate from the ELF
     (sScene::mpInstance)->sScene::detach(static_cast<cUnit*>(this));
     if (mpDepthMap != nullptr) {
         mpDepthMap->release();
@@ -373,6 +376,7 @@ __attribute__((weak)) void uShadow::draw(cDraw* pdraw) {
 }
 
 void uShadow::kill() {
+    // Approximate from the ELF
     if (mCacheID != 0) {
         (sShadow::mpInstance)->sShadow::freeShadowCacheID(mCacheID);
         mCacheID = 0;
@@ -904,6 +908,7 @@ __attribute__((weak)) cUnit::cHardwareDispCtrl* uShadow::createHardwareDispCtrl(
 }
 
 void uShadow::setPS3DisableMode(bool set) {
+    // Approximate from the ELF
     mIsPS3Disable = set;
     if (mpHardwareDispCtrl == nullptr) {
         return;
@@ -916,6 +921,7 @@ void uShadow::setPS3DisableMode(bool set) {
 }
 
 void uShadow::setPS4DisableMode(bool set) {
+    // Approximate from the ELF
     mIsPS4Disable = set;
     if (mpHardwareDispCtrl == nullptr) {
         return;
@@ -928,6 +934,7 @@ void uShadow::setPS4DisableMode(bool set) {
 }
 
 void uShadow::setPCDisableMode(bool set) {
+    // Approximate from the ELF
     mIsPCDisable = set;
     if (mpHardwareDispCtrl == nullptr) {
         return;

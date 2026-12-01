@@ -120,6 +120,7 @@ __attribute__((weak)) bool rGUIMessage::load(MtStream& in) {
 }
 
 bool rGUIMessage::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     w.MtDataWriter::writeU32(0x444D47u);
     w.MtDataWriter::writeU32(mVersion);
@@ -195,6 +196,7 @@ bool rGUIMessage::save(MtStream& out) {
 }
 
 __attribute__((weak)) void rGUIMessage::clear() {
+    // Approximate from the ELF
     this->cResource::clear();
     mLanguageId = 0xFFFFFFFF;
     mUpdateTime = 0;

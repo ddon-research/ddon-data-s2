@@ -82,6 +82,7 @@ __attribute__((weak)) void uMockUpModel::setup() {
 }
 
 void uMockUpModel::move() {
+    // Approximate from the ELF
     mpPivotCtrl->before();
     mMayaScale = true;
     mForceScale = true;
@@ -134,6 +135,7 @@ __attribute__((weak)) void uMockUpModel::after() {
 }
 
 __attribute__((weak)) void uMockUpModel::updateBody(bool SetInitAction) {
+    // Approximate from the ELF
     if (mpCharacterEdit != nullptr) {
         if (mpMotionFilter != nullptr) {
             mpMotionFilter->removeConstraint();
@@ -195,6 +197,7 @@ __attribute__((weak)) void uMockUpModel::updateArmIK() {
 }
 
 void uMockUpModel::setupEdit(rCharacterEdit* pRes) {
+    // Approximate from the ELF
     if (mpCharacterEdit == nullptr) {
         return;
     }
@@ -229,6 +232,7 @@ __attribute__((weak)) void uMockUpModel::requestLoadEquipCore(const uMockUpModel
 }
 
 void uMockUpModel::removeEquip(u8 category) {
+    // Approximate from the ELF
     if (!resetEquipReq(category)) {
         return;
     }
@@ -236,6 +240,7 @@ void uMockUpModel::removeEquip(u8 category) {
 }
 
 __attribute__((weak)) bool uMockUpModel::resetEquipReq(u8 category) {
+    // Approximate from the ELF
     const u32 index = cEquipData::convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(category));
     if (mReq[index].mIsLoading) {
         mReq[index].mIsOff = false;
@@ -563,6 +568,7 @@ __attribute__((weak)) bool uMockUpModel::resetEquipReq(u8 category) {
 }
 
 bool uMockUpModel::isComplete() {
+    // Approximate from the ELF
     bool b2_0;
     if (mFrameCount == 0) {
         b2_0 = false;
@@ -598,6 +604,7 @@ bool uMockUpModel::isComplete() {
 }
 
 void uMockUpModel::setDisp(bool isDisp) {
+    // Approximate from the ELF
     changeDrawModelFlag(1u, isDisp);
     if (mpEquip != nullptr) {
         if (mpEquip->getWeapon(0u) != nullptr) {
@@ -727,8 +734,10 @@ __attribute__((weak)) void uMockUpModel::changeEquipFromEquipData(const cEquipDa
 }
 
 __attribute__((weak)) void uMockUpModel::resetEquipReqAll() {
-    DDON_STUB("uMockUpModel::resetEquipReqAll")
-    /* stub */
+    for (u32 i = 0; i < 15; ++i) {
+        const u8 category = static_cast<u8>(cEquipData::convIndexToEquipCate(i));
+        resetEquipReq(category);
+    }
 }
 
 __attribute__((weak)) void uMockUpModel::updateEquipLoad() {
@@ -741,7 +750,6 @@ inline uMockUpModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 uMockUpModel::MyDTI uMockUpModel::DTI("uMockUpModel", &::uDDOModel::DTI, 18480ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uMockUpModel::MyDTI::newInstance() const {
-    DDON_STUB("uMockUpModel::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uMockUpModel;
 }
 

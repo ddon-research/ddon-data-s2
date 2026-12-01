@@ -23,6 +23,7 @@ void* cpPivotCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpPivotCtrl::cpPivotCtrl() {
+    // Approximate from the ELF
     mpModel = nullptr;
     mPivotPos = MtVector3::Zero;
     mPivotJointNo = 255;
@@ -96,6 +97,7 @@ inline cpPivotCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cpPivotCtrl::MyDTI cpPivotCtrl::DTI("cpPivotCtrl", &::cpComponent::DTI, 160ul, 0u, 0u);
 
 MtObject* cpPivotCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpPivotCtrl;
 }
 

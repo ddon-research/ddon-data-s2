@@ -261,6 +261,7 @@ u32 MtMemoryStream::readAsync(void* ptr, u32 bytes) {
 }
 
 u32 MtMemoryStream::write(const void* ptr, u32 bytes) {
+    // Approximate from the ELF
     u32 v3_10;
     if (!isWritable()) {
         v3_10 = 0;
@@ -305,6 +306,7 @@ u32 MtMemoryStream::write(const void* ptr, u32 bytes) {
 }
 
 void MtMemoryStream::setLength(u32 length) {
+    // Approximate from the ELF
     if ((mMode & 4u) == 0) {
         return;
     }
@@ -328,6 +330,7 @@ void* MtMemoryStream::getBuffer() {
 }
 
 u32 MtMemoryStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
+    // Approximate from the ELF
     if (origin != ORG_END) {
         if (origin == ORG_CURRENT) {
             mSeekPt = (mLength < (offset + mSeekPt)) ? mLength : (offset + mSeekPt);
@@ -347,6 +350,7 @@ u32 MtMemoryStream::seek(s32 offset, MtStream::SEEK_ORIGIN origin) {
 }
 
 bool MtMemoryStream::isBufferOverflowed() const {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 28)) & 1u);
 }
 

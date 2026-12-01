@@ -169,13 +169,48 @@ __attribute__((weak)) void nPhysics::SHAPE::get(MtCapsule& capsule) const {
 }
 
 __attribute__((weak)) void nPhysics::SHAPE::get(MtCylinder& cylinder) const {
-    DDON_STUB("nPhysics::SHAPE::get")
-    /* stub */
+    // workaround
+    f32* const t1 = reinterpret_cast<f32*>(&cylinder);
+    t1[0] = reinterpret_cast<const f32 (&)[4]>(Parameter[0])[0];
+    t1[1] = reinterpret_cast<const f32 (&)[4]>(Parameter[0])[1];
+    t1[2] = reinterpret_cast<const f32 (&)[4]>(Parameter[0])[2];
+    t1[4] = reinterpret_cast<const f32 (&)[4]>(Parameter[1])[0];
+    t1[5] = reinterpret_cast<const f32 (&)[4]>(Parameter[1])[1];
+    t1[6] = reinterpret_cast<const f32 (&)[4]>(Parameter[1])[2];
+    t1[8] = reinterpret_cast<const f32 (&)[4]>(Parameter[2])[0];
 }
 
 __attribute__((weak)) void nPhysics::SHAPE::get(MtOBB& obb) const {
-    DDON_STUB("nPhysics::SHAPE::get")
-    /* stub */
+    // workaround
+    unsigned char* t1 = reinterpret_cast<unsigned char*>(&obb);
+    const f32* t2 = reinterpret_cast<const f32*>(&Parameter[0]);
+    const f32* t3 = reinterpret_cast<const f32*>(&Parameter[1]);
+    const f32* t4 = reinterpret_cast<const f32*>(&Parameter[2]);
+    const f32* t5 = reinterpret_cast<const f32*>(&Parameter[3]);
+    
+    *reinterpret_cast<f32*>(t1 + 0x30) = t2[0];
+    *reinterpret_cast<f32*>(t1 + 0x34) = t2[1];
+    *reinterpret_cast<f32*>(t1 + 0x38) = t2[2];
+    *reinterpret_cast<f32*>(t1 + 0x3c) = t2[3];
+    
+    *reinterpret_cast<f32*>(t1 + 0x00) = t3[0];
+    *reinterpret_cast<f32*>(t1 + 0x04) = t3[1];
+    *reinterpret_cast<f32*>(t1 + 0x08) = t3[2];
+    *reinterpret_cast<f32*>(t1 + 0x0c) = t3[3];
+    
+    *reinterpret_cast<f32*>(t1 + 0x10) = t4[0];
+    *reinterpret_cast<f32*>(t1 + 0x14) = t4[1];
+    *reinterpret_cast<f32*>(t1 + 0x18) = t4[2];
+    *reinterpret_cast<f32*>(t1 + 0x1c) = t4[3];
+    
+    *reinterpret_cast<f32*>(t1 + 0x20) = t5[0];
+    *reinterpret_cast<f32*>(t1 + 0x24) = t5[1];
+    *reinterpret_cast<f32*>(t1 + 0x28) = t5[2];
+    *reinterpret_cast<f32*>(t1 + 0x2c) = t5[3];
+    
+    *reinterpret_cast<f32*>(t1 + 0x40) = t3[3];
+    *reinterpret_cast<f32*>(t1 + 0x44) = t4[3];
+    *reinterpret_cast<f32*>(t1 + 0x48) = t5[3];
 }
 
 __attribute__((weak)) void nPhysics::SHAPE::get(MtTriangle& triangle, MtVector3& normal, u32& attribute) const {

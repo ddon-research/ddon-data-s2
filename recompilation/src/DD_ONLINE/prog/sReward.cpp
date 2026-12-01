@@ -135,6 +135,7 @@ bool sReward::isAvailableReward() {
 }
 
 bool sReward::isAvailableRewardEdit() {
+    // Approximate from the ELF
     if (mAvailableReward.mLength != 0) {
         u32 i = 0;
         do {
@@ -148,6 +149,7 @@ bool sReward::isAvailableRewardEdit() {
 }
 
 u32 sReward::getAvailableRewardEditNo() {
+    // Approximate from the ELF
     if (mAvailableReward.mLength != 0) {
         u32 i = 0;
         do {
@@ -161,6 +163,7 @@ u32 sReward::getAvailableRewardEditNo() {
 }
 
 void sReward::requestGetAvailableList() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -178,6 +181,7 @@ void sReward::requestGetAvailableList() {
 }
 
 void sReward::requestGetReleaseList() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -195,6 +199,7 @@ void sReward::requestGetReleaseList() {
 }
 
 void sReward::requestReceiveReward(bool update) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -216,6 +221,7 @@ void sReward::requestReceiveReward(bool update) {
 }
 
 void sReward::requestAvailableAchieve() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -249,6 +255,7 @@ bool sReward::isFinishAvailableAchieve() {
 }
 
 u32 sReward::getNextRewardType() {
+    // Approximate from the ELF
     if (mAvailableReward.mLength != 0) {
         return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*mAvailableReward.mpArray) + 8);
     } else {
@@ -257,6 +264,7 @@ u32 sReward::getNextRewardType() {
 }
 
 u32 sReward::getNextRewardNo() {
+    // Approximate from the ELF
     if (mAvailableReward.mLength != 0) {
         return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mAvailableReward.mpArray) + 16);
     } else {
@@ -285,6 +293,7 @@ __attribute__((weak)) void sReward::moveReceiveReward() {
 }
 
 void sReward::resetReleaseReward() {
+    // Approximate from the ELF
     if (mReleaseEmote.mLength != 0) {
         u32 v0_0 = mReleaseEmote.mLength;
         unsigned int i0_3 = 0;

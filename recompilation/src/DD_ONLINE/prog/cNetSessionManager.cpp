@@ -105,8 +105,21 @@ __attribute__((weak)) void nSessionManager::MyListener::onLobbyChatMsgNotice(u32
 }
 
 __attribute__((weak)) void nSessionManager::MyListener::onLobbyInviteMsgNotice(bool isLeader) {
-    DDON_STUB("nSessionManager::MyListener::onLobbyInviteMsgNotice")
-    /* stub */
+    auto* t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager();
+    auto* t2 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    t1->setPartyInvitedTimer(t2->getInvitedTimeOutFrame());
+    if (isLeader) {
+        t1->mIsPartyInvited = true;
+        t1->mIsPartyInvitedAnnounce = true;
+        MtString charName;
+        // workaround
+        CClientPartyListInfo& partyInfo = *reinterpret_cast<CClientPartyListInfo*>(reinterpret_cast<char*>(t2) + 0x5690);
+        cGUIUtility::makeCharName(charName, static_cast<nGUIExt::NAME_TYPE>(0x11),
+            partyInfo.m_LeaderBaseInfo.m_CharacterName.m_wstrFirstName.ptr(),
+            partyInfo.m_LeaderBaseInfo.m_CharacterName.m_wstrLastName.ptr(), nullptr);
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestInfomation(
+            sGUIExt::INFO_FLAG_PARTY, charName.ptr(), nullptr);
+    }
 }
 
 __attribute__((weak)) void nSessionManager::MyListener::onLobbyInviteCancelMsgNotice(s32 errCode) {
@@ -171,6 +184,7 @@ __attribute__((noinline)) nSessionManager::cNetSessionManager::~cNetSessionManag
 }
 
 bool nSessionManager::cNetSessionManager::isPartyReqOk(s32 partyListIndex, bool onlyOne, bool large) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(partyListIndex) < static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyListInfoVec.mLength) {
         if (onlyOne && (static_cast<CDataClientPartyListInfo*>(static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyListInfoVec.mpArray[partyListIndex])->m_MemberList.mLength != 1)) {
             return false;
@@ -235,6 +249,7 @@ __attribute__((weak)) bool nSessionManager::cNetSessionManager::isPartyLarge(boo
 }
 
 u32 nSessionManager::cNetSessionManager::getPartyMemberCharId(s32 memberIndex) {
+    // Approximate from the ELF
     u32 v0_3 = static_cast<sNetworkExt*>(::sNetwork::mpInstance)->getGameServer()->mPartyMemberInfoVec.size();
     unsigned int v2_0;
     if (static_cast<int>(v0_3) <= 0) {
@@ -485,6 +500,7 @@ bool nSessionManager::cNetSessionManager::startFlow(nNet::cProgress& progress) {
 }
 
 bool nSessionManager::cNetSessionManager::finalFlow(nNet::cProgress& progress) {
+    // Approximate from the ELF
     switch (progress.mState) {
         case ::nNet::STATE_INIT:
         {
@@ -746,6 +762,7 @@ __attribute__((weak)) bool nSessionManager::cNetSessionManager::isEnableReady(bo
 }
 
 void nSessionManager::cNetSessionManager::setReadyAction(bool withPawn) {
+    // Approximate from the ELF
     ::sFlag::getInstance()->setFlag(4u, 14u, true, true, false);
     if (::sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
         if (::sPlayerManager::getInstance()->getMyPlayer()->isCanSetEmotion()) {
@@ -770,6 +787,7 @@ void nSessionManager::cNetSessionManager::setReadyAction(bool withPawn) {
 }
 
 bool nSessionManager::cNetSessionManager::isSetReadyAction() {
+    // Approximate from the ELF
     if ((::sPlayerManager::getInstance()->getMyPlayer() != nullptr) && (::nHumanActUtility::getActionNo(*::sPlayerManager::getInstance()->getMyPlayer()) == 373)) {
         return true;
     }
@@ -777,6 +795,7 @@ bool nSessionManager::cNetSessionManager::isSetReadyAction() {
 }
 
 void nSessionManager::cNetSessionManager::endReadyAction() {
+    // Approximate from the ELF
     ::sFlag::getInstance()->setFlag(4u, 14u, false, true, false);
     uPlayer* t0 = ::sPlayerManager::getInstance()->getMyPlayer();
     if (t0 != nullptr) {
@@ -804,6 +823,7 @@ void nSessionManager::cNetSessionManager::endReadyAction() {
 }
 
 void nSessionManager::cNetSessionManager::clearPartyReqInfo(s32 index) {
+    // Approximate from the ELF
     mPartyReqInfo[index].m_LeaderBaseInfo.m_unCharacterID = 0;
     if (mPartyReqInfo[index].m_MemberList.mLength != 0) {
         u32 v0_0 = mPartyReqInfo[index].m_MemberList.mLength;
@@ -843,6 +863,7 @@ __attribute__((weak)) s32 nSessionManager::cNetSessionManager::getPartySpaceNum(
 }
 
 bool nSessionManager::cNetSessionManager::isNowPartyReq() {
+    // Approximate from the ELF
     s32 v0_1 = getPartyMemberMaxNum();
     bool b2_0;
     if (v0_1 <= 0) {
@@ -868,6 +889,7 @@ bool nSessionManager::cNetSessionManager::isNowPartyReq() {
 }
 
 CPartyMember* nSessionManager::cNetSessionManager::getInvitedLeaderInfo() {
+    // Approximate from the ELF
     cNetGameServer* v0_4 = static_cast<sNetworkExt*>(::sNetwork::mpInstance)->getGameServer();
     u32 v0_1 = v0_4->mInvitePartyListInfo.m_MemberList.size();
     MtObject* v2_0;

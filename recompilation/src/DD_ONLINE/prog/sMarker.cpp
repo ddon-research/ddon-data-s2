@@ -52,6 +52,7 @@ __attribute__((weak)) const nMarker::cMarkerInfo* sMarker::getMarkerInfoStage(co
 }
 
 const nMarker::cMarkerInfo* sMarker::getMarkerInfoFieldArea(const nQuest::cQuestMarker* pMarker) {
+    // Approximate from the ELF
     if (pMarker != nullptr) {
         if (mpFieldAreaList != nullptr) {
             s32 t0 = mFieldAreaId;
@@ -100,6 +101,7 @@ s32 sMarker::getLoadFieldAreaId() const {
 }
 
 u32 sMarker::getDispFieldAreaNumFromStageNo(u32 stageNo) const {
+    // Approximate from the ELF
     if (mpFieldAreaList != nullptr) {
         u32 fieldId = mpFieldAreaList->getFieldAreaIdFromBelongStage(static_cast<s32>(stageNo));
         if (mpFieldAreaList != nullptr) {
@@ -159,6 +161,7 @@ s32 sMarker::getStageNoFromFieldAreaId(u32 idx, u32 stageNo) const {
 }
 
 s32 sMarker::getStageNoFromDispFieldAreaIdx(u32 dispStageNo, u32 idx) const {
+    // Approximate from the ELF
     if (mpFieldAreaList != nullptr) {
         const u32 fieldId = mpFieldAreaList->getFieldAreaIdFromBelongStage(static_cast<s32>(dispStageNo));
         if (mpFieldAreaList != nullptr) {
@@ -244,6 +247,7 @@ void sMarker::initGame() {
 }
 
 void sMarker::finalGame() {
+    // Approximate from the ELF
     if (mDungeonAdjoinMarkerInfoList.mLength != 0) {
         u32 v0_0 = mDungeonAdjoinMarkerInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -437,6 +441,7 @@ bool sMarker::hasChangedFieldAreaResource() const {
 }
 
 bool sMarker::isLoadFieldAreaResource(s32 stageNo) const {
+    // Approximate from the ELF
     const rFieldAreaList::cFieldAreaInfo* pFieldAreaInfo = mpFieldAreaList->getFieldAreaInfoFromStageNo(stageNo);
     if (pFieldAreaInfo != nullptr) {
         return mFieldAreaId == static_cast<int>(pFieldAreaInfo->mFieldAreaId);

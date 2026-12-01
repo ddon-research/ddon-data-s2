@@ -33,6 +33,7 @@ MtDTI& cShlParamJob10CS07::getShlDTI() const {
 }
 
 cShlParamJob10CS07::~cShlParamJob10CS07() {
+    // Approximate from the ELF
 }
 
 void cShlParamJob10CS07::createProperty(MtPropertyList& s) {
@@ -50,6 +51,7 @@ void cShlParamJob10CS07::createPropertyEffect(MtPropertyList& s) {
 }
 
 void cShlParamJob10CS07::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     const cShlParamJob10CS07* pParam = static_cast<const cShlParamJob10CS07*>(pParamBase);
     mCheckShl = pParam->mCheckShl;
@@ -74,6 +76,7 @@ inline cShlParamJob10CS07::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cShlParamJob10CS07::MyDTI cShlParamJob10CS07::DTI("cShlParamJob10CS07", &::cShlParamBase::DTI, 416ul, 0u, 0u);
 
 MtObject* cShlParamJob10CS07::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamJob10CS07;
 }
 

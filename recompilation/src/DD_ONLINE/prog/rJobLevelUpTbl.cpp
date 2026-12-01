@@ -68,11 +68,13 @@ template cIncreaseParam2* rTbl2<cIncreaseParam2>::getData(unsigned int);
 
 template bool rTbl2<cIncreaseParam2>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cIncreaseParam2>::loadCore(MtDataReader&);
 
 template const cIncreaseParam2* rTbl2<cIncreaseParam2>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cIncreaseParam2>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cIncreaseParam2>::~rTbl2();
 

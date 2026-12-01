@@ -49,6 +49,7 @@ __attribute__((weak)) void sOccluder::applyWorldOffset(const MtVector3& offset, 
 }
 
 bool sOccluder::add(cUnit* punit) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -99,6 +100,7 @@ __attribute__((weak)) void sOccluder::del(cUnit* punit) {
 }
 
 void sOccluder::reset() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

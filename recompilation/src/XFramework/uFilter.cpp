@@ -343,6 +343,7 @@ __attribute__((weak)) void uDOFFilter::move() {
 }
 
 void uDOFFilter::sync() {
+    // Approximate from the ELF
     if (!(sRender::mpInstance)->mSRGBEnable) {
         if (mbGSDOF) {
             if (mpDiaphragm == nullptr) {
@@ -675,6 +676,7 @@ __attribute__((weak)) void uGodRaysFilter::drawGodRaysOrthonormalCoordinateFast(
 }
 
 void uGodRaysFilter::setMode(u32 mode) {
+    // Approximate from the ELF
     if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) & 15u) != mode) {
         mUpdate = true;
     }
@@ -682,10 +684,12 @@ void uGodRaysFilter::setMode(u32 mode) {
 }
 
 u32 uGodRaysFilter::getMode() {
+    // Approximate from the ELF
     return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) & 15u;
 }
 
 void uGodRaysFilter::setLevel(u32 quality) {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 4) & 15u) != quality) {
         mUpdate = true;
     }
@@ -693,10 +697,12 @@ void uGodRaysFilter::setLevel(u32 quality) {
 }
 
 u32 uGodRaysFilter::getLevel() {
+    // Approximate from the ELF
     return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 4) & 15u;
 }
 
 bool uGodRaysFilter::isShadow() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 8) >> 3);
 }
 
@@ -708,6 +714,7 @@ __attribute__((weak)) void uGodRaysFilter::setShadow(bool b) {
 }
 
 bool uGodRaysFilter::isUsePoint() {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 1);
 }
 
@@ -717,6 +724,7 @@ __attribute__((weak)) void uGodRaysFilter::setUsePoint(bool b) {
 }
 
 bool uGodRaysFilter::isUseLDR() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 2) >> 1);
 }
 
@@ -726,6 +734,7 @@ __attribute__((weak)) void uGodRaysFilter::setUseLDR(bool b) {
 }
 
 bool uGodRaysFilter::isCutoff() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 4) >> 2);
 }
 
@@ -735,6 +744,7 @@ __attribute__((weak)) void uGodRaysFilter::setCutoff(bool b) {
 }
 
 u32 uGodRaysFilter::getIterativeNum() {
+    // Approximate from the ELF
     return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 8) & 255u;
 }
 
@@ -744,6 +754,7 @@ __attribute__((weak)) void uGodRaysFilter::setIterativeNum(u32 IterativeNum) {
 }
 
 bool uGodRaysFilter::isGray() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 16) >> 4);
 }
 
@@ -753,6 +764,7 @@ __attribute__((weak)) void uGodRaysFilter::setGray(bool b) {
 }
 
 bool uGodRaysFilter::isOcclusionAlphaEnable() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 147)) & 16) >> 4);
 }
 
@@ -762,6 +774,7 @@ __attribute__((weak)) void uGodRaysFilter::setOcclusionAlphaEnable(bool b) {
 }
 
 bool uGodRaysFilter::isOcclusionBlurWidthEnable() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 147)) & 32) >> 5);
 }
 
@@ -780,6 +793,7 @@ __attribute__((weak)) MtObject* uGodRaysFilter::MyDTI::newInstance() const {
 }
 
 void uGodRaysFilter::GodRaysParam::init() {
+    // Approximate from the ELF
     mColor.x = MtVector4::One.x;
     mColor.y = MtVector4::One.y;
     mColor.z = MtVector4::One.z;
@@ -829,8 +843,23 @@ void uGodRaysFilter::GodRaysParam::init() {
 }
 
 __attribute__((weak)) void uGodRaysFilter::GodRaysParam::update(const uGodRaysFilter::GodRaysParam& Param) {
-    DDON_STUB("uGodRaysFilter::GodRaysParam::update")
-    /* stub */
+    nDraw::Texture* pBlur[5];
+    for (s32 ctr = 0; ctr < 5; ++ctr) {
+        pBlur[ctr] = mpBlur[ctr];
+    }
+    nDraw::Texture* pFinal = mpFinal;
+    nDraw::Texture* pTempTexture = mpTempTexture;
+    nDraw::Texture* pOcclusionFactor = mpOcclusionFactor;
+    
+    // workaround
+    memcpy(this, &Param, sizeof(uGodRaysFilter::GodRaysParam));
+    
+    for (s32 ctr = 0; ctr < 5; ++ctr) {
+        mpBlur[ctr] = pBlur[ctr];
+    }
+    mpFinal = pFinal;
+    mpTempTexture = pTempTexture;
+    mpOcclusionFactor = pOcclusionFactor;
 }
 
 __attribute__((weak)) void uGodRaysFilter::GodRaysParam::createTextures(uFilter* pOwner) {
@@ -1034,10 +1063,12 @@ __attribute__((weak)) void uRadialBlurFilter::setMode(u32 m) {
 }
 
 u32 uRadialBlurFilter::getMode() {
+    // Approximate from the ELF
     return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 160);
 }
 
 u32 uRadialBlurFilter::getSamples() {
+    // Approximate from the ELF
     return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 160)) >> 8) & 255u;
 }
 
@@ -1052,6 +1083,7 @@ __attribute__((weak)) void uRadialBlurFilter::setBlendStateType(u32 t) {
 }
 
 u32 uRadialBlurFilter::getBlendStateType() {
+    // Approximate from the ELF
     return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 162);
 }
 
@@ -1077,6 +1109,7 @@ __attribute__((weak)) const MtFloat2 uRadialBlurFilter::getMaskRB() {
 static auto ddon_emit_0x01b5ea60 __attribute__((used)) = &uRadialBlurFilter::setMaskRB;
 
 bool uRadialBlurFilter::isOcclusionBlurWidthEnable() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 255)) & 2) >> 1);
 }
 
@@ -1086,6 +1119,7 @@ __attribute__((weak)) void uRadialBlurFilter::setOcclusionBlurWidthEnable(bool b
 }
 
 bool uRadialBlurFilter::isOcclusionAlphaEnable() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 255)) & 4) >> 2);
 }
 

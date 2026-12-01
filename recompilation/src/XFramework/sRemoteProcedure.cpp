@@ -125,6 +125,7 @@ __attribute__((weak)) cRemoteProcedure* sRemoteProcedure::getElement(u32 index) 
 }
 
 u32 sRemoteProcedure::getElementNum() {
+    // Approximate from the ELF
     return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 48);
 }
 

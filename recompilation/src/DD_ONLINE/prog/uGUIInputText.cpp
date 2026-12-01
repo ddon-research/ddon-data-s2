@@ -47,6 +47,7 @@ bool uGUIInputText::loadResource() {
 }
 
 void uGUIInputText::setup() {
+    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -277,6 +278,7 @@ __attribute__((weak)) const MtRectF& uGUIInputText::applyInputTextContext(const 
 }
 
 bool uGUIInputText::isTextVisible() const {
+    // Approximate from the ELF
     if (!mIsVisible) {
         if (mpINST_Null_all != nullptr) {
             return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpINST_Null_all) + 88)) & 1);

@@ -123,6 +123,7 @@ cAttackParam::cAttackParam() {
 }
 
 void cAttackParam::copy(const cAttackParam& src) {
+    // Approximate from the ELF
     mIndex = src.mIndex;
     mPhysAttack2 = src.mPhysAttack2;
     mPhysAttackRate = src.mPhysAttackRate;
@@ -237,6 +238,7 @@ void* rAttackParam::operator new(size_t sz, u32 align) {
 }
 
 rAttackParam::~rAttackParam() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) bool rAttackParam::loadData(MtDataReader& in, cAttackParam* pData) {
@@ -376,6 +378,7 @@ inline rAttackParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 rAttackParam::MyDTI rAttackParam::DTI("rAttackParam", &::rTbl2Base::DTI, 160ul, 0u, 0u);
 
 MtObject* rAttackParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rAttackParam;
 }
 
@@ -389,5 +392,6 @@ template const cAttackParam* rTbl2<cAttackParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cAttackParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cAttackParam>::~rTbl2();
 

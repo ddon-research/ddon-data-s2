@@ -535,6 +535,7 @@ u8 isbox[256] = {
 };
 
 MtCipher::MtCipher() {
+    // Approximate from the ELF
     mTransKey_Guard[8] = 32;
     mTransKey_Guard[9] = 99;
     mTransKey_Guard[10] = 97;

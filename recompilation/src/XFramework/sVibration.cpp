@@ -77,10 +77,12 @@ __attribute__((weak)) void sVibration::setVibration(rVibration* pVibration) {
 }
 
 u32 sVibration::getPadVibrationNum() const {
+    // Approximate from the ELF
     return static_cast<unsigned int>(((((((static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 158)) & 1) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 350)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 542)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 734)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 926)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 1118)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 1310)) & 1)) + static_cast<unsigned long>((*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 1502)) & 1));
 }
 
 u32 sVibration::getCameraVibrationNum() const {
+    // Approximate from the ELF
     return (((((((((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 156)) >> 17) & 1u) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 348)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 540)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 732)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 924)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 1116)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 1308)) >> 17) & 1u)) + (((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 1500)) >> 17) & 1u);
 }
 
@@ -113,6 +115,7 @@ __attribute__((weak)) void sVibration::finishVibAll(f32 Time) {
 }
 
 void sVibration::stopVib(s32 Id) {
+    // Approximate from the ELF
     if (Id > -1) {
         for (unsigned int i0_0 = 0; i0_0 <= 7u; i0_0 = i0_0 + 1u) {
             if ((mVibControl[i0_0].mEnableFlag & 255u) != 0) {
@@ -130,6 +133,7 @@ void sVibration::stopVib(s32 Id) {
 }
 
 void sVibration::stopVibAll() {
+    // Approximate from the ELF
     for (unsigned int i0_3 = 0;;) {
         if ((mVibControl[i0_3].mEnableFlag & 255u) != 0) {
             if (mVibControl[i0_3].mpVibration != nullptr) {

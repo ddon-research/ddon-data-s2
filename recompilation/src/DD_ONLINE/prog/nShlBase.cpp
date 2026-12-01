@@ -15,6 +15,7 @@ nShlBase::cShlFuwaMove::~cShlFuwaMove() {
 }
 
 void nShlBase::cShlFuwaMove::update(f32 deltaTime) {
+    // Approximate from the ELF
     f32 t0 = mInitPeriod.x;
     f32 t1 = mInitScale.x;
     f32 t2 = mInitRandom.x;
@@ -195,6 +196,7 @@ inline nShlBase::cShlStickContextInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 nShlBase::cShlStickContextInfo::MyDTI nShlBase::cShlStickContextInfo::DTI("nShlBase::cShlStickContextInfo", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* nShlBase::cShlStickContextInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nShlBase::cShlStickContextInfo;
 }
 

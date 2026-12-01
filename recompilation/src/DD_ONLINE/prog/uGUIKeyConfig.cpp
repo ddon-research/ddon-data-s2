@@ -128,6 +128,7 @@ const MtDTI& uGUIKeyConfig::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIKeyConfig::~uGUIKeyConfig() {
+    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->mSpecialUIF = static_cast<sGUIExt*>(sGUI::getInstance())->mSpecialUIF & 0xFFFFFFF7u;
 }
 
@@ -508,8 +509,7 @@ inline uGUIKeyConfig::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uGUIKeyConfig::MyDTI uGUIKeyConfig::DTI("uGUIKeyConfig", &::uGUIBaseExtWindow::DTI, 13312ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIKeyConfig::MyDTI::newInstance() const {
-    DDON_STUB("uGUIKeyConfig::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIKeyConfig;
 }
 
 __attribute__((weak)) void uGUIKeyConfig::cButtons::setup(uGUIKeyConfig& owner) {
@@ -522,6 +522,7 @@ const MtDTI& uGUIKeyConfig::cCategoryItem::getDTI() const {
 }
 
 void uGUIKeyConfig::cCategoryItem::setup(uGUIKeyConfig& owner, cGUIInstNull* inst_null_list) {
+    // Approximate from the ELF
     if (inst_null_list == nullptr) {
         return;
     }
@@ -600,6 +601,7 @@ __attribute__((weak)) MtObject* uGUIKeyConfig::cCategoryInfo::MyDTI::newInstance
 }
 
 uGUIKeyConfig::cCategoryList::~cCategoryList() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIKeyConfig::cCategoryList::setup(uGUIKeyConfig& owner, uGUIKeyConfig::CategoryItems& items) {
@@ -608,8 +610,41 @@ __attribute__((weak)) void uGUIKeyConfig::cCategoryList::setup(uGUIKeyConfig& ow
 }
 
 __attribute__((weak)) void uGUIKeyConfig::cCategoryList::setName(u32 itemIndex, MT_CTSTR name) {
-    DDON_STUB("uGUIKeyConfig::cCategoryList::setName")
-    /* stub */
+    cCategoryInfo* const info = static_cast<cCategoryInfo*>(mScrollList.mInfoArray.at(itemIndex));
+    if (info == nullptr) {
+        return;
+    }
+    
+    // workaround
+    char* const t3 = const_cast<char*>(info->getName());
+    const size_t t4 = 0x28;
+    if (name != nullptr) {
+        if (name != t3) {
+            s32 t1 = static_cast<s32>(strlen(name));
+            t1 = t1 <= static_cast<s32>(sizeof(nGUIKeyConfig::CategoryName::mStr) - 1)
+                ? t1 : static_cast<s32>(sizeof(nGUIKeyConfig::CategoryName::mStr) - 1);
+            *reinterpret_cast<u32*>(reinterpret_cast<char*>(info) + t4) = t1;
+            if (t1 != 0) {
+                memcpy(t3, name, static_cast<u32>(t1));
+                reinterpret_cast<char*>(reinterpret_cast<size_t>(info) + static_cast<u32>(t1))[t4 + sizeof(u32)] = 0;
+            } else {
+                t3[0] = 0;
+            }
+        }
+    } else {
+        t3[0] = 0;
+        *reinterpret_cast<u32*>(reinterpret_cast<char*>(info) + t4) = 0;
+    }
+    
+    cCategoryItem* const item = static_cast<cCategoryItem*>(info->mpItem);
+    if (item != nullptr) {
+        // workaround
+        const size_t t5 = 0x60;
+        cGUIObjMessage* const t2 = *reinterpret_cast<cGUIObjMessage* const*>(reinterpret_cast<const char*>(item) + t5);
+        if (t2 != nullptr && name != nullptr && name[0] != 0) {
+            t2->setMessage(name, static_cast<u32>(strlen(name)));
+        }
+    }
 }
 
 void uGUIKeyConfig::cCategoryList::applyFocusToScrollList(bool isFocus) {
@@ -627,6 +662,7 @@ void uGUIKeyConfig::cCategoryList::applyFocusToScrollList(bool isFocus) {
 }
 
 uGUIKeyConfig::cList::~cList() {
+    // Approximate from the ELF
 }
 
 void uGUIKeyConfig::cList::reset(s32 currentPos) {
@@ -652,6 +688,7 @@ const MtDTI& uGUIKeyConfig::cKeySettingItem::getDTI() const {
 }
 
 void uGUIKeyConfig::cKeySettingItem::setup(uGUIKeyConfig& owner, cGUIInstNull* inst_null) {
+    // Approximate from the ELF
     if (inst_null == nullptr) {
         return;
     }
@@ -899,11 +936,25 @@ inline uGUIKeyConfig::cKeyInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 uGUIKeyConfig::cKeyInfo::MyDTI uGUIKeyConfig::cKeyInfo::DTI("uGUIKeyConfig::cKeyInfo", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIKeyConfig::cKeyInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIKeyConfig::cKeyInfo::MyDTI::newInstance")
-    return nullptr;
+    uGUIKeyConfig::cKeyInfo* t1 = static_cast<uGUIKeyConfig::cKeyInfo*>(
+        MtMemoryAllocator::getAllocator(uGUIKeyConfig::cKeyInfo::DTI)->memAlloc(
+            sizeof(uGUIKeyConfig::cKeyInfo), 16u, uGUIKeyConfig::cKeyInfo::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUIKeyConfig::cKeyInfo(*t1);
+    return t1;
 }
 
 uGUIKeyConfig::cKeyList::~cKeyList() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIKeyConfig::cKeyList::reset(s32 currentPos) {
@@ -921,6 +972,7 @@ const MtDTI& uGUIKeyConfig::cKeySettingInfo::getDTI() const {
 }
 
 uGUIKeyConfig::cKeySettingInfo::~cKeySettingInfo() {
+    // Approximate from the ELF
 }
 
 void uGUIKeyConfig::cKeySettingInfo::addMouseTouchList(cControl* control, s32 pos) {

@@ -177,6 +177,7 @@ f32 via::module::http_patch::HttpPatchManager::getDLSpeedMbps(f32 spdLimit) {
 }
 
 void via::module::http_patch::HttpPatchManager::getDLRetryParams(HTTPDL_RETRY_PARAMS* buff) {
+    // Approximate from the ELF
     if (mResultPtr != nullptr) {
         mResultPtr->getDLRetryParams(buff);
     } else {

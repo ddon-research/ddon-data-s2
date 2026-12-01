@@ -95,6 +95,7 @@ inline cWeatherFogInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cWeatherFogInfo::MyDTI cWeatherFogInfo::DTI("cWeatherFogInfo", &::cWeatherObjectRes::DTI, 48ul, 0u, 0u);
 
 MtObject* cWeatherFogInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cWeatherFogInfo;
 }
 
@@ -122,6 +123,7 @@ const MtDTI& cWeatherParam::getDTI() const {
 }
 
 cWeatherParam::cWeatherParam() {
+    // Approximate from the ELF
     mSunColor.x = 21.6f;
     mSunColor.y = 23.49f;
     mSunColor.z = 27.0f;
@@ -143,6 +145,7 @@ cWeatherParam::cWeatherParam() {
 }
 
 void cWeatherParam::lerp(cWeatherParam* pDst, const cWeatherParam& a, const cWeatherParam& b, f32 rate) {
+    // Approximate from the ELF
     if (0.0f >= rate) {
         pDst->mSunColor.x = a.mSunColor.x;
         pDst->mSunColor.y = a.mSunColor.y;
@@ -223,6 +226,7 @@ inline cWeatherParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cWeatherParam::MyDTI cWeatherParam::DTI("cWeatherParam", &::cWeatherObjectRes::DTI, 96ul, 0u, 0u);
 
 MtObject* cWeatherParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cWeatherParam;
 }
 
@@ -290,6 +294,7 @@ const MtDTI& rWeatherInfoTbl::getDTI() const {
 }
 
 bool rWeatherInfoTbl::loadData(MtDataReader& in, cWeatherInfo* pData) {
+    // Approximate from the ELF
     pData->mID = in.readU16();
     pData->mToFrame = in.readF32();
     pData->mWaterLRate = in.readF32();
@@ -575,12 +580,14 @@ template bool rTbl2<cWeatherParamEfcInfo>::load(MtStream&);
 
 template bool rTbl2<cWeatherParamInfo>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cWeatherFogInfo>::loadCore(MtDataReader&);
 
 template bool rTbl2<cWeatherInfo>::loadCore(MtDataReader&);
 
 template bool rTbl2<cWeatherParamEfcInfo>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cWeatherParamInfo>::loadCore(MtDataReader&);
 
 template const cWeatherFogInfo* rTbl2<cWeatherFogInfo>::getData(unsigned int) const;
@@ -599,11 +606,15 @@ template unsigned int rTbl2<cWeatherParamEfcInfo>::getDataNum() const;
 
 template unsigned int rTbl2<cWeatherParamInfo>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cWeatherFogInfo>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cWeatherInfo>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cWeatherParamEfcInfo>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cWeatherParamInfo>::~rTbl2();
 

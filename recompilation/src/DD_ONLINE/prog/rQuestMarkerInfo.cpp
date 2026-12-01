@@ -26,6 +26,7 @@ MT_CTSTR rQuestMarkerInfo::getExt() const {
 }
 
 rQuestMarkerInfo::~rQuestMarkerInfo() {
+    // Approximate from the ELF
     if (mInfoList.mLength != 0) {
         u32 v0_0 = mInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -88,6 +89,7 @@ inline rQuestMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 rQuestMarkerInfo::MyDTI rQuestMarkerInfo::DTI("rQuestMarkerInfo", &::cResource::DTI, 152ul, 0u, 0u);
 
 MtObject* rQuestMarkerInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rQuestMarkerInfo;
 }
 
@@ -111,6 +113,7 @@ void rQuestMarkerInfo::cInfo::load(MtDataReader& r) {
 }
 
 void rQuestMarkerInfo::cInfo::save(MtDataWriter& w) {
+    // Approximate from the ELF
     MtFloat3 frame56;
     frame56.x = mPos.x;
     frame56.y = mPos.y;
@@ -125,6 +128,7 @@ inline rQuestMarkerInfo::cInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 rQuestMarkerInfo::cInfo::MyDTI rQuestMarkerInfo::cInfo::DTI("rQuestMarkerInfo::cInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* rQuestMarkerInfo::cInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rQuestMarkerInfo::cInfo;
 }
 

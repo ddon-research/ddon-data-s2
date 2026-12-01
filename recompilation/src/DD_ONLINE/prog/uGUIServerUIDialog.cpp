@@ -71,6 +71,7 @@ void uGUIServerUIDialog::updateInit() {
 }
 
 void uGUIServerUIDialog::updateWait() {
+    // Approximate from the ELF
     if (mpDialog != nullptr) {
         if (mpDialog->isStop()) {
             s32 t0 = mpDialog->getChoicePos(-1);

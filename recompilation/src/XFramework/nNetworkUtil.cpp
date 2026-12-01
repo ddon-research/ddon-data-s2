@@ -174,6 +174,7 @@ nNetwork::SearchResultPtr* nNetwork::SearchResultListPtr::getSearchResultPtr(u32
 }
 
 void nNetwork::SearchResultListPtr::setSearchResultPtr(nNetwork::SearchResultPtr* pptr, u32 index) {
+    // Approximate from the ELF
     mResult[index].mpSearchResult = pptr->mpSearchResult;
     mResult[index].mInfo.mpSessionInfo = pptr->mInfo.mpSessionInfo;
     mResult[index].mInfo.mList.mpSearchKeyList = pptr->mInfo.mList.mpSearchKeyList;

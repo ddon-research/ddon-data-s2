@@ -274,6 +274,7 @@ __attribute__((weak)) bool sPlayerManager::isOnsenTimeMyPlayer(nHuman::ONSEN_TYP
 }
 
 void sPlayerManager::resetOnsenFlag() {
+    // Approximate from the ELF
     mIsOnsenTime[1][2] = 0;
     mIsOnsenTime[1][3] = 0;
     mIsOnsenTime[1][0] = 0;
@@ -305,6 +306,7 @@ __attribute__((weak)) void sPlayerManager::updatePawnFarLost() {
 }
 
 void sPlayerManager::updatePawnLobbyHeal() {
+    // Approximate from the ELF
     unsigned int i0_3;
     if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
         i0_3 = 0;
@@ -337,6 +339,7 @@ void sPlayerManager::updatePawnLobbyHeal() {
 }
 
 bool sPlayerManager::isPawnFarLost(const cContextInstHm* pInst) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         if (cContextInterface::isPawnOwner(pInst)) {
             sContextManager* t1 = sContextManager::getInstance();
@@ -370,6 +373,7 @@ __attribute__((weak)) void sPlayerManager::callbackPawnChangeArea(bool isLobby) 
 }
 
 u32 sPlayerManager::checkPawnChangeAreaState(const cContextInstHm* pInst, bool isLobby) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         if (cContextInterface::isPawnOwner(pInst)) {
             sContextManager* t1 = sContextManager::getInstance();
@@ -426,6 +430,7 @@ __attribute__((weak)) void sPlayerManager::applyPrologueStatus() {
 }
 
 void sPlayerManager::recoveryPrologueStatus() {
+    // Approximate from the ELF
     cContextInstHm* pInstHm = sContextManager::getInstance()->getContextMyPlayer();
     if (pInstHm == nullptr) {
         return;
@@ -531,6 +536,7 @@ bool sPlayerManager::isEnableNewBattleFlow() const {
 }
 
 const cOcdStatusParamRes* sPlayerManager::getOcdStatusParamRes(u32 OcdUID) const {
+    // Approximate from the ELF
     cOcdStatusParamRes* v2_0;
     if (mprHumanStatusParam == nullptr) {
         v2_0 = nullptr;
@@ -559,6 +565,7 @@ const cOcdStatusParamRes* sPlayerManager::getOcdStatusParamRes(u32 OcdUID) const
 }
 
 bool sPlayerManager::isItemSeal(const uHuman* pHuman) const {
+    // Approximate from the ELF
     if (pHuman != nullptr) {
         return pHuman->isAbnormalConditionActive(4127u);
     } else {
@@ -567,6 +574,7 @@ bool sPlayerManager::isItemSeal(const uHuman* pHuman) const {
 }
 
 bool sPlayerManager::isItemSealMyPlayer() const {
+    // Approximate from the ELF
     if (getMyPlayer() != nullptr) {
         return getMyPlayer()->isAbnormalConditionActive(4127u);
     } else {
@@ -580,6 +588,7 @@ __attribute__((weak)) void sPlayerManager::callbackDeadEnemy() {
 }
 
 void sPlayerManager::registCSLoadWait(const u32 char_id) {
+    // Approximate from the ELF
     if (sContextManager::getInstance()->getContextPartyPlayer(char_id, 0u) != nullptr) {
         unsigned int i0_3 = 0;
         for (unsigned int* p0_10 = &mLoadWaitCharId[0]; i0_3 <= 7u; i0_3 += 1u, p0_10 += 1) {

@@ -602,6 +602,14 @@ inline uGUIRimStone::cGUIPageListLostPawn::cGUIPageListLostPawn() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIRimStone::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIRimStone::DTI);
+}
+
+inline void* uGUIRimStone::operator new(size_t sz, u32 align) {
+    return uGUIRimStone::getAllocator()->memAlloc(sz, align, uGUIRimStone::DTI.getID());
+}
+
 inline void uGUIRimStone::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIRimStone::DTI)->memFree(p_addr);
 }

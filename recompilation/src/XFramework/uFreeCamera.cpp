@@ -26,6 +26,7 @@ void* uFreeCamera::operator new(size_t sz, u32 align) {
 }
 
 uFreeCamera::uFreeCamera() {
+    // Approximate from the ELF
     mpParent = nullptr;
     mParentNo = -1;
     mpTarget = nullptr;
@@ -96,6 +97,7 @@ inline uFreeCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 uFreeCamera::MyDTI uFreeCamera::DTI("uFreeCamera", &::uCamera::DTI, 240ul, 0u, 0u);
 
 MtObject* uFreeCamera::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uFreeCamera;
 }
 

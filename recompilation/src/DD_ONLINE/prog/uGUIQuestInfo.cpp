@@ -45,6 +45,7 @@ void* uGUIQuestInfo::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIQuestInfo::~uGUIQuestInfo() {
+    // Approximate from the ELF
     if (mpGMDRes != nullptr) {
         mpGMDRes->release();
         mpGMDRes = nullptr;
@@ -135,6 +136,7 @@ void uGUIQuestInfo::clearDetail() {
 }
 
 void uGUIQuestInfo::adjustScale() {
+    // Approximate from the ELF
     float t0 = 1.0f;
     const f32 fScaleRate = getScaleForDefaultResolution(t0);
     cGUIInstNull* t1 = mpInstNullBase;
@@ -245,6 +247,7 @@ __attribute__((weak)) void uGUIQuestInfo::moveInput() {
 }
 
 void uGUIQuestInfo::moveEvent() {
+    // Approximate from the ELF
     if (getInputEvent() != 68) {
         if (getInputEvent() == 67) {
             if (mFlowId == 2) {
@@ -333,6 +336,7 @@ __attribute__((weak)) void uGUIQuestInfo::adjustCursor() {
 }
 
 __attribute__((weak)) void uGUIQuestInfo::clearFocus() {
+    // Approximate from the ELF
     mDetail.mReward.mReward[0].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
     mDetail.mReward.mReward[1].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
     mDetail.mReward.mReward[2].mIcon.uGUIBase::cReferenceUIIconItem::setFocus(false);
@@ -360,6 +364,7 @@ __attribute__((weak)) void uGUIQuestInfo::updateItemDetail() {
 }
 
 __attribute__((weak)) void uGUIQuestInfo::eventDecide() {
+    // Approximate from the ELF
     if (mFlowId != 2) {
         return;
     }

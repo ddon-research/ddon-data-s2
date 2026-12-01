@@ -17,6 +17,7 @@ const MtDTI& cShlNotifyInfo::getDTI() const {
 }
 
 cShlNotifyInfo::cShlNotifyInfo() {
+    // Approximate from the ELF
     mpDfdGeom = nullptr;
     mpAtkGeom = nullptr;
     mpDfdModel = nullptr;
@@ -38,6 +39,7 @@ inline cShlNotifyInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cShlNotifyInfo::MyDTI cShlNotifyInfo::DTI("cShlNotifyInfo", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cShlNotifyInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlNotifyInfo;
 }
 

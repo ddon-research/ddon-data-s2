@@ -20,6 +20,7 @@ const MtDTI& cQuestTaskParam::getDTI() const {
 }
 
 nQuest::QUEST_TYPE cQuestTaskParam::getQuestType() const {
+    // Approximate from the ELF
     return static_cast<nQuest::QUEST_TYPE>(mQuestType);
 }
 
@@ -49,6 +50,7 @@ __attribute__((weak)) cQuestTaskParam& cQuestTaskParam::setSetQuestDetail(const 
 }
 
 cQuestTaskParam& cQuestTaskParam::setLightQuestDetail(const CLightQuestDetail& detail) {
+    // Approximate from the ELF
     mAreaId = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(&detail) + 8);
     mAreaPoint = detail.m_unBaseAreaPoint;
     mClearNum = *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(&detail) + 24);
@@ -110,6 +112,7 @@ cQuestTaskParam& cQuestTaskParam::setAreaId(u32 areaId) {
 }
 
 void cQuestTaskParam::resetParam() {
+    // Approximate from the ELF
     if (mKeyItemPoint.mLength != 0) {
         u32 v0_0 = mKeyItemPoint.mLength;
         unsigned int i0_3 = 0;
@@ -193,6 +196,7 @@ __attribute__((weak)) void cQuestTaskParam::setKeyItemPoint(u32 idx, u32 pt) {
 }
 
 u32 cQuestTaskParam::getKeyItemPoint(u32 idx) const {
+    // Approximate from the ELF
     if (mKeyItemPoint.mLength != 0) {
         u32 i = 0;
         do {
@@ -211,6 +215,7 @@ __attribute__((weak)) void cQuestTaskParam::setRandom(u32 idx, s32 value) {
 }
 
 bool cQuestTaskParam::hasRandom(u32 idx) const {
+    // Approximate from the ELF
     if (mRandomValue.mLength != 0) {
         u32 i = 0;
         do {
@@ -224,6 +229,7 @@ bool cQuestTaskParam::hasRandom(u32 idx) const {
 }
 
 s32 cQuestTaskParam::getRandom(u32 idx) const {
+    // Approximate from the ELF
     if (mRandomValue.mLength != 0) {
         u32 i = 0;
         do {
@@ -237,6 +243,7 @@ s32 cQuestTaskParam::getRandom(u32 idx) const {
 }
 
 void cQuestTaskParam::resetRandom(u32 idx) {
+    // Approximate from the ELF
     const u32 randNum = mRandomValue.mLength;
     if (randNum != 0) {
         MtObject* * v0_1 = mRandomValue.getBuffer();
@@ -309,6 +316,7 @@ __attribute__((weak)) void cQuestTaskParam::setTimer(u32 idx, s32 sec) {
 }
 
 s32 cQuestTaskParam::getTimer(u32 idx) const {
+    // Approximate from the ELF
     if (mTimer.mLength != 0) {
         u32 i = 0;
         do {
@@ -322,6 +330,7 @@ s32 cQuestTaskParam::getTimer(u32 idx) const {
 }
 
 void cQuestTaskParam::endTimer(u32 idx) {
+    // Approximate from the ELF
     const u32 timerNum = mTimer.mLength;
     if (timerNum != 0) {
         MtObject* * v0_1 = mTimer.getBuffer();
@@ -339,6 +348,7 @@ void cQuestTaskParam::endTimer(u32 idx) {
 }
 
 void cQuestTaskParam::resetTimer(u32 idx) {
+    // Approximate from the ELF
     const u32 timerNum = mTimer.mLength;
     if (timerNum != 0) {
         MtObject* * v0_1 = mTimer.getBuffer();
@@ -443,6 +453,7 @@ __attribute__((weak)) bool cQuestTaskParam::loadOrderConditionQuest() {
 }
 
 void cQuestTaskParam::resetOrderCondition() {
+    // Approximate from the ELF
     if (mOrderConditions.mLength != 0) {
         u32 v0_0 = mOrderConditions.mLength;
         unsigned int i0_3 = 0;
@@ -476,6 +487,7 @@ __attribute__((weak)) void cQuestTaskParam::addOrderCondition(u32 Type, s32 Para
 }
 
 void cQuestTaskParam::updateOrderConditionMsg() {
+    // Approximate from the ELF
     u32 i = 0;
     if (mOrderConditions.mLength != 0) {
         do {
@@ -498,6 +510,7 @@ __attribute__((weak)) cQuestTaskParam& cQuestTaskParam::offTaskState(cQuestTaskP
 }
 
 bool cQuestTaskParam::checkTaskState(u32 questState) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mTaskStatus) >> static_cast<unsigned long>(questState & 31u)) & 1ul) != 0;
 }
 
@@ -640,8 +653,7 @@ inline cQuestTaskParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cQuestTaskParam::MyDTI cQuestTaskParam::DTI("cQuestTaskParam", &::MtObject::DTI, 496ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cQuestTaskParam::MyDTI::newInstance() const {
-    DDON_STUB("cQuestTaskParam::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cQuestTaskParam;
 }
 
 const MtDTI& cQuestTaskParam::cQuestPoint::getDTI() const {

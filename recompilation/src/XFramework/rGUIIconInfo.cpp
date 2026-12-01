@@ -8,6 +8,7 @@
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "cResource.h"
+#include "nGUI.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -21,6 +22,7 @@ MT_CTSTR rGUIIconInfo::getExt() const {
 }
 
 rGUIIconInfo::~rGUIIconInfo() {
+    // Approximate from the ELF
     MT_CHAR* t0 = mpNameBuffer;
     if (t0 != nullptr) {
         MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(t0));
@@ -133,6 +135,7 @@ __attribute__((weak)) bool rGUIIconInfo::save(MtStream& out) {
 }
 
 void rGUIIconInfo::clear() {
+    // Approximate from the ELF
     MT_CHAR* t0 = mpNameBuffer;
     if (t0 != nullptr) {
         MtMemoryAllocator::getAllocator(rGUIIconInfo::DTI)->memFree(static_cast<void*>(t0));

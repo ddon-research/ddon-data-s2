@@ -74,6 +74,7 @@ void uGUIEntryBoardPopRecruit::kill() {
 }
 
 void uGUIEntryBoardPopRecruit::clearCtrl() {
+    // Approximate from the ELF
     if (mpVCtrl != nullptr) {
         mpVCtrl->setCurrentPos(4, false);
     }

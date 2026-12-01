@@ -75,6 +75,7 @@ void cCamExParamLock::createProperty(MtPropertyList& s) {
 }
 
 cCamExParamLock::~cCamExParamLock() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamLock::createCamImpInstance(uCameraGame* pCamera) const {
@@ -157,8 +158,8 @@ inline cCamImpLock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cCamImpLock::MyDTI cCamImpLock::DTI("cCamImpLock", &::cCamImpBase::DTI, 352ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCamImpLock::MyDTI::newInstance() const {
-    DDON_STUB("cCamImpLock::MyDTI::newInstance")
-    return nullptr;
+MtObject* cCamImpLock::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cCamImpLock;
 }
 

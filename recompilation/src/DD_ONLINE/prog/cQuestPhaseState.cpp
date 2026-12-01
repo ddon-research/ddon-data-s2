@@ -311,6 +311,7 @@ bool cQuestPhaseState::isDivideSuccess(cQuestPhaseState* pState) {
 }
 
 bool cQuestPhaseState::isDivideProcess(cQuestPhaseState* pState) {
+    // Approximate from the ELF
     if (pState != nullptr) {
         u32 t0 = pState->getType();
         if (t0 == 2) {

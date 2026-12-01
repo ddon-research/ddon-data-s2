@@ -25,6 +25,7 @@ const MtDTI& cQuakeParam::getDTI() const {
 }
 
 cQuakeParam::~cQuakeParam() {
+    // Approximate from the ELF
 }
 
 MtUI* cQuakeParam::createUI(MtProperty& prop) {
@@ -88,6 +89,7 @@ inline cQuakeParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cQuakeParam::MyDTI cQuakeParam::DTI("cQuakeParam", &::MtObject::DTI, 128ul, 0u, 0u);
 
 MtObject* cQuakeParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cQuakeParam;
 }
 
@@ -96,6 +98,7 @@ const MtDTI& rCameraQuakeList::getDTI() const {
 }
 
 rCameraQuakeList::~rCameraQuakeList() {
+    // Approximate from the ELF
     if (mQuakeList.mLength != 0) {
         u32 v0_0 = mQuakeList.mLength;
         unsigned int i0_3 = 0;

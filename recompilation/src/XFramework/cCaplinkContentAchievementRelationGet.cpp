@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::ContentAchievementRelationGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mTotal = 0;
     mCount = 0;
@@ -79,6 +80,7 @@ inline nCaplink::ContentAchievementRelationGetReqCtx::MyDTI::MyDTI(MT_CTSTR clas
 nCaplink::ContentAchievementRelationGetReqCtx::MyDTI nCaplink::ContentAchievementRelationGetReqCtx::DTI("ContentAchievementRelationGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
 
 MtObject* nCaplink::ContentAchievementRelationGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentAchievementRelationGetReqCtx;
 }
 
@@ -116,6 +118,7 @@ __attribute__((weak)) void nCaplink::ContentAchievementRelationGetReqCtx::JsonPa
 }
 
 void nCaplink::ContentAchievementRelationGetReqCtx::JsonParser::endObject() {
+    // Approximate from the ELF
     nCaplink::cAchievementRelationInfo* t0 = mpRelationInfo;
     if (t0 == nullptr) {
         return;
@@ -177,6 +180,7 @@ __attribute__((weak)) void nCaplink::ContentAchievementRelationGetReqCtx::JsonPa
 }
 
 void nCaplink::ContentAchievementRelationGetReqCtx::JsonParser::number(s64 value) {
+    // Approximate from the ELF
     switch (mFieldName) {
         case 0:
         {

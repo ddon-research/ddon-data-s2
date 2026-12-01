@@ -67,11 +67,13 @@ template cPrologueHmStatus* rTbl2<cPrologueHmStatus>::getData(unsigned int);
 
 template bool rTbl2<cPrologueHmStatus>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cPrologueHmStatus>::loadCore(MtDataReader&);
 
 template const cPrologueHmStatus* rTbl2<cPrologueHmStatus>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cPrologueHmStatus>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cPrologueHmStatus>::~rTbl2();
 

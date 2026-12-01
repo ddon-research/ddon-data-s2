@@ -60,11 +60,13 @@ template cOcdPriorityParam* rTbl2<cOcdPriorityParam>::getData(unsigned int);
 
 template bool rTbl2<cOcdPriorityParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cOcdPriorityParam>::loadCore(MtDataReader&);
 
 template const cOcdPriorityParam* rTbl2<cOcdPriorityParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cOcdPriorityParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cOcdPriorityParam>::~rTbl2();
 

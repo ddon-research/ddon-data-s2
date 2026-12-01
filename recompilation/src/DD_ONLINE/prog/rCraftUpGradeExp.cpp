@@ -56,11 +56,13 @@ template cCraftUpGradeExpData* rTbl2<cCraftUpGradeExpData>::getData(unsigned int
 
 template bool rTbl2<cCraftUpGradeExpData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCraftUpGradeExpData>::loadCore(MtDataReader&);
 
 template const cCraftUpGradeExpData* rTbl2<cCraftUpGradeExpData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCraftUpGradeExpData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCraftUpGradeExpData>::~rTbl2();
 

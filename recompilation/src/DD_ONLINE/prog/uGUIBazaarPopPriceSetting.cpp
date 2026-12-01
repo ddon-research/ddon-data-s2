@@ -37,6 +37,7 @@ void* uGUIBazaarPopPriceSetting::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIBazaarPopPriceSetting::~uGUIBazaarPopPriceSetting() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -184,6 +185,7 @@ __attribute__((weak)) void uGUIBazaarPopPriceSetting::updateInit() {
 }
 
 void uGUIBazaarPopPriceSetting::updateMove() {
+    // Approximate from the ELF
     if (mGoldBoxBtn.uGUIBase::cReferenceUINumBox::isFocus()) {
         if (mGoldBoxBtn.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
             mpMenuCtrl->setFocus(true);
@@ -242,6 +244,7 @@ __attribute__((weak)) void uGUIBazaarPopPriceSetting::initialize() {
 }
 
 void uGUIBazaarPopPriceSetting::setItem() {
+    // Approximate from the ELF
     if (mpItemParam == nullptr) {
         return;
     }
@@ -267,6 +270,7 @@ __attribute__((weak)) u32 uGUIBazaarPopPriceSetting::evCtrlSelectMenu(cControl::
 }
 
 u32 uGUIBazaarPopPriceSetting::evCtrlDecideMenu(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg->pSender != mpDecToCanCtrl) {
         if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 2) {
@@ -356,6 +360,7 @@ u32 uGUIBazaarPopPriceSetting::evCtrlCancelMenu(cControl::Message* msg) {
 }
 
 u32 uGUIBazaarPopPriceSetting::evCtrlStartMenu(cControl::Message* msg) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpMenuCtrl) + 3120)) != 0) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpMenuCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpMenuCtrl->getCurrentTag())) * 4)) + 0)) == 1) {
             mNumBoxBtn.setMode(uGUIBase::cReferenceUINumBox::MODE_EDIT);
@@ -385,6 +390,7 @@ u32 uGUIBazaarPopPriceSetting::evCtrlStartMenu(cControl::Message* msg) {
 }
 
 u32 uGUIBazaarPopPriceSetting::evCtrlDecSelectMenu(cControl::Message* msg) {
+    // Approximate from the ELF
     setInputEvent(68u);
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 1) {
@@ -419,8 +425,7 @@ alignas(4) unsigned char uGUIBazaarPopPriceSetting_mMenuTag_bytes[12] __asm__("_
 alignas(4) unsigned char uGUIBazaarPopPriceSetting_mDecideTag_bytes[8] __asm__("_ZN25uGUIBazaarPopPriceSetting10mDecideTagE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
 
 __attribute__((weak)) MtObject* uGUIBazaarPopPriceSetting::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBazaarPopPriceSetting::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIBazaarPopPriceSetting;
 }
 
 const MtDTI& uGUIBazaarPopPriceSetting::cItemData::getDTI() const {

@@ -53,6 +53,7 @@ MtDTI& cShlParamArrow::getShlDTI() const {
 }
 
 cShlParamArrow::~cShlParamArrow() {
+    // Approximate from the ELF
 }
 
 void cShlParamArrow::createProperty(MtPropertyList& s) {
@@ -97,6 +98,7 @@ MtDTI& cShlParamArrowInc::getShlDTI() const {
 }
 
 cShlParamArrowInc::~cShlParamArrowInc() {
+    // Approximate from the ELF
 }
 
 void cShlParamArrowInc::createProperty(MtPropertyList& s) {
@@ -127,6 +129,7 @@ uShlArrow::~uShlArrow() {
 }
 
 void uShlArrow::setup() {
+    // Approximate from the ELF
     this->uShlSpeed::setup();
     if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(getShlParamBase()) + 493)) == 0) {
         return;
@@ -215,6 +218,7 @@ __attribute__((weak)) void uShlArrow::setSPShl() {
 }
 
 void uShlArrow::requestSpLandHitSE(sCollision::TriangleInfo* info) {
+    // Approximate from the ELF
     const unsigned int t0 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 500);
     if (static_cast<int>(t0) > -1) {
         cArea* t1 = sArea::getInstance()->mpArea[2];

@@ -27,6 +27,7 @@ void* cAIGrid::operator new(size_t sz, u32 align) {
 }
 
 cAIGrid::cAIGrid() {
+    // Approximate from the ELF
     mGridXNum = 0;
     mGridZNum = 0;
     mGridZeroRealPos.x = MtVector3::Zero.x;
@@ -54,6 +55,7 @@ cAIGrid::~cAIGrid() {
 }
 
 void cAIGrid::initGridLen(f32 x, f32 z) {
+    // Approximate from the ELF
     float t0 = 150.0f;
     s32* t1 = mpGridValue;
     if (t1 != nullptr) {
@@ -116,6 +118,7 @@ __attribute__((weak)) void cAIGrid::setGridValue(s32 val, f32 decreaseRatio, f32
 }
 
 void cAIGrid::setGridValue(s32 val, f32 decreaseRatio, const MtSphere& shape, u32 flag) {
+    // Approximate from the ELF
     MtVector3 frame40;
     frame40.x = shape.pos.x;
     frame40.y = shape.pos.y;
@@ -174,6 +177,7 @@ __attribute__((weak)) bool cAIGrid::createWayGridSubEnableWay(u32 targetGridX, u
 }
 
 bool cAIGrid::createWayGridSubEnableWayDisableSlant(u32 targetGridX, u32 targetGridZ, u32 srcGridX, u32 srcGridZ) {
+    // Approximate from the ELF
     u32 v0_4 = (srcGridZ < targetGridZ) ? srcGridZ : targetGridZ;
     u32 v1_4;
     s32* v2_0;
@@ -231,6 +235,7 @@ bool cAIGrid::createWayGridSubEnableWayDisableSlant(u32 targetGridX, u32 targetG
 }
 
 const s32* cAIGrid::getGridValue(const MtVector3& pos) const {
+    // Approximate from the ELF
     MtVector3 frame56((sWorldOffset::mpInstance)->sWorldOffset::getOffsetPos(mGridZeroRealPos));
     if (static_cast<int>((pos.x - frame56.x) / 150.0f) > -1) {
         if (static_cast<int>((pos.x - frame56.x) / 150.0f) < mGridXNum) {
@@ -275,6 +280,7 @@ const s32* cAIGrid::getGridValue(s32 index) const {
 }
 
 bool cAIGrid::getGridPos(MtPoint* pDst, const MtVector3& pos) const {
+    // Approximate from the ELF
     MtVector3 frame72(sWorldOffset::getInstance()->getOffsetPos(mGridZeroRealPos));
     pDst->x = static_cast<int>((pos.x - frame72.x) / 150.0f);
     pDst->y = static_cast<int>((pos.z - frame72.z) / 150.0f);
@@ -307,6 +313,7 @@ inline cAIGrid::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 cAIGrid::MyDTI cAIGrid::DTI("cAIGrid", &::cAIObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cAIGrid::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAIGrid;
 }
 

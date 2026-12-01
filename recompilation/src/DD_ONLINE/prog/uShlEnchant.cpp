@@ -52,6 +52,7 @@ inline cShlParamEnchant::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cShlParamEnchant::MyDTI cShlParamEnchant::DTI("cShlParamEnchant", &::cShlParamBase::DTI, 464ul, 0u, 0u);
 
 MtObject* cShlParamEnchant::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamEnchant;
 }
 
@@ -65,8 +66,34 @@ __attribute__((weak)) void uShlEnchant::setup() {
 }
 
 __attribute__((weak)) void uShlEnchant::update() {
-    DDON_STUB("uShlEnchant::update")
-    /* stub */
+    uShlBase::update();
+    
+    const uDDOModel* t1 = getOwner();
+    if (!t1) {
+        return;
+    }
+    const cShlParamEnchant* t2 = getShlParam();
+    if (!t2) {
+        return;
+    }
+    
+    const f32 t3 = *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(t2) + 0x1c8);
+    if (t3 < 0.0f) {
+        return;
+    }
+    
+    __m128 t5;
+    __m128 t6;
+    __builtin_memcpy(&t5, reinterpret_cast<const MtFloat4*>(&mWmat.m[3]), sizeof(t5));
+    __builtin_memcpy(&t6, reinterpret_cast<const MtFloat4*>(&t1->mWmat.m[3]), sizeof(t6));
+    const f32 t7 = t5[0] - t6[0];
+    const f32 t8 = t5[1] - t6[1];
+    const f32 t9 = t5[2] - t6[2];
+    const f32 t10 = t7 * t7 + t8 * t8;
+    
+    if (!((t9 * t9 + t10) <= t3 * t3)) {
+        requestKill();
+    }
 }
 
 nDDOGame::ELEMENT_TYPE uShlEnchant::getElementType() const {

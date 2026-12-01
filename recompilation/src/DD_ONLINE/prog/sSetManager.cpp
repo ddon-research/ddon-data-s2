@@ -138,6 +138,7 @@ __attribute__((weak)) void sSetManager::final() {
 }
 
 bool sSetManager::setKilledMgrData(sSetManager::ManageDataArrayCur& ar, const nLayout::stLayoutID& layoutID, s32 setNo, cGroupParam* pGp) {
+    // Approximate from the ELF
     if (mIsSetup) {
         if (setNo > -1) {
             if (pGp != nullptr) {
@@ -253,6 +254,7 @@ bool sSetManager::isKilledEnemy(u32 group, u32 id) const {
 }
 
 bool sSetManager::isKilledEnemyGroup(u32 group) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 936)) != 0) {
         unsigned int i0 = 0;
         do {
@@ -460,6 +462,7 @@ __attribute__((weak)) uDDOModel* sSetManager::createUnit(u32 ctrlType, u32 uid, 
 }
 
 void sSetManager::sendThrowMaster(u32 uniqueId, s32 index) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -484,6 +487,7 @@ __attribute__((weak)) void sSetManager::addRequestCreateContextInfo(u32 Id, u32 
 }
 
 void sSetManager::sendRequestCreateContext() {
+    // Approximate from the ELF
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mRequestCreateContextInfo.getBuffer()) + 8);
     unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mRequestCreateContextInfo.getBuffer()) + 12);
     unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mRequestCreateContextInfo.getBuffer()) + 16);
@@ -540,6 +544,7 @@ __attribute__((weak)) void sSetManager::setOmSetList(CDataStageLayoutID SLID, co
 }
 
 void sSetManager::setIsDieStageBossFlag(CDataStageLayoutID SLID) {
+    // Approximate from the ELF
     unsigned int v0_5 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 936);
     if (v0_5 != 0) {
         u32 group = SLID.m_unGroupID;
@@ -597,6 +602,7 @@ __attribute__((weak)) void sSetManager::requestGatherAgain(CDataStageLayoutID SL
 }
 
 void sSetManager::requestSubGroupSetList(u32 groupId, u32 subGroupId) {
+    // Approximate from the ELF
     if (groupId <= 511u) {
         if ((subGroupId - 1u) <= 29u) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 936)) != 0) {
@@ -622,6 +628,7 @@ void sSetManager::requestSubGroupSetList(u32 groupId, u32 subGroupId) {
 }
 
 void sSetManager::appearEnemySubGroup(CDataStageLayoutID SLID, u32 subGroupId) {
+    // Approximate from the ELF
     u32 t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->convertIdToStageNo(SLID.m_unStageID);
     if (sGame::getInstance()->mStageNo == static_cast<int>(t0)) {
         if (subGroupId != 0) {
@@ -664,6 +671,7 @@ __attribute__((weak)) void sSetManager::initQuestList() {
 }
 
 void sSetManager::clearQuestList() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -757,6 +765,7 @@ __attribute__((weak)) void sSetManager::addQuestList(u32 questId) {
 }
 
 void sSetManager::delQuestList(u32 questId) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -951,10 +960,12 @@ u32 sSetManager::cUnitData::getPrio() const {
 static auto ddon_emit_0x01acbe90 __attribute__((used)) = &sSetManager::cUnitData::setPrio;
 
 u32 sSetManager::cUnitData::getReserveIDGroup() const {
+    // Approximate from the ELF
     return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 24);
 }
 
 u32 sSetManager::cUnitData::getReserveIDID() const {
+    // Approximate from the ELF
     return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 26);
 }
 

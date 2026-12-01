@@ -45,6 +45,7 @@ const MtDTI& uGUIQuestDelivery::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIQuestDelivery::~uGUIQuestDelivery() {
+    // Approximate from the ELF
     if (mpGMDDeliveryRes != nullptr) {
         mpGMDDeliveryRes->release();
         mpGMDDeliveryRes = nullptr;
@@ -306,6 +307,7 @@ __attribute__((weak)) void uGUIQuestDelivery::createList() {
 }
 
 void uGUIQuestDelivery::setupListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {
+    // Approximate from the ELF
     if (pItemBase == nullptr) {
         return;
     }
@@ -458,8 +460,7 @@ inline uGUIQuestDelivery::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 uGUIQuestDelivery::MyDTI uGUIQuestDelivery::DTI("uGUIQuestDelivery", &::uGUIBase::DTI, 7456ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIQuestDelivery::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestDelivery::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIQuestDelivery;
 }
 
 const MtDTI& uGUIQuestDelivery::cListItem::getDTI() const {
@@ -479,6 +480,7 @@ const MtDTI& uGUIQuestDelivery::cDeliveryItem::getDTI() const {
 }
 
 uGUIQuestDelivery::cDeliveryItem::~cDeliveryItem() {
+    // Approximate from the ELF
 }
 
 inline uGUIQuestDelivery::cDeliveryItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

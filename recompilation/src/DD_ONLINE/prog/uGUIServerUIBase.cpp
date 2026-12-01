@@ -59,6 +59,7 @@ __attribute__((weak)) void uGUIServerUIBase::initServerUI(cServerUIClientControl
 }
 
 CDataUIListCommand* uGUIServerUIBase::getCommnadInfo(u32 commnadId) {
+    // Approximate from the ELF
     if (mCommandList.mLength != 0) {
         u32 i = 0;
         do {

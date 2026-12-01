@@ -76,6 +76,7 @@ __attribute__((noinline)) uEffectExt::~uEffectExt() {
 }
 
 void uEffectExt::setup() {
+    // Approximate from the ELF
     this->cUnit::setup();
     mParentBaseModelFlag = 0;
     if (mpParent != nullptr) {
@@ -123,6 +124,7 @@ __attribute__((weak)) void uEffectExt::draw(cDraw* pDraw) {
 }
 
 void uEffectExt::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
         return;
     }
@@ -192,6 +194,7 @@ static auto ddon_emit_0x01ad6190 __attribute__((used)) = &uEffectExt::setWorkRat
 static auto ddon_emit_0x01ad6130 __attribute__((used)) = &uEffectExt::getWorkRateMode;
 
 void uEffectExt::setParentActor(uDDOModel* pParent, bool Flg0, bool Flg1) {
+    // Approximate from the ELF
     mpParentActor = pParent;
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 652) = static_cast<unsigned int>((static_cast<unsigned long>(static_cast<long>(Flg1) * 2) | static_cast<unsigned long>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 652)) & 0xFFFFFFFCu)) | static_cast<unsigned long>(Flg0));
 }
@@ -308,6 +311,7 @@ __attribute__((weak)) void uEffectExt::correctColorIntensity(cParticleGenerator*
 }
 
 u32 uEffectExt::updateParticlePosForce(u32 ForceType, f32 ForceRate, const MtVector3& ForceVec, MtVector3& Pos) {
+    // Approximate from the ELF
     if (ForceType == 1) {
         CORRECT_WIND_PARAM::ZONE_WIND_PARAM* pZoneParam = mCorrectWindParam.mpZoneWindParam;
         if (pZoneParam != nullptr) {
@@ -388,8 +392,20 @@ __attribute__((weak)) MtVector3 uEffectExt::correctLightColor(cParticleGenerator
 }
 
 __attribute__((weak)) void uEffectExt::requestSoundSe(cParticleManager* pManager) {
-    DDON_STUB("uEffectExt::requestSoundSe")
-    /* stub */
+    rSoundRequest* pSoundRequest = pManager->getSoundRequest();
+    if (pSoundRequest != nullptr) {
+        const bool t5 = (pManager->mSeOptionFlag & rEffectList::SE_OPTION_FLAG_FOLLOW_OFF) != 0;
+        sSoundExt* t2 = static_cast<sSoundExt*>(sSound::getInstance());
+        const u32 t1 = pManager->mSeReqNo;
+        if (t5) {
+            const MtVector4& t3 = reinterpret_cast<const MtMatrix*>(pManager->mpJoint)->m[3];
+            MtVector3 t4(t3.x, t3.y, t3.z);
+            t4.pad_ = t3.w;
+            t2->requestSe(pSoundRequest, t1, reinterpret_cast<uintptr>(pManager), t4, 0u, nullptr, nullptr);
+        } else {
+            t2->requestSe(pSoundRequest, t1, reinterpret_cast<uintptr>(pManager), this, pManager->getJointNo(), 0u, nullptr, nullptr);
+        }
+    }
 }
 
 __attribute__((weak)) void uEffectExt::stopSoundSe(cParticleManager* pManager) {
@@ -444,6 +460,7 @@ __attribute__((weak)) void uEffectExt::setCorrectColorRate(f32 rate) {
 }
 
 f32 uEffectExt::getCorrectColorRate() const {
+    // Approximate from the ELF
     return 0.00390625f * static_cast<float>(*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 708));
 }
 
@@ -453,6 +470,7 @@ __attribute__((weak)) void uEffectExt::setCorrectColorAlpha(f32 alpha) {
 }
 
 f32 uEffectExt::getCorrectColorAlpha() const {
+    // Approximate from the ELF
     return 0.00390625f * static_cast<float>(*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 706));
 }
 
@@ -467,6 +485,7 @@ __attribute__((weak)) void uEffectExt::resetEffectKind() {
 }
 
 bool uEffectExt::isEffectSt() {
+    // Approximate from the ELF
     return static_cast<bool>(mEffectKind & 1u);
 }
 
@@ -493,6 +512,7 @@ __attribute__((weak)) MtObject* uEffectExt::MyDTI::newInstance() const {
 }
 
 bool uEffectExt::cRequestDispCtrlFlagCtrl::isProgressDispOff() {
+    // Approximate from the ELF
     if ((mDispCtrlFlag & 1u) == 0) {
         if ((mDispCtrlFlag & 2u) != 0) {
             if (mpOwner->mpParent != nullptr) {

@@ -58,11 +58,13 @@ template cCraftElementExpData* rTbl2<cCraftElementExpData>::getData(unsigned int
 
 template bool rTbl2<cCraftElementExpData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCraftElementExpData>::loadCore(MtDataReader&);
 
 template const cCraftElementExpData* rTbl2<cCraftElementExpData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCraftElementExpData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCraftElementExpData>::~rTbl2();
 

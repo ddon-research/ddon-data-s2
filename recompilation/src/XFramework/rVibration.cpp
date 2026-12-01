@@ -29,6 +29,7 @@ MT_CTSTR rVibration::getExt() const {
 }
 
 bool rVibration::load(MtStream& in) {
+    // Approximate from the ELF
     u32 fileSize = in.getLength();
     if (fileSize != 0) {
         u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(fileSize, 16u));
@@ -93,6 +94,7 @@ bool rVibration::load(MtStream& in) {
 }
 
 bool rVibration::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     if (mpParamBuff != nullptr) {
         u32 t0 = mParamBuffSize;

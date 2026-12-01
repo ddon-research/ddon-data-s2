@@ -102,6 +102,7 @@ inline nCaplink::cAchievementRewardInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 nCaplink::cAchievementRewardInfo::MyDTI nCaplink::cAchievementRewardInfo::DTI("cAchievementRewardInfo", &::MtObject::DTI, 80ul, 0u, 0u);
 
 MtObject* nCaplink::cAchievementRewardInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::cAchievementRewardInfo;
 }
 
@@ -118,6 +119,7 @@ __attribute__((weak)) void nCaplink::cChatGroupInfo::operator delete(void* p_add
 }
 
 nCaplink::cChatGroupInfo::cChatGroupInfo(s32 id_type, MT_CTSTR id, s32 status, s32 visible, MT_CTSTR group_name, s32 group_skin_id, MT_CTSTR owner_unique_id, MT_CTSTR owner_nickname, MT_CTSTR owner_icon, s32 last_chat_id, s32 read_chat_id, s32 member_total, s32 member_limmit, MT_CTSTR update_at) {
+    // Approximate from the ELF
     mIdType = id_type;
     mId[32] = 0;
     mId[24] = 0;
@@ -1424,6 +1426,7 @@ __attribute__((weak)) void nCaplink::cChatUserInfo::operator delete(void* p_addr
 }
 
 nCaplink::cChatUserInfo::cChatUserInfo(s32 chat_id, MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, s32 chat_type, MT_CTSTR message, s32 stamp_id, MT_CTSTR stamp, MT_CTSTR stamp_comment, MT_CTSTR image, MT_CTSTR image_pixel_size, MT_CTSTR position, s32 platform_id, MT_CTSTR content_id, MT_CTSTR create_at) {
+    // Approximate from the ELF
     mChatId = chat_id;
     mUniqueId[32] = 0;
     mUniqueId[24] = 0;
@@ -1726,6 +1729,7 @@ __attribute__((weak)) void nCaplink::cContentInviteUserInfo::operator delete(voi
 }
 
 nCaplink::cContentInviteUserInfo::cContentInviteUserInfo(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR content_id, MT_CTSTR message, s8 alive, MT_CTSTR create_at) {
+    // Approximate from the ELF
     mUniqueId[32] = 0;
     mUniqueId[24] = 0;
     mUniqueId[25] = 0;
@@ -3243,6 +3247,7 @@ void* nCaplink::cFriendEntryInfo::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::cFriendEntryInfo::cFriendEntryInfo(MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR message, s32 status, MT_CTSTR request_at, MT_CTSTR update_at) {
+    // Approximate from the ELF
     mUniqueId[32] = 0;
     mUniqueId[24] = 0;
     mUniqueId[25] = 0;
@@ -4815,6 +4820,7 @@ void* nCaplink::cNotifyAppInfo::operator new(size_t sz, u32 align) {
 }
 
 nCaplink::cNotifyAppInfo::cNotifyAppInfo(s32 notify_id, MT_CTSTR content_id, MT_CTSTR message, MT_CTSTR param, MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, s32 notify_type, s32 view_type, MT_CTSTR update_at) {
+    // Approximate from the ELF
     mNotifyId = notify_id;
     mContentId[32] = 0;
     mContentId[24] = 0;

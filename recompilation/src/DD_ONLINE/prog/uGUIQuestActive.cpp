@@ -110,6 +110,7 @@ __attribute__((weak)) void uGUIQuestActive::contentSetTime(uGUIQuestActive::Cont
 }
 
 __attribute__((weak)) void uGUIQuestActive::contentEventAddTime(uGUIQuestActive::Content& content, f32 time) {
+    // Approximate from the ELF
     if (content.mpINST_msg_time != nullptr) {
         if (content.mpINST_msg_time->getSequenceId() == 0xF4243) {
             f32 t0 = content.mAddTime;
@@ -222,6 +223,7 @@ __attribute__((weak)) void uGUIQuestActive::contentEventAddTime(uGUIQuestActive:
 }
 
 void uGUIQuestActive::contentCheckAnimationAddTime(uGUIQuestActive::Content& content) {
+    // Approximate from the ELF
     if (content.mpINST_msg_time == nullptr) {
         return;
     }
@@ -268,6 +270,7 @@ __attribute__((weak)) void uGUIQuestActive::checkMode() {
 }
 
 void uGUIQuestActive::clearAllMessages() {
+    // Approximate from the ELF
     if (mQuests.elems[0].mInstTitle.mpOBJ_msg != nullptr) {
         mQuests.elems[0].mInstTitle.mpOBJ_msg->clearMessage();
     }
@@ -320,6 +323,7 @@ uGUIQuestActive::~uGUIQuestActive() {
 }
 
 bool uGUIQuestActive::loadResource() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         u32 t0 = getArcTag(0u);
         if ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(t0, rArchiveListArray::convSearchId("RES_ID_ACTIVEQUEST01_GUI"), 129u, 1436867506l))) != nullptr) {
@@ -413,6 +417,7 @@ void uGUIQuestActive::kill() {
 }
 
 void uGUIQuestActive::evAddPoint(u32 point) {
+    // Approximate from the ELF
     if (mContent.mpINST_msg_point != nullptr) {
         if (mContent.mpINST_msg_point->getSequenceId() == 0xF4243) {
             u32 t1 = mContent.mAddPoint;
@@ -478,8 +483,7 @@ inline uGUIQuestActive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUIQuestActive::MyDTI uGUIQuestActive::DTI("uGUIQuestActive", &::uGUIBase::DTI, 4272ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIQuestActive::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestActive::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIQuestActive;
 }
 
 __attribute__((weak)) void uGUIQuestActive::Quest::setup(uGUIQuestActive* uGui, cGUIInstNull* pINST_Null_quest, bool isDuplicate) {
@@ -498,6 +502,7 @@ __attribute__((weak)) void uGUIQuestActive::Quest::setScheduleId(uGUIQuestActive
 }
 
 __attribute__((weak)) void uGUIQuestActive::Content::clearAllMessages() {
+    // Approximate from the ELF
     if (mpOBJ_msg_time_m_time01 != nullptr) {
         mpOBJ_msg_time_m_time01->clearMessage();
     }

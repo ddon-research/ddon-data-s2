@@ -50,6 +50,7 @@ MtUI* nNetBase::cNetBase::createUI(MtProperty& prop) {
 }
 
 void nNetBase::cNetBase::castMsgAddress(nNetMsg::cNetMsgBase* pMsg) {
+    // Approximate from the ELF
     switch (mAdr) {
         case ::nNetMsg::MSG_ADR_LOCAL:
         {
@@ -114,6 +115,7 @@ __attribute__((weak)) bool nNetBase::cNetBase::sendLocal(RPC_ID receiver_id, nNe
 }
 
 nNetBase::cNetBase* nNetBase::cNetBase::createNetRpc(u32 rpcType) {
+    // Approximate from the ELF
     const MtDTI* t0 = ::MtDTI::from(rpcType * 0x1000000u);
     MtObject* v2_0;
     if (t0 == nullptr) {

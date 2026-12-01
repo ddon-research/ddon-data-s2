@@ -62,11 +62,13 @@ template cStartPosArea* rTbl2<cStartPosArea>::getData(unsigned int);
 
 template bool rTbl2<cStartPosArea>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cStartPosArea>::loadCore(MtDataReader&);
 
 template const cStartPosArea* rTbl2<cStartPosArea>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cStartPosArea>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cStartPosArea>::~rTbl2();
 

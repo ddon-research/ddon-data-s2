@@ -42,6 +42,7 @@ sAreaHit::sAreaHit() {
 }
 
 sAreaHit::~sAreaHit() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -79,6 +80,7 @@ MtUI* sAreaHit::createUI(MtProperty& prop) {
 }
 
 void sAreaHit::reset() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -143,6 +145,7 @@ void sAreaHit::applyWorldOffset(const MtVector3& offset, const MtVector3& absolu
 }
 
 cAreaHit* sAreaHit::create(AREAHIT_SHAPE_TYPE_ENUM shape, MtObject* pOwner) {
+    // Approximate from the ELF
     cAreaHit* phit = static_cast<cAreaHit*>(cAreaHit::DTI.cAreaHit::MyDTI::newInstance());
     if (phit != nullptr) {
         phit->setup(shape, pOwner);
@@ -220,6 +223,7 @@ cAreaHit* sAreaHit::create(AREAHIT_SHAPE_TYPE_ENUM shape, MtObject* pOwner) {
 }
 
 void sAreaHit::release(cAreaHit* p) {
+    // Approximate from the ELF
     if (p == nullptr) {
         return;
     }

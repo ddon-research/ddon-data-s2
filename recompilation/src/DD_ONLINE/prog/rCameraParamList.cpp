@@ -77,6 +77,7 @@ const cCamExParam* rCameraParamList::getParam(u32 index) const {
 }
 
 void rCameraParamList::addPriority(u32 add) {
+    // Approximate from the ELF
     u32 v0_0 = mParamList.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mParamList.mpArray;

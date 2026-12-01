@@ -49,6 +49,7 @@ __attribute__((weak)) void cQuestUnitGroup::move() {
 }
 
 __attribute__((weak)) void cQuestUnitGroup::release() {
+    // Approximate from the ELF
     if (mpGroup != nullptr) {
         if (mCtrlListOm.mLength != 0) {
             for (unsigned int i0_3 = 0;;) {
@@ -162,6 +163,7 @@ __attribute__((weak)) void cQuestUnitManager::init(u32 questId, s32 stageNo, rQu
 }
 
 void cQuestUnitManager::move() {
+    // Approximate from the ELF
     u32 i = 0;
     if (mGroupList.mLength != 0) {
         do {
@@ -174,6 +176,7 @@ void cQuestUnitManager::move() {
 }
 
 __attribute__((weak)) void cQuestUnitManager::release() {
+    // Approximate from the ELF
     mQuestId = 0;
     mStageNo = 0;
     if (mGroupList.mLength == 0) {

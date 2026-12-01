@@ -161,10 +161,12 @@ static auto ddon_emit_0x01acff60 __attribute__((used)) = &cCustomWeatherParam::g
 static auto ddon_emit_0x01acff70 __attribute__((used)) = &cCustomWeatherParam::getCustomTime;
 
 u32 cCustomWeatherParam::getCustomTimeHour() const {
+    // Approximate from the ELF
     return static_cast<u32>((static_cast<unsigned long>(static_cast<unsigned int>(((static_cast<unsigned long>(mCustomWeatherTime) * 0x10624DD3) >> 38) + (((((static_cast<unsigned long>(mCustomWeatherTime) * 0x10624DD3) >> 38) * 0xC22E4507ul) >> 48) * 0x1517FFFFEAE80ul))) * 0x91A2B3C5ul) >> 43);
 }
 
 u32 cCustomWeatherParam::getCustomTimeMinite() const {
+    // Approximate from the ELF
     return static_cast<u32>((static_cast<unsigned long>(static_cast<unsigned int>((((static_cast<unsigned long>(mCustomWeatherTime) * 0x10624DD3) >> 38) + (((((static_cast<unsigned long>(mCustomWeatherTime) * 0x10624DD3) >> 38) * 0xC22E4507ul) >> 48) * 0xFFFEAE80ul)) + (((static_cast<unsigned long>(static_cast<unsigned int>(((static_cast<unsigned long>(mCustomWeatherTime) * 0x10624DD3) >> 38) + (((((static_cast<unsigned long>(mCustomWeatherTime) * 0x10624DD3) >> 38) * 0xC22E4507ul) >> 48) * 0x1517FFFFEAE80ul))) * 0x91A2B3C5ul) >> 43) * 0xE0FFFFFF1F0ul))) * 0x88888889ul) >> 37);
 }
 
@@ -249,6 +251,7 @@ void sWeatherManager::reset() {
 }
 
 void sWeatherManager::move() {
+    // Approximate from the ELF
     updatePtr();
     updateCustomWeather();
     updateWeatherTime();
@@ -290,6 +293,7 @@ __attribute__((weak)) void sWeatherManager::setupEnvMapTexture() {
 }
 
 void sWeatherManager::releaseEnvMapTexture() {
+    // Approximate from the ELF
     sEnvMapManager* t0 = sEnvMapManager::mpInstance;
     if (t0 == nullptr) {
         return;
@@ -385,6 +389,7 @@ u32 sWeatherManager::getWeatherTime() const {
 }
 
 u32 sWeatherManager::getWeatherTimeHour() const {
+    // Approximate from the ELF
     return static_cast<u32>((static_cast<unsigned long>(static_cast<unsigned int>(((static_cast<unsigned long>(mWeatherTime) * 0x10624DD3) >> 38) + (((((static_cast<unsigned long>(mWeatherTime) * 0x10624DD3) >> 38) * 0xC22E4507ul) >> 48) * 0x1517FFFFEAE80ul))) * 0x91A2B3C5ul) >> 43);
 }
 
@@ -546,6 +551,7 @@ __attribute__((weak)) void sWeatherManager::updateWeatherParamNowOld() {
 }
 
 void sWeatherManager::setWeatherID(s32 weatherID, f32 blend) {
+    // Approximate from the ELF
     unsigned int v3_9;
     if (mpWeatherParamInfoTbl.mpPtr == nullptr) {
         v3_9 = 1;
@@ -1266,6 +1272,7 @@ __attribute__((weak)) void sWeatherManager::updateZoneIndoor() {
 }
 
 void sWeatherManager::updateZoneIndoorSoundChange() {
+    // Approximate from the ELF
     s32 req_no = mZoneIndoorSoundReqNo;
     s32 req_no_old = mZoneIndoorSoundReqNoOld;
     if (req_no != req_no_old) {
@@ -1308,6 +1315,7 @@ __attribute__((weak)) void sWeatherManager::releaseSoundAmbientRes() {
 }
 
 void sWeatherManager::callbackZoneIndoorNotifiedScr(const nZone::cLayoutElement& e) {
+    // Approximate from the ELF
     u32 hit_contents_num = e.getContentsNum();
     if (hit_contents_num != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1327,6 +1335,7 @@ void sWeatherManager::callbackZoneIndoorNotifiedScr(const nZone::cLayoutElement&
 }
 
 void sWeatherManager::callbackZoneIndoorNotifiedEfc(const nZone::cLayoutElement& e) {
+    // Approximate from the ELF
     u32 hit_contents_num = e.getContentsNum();
     if (hit_contents_num != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1353,6 +1362,7 @@ void sWeatherManager::callbackZoneIndoorNotifiedEfc(const nZone::cLayoutElement&
 }
 
 void sWeatherManager::callbackZoneIndoorNotifiedSnd(const nZone::cLayoutElement& e) {
+    // Approximate from the ELF
     u32 hit_contents_num = e.getContentsNum();
     if (hit_contents_num != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1389,6 +1399,7 @@ void sWeatherManager::callbackZoneIndoorNotifiedSnd(const nZone::cLayoutElement&
 }
 
 __attribute__((weak)) bool sWeatherManager::callbackZoneIndoorAnalyzeScr(cZoneContents& contents) {
+    // Approximate from the ELF
     u32 dti_id = contents.getDTI().getID();
     if (dti_id == cZoneIndoorLight::DTI.mID) {
         f32 rate = mDayNightBlendRate;
@@ -1446,6 +1457,7 @@ void sWeatherManager::setWeatherSkyStableShadowCascade(s32 val) {
 }
 
 bool sWeatherManager::isWeatherSkyStableShadowCascadeSmoothOff() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 2680)) & 32) >> 5);
 }
 

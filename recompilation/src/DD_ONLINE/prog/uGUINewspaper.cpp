@@ -314,6 +314,7 @@ u32 uGUINewspaper::evCtrlSelectListDecide(cControl::Message* pMsg) {
 }
 
 u32 uGUINewspaper::evCtrlSelectListClick(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg->pSender != nullptr) {
         if (static_cast<unsigned int>(mType - 1) <= 2) {
             if (pMsg->pSender->getOldPos() == pMsg->pSender->mCurrentPos) {
@@ -693,6 +694,7 @@ __attribute__((weak)) void uGUINewspaper::initNews() {
 }
 
 void uGUINewspaper::initEventPop() {
+    // Approximate from the ELF
     cGUIInstance* t0 = getInstance(229u, false);
     if ((mpEventPop = static_cast<cGUIInstNull*>(t0)) != nullptr) {
         t0->setVisible(false);
@@ -1051,6 +1053,7 @@ __attribute__((weak)) void uGUINewspaper::initEventRewardDetail() {
 }
 
 void uGUINewspaper::initQuestInfo() {
+    // Approximate from the ELF
     cGUIObject* t0 = getObjectFromId(static_cast<cGUIInstance*>(mQuestList.mpInst), 2u);
     mQuestList.mpQuestImage = static_cast<cGUIObjTexture*>(t0);
     mQuestList.mQuestImage.setup(static_cast<uGUIBase*>(this), t0, 5u);
@@ -1155,6 +1158,7 @@ __attribute__((weak)) void uGUINewspaper::setType(s32 Type) {
 }
 
 void uGUINewspaper::setButtonGuide(s32 guideType) {
+    // Approximate from the ELF
     mGuide.clearGuide();
     if (guideType != 3) {
         if (guideType != 2) {
@@ -1302,6 +1306,7 @@ __attribute__((weak)) void uGUINewspaper::updateRewardRankingCommandButtonCursor
 }
 
 void uGUINewspaper::checkStrToEnd3Dots(MtString& rStr, MT_CTSTR pStr, u32 num) {
+    // Approximate from the ELF
     if (pStr != rStr.ptr()) {
         if (rStr.value != nullptr) {
             if (sceAtomicAdd32Relaxed(&rStr.value->ref, -1) == 1) {
@@ -1536,6 +1541,7 @@ void uGUINewspaper::updateEventJoinButton() {
 }
 
 __attribute__((weak)) bool uGUINewspaper::isEnableJoinContents() {
+    // Approximate from the ELF
     if (sQuestManagerExt::getInstance()->isEnableCycleQuest()) {
         if (mIsEnableJoinContentsButton) {
             if (sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
@@ -1604,6 +1610,7 @@ __attribute__((weak)) void uGUINewspaper::updateEventInfoPopup() {
 }
 
 void uGUINewspaper::clearRankingDisp() {
+    // Approximate from the ELF
     mRankingScrollbar.clearInfo();
     mRankingListNum = 0;
     if (mRankingList[0].mpInst != nullptr) {
@@ -1655,6 +1662,7 @@ __attribute__((weak)) void uGUINewspaper::setRankingList() {
 }
 
 void uGUINewspaper::initRankingActiveControl() {
+    // Approximate from the ELF
     mControls.setCategoryFocus(2u, true);
     mControls.setCategoryFocus(4u, true);
     mRankingMode = 9;
@@ -1733,6 +1741,7 @@ __attribute__((weak)) void uGUINewspaper::initRewardActiveControl() {
 }
 
 void uGUINewspaper::setRewardTabMode(s32 mode) {
+    // Approximate from the ELF
     mRewardMode = mode;
     if (mode != 7) {
         if (mode == 6) {
@@ -1794,8 +1803,24 @@ void uGUINewspaper::updateRewardListSummaryHide(uGUIBase::cScrollListItemBase* p
 }
 
 __attribute__((weak)) void uGUINewspaper::updateRewardListDetailDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    DDON_STUB("uGUINewspaper::updateRewardListDetailDisp")
-    /* stub */
+    cScrollRewardDetailItemList* pItem = static_cast<cScrollRewardDetailItemList*>(pDispItem);
+    cScrollRewardDetailInfoList* pInfo = static_cast<cScrollRewardDetailInfoList*>(pListItem);
+    if (pItem == nullptr || pInfo == nullptr) {
+        return;
+    }
+    
+    pItem->mIndex = Index;
+    if (pItem->mpNull != nullptr) {
+        f32 posY = mRewardDetailListBaseY + static_cast<f32>(Index) * mRewardDetailListOfsY;
+        pItem->mpNull->setVisible(true);
+        pItem->mpNull->setPositionY(posY);
+    }
+    
+    if (pInfo->mpRewardInfo != nullptr && pItem->mpItemName != nullptr) {
+        MtString tmpStr;
+        createRewardItemLabel(pInfo->mpRewardInfo, tmpStr);
+        setObjectMessage(pItem->mpItemName, tmpStr.ptr(), 0u, false);
+    }
 }
 
 void uGUINewspaper::updateRewardListDetailHide(uGUIBase::cScrollListItemBase* pDispItem) {
@@ -1828,6 +1853,7 @@ u32 uGUINewspaper::submenuReqRankingReward(MtObject* pDummy, MtObject* pUnit) {
 }
 
 void uGUINewspaper::requestAreaChange() {
+    // Approximate from the ELF
     if (mAreaScrollbar.getCtrl() == nullptr) {
         return;
     }
@@ -2238,6 +2264,7 @@ __attribute__((weak)) void uGUINewspaper::setWarpDialog() {
 }
 
 __attribute__((weak)) bool uGUINewspaper::moveWarpDialog() {
+    // Approximate from the ELF
     uGUISystemMsg* t0 = mpDialog;
     if (t0 != nullptr) {
         if (t0->mResult == RESULT_EXIT) {
@@ -2309,6 +2336,7 @@ bool uGUINewspaper::questwarpRequestServer() {
 }
 
 void uGUINewspaper::questwarpCallBack() {
+    // Approximate from the ELF
     const CDataAreaWarpPoint* pwarp = getWarpInfo();
     if (pwarp != nullptr) {
         u32 num = static_cast<sGUIExt*>(sGUI::getInstance())->getWarpInfoNum();
@@ -2365,8 +2393,7 @@ __attribute__((weak)) void uGUINewspaper::setCycleContentsPeriodPlate(nQuest::CY
 }
 
 __attribute__((weak)) MtObject* uGUINewspaper::MyDTI::newInstance() const {
-    DDON_STUB("uGUINewspaper::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUINewspaper;
 }
 
 const MtDTI& uGUINewspaper::cCycleContentsNewsInfo::getDTI() const {
@@ -2374,6 +2401,7 @@ const MtDTI& uGUINewspaper::cCycleContentsNewsInfo::getDTI() const {
 }
 
 uGUINewspaper::cCycleContentsNewsInfo::~cCycleContentsNewsInfo() {
+    // Approximate from the ELF
 }
 
 inline uGUINewspaper::cCycleContentsNewsInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2449,6 +2477,7 @@ const MtDTI& uGUINewspaper::cScrollAreaItemList::getDTI() const {
 }
 
 uGUINewspaper::cScrollAreaItemList::~cScrollAreaItemList() {
+    // Approximate from the ELF
 }
 
 inline uGUINewspaper::cScrollAreaItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2465,6 +2494,7 @@ const MtDTI& uGUINewspaper::cScrollQuestItemList::getDTI() const {
 }
 
 uGUINewspaper::cScrollQuestItemList::~cScrollQuestItemList() {
+    // Approximate from the ELF
 }
 
 inline uGUINewspaper::cScrollQuestItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

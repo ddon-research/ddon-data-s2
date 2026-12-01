@@ -62,6 +62,7 @@ MtUI* nDraw::Scene::createUI(MtProperty& prop) {
 }
 
 __attribute__((noinline)) nDraw::Scene::~Scene() {
+    // Approximate from the ELF
     if (mpDepthStencil != nullptr) {
         mpDepthStencil->release();
         mpDepthStencil = nullptr;

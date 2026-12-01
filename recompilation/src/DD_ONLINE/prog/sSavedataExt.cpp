@@ -52,6 +52,7 @@ __attribute__((weak)) MtObject* cStorageData::MyDTI::newInstance() const {
 }
 
 void cStorageData::stOptionDataSystem::setDefault() {
+    // Approximate from the ELF
     mGamma = 50;
     mVolChatRcv = 100;
     mVolSysSE = 100;
@@ -131,6 +132,7 @@ bool cStorageData::stOptionDataSystem::reflectSavedGraphicOptionToGame() const {
 }
 
 void cStorageData::stTutorialGuide::readData(MtDataReader& r, u32 CurrentVersion, u32 LoadVersion) {
+    // Approximate from the ELF
     mFinishTutorial[0] = r.readU32();
     mFinishTutorial[1] = r.readU32();
     mFinishTutorial[2] = r.readU32();
@@ -208,6 +210,7 @@ cStorageDataEdit::~cStorageDataEdit() {
 }
 
 void cStorageDataEdit::save(MtDataWriter& w, u32 SaveVersion) {
+    // Approximate from the ELF
     w.writeString(&mPlayerName[0]);
     w.writeString(&mComment[0]);
     u8 t0 = mBodyType;
@@ -411,6 +414,7 @@ void sSavedataExt::move() {
 }
 
 sSavedata::RESULT sSavedataExt::saveData(SAVEDATA_TYPE Type) {
+    // Approximate from the ELF
     mOverWrite = false;
     setSaveInfo(Type);
     if (static_cast<int>(Type) <= 1) {
@@ -437,6 +441,7 @@ sSavedata::RESULT sSavedataExt::saveData(SAVEDATA_TYPE Type) {
 }
 
 sSavedata::RESULT sSavedataExt::saveDataNewData(SAVEDATA_TYPE Type) {
+    // Approximate from the ELF
     mOverWrite = true;
     setSaveInfo(Type);
     if (static_cast<int>(Type) <= 1) {
@@ -473,6 +478,7 @@ __attribute__((weak)) sSavedata::RESULT sSavedataExt::loadData(SAVEDATA_TYPE Typ
 }
 
 sSavedata::RESULT sSavedataExt::loadDataList(SAVEDATA_TYPE Type) {
+    // Approximate from the ELF
     clearData();
     if (static_cast<int>(Type) <= 1) {
         if (Type == SAVEDATA_TYPE_EDIT) {
@@ -565,8 +571,10 @@ __attribute__((weak)) bool sSavedataExt::setSaveInfo(SAVEDATA_TYPE Type) {
 }
 
 __attribute__((weak)) void sSavedataExt::copySaveHeader(cStorageDataBase::UserHeader& dstHeader, const cStorageDataBase::UserHeader& srcheader) {
-    DDON_STUB("sSavedataExt::copySaveHeader")
-    /* stub */
+    snprintf(dstHeader.playerName, sizeof(dstHeader.playerName), "%s", srcheader.playerName);
+    snprintf(dstHeader.comment, sizeof(dstHeader.comment), "%s", srcheader.comment);
+    dstHeader.createTime = srcheader.createTime;
+    dstHeader.bodyType = srcheader.bodyType;
 }
 
 __attribute__((weak)) sSavedata::RESULT sSavedataExt::saveData(MT_CTSTR DirName, cStorageDataBase* pStorageData, bool isNewData) {
@@ -580,6 +588,7 @@ __attribute__((weak)) sSavedata::RESULT sSavedataExt::saveDataList(MT_CTSTR DirN
 }
 
 __attribute__((weak)) sSavedata::RESULT sSavedataExt::loadDataList(MT_CTSTR DirName, cStorageDataBase* pStorageData) {
+    // Approximate from the ELF
     if (pStorageData != nullptr) {
         if (DirName != nullptr) {
             if (DirName != mSaveDataDirName.ptr()) {

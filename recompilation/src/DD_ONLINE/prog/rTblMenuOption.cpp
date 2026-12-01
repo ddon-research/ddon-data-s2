@@ -19,6 +19,7 @@ const MtDTI& rTblMenuOption::getDTI() const {
 }
 
 rTblMenuOption::~rTblMenuOption() {
+    // Approximate from the ELF
     if (mCtgr.mLength != 0) {
         u32 v0_0 = mCtgr.mLength;
         unsigned int i0_3 = 0;
@@ -69,6 +70,7 @@ bool rTblMenuOption::save(MtStream& out) {
 }
 
 void rTblMenuOption::clear() {
+    // Approximate from the ELF
     if (mCtgr.mLength != 0) {
         u32 v0_0 = mCtgr.mLength;
         unsigned int i0_3 = 0;
@@ -109,6 +111,7 @@ const MtDTI& rTblMenuOption::cCtgr::getDTI() const {
 }
 
 rTblMenuOption::cCtgr::~cCtgr() {
+    // Approximate from the ELF
     if (mTab.mLength != 0) {
         u32 v0_0 = mTab.mLength;
         unsigned int i0_3 = 0;
@@ -192,6 +195,7 @@ const MtDTI& rTblMenuOption::cCaption::getDTI() const {
 }
 
 rTblMenuOption::cCaption::~cCaption() {
+    // Approximate from the ELF
     if (mData.mLength != 0) {
         u32 v0_0 = mData.mLength;
         unsigned int i0_3 = 0;
@@ -246,6 +250,7 @@ const MtDTI& rTblMenuOption::cData::getDTI() const {
 }
 
 rTblMenuOption::cData::~cData() {
+    // Approximate from the ELF
     if (mPulldown.mLength != 0) {
         u32 v0_0 = mPulldown.mLength;
         unsigned int i0_3 = 0;

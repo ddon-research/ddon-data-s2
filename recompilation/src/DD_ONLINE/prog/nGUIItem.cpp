@@ -37,6 +37,7 @@ const MtDTI& nGUIItem::cItem::getDTI() const {
 }
 
 nGUIItem::cItem::~cItem() {
+    // Approximate from the ELF
 }
 
 void nGUIItem::cItem::init() {
@@ -62,6 +63,7 @@ void nGUIItem::cItem::init() {
 }
 
 nGUIItem::cItem& nGUIItem::cItem::copy(const nGUIItem::cItem& item) {
+    // Approximate from the ELF
     mNum = item.mNum;
     mLimitNum = item.mLimitNum;
     mLimitNum2 = item.mLimitNum2;
@@ -95,6 +97,7 @@ void nGUIItem::cItem::setResourceParam(rItemList::rItemParam* p) {
 }
 
 rItemList::ITEM_CATEGORY nGUIItem::cItem::getCategory() {
+    // Approximate from the ELF
     if (mprItemParam != nullptr) {
         return static_cast<rItemList::ITEM_CATEGORY>(mprItemParam->mCategory);
     } else {
@@ -120,6 +123,7 @@ MT_CTSTR nGUIItem::cItem::getName() {
 }
 
 u32 nGUIItem::cItem::getNum() const {
+    // Approximate from the ELF
     if (mpParam != nullptr) {
         u16 t0 = mpParam->mItemParam.mItemNum_Guard;
         if (mprItemParam != nullptr) {
@@ -172,6 +176,7 @@ __attribute__((weak)) nGUIItem::RET_TYPE nGUIItem::cItem::discard(u32 num) {
 }
 
 nGUIItem::RET_TYPE nGUIItem::cItem::equip(u32 bagType, u32 equipSlot, nCharacterData::EQUIP_TYPE type) {
+    // Approximate from the ELF
     if (mpParam != nullptr) {
         if (mprItemParam != nullptr) {
             if (static_cast<sGUIExt*>(::sGUI::getInstance())->mpEquipList == nullptr) {
@@ -241,6 +246,7 @@ __attribute__((weak)) nGUIItem::RET_TYPE nGUIItem::cItem::sendItem(nItem::E_STOR
 }
 
 rItemList::rParam* nGUIItem::cItem::getParam(rItemList::rParam::PARAM_KIND kind) {
+    // Approximate from the ELF
     rItemList::rParam* v2_0;
     if (mprItemParam == nullptr) {
         v2_0 = nullptr;
@@ -310,6 +316,7 @@ bool nGUIItem::cItem::isCheckMode() {
 }
 
 nCharacterData::ITEM_BAG_TYPE nGUIItem::cItem::getItemBagType() const {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mBagType) <= 31) {
         if (((0xE0038000ul >> (static_cast<unsigned long>(mBagType) & 31)) & 1ul) == 0) {
             return ::nCharacterData::ITEM_BAG_TYPE_PL;
@@ -349,6 +356,7 @@ __attribute__((weak)) void nGUIItem::cItemList::loadList(cOmControl* pOmCtrl) {
 }
 
 bool nGUIItem::cItemList::execSort(sItemManager::cItemBag::ITEM_CATEGORY cat, sItemManager::cSortParam::SORT_TYPE sortType, sItemManager::cSortParam::SORT_DIR sortDir) {
+    // Approximate from the ELF
     sItemManager* t0 = ::sItemManager::getInstance();
     if (mTargetStorage != mChangeStorage) {
         nCharacterData::ITEM_BAG_TYPE t1 = t0->getItemBagType(mBagType);
@@ -385,6 +393,7 @@ bool nGUIItem::cItemList::execSort(sItemManager::cItemBag::ITEM_CATEGORY cat, sI
 }
 
 void nGUIItem::cItemList::deleteAll() {
+    // Approximate from the ELF
     unsigned int i0_8 = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -544,6 +553,7 @@ __attribute__((weak)) MtObject* nGUIItem::cItemList::MyDTI::newInstance() const 
 }
 
 void nGUIItem::cLoadCategory::setEnableCategory(sItemManager::cItemBag::ITEM_CATEGORY cat, bool b) {
+    // Approximate from the ELF
     s32 idx = ::sItemManager::cItemBag::getStorageCategoryIndex(cat);
     mEnableCategory.elems[(static_cast<unsigned int>(idx) <= 6) ? static_cast<unsigned int>(idx) : 0u] = b;
 }

@@ -32,6 +32,7 @@ MtDTI& cShlParamReflectWall::getShlDTI() const {
 }
 
 cShlParamReflectWall::~cShlParamReflectWall() {
+    // Approximate from the ELF
 }
 
 void cShlParamReflectWall::createProperty(MtPropertyList& s) {

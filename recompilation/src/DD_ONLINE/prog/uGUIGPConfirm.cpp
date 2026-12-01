@@ -127,6 +127,7 @@ __attribute__((weak)) void uGUIGPConfirm::updateWait1st() {
 }
 
 void uGUIGPConfirm::updateWait() {
+    // Approximate from the ELF
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     mBrowserArea.update(getDeltaTime());
     sBrowser::getInstance()->mIsCursorDraw = !static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isActiveMouse();
@@ -195,6 +196,7 @@ u32 uGUIGPConfirm::evCtrlCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPConfirm::evCtrlCursorLR(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (!static_cast<sGUIExt*>(sGUI::getInstance())->isEnableBrowser()) {
         if (mpCtrl != nullptr) {
             if (mpCtrl->mCurrentPos != 0) {

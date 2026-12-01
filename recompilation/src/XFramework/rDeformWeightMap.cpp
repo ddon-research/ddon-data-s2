@@ -327,6 +327,7 @@ inline rDeformWeightMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 rDeformWeightMap::MyDTI rDeformWeightMap::DTI("rDeformWeightMap", &::cResource::DTI, 304ul, 0u, 0u);
 
 MtObject* rDeformWeightMap::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rDeformWeightMap;
 }
 

@@ -242,6 +242,7 @@ __attribute__((weak)) bool sOmManager::isEnableArc(s32 omID) {
 }
 
 void sOmManager::addOmArcLoaderLock(s32 omID, u32 thisID, f32 len, u32 prio, bool bOmIns) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -268,6 +269,7 @@ __attribute__((weak)) void sOmManager::releaseOmArcLoaderLock(s32 omID, u32 this
 }
 
 __attribute__((weak)) void sOmManager::releaseOmArcLoaderAll() {
+    // Approximate from the ELF
     if (mArcLoader.mAutoDelete) {
         u32 v3_0;
         if (mArcLoader.mLength != 0) {
@@ -324,6 +326,7 @@ __attribute__((weak)) void sOmManager::releaseOmCtrl(cOmControl* pctrl) {
 }
 
 cOmControl* sOmManager::getOmCtrl(u32 uniqueId) {
+    // Approximate from the ELF
     if (mRefOmCtrlArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -339,6 +342,7 @@ cOmControl* sOmManager::getOmCtrl(u32 uniqueId) {
 }
 
 cOmControl* sOmManager::getOmCtrlFromIndex(u32 index) {
+    // Approximate from the ELF
     if (index < mRefOmCtrlArray.mLength) {
         return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)]);
     } else {
@@ -367,11 +371,24 @@ __attribute__((weak)) void sOmManager::applyWorldOffset(const MtVector3& offset,
 }
 
 __attribute__((weak)) cOmControl* sOmManager::createOmInsCtrl(s32 omID) {
-    DDON_STUB("sOmManager::createOmInsCtrl")
-    return nullptr;
+    cOmControl* pctrl = new (16u) cOmControl;
+    if (pctrl == nullptr) {
+        return nullptr;
+    }
+    
+    if (mThreadSafe | cSystem::mJobSafe) {
+        mCS.lock();
+    }
+    pctrl->mCtrlType = 1u;
+    mOmIns.add(pctrl);
+    if (mThreadSafe | cSystem::mJobSafe) {
+        mCS.unlock();
+    }
+    return pctrl;
 }
 
 void sOmManager::releaseOmInsCtrl(cOmControl* pctrl) {
+    // Approximate from the ELF
     if (pctrl != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -458,6 +475,7 @@ void sOmManager::releaseOmInsCtrl(cOmControl* pctrl) {
 }
 
 uOmSwingInstancing* sOmManager::getOmInsUnit(s32 omID) {
+    // Approximate from the ELF
     if (mpuOmIns.mLength != 0) {
         u32 ucnt = 0;
         do {
@@ -488,6 +506,7 @@ __attribute__((weak)) cOmTreeControl* sOmManager::createTreeInsCtrl(s32 omID) {
 }
 
 void sOmManager::releaseTreeInsCtrl(cOmTreeControl* pctrl) {
+    // Approximate from the ELF
     if (pctrl == nullptr) {
         return;
     }
@@ -551,6 +570,7 @@ void sOmManager::releaseTreeInsCtrl(cOmTreeControl* pctrl) {
 }
 
 uOmSwingInstancing* sOmManager::getTreeInsUnit(s32 omID) {
+    // Approximate from the ELF
     if (mpuTreeIns.mLength != 0) {
         u32 ucnt = 0;
         do {
@@ -587,6 +607,7 @@ void sOmManager::fadeIn(f32 frame) {
 }
 
 bool sOmManager::isDoor(u32 uniqueId) {
+    // Approximate from the ELF
     if (mRefOmCtrlArray.mLength != 0) {
         unsigned int i0 = 0;
         do {
@@ -606,6 +627,7 @@ bool sOmManager::isDoor(u32 uniqueId) {
 }
 
 bool sOmManager::isCanOpenDoor(u32 uniqueId) {
+    // Approximate from the ELF
     if (mRefOmCtrlArray.mLength != 0) {
         unsigned int i0 = 0;
         do {
@@ -660,6 +682,7 @@ __attribute__((weak)) bool sOmManager::isBreakable(u32 uniqueId) {
 }
 
 bool sOmManager::isUseItem(u32 uniqueID) {
+    // Approximate from the ELF
     if (mRefOmCtrlArray.mLength != 0) {
         unsigned int i0 = 0;
         do {
@@ -707,6 +730,7 @@ const MtVector3& sOmManager::getAtkOmPosNum(u32 index) {
 }
 
 cOmControl* sOmManager::getTarasuk() {
+    // Approximate from the ELF
     if (mFastOmCtrlArray.mLength != 0) {
         u32 cnt = 0;
         do {
@@ -754,6 +778,7 @@ bool sOmManager::isMoveFloorNow() {
 }
 
 MtVector3 sOmManager::getOmRealPos(u32 index) {
+    // Approximate from the ELF
     if (index < mRefOmCtrlArray.mLength) {
         if (mRefOmCtrlArray.getBuffer()[static_cast<int>(index)] != nullptr) {
             return static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mLot.mPos;
@@ -763,6 +788,7 @@ MtVector3 sOmManager::getOmRealPos(u32 index) {
 }
 
 u32 sOmManager::getOmMapIcon(u32 index) {
+    // Approximate from the ELF
     if (index < mRefOmCtrlArray.mLength) {
         if (mRefOmCtrlArray.getBuffer()[static_cast<int>(index)] != nullptr) {
             if (!static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mbMapNone) {
@@ -888,6 +914,7 @@ __attribute__((weak)) void sOmManager::getOmMapErase(u32 index, MtVector3& out_p
 }
 
 void sOmManager::getOmBadStatus(u32 index, MtVector3& out_pos, f32& out_radius, f32& out_height) {
+    // Approximate from the ELF
     if (index < mRefOmCtrlArray.mLength) {
         if (mRefOmCtrlArray.getBuffer()[static_cast<int>(index)] != nullptr) {
             if (static_cast<cOmControl*>(mRefOmCtrlArray.getBuffer()[static_cast<int>(index)])->mpOmParam != nullptr) {
@@ -929,6 +956,7 @@ u32 sOmManager::getGatherGrp(cOmControl* pctrl) {
 }
 
 void sOmManager::loadNyoro() {
+    // Approximate from the ELF
     if (!mbLoadNyoro) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -950,6 +978,7 @@ void sOmManager::loadNyoro() {
 }
 
 void sOmManager::releaseNyoro() {
+    // Approximate from the ELF
     if (!mbLoadNyoro) {
         return;
     }
@@ -968,6 +997,7 @@ void sOmManager::releaseNyoro() {
 }
 
 bool sOmManager::addBad(u32 omID, s32& pitch) {
+    // Approximate from the ELF
     unsigned int i0_0;
     unsigned int* p0_1;
     if (mThreadSafe || (cSystem::mJobSafe)) {
@@ -1040,6 +1070,7 @@ bool sOmManager::addBad(u32 omID, s32& pitch) {
 }
 
 void sOmManager::deleteBad(u32 omID) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1071,6 +1102,7 @@ void sOmManager::deleteBad(u32 omID) {
 }
 
 void sOmManager::startCutscene(const MtTypedArray<cEventParam::cOmList>* pomlist) {
+    // Approximate from the ELF
     mbCutscene = true;
     mpCutSceneOmList = pomlist;
     mCutsceneLoadFrame = 0;
@@ -1212,6 +1244,7 @@ __attribute__((weak)) bool sOmManager::isDoneGimmick(u32 in_uid) {
 }
 
 uBaseModel* sOmManager::getLayoutUnit(u32 uniqueId) {
+    // Approximate from the ELF
     if (mRefOmCtrlArray.mLength != 0) {
         unsigned int i1 = 0;
         do {
@@ -1232,6 +1265,7 @@ __attribute__((weak)) void sOmManager::moveAQC() {
 }
 
 void sOmManager::setUnitGroup(bool flag, s32 omNo, u32 setGroup) {
+    // Approximate from the ELF
     u32 num = mRefOmCtrlArray.mLength;
     if (num != 0) {
         for (unsigned int i0_9 = 0;;) {
@@ -1302,6 +1336,7 @@ void sOmManager::setUnitGroup(bool flag, s32 omNo, u32 setGroup) {
 }
 
 void sOmManager::setUnitGroup(bool flag, uBaseModel* pMdl, u32 setGroup) {
+    // Approximate from the ELF
     if (pMdl == nullptr) {
         return;
     }
@@ -1364,6 +1399,7 @@ void sOmManager::reset() {
 }
 
 void sOmManager::clear() {
+    // Approximate from the ELF
     this->sUnitManager::clear();
     mRnoFade = 0;
     mLoadFrame = 0;
@@ -1390,6 +1426,7 @@ __attribute__((weak)) void sOmManager::move() {
 }
 
 __attribute__((weak)) void sOmManager::releaseAllOmCtrlDirect() {
+    // Approximate from the ELF
     mbDeleteAll = true;
     u32 num = mpuOmIns.mLength;
     if (num != 0) {
@@ -1675,6 +1712,7 @@ __attribute__((weak)) bool sOmManager::isStageInitOK() {
 }
 
 u32 sOmManager::getGatheringItem(u32 type, u32* buff, u32 buff_size) {
+    // Approximate from the ELF
     unsigned int v2_7;
     if (mprGatheringItem == nullptr) {
         v2_7 = 0;
@@ -1746,6 +1784,7 @@ __attribute__((weak)) void sOmManager::setShell(const MtVector3& pos, uDDOModel*
 }
 
 void sOmManager::add603000(cOmControl* pctrl) {
+    // Approximate from the ELF
     if (pctrl == nullptr) {
         return;
     }
@@ -1766,6 +1805,7 @@ void sOmManager::add603000(cOmControl* pctrl) {
 }
 
 void sOmManager::remove603000(cOmControl* pctrl) {
+    // Approximate from the ELF
     cOmControl* * p0 = &mpCtrl603000[0];
     u32 cnt = 0;
     if (pctrl != nullptr) {
@@ -1782,6 +1822,7 @@ void sOmManager::remove603000(cOmControl* pctrl) {
 }
 
 __attribute__((weak)) void sOmManager::releaseWarpList() {
+    // Approximate from the ELF
     if (mWarpList.mLength != 0) {
         u32 v0_0 = mWarpList.mLength;
         unsigned int i0_3 = 0;
@@ -1860,6 +1901,7 @@ __attribute__((weak)) void sOmManager::moveWarpList() {
 }
 
 void sOmManager::addWarpArcLoader(s32 stageNo, s32 startPos) {
+    // Approximate from the ELF
     if (mpOmLoadList != nullptr) {
         cOmLoadList* pList = mpOmLoadList->searchData(stageNo, startPos);
         if (pList != nullptr) {
@@ -1998,6 +2040,7 @@ sOmManager::cClanEmblemTextureCtrl::~cClanEmblemTextureCtrl() {
 }
 
 void sOmManager::cClanEmblemTextureCtrl::setup() {
+    // Approximate from the ELF
     rRenderTargetTexture* t0 = mpRenderTargetTexture;
     if (t0 != nullptr) {
         t0->release();

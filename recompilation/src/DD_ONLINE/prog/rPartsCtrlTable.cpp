@@ -21,6 +21,7 @@ void cPartsCtrlTable::createProperty(MtPropertyList& s) {
 }
 
 bool cPartsCtrlTable::isPartsDisp(u32 no) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mPartsDisp[no >> 5]) >> static_cast<unsigned long>(no & 31u)) & 1ul) != 0;
 }
 
@@ -39,6 +40,7 @@ inline cPartsCtrlTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cPartsCtrlTable::MyDTI cPartsCtrlTable::DTI("cPartsCtrlTable", &::MtObject::DTI, 80ul, 0u, 0u);
 
 MtObject* cPartsCtrlTable::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cPartsCtrlTable;
 }
 
@@ -87,11 +89,13 @@ template cPartsCtrlTable* rTbl2<cPartsCtrlTable>::getData(unsigned int);
 
 template bool rTbl2<cPartsCtrlTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cPartsCtrlTable>::loadCore(MtDataReader&);
 
 template const cPartsCtrlTable* rTbl2<cPartsCtrlTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cPartsCtrlTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cPartsCtrlTable>::~rTbl2();
 

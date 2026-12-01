@@ -120,6 +120,7 @@ __attribute__((weak)) void uStagePartsCtrl::kill() {
 }
 
 void uStagePartsCtrl::updatePtr() {
+    // Approximate from the ELF
     if (mpFltrSchdl != nullptr) {
         if (!mpFltrSchdl->isEnable()) {
             mpFltrSchdl = nullptr;
@@ -181,6 +182,7 @@ __attribute__((weak)) void uStagePartsCtrl::addAndLoadSplitArc(const s32 stageNo
 }
 
 bool uStagePartsCtrl::isSetup() {
+    // Approximate from the ELF
     if (!mIsSetup) {
         return false;
     }
@@ -209,6 +211,7 @@ s32 uStagePartsCtrl::getAreaNo(u32 idx) const {
 }
 
 bool uStagePartsCtrl::isSbc(const s32 x, const s32 z) const {
+    // Approximate from the ELF
     if (z > -1) {
         if (mpStageResource != nullptr) {
             if (static_cast<unsigned int>(z) < mpStageResource->getAreaNum()) {
@@ -304,6 +307,7 @@ MT_CTSTR uStagePartsCtrl::getMdlSdlPath(s32 areaNo) const {
 }
 
 cSplitBgm* uStagePartsCtrl::getSplitBgmInfo(const MtVector3& targetPos) const {
+    // Approximate from the ELF
     s32 posX = 0;
     s32 posZ = 0;
     if (calcPartsArea(targetPos, posX, posZ)) {
@@ -350,6 +354,7 @@ uSoundOcclusion* uStagePartsCtrl::getSoundOcclusion() const {
 }
 
 s32 uStagePartsCtrl::getPartsIndexNo(cAISvNavPathFinding* pNavPath) {
+    // Approximate from the ELF
     s32 num = mPartsDataAry.mLength;
     s32 i = 0;
     if (num > 0) {
@@ -374,6 +379,7 @@ s32 uStagePartsCtrl::getPartsIndexNo(cAISvNavPathFinding* pNavPath) {
 }
 
 void uStagePartsCtrl::stopMoveUnitLight(bool sleep) {
+    // Approximate from the ELF
     if (mPartsDataAry.mLength != 0) {
         u32 v0_0 = mPartsDataAry.mLength;
         unsigned int i0_9 = 0;
@@ -498,6 +504,7 @@ __attribute__((weak)) void uStagePartsMdl::move() {
 }
 
 void uStagePartsMdl::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;

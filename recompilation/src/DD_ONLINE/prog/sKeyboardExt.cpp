@@ -25,6 +25,7 @@ sKeyboardExt::~sKeyboardExt() {
 }
 
 void sKeyboardExt::move() {
+    // Approximate from the ELF
     this->sKeyboard::move();
     if (mKeyStateClearNum != 0) {
         mKeyState[6] = 0;

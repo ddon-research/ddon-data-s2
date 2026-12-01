@@ -114,6 +114,7 @@ void* cpJob01::operator new(size_t sz, u32 align) {
 }
 
 cpJob01::~cpJob01() {
+    // Approximate from the ELF
 }
 
 void cpJob01::setup() {
@@ -185,6 +186,7 @@ __attribute__((weak)) void cpJob01::callbackReplaceHitInfo_Def(cHitInfo* pHitInf
 }
 
 void cpJob01::callbackAttack(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (t0 == nullptr) {
         return;
@@ -214,6 +216,7 @@ __attribute__((weak)) void cpJob01::checkReplaceInfo(cHitInfoAfter& HitInfo) {
 }
 
 bool cpJob01::checkCndEnableDelayCombo() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8217u, nHuman::JOB_ID_TOP);
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -234,6 +237,7 @@ bool cpJob01::checkCndEnableDelayCombo() const {
 }
 
 bool cpJob01::isCanCustom13() {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if ((mpHuman->getActMgrPtr() != nullptr) && ((mpHuman->getActMgrPtr()->getActionNo() & 0xFFFFFFFCu) != 4136)) {
             return true;

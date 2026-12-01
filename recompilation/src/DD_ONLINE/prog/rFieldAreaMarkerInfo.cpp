@@ -44,6 +44,7 @@ MT_CTSTR rFieldAreaMarkerInfo::getExt() const {
 }
 
 rFieldAreaMarkerInfo::~rFieldAreaMarkerInfo() {
+    // Approximate from the ELF
     if (mMarkerInfoList.mLength != 0) {
         u32 v0_0 = mMarkerInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -125,6 +126,7 @@ void rFieldAreaMarkerInfo::cMarkerInfo::load(MtDataReader& r) {
 }
 
 void rFieldAreaMarkerInfo::cMarkerInfo::save(MtDataWriter& w) {
+    // Approximate from the ELF
     MtFloat3 frame56;
     frame56.x = mPos.x;
     frame56.y = mPos.y;
@@ -140,6 +142,7 @@ inline rFieldAreaMarkerInfo::cMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 rFieldAreaMarkerInfo::cMarkerInfo::MyDTI rFieldAreaMarkerInfo::cMarkerInfo::DTI("rFieldAreaMarkerInfo::cMarkerInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* rFieldAreaMarkerInfo::cMarkerInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rFieldAreaMarkerInfo::cMarkerInfo;
 }
 

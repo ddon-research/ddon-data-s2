@@ -125,6 +125,7 @@ __attribute__((weak)) void nPhysics::RigidBody::wakeup() {
 }
 
 void nPhysics::RigidBody::destroy() {
+    // Approximate from the ELF
     nPhysics::RIGID_BODY_STATUS* t0 = mStatus;
     if ((t0->CurrentStatus & 0x800000u) != 0) {
         if ((t0->Status & 0x800000u) != 0) {
@@ -138,6 +139,7 @@ void nPhysics::RigidBody::destroy() {
 }
 
 void nPhysics::RigidBody::enable() {
+    // Approximate from the ELF
     nPhysics::RIGID_BODY_STATUS* t0 = mStatus;
     if ((t0->CurrentStatus & 0x800000u) == 0) {
         return;
@@ -152,6 +154,7 @@ void nPhysics::RigidBody::enable() {
 }
 
 void nPhysics::RigidBody::disable() {
+    // Approximate from the ELF
     nPhysics::RIGID_BODY_STATUS* t0 = mStatus;
     if ((t0->CurrentStatus & 0x800000u) != 0) {
         return;
@@ -165,6 +168,7 @@ void nPhysics::RigidBody::disable() {
 }
 
 void nPhysics::RigidBody::setID(const u32 id) {
+    // Approximate from the ELF
     mID = id;
     mCurrentData = &(::nPhysics::System::mInstance)->mCurrentRigidBodyData[id];
     mPreviousData = &(::nPhysics::System::mInstance)->mPreservedRigidBodyData[id * 2u];

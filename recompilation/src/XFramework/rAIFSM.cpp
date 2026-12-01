@@ -25,6 +25,7 @@ const MtDTI& cAIFSMCluster::getDTI() const {
 }
 
 cAIFSMCluster::~cAIFSMCluster() {
+    // Approximate from the ELF
     if (mpNodeList != nullptr) {
         if (mNodeNum != 0) {
             u32 v0_0 = mNodeNum;
@@ -81,6 +82,7 @@ __attribute__((weak)) void cAIFSMCluster::copy(cAIFSMCluster* pSource) {
 }
 
 __attribute__((weak)) bool cAIFSMCluster::createNodeList(u32 num) {
+    // Approximate from the ELF
     if (mpNodeList != nullptr) {
         if (mNodeNum != 0) {
             u32 v0_0 = mNodeNum;
@@ -200,6 +202,7 @@ const MtDTI& cAIFSMNode::getDTI() const {
 }
 
 __attribute__((noinline)) cAIFSMNode::~cAIFSMNode() {
+    // Approximate from the ELF
     if (mpLinkList != nullptr) {
         if (mLinkNum != 0) {
             u32 v0_0 = mLinkNum;
@@ -284,6 +287,7 @@ void cAIFSMNode::createProperty(MtPropertyList& s) {
 }
 
 void cAIFSMNode::setup() {
+    // Approximate from the ELF
     if (mProcessNum == 0) {
         if (mpSubCluster != nullptr) {
             mpSubCluster->setup();
@@ -306,6 +310,7 @@ __attribute__((weak)) void cAIFSMNode::copy(cAIFSMNode* pSource) {
 }
 
 __attribute__((weak)) bool cAIFSMNode::createLinkList(u32 num) {
+    // Approximate from the ELF
     if (mpLinkList != nullptr) {
         if (mLinkNum != 0) {
             u32 v0_0 = mLinkNum;
@@ -374,6 +379,7 @@ cAIFSMLink* cAIFSMNode::getLink(u32 index) {
 }
 
 __attribute__((weak)) bool cAIFSMNode::createProcessList(u32 num) {
+    // Approximate from the ELF
     if (mpProcessList != nullptr) {
         if (mProcessNum != 0) {
             u32 v0_0 = mProcessNum;
@@ -577,6 +583,7 @@ inline rAIFSM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 rAIFSM::MyDTI rAIFSM::DTI("rAIFSM", &::cResource::DTI, 144ul, 0u, 0u);
 
 MtObject* rAIFSM::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rAIFSM;
 }
 

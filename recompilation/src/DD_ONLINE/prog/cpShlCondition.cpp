@@ -93,6 +93,7 @@ inline cShlParamCompCustomCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 cShlParamCompCustomCondition::MyDTI cShlParamCompCustomCondition::DTI("cShlParamCompCustomCondition", &::cShlParamCompCondition::DTI, 104ul, 0u, 0u);
 
 MtObject* cShlParamCompCustomCondition::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamCompCustomCondition;
 }
 

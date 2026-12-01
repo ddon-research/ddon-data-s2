@@ -31,6 +31,7 @@ cJumpParam::cJumpParam() {
 }
 
 cJumpParam::~cJumpParam() {
+    // Approximate from the ELF
 }
 
 void cJumpParam::createProperty(MtPropertyList& s) {
@@ -57,6 +58,7 @@ const MtDTI& rJumpParamTbl::getDTI() const {
 }
 
 bool rJumpParamTbl::loadData(MtDataReader& in, cJumpParam* pData) {
+    // Approximate from the ELF
     if (pData != nullptr) {
         f32 t0 = in.readF32();
         pData->mSpeedY = t0;
@@ -126,5 +128,6 @@ template const cJumpParam* rTbl2<cJumpParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cJumpParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cJumpParam>::~rTbl2();
 

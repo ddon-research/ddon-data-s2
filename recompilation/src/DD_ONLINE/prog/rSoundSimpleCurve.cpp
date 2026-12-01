@@ -19,6 +19,7 @@ const MtDTI& rSoundSimpleCurve::getDTI() const {
 }
 
 __attribute__((noinline)) rSoundSimpleCurve::~rSoundSimpleCurve() {
+    // Approximate from the ELF
     if (mElementArray.mLength != 0) {
         u32 v0_0 = mElementArray.mLength;
         unsigned int i0_3 = 0;

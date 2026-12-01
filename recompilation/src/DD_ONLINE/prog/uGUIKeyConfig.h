@@ -669,6 +669,14 @@ inline void* uGUIKeyConfig::cKeySettingInfo::operator new(size_t sz, void* p_add
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIKeyConfig::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIKeyConfig::DTI);
+}
+
+inline void* uGUIKeyConfig::operator new(size_t sz, u32 align) {
+    return uGUIKeyConfig::getAllocator()->memAlloc(sz, align, uGUIKeyConfig::DTI.getID());
+}
+
 inline void uGUIKeyConfig::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIKeyConfig::DTI)->memFree(p_addr);
 }

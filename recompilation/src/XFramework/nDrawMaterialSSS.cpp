@@ -36,8 +36,22 @@ MtUI* nDraw::MaterialSSS::createUI(MtProperty& prop) {
 }
 
 __attribute__((weak)) void nDraw::MaterialSSS::update(f32 dt) {
-    DDON_STUB("nDraw::MaterialSSS::update")
-    /* stub */
+    Material::update(dt);
+    nDraw::ConstantTable* pct = getConstantBuffer(0x97d31288u);
+    if (pct != nullptr) {
+        u32 t1 = static_cast<u32>(reinterpret_cast<const f32*>(pct)[4]);
+        if (mMapSize != t1) {
+            mMapSize = t1;
+            releaseTexture();
+            createTexture();
+        }
+        u32 t2 = static_cast<u32>(reinterpret_cast<const f32*>(pct)[3]);
+        if (mLayerNum != t2) {
+            mLayerNum = t2;
+            releaseTexture();
+            createTexture();
+        }
+    }
 }
 
 __attribute__((weak)) u32 nDraw::MaterialSSS::setDrawState(cDraw* pdraw, nDraw::PASS_TYPE overrideDrawPass) {
@@ -70,6 +84,7 @@ __attribute__((weak)) void nDraw::MaterialSSS::blurDiffuse(cDraw* pdraw, nDraw::
 }
 
 __attribute__((weak)) void nDraw::MaterialSSS::releaseTexture() {
+    // Approximate from the ELF
     if (mpLightMaskTexture != nullptr) {
         mpLightMaskTexture->release();
         mpLightMaskTexture = nullptr;

@@ -41,6 +41,7 @@ void* uGUIPhotoUpload::operator new(size_t sz, u32 align) {
 }
 
 uGUIPhotoUpload::uGUIPhotoUpload() : uGUIBase(0u, false) {
+    // Approximate from the ELF
     mProc = PR_NONE;
     mTimer = 0.0f;
     memset(static_cast<void*>(&mpGUIRes), 0, 300ul);
@@ -52,6 +53,7 @@ uGUIPhotoUpload::uGUIPhotoUpload() : uGUIBase(0u, false) {
 }
 
 __attribute__((noinline)) uGUIPhotoUpload::~uGUIPhotoUpload() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -114,6 +116,7 @@ void uGUIPhotoUpload::updateExit() {
 }
 
 void uGUIPhotoUpload::moveInput() {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mProc) <= 10) {
         if (((12ul >> (static_cast<unsigned long>(mProc) & 31)) & 1ul) == 0) {
             if (((48ul >> (static_cast<unsigned long>(mProc) & 31)) & 1ul) == 0) {
@@ -150,6 +153,7 @@ __attribute__((weak)) void uGUIPhotoUpload::setProc(uGUIPhotoUpload::PR proc) {
 }
 
 __attribute__((weak)) void uGUIPhotoUpload::adjustCursor() {
+    // Approximate from the ELF
     unsigned int i0_3;
     s32 v0_8;
     s32 v0_9;
@@ -318,8 +322,16 @@ __attribute__((weak)) void uGUIPhotoUpload::adjustCursor() {
 }
 
 __attribute__((weak)) void uGUIPhotoUpload::updateInput() {
-    DDON_STUB("uGUIPhotoUpload::updateInput")
-    /* stub */
+    if (mReference.mComment.isEndKeyboard()) {
+        MtString replaceWord;
+        cGUIUtility::replaceNGWord(
+            replaceWord,
+            // workaround
+            reinterpret_cast<const MtString*>(reinterpret_cast<const u8*>(&mReference.mComment) + 0x110)->ptr(),
+            0u);
+        mReference.mComment.setMessage(replaceWord.ptr());
+        setProc(PR_EDIT);
+    }
 }
 
 __attribute__((weak)) bool uGUIPhotoUpload::setupCategory() {
@@ -372,6 +384,7 @@ inline uGUIPhotoUpload::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUIPhotoUpload::MyDTI uGUIPhotoUpload::DTI("uGUIPhotoUpload", &::uGUIBase::DTI, 5728ul, 0u, 0u);
 
 MtObject* uGUIPhotoUpload::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIPhotoUpload;
 }
 

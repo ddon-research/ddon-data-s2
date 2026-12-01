@@ -96,6 +96,7 @@ void* uGUIPopTopSel::operator new(size_t sz, u32 align) {
 }
 
 u32 uGUIPopTopSel::GetClanMode() {
+    // Approximate from the ELF
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isBelongClan()) {
         return static_cast<u32>(static_cast<unsigned long>(static_cast<sNetworkExt*>(sNetwork::getInstance())->isClanLeader()) | 4);
     } else {
@@ -243,6 +244,7 @@ void uGUIPopTopSel::moveInput() {
 }
 
 void uGUIPopTopSel::moveEvent() {
+    // Approximate from the ELF
     if (static_cast<int>(getInputEvent()) <= 65) {
         if (getInputEvent() != 2) {
             if (getInputEvent() != 4) {

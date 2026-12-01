@@ -217,6 +217,7 @@ const MtDTI& rStageJoint::Info::getDTI() const {
 }
 
 rStageJoint::Info::~Info() {
+    // Approximate from the ELF
 }
 
 void rStageJoint::Info::createProperty(MtPropertyList& s) {
@@ -348,6 +349,7 @@ u64 rStageJoint::Info::getZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE type) const {
 }
 
 bool rStageJoint::Info::hasInfo() const {
+    // Approximate from the ELF
     const char* v0_1 = &mScrSbc[0][0];
     unsigned int i0_2 = 0;
     bool b1_0;

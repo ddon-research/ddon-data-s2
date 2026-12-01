@@ -58,6 +58,7 @@ __attribute__((weak)) cQuestTask* cQuestManagerBase::getQuestTask(nQuest::QUEST_
 }
 
 bool cQuestManagerBase::hasEndDistributionQuest() const {
+    // Approximate from the ELF
     const u32 questNum = getQuestNum();
     bool b2_0;
     if (questNum == 0) {
@@ -81,6 +82,7 @@ bool cQuestManagerBase::hasEndDistributionQuest() const {
 }
 
 void cQuestManagerBase::cancelQuestNotOrder() {
+    // Approximate from the ELF
     const u32 taskNum = mQuestTask.mLength;
     if (taskNum != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -103,6 +105,7 @@ __attribute__((weak)) void cQuestManagerBase::cancelQuestNotOrderEndDistribution
 }
 
 void cQuestManagerBase::deleteQuestTask(cQuestTask* pTask) {
+    // Approximate from the ELF
     cQuestSvRequestManager* t0 = sQuestManagerExt::getInstance()->getQuestSvRequestMgr();
     t0->deleteRequestQueue(pTask->getScheduleId());
     cQuestMarkerManager* t1 = sQuestManagerExt::getInstance()->getQuestMarkerMgr();
@@ -155,6 +158,7 @@ void cQuestManagerBase::deleteQuestTask(cQuestTask* pTask) {
 }
 
 void cQuestManagerBase::initStage() {
+    // Approximate from the ELF
     const u32 questNum = getQuestNum();
     if (questNum != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -177,6 +181,7 @@ __attribute__((weak)) cQuestTask* cQuestManagerBase::newInstanceTask(nQuest::QUE
 }
 
 void cQuestManagerBase::addTask(cQuestTask* pTask) {
+    // Approximate from the ELF
     if (pTask == nullptr) {
         return;
     }
@@ -205,6 +210,7 @@ void cQuestManagerBase::updateQuestTask(cQuestTask* pTask) {
 }
 
 void cQuestManagerBase::release() {
+    // Approximate from the ELF
     u32 i = 0;
     if (mQuestTask.mLength != 0) {
         do {
@@ -215,6 +221,7 @@ void cQuestManagerBase::release() {
 }
 
 void cQuestManagerBase::move() {
+    // Approximate from the ELF
     if (mQuestTask.mLength != 0) {
         unsigned int i0_8 = 0;
         u32 v0_10 = mQuestTask.mLength;
@@ -284,6 +291,7 @@ void cQuestManagerBase::noticeDecideDeliverItem(nQuest::SCHEDULE_ID scheduleId) 
 }
 
 void cQuestManagerBase::callbackReloadMasterData() {
+    // Approximate from the ELF
     if (mQuestTask.mLength == 0) {
         getQuestList();
         return;
@@ -322,6 +330,7 @@ cQuestManagerBase::cQuestManagerBase(MT_CTSTR managerName) {
 }
 
 cQuestManagerBase::~cQuestManagerBase() {
+    // Approximate from the ELF
     unsigned int i3 = 0;
     if (mQuestTask.mLength != 0) {
         do {

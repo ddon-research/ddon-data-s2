@@ -51,6 +51,7 @@ void* uGUIBoxGachaInfo::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIBoxGachaInfo::~uGUIBoxGachaInfo() {
+    // Approximate from the ELF
     if (mpDetail != nullptr) {
         mpDetail->kill();
         mpDetail = nullptr;
@@ -185,6 +186,7 @@ void uGUIBoxGachaInfo::dlAbort() {
 }
 
 void uGUIBoxGachaInfo::setBoxFlag(bool flag) {
+    // Approximate from the ELF
     bool t0 = mBox;
     mBox = flag;
     if (t0 != flag) {
@@ -307,6 +309,7 @@ __attribute__((weak)) void uGUIBoxGachaInfo::moveEvent() {
 }
 
 __attribute__((weak)) void uGUIBoxGachaInfo::init() {
+    // Approximate from the ELF
     cGUIObjMessage* t0 = mSummary.mpObjImgMsg;
     setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 39u), 0u, false);
     if (mSummary.mpObjImgMsg != nullptr) {
@@ -563,6 +566,7 @@ void uGUIBoxGachaInfo::updateJpegLoader() {
 }
 
 void uGUIBoxGachaInfo::listLotUpdate(uGUIBoxGachaInfo::cLotList* pLot, uGUIBoxGachaInfo::cLotInfo* pInfo) {
+    // Approximate from the ELF
     if (pLot == nullptr) {
         return;
     }
@@ -640,6 +644,7 @@ void uGUIBoxGachaInfo::evCancel() {
 }
 
 void uGUIBoxGachaInfo::evAdjustTab() {
+    // Approximate from the ELF
     adjustTabCursor(true);
     setWindowActive(true);
     mIsForceRefresh = true;
@@ -667,6 +672,7 @@ void uGUIBoxGachaInfo::evAdjustTab() {
 }
 
 u32 uGUIBoxGachaInfo::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mIsNowRequestBoughtItemNum) {
         if (msg != nullptr) {
             msg->changeSE = 0;
@@ -701,6 +707,7 @@ u32 uGUIBoxGachaInfo::evCtrlTabLRMove(cControl::Message* msg) {
 }
 
 u32 uGUIBoxGachaInfo::evCtrlBtnClick(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg->mouse_hit_id == 1) {
         mGPBtn.uGUIBase::cReferenceUIButton::setFocus(true);
         mResetBtn.uGUIBase::cReferenceUIButton::setFocus(true);
@@ -773,8 +780,7 @@ inline uGUIBoxGachaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 uGUIBoxGachaInfo::MyDTI uGUIBoxGachaInfo::DTI("uGUIBoxGachaInfo", &::uGUIsMenuBase::DTI, 44688ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIBoxGachaInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBoxGachaInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIBoxGachaInfo;
 }
 
 const MtDTI& uGUIBoxGachaInfo::cLotList::getDTI() const {

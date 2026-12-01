@@ -39,6 +39,7 @@ uGUIClanEmblem::uGUIClanEmblem() : uGUIBase(0u, false), mpGUIRes(static_cast<rGU
 }
 
 uGUIClanEmblem::~uGUIClanEmblem() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }

@@ -69,6 +69,7 @@ __attribute__((weak)) bool rSoundEQ::load(MtStream& in) {
 }
 
 rSoundEQ::cEQData* rSoundEQ::getEQDataFromId(s32 id) {
+    // Approximate from the ELF
     if (mpIdToIndexTbl != nullptr) {
         if (id < static_cast<int>(mIdToIndexTblNum)) {
             if (mpIdToIndexTbl[id] != 0xFFFF) {

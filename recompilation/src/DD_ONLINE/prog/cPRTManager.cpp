@@ -130,6 +130,7 @@ __attribute__((weak)) void cPRTManager::entryParty(u32 index) {
 }
 
 void cPRTManager::leaveParty(u32 index) {
+    // Approximate from the ELF
     if (index != static_cast<unsigned int>(sGame::getInstance()->getSelfMemberIndex())) {
         static_cast<sNetworkExt*>(sNetwork::getInstance())->clrNotifySync(mReadyBit, static_cast<s32>(index));
         static_cast<sNetworkExt*>(sNetwork::getInstance())->clrNotifySync(mReadyOKBit, static_cast<s32>(index));

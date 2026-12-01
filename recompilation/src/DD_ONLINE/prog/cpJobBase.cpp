@@ -88,6 +88,7 @@ u32 cpJobBase::replaceCollisionAttr(u32 attr, const cCollNode* pCollNode) {
 }
 
 void cpJobBase::setOwner(MtObject* pOwner) {
+    // Approximate from the ELF
     mpOwner = pOwner;
     const MtDTI& t0 = pOwner->getDTI();
     MT_CTSTR v0_1 = uHuman::DTI.mName;
@@ -189,6 +190,7 @@ void cpJobBase::setStaminaParam(MT_CTSTR tag, MT_CTSTR id) {
 }
 
 void cpJobBase::setCameraParam(MT_CTSTR tag, MT_CTSTR id) {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;

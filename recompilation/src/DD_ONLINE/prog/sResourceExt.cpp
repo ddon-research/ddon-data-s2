@@ -49,6 +49,7 @@ cResource* sResourceExt::create(u64 id) {
 }
 
 cResource* sResourceExt::findResourceTbl(const MtDTI& dti, MT_CTSTR path) {
+    // Approximate from the ELF
     u64 id = makeID(dti, path);
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {

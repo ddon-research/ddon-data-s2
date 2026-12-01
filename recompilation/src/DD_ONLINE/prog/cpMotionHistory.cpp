@@ -22,6 +22,7 @@ void* cpMotionHistory::operator new(size_t sz, u32 align) {
 }
 
 cpMotionHistory::cpMotionHistory() {
+    // Approximate from the ELF
     mpParentUnit = nullptr;
     mIsSetHistory = false;
     mBaseMotTypeStartNo = 0;
@@ -64,6 +65,7 @@ __attribute__((weak)) void cpMotionHistory::calcHistoryBlend() {
 }
 
 void cpMotionHistory::setMotionHistory() {
+    // Approximate from the ELF
     if (mpParentUnit != nullptr) {
         if (mIsSetHistory) {
             if (mpParentUnit->mBlendNum < (mHistoryMotTypeNum + mBaseMotTypeStartNo)) {

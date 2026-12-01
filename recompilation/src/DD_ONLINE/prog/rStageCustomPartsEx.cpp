@@ -299,6 +299,7 @@ u32 rStageCustomPartsEx::getInfiLightNum() const {
 }
 
 rStageCustomParts::Info* rStageCustomPartsEx::searchInfo(u32 areaNo) const {
+    // Approximate from the ELF
     if (getInfoNum() != 0) {
         for (unsigned int i0_3 = 0;;) {
             if (getInfo(i0_3)->mAreaNo == areaNo) {
@@ -328,6 +329,7 @@ const MtDTI& rStageCustomPartsEx::Pattern::getDTI() const {
 }
 
 rStageCustomPartsEx::Pattern::~Pattern() {
+    // Approximate from the ELF
 }
 
 void rStageCustomPartsEx::Pattern::createProperty(MtPropertyList& s) {
@@ -350,6 +352,7 @@ const MtDTI& rStageCustomPartsEx::ColorFog::getDTI() const {
 }
 
 rStageCustomPartsEx::ColorFog::~ColorFog() {
+    // Approximate from the ELF
 }
 
 void rStageCustomPartsEx::ColorFog::createProperty(MtPropertyList& s) {
@@ -440,6 +443,7 @@ const MtDTI& rStageCustomPartsEx::HemiSphLight::getDTI() const {
 }
 
 rStageCustomPartsEx::HemiSphLight::~HemiSphLight() {
+    // Approximate from the ELF
 }
 
 void rStageCustomPartsEx::HemiSphLight::createProperty(MtPropertyList& s) {
@@ -455,6 +459,7 @@ inline rStageCustomPartsEx::HemiSphLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 rStageCustomPartsEx::HemiSphLight::MyDTI rStageCustomPartsEx::HemiSphLight::DTI("rStageCustomPartsEx::HemiSphLight", &::MtObject::DTI, 96ul, 0u, 0u);
 
 MtObject* rStageCustomPartsEx::HemiSphLight::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rStageCustomPartsEx::HemiSphLight;
 }
 
@@ -463,6 +468,7 @@ const MtDTI& rStageCustomPartsEx::InfiLight::getDTI() const {
 }
 
 rStageCustomPartsEx::InfiLight::~InfiLight() {
+    // Approximate from the ELF
 }
 
 void rStageCustomPartsEx::InfiLight::createProperty(MtPropertyList& s) {
@@ -476,6 +482,7 @@ inline rStageCustomPartsEx::InfiLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 rStageCustomPartsEx::InfiLight::MyDTI rStageCustomPartsEx::InfiLight::DTI("rStageCustomPartsEx::InfiLight", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* rStageCustomPartsEx::InfiLight::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rStageCustomPartsEx::InfiLight;
 }
 
@@ -499,6 +506,7 @@ inline rStageCustomPartsEx::AreaParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 rStageCustomPartsEx::AreaParam::MyDTI rStageCustomPartsEx::AreaParam::DTI("rStageCustomPartsEx::AreaParam", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* rStageCustomPartsEx::AreaParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rStageCustomPartsEx::AreaParam;
 }
 
@@ -526,6 +534,7 @@ inline rStageCustomPartsEx::InfoEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 rStageCustomPartsEx::InfoEx::MyDTI rStageCustomPartsEx::InfoEx::DTI("rStageCustomPartsEx::InfoEx", &::rStageCustomParts::Info::DTI, 872ul, 0u, 0u);
 
 MtObject* rStageCustomPartsEx::InfoEx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rStageCustomPartsEx::InfoEx;
 }
 
@@ -534,6 +543,7 @@ const MtDTI& rStageCustomPartsEx::FilterEx::getDTI() const {
 }
 
 rStageCustomPartsEx::FilterEx::~FilterEx() {
+    // Approximate from the ELF
 }
 
 void rStageCustomPartsEx::FilterEx::createProperty(MtPropertyList& s) {

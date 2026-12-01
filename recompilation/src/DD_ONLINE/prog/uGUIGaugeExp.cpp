@@ -127,6 +127,7 @@ __attribute__((weak)) void uGUIGaugeExp::updateWait() {
 }
 
 void uGUIGaugeExp::setupExpEnablePP() {
+    // Approximate from the ELF
     if (mpINST_msg_fix_gauge != nullptr) {
         mpINST_msg_fix_gauge->setSequenceId(0xF4245u);
         play(0.0f);
@@ -161,6 +162,7 @@ void uGUIGaugeExp::setupExpEnablePP() {
 }
 
 void uGUIGaugeExp::setupPp() {
+    // Approximate from the ELF
     if (mpINST_msg_fix_gauge != nullptr) {
         mpINST_msg_fix_gauge->setSequenceId(0xF4244u);
         play(0.0f);

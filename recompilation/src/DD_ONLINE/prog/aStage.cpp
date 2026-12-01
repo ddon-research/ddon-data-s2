@@ -218,10 +218,12 @@ MT_CTSTR aStage::getShaderSegment() {
 }
 
 bool aStage::isRnoMain() {
+    // Approximate from the ELF
     return (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) == 1;
 }
 
 bool aStage::isRno0MainRno1Main() {
+    // Approximate from the ELF
     if (static_cast<unsigned char>(this->cArea::mRno) == 1) {
         return (this->cArea::mRno & 0xFF00u) == 256;
     } else {
@@ -310,6 +312,7 @@ void aStage::move_to_lobby_temple() {
 }
 
 void aStage::move_to_stage() {
+    // Approximate from the ELF
     if (sDialogBase::getInstance()->isDialogExecute()) {
         return;
     }
@@ -385,6 +388,7 @@ __attribute__((weak)) void aStage::moveMain() {
 }
 
 void aStage::execGameMenuOpen() {
+    // Approximate from the ELF
     if (sInputManager::getInstance()->getKeyCommon(nKeyCustom::KEY_CUSTOM_UI_GAME_MENU, nKeyCustom::GET_TRG, nKeyCustom::MODE_CUSTOM, 0u) != 0) {
         if (sInputManager::getInstance()->getKeyCommon(nKeyCustom::KEY_CUSTOM_UI_SC_MULTI, nKeyCustom::GET_ON, nKeyCustom::MODE_CUSTOM, 0u) != 0) {
             sGUI* t0 = sGUI::getInstance();
@@ -560,6 +564,7 @@ __attribute__((weak)) void aStage::createGUIUnit() {
 }
 
 s32 aStage::getNextStage() {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(getJmpStatus() - 1) <= 1) {
         return getJmpStageNo();
     } else {
@@ -586,6 +591,7 @@ __attribute__((weak)) void aStage::setRno1(u8 r1, u8 r2) {
 }
 
 void aStage::updatePtr() {
+    // Approximate from the ELF
     mStageEpvCtrl.updatePtr();
     uScheduler* v0_0;
     if (mpLightSchdl == nullptr) {
@@ -728,6 +734,7 @@ __attribute__((weak)) void aStage::loadScenarioResource(s32 stgNo, u32 load_flag
 }
 
 void aStage::releaseStageResource() {
+    // Approximate from the ELF
     if (mpStageInfo != nullptr) {
         mpStageInfo->release();
         mpStageInfo = nullptr;
@@ -1102,6 +1109,7 @@ __attribute__((weak)) void aStage::loadStageFixFsm() {
 }
 
 bool aStage::addFSMOrderFromName(MT_CTSTR filePath, u32 starter) {
+    // Approximate from the ELF
     if (mpFSMTaskCtrl != nullptr) {
         if (scePthreadMutexLock(&mCs.mCSection) != 0) {
             abort();
@@ -1118,6 +1126,7 @@ bool aStage::addFSMOrderFromName(MT_CTSTR filePath, u32 starter) {
 }
 
 bool aStage::addFSMEventFromName(MT_CTSTR filePath) {
+    // Approximate from the ELF
     if (mpFSMTaskCtrl != nullptr) {
         if (scePthreadMutexLock(&mCs.mCSection) != 0) {
             abort();
@@ -1139,6 +1148,7 @@ __attribute__((weak)) bool aStage::addFSMCamEvFromName(u32 stageNo, s32 eventNo)
 }
 
 bool aStage::addFSMCamEvFromName(MT_CTSTR filePath) {
+    // Approximate from the ELF
     if (mpFSMTaskCtrl != nullptr) {
         if ((sSoundManager::getInstance()->getBattleState() != sBattleState::SYS_STATE_BATTLE) && !sGame::getInstance()->mIsGameOverLobby) {
             uPlayer* t0 = sPlayerManager::getInstance()->getMyPlayer();
@@ -1205,6 +1215,7 @@ void aStage::requestEventPlay(nStage::stEventParam* param) {
 }
 
 bool aStage::isEventMove() {
+    // Approximate from the ELF
     if (static_cast<unsigned char>(this->cArea::mRno) == 10) {
         if ((((this->cArea::mRno >> 8) & 255u) - 2u) > 6u) {
             return false;
@@ -1217,6 +1228,7 @@ bool aStage::isEventMove() {
 }
 
 bool aStage::isFsmEventMove() {
+    // Approximate from the ELF
     if (static_cast<unsigned char>(this->cArea::mRno) == 11) {
         if ((((this->cArea::mRno >> 8) & 255u) - 2u) > 13u) {
             return false;
@@ -1229,6 +1241,7 @@ bool aStage::isFsmEventMove() {
 }
 
 void aStage::setFsmEvent(bool sleep) {
+    // Approximate from the ELF
     if (mbFsmEvent == sleep) {
         return;
     }
@@ -1252,6 +1265,7 @@ __attribute__((weak)) void aStage::stopMoveUnit(bool sleep) {
 }
 
 void aStage::stopMoveUnitLight(bool sleep, s32 event_no) {
+    // Approximate from the ELF
     cEventParam* t0 = sEventManager::getInstance()->getEventParam(event_no);
     if (t0 == nullptr) {
         return;
@@ -1354,6 +1368,7 @@ __attribute__((weak)) void aStage::setTutorialEquip() {
 }
 
 void aStage::resetTutorialEquip() {
+    // Approximate from the ELF
     if (!static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
         return;
     }
@@ -1396,6 +1411,7 @@ __attribute__((weak)) void aStage::warpPlPos(u32 startPosNo) {
 }
 
 void aStage::loadResUnitCtrl() {
+    // Approximate from the ELF
     if ((sZoneUnitCtrl::mpInstance) == nullptr) {
         return;
     }
@@ -1425,6 +1441,7 @@ bool aStage::isEndCreditGUI() {
 }
 
 void aStage::setStageFeature(const CommonU32Vec& featureVec) {
+    // Approximate from the ELF
     mStageFeature[4] = 0;
     mStageFeature[2] = 0;
     mStageFeature[3] = 0;
@@ -1509,6 +1526,7 @@ bool aStage::isHouse(s32 stgNo) {
         921,
         930,
     };
+    // Approximate from the ELF
     u32 i = 0;
     int* p2 = keep_stage_list;
     do {

@@ -360,6 +360,10 @@ inline void MtFile::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtFile::DTI)->memFree(p_addr);
 }
 
+inline void* MtFile::FileInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::MtFile::FileInfo::DTI)->memAlloc(sz, align, ::MtFile::FileInfo::DTI.::MtDTI::mID);
+}
+
 inline void MtFile::FileInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtFile::FileInfo::DTI)->memFree(p_addr);
 }

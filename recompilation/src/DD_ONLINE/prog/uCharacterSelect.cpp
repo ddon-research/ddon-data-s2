@@ -37,6 +37,7 @@ void* uCharacterSelect::operator new(size_t sz, u32 align) {
 }
 
 uCharacterSelect::uCharacterSelect() : mMotionWaits() {
+    // Approximate from the ELF
     mSelectIndex = 0xFFFFFFFF;
     mCharaNumOld = 0;
     mpCharaNum = nullptr;
@@ -80,6 +81,7 @@ __attribute__((weak)) void uCharacterSelect::release() {
 }
 
 bool uCharacterSelect::moveLoadArc() {
+    // Approximate from the ELF
     bool t0 = this->uCharacterEditBase::moveLoadArc();
     mLoadingTimer = mLoadingTimer - sMain::getInstance()->mDeltaTime;
     if (0.0f > mLoadingTimer) {
@@ -99,6 +101,7 @@ __attribute__((weak)) void uCharacterSelect::moveMain() {
 }
 
 void uCharacterSelect::wakeup() {
+    // Approximate from the ELF
     uGUICharacterSelect* t0 = mpGUI;
     if (t0 == nullptr) {
         return;
@@ -110,6 +113,7 @@ void uCharacterSelect::wakeup() {
 }
 
 void uCharacterSelect::updateModel() {
+    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
@@ -152,6 +156,7 @@ inline uCharacterSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 uCharacterSelect::MyDTI uCharacterSelect::DTI("uCharacterSelect", &::uCharacterEditBase::DTI, 5392ul, 0u, 0u);
 
 MtObject* uCharacterSelect::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uCharacterSelect;
 }
 

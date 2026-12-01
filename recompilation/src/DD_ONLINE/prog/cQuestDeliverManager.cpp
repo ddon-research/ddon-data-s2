@@ -76,6 +76,7 @@ __attribute__((weak)) void cQuestDeliverManager::updateDeliveredInfo(nQuest::SCH
 }
 
 void cQuestDeliverManager::release() {
+    // Approximate from the ELF
     if (mDeliverItemList.mLength != 0) {
         u32 v0_0 = mDeliverItemList.mLength;
         unsigned int i0_3 = 0;
@@ -134,9 +135,17 @@ __attribute__((weak)) void cQuestDeliverManager::deleteDeliveredInfo(nQuest::SCH
     /* stub */
 }
 
-__attribute__((weak)) void cQuestDeliverManager::decideDeliverItem(nQuest::SCHEDULE_ID scheduleId, u32 itemId) {
-    DDON_STUB("cQuestDeliverManager::decideDeliverItem")
-    /* stub */
+void cQuestDeliverManager::decideDeliverItem(nQuest::SCHEDULE_ID scheduleId, u32 itemId) {
+    if (fulfillDeliverItem(scheduleId, itemId)) {
+        cQuestSvReqDecideDeliveryItem* pDecideDeliveryItem = static_cast<cQuestSvReqDecideDeliveryItem*>(
+            cQuestSvRequestManager::pushRequest(cQuestSvReqDecideDeliveryItem::DTI));
+        if (pDecideDeliveryItem != nullptr) {
+            pDecideDeliveryItem->setFromClass(this);
+            nQuest::SCHEDULE_ID t1 = scheduleId;
+            // workaround
+            *reinterpret_cast<nQuest::SCHEDULE_ID*>(&reinterpret_cast<char*>(pDecideDeliveryItem)[0x28]) = t1;
+        }
+    }
 }
 
 __attribute__((weak)) void cQuestDeliverManager::callbackLeaveParty() {
@@ -150,6 +159,7 @@ __attribute__((weak)) void cQuestDeliverManager::callbackLeaveParty(u32 characte
 }
 
 void cQuestDeliverManager::callbackDeliverItem(void* pParam) {
+    // Approximate from the ELF
     mIsReqDeliverItem = false;
     if (mDeliverItemList.mLength != 0) {
         u32 v0_0 = mDeliverItemList.mLength;
@@ -189,6 +199,7 @@ cQuestDeliverManager::cQuestDeliverManager() {
 }
 
 __attribute__((noinline)) cQuestDeliverManager::~cQuestDeliverManager() {
+    // Approximate from the ELF
     if (mDeliverItemList.mLength != 0) {
         u32 v0_0 = mDeliverItemList.mLength;
         unsigned int i0_3 = 0;

@@ -1,7 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "httpPatch.h"
-#include "HttpPatchManager.h"
 #include "../../../../../MT/MtAllocator.h"
 #include "../../../../../MT/MtCollisionUtil.h"
 #include "../../../../../MT/MtMemory.h"

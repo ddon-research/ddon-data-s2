@@ -34,6 +34,7 @@ const MtDTI& cAbilityData::getDTI() const {
 }
 
 __attribute__((noinline)) cAbilityData::~cAbilityData() {
+    // Approximate from the ELF
     if (mParamArray.mAutoDelete) {
         if (mParamArray.mLength != 0) {
             u32 v0_0 = mParamArray.mLength;
@@ -88,6 +89,7 @@ void cAbilityData::createProperty(MtPropertyList& s) {
 }
 
 bool cAbilityData::save(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeU32(mParamArray.mLength);
     if (mParamArray.mLength != 0) {
         unsigned int i0_11 = 0;
@@ -149,6 +151,7 @@ __attribute__((weak)) bool cAbilityData::load(MtDataReader& r, nCollisionUtil::L
 }
 
 const cAbilityParam* cAbilityData::getAbilityParam(s32 index) const {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(index) < mParamArray.mLength) {
         return static_cast<const cAbilityParam*>(mParamArray.mpArray[static_cast<unsigned int>(index)]);
     } else {
@@ -169,6 +172,7 @@ const MtDTI& cAbilityParam::getDTI() const {
 }
 
 __attribute__((noinline)) cAbilityParam::~cAbilityParam() {
+    // Approximate from the ELF
     if (mParamDataArray.mAutoDelete) {
         if (mParamDataArray.mLength != 0) {
             u32 v0_0 = mParamDataArray.mLength;
@@ -254,6 +258,7 @@ __attribute__((weak)) bool cAbilityParam::load(MtDataReader& r, nCollisionUtil::
 }
 
 bool cAbilityParam::getParam(s32 Lv, s32& param) const {
+    // Approximate from the ELF
     u32 v0_0 = mParamDataArray.mLength;
     u32 i;
     MtObject* * v0_3;
@@ -311,6 +316,7 @@ const MtDTI& rAbilityList::getDTI() const {
 }
 
 __attribute__((noinline)) rAbilityList::~rAbilityList() {
+    // Approximate from the ELF
     if (mDataList.mAutoDelete) {
         if (mDataList.mLength != 0) {
             u32 v0_0 = mDataList.mLength;

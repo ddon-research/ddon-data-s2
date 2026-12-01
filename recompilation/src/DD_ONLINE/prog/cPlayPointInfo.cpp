@@ -26,6 +26,7 @@ cPlayPointInfo::cPlayPointInfo() {
 }
 
 cPlayPointInfo::~cPlayPointInfo() {
+    // Approximate from the ELF
     if (mJobPlayPointList.mLength != 0) {
         u32 v0_0 = mJobPlayPointList.mLength;
         unsigned int i0_3 = 0;

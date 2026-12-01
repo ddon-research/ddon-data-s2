@@ -44,6 +44,7 @@ __attribute__((weak)) void cQuestPhaseManager::callbackQuestPhaseNotice(void* pP
 }
 
 void cQuestPhaseManager::release() {
+    // Approximate from the ELF
     if (mpState != nullptr) {
         delete mpState;
         mpState = nullptr;
@@ -83,6 +84,7 @@ cQuestPhaseManager::cQuestPhaseManager() {
 }
 
 __attribute__((noinline)) cQuestPhaseManager::~cQuestPhaseManager() {
+    // Approximate from the ELF
     if (mpState != nullptr) {
         delete mpState;
         mpState = nullptr;

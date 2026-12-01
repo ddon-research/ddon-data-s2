@@ -20,6 +20,7 @@ __attribute__((noinline)) MtBigInt::MtBigInt(const MtBigInt& bi) {
 }
 
 MtBigInt::operator unsigned int() const {
+    // Approximate from the ELF
     return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 0);
 }
 
@@ -74,6 +75,7 @@ __attribute__((weak)) bool MtBigInt::isZero() const {
 }
 
 u32 MtBigInt::getUsedByteSize() const {
+    // Approximate from the ELF
     unsigned int i0_1 = 132;
     long unsigned int v1_0;
     unsigned int v1_1;
@@ -106,6 +108,7 @@ u32 MtBigInt::getUsedByteSize() const {
 }
 
 u32 MtBigInt::getUsedBitSize() const {
+    // Approximate from the ELF
     unsigned int i0_1 = 132;
     unsigned int v1_0;
     long unsigned int v1_1;

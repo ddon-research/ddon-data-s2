@@ -50,6 +50,7 @@ cScenarioArg_AreaJump::~cScenarioArg_AreaJump() {
 }
 
 cScenarioArg& cScenarioArg_AreaJump::operator=(const cScenarioArg& s) {
+    // Approximate from the ELF
     mStageNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(&s) + 56);
     mPosNo = static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(&s) + 60));
     return *this;
@@ -101,6 +102,7 @@ __attribute__((weak)) cScenarioArg& cScenarioArg_BootFSM::operator=(const cScena
 }
 
 cScenarioArg_BootFSM::~cScenarioArg_BootFSM() {
+    // Approximate from the ELF
     if (mFSMList.mLength != 0) {
         u32 v0_0 = mFSMList.mLength;
         unsigned int i0_3 = 0;

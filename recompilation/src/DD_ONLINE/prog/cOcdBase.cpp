@@ -64,6 +64,7 @@ void cOcdBase::createProperty(MtPropertyList& s) {
 }
 
 void cOcdBase::setup() {
+    // Approximate from the ELF
     const cOcdPriorityParam* pData = sObjCondition::getInstance()->getPriorityData(mOcdUID);
     if (pData != nullptr) {
         mStatusParam.mIsMultiApply = pData->isMultiApply();
@@ -286,6 +287,7 @@ __attribute__((weak)) void cOcdBase::applyCustomRequestMulti(const cOcdCustomReq
 }
 
 bool cOcdBase::isCustomRequest() const {
+    // Approximate from the ELF
     if (mpOwner != nullptr) {
         return mpOwner->isCustomRequest();
     } else {
@@ -436,6 +438,7 @@ __attribute__((weak)) s32 cOcdBase::getCenterJointNo() const {
 }
 
 void cOcdBase::addOcdBadNonDamageList(nObjCondition::OCD_BAD_TYPE type) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(type - 4097) <= 30) {
         mOcdBadNonDamageList.elems[static_cast<unsigned int>(type - 4097)] = true;
     }

@@ -1056,6 +1056,14 @@ inline uGUISkill::cJobData::cJobData() {
 #include "../../XFramework/cGUIObject.h"
 #include "uUIMockUp.h"
 
+inline MtAllocator* uGUISkill::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUISkill::DTI);
+}
+
+inline void* uGUISkill::operator new(size_t sz, u32 align) {
+    return uGUISkill::getAllocator()->memAlloc(sz, align, uGUISkill::DTI.getID());
+}
+
 inline void uGUISkill::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUISkill::DTI)->memFree(p_addr);
 }

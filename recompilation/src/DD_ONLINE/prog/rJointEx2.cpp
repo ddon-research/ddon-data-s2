@@ -24,6 +24,7 @@ inline cJointEx2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cJointEx2::MyDTI cJointEx2::DTI("cJointEx2", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cJointEx2::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cJointEx2;
 }
 
@@ -32,6 +33,7 @@ const MtDTI& rJointEx2::getDTI() const {
 }
 
 rJointEx2::~rJointEx2() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) bool rJointEx2::loadData(MtDataReader& r, cJointEx2* pData) {
@@ -77,5 +79,6 @@ template const cJointEx2* rTbl2<cJointEx2>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cJointEx2>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cJointEx2>::~rTbl2();
 

@@ -64,11 +64,13 @@ template cDmVecWeightParam* rTbl2<cDmVecWeightParam>::getData(unsigned int);
 
 template bool rTbl2<cDmVecWeightParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cDmVecWeightParam>::loadCore(MtDataReader&);
 
 template const cDmVecWeightParam* rTbl2<cDmVecWeightParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cDmVecWeightParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cDmVecWeightParam>::~rTbl2();
 

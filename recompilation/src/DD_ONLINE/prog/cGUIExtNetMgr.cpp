@@ -33,6 +33,7 @@ const MtDTI& cGUIExtNetMgr::getDTI() const {
 }
 
 void cGUIExtNetMgr::clearReceiveFlags() {
+    // Approximate from the ELF
     mData.ReceiveAbilityParam = 0;
     mData.ReceiveSetCustomSkill = 0;
     mData.ReceivePawnDogmaOrb = false;
@@ -278,6 +279,7 @@ __attribute__((weak)) void cGUIExtNetMgr::setupPresetEquipInfo(const CEquipPrese
 }
 
 void cGUIExtNetMgr::setPresetEquipName(s32 PresetNo, MT_CTSTR Name) {
+    // Approximate from the ELF
     if (PresetNo == 0) {
         return;
     }
@@ -322,6 +324,7 @@ __attribute__((weak)) void cGUIExtNetMgr::setupWarpPointList(const CommonU32Vec&
 }
 
 void cGUIExtNetMgr::addWarpPointList(u32 Id) {
+    // Approximate from the ELF
     if (mData.WarpPointList.Num <= 79u) {
         if (mData.WarpPointList.Num == 0) {
             mData.WarpPointList.Id[0] = Id;
@@ -422,8 +425,7 @@ inline cGUIExtNetMgr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cGUIExtNetMgr::MyDTI cGUIExtNetMgr::DTI("cGUIExtNetMgr", &::MtObject::DTI, 11088ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cGUIExtNetMgr::MyDTI::newInstance() const {
-    DDON_STUB("cGUIExtNetMgr::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cGUIExtNetMgr;
 }
 
 cGUIExtNetMgr::_DLData::_DLData() {

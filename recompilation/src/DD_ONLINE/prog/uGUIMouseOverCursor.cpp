@@ -30,6 +30,7 @@ void* uGUIMouseOverCursor::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIMouseOverCursor::~uGUIMouseOverCursor() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -74,6 +75,7 @@ __attribute__((weak)) void uGUIMouseOverCursor::setup() {
 }
 
 void uGUIMouseOverCursor::kill() {
+    // Approximate from the ELF
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
@@ -161,9 +163,9 @@ inline uGUIMouseOverCursor::cMOC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 uGUIMouseOverCursor::cMOC::MyDTI uGUIMouseOverCursor::cMOC::DTI("uGUIMouseOverCursor::cMOC", &::MtObject::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMouseOverCursor::cMOC::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMouseOverCursor::cMOC::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMouseOverCursor::cMOC::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIMouseOverCursor::cMOC;
 }
 
 template MtTypedArray<uGUIMouseOverCursor::cMOC>::~MtTypedArray();

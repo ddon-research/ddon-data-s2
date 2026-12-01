@@ -40,8 +40,30 @@ void* sBazaarManager::operator new(size_t sz, u32 align) {
 }
 
 sBazaarManager::sBazaarManager() {
-    DDON_STUB("sBazaarManager::sBazaarManager")
-    /* stub */
+    // Approximate from the ELF
+    sBazaarManager::mpInstance = this;
+    mExhibitItemList.mAutoDelete = true;
+    mGetAnExhibitItemList.mAutoDelete = true;
+    mPurchaseItemList.mAutoDelete = true;
+    finishBazaar();
+    mBazaarCharListTaskRno = 0;
+    mGetBazaarProceedsReqResult = 0;
+    mBagType = 0;
+    mExhibitItemPrice = 0;
+    mPurchaseItemNum = 0;
+    mPurchaseItemStorage = 0;
+    mCancelExhibitReqResult = 0;
+    mStartExhibitReqResult = 0;
+    mReStartExhibitReqResult = 0;
+    mGetAnExhibitItemProceedsReqResult = 0;
+    mGetPrimLimitReqResult = 0;
+    mGetAnExhibitItemInfoReqResult = 0;
+    mGetAnExhibitItemHistoryReqResult = 0;
+    mGetExhibitPossibleNumResult = 0;
+    mGetAnExhibitItemReqResult = 0;
+    mBazzarSearchSuccessionTime = 10;
+    mBazzarSearchSuccessionCount = 10;
+    mBazzarSearchSuccessionCautionTime = 10;
 }
 
 __attribute__((noinline)) sBazaarManager::~sBazaarManager() {
@@ -54,6 +76,7 @@ void sBazaarManager::createProperty(MtPropertyList& s) {
 }
 
 void sBazaarManager::move() {
+    // Approximate from the ELF
     switch (mBazaarCharListTaskRno - 1u) {
         case 0:
         {
@@ -250,6 +273,7 @@ void sBazaarManager::startBazaar() {
 }
 
 __attribute__((weak)) void sBazaarManager::finishBazaar() {
+    // Approximate from the ELF
     if (mExhibitItemList.mLength != 0) {
         u32 v0_0 = mExhibitItemList.mLength;
         unsigned int i0_3 = 0;
@@ -384,6 +408,7 @@ __attribute__((weak)) void sBazaarManager::setBazaarExhibitPossibleNumToServer(v
 }
 
 void sBazaarManager::reqBazaarCharList() {
+    // Approximate from the ELF
     if (mBazaarCharListTaskRno == 0) {
         mBazaarCharListTaskRno = 1;
         if (mCharInfoCtrl.mData.mLength != 0) {
@@ -448,6 +473,7 @@ __attribute__((weak)) bool sBazaarManager::createAnExhibitItemList(u32 itemId) {
 }
 
 void sBazaarManager::clearAnExhibitItemList() {
+    // Approximate from the ELF
     if (mGetAnExhibitItemList.mLength != 0) {
         u32 v0_0 = mGetAnExhibitItemList.mLength;
         unsigned int i0_3 = 0;
@@ -480,6 +506,7 @@ u32 sBazaarManager::getAnExhibitItemListNum() {
 }
 
 bool sBazaarManager::reqGetAnExhibitItemList() {
+    // Approximate from the ELF
     unsigned int v3_3;
     if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBazaarItemList(mGetAnExhibitItemList)) {
         v3_3 = 0;
@@ -541,6 +568,7 @@ __attribute__((weak)) void sBazaarManager::setBazaarGetAnExhibitItemInfoToServer
 }
 
 bool sBazaarManager::reqGetAnExhibitItemHistory(u32 itemId) {
+    // Approximate from the ELF
     unsigned int v3_3;
     if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getBazaarItemHistory(itemId)) {
         v3_3 = 0;
@@ -591,6 +619,7 @@ __attribute__((weak)) bool sBazaarManager::createAnExhibitItemProceedsList(u32 i
 }
 
 void sBazaarManager::clearAnExhibitItemProceedsList() {
+    // Approximate from the ELF
     if (mPurchaseItemList.mLength != 0) {
         u32 v0_0 = mPurchaseItemList.mLength;
         unsigned int i0_3 = 0;
@@ -657,9 +686,35 @@ __attribute__((weak)) void sBazaarManager::setExhibitItemPrice(u32 price) {
     /* stub */
 }
 
-__attribute__((weak)) bool sBazaarManager::reqReStartExhibitItem() {
-    DDON_STUB("sBazaarManager::reqReStartExhibitItem")
-    return {};
+bool sBazaarManager::reqReStartExhibitItem() {
+    // Approximate from the ELF
+    if (mCharInfoCtrl.mData.mLength != 0) {
+        if (mCharInfoCtrl.getSelectNo() > -1) {
+            if (static_cast<unsigned int>(mCharInfoCtrl.getSelectNo()) < mCharInfoCtrl.mData.mLength) {
+                if (mCharInfoCtrl.mData.mpArray[static_cast<unsigned int>(mCharInfoCtrl.getSelectNo())] != nullptr) {
+                    if (static_cast<sBazaarManager::cBazaarCharListData*>(mCharInfoCtrl.mData.mpArray[static_cast<unsigned int>(mCharInfoCtrl.getSelectNo())])->getItemId() != 0) {
+                        if (static_cast<sBazaarManager::cBazaarCharListData*>(mCharInfoCtrl.mData.mpArray[static_cast<unsigned int>(mCharInfoCtrl.getSelectNo())])->getItemId() == mItemPrimCtrl.mItemId_pri) {
+                            if (mExhibitItemPrice < mItemPrimCtrl.mLow_pri) {
+                            } else {
+                                if (mItemPrimCtrl.mHigh_pri < mExhibitItemPrice) {
+                                } else {
+                                    mExhibitItemCtrl.mBazaarId = 0;
+                                    mExhibitItemCtrl.mResult = 0;
+                                    mExhibitItemCtrl.mErrorType = 0;
+                                    mExhibitItemCtrl.mItemId = 0;
+                                    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->restartBazaarExhibit(static_cast<sBazaarManager::cBazaarCharListData*>(mCharInfoCtrl.mData.mpArray[static_cast<unsigned int>(mCharInfoCtrl.getSelectNo())])->getBazaarId(), mExhibitItemPrice)) {
+                                        mReStartExhibitReqResult = 1;
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void sBazaarManager::setBazaarReExhibitItemToServer(void* packet) {
@@ -693,6 +748,7 @@ const MtDTI& sBazaarManager::cBazaarCharListCtrl::getDTI() const {
 }
 
 sBazaarManager::cBazaarCharListCtrl::~cBazaarCharListCtrl() {
+    // Approximate from the ELF
     if (mData.mLength != 0) {
         u32 v0_0 = mData.mLength;
         unsigned int i0_3 = 0;
@@ -762,6 +818,7 @@ const MtDTI& sBazaarManager::cBazaarCharListData::getDTI() const {
 }
 
 sBazaarManager::cBazaarCharListData::~cBazaarCharListData() {
+    // Approximate from the ELF
 }
 
 void sBazaarManager::cBazaarCharListData::createProperty(MtPropertyList& s) {
@@ -812,6 +869,7 @@ const MtDTI& sBazaarManager::cBazaarItemListCtrl::getDTI() const {
 }
 
 sBazaarManager::cBazaarItemListCtrl::~cBazaarItemListCtrl() {
+    // Approximate from the ELF
     if (mItemList.mLength != 0) {
         u32 v0_0 = mItemList.mLength;
         unsigned int i0_3 = 0;
@@ -845,6 +903,7 @@ void sBazaarManager::cBazaarItemListCtrl::createProperty(MtPropertyList& s) {
 }
 
 void sBazaarManager::cBazaarItemListCtrl::setSelectNo(s32 index) {
+    // Approximate from the ELF
     if (mSelectNo != index) {
         sBazaarManager* v0_8 = sBazaarManager::getInstance();
         if (v0_8->mPurchaseItemList.mLength != 0) {
@@ -878,9 +937,16 @@ void sBazaarManager::cBazaarItemListCtrl::setSelectNo(s32 index) {
 
 static auto ddon_emit_0x01abd1a0 __attribute__((used)) = &sBazaarManager::cBazaarItemListCtrl::getListNum;
 
-__attribute__((weak)) u32 sBazaarManager::cBazaarItemListCtrl::getItemNo() {
-    DDON_STUB("sBazaarManager::cBazaarItemListCtrl::getItemNo")
-    return {};
+u32 sBazaarManager::cBazaarItemListCtrl::getItemNo() {
+    // Approximate from the ELF
+    if (mSelectNo > -1) {
+        if (static_cast<unsigned int>(mSelectNo) < mItemList.mLength) {
+            if (mItemList.mpArray[static_cast<unsigned int>(mSelectNo)] != nullptr) {
+                return static_cast<sBazaarManager::cBazaarItemListData*>(mItemList.mpArray[static_cast<unsigned int>(mSelectNo)])->getItemId();
+            }
+        }
+    }
+    return 0;
 }
 
 inline sBazaarManager::cBazaarItemListCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -914,6 +980,7 @@ const MtDTI& sBazaarManager::cBazaarItemInfoCtrl::getDTI() const {
 }
 
 __attribute__((noinline)) sBazaarManager::cBazaarItemInfoCtrl::~cBazaarItemInfoCtrl() {
+    // Approximate from the ELF
     if (mItemInfo.mLength != 0) {
         u32 v0_0 = mItemInfo.mLength;
         unsigned int i0_3 = 0;
@@ -967,6 +1034,7 @@ __attribute__((noinline)) sBazaarManager::cBazaarItemInfoCtrl::~cBazaarItemInfoC
 }
 
 __attribute__((weak)) void sBazaarManager::cBazaarItemInfoCtrl::init() {
+    // Approximate from the ELF
     if (mItemInfo.mLength != 0) {
         u32 v0_0 = mItemInfo.mLength;
         unsigned int i0_3 = 0;
@@ -1024,6 +1092,7 @@ __attribute__((weak)) void sBazaarManager::cBazaarItemInfoCtrl::init() {
 }
 
 __attribute__((weak)) void sBazaarManager::cBazaarItemInfoCtrl::finish() {
+    // Approximate from the ELF
     if (mItemInfo.mLength != 0) {
         u32 v0_0 = mItemInfo.mLength;
         unsigned int i0_3 = 0;
@@ -1098,6 +1167,7 @@ const MtDTI& sBazaarManager::cBazaarItemInfoData::getDTI() const {
 }
 
 sBazaarManager::cBazaarItemInfoData::~cBazaarItemInfoData() {
+    // Approximate from the ELF
 }
 
 void sBazaarManager::cBazaarItemInfoData::createProperty(MtPropertyList& s) {
@@ -1120,6 +1190,7 @@ inline sBazaarManager::cBazaarItemInfoData::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 sBazaarManager::cBazaarItemInfoData::MyDTI sBazaarManager::cBazaarItemInfoData::DTI("sBazaarManager::cBazaarItemInfoData", &::MtObject::DTI, 56ul, 0u, 0u);
 
 MtObject* sBazaarManager::cBazaarItemInfoData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sBazaarManager::cBazaarItemInfoData;
 }
 

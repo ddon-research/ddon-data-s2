@@ -1307,6 +1307,14 @@ inline void* uGUICraft::cAddListInfo::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uGUIPopDetail01.h"
 
+inline MtAllocator* uGUICraft::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUICraft::DTI);
+}
+
+inline void* uGUICraft::operator new(size_t sz, u32 align) {
+    return uGUICraft::getAllocator()->memAlloc(sz, align, uGUICraft::DTI.getID());
+}
+
 inline void uGUICraft::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICraft::DTI)->memFree(p_addr);
 }

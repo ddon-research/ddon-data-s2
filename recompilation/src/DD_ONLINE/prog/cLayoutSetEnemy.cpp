@@ -109,6 +109,7 @@ __attribute__((weak)) bool cLayoutSetEnemy::deleteAllUnit() {
 }
 
 void cLayoutSetEnemy::deleteUnit(MtObject* pObj) {
+    // Approximate from the ELF
     const MtDTI& t0 = pObj->getDTI();
     MT_CTSTR v0_1 = uControl::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {
@@ -126,6 +127,7 @@ void cLayoutSetEnemy::deleteUnit(MtObject* pObj) {
 }
 
 s32 cLayoutSetEnemy::getEnemySetTblIndex(s32 uinitID) {
+    // Approximate from the ELF
     rLayoutPreset* pPri = sSetManager::getInstance()->getLotPreset();
     unsigned int v3_9;
     if (pPri == nullptr) {
@@ -157,6 +159,7 @@ s32 cLayoutSetEnemy::getEnemySetTblIndex(s32 uinitID) {
 }
 
 MtObject* cLayoutSetEnemy::getUnit(u32 id) {
+    // Approximate from the ELF
     if (mUnitArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -220,6 +223,7 @@ __attribute__((weak)) void cLayoutSetEnemy::moveSetUnitSever() {
 }
 
 void cLayoutSetEnemy::moveSetUnitSubGroupSever(u32 flagNo, u32 idx) {
+    // Approximate from the ELF
     cGroupParam* pGP = getGroupParam();
     if (pGP == nullptr) {
         return;

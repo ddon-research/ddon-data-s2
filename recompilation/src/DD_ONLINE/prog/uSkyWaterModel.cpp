@@ -73,6 +73,7 @@ __attribute__((weak)) void uSkyWaterModel::move() {
 }
 
 void uSkyWaterModel::moveAfter() {
+    // Approximate from the ELF
     this->uScrBaseModel::moveAfter();
     if (mMaterialNum != 0) {
         u32 v0_0 = mMaterialNum;
@@ -97,6 +98,7 @@ void uSkyWaterModel::moveAfter() {
 }
 
 bool uSkyWaterModel::isPrioAttrTransparency(cDraw* pDraw) {
+    // Approximate from the ELF
     bool t0 = this->uBaseModel::isPrioAttrTransparency(pDraw);
     unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pDraw) + 560);
     bool t2 = static_cast<sRenderExt*>(sRender::getInstance())->isEnablePrioAttrExpand();

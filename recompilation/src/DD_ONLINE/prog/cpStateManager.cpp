@@ -29,6 +29,7 @@ cpStateManager::cpStateManager() {
 }
 
 __attribute__((noinline)) cpStateManager::~cpStateManager() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;

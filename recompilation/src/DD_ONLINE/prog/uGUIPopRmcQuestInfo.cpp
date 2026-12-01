@@ -83,6 +83,7 @@ __attribute__((weak)) void uGUIPopRmcQuestInfo::updateInit() {
 }
 
 void uGUIPopRmcQuestInfo::updateWait() {
+    // Approximate from the ELF
     if (mMain.mIsChangePage) {
         mMain.mTimer = mMain.mTimer - mDeltaTime;
         if (0.0f >= mMain.mTimer) {
@@ -142,7 +143,6 @@ inline uGUIPopRmcQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 uGUIPopRmcQuestInfo::MyDTI uGUIPopRmcQuestInfo::DTI("uGUIPopRmcQuestInfo", &::uGUIBase::DTI, 4704ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopRmcQuestInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopRmcQuestInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPopRmcQuestInfo;
 }
 

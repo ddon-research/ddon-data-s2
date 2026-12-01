@@ -47,6 +47,7 @@ __attribute__((noinline)) cEmLvUpParam::cEmLvUpParam() {
 }
 
 void cEmLvUpParam::copy(const cEmLvUpParam* pParam) {
+    // Approximate from the ELF
     mLv = pParam->mLv;
     mAttackBasePhys_Cor = pParam->mAttackBasePhys_Cor;
     mHp_Cor[0] = pParam->mHp_Cor[0];
@@ -159,5 +160,6 @@ template const cEmLvUpParam* rTbl2<cEmLvUpParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmLvUpParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmLvUpParam>::~rTbl2();
 

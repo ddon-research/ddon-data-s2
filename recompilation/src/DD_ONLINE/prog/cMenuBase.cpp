@@ -304,6 +304,7 @@ inline cMenuActiveList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuActiveList::MyDTI cMenuActiveList::DTI("cMenuActiveList", &::cMenuBase::DTI, 248ul, 0u, 0u);
 
 MtObject* cMenuActiveList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuActiveList;
 }
 
@@ -312,6 +313,7 @@ const MtDTI& cMenuApplyFriend::getDTI() const {
 }
 
 cMenuApplyFriend::~cMenuApplyFriend() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuApplyFriend::initApplyFriend(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
@@ -334,6 +336,7 @@ inline cMenuApplyFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuApplyFriend::MyDTI cMenuApplyFriend::DTI("cMenuApplyFriend", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuApplyFriend::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuApplyFriend;
 }
 
@@ -342,6 +345,7 @@ const MtDTI& cMenuApproveFriend::getDTI() const {
 }
 
 cMenuApproveFriend::~cMenuApproveFriend() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuApproveFriend::initApproveFriend(u32 type, u32 reqId, MtString& charFirstName, MtString& charLastName) {
@@ -364,6 +368,7 @@ inline cMenuApproveFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cMenuApproveFriend::MyDTI cMenuApproveFriend::DTI("cMenuApproveFriend", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuApproveFriend::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuApproveFriend;
 }
 
@@ -372,6 +377,7 @@ const MtDTI& cMenuAreaMaster::getDTI() const {
 }
 
 cMenuAreaMaster::cMenuAreaMaster() {
+    // Approximate from the ELF
     mArcTicket = sArchiveManager::INVALID_TICKET;
     mSuppliesTalkMsgNo = -1;
 }
@@ -423,6 +429,7 @@ inline cMenuAreaMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuAreaMaster::MyDTI cMenuAreaMaster::DTI("cMenuAreaMaster", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuAreaMaster::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuAreaMaster;
 }
 
@@ -431,8 +438,31 @@ const MtDTI& cMenuAreaMasterHistory::getDTI() const {
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuAreaMasterHistory::moveAreaMasterHistory() {
-    DDON_STUB("cMenuAreaMasterHistory::moveAreaMasterHistory")
-    return {};
+    moveMenu();
+    cCursor cursor;
+    nMenu::MENU_PARTS areaMasterHistoryParts[AREA_MASTER_HISTORY_MAX] = {};
+    for (u32 i = 0; i < AREA_MASTER_HISTORY_MAX; ++i) {
+        areaMasterHistoryParts[i].attr = 0;
+    }
+    s32& baseRno = mMenuRno[AREA_MASTER_HISTORY_RNO_BASE];
+    switch (baseRno) {
+    case MOVE_AREA_MASTER_HISTORY_RNO_INIT:
+        baseRno = MOVE_AREA_MASTER_HISTORY_RNO_MENU;
+    case MOVE_AREA_MASTER_HISTORY_RNO_MENU:
+        cursor.setupY(0, AREA_MASTER_HISTORY_MAX - 1, true, false, true, true);
+        cursor.updateY(mMenuCursor[AREA_MASTER_HISTORY_CURSOR_SELECT]);
+        if (isCancel(5u)) {
+            return nMenu::MENU_RET_EXIT;
+        }
+        if (isDecide() && !sMenu::getInstance()->isMaskMenu(
+                areaMasterHistoryParts, mMenuCursor[AREA_MASTER_HISTORY_CURSOR_SELECT])) {
+            if (mMenuCursor[AREA_MASTER_HISTORY_CURSOR_SELECT] == AREA_MASTER_HISTORY_RETURN) {
+                return nMenu::MENU_RET_CANCEL;
+            }
+        }
+        break;
+    }
+    return nMenu::MENU_RET_CONTINUE;
 }
 
 inline cMenuAreaMasterHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -440,6 +470,7 @@ inline cMenuAreaMasterHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 cMenuAreaMasterHistory::MyDTI cMenuAreaMasterHistory::DTI("cMenuAreaMasterHistory", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuAreaMasterHistory::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuAreaMasterHistory;
 }
 
@@ -457,6 +488,7 @@ inline cMenuAreaMasterQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cMenuAreaMasterQuestInfo::MyDTI cMenuAreaMasterQuestInfo::DTI("cMenuAreaMasterQuestInfo", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuAreaMasterQuestInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuAreaMasterQuestInfo;
 }
 
@@ -465,6 +497,7 @@ const MtDTI& cMenuAreaMasterRankUp::getDTI() const {
 }
 
 cMenuAreaMasterRankUp::cMenuAreaMasterRankUp() {
+    // Approximate from the ELF
     mRank = 0;
     mRequestMessage = -1;
     mpGUIRankUp = nullptr;
@@ -501,6 +534,7 @@ inline cMenuAreaMasterRankUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuAreaMasterRankUp::MyDTI cMenuAreaMasterRankUp::DTI("cMenuAreaMasterRankUp", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuAreaMasterRankUp::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuAreaMasterRankUp;
 }
 
@@ -518,6 +552,7 @@ inline cMenuAreaMasterSpotInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cMenuAreaMasterSpotInfo::MyDTI cMenuAreaMasterSpotInfo::DTI("cMenuAreaMasterSpotInfo", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuAreaMasterSpotInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuAreaMasterSpotInfo;
 }
 
@@ -535,6 +570,7 @@ inline cMenuAreaMasterSupplies::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cMenuAreaMasterSupplies::MyDTI cMenuAreaMasterSupplies::DTI("cMenuAreaMasterSupplies", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuAreaMasterSupplies::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuAreaMasterSupplies;
 }
 
@@ -581,6 +617,7 @@ inline cMenuBaggageMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuBaggageMenu::MyDTI cMenuBaggageMenu::DTI("cMenuBaggageMenu", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuBaggageMenu::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuBaggageMenu;
 }
 
@@ -589,6 +626,7 @@ const MtDTI& cMenuBase::getDTI() const {
 }
 
 cMenuBase::cMenuBase() {
+    // Approximate from the ELF
     mNowMoveFlag = false;
     mIsUpdateButton = false;
     mIsUpdateCursor = false;
@@ -616,6 +654,7 @@ cMenuBase::cMenuBase() {
 }
 
 __attribute__((noinline)) cMenuBase::~cMenuBase() {
+    // Approximate from the ELF
     if (mMenuSupportList.mLength != 0) {
         u32 v0_0 = mMenuSupportList.mLength;
         unsigned int i0_3 = 0;
@@ -659,6 +698,7 @@ __attribute__((weak)) void cMenuBase::createProperty(MtPropertyList& s) {
 }
 
 void cMenuBase::updatePtr() {
+    // Approximate from the ELF
     if (mpGUIMenu != nullptr) {
         if (!mpGUIMenu->isEnable()) {
             mpGUIMenu = nullptr;
@@ -774,6 +814,7 @@ bool cMenuBase::isOnCheck(sPadExt::PAD_BTN_TYPE button, u32 pad_id) {
 }
 
 bool cMenuBase::reqDialog(nGUIExt::REQ_DIALOG_TYPE dialogType, MT_CTSTR mainMsg, s32 defPos, MT_CTSTR choice1, MT_CTSTR choice2, MT_CTSTR choice3, MT_CTSTR choice4) {
+    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->kill();
         mpGUISystemMsg = nullptr;
@@ -816,6 +857,7 @@ __attribute__((weak)) uGUIBase* cMenuBase::registerGUI(const MtDTI& dti, u32 lin
 }
 
 uGUIBase* cMenuBase::registerGUI(uGUIBase* guiUnit, u32 line, u64 group) {
+    // Approximate from the ELF
     if (mpGUIMenu != nullptr) {
         mpGUIMenu->kill();
         mpGUIMenu = nullptr;
@@ -878,6 +920,7 @@ __attribute__((weak)) void cMenuBase::setGUIWindowActive(bool isActive) {
 }
 
 __attribute__((weak)) void cMenuBase::initMenu() {
+    // Approximate from the ELF
     if (sMenu::getInstance()->checkMoveMenu(this, false)) {
         exitMenu();
     }
@@ -936,6 +979,7 @@ __attribute__((weak)) void cMenuBase::moveMenu() {
 }
 
 __attribute__((weak)) void cMenuBase::exitMenu() {
+    // Approximate from the ELF
     mNowMoveFlag = false;
     updatePtr();
     if (mMenuSupportList.mLength != 0) {
@@ -1091,6 +1135,7 @@ void cMenuBase::addMenuList(s32 menuId) {
 }
 
 bool cMenuBase::isDecideMenu(u32 decideSe, u32 notSelectSe) {
+    // Approximate from the ELF
     if (mpMenu != nullptr) {
         if ((mpMenu->mMenuNum != 0) && isDecideIndex(mpMenu->getCursor(), decideSe, notSelectSe)) {
             return true;
@@ -1133,6 +1178,7 @@ inline cMenuBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cMenuBase::MyDTI cMenuBase::DTI("cMenuBase", &::MtObject::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuBase::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuBase;
 }
 
@@ -1145,6 +1191,7 @@ inline cMenuBazaarBuy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cMenuBazaarBuy::MyDTI cMenuBazaarBuy::DTI("cMenuBazaarBuy", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuBazaarBuy::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuBazaarBuy;
 }
 
@@ -1153,6 +1200,7 @@ const MtDTI& cMenuBazaarMenu::getDTI() const {
 }
 
 void cMenuBazaarMenu::initBazaarMenu() {
+    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mMenuCursor[0] = 0;
@@ -1174,6 +1222,7 @@ inline cMenuBazaarMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuBazaarMenu::MyDTI cMenuBazaarMenu::DTI("cMenuBazaarMenu", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuBazaarMenu::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuBazaarMenu;
 }
 
@@ -1205,6 +1254,7 @@ inline cMenuBlackList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cMenuBlackList::MyDTI cMenuBlackList::DTI("cMenuBlackList", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuBlackList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuBlackList;
 }
 
@@ -1213,6 +1263,7 @@ const MtDTI& cMenuBreakupParty::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuBreakupParty::moveBreakupParty() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] == 0) {
         if (mpDialogFlow != nullptr) {
@@ -1295,6 +1346,7 @@ inline cMenuBreakupParty::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuBreakupParty::MyDTI cMenuBreakupParty::DTI("cMenuBreakupParty", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuBreakupParty::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuBreakupParty;
 }
 
@@ -1303,9 +1355,11 @@ const MtDTI& cMenuCancelFriend::getDTI() const {
 }
 
 cMenuCancelFriend::~cMenuCancelFriend() {
+    // Approximate from the ELF
 }
 
 nMenu::MENU_RET cMenuCancelFriend::moveCancelFriend() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] == 0) {
         if (mpDialogFlow != nullptr) {
@@ -1369,6 +1423,7 @@ inline cMenuCancelFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuCancelFriend::MyDTI cMenuCancelFriend::DTI("cMenuCancelFriend", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuCancelFriend::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCancelFriend;
 }
 
@@ -1390,6 +1445,7 @@ inline cMenuChangeServer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuChangeServer::MyDTI cMenuChangeServer::DTI("cMenuChangeServer", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuChangeServer::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuChangeServer;
 }
 
@@ -1433,6 +1489,7 @@ inline cMenuCharacterList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cMenuCharacterList::MyDTI cMenuCharacterList::DTI("cMenuCharacterList", &::cMenuBase::DTI, 480ul, 0u, 0u);
 
 MtObject* cMenuCharacterList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCharacterList;
 }
 
@@ -1463,8 +1520,7 @@ inline cMenuCraftColorFrame::cMenuCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 cMenuCraftColorFrame::cMenuCtrl::MyDTI cMenuCraftColorFrame::cMenuCtrl::DTI("cMenuCraftColorFrame::cMenuCtrl", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cMenuCraftColorFrame::cMenuCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cMenuCraftColorFrame::cMenuCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cMenuCtrl::DTI)->memAlloc(sizeof(cMenuCtrl), 16u, cMenuCtrl::DTI.getID())) cMenuCtrl;
 }
 
 const MtDTI& cMenuCraftColorItem::getDTI() const {
@@ -1481,6 +1537,7 @@ inline cMenuCraftColorItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuCraftColorItem::MyDTI cMenuCraftColorItem::DTI("cMenuCraftColorItem", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuCraftColorItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftColorItem;
 }
 
@@ -1498,6 +1555,7 @@ inline cMenuCraftCreateItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuCraftCreateItem::MyDTI cMenuCraftCreateItem::DTI("cMenuCraftCreateItem", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuCraftCreateItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftCreateItem;
 }
 
@@ -1528,8 +1586,7 @@ inline cMenuCraftElementFrame::cMenuCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 cMenuCraftElementFrame::cMenuCtrl::MyDTI cMenuCraftElementFrame::cMenuCtrl::DTI("cMenuCraftElementFrame::cMenuCtrl", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cMenuCraftElementFrame::cMenuCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cMenuCraftElementFrame::cMenuCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cMenuCtrl::DTI)->memAlloc(sizeof(cMenuCtrl), 16u, cMenuCtrl::DTI.getID())) cMenuCtrl;
 }
 
 const MtDTI& cMenuCraftElementItem::getDTI() const {
@@ -1546,6 +1603,7 @@ inline cMenuCraftElementItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuCraftElementItem::MyDTI cMenuCraftElementItem::DTI("cMenuCraftElementItem", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuCraftElementItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftElementItem;
 }
 
@@ -1563,6 +1621,7 @@ inline cMenuCraftGoldStoneDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 cMenuCraftGoldStoneDialog::MyDTI cMenuCraftGoldStoneDialog::DTI("cMenuCraftGoldStoneDialog", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuCraftGoldStoneDialog::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftGoldStoneDialog;
 }
 
@@ -1580,6 +1639,7 @@ inline cMenuCraftItemSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuCraftItemSelect::MyDTI cMenuCraftItemSelect::DTI("cMenuCraftItemSelect", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuCraftItemSelect::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftItemSelect;
 }
 
@@ -1616,6 +1676,7 @@ inline cMenuCraftMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cMenuCraftMenu::MyDTI cMenuCraftMenu::DTI("cMenuCraftMenu", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuCraftMenu::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftMenu;
 }
 
@@ -1633,6 +1694,7 @@ inline cMenuCraftMyPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuCraftMyPawnList::MyDTI cMenuCraftMyPawnList::DTI("cMenuCraftMyPawnList", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuCraftMyPawnList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftMyPawnList;
 }
 
@@ -1650,6 +1712,7 @@ inline cMenuCraftPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuCraftPoint::MyDTI cMenuCraftPoint::DTI("cMenuCraftPoint", &::cMenuBase::DTI, 208ul, 0u, 0u);
 
 MtObject* cMenuCraftPoint::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftPoint;
 }
 
@@ -1672,6 +1735,7 @@ inline cMenuCraftProcessMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuCraftProcessMenu::MyDTI cMenuCraftProcessMenu::DTI("cMenuCraftProcessMenu", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuCraftProcessMenu::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftProcessMenu;
 }
 
@@ -1690,6 +1754,7 @@ __attribute__((weak)) cMenuCraftMenu::CREATE_STATE cMenuCraftRecipeList::isCreat
 }
 
 void cMenuCraftRecipeList::errorAnnounce(cMenuCraftMenu::CREATE_STATE state) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(state - 1)) {
         case 0:
         {
@@ -1727,6 +1792,7 @@ inline cMenuCraftRecipeList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuCraftRecipeList::MyDTI cMenuCraftRecipeList::DTI("cMenuCraftRecipeList", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuCraftRecipeList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftRecipeList;
 }
 
@@ -1757,8 +1823,7 @@ inline cMenuCraftSupportFrame::cMenuCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 cMenuCraftSupportFrame::cMenuCtrl::MyDTI cMenuCraftSupportFrame::cMenuCtrl::DTI("cMenuCraftSupportFrame::cMenuCtrl", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cMenuCraftSupportFrame::cMenuCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cMenuCraftSupportFrame::cMenuCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cMenuCtrl::DTI)->memAlloc(sizeof(cMenuCtrl), 16u, cMenuCtrl::DTI.getID())) cMenuCtrl;
 }
 
 const MtDTI& cMenuCraftSupportList::getDTI() const {
@@ -1770,6 +1835,7 @@ inline cMenuCraftSupportList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuCraftSupportList::MyDTI cMenuCraftSupportList::DTI("cMenuCraftSupportList", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuCraftSupportList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftSupportList;
 }
 
@@ -1787,6 +1853,7 @@ inline cMenuCraftTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cMenuCraftTask::MyDTI cMenuCraftTask::DTI("cMenuCraftTask", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuCraftTask::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftTask;
 }
 
@@ -1804,6 +1871,7 @@ inline cMenuCraftUpGradeItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuCraftUpGradeItem::MyDTI cMenuCraftUpGradeItem::DTI("cMenuCraftUpGradeItem", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuCraftUpGradeItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftUpGradeItem;
 }
 
@@ -1821,6 +1889,7 @@ inline cMenuCraftUpGradeList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuCraftUpGradeList::MyDTI cMenuCraftUpGradeList::DTI("cMenuCraftUpGradeList", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuCraftUpGradeList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCraftUpGradeList;
 }
 
@@ -1845,6 +1914,7 @@ inline cMenuCreateGameSession::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 cMenuCreateGameSession::MyDTI cMenuCreateGameSession::DTI("cMenuCreateGameSession", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuCreateGameSession::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCreateGameSession;
 }
 
@@ -1853,6 +1923,7 @@ const MtDTI& cMenuCustomize::getDTI() const {
 }
 
 cMenuCustomize::~cMenuCustomize() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuCustomize::initCustomize(u32 pawnId, u32 prio) {
@@ -1872,6 +1943,7 @@ cMenuCustomize::MyDTI cMenuCustomize::DTI("cMenuCustomize", &::cMenuBase::DTI, 6
 alignas(4) unsigned char cMenuCustomize_edit_target_bytes[28] __asm__("_ZN14cMenuCustomize11edit_targetE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00};
 
 MtObject* cMenuCustomize::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuCustomize;
 }
 
@@ -1885,6 +1957,7 @@ __attribute__((weak)) void cMenuDispStatus::initDispStatus(s32 dispType, const c
 }
 
 void cMenuDispStatus::initDispStatus(s32 dispType, s32 charType, s32 masterId, s32 pawnType, u32 prio, bool isChatSubMenu) {
+    // Approximate from the ELF
     initMenu();
     mMasterId = 0;
     mPawnType = 0;
@@ -1924,6 +1997,7 @@ inline cMenuDispStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuDispStatus::MyDTI cMenuDispStatus::DTI("cMenuDispStatus", &::cMenuBase::DTI, 30144ul, 0u, 0u);
 
 MtObject* cMenuDispStatus::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuDispStatus;
 }
 
@@ -1932,6 +2006,7 @@ const MtDTI& cMenuEditBlackList::getDTI() const {
 }
 
 __attribute__((noinline)) cMenuEditBlackList::~cMenuEditBlackList() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuEditBlackList::moveEditBlackList() {
@@ -1949,6 +2024,7 @@ inline cMenuEditBlackList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cMenuEditBlackList::MyDTI cMenuEditBlackList::DTI("cMenuEditBlackList", &::cMenuBase::DTI, 232ul, 0u, 0u);
 
 MtObject* cMenuEditBlackList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuEditBlackList;
 }
 
@@ -1957,9 +2033,11 @@ const MtDTI& cMenuEditFavoritePawn::getDTI() const {
 }
 
 cMenuEditFavoritePawn::~cMenuEditFavoritePawn() {
+    // Approximate from the ELF
 }
 
 nMenu::MENU_RET cMenuEditFavoritePawn::moveEditFavoritePawn() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] == 0) {
         if (mpDialogFlow != nullptr) {
@@ -2047,6 +2125,7 @@ inline cMenuEditFavoritePawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuEditFavoritePawn::MyDTI cMenuEditFavoritePawn::DTI("cMenuEditFavoritePawn", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuEditFavoritePawn::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuEditFavoritePawn;
 }
 
@@ -2059,6 +2138,7 @@ inline cMenuEntryGameSession::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuEntryGameSession::MyDTI cMenuEntryGameSession::DTI("cMenuEntryGameSession", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuEntryGameSession::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuEntryGameSession;
 }
 
@@ -2067,6 +2147,7 @@ const MtDTI& cMenuFavoriteFriend::getDTI() const {
 }
 
 cMenuFavoriteFriend::~cMenuFavoriteFriend() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuFavoriteFriend::initFavoriteFriend(u32 friendNo, MtString& charFirstName, MtString& charLastName, bool nowFavorite) {
@@ -2089,6 +2170,7 @@ inline cMenuFavoriteFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuFavoriteFriend::MyDTI cMenuFavoriteFriend::DTI("cMenuFavoriteFriend", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuFavoriteFriend::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuFavoriteFriend;
 }
 
@@ -2116,6 +2198,7 @@ inline cMenuFirstOption::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuFirstOption::MyDTI cMenuFirstOption::DTI("cMenuFirstOption", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuFirstOption::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuFirstOption;
 }
 
@@ -2160,6 +2243,7 @@ cMenuFriendList::LIST_TYPE cMenuFriendList::getListType(u32 index) {
 }
 
 void cMenuFriendList::createSortList() {
+    // Approximate from the ELF
     mSortListCount = 0;
     u32* v0_1 = mpSortList;
     if (v0_1 != nullptr) {
@@ -2275,6 +2359,7 @@ inline cMenuFriendList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuFriendList::MyDTI cMenuFriendList::DTI("cMenuFriendList", &::cMenuBase::DTI, 224ul, 0u, 0u);
 
 MtObject* cMenuFriendList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuFriendList;
 }
 
@@ -2287,6 +2372,7 @@ inline cMenuGetAreaMasterInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 cMenuGetAreaMasterInfo::MyDTI cMenuGetAreaMasterInfo::DTI("cMenuGetAreaMasterInfo", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuGetAreaMasterInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetAreaMasterInfo;
 }
 
@@ -2299,6 +2385,7 @@ inline cMenuGetBlackList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuGetBlackList::MyDTI cMenuGetBlackList::DTI("cMenuGetBlackList", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuGetBlackList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetBlackList;
 }
 
@@ -2316,6 +2403,7 @@ inline cMenuGetCharacterName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuGetCharacterName::MyDTI cMenuGetCharacterName::DTI("cMenuGetCharacterName", &::cMenuBase::DTI, 216ul, 0u, 0u);
 
 MtObject* cMenuGetCharacterName::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetCharacterName;
 }
 
@@ -2324,6 +2412,7 @@ const MtDTI& cMenuGetCraftRecipeToServer::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuGetCraftRecipeToServer::moveGetCraftRecipeToServer() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] == 1) {
         if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[528] != sNetworkExt::NET_STAT_ERROR) {
@@ -2434,6 +2523,7 @@ inline cMenuGetCraftRecipeToServer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 cMenuGetCraftRecipeToServer::MyDTI cMenuGetCraftRecipeToServer::DTI("cMenuGetCraftRecipeToServer", &::cMenuBase::DTI, 288ul, 0u, 0u);
 
 MtObject* cMenuGetCraftRecipeToServer::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetCraftRecipeToServer;
 }
 
@@ -2446,6 +2536,7 @@ inline cMenuGetFriendList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cMenuGetFriendList::MyDTI cMenuGetFriendList::DTI("cMenuGetFriendList", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuGetFriendList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetFriendList;
 }
 
@@ -2454,6 +2545,7 @@ const MtDTI& cMenuGetItemBaggageListToServer::getDTI() const {
 }
 
 cMenuGetItemBaggageListToServer::~cMenuGetItemBaggageListToServer() {
+    // Approximate from the ELF
     if (mStorageList.mLength != 0) {
         u32 v0_0 = mStorageList.mLength;
         unsigned int i0_3 = 0;
@@ -2492,6 +2584,7 @@ __attribute__((weak)) nMenu::MENU_RET cMenuGetItemBaggageListToServer::moveGetIt
 }
 
 void cMenuGetItemBaggageListToServer::itemListGetCallBack(void* param) {
+    // Approximate from the ELF
     if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(param) + 136)) > -1) {
         mServerResult = 2;
         sItemManager::cItemBag* v0_10 = sItemManager::getInstance()->setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(param) + 48)));
@@ -2517,6 +2610,7 @@ inline cMenuGetItemBaggageListToServer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 cMenuGetItemBaggageListToServer::MyDTI cMenuGetItemBaggageListToServer::DTI("cMenuGetItemBaggageListToServer", &::cMenuBase::DTI, 224ul, 0u, 0u);
 
 MtObject* cMenuGetItemBaggageListToServer::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetItemBaggageListToServer;
 }
 
@@ -2525,6 +2619,7 @@ const MtDTI& cMenuGetItemListToServer::getDTI() const {
 }
 
 cMenuGetItemListToServer::~cMenuGetItemListToServer() {
+    // Approximate from the ELF
     if (mStorageList.mLength != 0) {
         u32 v0_0 = mStorageList.mLength;
         unsigned int i0_3 = 0;
@@ -2563,6 +2658,7 @@ __attribute__((weak)) nMenu::MENU_RET cMenuGetItemListToServer::moveGetItemListT
 }
 
 void cMenuGetItemListToServer::itemListGetCallBack(void* param) {
+    // Approximate from the ELF
     if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(param) + 136)) > -1) {
         mServerResult = 2;
         sItemManager::cItemBag* v0_10 = sItemManager::getInstance()->setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(param) + 48)));
@@ -2588,6 +2684,7 @@ inline cMenuGetItemListToServer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cMenuGetItemListToServer::MyDTI cMenuGetItemListToServer::DTI("cMenuGetItemListToServer", &::cMenuBase::DTI, 224ul, 0u, 0u);
 
 MtObject* cMenuGetItemListToServer::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetItemListToServer;
 }
 
@@ -2613,6 +2710,7 @@ inline cMenuGetMailList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuGetMailList::MyDTI cMenuGetMailList::DTI("cMenuGetMailList", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuGetMailList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetMailList;
 }
 
@@ -2630,6 +2728,7 @@ inline cMenuGetMatchingProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cMenuGetMatchingProfile::MyDTI cMenuGetMatchingProfile::DTI("cMenuGetMatchingProfile", &::cMenuBase::DTI, 208ul, 0u, 0u);
 
 MtObject* cMenuGetMatchingProfile::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetMatchingProfile;
 }
 
@@ -2652,6 +2751,7 @@ inline cMenuGetOrbGainExtendParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 cMenuGetOrbGainExtendParam::MyDTI cMenuGetOrbGainExtendParam::DTI("cMenuGetOrbGainExtendParam", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuGetOrbGainExtendParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetOrbGainExtendParam;
 }
 
@@ -2664,6 +2764,7 @@ inline cMenuGetPawnName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuGetPawnName::MyDTI cMenuGetPawnName::DTI("cMenuGetPawnName", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuGetPawnName::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetPawnName;
 }
 
@@ -2676,6 +2777,7 @@ inline cMenuGetRecentList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cMenuGetRecentList::MyDTI cMenuGetRecentList::DTI("cMenuGetRecentList", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuGetRecentList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGetRecentList;
 }
 
@@ -2699,6 +2801,7 @@ __attribute__((weak)) void cMenuGroupChatMemberList::updatePtr() {
 }
 
 void cMenuGroupChatMemberList::exitMenu() {
+    // Approximate from the ELF
     MtMemoryAllocator::getAllocator(cMenuGroupChatMemberList::DTI)->memFree(static_cast<void*>(mpSortList));
     mpSortList = nullptr;
     if (mpGUIActiveList != nullptr) {
@@ -2759,6 +2862,7 @@ void cMenuGroupChatMemberList::exitMenu() {
 }
 
 void cMenuGroupChatMemberList::setPage(s32 page) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(page) < (((mSortListCount + 14u) <= 14u) ? 1ul : ((static_cast<unsigned long>(mSortListCount + 14u) * 0x88888889ul) >> 35))) {
         mMenuCursor[1] = page;
         mMenuNum = 0;
@@ -2790,6 +2894,7 @@ void cMenuGroupChatMemberList::setPage(s32 page) {
 }
 
 u32 cMenuGroupChatMemberList::getPageNum() {
+    // Approximate from the ELF
     return static_cast<u32>(((mSortListCount + 14u) <= 14u) ? 1ul : ((static_cast<unsigned long>(mSortListCount + 14u) * 0x88888889ul) >> 35));
 }
 
@@ -2803,6 +2908,7 @@ __attribute__((weak)) u32 cMenuGroupChatMemberList::getPageMemberNum() {
 }
 
 void cMenuGroupChatMemberList::createSortList() {
+    // Approximate from the ELF
     mSortListCount = 0;
     u32* v0_3 = mpSortList;
     if (v0_3 != nullptr) {
@@ -2874,6 +2980,7 @@ inline cMenuGroupChatMemberList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cMenuGroupChatMemberList::MyDTI cMenuGroupChatMemberList::DTI("cMenuGroupChatMemberList", &::cMenuBase::DTI, 472ul, 0u, 0u);
 
 MtObject* cMenuGroupChatMemberList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuGroupChatMemberList;
 }
 
@@ -2912,6 +3019,7 @@ inline cMenuInvite::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cMenuInvite::MyDTI cMenuInvite::DTI("cMenuInvite", &::cMenuBase::DTI, 224ul, 0u, 0u);
 
 MtObject* cMenuInvite::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuInvite;
 }
 
@@ -2920,6 +3028,7 @@ const MtDTI& cMenuInviteGroupChat::getDTI() const {
 }
 
 cMenuInviteGroupChat::~cMenuInviteGroupChat() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuInviteGroupChat::initInviteGroupChat(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
@@ -2942,6 +3051,7 @@ inline cMenuInviteGroupChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuInviteGroupChat::MyDTI cMenuInviteGroupChat::DTI("cMenuInviteGroupChat", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuInviteGroupChat::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuInviteGroupChat;
 }
 
@@ -2966,6 +3076,7 @@ inline cMenuJoinGameSession::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuJoinGameSession::MyDTI cMenuJoinGameSession::DTI("cMenuJoinGameSession", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuJoinGameSession::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuJoinGameSession;
 }
 
@@ -2988,6 +3099,7 @@ inline cMenuJoinPartyFlow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cMenuJoinPartyFlow::MyDTI cMenuJoinPartyFlow::DTI("cMenuJoinPartyFlow", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuJoinPartyFlow::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuJoinPartyFlow;
 }
 
@@ -3122,8 +3234,36 @@ __attribute__((weak)) void cMenuKeyConfig::onCategoryListSubMenu(uGUIKeyConfig& 
 }
 
 __attribute__((weak)) void cMenuKeyConfig::initializeSetting(uGUIKeyConfig& guiKeyConfig) {
-    DDON_STUB("cMenuKeyConfig::initializeSetting")
-    /* stub */
+    if (!guiKeyConfig.isShow()) {
+        return;
+    }
+    
+    const u32 category_list_index = guiKeyConfig.getCategoryListIndex();
+    if (cKeyCustomManager* t1 = mKeyCustomManagers.getManager(category_list_index)) {
+        sInputManager::getInstance()->editDefault(*t1);
+    }
+    
+    alignas(nMenuKeyConfig::CategoryListItems) u8 t2[sizeof(nMenuKeyConfig::CategoryListItems)];
+    
+    const void* t3[] = {
+        nullptr,
+        &mKeyCustomManagers,
+        guiKeyConfig.getResMsgGroup(),
+        guiKeyConfig.getResMsgDetail(),
+        guiKeyConfig.getResTextTable()
+    };
+    // workaround
+    nMenuKeyConfig::KeyListItems key_list_items(*reinterpret_cast<const nMenuKeyConfig::KeyListItems*>(t3));
+    guiKeyConfig.setKeyListKeysAndStates(key_list_items);
+    
+    const void* t4[] = {nullptr, &mKeyCustomManagers, mBaseKeyCustomManagers};
+    // workaround
+    nMenuKeyConfig::CategoryListItems* t5 = ::new (t2) nMenuKeyConfig::CategoryListItems(
+        *reinterpret_cast<const nMenuKeyConfig::CategoryListItems*>(t4));
+    guiKeyConfig.setCategoryState(category_list_index,
+        t5->nMenuKeyConfig::CategoryListItems::getState(category_list_index));
+    t5->nMenuKeyConfig::CategoryListItems::~CategoryListItems();
+    guiKeyConfig.clearKeyHistory(category_list_index);
 }
 
 __attribute__((weak)) void cMenuKeyConfig::applySetting(uGUIKeyConfig& guiKeyConfig) {
@@ -3142,6 +3282,7 @@ __attribute__((weak)) void cMenuKeyConfig::setBlankAll(uGUIKeyConfig& guiKeyConf
 }
 
 __attribute__((weak)) void cMenuKeyConfig::finalCheckBeforeExit() {
+    // Approximate from the ELF
     for (unsigned int i0_3 = 0; i0_3 <= 2u; i0_3 += 1u) {
         if (!mKeyCustomManagers.isExistOverlap(i0_3)) {
             if (mKeyCustomManagers.isExistChange(i0_3, true)) {
@@ -3174,6 +3315,7 @@ const MtDTI& cMenuKeyConfigCopyCategory::getDTI() const {
 }
 
 cMenuKeyConfigCopyCategory::cMenuKeyConfigCopyCategory() {
+    // Approximate from the ELF
     mCategoryListIndex = 0;
     mSelectIndex = 0;
     mKeyCustomManagers = nullptr;
@@ -3192,6 +3334,7 @@ inline cMenuKeyConfigCopyCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 cMenuKeyConfigCopyCategory::MyDTI cMenuKeyConfigCopyCategory::DTI("cMenuKeyConfigCopyCategory", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuKeyConfigCopyCategory::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuKeyConfigCopyCategory;
 }
 
@@ -3238,6 +3381,7 @@ inline cMenuKeyConfigSubMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuKeyConfigSubMenu::MyDTI cMenuKeyConfigSubMenu::DTI("cMenuKeyConfigSubMenu", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuKeyConfigSubMenu::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuKeyConfigSubMenu;
 }
 
@@ -3246,10 +3390,12 @@ const MtDTI& cMenuKeyConfigSubMenuCategoryList::getDTI() const {
 }
 
 cMenuKeyConfigSubMenuCategoryList::cMenuKeyConfigSubMenuCategoryList() {
+    // Approximate from the ELF
     mItemIndex = ITEM_INVALID;
 }
 
 cMenuKeyConfigSubMenuCategoryList::~cMenuKeyConfigSubMenuCategoryList() {
+    // Approximate from the ELF
 }
 
 void cMenuKeyConfigSubMenuCategoryList::onShow(uGUIPopCmd01& subMenu) {
@@ -3258,6 +3404,7 @@ void cMenuKeyConfigSubMenuCategoryList::onShow(uGUIPopCmd01& subMenu) {
 }
 
 void cMenuKeyConfigSubMenuCategoryList::onDecide(uGUIPopCmd01& subMenu) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) != 0) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) + 3096)) <= 1u) {
             mItemIndex = static_cast<ITEM_INDEX>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) + 3096));
@@ -3272,6 +3419,7 @@ inline cMenuKeyConfigSubMenuCategoryList::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 cMenuKeyConfigSubMenuCategoryList::MyDTI cMenuKeyConfigSubMenuCategoryList::DTI("cMenuKeyConfigSubMenuCategoryList", &::cMenuKeyConfigSubMenu::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuKeyConfigSubMenuCategoryList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuKeyConfigSubMenuCategoryList;
 }
 
@@ -3280,15 +3428,18 @@ const MtDTI& cMenuKeyConfigSubMenuKeyList::getDTI() const {
 }
 
 cMenuKeyConfigSubMenuKeyList::cMenuKeyConfigSubMenuKeyList() {
+    // Approximate from the ELF
     mIsChangeAllowed = false;
     mIsBlankAllowed = false;
     mItemIndex = ITEM_INVALID;
 }
 
 cMenuKeyConfigSubMenuKeyList::~cMenuKeyConfigSubMenuKeyList() {
+    // Approximate from the ELF
 }
 
 void cMenuKeyConfigSubMenuKeyList::onShow(uGUIPopCmd01& subMenu) {
+    // Approximate from the ELF
     if (mIsChangeAllowed) {
         subMenu.addItemSystemMenu(59u, static_cast<uGUIPopBase::MODE>(!mIsBlankAllowed), 484);
         subMenu.addItemSystemMenu(60u, uGUIPopBase::MODE_DEFAULT, -1);
@@ -3301,6 +3452,7 @@ void cMenuKeyConfigSubMenuKeyList::onShow(uGUIPopCmd01& subMenu) {
 }
 
 void cMenuKeyConfigSubMenuKeyList::onDecide(uGUIPopCmd01& subMenu) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) != 0) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) + 3096)) <= 2u) {
             mItemIndex = static_cast<ITEM_INDEX>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) + 3096));
@@ -3315,6 +3467,7 @@ inline cMenuKeyConfigSubMenuKeyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 cMenuKeyConfigSubMenuKeyList::MyDTI cMenuKeyConfigSubMenuKeyList::DTI("cMenuKeyConfigSubMenuKeyList", &::cMenuKeyConfigSubMenu::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuKeyConfigSubMenuKeyList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuKeyConfigSubMenuKeyList;
 }
 
@@ -3371,6 +3524,7 @@ const MtDTI& cMenuKickGroupChat::getDTI() const {
 }
 
 cMenuKickGroupChat::~cMenuKickGroupChat() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuKickGroupChat::initKickGroupChat(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
@@ -3393,6 +3547,7 @@ inline cMenuKickGroupChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cMenuKickGroupChat::MyDTI cMenuKickGroupChat::DTI("cMenuKickGroupChat", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuKickGroupChat::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuKickGroupChat;
 }
 
@@ -3401,6 +3556,7 @@ const MtDTI& cMenuLeaveGroupChat::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuLeaveGroupChat::moveLeaveGroupChat() {
+    // Approximate from the ELF
     moveMenu();
     switch (mMenuRno[0]) {
         case 0:
@@ -3536,6 +3692,7 @@ inline cMenuLeaveGroupChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuLeaveGroupChat::MyDTI cMenuLeaveGroupChat::DTI("cMenuLeaveGroupChat", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuLeaveGroupChat::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuLeaveGroupChat;
 }
 
@@ -3567,6 +3724,7 @@ inline cMenuLeaveOnTheWay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cMenuLeaveOnTheWay::MyDTI cMenuLeaveOnTheWay::DTI("cMenuLeaveOnTheWay", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuLeaveOnTheWay::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuLeaveOnTheWay;
 }
 
@@ -3584,6 +3742,7 @@ inline cMenuLostPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuLostPawnList::MyDTI cMenuLostPawnList::DTI("cMenuLostPawnList", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuLostPawnList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuLostPawnList;
 }
 
@@ -3592,9 +3751,11 @@ const MtDTI& cMenuLostPawnRevive::getDTI() const {
 }
 
 cMenuLostPawnRevive::~cMenuLostPawnRevive() {
+    // Approximate from the ELF
 }
 
 void cMenuLostPawnRevive::initLostPawnRevive(u32 pawnId, MT_CTSTR pPawnName, u32 useRim) {
+    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mPawnId = pawnId;
@@ -3632,6 +3793,7 @@ void cMenuLostPawnRevive::initLostPawnRevive(u32 pawnId, MT_CTSTR pPawnName, u32
 }
 
 nMenu::MENU_RET cMenuLostPawnRevive::moveLostPawnRevive() {
+    // Approximate from the ELF
     moveMenu();
     cCursor cursor;
     if (mMenuRno[0] == 0) {
@@ -3712,6 +3874,7 @@ inline cMenuLostPawnRevive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuLostPawnRevive::MyDTI cMenuLostPawnRevive::DTI("cMenuLostPawnRevive", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuLostPawnRevive::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuLostPawnRevive;
 }
 
@@ -3765,6 +3928,7 @@ inline cMenuMail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cMenuMail::MyDTI cMenuMail::DTI("cMenuMail", &::cMenuBase::DTI, 5016ul, 0u, 0u);
 
 MtObject* cMenuMail::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMail;
 }
 
@@ -3773,6 +3937,7 @@ const MtDTI& cMenuMailCreate::getDTI() const {
 }
 
 cMenuMailCreate::~cMenuMailCreate() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuMailCreate::exitMenu() {
@@ -3805,6 +3970,7 @@ inline cMenuMailCreate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuMailCreate::MyDTI cMenuMailCreate::DTI("cMenuMailCreate", &::cMenuBase::DTI, 320ul, 0u, 0u);
 
 MtObject* cMenuMailCreate::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMailCreate;
 }
 
@@ -3822,6 +3988,7 @@ inline cMenuMailDelete::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuMailDelete::MyDTI cMenuMailDelete::DTI("cMenuMailDelete", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuMailDelete::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMailDelete;
 }
 
@@ -3839,6 +4006,7 @@ inline cMenuMailDeleteMulti::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuMailDeleteMulti::MyDTI cMenuMailDeleteMulti::DTI("cMenuMailDeleteMulti", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuMailDeleteMulti::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMailDeleteMulti;
 }
 
@@ -3866,6 +4034,7 @@ inline cMenuMailDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuMailDetail::MyDTI cMenuMailDetail::DTI("cMenuMailDetail", &::cMenuBase::DTI, 224ul, 0u, 0u);
 
 MtObject* cMenuMailDetail::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMailDetail;
 }
 
@@ -3888,6 +4057,7 @@ inline cMenuMailGetItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuMailGetItem::MyDTI cMenuMailGetItem::DTI("cMenuMailGetItem", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuMailGetItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMailGetItem;
 }
 
@@ -3910,6 +4080,7 @@ inline cMenuMailGetItemAll::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuMailGetItemAll::MyDTI cMenuMailGetItemAll::DTI("cMenuMailGetItemAll", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuMailGetItemAll::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMailGetItemAll;
 }
 
@@ -3926,6 +4097,7 @@ inline cMenuMailToList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuMailToList::MyDTI cMenuMailToList::DTI("cMenuMailToList", &::cMenuBase::DTI, 256ul, 0u, 0u);
 
 MtObject* cMenuMailToList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMailToList;
 }
 
@@ -3995,6 +4167,7 @@ alignas(4) unsigned char cMenuMatchingProfile_purposeSubSetting_bytes[48] __asm_
 alignas(4) unsigned char cMenuMatchingProfile_playStyleSetting_bytes[112] __asm__("_ZN20cMenuMatchingProfile16playStyleSettingE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x1b, 0x00, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00};
 
 MtObject* cMenuMatchingProfile::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMatchingProfile;
 }
 
@@ -4027,6 +4200,7 @@ inline cMenuMyPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuMyPawnList::MyDTI cMenuMyPawnList::DTI("cMenuMyPawnList", &::cMenuBase::DTI, 272ul, 0u, 0u);
 
 MtObject* cMenuMyPawnList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuMyPawnList;
 }
 
@@ -4040,6 +4214,7 @@ __attribute__((weak)) void cMenuOnlineShop::initMenuOnlineShop(u32 moveline) {
 }
 
 nMenu::MENU_RET cMenuOnlineShop::moveMenuOnlineShop() {
+    // Approximate from the ELF
     moveMenu();
     cCursor cursor;
     if (mMenuRno[0] == 1) {
@@ -4065,6 +4240,7 @@ inline cMenuOnlineShop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuOnlineShop::MyDTI cMenuOnlineShop::DTI("cMenuOnlineShop", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuOnlineShop::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuOnlineShop;
 }
 
@@ -4073,6 +4249,7 @@ const MtDTI& cMenuPartyList::getDTI() const {
 }
 
 void cMenuPartyList::initPartyList(uGUIBase* pGUIRefMenu) {
+    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mSearchSetting.setDefaultData();
@@ -4118,6 +4295,7 @@ __attribute__((weak)) nMenu::MENU_RET cMenuPartyList::movePartyList() {
 }
 
 void cMenuPartyList::exitMenu() {
+    // Approximate from the ELF
     cNetGameServer* v0_8 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     if (v0_8->mPartyListInfoVec.mLength != 0) {
         u32 v0_0 = v0_8->mPartyListInfoVec.mLength;
@@ -4158,6 +4336,7 @@ __attribute__((weak)) bool cMenuPartyList::isEnableSimplePartyReq() {
 }
 
 void cMenuPartyList::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
+    // Approximate from the ELF
     if (menuId != 15) {
         return;
     }
@@ -4242,6 +4421,7 @@ void cMenuPartyList::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PA
 }
 
 bool cMenuPartyList::checkListFilter(u32 sortListIndex) {
+    // Approximate from the ELF
     if ((sortListIndex < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPartyListInfoVec.mLength) && static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyReqOk(static_cast<s32>(sortListIndex), false, false)) {
         return true;
     }
@@ -4253,6 +4433,7 @@ inline cMenuPartyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cMenuPartyList::MyDTI cMenuPartyList::DTI("cMenuPartyList", &::cMenuBase::DTI, 480ul, 0u, 0u);
 
 MtObject* cMenuPartyList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPartyList;
 }
 
@@ -4270,6 +4451,7 @@ inline cMenuPartyListMemberInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cMenuPartyListMemberInfo::MyDTI cMenuPartyListMemberInfo::DTI("cMenuPartyListMemberInfo", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuPartyListMemberInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPartyListMemberInfo;
 }
 
@@ -4296,6 +4478,7 @@ inline cMenuPartyManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuPartyManager::MyDTI cMenuPartyManager::DTI("cMenuPartyManager", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuPartyManager::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPartyManager;
 }
 
@@ -4371,6 +4554,7 @@ __attribute__((weak)) bool cMenuPartyMemberList::isEnableLeaveParty() {
 }
 
 void cMenuPartyMemberList::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
+    // Approximate from the ELF
     if ((menuId & -8) == 8) {
         return;
     }
@@ -4438,6 +4622,7 @@ inline cMenuPartyMemberList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuPartyMemberList::MyDTI cMenuPartyMemberList::DTI("cMenuPartyMemberList", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuPartyMemberList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPartyMemberList;
 }
 
@@ -4474,6 +4659,7 @@ inline cMenuPartyReq::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cMenuPartyReq::MyDTI cMenuPartyReq::DTI("cMenuPartyReq", &::cMenuBase::DTI, 216ul, 0u, 0u);
 
 MtObject* cMenuPartyReq::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPartyReq;
 }
 
@@ -4482,6 +4668,7 @@ const MtDTI& cMenuPawnDelete::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuPawnDelete::movePawnDelete() {
+    // Approximate from the ELF
     moveMenu();
     u32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->mMyPawnList.mLength;
     if (v0_0 != 0) {
@@ -4574,6 +4761,7 @@ inline cMenuPawnDelete::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuPawnDelete::MyDTI cMenuPawnDelete::DTI("cMenuPawnDelete", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuPawnDelete::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnDelete;
 }
 
@@ -4600,6 +4788,7 @@ inline cMenuPawnFeedback::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuPawnFeedback::MyDTI cMenuPawnFeedback::DTI("cMenuPawnFeedback", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuPawnFeedback::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnFeedback;
 }
 
@@ -4608,6 +4797,7 @@ const MtDTI& cMenuPawnHistory::getDTI() const {
 }
 
 void cMenuPawnHistory::exitMenu() {
+    // Approximate from the ELF
     cNetGameServer* v0_8 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     if (v0_8->mPawnHistoryList.mLength != 0) {
         u32 v0_0 = v0_8->mPawnHistoryList.mLength;
@@ -4642,6 +4832,7 @@ inline cMenuPawnHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuPawnHistory::MyDTI cMenuPawnHistory::DTI("cMenuPawnHistory", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuPawnHistory::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnHistory;
 }
 
@@ -4671,6 +4862,7 @@ inline cMenuPawnManageMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuPawnManageMenu::MyDTI cMenuPawnManageMenu::DTI("cMenuPawnManageMenu", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuPawnManageMenu::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnManageMenu;
 }
 
@@ -4697,6 +4889,7 @@ inline cMenuPawnManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuPawnManager::MyDTI cMenuPawnManager::DTI("cMenuPawnManager", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuPawnManager::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnManager;
 }
 
@@ -4705,6 +4898,7 @@ const MtDTI& cMenuPawnPoint::getDTI() const {
 }
 
 cMenuPawnPoint::~cMenuPawnPoint() {
+    // Approximate from the ELF
     if (mUseSupportPointVec.mLength != 0) {
         u32 v0_0 = mUseSupportPointVec.mLength;
         unsigned int i0_3 = 0;
@@ -4747,6 +4941,7 @@ inline cMenuPawnPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cMenuPawnPoint::MyDTI cMenuPawnPoint::DTI("cMenuPawnPoint", &::cMenuBase::DTI, 216ul, 0u, 0u);
 
 MtObject* cMenuPawnPoint::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnPoint;
 }
 
@@ -4764,6 +4959,7 @@ inline cMenuPawnRental::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuPawnRental::MyDTI cMenuPawnRental::DTI("cMenuPawnRental", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuPawnRental::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnRental;
 }
 
@@ -4781,6 +4977,7 @@ inline cMenuPawnReqList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuPawnReqList::MyDTI cMenuPawnReqList::DTI("cMenuPawnReqList", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuPawnReqList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnReqList;
 }
 
@@ -4803,6 +5000,7 @@ inline cMenuPawnReqMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cMenuPawnReqMenu::MyDTI cMenuPawnReqMenu::DTI("cMenuPawnReqMenu", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuPawnReqMenu::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnReqMenu;
 }
 
@@ -4830,6 +5028,7 @@ inline cMenuPawnReturn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuPawnReturn::MyDTI cMenuPawnReturn::DTI("cMenuPawnReturn", &::cMenuBase::DTI, 208ul, 0u, 0u);
 
 MtObject* cMenuPawnReturn::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnReturn;
 }
 
@@ -4910,6 +5109,7 @@ inline cMenuPawnRevive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuPawnRevive::MyDTI cMenuPawnRevive::DTI("cMenuPawnRevive", &::cMenuBase::DTI, 232ul, 0u, 0u);
 
 MtObject* cMenuPawnRevive::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnRevive;
 }
 
@@ -4928,6 +5128,7 @@ __attribute__((weak)) nMenu::MENU_RET cMenuPawnSearch::movePawnSearch() {
 }
 
 void cMenuPawnSearch::exitMenu() {
+    // Approximate from the ELF
     cNetGameServer* v0_8 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     if (v0_8->mRegisterdPawnList.mLength != 0) {
         u32 v0_0 = v0_8->mRegisterdPawnList.mLength;
@@ -5008,6 +5209,7 @@ void cMenuPawnSearch::exitMenu() {
 }
 
 void cMenuPawnSearch::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
+    // Approximate from the ELF
     if (pMenu != mpCategoryMenu) {
         if (menuId == 10) {
             if (pMenu == mpSearchList) {
@@ -5039,6 +5241,7 @@ inline cMenuPawnSearch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuPawnSearch::MyDTI cMenuPawnSearch::DTI("cMenuPawnSearch", &::cMenuBase::DTI, 904ul, 0u, 0u);
 
 MtObject* cMenuPawnSearch::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnSearch;
 }
 
@@ -5047,6 +5250,7 @@ const MtDTI& cMenuPawnSetPartner::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuPawnSetPartner::movePawnSetPartner() {
+    // Approximate from the ELF
     moveMenu();
     u32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->mMyPawnList.mLength;
     if (v0_0 != 0) {
@@ -5131,6 +5335,7 @@ inline cMenuPawnSetPartner::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuPawnSetPartner::MyDTI cMenuPawnSetPartner::DTI("cMenuPawnSetPartner", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuPawnSetPartner::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnSetPartner;
 }
 
@@ -5153,6 +5358,7 @@ inline cMenuPawnShareRange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuPawnShareRange::MyDTI cMenuPawnShareRange::DTI("cMenuPawnShareRange", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuPawnShareRange::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPawnShareRange;
 }
 
@@ -5185,6 +5391,7 @@ inline cMenuPlDeadMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuPlDeadMenu::MyDTI cMenuPlDeadMenu::DTI("cMenuPlDeadMenu", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuPlDeadMenu::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuPlDeadMenu;
 }
 
@@ -5193,6 +5400,7 @@ const MtDTI& cMenuQuickMatch::getDTI() const {
 }
 
 cMenuQuickMatch::~cMenuQuickMatch() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuQuickMatch::initQuickMatch(nNet::QUICK_MATCH_TYPE type, u32 id1, u32 id2, MT_CTSTR pName, uGUIBase* pParentGUI) {
@@ -5211,6 +5419,7 @@ __attribute__((weak)) void cMenuQuickMatch::exitMenu() {
 }
 
 void cMenuQuickMatch::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(menuId)) {
         case 0:
         {
@@ -5264,6 +5473,7 @@ inline cMenuQuickMatch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuQuickMatch::MyDTI cMenuQuickMatch::DTI("cMenuQuickMatch", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuQuickMatch::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuQuickMatch;
 }
 
@@ -5277,6 +5487,7 @@ __attribute__((weak)) void cMenuQuickMatchCancel::initQuickMatchCancel(uGUIBase*
 }
 
 nMenu::MENU_RET cMenuQuickMatchCancel::moveQuickMatchCancel() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -5413,6 +5624,7 @@ inline cMenuQuickMatchCancel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuQuickMatchCancel::MyDTI cMenuQuickMatchCancel::DTI("cMenuQuickMatchCancel", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuQuickMatchCancel::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuQuickMatchCancel;
 }
 
@@ -5421,6 +5633,7 @@ const MtDTI& cMenuQuickMatchRetry::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuQuickMatchRetry::moveQuickMatchRetry() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -5545,6 +5758,7 @@ inline cMenuQuickMatchRetry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuQuickMatchRetry::MyDTI cMenuQuickMatchRetry::DTI("cMenuQuickMatchRetry", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuQuickMatchRetry::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuQuickMatchRetry;
 }
 
@@ -5610,6 +5824,7 @@ inline cMenuQuickMatchSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuQuickMatchSelect::MyDTI cMenuQuickMatchSelect::DTI("cMenuQuickMatchSelect", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuQuickMatchSelect::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuQuickMatchSelect;
 }
 
@@ -5645,6 +5860,7 @@ __attribute__((weak)) nMenu::MENU_RET cMenuReadyCheck::moveReadyCheckCore() {
 }
 
 void cMenuReadyCheck::setDisableMenu() {
+    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         if (mMenuNum != 0) {
             unsigned int i0_3 = 0;
@@ -5673,6 +5889,7 @@ void cMenuReadyCheck::setDisableMenu() {
 }
 
 void cMenuReadyCheck::initEntryFlow() {
+    // Approximate from the ELF
     sAIPawnSys::getInstance()->resetPartyInDeploy();
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->setReadyAction((mType - 1u) > 1u);
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mIsInviteAcceptNotice = false;
@@ -5715,6 +5932,7 @@ inline cMenuReadyCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuReadyCheck::MyDTI cMenuReadyCheck::DTI("cMenuReadyCheck", &::cMenuBase::DTI, 224ul, 0u, 0u);
 
 MtObject* cMenuReadyCheck::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuReadyCheck;
 }
 
@@ -5747,6 +5965,7 @@ void cMenuRecentList::exitMenu() {
 }
 
 __attribute__((weak)) void cMenuRecentList::createSortList() {
+    // Approximate from the ELF
     mSortListCount = 0;
     u32* v0_1 = mpSortList;
     if (v0_1 != nullptr) {
@@ -5824,6 +6043,7 @@ inline cMenuRecentList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuRecentList::MyDTI cMenuRecentList::DTI("cMenuRecentList", &::cMenuBase::DTI, 192ul, 0u, 0u);
 
 MtObject* cMenuRecentList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuRecentList;
 }
 
@@ -5832,6 +6052,7 @@ const MtDTI& cMenuRemoveFriend::getDTI() const {
 }
 
 cMenuRemoveFriend::~cMenuRemoveFriend() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuRemoveFriend::initRemoveFriend(u32 friendNo, MtString& charFirstName, MtString& charLastName) {
@@ -5854,6 +6075,7 @@ inline cMenuRemoveFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuRemoveFriend::MyDTI cMenuRemoveFriend::DTI("cMenuRemoveFriend", &::cMenuBase::DTI, 200ul, 0u, 0u);
 
 MtObject* cMenuRemoveFriend::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuRemoveFriend;
 }
 
@@ -5862,6 +6084,7 @@ const MtDTI& cMenuRentalPawnList::getDTI() const {
 }
 
 void cMenuRentalPawnList::initRentalPawnList(s32 listType, s32 cursorPos, s32 listAttr) {
+    // Approximate from the ELF
     initMenu();
     mMenuRno[0] = 0;
     mMenuRno[1] = 0;
@@ -5948,6 +6171,7 @@ inline cMenuRentalPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuRentalPawnList::MyDTI cMenuRentalPawnList::DTI("cMenuRentalPawnList", &::cMenuBase::DTI, 272ul, 0u, 0u);
 
 MtObject* cMenuRentalPawnList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuRentalPawnList;
 }
 
@@ -5965,6 +6189,7 @@ inline cMenuResetCraftPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cMenuResetCraftPoint::MyDTI cMenuResetCraftPoint::DTI("cMenuResetCraftPoint", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuResetCraftPoint::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuResetCraftPoint;
 }
 
@@ -5983,6 +6208,7 @@ __attribute__((weak)) nMenu::MENU_RET cMenuSearchFilter::moveSearchFilter() {
 }
 
 void cMenuSearchFilter::exitMenu() {
+    // Approximate from the ELF
     if (mExcludeList.mLength != 0) {
         u32 v0_0 = mExcludeList.mLength;
         unsigned int i0_3 = 0;
@@ -6053,6 +6279,7 @@ inline cMenuSearchFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuSearchFilter::MyDTI cMenuSearchFilter::DTI("cMenuSearchFilter", &::cMenuBase::DTI, 264ul, 0u, 0u);
 
 MtObject* cMenuSearchFilter::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuSearchFilter;
 }
 
@@ -6075,6 +6302,7 @@ void cMenuServerList::exitMenu() {
 }
 
 s32 cMenuServerList::getServerIndex(u32 i) {
+    // Approximate from the ELF
     if (mpMenuList != nullptr) {
         if (static_cast<unsigned int>((mMenuCursor[1] * 256) + mpMenuList[i]) < mSortListCount) {
             return static_cast<s32>(mSortList[static_cast<unsigned int>((mMenuCursor[1] * 256) + mpMenuList[i])]);
@@ -6086,12 +6314,35 @@ s32 cMenuServerList::getServerIndex(u32 i) {
     }
 }
 
-__attribute__((weak)) CGameServerListInfo* cMenuServerList::getSelectServerInfo() {
-    DDON_STUB("cMenuServerList::getSelectServerInfo")
-    return nullptr;
+CGameServerListInfo* cMenuServerList::getSelectServerInfo() {
+    // Approximate from the ELF
+    int t0 = mMenuCursor[0];
+    if (!mBusyFlag) {
+        if (sMenu::getInstance()->checkMoveMenu(static_cast<cMenuBase*>(this), false)) {
+            if (mpMenuList != nullptr) {
+                if (static_cast<unsigned int>((mMenuCursor[1] * 256) + mpMenuList[static_cast<unsigned int>(t0)]) < mSortListCount) {
+                    unsigned int t1 = mSortList[static_cast<unsigned int>((mMenuCursor[1] * 256) + mpMenuList[static_cast<unsigned int>(t0)])];
+                    if (static_cast<int>(t1) > -1) {
+                        return static_cast<CGameServerListInfo*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetServerListPacket()->m_ServerList.getBuffer()[static_cast<int>(t1)]);
+                    } else {
+                        return nullptr;
+                    }
+                } else {
+                    return nullptr;
+                }
+            } else {
+                return nullptr;
+            }
+        } else {
+            return nullptr;
+        }
+    } else {
+        return nullptr;
+    }
 }
 
 s32 cMenuServerList::getServerId(s32 cursorPos) {
+    // Approximate from the ELF
     if (!mBusyFlag) {
         if (sMenu::getInstance()->checkMoveMenu(static_cast<cMenuBase*>(this), false)) {
             if (mpMenuList != nullptr) {
@@ -6136,6 +6387,7 @@ inline cMenuServerList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuServerList::MyDTI cMenuServerList::DTI("cMenuServerList", &::cMenuBase::DTI, 2240ul, 0u, 0u);
 
 MtObject* cMenuServerList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuServerList;
 }
 
@@ -6158,6 +6410,7 @@ void cMenuSetJob::exitMenu() {
 }
 
 void cMenuSetJob::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(menuId) <= 13) {
         if (((12289ul >> static_cast<unsigned long>(static_cast<unsigned int>(menuId) & 31)) & 1ul) == 0) {
             if (mSetting) {
@@ -6184,6 +6437,7 @@ inline cMenuSetJob::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cMenuSetJob::MyDTI cMenuSetJob::DTI("cMenuSetJob", &::cMenuBase::DTI, 224ul, 0u, 0u);
 
 MtObject* cMenuSetJob::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuSetJob;
 }
 
@@ -6200,6 +6454,7 @@ inline cMenuSetLevel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cMenuSetLevel::MyDTI cMenuSetLevel::DTI("cMenuSetLevel", &::cMenuBase::DTI, 248ul, 0u, 0u);
 
 MtObject* cMenuSetLevel::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuSetLevel;
 }
 
@@ -6230,6 +6485,7 @@ alignas(4) unsigned char cMenuSetLimitPreset_clanLevelPresetTbl_bytes[24] __asm_
 alignas(4) unsigned char cMenuSetLimitPreset_clanMemberPresetTbl_bytes[32] __asm__("_ZN19cMenuSetLimitPreset19clanMemberPresetTblE") = {0x01, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0x32, 0x00, 0x00, 0x00, 0x33, 0x00, 0x00, 0x00, 0x63, 0x00, 0x00, 0x00};
 
 MtObject* cMenuSetLimitPreset::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuSetLimitPreset;
 }
 
@@ -6243,6 +6499,7 @@ __attribute__((weak)) nMenu::MENU_RET cMenuSimplePartyReq::moveSimplePartyReq() 
 }
 
 void cMenuSimplePartyReq::exitMenu() {
+    // Approximate from the ELF
     cNetGameServer* v0_8 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     if (v0_8->mPartyListInfoVec.mLength != 0) {
         u32 v0_0 = v0_8->mPartyListInfoVec.mLength;
@@ -6277,6 +6534,7 @@ inline cMenuSimplePartyReq::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuSimplePartyReq::MyDTI cMenuSimplePartyReq::DTI("cMenuSimplePartyReq", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuSimplePartyReq::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuSimplePartyReq;
 }
 
@@ -6289,6 +6547,7 @@ inline cMenuStartGameSession::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cMenuStartGameSession::MyDTI cMenuStartGameSession::DTI("cMenuStartGameSession", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuStartGameSession::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuStartGameSession;
 }
 
@@ -6297,6 +6556,7 @@ const MtDTI& cMenuSubMenu::getDTI() const {
 }
 
 __attribute__((noinline)) cMenuSubMenu::~cMenuSubMenu() {
+    // Approximate from the ELF
 }
 
 void cMenuSubMenu::initSubMenu(s32 menuType, u32 masterId, s32 masterType, MT_CTSTR pName, MT_CTSTR pLastName, MT_CTSTR pClanName) {
@@ -6360,6 +6620,7 @@ __attribute__((weak)) void cMenuSubMenu::checkMenuPartsParam(cMenuSupportMenu* p
 }
 
 void cMenuSubMenu::setBaseInfo(const CCommunityCharacterBaseInfo& info) {
+    // Approximate from the ELF
     mCharacterId = info.m_unCharacterID;
     snprintf(&mCharacterName.mFirstName[0], 13ul, "%s", info.m_CharacterName.m_wstrFirstName.ptr());
     snprintf(&mCharacterName.mLastName[0], 9ul, "%s", info.m_CharacterName.m_wstrLastName.ptr());
@@ -6419,6 +6680,7 @@ __attribute__((weak)) void cMenuSubMenu::createMenuList() {
 }
 
 uDDOModel* cMenuSubMenu::searchUnit(u32 charId, u32 pawnId) {
+    // Approximate from the ELF
     cContextInstHm* v6_13;
     if (charId == 0) {
         if (pawnId == 0) {
@@ -6483,9 +6745,9 @@ inline cMenuSubMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cMenuSubMenu::MyDTI cMenuSubMenu::DTI("cMenuSubMenu", &::cMenuBase::DTI, 568ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cMenuSubMenu::MyDTI::newInstance() const {
-    DDON_STUB("cMenuSubMenu::MyDTI::newInstance")
-    return nullptr;
+MtObject* cMenuSubMenu::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cMenuSubMenu;
 }
 
 const MtDTI& cMenuTraining::getDTI() const {
@@ -6507,6 +6769,7 @@ inline cMenuTraining::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cMenuTraining::MyDTI cMenuTraining::DTI("cMenuTraining", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuTraining::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuTraining;
 }
 
@@ -6587,6 +6850,7 @@ inline cMenuTreasuresLot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMenuTreasuresLot::MyDTI cMenuTreasuresLot::DTI("cMenuTreasuresLot", &::cMenuBase::DTI, 224ul, 0u, 0u);
 
 MtObject* cMenuTreasuresLot::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuTreasuresLot;
 }
 
@@ -6603,6 +6867,7 @@ inline cMenuTreasuresLotAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 cMenuTreasuresLotAnnounce::MyDTI cMenuTreasuresLotAnnounce::DTI("cMenuTreasuresLotAnnounce", &::cMenuBase::DTI, 176ul, 0u, 0u);
 
 MtObject* cMenuTreasuresLotAnnounce::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuTreasuresLotAnnounce;
 }
 
@@ -6611,6 +6876,7 @@ const MtDTI& cMenuUILargeSetting::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuUILargeSetting::move() {
+    // Approximate from the ELF
     moveMenu();
     switch (static_cast<unsigned int>(mMenuRno[0] - 1)) {
         case 0:
@@ -6720,6 +6986,7 @@ inline cMenuUILargeSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuUILargeSetting::MyDTI cMenuUILargeSetting::DTI("cMenuUILargeSetting", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuUILargeSetting::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuUILargeSetting;
 }
 
@@ -6748,6 +7015,7 @@ inline cMenuUpdateCommunityList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cMenuUpdateCommunityList::MyDTI cMenuUpdateCommunityList::DTI("cMenuUpdateCommunityList", &::cMenuBase::DTI, 184ul, 0u, 0u);
 
 MtObject* cMenuUpdateCommunityList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuUpdateCommunityList;
 }
 

@@ -38,6 +38,7 @@ inline cShotReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cShotReqInfo::MyDTI cShotReqInfo::DTI("cShotReqInfo", &::MtObject::DTI, 80ul, 0u, 0u);
 
 MtObject* cShotReqInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShotReqInfo;
 }
 
@@ -87,5 +88,6 @@ template const cShotReqInfo* rTbl2<cShotReqInfo>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cShotReqInfo>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cShotReqInfo>::~rTbl2();
 

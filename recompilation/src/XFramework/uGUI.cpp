@@ -93,6 +93,7 @@ void uGUI::createProperty(MtPropertyList& s) {
 }
 
 MT_CTSTR uGUI::getName() {
+    // Approximate from the ELF
     rGUI* v0_0 = mpResource;
     unsigned int i0_1;
     int v0_3;
@@ -138,10 +139,12 @@ bool uGUI::errorResourceCheck(rGUI* pResource) {
 static auto ddon_emit_0x01b61a30 __attribute__((used)) = &uGUI::getResource;
 
 bool uGUI::isPlay() const {
+    // Approximate from the ELF
     return static_cast<bool>(mAttr & 1u);
 }
 
 void uGUI::setPlay(bool v) {
+    // Approximate from the ELF
     if (mpInstanceRoot != nullptr) {
         if (v) {
             if ((mAttr & 1u) == 0) {
@@ -168,6 +171,7 @@ void uGUI::setPlay(bool v) {
 }
 
 bool uGUI::isWait() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 2) >> 1);
 }
 
@@ -176,30 +180,35 @@ static auto ddon_emit_0x01b61ac0 __attribute__((used)) = &uGUI::setWait;
 static auto ddon_emit_0x01b61a40 __attribute__((used)) = &uGUI::setVirtualScreen;
 
 bool uGUI::isVirtualScreen() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 4) >> 2);
 }
 
 static auto ddon_emit_0x01b61a70 __attribute__((used)) = &uGUI::setUseViewInstance;
 
 bool uGUI::isUseViewInstance() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 8) >> 3);
 }
 
 static auto ddon_emit_0x01b61a90 __attribute__((used)) = &uGUI::setManual3DPriority;
 
 bool uGUI::isManual3DPriority() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 834)) & 16) >> 4);
 }
 
 static auto ddon_emit_0x01b61b40 __attribute__((used)) = &uGUI::setDrawStencil;
 
 bool uGUI::isDrawStencil() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 832)) & 16) >> 4);
 }
 
 static auto ddon_emit_0x01b61b60 __attribute__((used)) = &uGUI::setStencilRef;
 
 u8 uGUI::getStencilRef() const {
+    // Approximate from the ELF
     return static_cast<u8>(mStencilRef);
 }
 
@@ -212,6 +221,7 @@ static auto ddon_emit_0x01b61b20 __attribute__((used)) = &uGUI::setScreenLayer;
 static auto ddon_emit_0x01b61b10 __attribute__((used)) = &uGUI::getScreenLayer;
 
 cGUIVariable* uGUI::getVariable(u32 id) const {
+    // Approximate from the ELF
     if (mVariableArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -225,6 +235,7 @@ cGUIVariable* uGUI::getVariable(u32 id) const {
 }
 
 cGUIVariable* uGUI::getVariableFromName(MT_CTSTR pName) const {
+    // Approximate from the ELF
     u32 v0_8 = mVariableArray.mLength;
     MtObject* f0;
     if (v0_8 == 0) {
@@ -270,6 +281,7 @@ __attribute__((weak)) void uGUI::play(f32 delta) {
 }
 
 nGUI::FLOW* uGUI::getFlow(const u32 id) const {
+    // Approximate from the ELF
     if (mpResource != nullptr) {
         u32 v0_0 = mpResource->mpHeader->flowNum;
         if (v0_0 != 0) {
@@ -292,6 +304,7 @@ nGUI::FLOW* uGUI::getFlow(const u32 id) const {
 }
 
 cGUIVariable* uGUI::createVariable(const MtDTI& dti) {
+    // Approximate from the ELF
     MT_CTSTR v0_0 = cGUIVariable::DTI.mName;
     if (v0_0 != dti.mName) {
         for (const MtDTI* v0_1 = &dti;;) {
@@ -357,6 +370,7 @@ cGUIInstance* uGUI::getInstance(const u32 id, bool isAssert) const {
 }
 
 cGUIInstance* uGUI::getInstanceFromName(MT_CTSTR name) const {
+    // Approximate from the ELF
     if (mpResource != nullptr) {
         u32 v0_8 = mpResource->mpHeader->instanceNum;
         if (v0_8 != 0) {
@@ -387,6 +401,7 @@ bool uGUI::isForceSamplerLinear(cGUIObject* pObj) const {
 }
 
 void uGUI::deleteInstance(cGUIInstance* pInstance) {
+    // Approximate from the ELF
     cGUIInstance* pParent = pInstance->mpParent;
     if (pParent == nullptr) {
         if (deleteDuplicateInstance(pInstance)) {
@@ -436,6 +451,7 @@ cGUIInstance* uGUI::getParentInstance(cGUIInstance* pInstance) const {
 }
 
 void uGUI::updateInstanceMatrix(cGUIInstance* pInstance) {
+    // Approximate from the ELF
     pInstance->mAttr = pInstance->mAttr | 0x10000u;
     for (cGUIInstance* pChild = pInstance->mpChild;;) {
         if (pChild == nullptr) {
@@ -488,10 +504,12 @@ nGUI::FLOW* uGUI::getPlayingFlow() const {
 }
 
 bool uGUI::moveFlowStart(const nGUI::FLOW* pFlow) {
+    // Approximate from the ELF
     return setPlayingFlow(reinterpret_cast<const nGUI::FLOW*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(pFlow) + 24)), true);
 }
 
 bool uGUI::moveFlowEnd(const nGUI::FLOW* pFlow) {
+    // Approximate from the ELF
     if (mStackCount != 0) {
         if (setPlayingFlow(reinterpret_cast<const nGUI::FLOW*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpStack[mStackCount - 1u]) + 24)) + 8)), true)) {
             mStackCount = mStackCount - 1u;
@@ -507,6 +525,7 @@ bool uGUI::moveFlowEnd(const nGUI::FLOW* pFlow) {
 }
 
 void uGUI::initInstance(cGUIInstance* pInstance) {
+    // Approximate from the ELF
     if (pInstance != mpInstanceRoot) {
         if ((pInstance->mAttr & 0x400000u) == 0) {
             pInstance->setExecute(false);
@@ -525,6 +544,7 @@ void uGUI::initInstance(cGUIInstance* pInstance) {
 }
 
 bool uGUI::moveFlowProcess(const nGUI::FLOW* pFlow) {
+    // Approximate from the ELF
     nGUI::PROCESS_WORK* t0 = mpProcessWork;
     const unsigned int t1 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pFlow) + 24);
     nGUI::FLOW_PROCESS* pProcess = t0[t1].pFlow;
@@ -612,6 +632,7 @@ __attribute__((weak)) void uGUI::doAction(const nGUI::ACTION* pAction) {
 }
 
 void uGUI::doAnimation(const nGUI::PROCESS_WORK* pProcess, bool forcePlay) {
+    // Approximate from the ELF
     if (pProcess->paramWorkNum != 0) {
         u32 i = 0;
         nGUI::PARAM_WORK* p8 = pProcess->pParamWork;
@@ -655,6 +676,7 @@ __attribute__((weak)) bool uGUI::moveFlowFunction(const nGUI::FLOW* pFlow) {
 }
 
 u32 uGUI::getProcessEndCondition(u32 id) const {
+    // Approximate from the ELF
     nGUI::FLOW* v1_1;
     if (id != 0xFFFFFFFFu) {
         if (mpResource != nullptr) {

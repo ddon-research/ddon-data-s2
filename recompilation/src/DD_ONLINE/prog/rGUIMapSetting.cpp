@@ -25,6 +25,7 @@ const MtDTI& rGUIMapSetting::getDTI() const {
 }
 
 rGUIMapSetting::~rGUIMapSetting() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -128,6 +129,7 @@ __attribute__((weak)) bool rGUIMapSetting::save(MtStream& out) {
 }
 
 void rGUIMapSetting::clear() {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 v0_0 = mArray.mLength;
         unsigned int i0_3 = 0;
@@ -226,6 +228,7 @@ bool rGUIMapSetting::cData::load(MtDataReader& r) {
 }
 
 bool rGUIMapSetting::cData::save(MtDataWriter& w) {
+    // Approximate from the ELF
     AreaHitShape* t0 = mpShape;
     w.writeU32(static_cast<u32>(t0 != nullptr));
     if (t0 != nullptr) {

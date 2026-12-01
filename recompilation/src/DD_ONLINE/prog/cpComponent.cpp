@@ -26,6 +26,7 @@ cpComponent::cpComponent() {
 }
 
 cpComponent::~cpComponent() {
+    // Approximate from the ELF
 }
 
 void cpComponent::setup() {
@@ -139,6 +140,7 @@ void cpComponent::Iterator::begin(cpComponent* pBegin) {
 }
 
 void cpComponent::Iterator::next() {
+    // Approximate from the ELF
     if (mpCurrent != nullptr) {
         if (mpCurrent->getChildTop() == nullptr) {
             cpComponent* v1_1;

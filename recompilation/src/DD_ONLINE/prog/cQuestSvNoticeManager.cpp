@@ -39,6 +39,7 @@ __attribute__((weak)) cQuestSvNoticeManager& cQuestSvNoticeManager::addCallbackF
 }
 
 cQuestSvNoticeManager& cQuestSvNoticeManager::pushNotice(cQuestSvNotice* pSvNot) {
+    // Approximate from the ELF
     u32 t0 = mNoticeList.mLength;
     u32 t1 = mNoticeList.mBufsiz;
     if (t0 < t1) {
@@ -65,6 +66,7 @@ __attribute__((weak)) void cQuestSvNoticeManager::updateNotice() {
 }
 
 void cQuestSvNoticeManager::release() {
+    // Approximate from the ELF
     if (mNoticeList.mLength != 0) {
         u32 v0_0 = mNoticeList.mLength;
         unsigned int i0_3 = 0;
@@ -101,6 +103,7 @@ cQuestSvNoticeManager::cQuestSvNoticeManager() {
 }
 
 __attribute__((noinline)) cQuestSvNoticeManager::~cQuestSvNoticeManager() {
+    // Approximate from the ELF
     if (mCallbackList.mLength != 0) {
         u32 v0_0 = mCallbackList.mLength;
         unsigned int i0_3 = 0;

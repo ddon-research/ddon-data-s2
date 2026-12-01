@@ -51,6 +51,7 @@ inline nCaplink::UserProfileGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 nCaplink::UserProfileGetReqCtx::MyDTI nCaplink::UserProfileGetReqCtx::DTI("UserProfileGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 200ul, 0u, 0u);
 
 MtObject* nCaplink::UserProfileGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::UserProfileGetReqCtx;
 }
 
@@ -68,6 +69,7 @@ __attribute__((weak)) void nCaplink::UserProfileGetReqCtx::JsonParser::number(u6
 }
 
 void nCaplink::UserProfileGetReqCtx::JsonParser::number(s64 value) {
+    // Approximate from the ELF
     if (mbTimelineSkinId) {
         mpParent->mTimelineSkinId = static_cast<s32>(static_cast<unsigned int>(value));
     } else {

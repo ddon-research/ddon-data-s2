@@ -48,6 +48,7 @@ __attribute__((noinline)) uBaseModel::~uBaseModel() {
 }
 
 MT_CTSTR uBaseModel::getName() {
+    // Approximate from the ELF
     rModel* v0_0 = mpModel;
     unsigned int i0_1;
     int v0_3;
@@ -87,6 +88,7 @@ __attribute__((weak)) void uBaseModel::setup() {
 }
 
 void uBaseModel::moveAfter() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (mMaterialNum != 0) {
             u32 v0_0 = mMaterialNum;
@@ -156,6 +158,7 @@ __attribute__((weak)) void uBaseModel::updateBoundary() {
 }
 
 bool uBaseModel::getBoundary(MtSphere* pdst) {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         pdst->pos.x = mBoundingSphere.pos.x;
         pdst->pos.y = mBoundingSphere.pos.y;
@@ -168,6 +171,7 @@ bool uBaseModel::getBoundary(MtSphere* pdst) {
 }
 
 bool uBaseModel::isPartsDisp(u32 no) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mPartsDisp[no >> 5]) >> static_cast<unsigned long>(no & 31u)) & 1ul) != 0;
 }
 
@@ -177,6 +181,7 @@ __attribute__((weak)) void uBaseModel::setPartsDisp(bool disp, u32 no) {
 }
 
 void uBaseModel::setPartsDispAll(bool disp) {
+    // Approximate from the ELF
     if (disp) {
         mPartsDisp[14] = 0xFFFFFFFF;
         mPartsDisp[15] = 0xFFFFFFFF;
@@ -332,6 +337,7 @@ static auto ddon_emit_0x01b5d4a0 __attribute__((used)) = &uBaseModel::setMaxNumG
 static auto ddon_emit_0x01b5d490 __attribute__((used)) = &uBaseModel::getMaxNumGroup1MultiShadowReceive;
 
 u32 uBaseModel::getDebugFlags() const {
+    // Approximate from the ELF
     return static_cast<signed char>((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(this) + 312)) >> 45);
 }
 

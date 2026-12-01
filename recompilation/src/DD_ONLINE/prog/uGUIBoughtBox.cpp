@@ -40,7 +40,50 @@ void* uGUIBoughtBox::operator new(size_t sz, u32 align) {
     return uGUIBoughtBox::getAllocator()->memAlloc(sz, align, uGUIBoughtBox::DTI.getID());
 }
 
+uGUIBoughtBox::uGUIBoughtBox() : uGUIItemBase01(0u) {
+    // Approximate from the ELF
+    mBaseF = mBaseF | 80u;
+    mSwitch = 3;
+    mIsBoughtBoxListOk = false;
+    mIsSetDetailPos = true;
+    mOpenSeNo = 39;
+    mTblGuide[2].mIsIgnoreModifier = false;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4105) = 0;
+    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 4109) = 0;
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 4111) = 0;
+    mTblGuide[2].mpKbdMsg = nullptr;
+    mTblGuide[2].mpMsg = nullptr;
+    mTblGuide[2].mWayType = nGUIExt::ICONTAGKB_NONE;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4084) = 0;
+    mTblGuide[2].mType = uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_BLANK;
+    mTblGuide[2].mKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
+    mTblGuide[1].mIsIgnoreModifier = false;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4065) = 0;
+    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 4069) = 0;
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 4071) = 0;
+    mTblGuide[1].mpKbdMsg = nullptr;
+    mTblGuide[1].mpMsg = nullptr;
+    mTblGuide[1].mWayType = nGUIExt::ICONTAGKB_NONE;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4044) = 0;
+    mTblGuide[1].mType = uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_BLANK;
+    mTblGuide[1].mKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
+    mTblGuide[0].mIsIgnoreModifier = false;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4025) = 0;
+    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 4029) = 0;
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 4031) = 0;
+    mTblGuide[0].mpKbdMsg = nullptr;
+    mTblGuide[0].mpMsg = nullptr;
+    mTblGuide[0].mWayType = nGUIExt::ICONTAGKB_NONE;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 4004) = 0;
+    mTblGuide[0].mType = uGUIBase::cReferenceUIBtnGuide::GUIDE_TYPE_BLANK;
+    mTblGuide[0].mKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
+    mStorageType = nCharacterData::ITEM_BAG_TYPE_POST;
+    mServerStorageType = nItem::STORAGE_TYPE_POST;
+    mServerStorageTypeOld = nItem::STORAGE_TYPE_POST;
+}
+
 uGUIBoughtBox::~uGUIBoughtBox() {
+    // Approximate from the ELF
     bool t0 = mIsBoughtBoxListOk;
     if (!t0) {
         return;
@@ -59,6 +102,7 @@ __attribute__((weak)) void uGUIBoughtBox::setup() {
 }
 
 void uGUIBoughtBox::move() {
+    // Approximate from the ELF
     this->uGUIItemBase01::move();
     uGUIPopDetail01* t1 = mpDetail;
     if (t1 == nullptr) {
@@ -95,6 +139,7 @@ sItemManager::cItemBag::ITEM_CATEGORY uGUIBoughtBox::getTab2Category() {
 }
 
 void uGUIBoughtBox::setFlowId(u32 flowId) {
+    // Approximate from the ELF
     this->uGUIItemBase01::setFlowId(flowId);
     if (flowId != 2) {
         if (flowId == 8) {
@@ -231,8 +276,8 @@ __attribute__((weak)) bool uGUIBoughtBox::subMenuItemsSetting(MtObject* p) {
     return {};
 }
 
-__attribute__((weak)) MtObject* uGUIBoughtBox::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBoughtBox::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBoughtBox::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIBoughtBox;
 }
 

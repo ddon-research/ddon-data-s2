@@ -75,6 +75,7 @@ s32 uGUIPopPartyList::getSMenuCursorX() {
 }
 
 s32 uGUIPopPartyList::getSMenuCursorY() {
+    // Approximate from the ELF
     const s32 pos_v = mControlMgr.getCurrentPos(0u);
     const s32 pos_button = mControlMgr.getCurrentPos(2u);
     if (static_cast<unsigned int>(mProc - 1) <= 2) {
@@ -163,6 +164,7 @@ __attribute__((weak)) void uGUIPopPartyList::setupControls() {
 }
 
 void uGUIPopPartyList::moveInput() {
+    // Approximate from the ELF
     if (!isWindowActive()) {
         return;
     }
@@ -255,6 +257,7 @@ __attribute__((weak)) void uGUIPopPartyList::evDecide() {
 }
 
 u32 uGUIPopPartyList::evCtrlCancel(cControl::Message* msg) {
+    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 1u; i0_1 += 1u) {
         if (mPulldowns.elems[i0_1].mPulldown.mState != uGUIBase::cReferenceUIPullDown::STATE_NONE) {
             return 0;

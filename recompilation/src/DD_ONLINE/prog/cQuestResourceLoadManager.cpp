@@ -73,6 +73,7 @@ cQuestResourceLoadManager::cQuestResourceLoadManager() {
 }
 
 cQuestResourceLoadManager::~cQuestResourceLoadManager() {
+    // Approximate from the ELF
     if (mLoadTasks.mLength != 0) {
         u32 v0_0 = mLoadTasks.mLength;
         unsigned int i0_3 = 0;
@@ -121,6 +122,7 @@ __attribute__((weak)) void cQuestResourceLoadManager::cLoadTask::addQuestId(nQue
 }
 
 cQuestResourceLoadManager::cLoadTask::~cLoadTask() {
+    // Approximate from the ELF
     if (mQuestIds.mLength != 0) {
         u32 v0_0 = mQuestIds.mLength;
         unsigned int i0_3 = 0;

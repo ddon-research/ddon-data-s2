@@ -24,6 +24,7 @@ __attribute__((noinline)) MtNetContext::~MtNetContext() {
 }
 
 void MtNetContext::addDependency(MtNetObject* obj) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -48,6 +49,7 @@ void MtNetContext::addDependency(MtNetObject* obj) {
 }
 
 void MtNetContext::removeDependency(MtNetObject* obj) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -72,6 +74,7 @@ void MtNetContext::removeDependency(MtNetObject* obj) {
 }
 
 void MtNetContext::addListener(MtNetContext::Listener* listener) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -91,6 +94,7 @@ void MtNetContext::addListener(MtNetContext::Listener* listener) {
 }
 
 void MtNetContext::reqStart(u32* req_seq, s32 sign_in_level) {
+    // Approximate from the ELF
     mRequestController.add(req_seq, 257, 1u, 1, static_cast<unsigned int>(sign_in_level));
 }
 
@@ -100,6 +104,7 @@ void MtNetContext::reqFinalize(u32* req_seq) {
 }
 
 void MtNetContext::beginDestruct() {
+    // Approximate from the ELF
     mIsDestructor = true;
     if (mRequestController.isExist()) {
         setFatal(-2147483626, 0, static_cast<s32>(-2147483648));
@@ -139,6 +144,7 @@ __attribute__((weak)) void MtNetContext::endMove() {
 }
 
 void MtNetContext::cbNtcSignInChange(s32 sign_in_level, MtNetError* net_err) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -179,6 +185,7 @@ void MtNetContext::cbNtcSignInChange(s32 sign_in_level, MtNetError* net_err) {
 }
 
 void MtNetContext::cbNtcFriendListChange(MtNetFriendList* friend_list) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -219,6 +226,7 @@ void MtNetContext::cbNtcFriendListChange(MtNetFriendList* friend_list) {
 }
 
 void MtNetContext::cbNtcInviteAccept() {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -274,6 +282,7 @@ __attribute__((weak)) void MtNetContext::cbAnsStartFail(MtNetRequest* req, MtNet
 }
 
 void MtNetContext::cbAnsFinalize(MtNetRequest* req) {
+    // Approximate from the ELF
     if (!req->isNeedAnswer()) {
         return;
     }
@@ -315,6 +324,7 @@ void MtNetContext::cbAnsFinalize(MtNetRequest* req) {
 }
 
 bool MtNetContext::canMoveRequest(MtNetRequest* req) {
+    // Approximate from the ELF
     s32 t0 = req->getId();
     if (t0 == 258) {
         if (mRequestController.isMove(257)) {

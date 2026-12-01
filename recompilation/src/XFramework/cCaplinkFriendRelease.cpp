@@ -51,6 +51,7 @@ inline nCaplink::FriendReleaseReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 nCaplink::FriendReleaseReqCtx::MyDTI nCaplink::FriendReleaseReqCtx::DTI("FriendReleaseReqCtx", &::nCaplink::HttpRequestContext::DTI, 120ul, 0u, 0u);
 
 MtObject* nCaplink::FriendReleaseReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendReleaseReqCtx;
 }
 

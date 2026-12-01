@@ -40,6 +40,7 @@ __attribute__((weak)) void MtNetMediator::move() {
 }
 
 void MtNetMediator::setLibsslContextId(int id) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         abort();
     }
@@ -55,6 +56,7 @@ __attribute__((weak)) int MtNetMediator::getLibsslContextId() {
 }
 
 void MtNetMediator::setLibhttpContextId(int id) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         abort();
     }
@@ -108,6 +110,7 @@ __attribute__((weak)) void MtNetMediator::setPsnUsrInfo(SceUserServiceUserId use
 }
 
 SceNpState MtNetMediator::getPsnUsrNpState(SceUserServiceUserId user_id) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) == 0) {
         int i0_0 = 0;
         int v2_0;
@@ -140,6 +143,7 @@ __attribute__((weak)) bool MtNetMediator::isPsnUsrTask(SceUserServiceUserId user
 }
 
 SceNpAuthorizationCode& MtNetMediator::getNpAuthCode(SceUserServiceUserId user_id) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) == 0) {
         int i0_3 = 0;
         int v2_3;
@@ -166,6 +170,7 @@ SceNpAuthorizationCode& MtNetMediator::getNpAuthCode(SceUserServiceUserId user_i
 }
 
 s32& MtNetMediator::getNpAuthIssuer(SceUserServiceUserId user_id) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) == 0) {
         int i0_3 = 0;
         int v2_3;
@@ -217,6 +222,7 @@ __attribute__((weak)) void MtNetMediator::setBlockList(SceUserServiceUserId user
 }
 
 void MtNetMediator::setWebApiLibContextId(int32_t id) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         abort();
     }
@@ -282,6 +288,7 @@ __attribute__((weak)) bool MtNetMediator::isInviteAccept(SceUserServiceUserId us
 }
 
 const MtNetCom::IInnerStringPS4::MessageParam& MtNetMediator::getInnerMessageParam(SceUserServiceUserId user_id) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) == 0) {
         int i0_3 = 0;
         int v2_3;
@@ -355,6 +362,7 @@ __attribute__((weak)) s32 MtNetMediator::termNpMatchContext(SceUserServiceUserId
 }
 
 void MtNetMediator::setNpMatchContextEvent(SceNpMatching2ContextId context_id, SceNpMatching2Event event_id, SceNpMatching2EventCause event_cause, int error_code) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) == 0) {
         if (mPsnUsrInfoTbl[0].mIsValid) {
             if (mPsnUsrInfoTbl[0].mMatchPtr != nullptr) {
@@ -402,6 +410,7 @@ __attribute__((weak)) bool MtNetMediator::isSceUserId(s32 xf_user_no) {
 }
 
 SceUserServiceUserId MtNetMediator::getSceUserId(s32 xf_user_no) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) == 0) {
         s32 i = 0;
         SceUserServiceUserId v2_3;

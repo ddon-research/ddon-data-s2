@@ -56,6 +56,7 @@ const MtDTI& cQuestSet::getDTI() const {
 }
 
 cQuestSet::~cQuestSet() {
+    // Approximate from the ELF
     if (mpSetInfo == nullptr) {
         return;
     }
@@ -84,6 +85,7 @@ const MtDTI& cQuestStage::getDTI() const {
 }
 
 cQuestStage::~cQuestStage() {
+    // Approximate from the ELF
     if (mQuestGrp.mLength != 0) {
         u32 v0_0 = mQuestGrp.mLength;
         unsigned int i0_3 = 0;
@@ -129,6 +131,7 @@ const MtDTI& rQuestList::getDTI() const {
 }
 
 rQuestList::~rQuestList() {
+    // Approximate from the ELF
     if (!mbNoDelete) {
         if (mQuestStage.mLength != 0) {
             u32 v0_0 = mQuestStage.mLength;

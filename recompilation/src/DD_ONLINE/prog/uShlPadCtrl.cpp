@@ -45,6 +45,7 @@ MtDTI& cShlParamJob08Cs12Homing::getShlDTI() const {
 }
 
 cShlParamJob08Cs12Homing::~cShlParamJob08Cs12Homing() {
+    // Approximate from the ELF
 }
 
 void cShlParamJob08Cs12Homing::createProperty(MtPropertyList& s) {
@@ -111,6 +112,7 @@ MtDTI& cShlParamJob08Cs12Pad::getShlDTI() const {
 }
 
 cShlParamJob08Cs12Pad::~cShlParamJob08Cs12Pad() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cShlParamJob08Cs12Pad::createProperty(MtPropertyList& s) {
@@ -142,6 +144,7 @@ MtDTI& cShlParamPadCtrl::getShlDTI() const {
 }
 
 cShlParamPadCtrl::~cShlParamPadCtrl() {
+    // Approximate from the ELF
 }
 
 void cShlParamPadCtrl::createProperty(MtPropertyList& s) {

@@ -105,6 +105,11 @@ const unsigned char* ddon_input_bytes(const MtStream* stream, std::size_t offset
 // to hold them against.
 void ddon_note_kept_entry(const char* class_name, std::size_t size);
 
+// A host extension (`extensions.h`), a class the PS4 build lacks, built for
+// the file: the record lists each class once (`host_extensions`), so the
+// file's outcome is never the game's code alone.
+void ddon_host_extension_built(const char* class_name);
+
 // Storage for a root, from the host (not the engine's allocator).
 void* ddon_host_alloc(std::size_t size, std::size_t align);
 void ddon_host_free(void* memory);

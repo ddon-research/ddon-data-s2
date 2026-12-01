@@ -206,6 +206,7 @@ __attribute__((weak)) void uSimSoftBody::broadPhaseCollision() {
 }
 
 void uSimSoftBody::colliderContactCallback(sCollision::CALLBACK_MODE mode, sCollision::Node* pThisNode, sCollision::Node* pNode, MtContact* pContact, u32 param, sCollision::TriangleInfo* pTriInfo, u32 HitGeomThisID, u32 HitGeomID, bool Hited) {
+    // Approximate from the ELF
     if (mode != sCollision::PHASE_ENUM) {
         return;
     }
@@ -398,6 +399,7 @@ u32 uSimSoftBody::getTargetJointNum() const {
 }
 
 bool uSimSoftBody::isTargetPartsDisp(u32 no) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mpTargetUnit->mPartsDisp[no >> 5]) >> static_cast<unsigned long>(no & 31u)) & 1ul) != 0;
 }
 
@@ -418,6 +420,7 @@ void uSimSoftBody::setTargetPrimState(cDraw* pdraw, const rModel::PRIMITIVE_INFO
 }
 
 const MtMatrix& uSimSoftBody::getTargetJointMatrix(s32 jointIndex) const {
+    // Approximate from the ELF
     if (jointIndex > -1) {
         return mpTargetUnit->mJoint[static_cast<unsigned int>(jointIndex)].mWmat;
     } else {
@@ -431,6 +434,7 @@ __attribute__((weak)) const MtMatrix uSimSoftBody::getTargetJointLocalMatrix(s32
 }
 
 s32 uSimSoftBody::getTargetJointIndexFromNo(s32 no) const {
+    // Approximate from the ELF
     if (no > -1) {
         if (static_cast<int>(mpTargetUnit->mJointNum) >= static_cast<int>(mpTargetUnit->mJointTable[static_cast<unsigned char>(no)])) {
             return mpTargetUnit->mJointTable[static_cast<unsigned char>(no)];
@@ -456,6 +460,7 @@ const MtSphere& uSimSoftBody::getTargetBoundingSphere() const {
 }
 
 void uSimSoftBody::getTargetBoundingAABB(MtAABB& aabb) const {
+    // Approximate from the ELF
     const MtSphere& t0 = getTargetBoundingSphere();
     const f32 t1 = t0.r;
     const f32 t2 = t0.pos.y;

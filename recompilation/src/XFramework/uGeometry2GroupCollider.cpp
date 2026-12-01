@@ -68,6 +68,7 @@ __attribute__((weak)) void uGeometry2GroupCollider::draw(cDraw* pdraw) {
 }
 
 void uGeometry2GroupCollider::registGeometryGroupUnit(uGeometry2Group* pGeometryGroup) {
+    // Approximate from the ELF
     if (pGeometryGroup != mpGeometryGroupUnit) {
         mpGeometryGroupUnit = pGeometryGroup;
         restoreNodeFromGeometry();

@@ -46,9 +46,11 @@ namespace nLoginSession { class CPacket_L2C_GET_GAME_SESSION_KEY_RES; }
 namespace nLoginSession { class CPacket_L2C_GET_LOGIN_SETTING_RES; }
 namespace nLoginSession { class CPacket_L2C_GP_COURSE_GET_INFO_RES; }
 namespace nLoginSession { class CPacket_L2C_LOGIN_RES; }
+namespace nLoginSession { class CPacket_L2C_LOGIN_SERVER_CERT_NOTICE; }
 namespace nLoginSession { class CPacket_L2C_LOGIN_WAIT_NUM_NTC; }
 namespace nLoginSession { class CPacket_L2C_LOGOUT_RES; }
 namespace nLoginSession { class CPacket_L2C_NEXT_CONNECT_SERVER_NTC; }
+namespace nLoginSession { class CPacket_L2C_NONE; }
 namespace nLoginSession { class CPacket_L2C_PING_RES; }
 
 // Type aliases from DWARF
@@ -721,6 +723,51 @@ namespace nLoginSession {
 }  // namespace nLoginSession
 
 namespace nLoginSession {
+    class CPacket_L2C_LOGIN_SERVER_CERT_NOTICE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_L2C_LOGIN_SERVER_CERT_NOTICE();
+        s32 WritePacket(CPacket*, const u8(&)[256], const u8(&)[16], const u32(&)[5]);
+        s32 ReadPacket(CPacket* pPacket);
+        u16 Error() const;
+        auto OpenModulo() -> u8(&)[256];
+        auto OpenExpo() -> u8(&)[16];
+        auto OpenHash() -> u32(&)[5];
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        u8 m_ucOpenModulo[256];  // offset: 0xa
+        u8 m_ucOpenExpo[16];  // offset: 0x10a
+        u32 m_unOpenHash[5];  // offset: 0x11c
+        bool m_bIsReceived;  // offset: 0x130
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
     class CPacket_L2C_LOGIN_WAIT_NUM_NTC : public ::CPacketDataBase
     {
     public:
@@ -843,6 +890,45 @@ namespace nLoginSession {
         CGameServerListInfo m_GameServer;  // offset: 0x10
         u8 m_ucCounter;  // offset: 0x58
         bool m_bIsReceived;  // offset: 0x59
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nLoginSession
+
+namespace nLoginSession {
+    class CPacket_L2C_NONE : public ::CPacketDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        CPacket_L2C_NONE();
+        s32 WritePacket(CPacket*);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xa
     public:
         static MyDTI DTI;
     };
@@ -1073,6 +1159,12 @@ inline void* nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::operator new(size
     return p_addr;
 }
 
+inline nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::CPacket_L2C_GET_LOGIN_SETTING_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_bIsReceived = false;
+}
+
 inline void* nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1092,6 +1184,10 @@ inline nLoginSession::CPacket_L2C_LOGIN_RES::CPacket_L2C_LOGIN_RES() {
     this->m_usError = 0;
     this->m_nResult = 0;
     this->m_bIsReceived = false;
+}
+
+inline void* nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::operator new(size_t sz, void* p_addr) {
@@ -1122,6 +1218,15 @@ inline nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::CPacket_L2C_NEXT_CONN
     this->m_usError = 0;
     this->m_nResult = 0;
     this->m_ucCounter = 0;
+    this->m_bIsReceived = false;
+}
+
+inline void* nLoginSession::CPacket_L2C_NONE::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline nLoginSession::CPacket_L2C_NONE::CPacket_L2C_NONE() {
+    this->m_usError = 0;
     this->m_bIsReceived = false;
 }
 
@@ -1239,6 +1344,10 @@ inline void* nLoginSession::CPacket_L2C_LOGIN_RES::operator new(size_t sz, u32 a
     return ::MtMemoryAllocator::getAllocator(::nLoginSession::CPacket_L2C_LOGIN_RES::DTI)->memAlloc(sz, align, ::nLoginSession::CPacket_L2C_LOGIN_RES::DTI.::MtDTI::getID());
 }
 
+inline MtAllocator* nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::DTI);
+}
+
 inline MtAllocator* nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::DTI);
 }
@@ -1257,6 +1366,14 @@ inline void* nLoginSession::CPacket_L2C_LOGOUT_RES::operator new(size_t sz, u32 
 
 inline MtAllocator* nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::DTI);
+}
+
+inline void* nLoginSession::CPacket_L2C_NONE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nLoginSession::CPacket_L2C_NONE::DTI)->memAlloc(sz, align, ::nLoginSession::CPacket_L2C_NONE::DTI.::MtDTI::getID());
+}
+
+inline void nLoginSession::CPacket_L2C_NONE::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nLoginSession::CPacket_L2C_NONE::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* nLoginSession::CPacket_L2C_PING_RES::getAllocator() {

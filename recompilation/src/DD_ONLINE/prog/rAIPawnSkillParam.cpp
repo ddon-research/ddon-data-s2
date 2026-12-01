@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cAIObject.h"
 #include "../../generated/shared/nDDOIO.h"
@@ -77,6 +76,7 @@ const MtDTI& rAIPawnSkillParamTbl::getDTI() const {
 }
 
 rAIPawnSkillParamTbl::~rAIPawnSkillParamTbl() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) bool rAIPawnSkillParamTbl::loadCore(MtDataReader& r) {
@@ -115,5 +115,6 @@ template const cAIPawnSkillParamNode* rTbl2<cAIPawnSkillParamNode>::getData(unsi
 
 template unsigned int rTbl2<cAIPawnSkillParamNode>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cAIPawnSkillParamNode>::~rTbl2();
 

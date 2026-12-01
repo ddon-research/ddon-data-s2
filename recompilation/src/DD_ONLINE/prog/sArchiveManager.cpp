@@ -33,6 +33,7 @@ void* sArchiveManager::operator new(size_t sz, u32 align) {
 }
 
 TICKET sArchiveManager::IssueTicket() {
+    // Approximate from the ELF
     int32_t t0 = sceAtomicAdd32Relaxed(&mTicket3ReqIndex, 1);
     if (static_cast<unsigned int>(t0) <= 2047) {
         TICKET p_ticket = mTicket3Stack.elems[static_cast<unsigned int>(t0)];
@@ -62,6 +63,7 @@ bool sArchiveManager::addTagEx(TICKET ticket, ARC_TAGID tag) {
 }
 
 bool sArchiveManager::addTagEx(TICKET ticket, MT_CTSTR tagName) {
+    // Approximate from the ELF
     ARC_TAGID t0 = rArchiveListArray::convTagId(tagName);
     if (ticket != nullptr) {
         ticket->addTag(t0);
@@ -102,6 +104,7 @@ __attribute__((weak)) void sArchiveManager::moveTicket() {
 }
 
 bool sArchiveManager::addArcLoader(cArcLoaderBase* pBase) {
+    // Approximate from the ELF
     if (pBase->mHandle == -1) {
         int32_t t0 = sceAtomicAdd32Relaxed(&mArcLoaderReqIndex, 1);
         if (static_cast<unsigned int>(t0) > 255) {
@@ -138,6 +141,7 @@ __attribute__((weak)) void sArchiveManager::moveArcLoader() {
 }
 
 void sArchiveManager::moveArcLoaderErase() {
+    // Approximate from the ELF
     s32 v0_2 = mArcLoaderNum;
     if (v0_2 > 0) {
         int i0_0 = 0;
@@ -447,6 +451,7 @@ __attribute__((noinline)) sArchiveManager::~sArchiveManager() {
 }
 
 void sArchiveManager::move() {
+    // Approximate from the ELF
     if (sResource::getInstance()->mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&sResource::getInstance()->mCS.mCSection) != 0) {
             abort();
@@ -477,6 +482,7 @@ __attribute__((weak)) void sArchiveManager::initPack() {
 }
 
 void sArchiveManager::finalPack() {
+    // Approximate from the ELF
     for (u32 pcnt = 0; pcnt != 64; pcnt = pcnt + 1u) {
         if (mprPack[pcnt] != nullptr) {
             mprPack[pcnt]->cResource::release();

@@ -43,6 +43,7 @@ void cAIService::createProperty(MtPropertyList& s) {
 }
 
 void cAIService::lock() {
+    // Approximate from the ELF
     if (!((sAI::mpInstance)->::cSystem::mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -52,6 +53,7 @@ void cAIService::lock() {
 }
 
 void cAIService::unlock() {
+    // Approximate from the ELF
     if (!((sAI::mpInstance)->::cSystem::mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }

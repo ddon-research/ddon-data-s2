@@ -26,6 +26,7 @@ void cEditChargeInfoUpdator::init() {
 }
 
 void cEditChargeInfoUpdator::move() {
+    // Approximate from the ELF
     switch (mRno) {
         case ROUTINE_BUY_INIT:
         {

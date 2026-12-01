@@ -84,6 +84,7 @@ __attribute__((weak)) bool rEffectList::load(MtStream& in) {
 }
 
 bool rEffectList::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     if (mpParamBuff != nullptr) {
         u32 t0 = mParamBuffSize;
@@ -192,6 +193,7 @@ static auto ddon_emit_0x01b94ec0 __attribute__((used)) = &rEffectList::isJointSh
 static auto ddon_emit_0x01b94e50 __attribute__((used)) = &rEffectList::getResourceSize;
 
 bool rEffectList::isCullingParticle(u32 ParticleType) {
+    // Approximate from the ELF
     if (ParticleType <= 26u) {
         return static_cast<bool>((0x6FFF37Ful >> static_cast<unsigned long>(static_cast<unsigned char>(ParticleType) & 31)) & 1ul);
     } else {
@@ -312,6 +314,7 @@ MtObject* rEffectList::MyDTI::newInstance() const {
 }
 
 void rEffectList::ResourceInfo::releaseResources() {
+    // Approximate from the ELF
     mStatus = 0;
     mTrait = 0;
     if (mpTexture[0] != nullptr) {
@@ -365,6 +368,7 @@ void rEffectList::ResourceInfo::releaseResources() {
 }
 
 void rEffectList::ResourceInfo::createGeneratorResources(rEffectList::EFL_GENERATOR* pGeneratorParam) {
+    // Approximate from the ELF
     if (pGeneratorParam != nullptr) {
         if (pGeneratorParam->RangeStripPathOffset != 0) {
             if ((reinterpret_cast<char*>(pGeneratorParam) + pGeneratorParam->RangeStripPathOffset) != nullptr) {
@@ -610,6 +614,7 @@ __attribute__((weak)) void rEffectList::ResourceInfo::createMoveResources(rEffec
 }
 
 f32 rEffectList::ResourceInfo::getTextureInvW() const {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (rTexture* const * p0_2 = &mpTexture[0]; i0_0 <= 2u; i0_0 += 1u, p0_2 += 1) {
         if ((*p0_2) != nullptr) {
@@ -620,6 +625,7 @@ f32 rEffectList::ResourceInfo::getTextureInvW() const {
 }
 
 f32 rEffectList::ResourceInfo::getTextureInvH() const {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (rTexture* const * p0_2 = &mpTexture[0]; i0_0 <= 2u; i0_0 += 1u, p0_2 += 1) {
         if ((*p0_2) != nullptr) {

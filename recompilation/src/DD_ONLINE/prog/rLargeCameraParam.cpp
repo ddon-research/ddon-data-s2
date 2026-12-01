@@ -64,11 +64,13 @@ template cLargeCameraParam* rTbl2<cLargeCameraParam>::getData(unsigned int);
 
 template bool rTbl2<cLargeCameraParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cLargeCameraParam>::loadCore(MtDataReader&);
 
 template const cLargeCameraParam* rTbl2<cLargeCameraParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cLargeCameraParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cLargeCameraParam>::~rTbl2();
 

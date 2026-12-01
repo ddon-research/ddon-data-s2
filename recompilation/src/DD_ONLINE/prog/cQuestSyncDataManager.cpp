@@ -72,6 +72,7 @@ cQuestSyncDataManager::cQuestSyncDataManager() {
 }
 
 cQuestSyncDataManager::~cQuestSyncDataManager() {
+    // Approximate from the ELF
 }
 
 void cQuestSyncDataManager::createProperty(MtPropertyList& s) {

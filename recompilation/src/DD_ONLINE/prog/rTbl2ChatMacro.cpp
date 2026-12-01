@@ -22,6 +22,7 @@ void* cTbl2ChatMacro::operator new(size_t sz, u32 align) {
 }
 
 cTbl2ChatMacro::~cTbl2ChatMacro() {
+    // Approximate from the ELF
 }
 
 void cTbl2ChatMacro::createProperty(MtPropertyList& s) {
@@ -40,6 +41,7 @@ inline cTbl2ChatMacro::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cTbl2ChatMacro::MyDTI cTbl2ChatMacro::DTI("cTbl2ChatMacro", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cTbl2ChatMacro::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cTbl2ChatMacro;
 }
 
@@ -76,11 +78,13 @@ template cTbl2ChatMacro* rTbl2<cTbl2ChatMacro>::getData(unsigned int);
 
 template bool rTbl2<cTbl2ChatMacro>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cTbl2ChatMacro>::loadCore(MtDataReader&);
 
 template const cTbl2ChatMacro* rTbl2<cTbl2ChatMacro>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cTbl2ChatMacro>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cTbl2ChatMacro>::~rTbl2();
 

@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::UserSearchAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mUserInfoTbl.mAutoDelete = true;
     if (mUserInfoTbl.mLength != 0) {
@@ -77,6 +78,7 @@ inline nCaplink::UserSearchReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 nCaplink::UserSearchReqCtx::MyDTI nCaplink::UserSearchReqCtx::DTI("UserSearchReqCtx", &::nCaplink::HttpRequestContext::DTI, 168ul, 0u, 0u);
 
 MtObject* nCaplink::UserSearchReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::UserSearchReqCtx;
 }
 

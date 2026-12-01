@@ -95,6 +95,7 @@ nDraw::Texture::Texture(u32 w, u32 miplevels, u32 arraysize, nDraw::FORMAT_TYPE 
 }
 
 nDraw::Texture::Texture(u32 w, u32 h, u32 miplevels, u32 arraysize, nDraw::FORMAT_TYPE fmt, nDraw::USAGE_TYPE usage, u32 misc_flags, nDraw::Texture* psharedtex, u32 share_offset, void* pinitvalues, nDraw::TEXMEMORY_TYPE memtype) : nDraw::Buffer(usage) {
+    // Approximate from the ELF
     if (((misc_flags >> 8) & 15u) != 0) {
         init(static_cast<u32>(static_cast<unsigned long>(arraysize > 1u) | 8), w, h, 1u, miplevels, arraysize, fmt, misc_flags, MT_CTSTR(), MT_CTSTR());
     } else {

@@ -54,6 +54,7 @@ cContextPlayerInfo::cContextPlayerInfo() {
 }
 
 cContextPlayerInfo::~cContextPlayerInfo() {
+    // Approximate from the ELF
     mChargeEffectUID.clearRefChargeEffect();
 }
 
@@ -157,8 +158,21 @@ __attribute__((weak)) void cContextPlayerInfo::recoverOcdPlayStartContents() {
 }
 
 __attribute__((weak)) void cContextPlayerInfo::recoverBadStatusInSafeArea() {
-    DDON_STUB("cContextPlayerInfo::recoverBadStatusInSafeArea")
-    /* stub */
+    cContextInstHm* pInst = mpOwnerContext;
+    if (pInst == nullptr) {
+        return;
+    }
+    
+    const u32 cure_tbl[3] = {0x101b, 0x101c, 0x101d};
+    const u32 count = sizeof(cure_tbl) / sizeof(cure_tbl[0]);
+    for (u32 i = 0; i < count; ++i) {
+        const u32 id = cure_tbl[i];
+        alignas(nObjCondition::stOcdActiveData) u8 t1[sizeof(nObjCondition::stOcdActiveData)] = {};
+        // workaround
+        const nObjCondition::stOcdActiveData& actData =
+            *reinterpret_cast<const nObjCondition::stOcdActiveData*>(t1);
+        cContextInterface::setOcdActiveData(pInst, nullptr, id, actData, false);
+    }
 }
 
 __attribute__((weak)) bool cContextPlayerInfo::setAbility(nAbility::ABILITY_ID id, s32 lv, nAbility::ABILITY_SLOT slot) {
@@ -172,6 +186,7 @@ __attribute__((weak)) bool cContextPlayerInfo::setAbilityNotCalcStatus(nAbility:
 }
 
 void cContextPlayerInfo::setAbilityLevelUp(nAbility::ABILITY_ID id, s32 lv) {
+    // Approximate from the ELF
     if (mAbilityInfoList.elems[0].mAbilityId == id) {
         mAbilityInfoList.elems[0].mLevel = lv;
     }
@@ -206,6 +221,7 @@ void cContextPlayerInfo::setAbilityLevelUp(nAbility::ABILITY_ID id, s32 lv) {
 }
 
 bool cContextPlayerInfo::getAbility(nAbility::ABILITY_SLOT slot, nAbility::ABILITY_ID& id, s32& lv) const {
+    // Approximate from the ELF
     if (static_cast<int>(slot) > 0) {
         if (static_cast<unsigned int>(slot - 1) <= 9) {
             if (mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].isEnable()) {
@@ -223,6 +239,7 @@ bool cContextPlayerInfo::getAbility(nAbility::ABILITY_SLOT slot, nAbility::ABILI
 }
 
 bool cContextPlayerInfo::removeAbility(nAbility::ABILITY_SLOT slot) {
+    // Approximate from the ELF
     if (static_cast<int>(slot) > 0) {
         if (static_cast<unsigned int>(slot - 1) <= 9) {
             if (mAbilityInfoList.elems[static_cast<unsigned int>(slot - 1)].isUsed()) {
@@ -490,6 +507,7 @@ __attribute__((weak)) f32 cContextPlayerInfo::getWeight() const {
 }
 
 nHuman::WEIGHT_TYPE cContextPlayerInfo::getWeightType(const f32 weight) {
+    // Approximate from the ELF
     u32 i = 19;
     do {
         if (static_cast<unsigned int>(static_cast<long>(sPlayerManager::getInstance()->getHumanAdjustParam(i))) >= static_cast<unsigned int>(static_cast<long>(weight))) {
@@ -501,6 +519,7 @@ nHuman::WEIGHT_TYPE cContextPlayerInfo::getWeightType(const f32 weight) {
 }
 
 u32 cContextPlayerInfo::getAttackUI() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -512,6 +531,7 @@ u32 cContextPlayerInfo::getAttackUI() const {
 }
 
 u32 cContextPlayerInfo::getMgcAttackUI() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -542,6 +562,7 @@ __attribute__((weak)) u32 cContextPlayerInfo::getDefenseTotal() const {
 }
 
 u32 cContextPlayerInfo::getMgcDefenseTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -554,6 +575,7 @@ u32 cContextPlayerInfo::getMgcDefenseTotal() const {
 }
 
 u32 cContextPlayerInfo::getStrengthTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -566,6 +588,7 @@ u32 cContextPlayerInfo::getStrengthTotal() const {
 }
 
 u32 cContextPlayerInfo::getDownPowerTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -578,6 +601,7 @@ u32 cContextPlayerInfo::getDownPowerTotal() const {
 }
 
 u32 cContextPlayerInfo::getShakePowerTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -607,6 +631,7 @@ __attribute__((weak)) u32 cContextPlayerInfo::getStanPowerTotal() const {
 }
 
 u32 cContextPlayerInfo::getConstitutionTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -618,6 +643,7 @@ u32 cContextPlayerInfo::getConstitutionTotal() const {
 }
 
 u32 cContextPlayerInfo::getGutsTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -662,6 +688,7 @@ __attribute__((weak)) s16 cContextPlayerInfo::getDarkResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getSpreadResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -674,6 +701,7 @@ s16 cContextPlayerInfo::getSpreadResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getFreezeResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -686,6 +714,7 @@ s16 cContextPlayerInfo::getFreezeResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getShockResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -698,6 +727,7 @@ s16 cContextPlayerInfo::getShockResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getAbsorbResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -710,6 +740,7 @@ s16 cContextPlayerInfo::getAbsorbResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getDarkElmResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -722,6 +753,7 @@ s16 cContextPlayerInfo::getDarkElmResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getPoisonResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -734,6 +766,7 @@ s16 cContextPlayerInfo::getPoisonResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getSlowResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -746,6 +779,7 @@ s16 cContextPlayerInfo::getSlowResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getSleepResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -758,6 +792,7 @@ s16 cContextPlayerInfo::getSleepResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getStunResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -770,6 +805,7 @@ s16 cContextPlayerInfo::getStunResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getWetResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -782,6 +818,7 @@ s16 cContextPlayerInfo::getWetResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getOilResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -794,6 +831,7 @@ s16 cContextPlayerInfo::getOilResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getSealResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -806,6 +844,7 @@ s16 cContextPlayerInfo::getSealResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getCurseResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -818,6 +857,7 @@ s16 cContextPlayerInfo::getCurseResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getSoftResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -830,6 +870,7 @@ s16 cContextPlayerInfo::getSoftResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getStoneResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -842,6 +883,7 @@ s16 cContextPlayerInfo::getStoneResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getGoldResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -854,6 +896,7 @@ s16 cContextPlayerInfo::getGoldResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getFireReduceResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -866,6 +909,7 @@ s16 cContextPlayerInfo::getFireReduceResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getIceReduceResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -878,6 +922,7 @@ s16 cContextPlayerInfo::getIceReduceResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getThunderReduceResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -890,6 +935,7 @@ s16 cContextPlayerInfo::getThunderReduceResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getHolyReduceResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -902,6 +948,7 @@ s16 cContextPlayerInfo::getHolyReduceResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getDarkReduceResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -914,11 +961,13 @@ s16 cContextPlayerInfo::getDarkReduceResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getAtkDownResistTotal() const {
+    // Approximate from the ELF
     const u8 t0 = mFinalJobInfoList.elems[(static_cast<unsigned int>(mCurrentJob_pri - 1) <= 9) ? static_cast<unsigned int>(mCurrentJob_pri - 1) : 0u].mAtkDownResist_pri;
     return static_cast<s16>(static_cast<unsigned short>(static_cast<unsigned long>(t0) + static_cast<unsigned long>(cContextInterface::getContextEquip(mpOwnerContext).mKindParamS8[21])));
 }
 
 s16 cContextPlayerInfo::getDefDownResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -931,6 +980,7 @@ s16 cContextPlayerInfo::getDefDownResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getMAtkDownResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -943,6 +993,7 @@ s16 cContextPlayerInfo::getMAtkDownResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getMDefDownResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -955,6 +1006,7 @@ s16 cContextPlayerInfo::getMDefDownResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getErosionResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -967,6 +1019,7 @@ s16 cContextPlayerInfo::getErosionResistTotal() const {
 }
 
 s16 cContextPlayerInfo::getItemSealResistTotal() const {
+    // Approximate from the ELF
     if (mCurrentJob_pri != 0) {
         if (mCurrentJob_pri != 0xFF) {
             if (mCurrentJob_pri <= 10) {
@@ -979,6 +1032,7 @@ s16 cContextPlayerInfo::getItemSealResistTotal() const {
 }
 
 u32 cContextPlayerInfo::getShieldStaggerTotal() const {
+    // Approximate from the ELF
     cContextInstHm* t0 = mpOwnerContext;
     cEquipData& t1 = cContextInterface::getContextEquip(t0);
     u32 shield = t1.getShieldStagger();
@@ -1006,8 +1060,7 @@ inline cContextPlayerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cContextPlayerInfo::MyDTI cContextPlayerInfo::DTI("cContextPlayerInfo", &::cContext::DTI, 5784ul, 0x50040000u, 0u);
 
 __attribute__((weak)) MtObject* cContextPlayerInfo::MyDTI::newInstance() const {
-    DDON_STUB("cContextPlayerInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cContextPlayerInfo;
 }
 
 const MtDTI& cContextPlayerInfo::cAbility::getDTI() const {
@@ -1030,6 +1083,7 @@ const MtDTI& rJobBaseParam::getDTI() const {
 }
 
 bool rJobBaseParam::loadData(MtDataReader& in, nJobParam::cJobInfo* pData) {
+    // Approximate from the ELF
     pData->mLv_pri = in.readU16();
     pData->mExp_pri = in.readU64();
     pData->mAtk_pri = in.readU32();

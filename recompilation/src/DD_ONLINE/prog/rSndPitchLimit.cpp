@@ -62,11 +62,13 @@ template cSndPitchLimitData* rTbl2<cSndPitchLimitData>::getData(unsigned int);
 
 template bool rTbl2<cSndPitchLimitData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cSndPitchLimitData>::loadCore(MtDataReader&);
 
 template const cSndPitchLimitData* rTbl2<cSndPitchLimitData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cSndPitchLimitData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cSndPitchLimitData>::~rTbl2();
 

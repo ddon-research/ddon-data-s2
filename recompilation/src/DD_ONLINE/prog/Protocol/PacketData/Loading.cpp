@@ -28,6 +28,7 @@ inline CDataLoadingInfoSchedule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 CDataLoadingInfoSchedule::MyDTI CDataLoadingInfoSchedule::DTI("CDataLoadingInfoSchedule", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataLoadingInfoSchedule::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataLoadingInfoSchedule;
 }
 

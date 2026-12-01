@@ -50,11 +50,13 @@ template cOcdElectricParam* rTbl2<cOcdElectricParam>::getData(unsigned int);
 
 template bool rTbl2<cOcdElectricParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cOcdElectricParam>::loadCore(MtDataReader&);
 
 template const cOcdElectricParam* rTbl2<cOcdElectricParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cOcdElectricParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cOcdElectricParam>::~rTbl2();
 

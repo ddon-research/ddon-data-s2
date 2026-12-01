@@ -220,10 +220,12 @@ MT_CTSTR rGUIFont::getExt() const {
 static auto ddon_emit_0x01b9e1f0 __attribute__((used)) = &rGUIFont::getSuffix;
 
 bool rGUIFont::isDynamic() const {
+    // Approximate from the ELF
     return static_cast<bool>(mAttr & 1u);
 }
 
 bool rGUIFont::isLayoutEvenIntervals() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 244)) & 2) >> 1);
 }
 

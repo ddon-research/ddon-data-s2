@@ -60,6 +60,7 @@ inline rNpcEditData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 rNpcEditData::MyDTI rNpcEditData::DTI("rNpcEditData", &::cResource::DTI, 184ul, 0u, 0u);
 
 MtObject* rNpcEditData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rNpcEditData;
 }
 

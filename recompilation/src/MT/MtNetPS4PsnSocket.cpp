@@ -65,8 +65,36 @@ __attribute__((weak)) s32 MtNet::PS4Psn::Socket::startConnect(MtNetAddress* peer
 }
 
 __attribute__((weak)) s32 MtNet::PS4Psn::Socket::pollConnect() {
-    DDON_STUB("MtNet::PS4Psn::Socket::pollConnect")
-    return {};
+    if (isFatal()) {
+        MtNetError err;
+        getFatal(&err);
+        return err.mNo;
+    }
+    
+    if (mType == TYPE_UDP) {
+        setFatal(MtNetError::SOCKET_NOT_PROVIDED, MtNetError::ECAUSE_NONE, MtNetError::GENERAL);
+        return MtNetError::SOCKET_NOT_PROVIDED;
+    }
+    
+    SceNetSockaddrIn inet_addr = {};
+    inet_addr.sin_family = 2;
+    __builtin_memcpy(&inet_addr.sin_addr, mAddressPeer.mIpAddress.mData, sizeof(inet_addr.sin_addr));
+    inet_addr.sin_port = MtNetByteOrder::hostToNet16(mAddressPeer.mPort.mData);
+    s32 ret = ::sceNetConnect(mSocket, reinterpret_cast<const SceNetSockaddr*>(&inet_addr), sizeof(inet_addr));
+    if (ret < 0) {
+        switch (*::sceNetErrnoLoc()) {
+        case 0x24:
+        case 0x25:
+            return 0;
+        case 0x38:
+            mIsEnable = true;
+            return 1;
+        default:
+            setFatal(MtNetError::SOCKET_CONNECT, *::sceNetErrnoLoc(), ret);
+            return MtNetError::SOCKET_CONNECT;
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) s32 MtNet::PS4Psn::Socket::listen(MtNetAddress* self) {

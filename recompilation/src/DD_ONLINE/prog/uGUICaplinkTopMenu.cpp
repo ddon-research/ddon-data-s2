@@ -100,6 +100,7 @@ const MtDTI& uGUICaplinkTopMenu::getDTI() const {
 }
 
 uGUICaplinkTopMenu::~uGUICaplinkTopMenu() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -132,6 +133,7 @@ __attribute__((weak)) void uGUICaplinkTopMenu::setup() {
 }
 
 void uGUICaplinkTopMenu::kill() {
+    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->kill();
         mpGUISystemMsg = nullptr;
@@ -177,6 +179,7 @@ void uGUICaplinkTopMenu::move() {
 }
 
 void uGUICaplinkTopMenu::updatePtr() {
+    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         if (!mpGUISystemMsg->isEnable()) {
             mpGUISystemMsg = nullptr;
@@ -225,6 +228,7 @@ void uGUICaplinkTopMenu::updatePtr() {
 }
 
 void uGUICaplinkTopMenu::setChatInfo(s32 id_type, MT_CTSTR id) {
+    // Approximate from the ELF
     mChatIdType = static_cast<s8>(static_cast<unsigned char>(id_type));
     if (id != nullptr) {
         if (id != (&mChatId.mStr[0])) {
@@ -244,6 +248,7 @@ void uGUICaplinkTopMenu::setChatInfo(s32 id_type, MT_CTSTR id) {
 }
 
 cCaptrophyData* uGUICaplinkTopMenu::getCaptrophyData(s32 id) {
+    // Approximate from the ELF
     if (mCaptrophyData.mLength != 0) {
         u32 i = 0;
         do {
@@ -284,6 +289,7 @@ __attribute__((weak)) void uGUICaplinkTopMenu::setupCaptrophyRelationInfo() {
 }
 
 void uGUICaplinkTopMenu::getCaptrophyCompleteNum(u32& out_num, u32& out_total) {
+    // Approximate from the ELF
     out_num = 0;
     out_total = 0;
     if (mCaptrophyData.mLength != 0) {
@@ -301,6 +307,7 @@ void uGUICaplinkTopMenu::getCaptrophyCompleteNum(u32& out_num, u32& out_total) {
 }
 
 void uGUICaplinkTopMenu::getCaptrophyCompleteNum(const cCaptrophyContentData* pContent, u32& out_num, u32& out_total, u32& out_receive) {
+    // Approximate from the ELF
     out_num = 0;
     out_total = 0;
     out_receive = 0;
@@ -388,8 +395,29 @@ __attribute__((weak)) void uGUICaplinkTopMenu::adjustListCursor() {
 }
 
 __attribute__((weak)) void uGUICaplinkTopMenu::createProf(MT_CTSTR unique_id, u32 mode) {
-    DDON_STUB("uGUICaplinkTopMenu::createProf")
-    /* stub */
+    if (unique_id == nullptr) {
+        return;
+    }
+    
+    if (mpGUICaplinkProfile != nullptr) {
+        mpGUICaplinkProfile->kill();
+        mpGUICaplinkProfile = nullptr;
+    }
+    
+    mpGUICaplinkProfile = new (16u) uGUICaplinkProfile(mode);
+    if (mpGUICaplinkProfile == nullptr) {
+        return;
+    }
+    
+    mpGUICaplinkProfile->setUniqueId(this, unique_id);
+    sUnit* t1 = sUnit::getInstance();
+    t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(getMoveLine())),
+                  mpGUICaplinkProfile, getUnitGroup());
+    
+    uGUIBase* t2 = mpGUICaplinkProfile;
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t2) + 0x69c) =
+        getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(static_cast<const uGUIBase*>(this)) + 0x6a0);
 }
 
 __attribute__((weak)) void uGUICaplinkTopMenu::setupFriend() {
@@ -408,8 +436,33 @@ __attribute__((weak)) void uGUICaplinkTopMenu::setupChat() {
 }
 
 __attribute__((weak)) void uGUICaplinkTopMenu::setupSearch() {
-    DDON_STUB("uGUICaplinkTopMenu::setupSearch")
-    /* stub */
+    if (mpGUICaplinkFriendList != nullptr) {
+        mpGUICaplinkFriendList->kill();
+        mpGUICaplinkFriendList = nullptr;
+    }
+    
+    uGUICaplinkFriendList* t1 = new (16u) uGUICaplinkFriendList;
+    mpGUICaplinkFriendList = t1;
+    constexpr u32 t4 = 0x940;
+    // workaround
+    *reinterpret_cast<uGUICaplinkTopMenu**>(reinterpret_cast<u8*>(t1) + t4) = this;
+    t1->beginSearch();
+    
+    sUnit* t2 = sUnit::getInstance();
+    t2->addBottom(static_cast<MOVE_LINE>(t2->getNextMoveLineId(getMoveLine())),
+                  mpGUICaplinkFriendList, getUnitGroup());
+    
+    uGUICaplinkFriendList* t3 = mpGUICaplinkFriendList;
+    constexpr u32 t5 = 0x69c;
+    constexpr u32 t6 = 0x6a0;
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t3) + t5) =
+        getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(this) + t6);
+    mChatIdType = 0;
+    if (mChatId.mStr != static_cast<MT_CTSTR>("")) {
+        mChatId.mLength = 0;
+        mChatId.mStr[0] = 0;
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkTopMenu::updateTrophy() {

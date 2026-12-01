@@ -46,6 +46,7 @@ uGUIEventSkip::uGUIEventSkip(uGUIEventSkip::SKIP_MODE mode) : uGUIBase(1u, false
 }
 
 uGUIEventSkip::~uGUIEventSkip() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;

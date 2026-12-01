@@ -1,5 +1,6 @@
 // Each root class's size, and each size a wchar_t's width moves, as DWARF records it (DW_AT_byte_size).
 #include "../src/DD_ONLINE/prog/cContextPlayerInfo.h"
+#include "../src/DD_ONLINE/prog/cPacket.h"
 #include "../src/DD_ONLINE/prog/cpEnemyThink.h"
 #include "../src/DD_ONLINE/prog/nInputText.h"
 #include "../src/DD_ONLINE/prog/rAIPawnActNoSwitch.h"
@@ -223,6 +224,7 @@
 #include "../src/DD_ONLINE/prog/sLightExt.h"
 #include "../src/DD_ONLINE/prog/uGUIInputText.h"
 #include "../src/DD_ONLINE/prog/uGUIPopCnvWnd.h"
+#include "../src/Middleware/Camellia/cCamellia.h"
 #include "../src/XFramework/rAIFSM.h"
 #include "../src/XFramework/rArchive.h"
 #include "../src/XFramework/rCameraList.h"
@@ -548,6 +550,8 @@ static_assert(sizeof(::rWeatherStageInfo) == 224, "rWeatherStageInfo: DWARF's by
 static_assert(sizeof(::rWepCateResTbl) == 128, "rWepCateResTbl: DWARF's byte_size is 128");
 static_assert(sizeof(::rZone) == 256, "rZone: DWARF's byte_size is 256");
 static_assert(sizeof(::rkThinkData) == 1656, "rkThinkData: DWARF's byte_size is 1656");
+static_assert(sizeof(::CPacket) == 56, "CPacket: DWARF's byte_size is 56");
+static_assert(sizeof(::cCamellia) == 288, "cCamellia: DWARF's byte_size is 288");
 static_assert(sizeof(::nIMEPS4::CandidateDispInfo) == 1136, "nIMEPS4::CandidateDispInfo: DWARF's byte_size is 1136");
 static_assert(sizeof(::nInputText::CandidateList) == 1136, "nInputText::CandidateList: DWARF's byte_size is 1136");
 static_assert(sizeof(::nInputText::Context) == 21712, "nInputText::Context: DWARF's byte_size is 21712");

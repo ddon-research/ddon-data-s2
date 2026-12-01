@@ -90,6 +90,7 @@ __attribute__((weak)) u32 rStageList::getVersion(s32 stgNo) const {
 }
 
 bool rStageList::isLobby(s32 stgNo) const {
+    // Approximate from the ELF
     u32 t0 = getNum();
     unsigned int i3 = 0;
     if (t0 != 0) {
@@ -107,6 +108,7 @@ bool rStageList::isLobby(s32 stgNo) const {
 }
 
 bool rStageList::isField(s32 stgNo) const {
+    // Approximate from the ELF
     u32 t0 = getNum();
     unsigned int i3 = 0;
     if (t0 != 0) {
@@ -124,6 +126,7 @@ bool rStageList::isField(s32 stgNo) const {
 }
 
 rStageList::Info* rStageList::searchInfo(s32 stgNo) const {
+    // Approximate from the ELF
     const u32 numOfStages = getNum();
     Info* v2_0;
     if (numOfStages == 0) {

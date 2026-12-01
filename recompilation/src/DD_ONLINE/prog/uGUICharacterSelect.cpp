@@ -285,8 +285,7 @@ inline uGUICharacterSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 uGUICharacterSelect::MyDTI uGUICharacterSelect::DTI("uGUICharacterSelect", &::uGUIsMenuBase::DTI, 5408ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICharacterSelect::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacterSelect::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICharacterSelect;
 }
 
 const MtDTI& uGUICharacterSelect::cGUINameList::getDTI() const {

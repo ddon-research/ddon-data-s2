@@ -80,6 +80,7 @@ __attribute__((weak)) void sCamera::clearBlank(cDraw* pdraw, const MtRect& srect
 }
 
 void sCamera::updateViewportFrustum(uCamera* pCamera) {
+    // Approximate from the ELF
     if (pCamera == nullptr) {
         return;
     }
@@ -131,6 +132,7 @@ __attribute__((weak)) bool sCamera::isDispAABB(sCamera::VIEWPORT_NO vp, const Mt
 }
 
 bool sCamera::isDispSphere(sCamera::VIEWPORT_NO vp, const MtSphere& a) {
+    // Approximate from the ELF
     if (mViewport[vp].mpCamera != nullptr) {
         if ((-a.r) > (mViewport[vp].mFrustum[0].w + (((a.pos.x * mViewport[vp].mFrustum[0].x) + (a.pos.y * mViewport[vp].mFrustum[0].y)) + (a.pos.z * mViewport[vp].mFrustum[0].z)))) {
             return false;
@@ -235,8 +237,8 @@ inline sCamera::Viewport::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 sCamera::Viewport::MyDTI sCamera::Viewport::DTI("sCamera::Viewport", &::MtObject::DTI, 416ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCamera::Viewport::MyDTI::newInstance() const {
-    DDON_STUB("sCamera::Viewport::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCamera::Viewport::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) sCamera::Viewport;
 }
 

@@ -103,8 +103,20 @@ bool MtGeomCylinder::isIntersect(const MtCylinder& cylinder) const {
 }
 
 __attribute__((weak)) bool MtGeomCylinder::getClosest(const MtVector3& pos, MtContact* pContact) const {
-    DDON_STUB("MtGeomCylinder::getClosest")
-    return {};
+    const MtCylinder& t1 = mCylinder;
+    // workaround
+    alignas(MtContact) unsigned char t2[sizeof(MtContact)];
+    MtContact& t3 = *reinterpret_cast<MtContact*>(t2);
+    t3.pos.pad_ = 0.0f;
+    t3.normal.pad_ = 0.0f;
+    t3.distance = 0x1.fffffep127f;
+    t3.toi = 0.0f;
+    t3.bFind = false;
+    const bool t4 = MtCollision::closest(t1, pos, t3);
+    if (pContact) {
+        *pContact = t3;
+    }
+    return t4;
 }
 
 bool MtGeomCylinder::getClosest(const MtLine& line, MtContact* pContact) const {
@@ -194,6 +206,7 @@ void MtGeomCylinder::setScale(f32 scale) {
 }
 
 void MtGeomCylinder::addPos(const MtVector3& pos) {
+    // Approximate from the ELF
     const f32 t0 = pos.y;
     const f32 t1 = pos.z;
     mCylinder.p0.x = pos.x + mCylinder.p0.x;

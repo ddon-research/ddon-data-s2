@@ -38,6 +38,7 @@ __attribute__((weak)) nMarker::cMarkerInfo& nMarker::cMarkerInfo::addCtrlFlag(u3
 }
 
 nMarker::cMarkerInfo& nMarker::cMarkerInfo::setPosition(u32 idx, const MtVector3& pos) {
+    // Approximate from the ELF
     if (idx < mPosList.mLength) {
         const f32 t0 = pos.y;
         const f32 t1 = pos.z;
@@ -75,6 +76,7 @@ nMarker::cMarkerInfo::cMarkerInfo() {
 }
 
 __attribute__((noinline)) nMarker::cMarkerInfo::~cMarkerInfo() {
+    // Approximate from the ELF
     if (mPosList.mLength != 0) {
         u32 v0_0 = mPosList.mLength;
         unsigned int i0_3 = 0;
@@ -147,6 +149,7 @@ nMarker::cMarkerInfo::cVector3::operator MtVector3() {
 }
 
 nMarker::cMarkerInfo::cVector3::cVector3(const MtVector3& pos) {
+    // Approximate from the ELF
     mRealPos.x = pos.x;
     mRealPos.y = pos.y;
     mRealPos.z = pos.z;
@@ -161,6 +164,7 @@ inline nMarker::cMarkerInfo::cVector3::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 nMarker::cMarkerInfo::cVector3::MyDTI nMarker::cMarkerInfo::cVector3::DTI("nMarker::cMarkerInfo::cVector3", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* nMarker::cMarkerInfo::cVector3::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nMarker::cMarkerInfo::cVector3;
 }
 
@@ -219,6 +223,7 @@ nMarker::cWarpMarkerInfo& nMarker::cWarpMarkerInfo::setTargetFloorGroupNo(s32 fl
 }
 
 nMarker::cWarpMarkerInfo& nMarker::cWarpMarkerInfo::clearPosList() {
+    // Approximate from the ELF
     if (mPosList.mLength != 0) {
         u32 v0_0 = mPosList.mLength;
         unsigned int i0_3 = 0;
@@ -253,6 +258,7 @@ nMarker::cWarpMarkerInfo::cWarpMarkerInfo() {
 }
 
 nMarker::cWarpMarkerInfo::~cWarpMarkerInfo() {
+    // Approximate from the ELF
     if (mTargetPos.mLength != 0) {
         u32 v0_0 = mTargetPos.mLength;
         unsigned int i0_3 = 0;
@@ -318,6 +324,7 @@ __attribute__((weak)) nMarker::cWarpMarkerInfoStage& nMarker::cWarpMarkerInfoSta
 }
 
 nMarker::cWarpMarkerInfoStage& nMarker::cWarpMarkerInfoStage::clearPosList() {
+    // Approximate from the ELF
     if (mPosList.mLength != 0) {
         u32 v0_0 = mPosList.mLength;
         unsigned int i0_3 = 0;
@@ -351,6 +358,7 @@ nMarker::cWarpMarkerInfoStage::cWarpMarkerInfoStage() {
 }
 
 nMarker::cWarpMarkerInfoStage::~cWarpMarkerInfoStage() {
+    // Approximate from the ELF
     if (mTargetInfoList.mLength != 0) {
         u32 v0_0 = mTargetInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -404,6 +412,7 @@ nMarker::cWarpMarkerInfoStage::cTargetInfo::cTargetInfo(const MtVector3& pos) {
 }
 
 nMarker::cWarpMarkerInfoStage::cTargetInfo::~cTargetInfo() {
+    // Approximate from the ELF
     if (mTargetPosList.mLength != 0) {
         u32 v0_0 = mTargetPosList.mLength;
         unsigned int i0_3 = 0;

@@ -37,6 +37,7 @@ void* cpHugeble::operator new(size_t sz, u32 align) {
 }
 
 cpHugeble::cpHugeble() {
+    // Approximate from the ELF
     mpModel = nullptr;
     mIsWaterDepthCheck = true;
     mInstantDeathDepth = 300.0f;
@@ -158,6 +159,7 @@ inline cpHugeble::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cpHugeble::MyDTI cpHugeble::DTI("cpHugeble", &::cpComponent::DTI, 192ul, 0u, 0u);
 
 MtObject* cpHugeble::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpHugeble;
 }
 

@@ -64,6 +64,7 @@ void uEffect2DExt::setup() {
 }
 
 void uEffect2DExt::move() {
+    // Approximate from the ELF
     if (mpParentActor != nullptr) {
         if (!mpParentActor->isEnable()) {
             mpParentActor = nullptr;
@@ -95,6 +96,7 @@ __attribute__((weak)) void uEffect2DExt::sync() {
 }
 
 void uEffect2DExt::moveAfter() {
+    // Approximate from the ELF
     if (mZoneUpdateFlag) {
         buildCorrectColorFromZone();
         mZoneUpdateFlag = false;

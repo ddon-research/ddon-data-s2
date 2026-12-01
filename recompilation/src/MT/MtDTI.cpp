@@ -26,6 +26,7 @@ __attribute__((weak)) const MtDTI* MtDTI::from(MT_CTSTR name, const MtDTI& root)
 }
 
 const MtDTI* MtDTI::from(u32 id) {
+    // Approximate from the ELF
     MtDTI* v2_0;
     if (MtDTI::mpHashTable[static_cast<unsigned char>(id)] == nullptr) {
         v2_0 = nullptr;
@@ -48,6 +49,7 @@ const MtDTI* MtDTI::from(u32 id) {
 }
 
 void MtDTI::trace() {
+    // Approximate from the ELF
     u32 i = 0;
     MtDTI* * v1_0;
     for (;;) {
@@ -81,6 +83,7 @@ __attribute__((weak)) void MtDTI::sort() {
 }
 
 MtDTI* MtDTI::getType(MT_CTSTR name) const {
+    // Approximate from the ELF
     MtDTI* pt = mpChild;
     MtDTI* v1_0;
     for (;;) {
@@ -106,6 +109,7 @@ MtDTI* MtDTI::getType(MT_CTSTR name) const {
 }
 
 void MtDTI::updateChildAlloc() {
+    // Approximate from the ELF
     if (mpChild != nullptr) {
         for (MtDTI* p_child = mpChild;;) {
             p_child->mAllocatorIndex = mAllocatorIndex;

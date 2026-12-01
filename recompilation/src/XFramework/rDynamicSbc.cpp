@@ -77,6 +77,7 @@ bool rDynamicSbc::save(MtStream& out) {
 }
 
 __attribute__((weak)) void rDynamicSbc::clear() {
+    // Approximate from the ELF
     mVertexNum = 0;
     mTriangleNum = 0;
     mJointNum = 0;

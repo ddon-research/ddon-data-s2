@@ -52,6 +52,7 @@ __attribute__((noinline)) AreaHitShape::AreaHitShape() {
 }
 
 AreaHitShape::~AreaHitShape() {
+    // Approximate from the ELF
     if (mIsDeleteZone) {
         if (mpZone != nullptr) {
             delete mpZone;
@@ -504,6 +505,7 @@ inline cAreaHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 cAreaHit::MyDTI cAreaHit::DTI("cAreaHit", &::MtObject::DTI, 160ul, 0u, 0u);
 
 MtObject* cAreaHit::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAreaHit;
 }
 

@@ -32,6 +32,7 @@ void* cpSlave::operator new(size_t sz, u32 align) {
 }
 
 cpSlave::cpSlave() {
+    // Approximate from the ELF
     mMoveTargetPos = MtVector3::Zero;
     mRotTargetAngle = 0.0f;
     mWalkBorder = 50.0f;
@@ -154,6 +155,7 @@ __attribute__((weak)) u32 cpSlave::getMoveAction() {
 }
 
 void cpSlave::interpolatePos() {
+    // Approximate from the ELF
     if (mForceSetPos) {
         mpModel->resetPos(mMoveTargetPos);
         mForceSetPos = false;
@@ -217,6 +219,7 @@ f32 cpSlave::getMoveAngle() {
 }
 
 const MtVector3& cpSlave::getTargetPos() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         MtVector3 frame56(cContextInterface::getTargetPos(mpModel->mContextInterface.mpContextInstance, mpModel->mContextInterface.mpContextCharacter));
         mTargetPos.x = frame56.x;
@@ -242,6 +245,7 @@ inline cpSlave::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 cpSlave::MyDTI cpSlave::DTI("cpSlave", &::cpThinkBase::DTI, 320ul, 0u, 0u);
 
 MtObject* cpSlave::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpSlave;
 }
 

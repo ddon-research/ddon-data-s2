@@ -54,6 +54,7 @@ rCraftRecipe::cCraftRecipe::~cCraftRecipe() {
 }
 
 __attribute__((weak)) void rCraftRecipe::cCraftRecipe::releaseWork() {
+    // Approximate from the ELF
     if (mMaterialDataList.mLength != 0) {
         u32 v0_0 = mMaterialDataList.mLength;
         for (unsigned int i0_3 = 0;;) {

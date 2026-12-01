@@ -237,6 +237,7 @@ __attribute__((weak)) void uShlBakuensen::initSub() {
 }
 
 void uShlBakuensen::updateSub() {
+    // Approximate from the ELF
     if (mpOwner == nullptr) {
         return;
     }

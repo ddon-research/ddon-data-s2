@@ -66,6 +66,7 @@ void* sTalkManager::operator new(size_t sz, u32 align) {
 }
 
 void sTalkManager::setNpcWindowText(cTalkMsgData& MsgData) {
+    // Approximate from the ELF
     if (MsgData.getDispPageNum() != 0) {
         for (unsigned int i0_3 = 0;;) {
             if (MsgData.getMessage() != nullptr) {
@@ -179,6 +180,7 @@ cpTalk* sTalkManager::getTalkComponent() const {
 }
 
 u32 sTalkManager::getNpcSex() const {
+    // Approximate from the ELF
     uDDOModel* v0_3 = mpTalkTarget;
     u32 v2_8;
     if (v0_3 == nullptr) {
@@ -277,6 +279,7 @@ __attribute__((weak)) void sTalkManager::callQuestEventMsg(u32 msgType, u32 ques
 }
 
 void sTalkManager::stopQuestEventMsg() {
+    // Approximate from the ELF
     if (mTellQueue.mLength != 0) {
         u32 v0_0 = mTellQueue.mLength;
         unsigned int i0_3 = 0;
@@ -317,6 +320,7 @@ void sTalkManager::setSendEventMsg(bool flag) {
 }
 
 void sTalkManager::requestPawnTalk(uDDOModel* pUnit) {
+    // Approximate from the ELF
     u32 t0 = mTalkType;
     if (t0 == 0) {
         u8 t1 = getRno();
@@ -379,6 +383,7 @@ __attribute__((weak)) nQuest::QUEST_ID sTalkManager::getTargetQuestId() {
 }
 
 __attribute__((weak)) void sTalkManager::moveFSMEventMsg() {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(mRno0 - 1)) {
         case 0:
         {
@@ -429,6 +434,7 @@ __attribute__((weak)) void sTalkManager::moveNormalMsg() {
 }
 
 void sTalkManager::moveTalkExit() {
+    // Approximate from the ELF
     if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
         if (sPlayerManager::getInstance()->getMyPlayer()->mpKeyCommand != nullptr) {
             if (sPlayerManager::getInstance()->getMyPlayer()->mpKeyCommand->isActive()) {
@@ -588,6 +594,7 @@ void sTalkManager::releaseTalkState() {
 }
 
 bool sTalkManager::isEndTellMsg() const {
+    // Approximate from the ELF
     if (mTellRno != 0) {
         if (mTellRno != 3) {
             return false;
@@ -612,6 +619,7 @@ __attribute__((weak)) void sTalkManager::moveTellMsg_End() {
 }
 
 const nTalk::cSelectData* sTalkManager::getSelectData(s32 index) const {
+    // Approximate from the ELF
     if (index < static_cast<int>(mSelectData.mLength)) {
         if (index > -1) {
             return static_cast<const nTalk::cSelectData*>(mSelectData.mpArray[static_cast<unsigned int>(index)]);
@@ -621,6 +629,7 @@ const nTalk::cSelectData* sTalkManager::getSelectData(s32 index) const {
 }
 
 const nTalk::cSelectMember* sTalkManager::getSelectMember(s32 index) const {
+    // Approximate from the ELF
     if (index < static_cast<int>(mSelectMember.mLength)) {
         if (index > -1) {
             return static_cast<const nTalk::cSelectMember*>(mSelectMember.mpArray[static_cast<unsigned int>(index)]);
@@ -639,8 +648,10 @@ MT_CTSTR sTalkManager::getFuncName(MT_CTSTR indexName) const {
 }
 
 __attribute__((weak)) void sTalkManager::addSelectData(u32 type, u32 param0, u32 param1) {
-    DDON_STUB("sTalkManager::addSelectData")
-    /* stub */
+    nTalk::cSelectData* pData = new (16u) nTalk::cSelectData(static_cast<nTalk::cSelectData::SELECT_TYPE>(type), param0, param1);
+    if (pData != nullptr) {
+        mSelectData.add(pData);
+    }
 }
 
 __attribute__((weak)) void sTalkManager::addSelectMember(u32 slot, CHAR_NAME name, u32 pawnId) {
@@ -649,6 +660,7 @@ __attribute__((weak)) void sTalkManager::addSelectMember(u32 slot, CHAR_NAME nam
 }
 
 void sTalkManager::clearSelectData() {
+    // Approximate from the ELF
     if (mSelectData.mLength != 0) {
         u32 v0_0 = mSelectData.mLength;
         unsigned int i0_3 = 0;
@@ -677,6 +689,7 @@ void sTalkManager::clearSelectData() {
 }
 
 void sTalkManager::clearSelectMember() {
+    // Approximate from the ELF
     if (mSelectMember.mLength != 0) {
         u32 v0_0 = mSelectMember.mLength;
         unsigned int i0_3 = 0;
@@ -732,6 +745,7 @@ sTalkManager::sTalkManager() : mpTalkSelectItemName(static_cast<rGUIMessage*>(nu
 }
 
 __attribute__((noinline)) sTalkManager::~sTalkManager() {
+    // Approximate from the ELF
     sTalkManager::mpInstance = nullptr;
     if (mpTalkState != nullptr) {
         delete mpTalkState;
@@ -855,6 +869,7 @@ void sTalkManager::move() {
 }
 
 void sTalkManager::finalGame() {
+    // Approximate from the ELF
     mIsChangeClanManager = false;
     mTellRno = 0;
     mTalkType = 0;

@@ -1305,6 +1305,17 @@ inline s32 cQuestPersonalData::getCurrentDeliverBlockNo() const {
     return this->mCurrentDeliverBlockNo;
 }
 
+inline cQuestPersonalData::cQuestPersonalData() {
+    this->mpParent = nullptr;
+    this->mPersonalDataType = static_cast<cQuestTask::PERSONAL_DATA_TYPE>(0);
+    this->mLastDecideDeliverBlockNo = -1;
+    this->mCurrentDeliverBlockNo = -1;
+    this->mIsEndProcess0 = false;
+    this->mIsClear = false;
+    this->mIsCancel = false;
+    this->mIsOrder = false;
+}
+
 inline void* cQuestPersonalData::cQuestPurpose::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1422,6 +1433,10 @@ inline cQuestTask* cQuestTask::cQuestProcess::getQuestTask() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* cQuestPersonalData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cQuestPersonalData::DTI)->memAlloc(sz, align, ::cQuestPersonalData::DTI.::MtDTI::getID());
+}
 
 inline void cQuestPersonalData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cQuestPersonalData::DTI)->memFree(p_addr);

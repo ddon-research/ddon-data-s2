@@ -36,6 +36,7 @@ bool cSetInfoGeneralPoint::load(MtDataReader& r) {
 }
 
 void cSetInfoGeneralPoint::copy(cSetInfo* pScr) {
+    // Approximate from the ELF
     this->cSetInfoCoord::copy(pScr);
     const MtDTI& t0 = pScr->getDTI();
     MT_CTSTR v0_1 = cSetInfoGeneralPoint::DTI.mName;

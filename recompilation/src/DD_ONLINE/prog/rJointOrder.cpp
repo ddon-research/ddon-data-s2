@@ -41,9 +41,11 @@ const MtDTI& rJointOrder::getDTI() const {
 }
 
 rJointOrder::~rJointOrder() {
+    // Approximate from the ELF
 }
 
 bool rJointOrder::loadData(MtDataReader& r, cJointOrder* pData) {
+    // Approximate from the ELF
     u8* t0 = pData->mpJointTable;
     if (t0 != nullptr) {
         pData->mNum = 0;
@@ -182,5 +184,6 @@ template const cJointOrder* rTbl2<cJointOrder>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cJointOrder>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cJointOrder>::~rTbl2();
 

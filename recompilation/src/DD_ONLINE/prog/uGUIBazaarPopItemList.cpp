@@ -43,6 +43,7 @@ void* uGUIBazaarPopItemList::operator new(size_t sz, u32 align) {
 }
 
 uGUIBazaarPopItemList::~uGUIBazaarPopItemList() {
+    // Approximate from the ELF
     if (mpAnnounce != nullptr) {
         mpAnnounce->kill();
         mpAnnounce = nullptr;
@@ -210,6 +211,7 @@ u32 uGUIBazaarPopItemList::evCtrlSelectPage(cControl::Message* msg) {
 }
 
 void uGUIBazaarPopItemList::evSelectPage() {
+    // Approximate from the ELF
     u32 listNum = sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.mLength;
     unsigned int v0_0;
     if (mpPageCtrl == nullptr) {
@@ -275,6 +277,7 @@ __attribute__((weak)) void uGUIBazaarPopItemList::updateItemIcon() {
 }
 
 bool uGUIBazaarPopItemList::isAddBagNum(u32 itemNo, u32 num) {
+    // Approximate from the ELF
     if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_STRAGE_EXTEND)) {
         sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_EX_STORAGE);
         if (pBag != nullptr) {
@@ -352,8 +355,7 @@ inline uGUIBazaarPopItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 uGUIBazaarPopItemList::MyDTI uGUIBazaarPopItemList::DTI("uGUIBazaarPopItemList", &::uGUIBase::DTI, 4128ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIBazaarPopItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBazaarPopItemList::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIBazaarPopItemList;
 }
 
 const MtDTI& uGUIBazaarPopItemList::cItemData::getDTI() const {

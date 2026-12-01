@@ -14,6 +14,7 @@
 #endif
 
 void MtNetStorage2::addListener(MtNetStorage2::Listener* listener) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -33,6 +34,7 @@ void MtNetStorage2::addListener(MtNetStorage2::Listener* listener) {
 }
 
 void MtNetStorage2::removeListener(MtNetStorage2::Listener* listener) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

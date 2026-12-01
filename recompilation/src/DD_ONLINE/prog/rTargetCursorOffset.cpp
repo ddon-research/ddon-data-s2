@@ -20,6 +20,7 @@ inline cTargetCursorOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cTargetCursorOffset::MyDTI cTargetCursorOffset::DTI("cTargetCursorOffset", &::cUIResource::DTI, 32ul, 0u, 0u);
 
 MtObject* cTargetCursorOffset::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cTargetCursorOffset;
 }
 
@@ -54,11 +55,13 @@ template cTargetCursorOffset* rTbl2<cTargetCursorOffset>::getData(unsigned int);
 
 template bool rTbl2<cTargetCursorOffset>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cTargetCursorOffset>::loadCore(MtDataReader&);
 
 template const cTargetCursorOffset* rTbl2<cTargetCursorOffset>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cTargetCursorOffset>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cTargetCursorOffset>::~rTbl2();
 

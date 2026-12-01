@@ -9930,6 +9930,9 @@ inline void* cMenuSubMenu::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cMenuSubMenu::cMenuSubMenu() {
+}
+
 inline void* cMenuTraining::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -10900,6 +10903,10 @@ inline void* cMenuStartGameSession::operator new(size_t sz, u32 align) {
 
 inline void cMenuStartGameSession::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cMenuStartGameSession::DTI)->memFree(p_addr);
+}
+
+inline void* cMenuSubMenu::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMenuSubMenu::DTI)->memAlloc(sz, align, ::cMenuSubMenu::DTI.::MtDTI::getID());
 }
 
 inline void cMenuSubMenu::operator delete(void* p_addr) {

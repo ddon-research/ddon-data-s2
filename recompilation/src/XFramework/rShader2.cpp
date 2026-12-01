@@ -42,6 +42,7 @@ MtUI* rShader2::createUI(MtProperty& prop) {
 }
 
 void rShader2::freeVariable(nDraw::VARIABLE* pval) {
+    // Approximate from the ELF
     if (pval->annotation_num > 0u) {
         for (unsigned int i0_3 = 0;;) {
             freeVariable(&pval->annotations[i0_3]);

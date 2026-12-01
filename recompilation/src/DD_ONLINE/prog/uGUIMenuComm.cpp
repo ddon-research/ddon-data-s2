@@ -99,6 +99,7 @@ __attribute__((weak)) void uGUIMenuComm::updateWaitMyPhrase() {
 }
 
 void uGUIMenuComm::updateWaitTmpPhrase() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) == 1) {
         if (mpCtrlVLCtgr != nullptr) {
             sGUI* t0 = sGUI::getInstance();
@@ -142,6 +143,7 @@ void uGUIMenuComm::updateWaitTmpPhrase() {
 }
 
 void uGUIMenuComm::updateWaitEmotion() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) == 1) {
         if (mpCtrlVLCtgr != nullptr) {
             if (mScrollList.mpVCtrl != nullptr) {
@@ -301,6 +303,7 @@ u32 uGUIMenuComm::evCtrlVLEditCancel(cControl::Message* msg) {
 }
 
 u32 uGUIMenuComm::evCtrlVLEditDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) != 2) {
         if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) == 4) {
             if (mPullDownEmotCtgr.mState == uGUIBase::cReferenceUIPullDown::STATE_NONE) {
@@ -316,6 +319,7 @@ u32 uGUIMenuComm::evCtrlVLEditDecide(cControl::Message* msg) {
 }
 
 u32 uGUIMenuComm::evCtrlVLEditLClick(cControl::Message* msg) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) != 4) {
         if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) == 2) {
             setInputEvent(77u);
@@ -332,6 +336,7 @@ u32 uGUIMenuComm::evCtrlHLEditMove(cControl::Message* msg) {
 }
 
 void uGUIMenuComm::updateCtgrList() {
+    // Approximate from the ELF
     if (mpCtrlVLCtgr == nullptr) {
         return;
     }
@@ -411,7 +416,6 @@ __attribute__((weak)) void uGUIMenuComm::setScrollPos() {
 }
 
 __attribute__((weak)) MtObject* uGUIMenuComm::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMenuComm::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIMenuComm;
 }
 

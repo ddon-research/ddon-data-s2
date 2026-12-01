@@ -23,6 +23,7 @@ const MtDTI& cJob10ExecuteBoost::getDTI() const {
 }
 
 void cJob10ExecuteBoost::init() {
+    // Approximate from the ELF
     this->cHumanActBase::init();
     mIsStartDecSpirit = false;
     if (mpActMgr != nullptr) {

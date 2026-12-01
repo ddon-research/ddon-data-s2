@@ -80,6 +80,7 @@ __attribute__((weak)) void sGeneralPoint::updateGeneralPointStack() {
 }
 
 int sGeneralPoint::sortDataFunc(const void* a, const void* b) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(a) + 0)) != 0) {
         if ((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(b) + 0)) != 0) {
             return static_cast<int>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(a) + 0)) + 76)) - (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(b) + 0)) + 76)));
@@ -92,6 +93,7 @@ int sGeneralPoint::sortDataFunc(const void* a, const void* b) {
 }
 
 cGeneralPoint* sGeneralPoint::createPoint(const MtDTI& dti) {
+    // Approximate from the ELF
     int32_t t0 = sceAtomicAdd32Relaxed(&mPointRefStackIdx, 1);
     if (t0 <= 2047) {
         MtObject* t1 = dti.newInstance();
@@ -114,6 +116,7 @@ void sGeneralPoint::releasePoint(cGeneralPoint* pGeneral) {
 }
 
 void sGeneralPoint::addPtr(cGeneralPointPtr* pPtr) {
+    // Approximate from the ELF
     s32 ptr_idx = sceAtomicAdd32Relaxed(&mPointPtrStackIdx, 1);
     if (ptr_idx <= 6143) {
         mPointPtrArray.elems[(static_cast<unsigned int>(ptr_idx) <= 6143) ? static_cast<unsigned int>(ptr_idx) : 0u] = pPtr;
@@ -122,6 +125,7 @@ void sGeneralPoint::addPtr(cGeneralPointPtr* pPtr) {
 }
 
 void sGeneralPoint::erasePtr(cGeneralPointPtr* pPtr) {
+    // Approximate from the ELF
     if (static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pPtr) + 8)) > -1) {
         mPointPtrArray.elems[((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pPtr) + 8)) <= 6143u) ? (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pPtr) + 8)) : 0u] = nullptr;
         mPointPtrEraseReq = true;

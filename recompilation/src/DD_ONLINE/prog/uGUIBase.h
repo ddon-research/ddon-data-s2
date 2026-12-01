@@ -7082,6 +7082,10 @@ inline void uGUIBase::cInterpolationValue::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cInterpolationValue::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIBase::cUnitWatcher::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cUnitWatcher::DTI)->memAlloc(sz, align, ::uGUIBase::cUnitWatcher::DTI.::MtDTI::getID());
+}
+
 inline void uGUIBase::cUnitWatcher::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cUnitWatcher::DTI)->memFree(p_addr);
 }

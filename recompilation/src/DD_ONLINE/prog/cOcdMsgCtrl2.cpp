@@ -75,6 +75,7 @@ __attribute__((weak)) void cOcdMsgCtrl2::receiveOcdMsgData() {
 }
 
 void cOcdMsgCtrl2::callBackReceiveActiveLv(u32 OcdUID, u32 currentLv, u32 receiveLv, bool initFlag, bool isAction) {
+    // Approximate from the ELF
     if (currentLv != receiveLv) {
         u32 v0_3;
         if (currentLv >= receiveLv) {

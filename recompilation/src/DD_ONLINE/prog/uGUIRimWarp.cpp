@@ -52,6 +52,7 @@ void* uGUIRimWarp::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIRimWarp::~uGUIRimWarp() {
+    // Approximate from the ELF
     if (mpGMDRes != nullptr) {
         mpGMDRes->release();
         mpGMDRes = nullptr;
@@ -310,6 +311,7 @@ void uGUIRimWarp::moveEvent() {
 }
 
 void uGUIRimWarp::updateMove() {
+    // Approximate from the ELF
     if (!static_cast<sGUIExt*>(sGUI::getInstance())->isEnableRimWarp(true)) {
         if (mIsPaid) {
             mDialog.mClose.uGUIBase::cReferenceUICloseBtn::update();
@@ -645,6 +647,7 @@ u32 uGUIRimWarp::evCtrlAdjustTab(cControl::Message* msg) {
 }
 
 u32 uGUIRimWarp::evCtrlMouseClick(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (mFlowId <= 9u) {
             if (((664ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
@@ -671,8 +674,7 @@ u32 uGUIRimWarp::evCtrlMouseClick(cControl::Message* msg) {
 }
 
 __attribute__((weak)) MtObject* uGUIRimWarp::MyDTI::newInstance() const {
-    DDON_STUB("uGUIRimWarp::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIRimWarp;
 }
 
 const MtDTI& uGUIRimWarp::cHeaderItem::getDTI() const {

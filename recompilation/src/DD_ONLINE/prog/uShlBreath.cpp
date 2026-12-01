@@ -43,6 +43,7 @@ MtDTI& cShlParamBreath::getShlDTI() const {
 }
 
 cShlParamBreath::~cShlParamBreath() {
+    // Approximate from the ELF
 }
 
 void cShlParamBreath::createProperty(MtPropertyList& s) {

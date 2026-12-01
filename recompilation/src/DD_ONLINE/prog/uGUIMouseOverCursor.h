@@ -146,6 +146,25 @@ inline void* uGUIMouseOverCursor::cMOC::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIMouseOverCursor::cMOC::cMOC() {
+    this->mFadeStartCnt = 0.0f;
+    this->mAlphaU8 = 0;
+    this->mRect.r = 0;
+    this->mRect.b = 0;
+    this->mRect.l = 0;
+    this->mRect.t = 0;
+    this->mpObjTbl[8] = nullptr;
+    this->mpObjTbl[7] = nullptr;
+    this->mpObjTbl[6] = nullptr;
+    this->mpObjTbl[5] = nullptr;
+    this->mpObjTbl[4] = nullptr;
+    this->mpObjTbl[3] = nullptr;
+    this->mpObjTbl[2] = nullptr;
+    this->mpObjTbl[1] = nullptr;
+    this->mpObjTbl[0] = nullptr;
+    this->mpInst = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -156,6 +175,10 @@ inline MtAllocator* uGUIMouseOverCursor::getAllocator() {
 
 inline void uGUIMouseOverCursor::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMouseOverCursor::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIMouseOverCursor::cMOC::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMouseOverCursor::cMOC::DTI)->memAlloc(sz, align, ::uGUIMouseOverCursor::cMOC::DTI.::MtDTI::getID());
 }
 
 inline void uGUIMouseOverCursor::cMOC::operator delete(void* p_addr) {

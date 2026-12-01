@@ -27,6 +27,7 @@ __attribute__((weak)) void cGUIControlMgr::moveInput() {
 }
 
 u32 cGUIControlMgr::addChildControl(u32 ParentMgrId, s32 MovePos, s32 TopOfs, cGUIControlMgr::CONTROL_KIND Kind, u32 MgrId, u32 ItemNum, u32 InitPos) {
+    // Approximate from the ELF
     if (ParentMgrId <= 15u) {
         if (mControl[ParentMgrId].mpScrollList != nullptr) {
             if (mControl[ParentMgrId].mpScrollList->getCtrl() != nullptr) {
@@ -151,6 +152,7 @@ u32 cGUIControlMgr::addChildControl(u32 ParentMgrId, s32 MovePos, s32 TopOfs, cG
 }
 
 u32 cGUIControlMgr::addChildControl(u32 ParentMgrId, s32 MovePos, s32 TopOfs, uGUIBase::cScrollList* pScrollList, u32 MgrId) {
+    // Approximate from the ELF
     if (ParentMgrId <= 15u) {
         if (mControl[ParentMgrId].mpScrollList != nullptr) {
             if (mControl[ParentMgrId].mpScrollList->getCtrl() != nullptr) {
@@ -327,6 +329,7 @@ __attribute__((weak)) void cGUIControlMgr::setEventHListCommon(u32 MgrId) {
 }
 
 void cGUIControlMgr::setCategoryFocus(u32 CategoryId, bool IsActive) {
+    // Approximate from the ELF
     for (u32 idx = 0;;) {
         if (mControl[idx].mCategoryId == CategoryId) {
             mControl[idx].mIsActive = IsActive;
@@ -359,6 +362,7 @@ void cGUIControlMgr::offAllFocus() {
 }
 
 void cGUIControlMgr::setFocus(u32 MgrId, bool IsActive) {
+    // Approximate from the ELF
     if (MgrId <= 15u) {
         mControl[MgrId].mIsActive = IsActive;
     }

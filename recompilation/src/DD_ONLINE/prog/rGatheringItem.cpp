@@ -62,11 +62,13 @@ template cGatheringItem* rTbl2<cGatheringItem>::getData(unsigned int);
 
 template bool rTbl2<cGatheringItem>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cGatheringItem>::loadCore(MtDataReader&);
 
 template const cGatheringItem* rTbl2<cGatheringItem>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cGatheringItem>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cGatheringItem>::~rTbl2();
 

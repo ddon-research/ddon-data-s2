@@ -32,6 +32,7 @@ void* uGUIDialogTextBox::operator new(size_t sz, u32 align) {
 }
 
 uGUIDialogTextBox::~uGUIDialogTextBox() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -77,6 +78,7 @@ void uGUIDialogTextBox::moveInput() {
 }
 
 void uGUIDialogTextBox::moveEvent() {
+    // Approximate from the ELF
     if (getInputEvent() == 68) {
         evDecide();
         return;

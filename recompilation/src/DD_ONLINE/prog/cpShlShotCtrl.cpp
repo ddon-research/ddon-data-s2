@@ -131,6 +131,7 @@ __attribute__((weak)) void cpShlShotCtrl::setShotReqInfo(rShotReqInfo* pParam) {
 }
 
 void cpShlShotCtrl::registShellRequestMsg(const nHuman::stShellRequestMsg& srcMsg) {
+    // Approximate from the ELF
     bool* v0_0 = &mShlReqArray.elems[0].mIsSeted;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 20, i0_1 = i0_1 + 1u) {
         if (!(*v0_0)) {
@@ -172,6 +173,7 @@ __attribute__((weak)) void cpShlShotCtrl::cShlShotReqInfo::createProperty(MtProp
 }
 
 void cpShlShotCtrl::cShlShotReqInfo::copyParam(const cpShlShotCtrl::cShlShotReqInfo& info) {
+    // Approximate from the ELF
     mPos.x = info.mPos.x;
     mPos.y = info.mPos.y;
     mPos.z = info.mPos.z;
@@ -247,6 +249,7 @@ inline cpShlShotCtrl::cShlShotReqInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 cpShlShotCtrl::cShlShotReqInfo::MyDTI cpShlShotCtrl::cShlShotReqInfo::DTI("cpShlShotCtrl::cShlShotReqInfo", &::MtObject::DTI, 208ul, 0u, 0u);
 
 MtObject* cpShlShotCtrl::cShlShotReqInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpShlShotCtrl::cShlShotReqInfo;
 }
 

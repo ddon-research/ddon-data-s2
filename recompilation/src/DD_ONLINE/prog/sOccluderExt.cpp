@@ -15,6 +15,7 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "../../XFramework/nZone.h"
+#include "../../XFramework/rOccluder.h"
 #include "rOccluderExt.h"
 
 #include "../../XFramework/rOccluder.h"
@@ -55,6 +56,7 @@ MtUI* sOccluderEx::createUI(MtProperty& prop) {
 }
 
 void sOccluderEx::move() {
+    // Approximate from the ELF
     updateCameraArea();
     rOccluderEx* t0 = mprOCC;
     if (t0 == nullptr) {

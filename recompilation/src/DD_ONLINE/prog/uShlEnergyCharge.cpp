@@ -39,6 +39,7 @@ void cShlParamEnergyCharge::createProperty(MtPropertyList& s) {
 }
 
 cShlParamEnergyCharge::~cShlParamEnergyCharge() {
+    // Approximate from the ELF
 }
 
 void cShlParamEnergyCharge::copy(const cShlParamBase* pParamBase) {

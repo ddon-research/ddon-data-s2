@@ -19,6 +19,7 @@ const MtDTI& rOmKey::getDTI() const {
 }
 
 __attribute__((noinline)) rOmKey::~rOmKey() {
+    // Approximate from the ELF
     if (mOmKey.mAutoDelete) {
         u32 v3_0;
         if (mOmKey.mLength != 0) {
@@ -132,6 +133,7 @@ inline rOmKey::cOmKey::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 rOmKey::cOmKey::MyDTI rOmKey::cOmKey::DTI("rOmKey::cOmKey", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* rOmKey::cOmKey::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rOmKey::cOmKey;
 }
 

@@ -71,6 +71,7 @@ cpJob08::cpJob08() {
 }
 
 __attribute__((noinline)) cpJob08::~cpJob08() {
+    // Approximate from the ELF
     if (mpCstmSkillShlSeList.elems[0] != nullptr) {
         mpCstmSkillShlSeList.elems[0]->cResource::release();
         mpCstmSkillShlSeList.elems[0] = nullptr;
@@ -194,6 +195,7 @@ void cpJob08::makeHealedAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void cpJob08::callbackAttack(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     uDDOModel* t0 = pHitInfo->mpAtkModel;
     if (t0 == nullptr) {
         return;

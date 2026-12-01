@@ -42,6 +42,7 @@ const MtDTI& uGUIServerSelectBase::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIServerSelectBase::~uGUIServerSelectBase() {
+    // Approximate from the ELF
     if (mpSE != nullptr) {
         mpSE->release();
         mpSE = nullptr;
@@ -102,6 +103,7 @@ __attribute__((weak)) void uGUIServerSelectBase::setSleep(bool b) {
 }
 
 void uGUIServerSelectBase::playLobbySE() {
+    // Approximate from the ELF
     static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSE, 103u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
 }
 
@@ -124,6 +126,7 @@ __attribute__((weak)) void uGUIServerSelectBase::updateInit() {
 }
 
 void uGUIServerSelectBase::updateWait() {
+    // Approximate from the ELF
     if (mpCtrl == nullptr) {
         return;
     }
@@ -193,6 +196,7 @@ void uGUIServerSelectBase::updateScrollListHide(uGUIBase::cScrollListItemBase* p
 }
 
 void uGUIServerSelectBase::moveInput() {
+    // Approximate from the ELF
     RESULT_SERVER t0 = mServerResult;
     if (t0 == RESULT_SERVER_WAIT) {
         unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2048);
@@ -310,6 +314,7 @@ void uGUIServerSelectBase::moveInput() {
 }
 
 void uGUIServerSelectBase::moveEvent() {
+    // Approximate from the ELF
     mList.moveEvent();
     if (static_cast<int>(getInputEvent()) <= 65) {
         if (static_cast<int>(getInputEvent()) <= 51) {
@@ -380,8 +385,7 @@ inline uGUIServerSelectBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 uGUIServerSelectBase::MyDTI uGUIServerSelectBase::DTI("uGUIServerSelectBase", &::uGUIsMenuBase::DTI, 5552ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIServerSelectBase::MyDTI::newInstance() const {
-    DDON_STUB("uGUIServerSelectBase::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIServerSelectBase;
 }
 
 const MtDTI& uGUIServerSelectBase::cScrollDistList::getDTI() const {
@@ -418,6 +422,7 @@ inline uGUIServerSelectBase::cName::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 uGUIServerSelectBase::cName::MyDTI uGUIServerSelectBase::cName::DTI("uGUIServerSelectBase::cName", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* uGUIServerSelectBase::cName::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIServerSelectBase::cName;
 }
 
@@ -426,6 +431,7 @@ const MtDTI& uGUIServerSelectBase::cScrollInfoList::getDTI() const {
 }
 
 uGUIServerSelectBase::cScrollInfoList::~cScrollInfoList() {
+    // Approximate from the ELF
 }
 
 inline uGUIServerSelectBase::cScrollInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

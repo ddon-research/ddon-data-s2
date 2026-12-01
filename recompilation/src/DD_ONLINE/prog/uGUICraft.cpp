@@ -264,6 +264,7 @@ __attribute__((weak)) void uGUICraft::setup() {
 }
 
 void uGUICraft::kill() {
+    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->clearRequestPawnContext();
     if (mpGUIPopCmd != nullptr) {
         mpGUIPopCmd->kill();
@@ -309,6 +310,7 @@ void uGUICraft::kill() {
 }
 
 void uGUICraft::updatePtr() {
+    // Approximate from the ELF
     if (mpGUIPopCmd != nullptr) {
         if (!mpGUIPopCmd->isEnable()) {
             mpGUIPopCmd = nullptr;
@@ -367,6 +369,7 @@ __attribute__((weak)) void uGUICraft::setFlowId(u32 flow_id) {
 }
 
 void uGUICraft::setEnableOrder(bool isEnable) {
+    // Approximate from the ELF
     if (mRecipeType == 0) {
         if (mpCraftDetail != nullptr) {
             if (mpCraftDetail->isEnoughGold()) {
@@ -420,6 +423,7 @@ void uGUICraft::setEnableOrder(bool isEnable) {
 }
 
 void uGUICraft::adjustScale() {
+    // Approximate from the ELF
     float t0 = 1.0f;
     const f32 fScaleRate = getScaleForDefaultResolution(t0);
     cGUIInstNull* t1 = mpInstNullBase;
@@ -559,6 +563,7 @@ __attribute__((weak)) void uGUICraft::setupMakeItemListControl() {
 }
 
 void uGUICraft::setupMakeAddItem() {
+    // Approximate from the ELF
     cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
     setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 135u), 0u, false);
     cGUIObjMessage* t1 = mMain.mpObjMsgHeader00;
@@ -616,6 +621,7 @@ __attribute__((weak)) void uGUICraft::setupCharaSelect() {
 }
 
 void uGUICraft::updateCharaSelect() {
+    // Approximate from the ELF
     if (mpSystemMsg != nullptr) {
         if (mpSystemMsg->mResult == RESULT_EXIT) {
             const s32 select = mpSystemMsg->getChoicePos(-1);
@@ -734,6 +740,7 @@ __attribute__((weak)) void uGUICraft::setupUpGradeResultWait() {
 }
 
 void uGUICraft::setupUpGradeResult() {
+    // Approximate from the ELF
     mResult.mButton[0].setEnable(true);
     (&mResult.mButton[0])->setFocus(true);
     if (mpDetail != nullptr) {
@@ -819,6 +826,7 @@ __attribute__((weak)) void uGUICraft::setupCrestResultWait() {
 }
 
 void uGUICraft::setupCrestResult() {
+    // Approximate from the ELF
     mResult.mButton[0].setEnable(true);
     (&mResult.mButton[0])->setFocus(true);
     if (mpDetail != nullptr) {
@@ -851,6 +859,7 @@ __attribute__((weak)) void uGUICraft::setupColorOrder() {
 }
 
 void uGUICraft::setupColorItem() {
+    // Approximate from the ELF
     cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
     setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 137u), 0u, false);
     setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader00), "", 0u, false);
@@ -877,6 +886,7 @@ void uGUICraft::setupColorItem() {
 }
 
 __attribute__((weak)) void uGUICraft::setupColorItemCategory() {
+    // Approximate from the ELF
     initListCategory();
     if (mpCategoryCtrl != nullptr) {
         mpCategoryCtrl->resetItemNum(7, static_cast<const u32*>(nullptr), 0);
@@ -1008,6 +1018,7 @@ __attribute__((weak)) void uGUICraft::setupMakeResultWait() {
 }
 
 void uGUICraft::setupMakeResult() {
+    // Approximate from the ELF
     if (mIsFurniture) {
         if (mpButtonCtrl != nullptr) {
             mpButtonCtrl->resetItemNum(1, static_cast<const u32*>(nullptr), 0);
@@ -1296,6 +1307,7 @@ __attribute__((weak)) void uGUICraft::setupLvUp() {
 }
 
 void uGUICraft::setupExam() {
+    // Approximate from the ELF
     setSequenceId(mExam.mpInstAnim, 2u, true);
     setupExamSub(sCraftManager::getInstance()->mCraftRankUp.getPawnId(), false);
     mExam.mButton.setMessage(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 141u));
@@ -1350,6 +1362,7 @@ __attribute__((weak)) void uGUICraft::setupExamSub(u32 pawn_id, bool isCleared) 
 }
 
 void uGUICraft::setupExamClear() {
+    // Approximate from the ELF
     setInstanceVisible(static_cast<cGUIInstance*>(mExam.mpInstNull), true);
     setInstanceVisible(static_cast<cGUIInstance*>(mPoint.mpInstNull), false);
     setInstanceVisible(static_cast<cGUIInstance*>(mPawnList.mpInstNull), false);
@@ -1447,6 +1460,7 @@ __attribute__((weak)) void uGUICraft::clearPawnSelectList() {
 }
 
 void uGUICraft::clearStatus() {
+    // Approximate from the ELF
     setObjectMessage(static_cast<cGUIObject*>(mStatus.mpObjMsgTitle), "", 0u, false);
     setObjectMessage(static_cast<cGUIObject*>(mStatus.mpObjMsgName), "", 0u, false);
     if (mStatus.mCraftLvIcon.mpInstance != nullptr) {
@@ -1504,9 +1518,51 @@ __attribute__((weak)) void uGUICraft::callEffect(u32 element_no) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::setMakeOrderPointerPos() {
-    DDON_STUB("uGUICraft::setMakeOrderPointerPos")
-    /* stub */
+void uGUICraft::setMakeOrderPointerPos() {
+    // Approximate from the ELF
+    mPointerPos.x = MtVector2::Zero.x;
+    mPointerPos.y = MtVector2::Zero.y;
+    if (mpListCtrl != nullptr) {
+        if (mpListCtrl->getFocus()) {
+            if (mpListCtrl->mCurrentPos == static_cast<int>(mOrder.mCreateNumIndex)) {
+                MtVector2 frame40(getObjectScreenPos(static_cast<cGUIObject*>(mOrder.mCreateNum.mpObjNullPointer), MtVector3::Zero));
+                mPointerPos.x = frame40.x;
+                mPointerPos.y = frame40.y;
+                (&mOrder.mButton[0])->update();
+                (&mOrder.mButton[1])->update();
+            } else {
+                if (mpListCtrl->mCurrentPos == static_cast<int>(mOrder.mAnalyzeIndex)) {
+                    MtVector2 frame48(getObjectScreenPos(static_cast<cGUIObject*>(mOrder.mAnalyze.mpObjNullPointer), MtVector3::Zero));
+                    mPointerPos.x = frame48.x;
+                    mPointerPos.y = frame48.y;
+                    (&mOrder.mButton[0])->update();
+                    (&mOrder.mButton[1])->update();
+                } else {
+                    if (mpListCtrl->mCurrentPos != static_cast<int>(mOrder.mButtonIndex)) {
+                        if (mOrder.mListIndex[static_cast<unsigned int>(mpListCtrl->mCurrentPos)] < mOrder.mListNum) {
+                            MtVector2 frame56(getObjectScreenPos(static_cast<cGUIObject*>(mOrder.mList[mOrder.mListIndex[static_cast<unsigned int>(mpListCtrl->mCurrentPos)]].mpObjNullPointerPos), MtVector3::Zero));
+                            mPointerPos.x = frame56.x;
+                            mPointerPos.y = frame56.y;
+                            (&mOrder.mButton[0])->update();
+                            (&mOrder.mButton[1])->update();
+                        } else {
+                            (&mOrder.mButton[0])->update();
+                            (&mOrder.mButton[1])->update();
+                        }
+                    } else {
+                        (&mOrder.mButton[0])->update();
+                        (&mOrder.mButton[1])->update();
+                    }
+                }
+            }
+        } else {
+            (&mOrder.mButton[0])->update();
+            (&mOrder.mButton[1])->update();
+        }
+    } else {
+        (&mOrder.mButton[0])->update();
+        (&mOrder.mButton[1])->update();
+    }
 }
 
 __attribute__((weak)) void uGUICraft::setupItemDetail(bool bDraw, bool bCraft, cItemParam* pParam, rItemList::rItemParam* pItemParam) {
@@ -1540,6 +1596,7 @@ __attribute__((weak)) cItemParam* uGUICraft::getItemParam(u32 recipe_type, u32 c
 }
 
 void uGUICraft::eventDecide() {
+    // Approximate from the ELF
     mSMENUdecide = true;
     if (static_cast<int>(mFlowNow) <= 11) {
         if (mFlowNow != 0) {
@@ -1800,6 +1857,7 @@ __attribute__((weak)) u32 uGUICraft::evCtrlDecide(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlCancel(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         msg->changeSE = 0;
         if (mFlowNow <= 46u) {
@@ -1832,6 +1890,7 @@ u32 uGUICraft::evCtrlCancel(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlClose(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         msg->changeSE = 0;
         if (mFlowNow <= 46u) {
@@ -1864,6 +1923,7 @@ u32 uGUICraft::evCtrlClose(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlCheck(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         msg->changeSE = 0;
         u32 t0 = mFlowNow;
@@ -1984,6 +2044,7 @@ u32 uGUICraft::evCtrlCheck(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlStart(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mFlowNow != 2) {
         if (mFlowNow == 13) {
             if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_CRAFT_BAGGAGE_EXTEND)) {
@@ -2044,6 +2105,7 @@ u32 uGUICraft::evCtrlStart(cControl::Message* msg) {
 }
 
 u32 uGUICraft::evCtrlAdjustCursor(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->pSender != nullptr) {
             if (mFlowNow <= 33u) {
@@ -2169,8 +2231,7 @@ inline uGUICraft::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 uGUICraft::MyDTI uGUICraft::DTI("uGUICraft", &::uGUIBase::DTI, 0x10220ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICraft::MyDTI::newInstance() const {
-    DDON_STUB("uGUICraft::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICraft;
 }
 
 uGUICraft::stOrder::stOrder() {
@@ -2240,6 +2301,7 @@ const MtDTI& uGUICraft::cAddListInfo::getDTI() const {
 }
 
 uGUICraft::cAddListInfo::~cAddListInfo() {
+    // Approximate from the ELF
 }
 
 inline uGUICraft::cAddListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

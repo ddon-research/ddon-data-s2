@@ -32,6 +32,7 @@ const MtDTI& rEquipPreset::getDTI() const {
 }
 
 rEquipPreset::~rEquipPreset() {
+    // Approximate from the ELF
 }
 
 bool rEquipPreset::loadData(MtDataReader& r, cEquipPreset* pData) {
@@ -94,5 +95,6 @@ template const cEquipPreset* rTbl2<cEquipPreset>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEquipPreset>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEquipPreset>::~rTbl2();
 

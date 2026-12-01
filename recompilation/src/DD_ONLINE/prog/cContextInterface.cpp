@@ -56,6 +56,7 @@ MtUI* cContextInterface::createUI(MtProperty& prop) {
 }
 
 cContextInstHm* cContextInterface::getContextInstHm() {
+    // Approximate from the ELF
     cContextInstance* v2_0;
     if (mpContextInstance == nullptr) {
         v2_0 = nullptr;
@@ -193,6 +194,7 @@ void cContextInterface::setQuestId(cContextInstance* pInst, cContextCharacter* p
 }
 
 bool cContextInterface::getIsReqAction(const cContextInstance* pInst, const cContextCharacter* pChara, u32 idx) {
+    // Approximate from the ELF
     if (pChara != nullptr) {
         return ((static_cast<unsigned long>(pChara->mIsReqAction) >> static_cast<unsigned long>(idx & 31u)) & 1ul) != 0;
     } else {
@@ -206,6 +208,7 @@ __attribute__((weak)) void cContextInterface::clrIsReqAction(cContextInstance* p
 }
 
 u32 cContextInterface::getActNo(const cContextInstance* pInst, const cContextCharacter* pChara, u32 idx) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         return static_cast<const cContextInstChar*>(pInst)->getActNo(idx);
     }
@@ -218,6 +221,7 @@ __attribute__((weak)) void cContextInterface::setActNo(cContextInstance* pInst, 
 }
 
 u8 cContextInterface::getActReqPrio(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         return static_cast<const cContextInstChar*>(pInst)->getActReqPrio();
     }
@@ -225,6 +229,7 @@ u8 cContextInterface::getActReqPrio(const cContextInstance* pInst, const cContex
 }
 
 void cContextInterface::setActReqPrio(cContextInstance* pInst, cContextCharacter* pChara, u8 prio) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -244,6 +249,7 @@ void cContextInterface::setActReqPrio(cContextInstance* pInst, cContextCharacter
 }
 
 u32 cContextInterface::getActFreeWork(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -269,6 +275,7 @@ u32 cContextInterface::getActFreeWork(const cContextInstance* pInst, const cCont
 }
 
 void cContextInterface::setActFreeWork(cContextInstance* pInst, cContextCharacter* pChara, u32 work) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -303,6 +310,7 @@ void cContextInterface::setAttackParamUIDForDmVec(cContextInstance* pInst, cCont
 }
 
 f32 cContextInterface::getMoveSpeed(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -330,6 +338,7 @@ f32 cContextInterface::getMoveSpeed(const cContextInstance* pInst, const cContex
 }
 
 void cContextInterface::setMoveSpeed(cContextInstance* pInst, cContextCharacter* pChara, f32 speed) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -349,6 +358,7 @@ void cContextInterface::setMoveSpeed(cContextInstance* pInst, cContextCharacter*
 }
 
 f32 cContextInterface::getMoveAngle(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -375,6 +385,7 @@ f32 cContextInterface::getMoveAngle(const cContextInstance* pInst, const cContex
 }
 
 void cContextInterface::setMoveAngle(cContextInstance* pInst, cContextCharacter* pChara, f32 angle) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -399,6 +410,7 @@ __attribute__((weak)) MtVector3 cContextInterface::getCliffPos(const cContextIns
 }
 
 void cContextInterface::setCliffPos(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -418,6 +430,7 @@ void cContextInterface::setCliffPos(cContextInstance* pInst, cContextCharacter* 
 }
 
 const nNetMsgData::stNetPos& cContextInterface::getCliffRealPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -437,6 +450,7 @@ const nNetMsgData::stNetPos& cContextInterface::getCliffRealPos(const cContextIn
 }
 
 const MtVector3& cContextInterface::getCliffNormal(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -456,6 +470,7 @@ const MtVector3& cContextInterface::getCliffNormal(const cContextInstance* pInst
 }
 
 void cContextInterface::setCliffNormal(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& vec) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -484,6 +499,7 @@ __attribute__((weak)) MtVector3 cContextInterface::getCliffStartPos(const cConte
 }
 
 void cContextInterface::setCliffStartPos(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -503,6 +519,7 @@ void cContextInterface::setCliffStartPos(cContextInstance* pInst, cContextCharac
 }
 
 const nNetMsgData::stNetPos& cContextInterface::getCliffStartRealPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -527,6 +544,7 @@ __attribute__((weak)) MtVector3 cContextInterface::getCliffStartOldPos(const cCo
 }
 
 void cContextInterface::setCliffStartOldPos(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -546,6 +564,7 @@ void cContextInterface::setCliffStartOldPos(cContextInstance* pInst, cContextCha
 }
 
 const nNetMsgData::stNetPos& cContextInterface::getCliffStartOldRealPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -570,6 +589,7 @@ __attribute__((weak)) MtVector3 cContextInterface::getWallClimbPos(const cContex
 }
 
 void cContextInterface::setWallClimbPos(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -589,6 +609,7 @@ void cContextInterface::setWallClimbPos(cContextInstance* pInst, cContextCharact
 }
 
 const nNetMsgData::stNetPos& cContextInterface::getWallClimbRealPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -608,6 +629,7 @@ const nNetMsgData::stNetPos& cContextInterface::getWallClimbRealPos(const cConte
 }
 
 const MtVector3& cContextInterface::getWallClimbNormal(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -627,6 +649,7 @@ const MtVector3& cContextInterface::getWallClimbNormal(const cContextInstance* p
 }
 
 void cContextInterface::setWallClimbNormal(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -655,6 +678,7 @@ __attribute__((weak)) MtVector3 cContextInterface::getWallClimbLandPos(const cCo
 }
 
 void cContextInterface::setWallClimbLandPos(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -674,6 +698,7 @@ void cContextInterface::setWallClimbLandPos(cContextInstance* pInst, cContextCha
 }
 
 const nNetMsgData::stNetPos& cContextInterface::getWallClimbLandRealPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -693,6 +718,7 @@ const nNetMsgData::stNetPos& cContextInterface::getWallClimbLandRealPos(const cC
 }
 
 u32 cContextInterface::getTargetUid(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -717,6 +743,7 @@ u32 cContextInterface::getTargetUid(const cContextInstance* pInst, const cContex
 }
 
 void cContextInterface::setTargetUid(cContextInstance* pInst, cContextCharacter* pChara, const u32 uid) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -741,6 +768,7 @@ __attribute__((weak)) MtVector3 cContextInterface::getTargetPos(const cContextIn
 }
 
 void cContextInterface::setTargetPos(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -760,6 +788,7 @@ void cContextInterface::setTargetPos(cContextInstance* pInst, cContextCharacter*
 }
 
 const nNetMsgData::stNetPos& cContextInterface::getTargetRealPos(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -784,6 +813,7 @@ __attribute__((weak)) void cContextInterface::setActExParam(cContextInstance* pI
 }
 
 u32 cContextInterface::getClimbEnemyUId(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -808,6 +838,7 @@ u32 cContextInterface::getClimbEnemyUId(const cContextInstance* pInst, const cCo
 }
 
 void cContextInterface::setClimbEnemyUId(cContextInstance* pInst, cContextCharacter* pChara, u32 no) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -827,6 +858,7 @@ void cContextInterface::setClimbEnemyUId(cContextInstance* pInst, cContextCharac
 }
 
 s32 cContextInterface::getClimbEnemyJointNo(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     s32 v2_7;
     if (pInst == nullptr) {
         v2_7 = -1;
@@ -852,6 +884,7 @@ s32 cContextInterface::getClimbEnemyJointNo(const cContextInstance* pInst, const
 }
 
 void cContextInterface::setClimbEnemyJointNo(cContextInstance* pInst, cContextCharacter* pChara, s32 no) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -871,6 +904,7 @@ void cContextInterface::setClimbEnemyJointNo(cContextInstance* pInst, cContextCh
 }
 
 const MtVector3& cContextInterface::getClimbEnemyJointOffset(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -890,6 +924,7 @@ const MtVector3& cContextInterface::getClimbEnemyJointOffset(const cContextInsta
 }
 
 void cContextInterface::setClimbEnemyJointOffset(cContextInstance* pInst, cContextCharacter* pChara, const MtVector3& offset) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -913,6 +948,7 @@ void cContextInterface::setClimbEnemyJointOffset(cContextInstance* pInst, cConte
 }
 
 u16 cContextInterface::getClimbNodeIndex(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u16 v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -937,6 +973,7 @@ u16 cContextInterface::getClimbNodeIndex(const cContextInstance* pInst, const cC
 }
 
 void cContextInterface::setClimbNodeIndex(cContextInstance* pInst, cContextCharacter* pChara, u16 NodeIndex) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -956,6 +993,7 @@ void cContextInterface::setClimbNodeIndex(cContextInstance* pInst, cContextChara
 }
 
 u16 cContextInterface::getClimbGeomIndex(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u16 v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -981,6 +1019,7 @@ u16 cContextInterface::getClimbGeomIndex(const cContextInstance* pInst, const cC
 }
 
 void cContextInterface::setClimbGeomIndex(cContextInstance* pInst, cContextCharacter* pChara, u16 GeomIndex) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1005,6 +1044,7 @@ __attribute__((weak)) bool cContextInterface::isDead(const cContextInstance* pIn
 }
 
 void cContextInterface::setIsDead(cContextInstance* pInst, cContextCharacter* pChara, bool isDead, u32 i) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1024,6 +1064,7 @@ void cContextInterface::setIsDead(cContextInstance* pInst, cContextCharacter* pC
 }
 
 bool cContextInterface::isInjured(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
         return pInstChar->isInjured();
@@ -1032,6 +1073,7 @@ bool cContextInterface::isInjured(const cContextInstance* pInst, const cContextC
 }
 
 void cContextInterface::setIsInjured(cContextInstance* pInst, cContextCharacter* pChara, const bool flg) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1052,6 +1094,7 @@ void cContextInterface::setIsInjured(cContextInstance* pInst, cContextCharacter*
 }
 
 void cContextInterface::setIsLost(cContextInstance* pInst, cContextCharacter* pChara, const bool flg) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1072,6 +1115,7 @@ void cContextInterface::setIsLost(cContextInstance* pInst, cContextCharacter* pC
 }
 
 bool cContextInterface::isRescue(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
         return pInstChar->isRescue();
@@ -1080,6 +1124,7 @@ bool cContextInterface::isRescue(const cContextInstance* pInst, const cContextCh
 }
 
 void cContextInterface::setIsRescue(cContextInstance* pInst, cContextCharacter* pChara, const bool flg) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1115,6 +1160,7 @@ __attribute__((weak)) HP_DATATYPE cContextInterface::getHpMax(const cContextInst
 }
 
 void cContextInterface::setHpMax(cContextInstance* pInst, cContextCharacter* pChara, HP_DATATYPE hp, u32 i) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1134,6 +1180,7 @@ void cContextInterface::setHpMax(cContextInstance* pInst, cContextCharacter* pCh
 }
 
 bool cContextInterface::getIsDeadCheatCheck(const cContextInstance* pInst, const cContextCharacter* pChara, u32 i) {
+    // Approximate from the ELF
     bool v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -1158,6 +1205,7 @@ bool cContextInterface::getIsDeadCheatCheck(const cContextInstance* pInst, const
 }
 
 HP_DATATYPE cContextInterface::getHpCheatCheck(const cContextInstance* pInst, const cContextCharacter* pChara, u32 i) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1182,6 +1230,7 @@ __attribute__((weak)) HP_DATATYPE cContextInterface::getHpMaxCheatCheck(const cC
 }
 
 bool cContextInterface::isHpMax_calc(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
         return pInstChar->isHpMax_calc();
@@ -1190,6 +1239,7 @@ bool cContextInterface::isHpMax_calc(const cContextInstance* pInst, const cConte
 }
 
 void cContextInterface::setHpMax_calc(cContextInstance* pInst, cContextCharacter* pChara, bool flag) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1210,6 +1260,7 @@ void cContextInterface::setHpMax_calc(cContextInstance* pInst, cContextCharacter
 }
 
 HP_DATATYPE cContextInterface::getHpWhite(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     HP_DATATYPE v2_0;
     if (pInst == nullptr) {
         v2_0 = 0;
@@ -1236,6 +1287,7 @@ HP_DATATYPE cContextInterface::getHpWhite(const cContextInstance* pInst, const c
 }
 
 void cContextInterface::setHpWhite(cContextInstance* pInst, cContextCharacter* pChara, HP_DATATYPE hp) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1255,6 +1307,7 @@ void cContextInterface::setHpWhite(cContextInstance* pInst, cContextCharacter* p
 }
 
 void cContextInterface::setStamina(cContextInstance* pInst, cContextCharacter* pChara, f32 stamina) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -1284,6 +1337,7 @@ void cContextInterface::setStamina(cContextInstance* pInst, cContextCharacter* p
 }
 
 u16 cContextInterface::getUseRegionBit(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u16 v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -1309,6 +1363,7 @@ u16 cContextInterface::getUseRegionBit(const cContextInstance* pInst, const cCon
 }
 
 void cContextInterface::setUseRegionBit(cContextInstance* pInst, cContextCharacter* pChara, u16 useRegionBit) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1333,6 +1388,7 @@ __attribute__((weak)) s32 cContextInterface::getLv(const cContextInstance* pInst
 }
 
 void cContextInterface::setLv(cContextInstance* pInst, cContextCharacter* pChara, s32 lv) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1352,6 +1408,7 @@ void cContextInterface::setLv(cContextInstance* pInst, cContextCharacter* pChara
 }
 
 f32 cContextInterface::getShakeEndurance(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -1379,6 +1436,7 @@ f32 cContextInterface::getShakeEndurance(const cContextInstance* pInst, const cC
 }
 
 void cContextInterface::setShakeEndurance(cContextInstance* pInst, cContextCharacter* pChara, f32 endurance) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1398,6 +1456,7 @@ void cContextInterface::setShakeEndurance(cContextInstance* pInst, cContextChara
 }
 
 f32 cContextInterface::getRageShrinkEndurance(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -1424,6 +1483,7 @@ f32 cContextInterface::getRageShrinkEndurance(const cContextInstance* pInst, con
 }
 
 void cContextInterface::setRageShrinkEndurance(cContextInstance* pInst, cContextCharacter* pChara, f32 endurance) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1443,6 +1503,7 @@ void cContextInterface::setRageShrinkEndurance(cContextInstance* pInst, cContext
 }
 
 u32 cContextInterface::getOcdActiveMsgNum(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -1472,6 +1533,7 @@ __attribute__((weak)) const nObjCondition::stOcdActiveMsg& cContextInterface::ge
 }
 
 void cContextInterface::makeOcdMsgArray(cContextInstance* pInst, cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1501,6 +1563,7 @@ __attribute__((weak)) const nObjCondition::stOcdActiveData& cContextInterface::g
 }
 
 void cContextInterface::setOcdActiveData(cContextInstance* pInst, cContextCharacter* pChara, u32 OcdUID, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1520,6 +1583,7 @@ void cContextInterface::setOcdActiveData(cContextInstance* pInst, cContextCharac
 }
 
 void cContextInterface::setOcdActiveData(cContextInstance* pInst, cContextCharacter* pChara, u32 bank, u32 index, const nObjCondition::stOcdActiveData& data, bool isTimerReset) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1539,6 +1603,7 @@ void cContextInterface::setOcdActiveData(cContextInstance* pInst, cContextCharac
 }
 
 void cContextInterface::setOcdActiveTimer(cContextInstance* pInst, cContextCharacter* pChara, u32 OcdUID, f32 timer) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1558,6 +1623,7 @@ void cContextInterface::setOcdActiveTimer(cContextInstance* pInst, cContextChara
 }
 
 void cContextInterface::setOcdActiveTimer(cContextInstance* pInst, cContextCharacter* pChara, u32 bank, u32 index, f32 timer) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1577,6 +1643,7 @@ void cContextInterface::setOcdActiveTimer(cContextInstance* pInst, cContextChara
 }
 
 f32 cContextInterface::getOcdActiveTimer(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1596,6 +1663,7 @@ f32 cContextInterface::getOcdActiveTimer(const cContextInstance* pInst, const cC
 }
 
 void cContextInterface::setOcdAllTimerResetFlag(cContextInstance* pInst, cContextCharacter* pChara, bool flag) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1615,6 +1683,7 @@ void cContextInterface::setOcdAllTimerResetFlag(cContextInstance* pInst, cContex
 }
 
 bool cContextInterface::isOcdAllTimerReset(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     bool v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -1639,6 +1708,7 @@ bool cContextInterface::isOcdAllTimerReset(const cContextInstance* pInst, const 
 }
 
 bool cContextInterface::isOcdTimerReset(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
+    // Approximate from the ELF
     bool v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -1663,6 +1733,7 @@ bool cContextInterface::isOcdTimerReset(const cContextInstance* pInst, const cCo
 }
 
 void cContextInterface::resetOcdTimerReset(cContextInstance* pInst, cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1682,6 +1753,7 @@ void cContextInterface::resetOcdTimerReset(cContextInstance* pInst, cContextChar
 }
 
 void cContextInterface::resetOcdActiveDataAll(cContextInstance* pInst, cContextCharacter* pChara, bool isImmuneReset) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1701,6 +1773,7 @@ void cContextInterface::resetOcdActiveDataAll(cContextInstance* pInst, cContextC
 }
 
 void cContextInterface::resetOcdActiveDataGoodStatus(cContextInstance* pInst, cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1720,6 +1793,7 @@ void cContextInterface::resetOcdActiveDataGoodStatus(cContextInstance* pInst, cC
 }
 
 bool cContextInterface::isOcdActive(const cContextInstance* pInst, const cContextCharacter* pChara, u32 OcdUID) {
+    // Approximate from the ELF
     bool v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -1748,6 +1822,7 @@ bool cContextInterface::isPlayer(const cContextInstHm* pInst) {
 }
 
 bool cContextInterface::isPawn(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -1775,6 +1850,7 @@ bool cContextInterface::isPawn(const cContextInstHm* pInst) {
 }
 
 bool cContextInterface::isNpc(const cContextInstHm* pInst) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstNpc::DTI.mName;
@@ -1794,6 +1870,7 @@ bool cContextInterface::isNpc(const cContextInstHm* pInst) {
 }
 
 f32 cContextInterface::getEnchantRate(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -1821,6 +1898,7 @@ f32 cContextInterface::getEnchantRate(const cContextInstance* pInst, const cCont
 }
 
 void cContextInterface::setEnchantRate(cContextInstance* pInst, cContextCharacter* pChara, f32 rate) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -1840,6 +1918,7 @@ void cContextInterface::setEnchantRate(cContextInstance* pInst, cContextCharacte
 }
 
 f32 cContextInterface::getAilmentDamage(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -1866,6 +1945,7 @@ f32 cContextInterface::getAilmentDamage(const cContextInstance* pInst, const cCo
 }
 
 void cContextInterface::setAilmentDamage(cContextInstance* pInst, cContextCharacter* pChara, f32 ailment) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -2281,6 +2361,7 @@ void cContextInterface::addDamageMsg(cContextInstance* pInst, cContextCharacter*
 }
 
 u16 cContextInterface::getActAtkAdjustUniqueId(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u16 v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -2305,6 +2386,7 @@ u16 cContextInterface::getActAtkAdjustUniqueId(const cContextInstance* pInst, co
 }
 
 void cContextInterface::setActAtkAdjustUniqueId(cContextInstance* pInst, cContextCharacter* pChara, u16 uid) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -2494,6 +2576,7 @@ __attribute__((weak)) MtQuaternion cContextInterface::getOmReleaseQuat(const cCo
 }
 
 void cContextInterface::setOmReleaseQuat(cContextInstance* pInst, cContextCharacter* pChara, const MtQuaternion& quat) {
+    // Approximate from the ELF
     if (pChara == nullptr) {
         return;
     }
@@ -2504,6 +2587,7 @@ void cContextInterface::setOmReleaseQuat(cContextInstance* pInst, cContextCharac
 }
 
 f32 cContextInterface::getLostTimer(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -2531,6 +2615,7 @@ f32 cContextInterface::getLostTimer(const cContextInstance* pInst, const cContex
 }
 
 void cContextInterface::setLostTimer(cContextInstance* pInst, cContextCharacter* pChara, f32 time) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -2550,6 +2635,7 @@ void cContextInterface::setLostTimer(cContextInstance* pInst, cContextCharacter*
 }
 
 void cContextInterface::subLostTimer(cContextInstance* pInst, cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -2918,6 +3004,7 @@ void cContextInterface::setSlaveKillSyncSts(cContextInstance* pInst, cContextCha
 }
 
 u32 cContextInterface::getEnemyStatusGroupNum(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -2943,6 +3030,7 @@ u32 cContextInterface::getEnemyStatusGroupNum(const cContextInstance* pInst, con
 }
 
 void cContextInterface::setEnemyStatusGroupNum(cContextInstance* pInst, cContextCharacter* pChara, u32 groupNum) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -2967,6 +3055,7 @@ __attribute__((weak)) bool cContextInterface::addEnemyStatusGroup(cContextInstan
 }
 
 u32 cContextInterface::getEnemyStatusGroup(const cContextInstance* pInst, const cContextCharacter* pChara, u32 idx) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         if (pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
             if (idx <= 15u) {
@@ -2983,6 +3072,7 @@ __attribute__((weak)) void cContextInterface::setEnemyStatusGroup(cContextInstan
 }
 
 u32 cContextInterface::getEnemyStatusSubGroup(const cContextInstance* pInst, const cContextCharacter* pChara, u32 idx) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         if (pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
             if (idx <= 15u) {
@@ -2999,6 +3089,7 @@ __attribute__((weak)) void cContextInterface::setEnemyStatusSubGroup(cContextIns
 }
 
 void cContextInterface::setEnemyBitReceive(cContextInstance* pInst, cContextCharacter* pChara, bool enable) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3018,6 +3109,7 @@ void cContextInterface::setEnemyBitReceive(cContextInstance* pInst, cContextChar
 }
 
 u64 cContextInterface::getEnemyBitCtrlCollision(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u64 v2_0;
     if (pInst == nullptr) {
         v2_0 = 0;
@@ -3044,6 +3136,7 @@ u64 cContextInterface::getEnemyBitCtrlCollision(const cContextInstance* pInst, c
 }
 
 void cContextInterface::setEnemyBitCtrlCollision(cContextInstance* pInst, cContextCharacter* pChara, u64 bit) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3063,6 +3156,7 @@ void cContextInterface::setEnemyBitCtrlCollision(cContextInstance* pInst, cConte
 }
 
 u8 cContextInterface::getEnemyCtrRegionSelectNo(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         return static_cast<const cContextInstChar*>(pInst)->getEnemyCtrRegionSelectNo();
     }
@@ -3070,6 +3164,7 @@ u8 cContextInterface::getEnemyCtrRegionSelectNo(const cContextInstance* pInst, c
 }
 
 void cContextInterface::setEnemyCtrRegionSelectNo(cContextInstance* pInst, cContextCharacter* pChara, u8 selectNo) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3089,6 +3184,7 @@ void cContextInterface::setEnemyCtrRegionSelectNo(cContextInstance* pInst, cCont
 }
 
 u64 cContextInterface::getEnemyBitCtrParts(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u64 v2_0;
     if (pInst == nullptr) {
         v2_0 = 0;
@@ -3115,6 +3211,7 @@ u64 cContextInterface::getEnemyBitCtrParts(const cContextInstance* pInst, const 
 }
 
 void cContextInterface::setEnemyBitCtrParts(cContextInstance* pInst, cContextCharacter* pChara, u64 bit) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3134,6 +3231,7 @@ void cContextInterface::setEnemyBitCtrParts(cContextInstance* pInst, cContextCha
 }
 
 u64 cContextInterface::getEnemyWorkRate(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u64 v2_0;
     if (pInst == nullptr) {
         v2_0 = 0;
@@ -3160,6 +3258,7 @@ u64 cContextInterface::getEnemyWorkRate(const cContextInstance* pInst, const cCo
 }
 
 void cContextInterface::setEnemyWorkRate(cContextInstance* pInst, cContextCharacter* pChara, u64 bit) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3179,6 +3278,7 @@ void cContextInterface::setEnemyWorkRate(cContextInstance* pInst, cContextCharac
 }
 
 u64 cContextInterface::getEnemyScale(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u64 v2_0;
     if (pInst == nullptr) {
         v2_0 = 0;
@@ -3205,6 +3305,7 @@ u64 cContextInterface::getEnemyScale(const cContextInstance* pInst, const cConte
 }
 
 void cContextInterface::setEnemyScale(cContextInstance* pInst, cContextCharacter* pChara, u64 bit) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3224,6 +3325,7 @@ void cContextInterface::setEnemyScale(cContextInstance* pInst, cContextCharacter
 }
 
 u64 cContextInterface::getEnemyBitCtrlMontage(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u64 v2_0;
     if (pInst == nullptr) {
         v2_0 = 0;
@@ -3250,6 +3352,7 @@ u64 cContextInterface::getEnemyBitCtrlMontage(const cContextInstance* pInst, con
 }
 
 void cContextInterface::setEnemyBitCtrlMontage(cContextInstance* pInst, cContextCharacter* pChara, u64 bit) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3269,6 +3372,7 @@ void cContextInterface::setEnemyBitCtrlMontage(cContextInstance* pInst, cContext
 }
 
 u32 cContextInterface::getEnemyBitCtrlSyncBit(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -3293,6 +3397,7 @@ u32 cContextInterface::getEnemyBitCtrlSyncBit(const cContextInstance* pInst, con
 }
 
 void cContextInterface::setEnemyBitCtrlSyncBit(cContextInstance* pInst, cContextCharacter* pChara, u32 bit) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3312,6 +3417,7 @@ void cContextInterface::setEnemyBitCtrlSyncBit(cContextInstance* pInst, cContext
 }
 
 bool cContextInterface::isEnemyStatusChange(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         return static_cast<const cContextInstChar*>(pInst)->isEnemyStatusChange();
     }
@@ -3319,6 +3425,7 @@ bool cContextInterface::isEnemyStatusChange(const cContextInstance* pInst, const
 }
 
 void cContextInterface::setEnemyStatusChange(cContextInstance* pInst, cContextCharacter* pChara, bool enable) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3338,6 +3445,7 @@ void cContextInterface::setEnemyStatusChange(cContextInstance* pInst, cContextCh
 }
 
 bool cContextInterface::getEnemyWaitting(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
         return pInstChar->getEnemyWaitting();
@@ -3346,6 +3454,7 @@ bool cContextInterface::getEnemyWaitting(const cContextInstance* pInst, const cC
 }
 
 void cContextInterface::setEnemyWaitting(cContextInstance* pInst, cContextCharacter* pChara, bool enable) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3366,6 +3475,7 @@ void cContextInterface::setEnemyWaitting(cContextInstance* pInst, cContextCharac
 }
 
 bool cContextInterface::isEnemyWaittingChange(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
         return pInstChar->isEnemyWaittingChange();
@@ -3374,6 +3484,7 @@ bool cContextInterface::isEnemyWaittingChange(const cContextInstance* pInst, con
 }
 
 void cContextInterface::setEnemyWaittingChange(cContextInstance* pInst, cContextCharacter* pChara, bool enable) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3394,6 +3505,7 @@ void cContextInterface::setEnemyWaittingChange(cContextInstance* pInst, cContext
 }
 
 bool cContextInterface::getEnemyStartWait(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
         return pInstChar->getEnemyStartWait();
@@ -3402,6 +3514,7 @@ bool cContextInterface::getEnemyStartWait(const cContextInstance* pInst, const c
 }
 
 void cContextInterface::setEnemyStartWait(cContextInstance* pInst, cContextCharacter* pChara, bool enable) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3422,6 +3535,7 @@ void cContextInterface::setEnemyStartWait(cContextInstance* pInst, cContextChara
 }
 
 bool cContextInterface::isEnemyStartWaitChange(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
         return pInstChar->isEnemyStartWaitChange();
@@ -3430,6 +3544,7 @@ bool cContextInterface::isEnemyStartWaitChange(const cContextInstance* pInst, co
 }
 
 void cContextInterface::setEnemyStartWaitChange(cContextInstance* pInst, cContextCharacter* pChara, bool enable) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3450,6 +3565,7 @@ void cContextInterface::setEnemyStartWaitChange(cContextInstance* pInst, cContex
 }
 
 void cContextInterface::addCorePointMsg(cContextInstance* pInst, cContextCharacter* pChara, const cCorePointMsg* pMsg) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3469,6 +3585,7 @@ void cContextInterface::addCorePointMsg(cContextInstance* pInst, cContextCharact
 }
 
 u32 cContextInterface::getUnSendedCorePointMsgNum(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3488,6 +3605,7 @@ u32 cContextInterface::getUnSendedCorePointMsgNum(const cContextInstance* pInst,
 }
 
 cCorePointMsg* cContextInterface::getUnSendedTopCorePointMsg(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3507,6 +3625,7 @@ cCorePointMsg* cContextInterface::getUnSendedTopCorePointMsg(const cContextInsta
 }
 
 u32 cContextInterface::getCorePointMsgNum(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3526,6 +3645,7 @@ u32 cContextInterface::getCorePointMsgNum(const cContextInstance* pInst, const c
 }
 
 cCorePointMsg* cContextInterface::getCorePointMsg(const cContextInstance* pInst, const cContextCharacter* pChara, u32 index) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3545,6 +3665,7 @@ cCorePointMsg* cContextInterface::getCorePointMsg(const cContextInstance* pInst,
 }
 
 void cContextInterface::eraseCorePointMsg(cContextInstance* pInst, cContextCharacter* pChara, u32 index) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3564,6 +3685,7 @@ void cContextInterface::eraseCorePointMsg(cContextInstance* pInst, cContextChara
 }
 
 u32 cContextInterface::getMontageFixNo(const cContextInstance* pInst) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -3588,6 +3710,7 @@ u32 cContextInterface::getMontageFixNo(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setMontageFixNo(cContextInstance* pInst, u32 fixNo) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3607,6 +3730,7 @@ void cContextInterface::setMontageFixNo(cContextInstance* pInst, u32 fixNo) {
 }
 
 u32 cContextInterface::getMontageRandom(const cContextInstance* pInst) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -3632,6 +3756,7 @@ u32 cContextInterface::getMontageRandom(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setMontageRandom(cContextInstance* pInst, u32 rand) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3707,6 +3832,7 @@ void cContextInterface::clearCorePointSlaveMsgTop(cContextInstance* pInst, cCont
 }
 
 u16 cContextInterface::getCommonWork(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u16 v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -3732,6 +3858,7 @@ u16 cContextInterface::getCommonWork(const cContextInstance* pInst, const cConte
 }
 
 void cContextInterface::setCommonWork(cContextInstance* pInst, cContextCharacter* pChara, u16 work) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3755,6 +3882,7 @@ void cContextInterface::setCommonWork(cContextInstance* pInst, cContextCharacter
 }
 
 void cContextInterface::addCommonWork(cContextInstance* pInst, cContextCharacter* pChara, u16 work) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3788,6 +3916,7 @@ __attribute__((weak)) bool cContextInterface::isCommonWork(const cContextInstanc
 }
 
 u16 cContextInterface::getCustomWork(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u16 v2_0;
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
@@ -3813,6 +3942,7 @@ u16 cContextInterface::getCustomWork(const cContextInstance* pInst, const cConte
 }
 
 void cContextInterface::setCustomWork(cContextInstance* pInst, cContextCharacter* pChara, u16 work) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3836,6 +3966,7 @@ void cContextInterface::setCustomWork(cContextInstance* pInst, cContextCharacter
 }
 
 void cContextInterface::addCustomWork(cContextInstance* pInst, cContextCharacter* pChara, u16 work) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3869,6 +4000,7 @@ __attribute__((weak)) bool cContextInterface::isCustomWork(const cContextInstanc
 }
 
 u32 cContextInterface::getStateLive(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -3893,6 +4025,7 @@ u32 cContextInterface::getStateLive(const cContextInstance* pInst, const cContex
 }
 
 void cContextInterface::setStateLive(cContextInstance* pInst, cContextCharacter* pChara, u32 state) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -3916,6 +4049,7 @@ void cContextInterface::setStateLive(cContextInstance* pInst, cContextCharacter*
 }
 
 bool cContextInterface::isStateLiveChange(const cContextInstance* pInst, const cContextCharacter* pChara) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstChar::DTI)) {
         const cContextInstChar* pInstChar = static_cast<const cContextInstChar*>(pInst);
         return pInstChar->isStateLiveChange();
@@ -3924,6 +4058,7 @@ bool cContextInterface::isStateLiveChange(const cContextInstance* pInst, const c
 }
 
 void cContextInterface::setStateLiveChange(cContextInstance* pInst, cContextCharacter* pChara, bool flg) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstChar::DTI.mName;
@@ -4098,6 +4233,7 @@ __attribute__((weak)) bool cContextInterface::isPartyLeader(const cContextInstan
 }
 
 bool cContextInterface::isPartyLeader(const cContextInstHm* pInst) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         if (pInst->mHumanType == 0) {
             if ((pInst->getCharId() != 0) && (pInst->getCharId() == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId)) {
@@ -4131,6 +4267,7 @@ void cContextInterface::setIndex(cContextInstHm* pInst, u8 index) {
 }
 
 u32 cContextInterface::getRPCID(const cContextInstance* pInst) {
+    // Approximate from the ELF
     unsigned int v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -4168,6 +4305,7 @@ u32 cContextInterface::getRPCID(const cContextInstHm* pInst) {
 }
 
 u32 cContextInterface::getSex(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->mSex;
     }
@@ -4183,6 +4321,7 @@ u32 cContextInterface::getSex(const cContextInstHm* pInst) {
 }
 
 void cContextInterface::setSex(cContextInstance* pInst, u32 sex) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -4209,6 +4348,7 @@ void cContextInterface::setSex(cContextInstHm* pInst, u32 sex) {
 }
 
 rCharacterEdit* cContextInterface::getCharacterEdit(const cContextInstance* pInst) {
+    // Approximate from the ELF
     rCharacterEdit* v2_0;
     if (pInst == nullptr) {
         v2_0 = nullptr;
@@ -4243,6 +4383,7 @@ rCharacterEdit* cContextInterface::getCharacterEdit(const cContextInstHm* pInst)
 }
 
 s32 cContextInterface::getFloorGroupNo(const cContextInstance* pInst) {
+    // Approximate from the ELF
     s32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -4267,6 +4408,7 @@ s32 cContextInterface::getFloorGroupNo(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setFloorGroupNo(cContextInstance* pInst, const s32 no) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -4402,6 +4544,7 @@ u8 cContextInterface::getOnlineStatus(const cContextInstHm* pInst) {
 }
 
 u8 cContextInterface::getJob(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->mPlayerInfo.getJob();
     }
@@ -4417,6 +4560,7 @@ u8 cContextInterface::getJob(const cContextInstHm* pInst) {
 }
 
 void cContextInterface::setJob(cContextInstance* pInst, u8 Job) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -4495,6 +4639,7 @@ void cContextInterface::setEquipFromCharData(cContextInstHm* pInst, const nChara
 }
 
 void cContextInterface::setPlayerLoadStatus(cContextInstance* pInst, s32 status) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -4524,6 +4669,7 @@ __attribute__((weak)) cPlayerLoadManager& cContextInterface::getPlayerLoadMgr(cC
 }
 
 u8 cContextInterface::getVoice(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(static_cast<const cContextInstHm*>(pInst)->getCharacterEdit()->mpEditParam) + 48);
     }
@@ -4531,6 +4677,7 @@ u8 cContextInterface::getVoice(const cContextInstance* pInst) {
 }
 
 u8 cContextInterface::getVoice(const cContextInstHm* pInst) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         return *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(pInst->getCharacterEdit()->mpEditParam) + 48);
     } else {
@@ -4561,6 +4708,7 @@ void cContextInterface::setVoicePitch(cContextInstHm* pInst, s32 pitch) {
 }
 
 u8 cContextInterface::getHumanType(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->getHumanType();
     }
@@ -4576,6 +4724,7 @@ u8 cContextInterface::getHumanType(const cContextInstHm* pInst) {
 }
 
 void cContextInterface::setHumanType(cContextInstance* pInst, u8 type) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -4602,6 +4751,7 @@ void cContextInterface::setHumanType(cContextInstHm* pInst, u8 type) {
 }
 
 u8 cContextInterface::getPawnType(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->getPawnType();
     }
@@ -4639,6 +4789,7 @@ void cContextInterface::setCharacterId(cContextInstHm* pInst, u32 charId) {
 }
 
 u32 cContextInterface::getPlCharacterId(const cContextInstance* pInst) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -4690,6 +4841,7 @@ u32 cContextInterface::getPawnOwnerCharacterId(const cContextInstHm* pInst) {
 }
 
 u32 cContextInterface::getPawnId(const cContextInstance* pInst) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -4734,6 +4886,7 @@ void cContextInterface::setPawnId(cContextInstHm* pInst, u32 pawnId) {
 }
 
 bool cContextInterface::checkId(const cContextInstHm* pInst, u32 characterId, u32 pawnId) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         if (pInst->mCharId == characterId) {
             if (pInst->mHumanType == 1) {
@@ -4757,6 +4910,7 @@ __attribute__((weak)) bool cContextInterface::checkId(const cContextInstance* pI
 }
 
 s32 cContextInterface::getMemberIndex(const cContextInstance* pInst) {
+    // Approximate from the ELF
     s32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -4829,6 +4983,7 @@ __attribute__((weak)) MtVector3 cContextInterface::getLastSafePos(const cContext
 }
 
 void cContextInterface::setLastSafePos(cContextInstance* pInst, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -4879,6 +5034,7 @@ void cContextInterface::setPawnAutoMotion(cContextInstHm* pInst, u32 situation, 
 }
 
 u16 cContextInterface::getPawnPersonality(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         if (static_cast<const cContextInstHm*>(pInst)->mpCharacterEdit != nullptr) {
             if (static_cast<const cContextInstHm*>(pInst)->mpCharacterEdit->mpEditParam != nullptr) {
@@ -4891,6 +5047,7 @@ u16 cContextInterface::getPawnPersonality(const cContextInstance* pInst) {
 }
 
 u16 cContextInterface::getPawnPersonality(const cContextInstHm* pInst) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         if (pInst->mpCharacterEdit != nullptr) {
             if (pInst->mpCharacterEdit->mpEditParam != nullptr) {
@@ -4904,6 +5061,7 @@ u16 cContextInterface::getPawnPersonality(const cContextInstHm* pInst) {
 }
 
 u16 cContextInterface::getPawnTalkLv(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         if (static_cast<const cContextInstHm*>(pInst)->mpCharacterEdit != nullptr) {
             if (static_cast<const cContextInstHm*>(pInst)->mpCharacterEdit->mpEditParam != nullptr) {
@@ -4972,6 +5130,7 @@ s32 cContextInterface::getReviveType(const cContextInstHm* pInst) {
 }
 
 void cContextInterface::setReviveType(cContextInstance* pInst, s32 type) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5043,6 +5202,7 @@ void cContextInterface::setGroupNoFreeMarker(cContextInstHm* pInst, s32 sStageNo
 }
 
 f32 cContextInterface::getElementGuardTime(const cContextInstance* pInst) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -5069,6 +5229,7 @@ f32 cContextInterface::getElementGuardTime(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setElementGuardTime(cContextInstance* pInst, f32 time) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5088,6 +5249,7 @@ void cContextInterface::setElementGuardTime(cContextInstance* pInst, f32 time) {
 }
 
 f32 cContextInterface::getElementCoverRate(const cContextInstance* pInst) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -5114,6 +5276,7 @@ f32 cContextInterface::getElementCoverRate(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setElementCoverRate(cContextInstance* pInst, f32 rate) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5133,6 +5296,7 @@ void cContextInterface::setElementCoverRate(cContextInstance* pInst, f32 rate) {
 }
 
 nDDOGame::ELEMENT_TYPE cContextInterface::getElementCoverType(const cContextInstance* pInst) {
+    // Approximate from the ELF
     nDDOGame::ELEMENT_TYPE v2_7;
     if (pInst == nullptr) {
         v2_7 = nDDOGame::ELEMENT_TYPE_START_ELEMENT;
@@ -5157,6 +5321,7 @@ nDDOGame::ELEMENT_TYPE cContextInterface::getElementCoverType(const cContextInst
 }
 
 void cContextInterface::setElementCoverType(cContextInstance* pInst, nDDOGame::ELEMENT_TYPE type) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5176,6 +5341,7 @@ void cContextInterface::setElementCoverType(cContextInstance* pInst, nDDOGame::E
 }
 
 f32 cContextInterface::getElementCoverDamageRate(const cContextInstance* pInst) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -5202,6 +5368,7 @@ f32 cContextInterface::getElementCoverDamageRate(const cContextInstance* pInst) 
 }
 
 void cContextInterface::setElementCoverDamageRate(cContextInstance* pInst, f32 rate) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5221,6 +5388,7 @@ void cContextInterface::setElementCoverDamageRate(cContextInstance* pInst, f32 r
 }
 
 f32 cContextInterface::getFJobWork0(const cContextInstance* pInst) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -5247,6 +5415,7 @@ f32 cContextInterface::getFJobWork0(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setFJobWork0(cContextInstance* pInst, f32 work) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5266,6 +5435,7 @@ void cContextInterface::setFJobWork0(cContextInstance* pInst, f32 work) {
 }
 
 f32 cContextInterface::getFJobWork1(const cContextInstance* pInst) {
+    // Approximate from the ELF
     f32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0.0f;
@@ -5292,6 +5462,7 @@ f32 cContextInterface::getFJobWork1(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setFJobWork1(cContextInstance* pInst, f32 work) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5311,6 +5482,7 @@ void cContextInterface::setFJobWork1(cContextInstance* pInst, f32 work) {
 }
 
 s32 cContextInterface::getSJobWork0(const cContextInstance* pInst) {
+    // Approximate from the ELF
     s32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -5335,6 +5507,7 @@ s32 cContextInterface::getSJobWork0(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setSJobWork0(cContextInstance* pInst, s32 work) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5354,6 +5527,7 @@ void cContextInterface::setSJobWork0(cContextInstance* pInst, s32 work) {
 }
 
 u32 cContextInterface::getHmRandom(const cContextInstance* pInst) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -5378,6 +5552,7 @@ u32 cContextInterface::getHmRandom(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setHmRandom(cContextInstance* pInst, u32 random) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5397,6 +5572,7 @@ void cContextInterface::setHmRandom(cContextInstance* pInst, u32 random) {
 }
 
 u8 cContextInterface::getHmEmEditType(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->getHmEmEditType();
     }
@@ -5404,6 +5580,7 @@ u8 cContextInterface::getHmEmEditType(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setHmEmEditType(cContextInstance* pInst, u8 type) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5428,6 +5605,7 @@ __attribute__((weak)) u32 cContextInterface::getHmEmPresetId(const cContextInsta
 }
 
 void cContextInterface::setHmEmPresetId(cContextInstance* pInst, u32 random) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5447,6 +5625,7 @@ void cContextInterface::setHmEmPresetId(cContextInstance* pInst, u32 random) {
 }
 
 u32 cContextInterface::getHmEmId(const cContextInstance* pInst) {
+    // Approximate from the ELF
     u32 v2_7;
     if (pInst == nullptr) {
         v2_7 = 0;
@@ -5471,6 +5650,7 @@ u32 cContextInterface::getHmEmId(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setHmEmId(cContextInstance* pInst, u32 id) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5520,6 +5700,7 @@ void cContextInterface::setIsAreaChangePrepare(cContextInstHm* pInst, bool flag)
 }
 
 bool cContextInterface::isReqSetLostAction(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->isReqSetLostAction();
     }
@@ -5527,6 +5708,7 @@ bool cContextInterface::isReqSetLostAction(const cContextInstance* pInst) {
 }
 
 void cContextInterface::reqSetLostAction(cContextInstance* pInst, bool flag) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5568,6 +5750,7 @@ void cContextInterface::setOldGaugeContextType(cContextInstHm* pInst, s32 type) 
 }
 
 bool cContextInterface::isAbility098(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->isAbility098();
     }
@@ -5575,6 +5758,7 @@ bool cContextInterface::isAbility098(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setIsAbility098(cContextInstance* pInst, bool flag) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5594,6 +5778,7 @@ void cContextInterface::setIsAbility098(cContextInstance* pInst, bool flag) {
 }
 
 bool cContextInterface::isGutsDisable(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->isGutsDisable();
     }
@@ -5601,6 +5786,7 @@ bool cContextInterface::isGutsDisable(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setIsGutsDisable(cContextInstance* pInst, bool flag) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5662,6 +5848,7 @@ void cContextInterface::setIsGutsDisable(cContextInstHm* pInst, bool flag) {
 }
 
 bool cContextInterface::isAbility370(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->isAbility370();
     }
@@ -5669,6 +5856,7 @@ bool cContextInterface::isAbility370(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setIsAbility370(cContextInstance* pInst, bool flag) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;
@@ -5688,6 +5876,7 @@ void cContextInterface::setIsAbility370(cContextInstance* pInst, bool flag) {
 }
 
 bool cContextInterface::isSyncCustomSkillGroup(const cContextInstance* pInst) {
+    // Approximate from the ELF
     if ((pInst != nullptr) && pInst->getDTI().MtDTI::operator==(cContextInstHm::DTI)) {
         return static_cast<const cContextInstHm*>(pInst)->isSyncCustomSkillGroup();
     }
@@ -5695,6 +5884,7 @@ bool cContextInterface::isSyncCustomSkillGroup(const cContextInstance* pInst) {
 }
 
 void cContextInterface::setIsSyncCustomSkillGroup(cContextInstance* pInst, bool flag) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cContextInstHm::DTI.mName;

@@ -112,6 +112,7 @@ static auto ddon_emit_0x01b62b90 __attribute__((used)) = &uLight::setApproximate
 static auto ddon_emit_0x01b62ae0 __attribute__((used)) = &uLight::getAttr;
 
 void uLight::setAttr(u32 attr) {
+    // Approximate from the ELF
     if (mType == 0) {
         mAttr = attr & 247u;
     } else {
@@ -124,6 +125,7 @@ static auto ddon_emit_0x01b62af0 __attribute__((used)) = &uLight::getPriority;
 static auto ddon_emit_0x01b62b00 __attribute__((used)) = &uLight::setPriority;
 
 bool uLight::getBoundary(MtSphere* pdst) {
+    // Approximate from the ELF
     if ((mBound & 1u) != 0) {
         pdst->pos.x = mBoundingSphere.pos.x;
         pdst->pos.y = mBoundingSphere.pos.y;
@@ -136,10 +138,12 @@ bool uLight::getBoundary(MtSphere* pdst) {
 }
 
 bool uLight::isLimitRangeEnable() const {
+    // Approximate from the ELF
     return static_cast<bool>(mAttr >> 7);
 }
 
 void uLight::setLimitRangeEnable(bool enable) {
+    // Approximate from the ELF
     mAttr = !enable ? ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 72)) & 127u) : (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 72)) & 127u) + 128u);
 }
 
@@ -158,6 +162,7 @@ __attribute__((weak)) cUnit::cHardwareDispCtrl* uLight::createHardwareDispCtrl()
 }
 
 void uLight::setPS3DisableMode(bool set) {
+    // Approximate from the ELF
     mIsPS3Disable = set;
     if (mpHardwareDispCtrl == nullptr) {
         return;
@@ -170,6 +175,7 @@ void uLight::setPS3DisableMode(bool set) {
 }
 
 void uLight::setPS4DisableMode(bool set) {
+    // Approximate from the ELF
     mIsPS4Disable = set;
     if (mpHardwareDispCtrl == nullptr) {
         return;
@@ -182,6 +188,7 @@ void uLight::setPS4DisableMode(bool set) {
 }
 
 void uLight::setPCDisableMode(bool set) {
+    // Approximate from the ELF
     mIsPCDisable = set;
     if (mpHardwareDispCtrl == nullptr) {
         return;
@@ -252,6 +259,7 @@ uPointLight::uPointLight() {
 }
 
 uPointLight::~uPointLight() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uPointLight::moveAfter() {
@@ -281,8 +289,16 @@ MtUI* uPointLight::createUI(MtProperty& prop) {
 }
 
 __attribute__((weak)) void uPointLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uPointLight::applyWorldOffset")
-    /* stub */
+    MtOBB t1;
+    if (this->getLimitRangeOBB(&t1)) {
+        // workaround
+        t1.coord.m[3] = MtVector4(t1.coord.m[3].x + offset.x, t1.coord.m[3].y + offset.y, t1.coord.m[3].z + offset.z, t1.coord.m[3].w + 0.0f);
+    }
+    if (mpParent == nullptr) {
+        mPos.x += offset.x;
+        mPos.y += offset.y;
+        mPos.z += offset.z;
+    }
 }
 
 __attribute__((weak)) bool uPointLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
@@ -291,6 +307,7 @@ __attribute__((weak)) bool uPointLight::getSHFactor(cDraw* pdraw, const MtSphere
 }
 
 bool uPointLight::getLimitRangeOBB(MtOBB* obb) const {
+    // Approximate from the ELF
     if ((mAttr & 128u) != 0) {
         if (obb != nullptr) {
             obb->extent.x = mRangeOBB.extent.x;
@@ -320,6 +337,7 @@ bool uPointLight::getLimitRangeOBB(MtOBB* obb) const {
 }
 
 void uPointLight::setLimitRangeOBB(const MtOBB& obb) {
+    // Approximate from the ELF
     mRangeOBB.extent.x = obb.extent.x;
     mRangeOBB.extent.y = obb.extent.y;
     mRangeOBB.extent.z = obb.extent.z;

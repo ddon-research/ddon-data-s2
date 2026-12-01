@@ -101,8 +101,7 @@ sUserManager::MyDTI sUserManager::DTI("sUserManager", &::cSystem::DTI, 328ul, 0u
 sUserManager* sUserManager::mpInstance;
 
 __attribute__((weak)) MtObject* sUserManager::MyDTI::newInstance() const {
-    DDON_STUB("sUserManager::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sUserManager;
 }
 
 __attribute__((weak)) void sUserManager::UserInfo::makeUser(s32 ID) {

@@ -90,6 +90,7 @@ void cSoundMultiBandEQ::setLowQ(f32 q) {
 }
 
 bool cSoundMultiBandEQ::getLowEnable() const {
+    // Approximate from the ELF
     return static_cast<bool>(mUnitEnable & 1u);
 }
 
@@ -135,6 +136,7 @@ __attribute__((weak)) void cSoundMultiBandEQ::setMidLowQ(f32 q) {
 }
 
 bool cSoundMultiBandEQ::getMidLowEnable() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 664)) & 2) >> 1);
 }
 
@@ -171,6 +173,7 @@ __attribute__((weak)) void cSoundMultiBandEQ::setMidHighQ(f32 q) {
 }
 
 bool cSoundMultiBandEQ::getMidHighEnable() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 664)) & 4) >> 2);
 }
 
@@ -207,6 +210,7 @@ void cSoundMultiBandEQ::setHighQ(f32 q) {
 }
 
 bool cSoundMultiBandEQ::getHighEnable() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 664)) & 8) >> 3);
 }
 

@@ -227,6 +227,7 @@ __attribute__((weak)) bool rStarCatalog::load(MtStream& in) {
 }
 
 bool rStarCatalog::save(MtStream& in) {
+    // Approximate from the ELF
     MtDataWriter w(in, 4096u, 4096u);
     Header h;
     h.mMagic = 1380013139;

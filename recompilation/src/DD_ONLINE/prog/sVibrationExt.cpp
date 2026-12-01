@@ -58,9 +58,14 @@ void sVibrationExt::createProperty(MtPropertyList& s) {
     this->sVibration::createProperty(s);
 }
 
-__attribute__((weak)) void sVibrationExt::move() {
-    DDON_STUB("sVibrationExt::move")
-    /* stub */
+void sVibrationExt::move() {
+    // Approximate from the ELF
+    if (static_cast<sPadExt*>(sPad::getInstance())->mPadInfo[0].isVibration()) {
+        sPad::getInstance()->mPad[static_cast<unsigned int>(static_cast<sPadExt*>(sPad::getInstance())->mGamePadId)].Info.Input_attr = sPad::getInstance()->mPad[static_cast<unsigned int>(static_cast<sPadExt*>(sPad::getInstance())->mGamePadId)].Info.Input_attr & 0xFFFFFFFDu;
+    } else {
+        sPad::getInstance()->mPad[static_cast<unsigned int>(static_cast<sPadExt*>(sPad::getInstance())->mGamePadId)].Info.Input_attr = sPad::getInstance()->mPad[static_cast<unsigned int>(static_cast<sPadExt*>(sPad::getInstance())->mGamePadId)].Info.Input_attr | 2u;
+    }
+    this->sVibration::move();
 }
 
 __attribute__((weak)) void sVibrationExt::reqVibration(u32 ListNo, u32 Priority, rVibration* pExtVibration) {

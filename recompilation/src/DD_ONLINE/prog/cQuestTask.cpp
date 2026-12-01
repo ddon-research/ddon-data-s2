@@ -111,6 +111,7 @@ __attribute__((weak)) void cQuestPersonalData::pushPurpose(u32 purposeNo) {
 }
 
 __attribute__((weak)) bool cQuestPersonalData::isFlag(u32 flagNo) const {
+    // Approximate from the ELF
     if (mQuestFlag.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -124,6 +125,7 @@ __attribute__((weak)) bool cQuestPersonalData::isFlag(u32 flagNo) const {
 }
 
 __attribute__((weak)) bool cQuestPersonalData::isFlagFsm(u32 flagNo) const {
+    // Approximate from the ELF
     if (mQuestFlagFsm.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -137,6 +139,7 @@ __attribute__((weak)) bool cQuestPersonalData::isFlagFsm(u32 flagNo) const {
 }
 
 __attribute__((weak)) bool cQuestPersonalData::isLayoutFlag(u32 flagNo) const {
+    // Approximate from the ELF
     if (mQuestLayoutFlag.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -150,6 +153,7 @@ __attribute__((weak)) bool cQuestPersonalData::isLayoutFlag(u32 flagNo) const {
 }
 
 __attribute__((weak)) void cQuestPersonalData::deleteFlags() {
+    // Approximate from the ELF
     if (mQuestFlag.mLength != 0) {
         u32 v0_0 = mQuestFlag.mLength;
         unsigned int i0_3 = 0;
@@ -233,6 +237,7 @@ __attribute__((weak)) void cQuestPersonalData::addTalkData(u32 npcId, u32 groupS
 }
 
 __attribute__((weak)) cQuestTask::cQuestProcess* cQuestPersonalData::getDeliverProcess(uControl* pCtrl) const {
+    // Approximate from the ELF
     MtObject* v5_0;
     if (pCtrl == nullptr) {
         v5_0 = nullptr;
@@ -326,9 +331,9 @@ inline cQuestPersonalData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cQuestPersonalData::MyDTI cQuestPersonalData::DTI("cQuestPersonalData", &::MtObject::DTI, 224ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestPersonalData::MyDTI::newInstance() const {
-    DDON_STUB("cQuestPersonalData::MyDTI::newInstance")
-    return nullptr;
+MtObject* cQuestPersonalData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cQuestPersonalData;
 }
 
 const MtDTI& cQuestPersonalData::cQuestPurpose::getDTI() const {
@@ -772,6 +777,7 @@ void cQuestTask::setLeaderOrder(bool isOrder) {
 }
 
 void cQuestTask::orderQuest() {
+    // Approximate from the ELF
     if (mpLeaderData == nullptr) {
         if (mpMyData != nullptr) {
             mpMyData->mIsOrder = true;
@@ -852,6 +858,7 @@ __attribute__((weak)) nQuest::QUEST_TYPE cQuestTask::getQuestType() const {
 }
 
 void cQuestTask::overwriteEnemyDieNumForLight(u32 emDieNum) {
+    // Approximate from the ELF
     if (mpMyData != nullptr) {
         u32 v0_0 = mpMyData->mProcessList.mLength;
         if (v0_0 != 0) {
@@ -875,6 +882,7 @@ void cQuestTask::overwriteEnemyDieNumForLight(u32 emDieNum) {
 }
 
 u32 cQuestTask::getEnemyDieNumForLight() const {
+    // Approximate from the ELF
     u32 v2_0;
     if (mpMyData == nullptr) {
         v2_0 = 0;
@@ -907,6 +915,7 @@ u32 cQuestTask::getEnemyDieNumForLight() const {
 }
 
 __attribute__((weak)) bool cQuestTask::isSoloQuest() const {
+    // Approximate from the ELF
     if (!nQuest::isSoloQuest(mTaskParam.getQuestType())) {
         if (!mTaskParam.isTutorialGuide()) {
             return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 705)) & 8) >> 3);
@@ -929,6 +938,7 @@ void cQuestTask::addProcessState(const CQuestProcessState* pProcess) {
 }
 
 __attribute__((weak)) void cQuestTask::addProcessState(const CQuestProcessState* pProcess, bool isOverWrite) {
+    // Approximate from the ELF
     if (!mTaskParam.checkTaskState(0u)) {
         cQuestPersonalData* t1 = mpLeaderData;
         if (t1 != nullptr) {
@@ -1162,10 +1172,12 @@ u32 cQuestTask::getDeliveryItemNum(u32 idx) const {
 }
 
 bool cQuestTask::isDecideDeliverItem() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 704)) & 2) >> 1);
 }
 
 void cQuestTask::notifyDecideDeliverItem(u32 npcId) {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 704) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 704)) | 2;
     mDeliverDecideNpcId = npcId;
 }
@@ -1190,6 +1202,7 @@ __attribute__((weak)) void cQuestTask::orderWaitOrder() {
 }
 
 void cQuestTask::offProgressWaitOrder() {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 704) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 704)) & 254;
 }
 
@@ -1219,6 +1232,7 @@ __attribute__((weak)) bool cQuestTask::isFlag(u32 flagNo) const {
 }
 
 bool cQuestTask::isMyFlag(u32 flagNo) const {
+    // Approximate from the ELF
     u32 v0_0;
     MtObject* * v0_1;
     unsigned int i0_2;
@@ -1329,6 +1343,7 @@ void cQuestTask::deleteMyFlags() {
 }
 
 void cQuestTask::deleteFlagFsm() {
+    // Approximate from the ELF
     cQuestPersonalData* v0_8 = mpMyData;
     if (v0_8 != nullptr) {
         if (v0_8->mQuestFlagFsm.mLength != 0) {
@@ -1398,6 +1413,7 @@ __attribute__((weak)) void cQuestTask::moveProcess() {
 }
 
 bool cQuestTask::canProgress() const {
+    // Approximate from the ELF
     bool t0 = mTaskParam.checkTaskState(0u);
     if ((*(!t0 ? (&mpMyData) : (&mpLeaderData))) != nullptr) {
         if ((*(!t0 ? (&mpMyData) : (&mpLeaderData)))->cQuestPersonalData::hasOrdered()) {
@@ -1418,6 +1434,7 @@ __attribute__((weak)) void cQuestTask::buyHint() {
 }
 
 __attribute__((weak)) bool cQuestTask::playsEvent() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 704)) & 32) >> 5);
 }
 
@@ -1442,6 +1459,7 @@ void cQuestTask::setIsDistEnable(bool isEnable) {
 }
 
 bool cQuestTask::createTargetEnemyInfo() {
+    // Approximate from the ELF
     cQuestPersonalData* v0_8 = mpMyData;
     if (v0_8 != nullptr) {
         u32 v0_9 = v0_8->mProcessList.mLength;
@@ -1487,6 +1505,7 @@ __attribute__((weak)) void cQuestTask::setCanProgressLeader(bool canProgress) {
 }
 
 void cQuestTask::resetCanProgressLeader() {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 705) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 705)) & 252;
 }
 
@@ -1560,10 +1579,12 @@ __attribute__((weak)) void cQuestTask::leaderQuestProgress(u16 processNo, u16 bl
 }
 
 void cQuestTask::onCallClearAnnounce() {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 704) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 704)) | 16;
 }
 
 void cQuestTask::matchSayMessage() {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 706) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 706)) | 1;
 }
 
@@ -1573,6 +1594,7 @@ __attribute__((weak)) void cQuestTask::addOmTargetData(s32 stageNo, s32 groupNo,
 }
 
 void cQuestTask::eraseOmTargetData(s32 stageNo, s32 groupNo, s32 setNo, u32 questId) {
+    // Approximate from the ELF
     const u32 targetNum = mOmTarget.mLength;
     if (targetNum != 0) {
         MtObject* * v0_2 = mOmTarget.getBuffer();
@@ -1732,8 +1754,7 @@ inline cQuestTask::cQuestOmTargetData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 cQuestTask::cQuestOmTargetData::MyDTI cQuestTask::cQuestOmTargetData::DTI("cQuestTask::cQuestOmTargetData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cQuestTask::cQuestOmTargetData::MyDTI::newInstance() const {
-    DDON_STUB("cQuestTask::cQuestOmTargetData::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cQuestOmTargetData::DTI)->memAlloc(sizeof(cQuestOmTargetData), 16u, cQuestOmTargetData::DTI.getID())) cQuestOmTargetData;
 }
 
 const MtDTI& cQuestTask::cLayoutFlagInfo::getDTI() const {
@@ -1746,6 +1767,7 @@ cQuestTask::cLayoutFlagInfo::cLayoutFlagInfo(u32 flagNo, MtTypedArray<CDataQuest
 }
 
 cQuestTask::cLayoutFlagInfo::~cLayoutFlagInfo() {
+    // Approximate from the ELF
     if (mSetInfoList.mLength != 0) {
         u32 v0_0 = mSetInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -1783,6 +1805,7 @@ inline cQuestTask::cLayoutFlagInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 cQuestTask::cLayoutFlagInfo::MyDTI cQuestTask::cLayoutFlagInfo::DTI("cQuestTask::cLayoutFlagInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cQuestTask::cLayoutFlagInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cQuestTask::cLayoutFlagInfo;
 }
 
@@ -1930,6 +1953,7 @@ __attribute__((weak)) void cQuestTask::cQuestProcess::moveQuestProgress() {
 }
 
 void cQuestTask::cQuestProcess::moveError() {
+    // Approximate from the ELF
     f32 t0 = getQuestTask()->mNextProgressTime;
     f32 t1 = sMain::getInstance()->mDeltaTime;
     getQuestTask()->mNextProgressTime = t0 - t1;
@@ -1965,6 +1989,7 @@ __attribute__((weak)) void cQuestTask::cQuestProcess::finalCommand(const nQuest:
 }
 
 void cQuestTask::cQuestProcess::copyResultCommandList(const QuestCommandVec& resultCommandList) {
+    // Approximate from the ELF
     if (resultCommandList.mLength != 0) {
         for (u32 i = 0;;) {
             nQuest::cQuestCommand* t0 = sQuestManagerExt::getInstance()->getQuestMemoryPool()->allocQuestCommand(mpParent);
@@ -2052,6 +2077,7 @@ __attribute__((weak)) void cQuestTask::cQuestProcess::updateDeliverItemInfo(u32 
 }
 
 void cQuestTask::cQuestProcess::deleteCommandList(nQuest::QuestCommandGroupList& commandListVec) {
+    // Approximate from the ELF
     const u32 cmdListNum = commandListVec.mLength;
     if (cmdListNum != 0) {
         unsigned int i0_8 = 0;
@@ -2121,6 +2147,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkTalkNpc(s32 stageNo, 
 }
 
 bool cQuestTask::cQuestProcess::checkDieEnemy(s32 stageNo, s32 groupNo, s32 setNo, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<sAreaExt*>(sArea::getInstance())->isStage() && ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) != static_cast<unsigned int>(stageNo))) {
         return false;
     }
@@ -2147,6 +2174,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkDeliverItem(s32 itemI
 }
 
 bool cQuestTask::cQuestProcess::checkEmDieLight(s32 enemyId, s32 enemyLv, s32 enemyNum, s32 param04) {
+    // Approximate from the ELF
     nQuest::QUEST_TYPE t0 = getQuestTask()->getQuestType();
     if (t0 == nQuest::QUEST_TYPE_PAWN) {
         cQuestManagerBase* t1 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN);
@@ -2205,6 +2233,7 @@ bool cQuestTask::cQuestProcess::checkMyQstFlagOn(s32 flagNo, s32 param02, s32 pa
 }
 
 bool cQuestTask::cQuestProcess::checkMyQstFlagOff(s32 flagNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->mLeaderCharacterId != static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->mLobbyCharacterId) {
         if (!getQuestTask()->isSoloQuest()) {
             if (mIsLeaderOnly) {
@@ -2244,6 +2273,7 @@ bool cQuestTask::cQuestProcess::checkPadding02(s32 param01, s32 param02, s32 par
 }
 
 bool cQuestTask::cQuestProcess::checkStageNo(s32 stageNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
         if (sArea::getInstance()->mpArea[2]->cArea::isInit() && ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 324)) == 0xFFFFFFFFu)) {
             return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) == static_cast<unsigned int>(stageNo);
@@ -2253,6 +2283,7 @@ bool cQuestTask::cQuestProcess::checkStageNo(s32 stageNo, s32 param02, s32 param
 }
 
 bool cQuestTask::cQuestProcess::checkEventEnd(s32 stageNo, s32 eventNo, s32 param03, s32 param04) {
+    // Approximate from the ELF
     bool b3_0;
     if ((static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId != static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) && !getQuestTask()->isSoloQuest()) {
         b3_0 = false;
@@ -2380,6 +2411,7 @@ bool cQuestTask::cQuestProcess::checkEventEnd(s32 stageNo, s32 eventNo, s32 para
 }
 
 bool cQuestTask::cQuestProcess::checkPrt(s32 stageNo, s32 x, s32 y, s32 z) {
+    // Approximate from the ELF
     if (mPrtUniqueId == 0) {
         mPrtUniqueId = nLayout::createUniqueIDQuestProcess(getQuestTask()->getQuestIdU32(), mCurrentBlockNo, stageNo, *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 182));
     }
@@ -2394,6 +2426,7 @@ bool cQuestTask::cQuestProcess::checkPrt(s32 stageNo, s32 x, s32 y, s32 z) {
 }
 
 bool cQuestTask::cQuestProcess::checkClearcount(s32 minCount, s32 maxCount, s32 param03, s32 param04) {
+    // Approximate from the ELF
     const s32 clearNum = getQuestTask()->getClearNum();
     return (maxCount >= clearNum) && (clearNum >= minCount);
 }
@@ -2438,6 +2471,7 @@ bool cQuestTask::cQuestProcess::checkIsEndResult(s32 param01, s32 param02, s32 p
 }
 
 bool cQuestTask::cQuestProcess::checkNpcTalkAndOrderUi(s32 stageNo, s32 npcId, s32 noOrderGroupSerial, s32 param04) {
+    // Approximate from the ELF
     nQuest::cTalkData* pTalkData = getQuestTask()->getTalkData(static_cast<u32>(npcId));
     if (pTalkData != nullptr) {
         pTalkData->mIsDispOrderUI = true;
@@ -2481,6 +2515,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkNpcTouchAndOrderUi(s3
 }
 
 bool cQuestTask::cQuestProcess::checkStageNoNotEq(s32 stageNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
         if (sArea::getInstance()->mpArea[2]->cArea::isInit() && ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 324)) == 0xFFFFFFFFu)) {
             return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) != static_cast<unsigned int>(stageNo);
@@ -2490,8 +2525,12 @@ bool cQuestTask::cQuestProcess::checkStageNoNotEq(s32 stageNo, s32 param02, s32 
 }
 
 __attribute__((weak)) bool cQuestTask::cQuestProcess::checkWarlevel(s32 warLevel, s32 param02, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkWarlevel")
-    return {};
+    if (mIsFirst) {
+        const cQuestManagerBase* t1 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_CYCLE_01);
+        const bool sameWarLevel = *reinterpret_cast<const s32*>(reinterpret_cast<const char*>(t1) + 0xe8) == warLevel;
+        return sameWarLevel;
+    }
+    return false;
 }
 
 bool cQuestTask::cQuestProcess::checkTalkNpcWithoutMarker(s32 stageNo, s32 npcId, s32 param03, s32 param04) {
@@ -2664,6 +2703,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkClearcount02(s32 div,
 }
 
 bool cQuestTask::cQuestProcess::checkIngameTimeRangeEq(s32 minTime, s32 maxTime, s32 param03, s32 param04) {
+    // Approximate from the ELF
     s32 hour = sGame::getInstance()->getGameHour();
     if (maxTime < minTime) {
         return (hour >= minTime) || (hour < maxTime);
@@ -2673,6 +2713,7 @@ bool cQuestTask::cQuestProcess::checkIngameTimeRangeEq(s32 minTime, s32 maxTime,
 }
 
 bool cQuestTask::cQuestProcess::checkIngameTimeRangeNotEq(s32 minTime, s32 maxTime, s32 param03, s32 param04) {
+    // Approximate from the ELF
     s32 hour = sGame::getInstance()->getGameHour();
     if (maxTime < minTime) {
         return ((hour >= minTime) || (hour < maxTime)) == false;
@@ -2697,10 +2738,12 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkEmHpLess(s32 stageNo,
 }
 
 bool cQuestTask::cQuestProcess::checkWeatherEq(s32 weatherId, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return weatherId == static_cast<int>(sGame::getInstance()->getWeatherID());
 }
 
 bool cQuestTask::cQuestProcess::checkWeatherNotEq(s32 weatherId, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return weatherId != static_cast<int>(sGame::getInstance()->getWeatherID());
 }
 
@@ -2735,6 +2778,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkWaitOrder(s32 param01
 }
 
 bool cQuestTask::cQuestProcess::checkOmSetTouch(s32 stageNo, s32 groupNo, s32 setNo, s32 param04) {
+    // Approximate from the ELF
     if (getQuestTask()->mpTouchOmInfo != nullptr) {
         const u32 t0 = getQuestTask()->mpTouchOmInfo->getLayoutId().mLayoutID;
         u32 t1 = getQuestTask()->mpTouchOmInfo->getSetNo();
@@ -2750,6 +2794,7 @@ bool cQuestTask::cQuestProcess::checkOmSetTouch(s32 stageNo, s32 groupNo, s32 se
 }
 
 bool cQuestTask::cQuestProcess::checkOmReleaseTouch(s32 stageNo, s32 groupNo, s32 setNo, s32 param04) {
+    // Approximate from the ELF
     if (getQuestTask()->mpTouchOmInfo != nullptr) {
         const u32 t0 = getQuestTask()->mpTouchOmInfo->getLayoutId().mLayoutID;
         u32 t1 = getQuestTask()->mpTouchOmInfo->getSetNo();
@@ -2810,10 +2855,12 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkSceHitOutWithoutMarke
 }
 
 bool cQuestTask::cQuestProcess::checkKeyItemPoint(s32 idx, s32 num, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return getQuestTask()->getTaskParam().getKeyItemPoint(static_cast<u32>(idx)) >= static_cast<unsigned int>(num);
 }
 
 bool cQuestTask::cQuestProcess::checkIsNotEndTimer(s32 timerNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<unsigned int>(getQuestTask()->getTaskParam().getTimer(static_cast<u32>(timerNo)) + 1) > 1;
 }
 
@@ -2887,6 +2934,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsOpenDoorOmQuestSet(
 }
 
 bool cQuestTask::cQuestProcess::checkEmDieForRandomDungeon(s32 stageNo, s32 enemyId, s32 enemyNum, s32 param04) {
+    // Approximate from the ELF
     u32 t0 = sQuestManagerExt::getInstance()->getKilledEnemyNum(static_cast<u32>(stageNo), static_cast<u32>(enemyId));
     u32 t1 = mDieEmNum;
     mDieEmNum = t1 + t0;
@@ -2923,14 +2971,17 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkWorldManageQuestFlagO
 }
 
 bool cQuestTask::cQuestProcess::checkTouchEventBoard(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 665)) & 4) >> 2);
 }
 
 bool cQuestTask::cQuestProcess::checkOpenEntryRaidBoss(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 665)) & 8) >> 3);
 }
 
 bool cQuestTask::cQuestProcess::checkOepnEntryFortDefense(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 665)) & 16) >> 4);
 }
 
@@ -2952,18 +3003,22 @@ bool cQuestTask::cQuestProcess::checkLostMainPawn(s32 param01, s32 param02, s32 
 }
 
 bool cQuestTask::cQuestProcess::checkSpTalkNpc(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 666)) & 1);
 }
 
 bool cQuestTask::cQuestProcess::checkOepnJobMaster(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 665)) & 32) >> 5);
 }
 
 bool cQuestTask::cQuestProcess::checkTouchRimStone(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 665)) & 64) >> 6);
 }
 
 bool cQuestTask::cQuestProcess::checkGetAchievement(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 665)) >> 7);
 }
 
@@ -2972,6 +3027,7 @@ bool cQuestTask::cQuestProcess::checkDummyNotProgress(s32 param01, s32 param02, 
 }
 
 bool cQuestTask::cQuestProcess::checkDieRaidBoss(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (!sQuestManagerExt::getInstance()->isCycleContentsTimerZero()) {
         u32 num = sEnemyManager::getInstance()->getUnitNum();
         if (num != 0) {
@@ -3056,6 +3112,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkTutorialTalkNpc(s32 s
 }
 
 bool cQuestTask::cQuestProcess::checkIsLogin(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
         return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 704)) & 8) >> 3);
     } else {
@@ -3077,6 +3134,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsKilledTargetEnemySe
 }
 
 bool cQuestTask::cQuestProcess::checkIsKilledTargetEmSetGrpNoMarker(s32 flagNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     unsigned int i0_3;
     u32 v0_11;
     unsigned long v2_3;
@@ -3128,6 +3186,7 @@ bool cQuestTask::cQuestProcess::checkIsLeftCycleTimer(s32 timeSec, s32 param02, 
 }
 
 bool cQuestTask::cQuestProcess::checkOmEndText(s32 stageNo, s32 groupNo, s32 setNo, s32 param04) {
+    // Approximate from the ELF
     if (sQuestManagerExt::getInstance()->isEndTextOm(static_cast<u32>(stageNo), static_cast<u32>(groupNo), setNo)) {
         return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 666)) & 4) >> 2);
     } else {
@@ -3136,6 +3195,7 @@ bool cQuestTask::cQuestProcess::checkOmEndText(s32 stageNo, s32 groupNo, s32 set
 }
 
 bool cQuestTask::cQuestProcess::checkQuestOmEndText(s32 stageNo, s32 groupNo, s32 setNo, s32 param04) {
+    // Approximate from the ELF
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     u32 t1 = t0->getQuestSeq(getQuestTask()->getQuestId());
     if (t0->isEndTextOm(static_cast<u32>(stageNo), static_cast<u32>(groupNo), setNo, t1)) {
@@ -3147,6 +3207,7 @@ bool cQuestTask::cQuestProcess::checkQuestOmEndText(s32 stageNo, s32 groupNo, s3
 }
 
 bool cQuestTask::cQuestProcess::checkOpenAreaMaster(s32 areaId, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if ((areaId != 0) && (areaId != static_cast<int>(sQuestManagerExt::getInstance()->getAreaId()))) {
         return false;
     }
@@ -3154,6 +3215,7 @@ bool cQuestTask::cQuestProcess::checkOpenAreaMaster(s32 areaId, s32 param02, s32
 }
 
 bool cQuestTask::cQuestProcess::checkHaveItemAllBag(s32 itemId, s32 itemNum, s32 param03, s32 param04) {
+    // Approximate from the ELF
     updateDeliverItemInfo(static_cast<u32>(itemId), static_cast<u32>(itemNum));
     if (getQuestTask()->getQuestType() == nQuest::QUEST_TYPE_LIGHT) {
         cQuestManagerBase* t0 = sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_LIGHT);
@@ -3176,14 +3238,17 @@ bool cQuestTask::cQuestProcess::checkHaveItemAllBag(s32 itemId, s32 itemNum, s32
 }
 
 bool cQuestTask::cQuestProcess::checkOpenNewspaper(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 666)) & 32) >> 5);
 }
 
 bool cQuestTask::cQuestProcess::checkOpenQuestBoard(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 666)) & 64) >> 6);
 }
 
 bool cQuestTask::cQuestProcess::checkStageNoWithoutMarker(s32 stageNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
         if (sArea::getInstance()->mpArea[2]->cArea::isInit() && ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 324)) == 0xFFFFFFFFu)) {
             return (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 176)) == static_cast<unsigned int>(stageNo);
@@ -3206,6 +3271,7 @@ bool cQuestTask::cQuestProcess::checkIsExistSecondPawn(s32 param01, s32 param02,
 }
 
 bool cQuestTask::cQuestProcess::checkIsOrderJobTutorialQuest(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     sQuestManagerExt::getInstance()->csLock();
     u32 t0 = sQuestManagerExt::getInstance()->getJobTutorialQuestOrderNum();
     if (t0 == 1) {
@@ -3225,6 +3291,7 @@ bool cQuestTask::cQuestProcess::checkIsOrderJobTutorialQuest(s32 param01, s32 pa
 }
 
 bool cQuestTask::cQuestProcess::checkIsOpenWarehouse(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 668)) & 64) >> 6);
 }
 
@@ -3254,6 +3321,7 @@ bool cQuestTask::cQuestProcess::checkIsMyquestLayoutFlagOn(s32 FlagNo, s32 param
 }
 
 bool cQuestTask::cQuestProcess::checkIsMyquestLayoutFlagOff(s32 FlagNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->mLeaderCharacterId != static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->mLobbyCharacterId) {
         if (!getQuestTask()->isSoloQuest()) {
             if (mIsLeaderOnly) {
@@ -3281,18 +3349,22 @@ bool cQuestTask::cQuestProcess::checkIsMyquestLayoutFlagOff(s32 FlagNo, s32 para
 }
 
 bool cQuestTask::cQuestProcess::checkIsOpenWarehouseReward(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 668)) >> 7);
 }
 
 bool cQuestTask::cQuestProcess::checkIsOrderLightQuest(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 666)) >> 7);
 }
 
 bool cQuestTask::cQuestProcess::checkIsOrderWorldQuest(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 667)) & 1);
 }
 
 bool cQuestTask::cQuestProcess::checkIsLostMainPawn(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 667)) & 2) >> 1);
 }
 
@@ -3309,6 +3381,7 @@ bool cQuestTask::cQuestProcess::checkIsBadStatus(s32 param01, s32 param02, s32 p
 }
 
 bool cQuestTask::cQuestProcess::checkCheckAreaRank(s32 AreaId, s32 AreaRank, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return sQuestManagerExt::getInstance()->getAreaMasterRank(static_cast<u32>(AreaId)) >= static_cast<unsigned int>(AreaRank);
 }
 
@@ -3321,6 +3394,7 @@ bool cQuestTask::cQuestProcess::checkEnablePartyWarp(s32 param01, s32 param02, s
 }
 
 bool cQuestTask::cQuestProcess::checkIsHugeble(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 667)) & 4) >> 2);
 }
 
@@ -3330,18 +3404,22 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsDownEnemy(s32 param
 }
 
 bool cQuestTask::cQuestProcess::checkOpenAreaMasterSupplies(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 667)) & 8) >> 3);
 }
 
 bool cQuestTask::cQuestProcess::checkOpenEntryBoard(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 667)) & 16) >> 4);
 }
 
 bool cQuestTask::cQuestProcess::checkNoticeInterruptContents(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 667)) & 32) >> 5);
 }
 
 bool cQuestTask::cQuestProcess::checkOpenRetrySelect(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 667)) & 64) >> 6);
 }
 
@@ -3351,14 +3429,17 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsPlWeakening(s32 par
 }
 
 bool cQuestTask::cQuestProcess::checkNoticePartyInvite(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(getQuestTask()) + 664)) >> 31);
 }
 
 bool cQuestTask::cQuestProcess::checkIsKilledAreaBoss(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(getQuestTask()) + 668)) & 1u);
 }
 
 bool cQuestTask::cQuestProcess::checkIsPartyReward(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 668)) & 2) >> 1);
 }
 
@@ -3379,18 +3460,22 @@ bool cQuestTask::cQuestProcess::checkIsFullBag(s32 param01, s32 param02, s32 par
 }
 
 bool cQuestTask::cQuestProcess::checkOpenCraftExam(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 668)) & 4) >> 2);
 }
 
 bool cQuestTask::cQuestProcess::checkLevelUpCraft(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 668)) & 8) >> 3);
 }
 
 bool cQuestTask::cQuestProcess::checkIsClearLightQuest(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 668)) & 16) >> 4);
 }
 
 bool cQuestTask::cQuestProcess::checkOpenJobMasterReward(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 668)) & 32) >> 5);
 }
 
@@ -3408,6 +3493,7 @@ bool cQuestTask::cQuestProcess::checkIsLeaderAndJoinPawn(s32 pawnNum, s32 param0
 }
 
 bool cQuestTask::cQuestProcess::checkIsAcceptLightQuest(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 666)) >> 7);
 }
 
@@ -3417,6 +3503,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsReleaseWarpPoint(s3
 }
 
 bool cQuestTask::cQuestProcess::checkIsSetPlayerSkill(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 666)) & 8) >> 3);
 }
 
@@ -3445,6 +3532,7 @@ bool cQuestTask::cQuestProcess::checkCraft(s32 param01, s32 param02, s32 param03
 }
 
 bool cQuestTask::cQuestProcess::checkIsKilledTargetEnemySetGroupGmMain(s32 flagNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     unsigned int i0_3;
     u32 v0_11;
     unsigned long v2_3;
@@ -3492,6 +3580,7 @@ bool cQuestTask::cQuestProcess::checkIsKilledTargetEnemySetGroupGmMain(s32 flagN
 }
 
 bool cQuestTask::cQuestProcess::checkIsKilledTargetEnemySetGroupGmSub(s32 flagNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     unsigned int i0_3;
     u32 v0_11;
     unsigned long v2_3;
@@ -3561,10 +3650,12 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsLoginBugFixedOnly(s
 }
 
 bool cQuestTask::cQuestProcess::checkIsSearchClan(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 669)) & 1);
 }
 
 bool cQuestTask::cQuestProcess::checkIsOpenAreaListUi(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 669)) & 2) >> 1);
 }
 
@@ -3578,6 +3669,7 @@ bool cQuestTask::cQuestProcess::checkDevidePlayer(s32 param01, s32 param02, s32 
 }
 
 bool cQuestTask::cQuestProcess::checkNowPhase(s32 phaseId, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
         cQuestPhaseManager* pPhaseMgr = sQuestManagerExt::getInstance()->getQuestPhaseMgr();
         if (pPhaseMgr != nullptr) {
@@ -3592,10 +3684,12 @@ bool cQuestTask::cQuestProcess::checkNowPhase(s32 phaseId, s32 param02, s32 para
 }
 
 bool cQuestTask::cQuestProcess::checkIsReleasePortal(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 669)) & 8) >> 3);
 }
 
 bool cQuestTask::cQuestProcess::checkIsGetAppraiseItem(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 669)) & 16) >> 4);
 }
 
@@ -3604,6 +3698,7 @@ bool cQuestTask::cQuestProcess::checkIsSetPartnerPawn(s32 param01, s32 param02, 
 }
 
 bool cQuestTask::cQuestProcess::checkIsPresentPartnerPawn(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 669)) & 4) >> 2);
 }
 
@@ -3642,6 +3737,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsFinishedEventOrderN
 }
 
 bool cQuestTask::cQuestProcess::checkIsPresentPartnerPawnNoMarker(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 669)) & 4) >> 2);
 }
 
@@ -3687,6 +3783,7 @@ bool cQuestTask::cQuestProcess::checkIsResetInstanceArea(s32 param01, s32 param0
 }
 
 bool cQuestTask::cQuestProcess::checkCheckMoonAge(s32 moonAgeStart, s32 moonAgeEnd, s32 param03, s32 param04) {
+    // Approximate from the ELF
     s32 moonAge = sGame::getInstance()->getMoonAge();
     if (moonAgeStart == moonAgeEnd) {
         return moonAgeStart == moonAge;
@@ -3705,6 +3802,7 @@ bool cQuestTask::cQuestProcess::checkCheckMoonAge(s32 moonAgeStart, s32 moonAgeE
 }
 
 bool cQuestTask::cQuestProcess::checkIsOrderPawnQuest(s32 orderGroupSerial, s32 noOrderGroupSerial, s32 param03, s32 param04) {
+    // Approximate from the ELF
     getQuestTask()->addTalkData(7100u, 0u);
     nQuest::cTalkData* pTalkData = getQuestTask()->getTalkData(7100u);
     if (pTalkData != nullptr) {
@@ -3720,6 +3818,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsTakePictures(s32 pa
 }
 
 bool cQuestTask::cQuestProcess::checkIsStageForMainQuest(s32 stageNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (sQuestManagerExt::getInstance()->isBlankLeaderOrder()) {
         if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
             if (sArea::getInstance()->mpArea[2]->cArea::isInit() && ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 324)) == 0xFFFFFFFFu)) {
@@ -3731,6 +3830,7 @@ bool cQuestTask::cQuestProcess::checkIsStageForMainQuest(s32 stageNo, s32 param0
 }
 
 bool cQuestTask::cQuestProcess::checkIsReleasePawnExpedition(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
         if (sArea::getInstance()->mpArea[2]->cArea::isInit()) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 324)) == 0xFFFFFFFFu) {
@@ -3758,6 +3858,7 @@ bool cQuestTask::cQuestProcess::checkOpenPpMode(s32 param01, s32 param02, s32 pa
 }
 
 bool cQuestTask::cQuestProcess::checkPpNotLess(s32 point, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     cPlayPointInfo* playPointInfo = sGame::getInstance()->getPlayPointInfo();
     if (playPointInfo != nullptr) {
         cPlayPointInfo::cPlayPoint* playPoint = playPointInfo->getMyPlayPoint();
@@ -3772,14 +3873,17 @@ bool cQuestTask::cQuestProcess::checkPpNotLess(s32 point, s32 param02, s32 param
 }
 
 bool cQuestTask::cQuestProcess::checkOpenPpShop(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 669)) & 64) >> 6);
 }
 
 bool cQuestTask::cQuestProcess::checkTouchClanBoard(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 669)) >> 7);
 }
 
 bool cQuestTask::cQuestProcess::checkIsOneOffGather(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 670)) & 1);
 }
 
@@ -3813,6 +3917,7 @@ bool cQuestTask::cQuestProcess::checkIsOmBrokenQuestNoMarker(s32 stageNo, s32 gr
 }
 
 bool cQuestTask::cQuestProcess::checkKeyItemPointEq(s32 idx, s32 num, s32 param03, s32 param04) {
+    // Approximate from the ELF
     return num == static_cast<int>(getQuestTask()->getTaskParam().getKeyItemPoint(static_cast<u32>(idx)));
 }
 
@@ -3846,6 +3951,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsTakePicturesNpc(s32
 }
 
 bool cQuestTask::cQuestProcess::checkSayMessage(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     t0->addCheckSayMessage(getQuestTask()->getQuestId(), static_cast<u32>(param01));
     return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 706)) & 1);
@@ -3931,6 +4037,7 @@ bool cQuestTask::cQuestProcess::resultStageJump(s32 stageNo, s32 startPos, s32 p
 }
 
 __attribute__((weak)) bool cQuestTask::cQuestProcess::resultEventExec(s32 stageNo, s32 eventNo, s32 jumpStageNo, s32 jumpStartPosNo) {
+    // Approximate from the ELF
     sEventManager* t0 = sEventManager::getInstance();
     cEventParam* pParam = t0->getEventParam(t0->getEventID(stageNo, eventNo));
     if (pParam != nullptr) {
@@ -4027,6 +4134,7 @@ bool cQuestTask::cQuestProcess::resultAddMarkerAtDest(s32 stageNo, s32 x, s32 y,
 }
 
 bool cQuestTask::cQuestProcess::resultAddResultPoint(s32 tableIndex, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     cCycleQuestManagerBase* pCycleMgr = static_cast<cCycleQuestManagerBase*>(t0->getQuestManager(getQuestTask()->getQuestType()));
     if (pCycleMgr != nullptr) {
@@ -4131,6 +4239,7 @@ bool cQuestTask::cQuestProcess::resultAddCyclePurpose(s32 announceNo, s32 type, 
         7,
         5,
     };
+    // Approximate from the ELF
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     cCycleQuestManagerBase* pMgr = static_cast<cCycleQuestManagerBase*>(t0->getQuestManager(getQuestTask()->getQuestType()));
     if (pMgr != nullptr) {
@@ -4145,6 +4254,7 @@ bool cQuestTask::cQuestProcess::resultAddCyclePurpose(s32 announceNo, s32 type, 
 }
 
 bool cQuestTask::cQuestProcess::resultRemoveCyclePurpose(s32 announceNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     cCycleQuestManagerBase* pMgr = static_cast<cCycleQuestManagerBase*>(t0->getQuestManager(getQuestTask()->getQuestType()));
     if (pMgr != nullptr) {
@@ -4165,6 +4275,7 @@ bool cQuestTask::cQuestProcess::resultSetCheckPoint(s32 param01, s32 param02, s3
 }
 
 bool cQuestTask::cQuestProcess::resultReturnCheckPoint(s32 processNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mProcessNo) == static_cast<unsigned int>(processNo)) {
         mIsReturnCheckPoint = true;
         sQuestManagerExt::getInstance()->requestRestoreBgm(false);
@@ -4226,6 +4337,7 @@ bool cQuestTask::cQuestProcess::resultTutorialEnemyInvincibleOn(s32 param01, s32
 }
 
 bool cQuestTask::cQuestProcess::resultResetTutorialFlag(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     sQuestManagerExt::getInstance()->csLock();
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sFlag::getInstance()) + 868) = 0;
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sFlag::getInstance()) + 860) = 0;
@@ -4376,6 +4488,7 @@ bool cQuestTask::cQuestProcess::resultEnableGetSetQuestList(s32 param01, s32 par
 }
 
 bool cQuestTask::cQuestProcess::resultStartMissionAnnounce(s32 param01, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     cQuestTask* t1 = getQuestTask();
     t0->callQuestAnnounce(t1, 6, t1->getPurposeForParty(), false, 1);
@@ -4387,6 +4500,7 @@ bool cQuestTask::cQuestProcess::resultStageAnnounce(s32 type, s32 num, s32 param
         9,
         10,
     };
+    // Approximate from the ELF
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     cQuestTask* t1 = getQuestTask();
     int t2 = announceTypeTbl[type];
@@ -4400,6 +4514,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::resultReleaseAnnounce(s32 
 }
 
 bool cQuestTask::cQuestProcess::resultButtonGuideFlagOn(s32 buttonGuideNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(buttonGuideNo)) {
         case 0:
         {
@@ -4429,6 +4544,7 @@ bool cQuestTask::cQuestProcess::resultButtonGuideFlagOn(s32 buttonGuideNo, s32 p
 }
 
 bool cQuestTask::cQuestProcess::resultButtonGuideFlagOff(s32 buttonGuideNo, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(buttonGuideNo)) {
         case 0:
         {
@@ -4476,6 +4592,7 @@ bool cQuestTask::cQuestProcess::resultExeEventAfterStageJumpContinue(s32 stageNo
 }
 
 bool cQuestTask::cQuestProcess::resultPlayMessage(s32 groupNo, s32 waitTime, s32 param03, s32 param04) {
+    // Approximate from the ELF
     sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
     cTalkMsgData* pMsgData = t0->getQuestMessageData(getQuestTask()->getQuestId());
     if (pMsgData != nullptr) {
@@ -4526,6 +4643,7 @@ bool cQuestTask::cQuestProcess::resultRefreshOmKeyDisp(s32 param01, s32 param02,
 }
 
 bool cQuestTask::cQuestProcess::resultSwitchPawnQuestTalk(s32 type, s32 param02, s32 param03, s32 param04) {
+    // Approximate from the ELF
     static_cast<cPawnQuestManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_PAWN))->switchTalk(static_cast<signed char>(type));
     return false;
 }

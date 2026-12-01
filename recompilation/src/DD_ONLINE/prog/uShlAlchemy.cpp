@@ -70,6 +70,7 @@ void cShlParamAlchemy::createPropertySE(MtPropertyList& s) {
 }
 
 cShlParamAlchemy::~cShlParamAlchemy() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cShlParamAlchemy::copy(const cShlParamBase* pParamBase) {
@@ -82,6 +83,7 @@ inline cShlParamAlchemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cShlParamAlchemy::MyDTI cShlParamAlchemy::DTI("cShlParamAlchemy", &::cShlParamStick::DTI, 416ul, 0u, 0u);
 
 MtObject* cShlParamAlchemy::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamAlchemy;
 }
 
@@ -122,6 +124,7 @@ inline cShlParamAlchemyCS03::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cShlParamAlchemyCS03::MyDTI cShlParamAlchemyCS03::DTI("cShlParamAlchemyCS03", &::cShlParamAlchemy::DTI, 464ul, 0u, 0u);
 
 MtObject* cShlParamAlchemyCS03::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamAlchemyCS03;
 }
 
@@ -152,6 +155,7 @@ const cShlParamAlchemy* uShlAlchemy::getShlParam() const {
 }
 
 uShlAlchemy::~uShlAlchemy() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uShlAlchemy::setup() {
@@ -182,6 +186,7 @@ void uShlAlchemy::updateEfcHandle() {
 }
 
 void uShlAlchemy::kill() {
+    // Approximate from the ELF
     if (mpAlchemyMaxEfcHandle != nullptr) {
         static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpAlchemyMaxEfcHandle, 4u);
         mpAlchemyMaxEfcHandle = nullptr;
@@ -262,6 +267,7 @@ __attribute__((weak)) void uShlAlchemyCS03::checkDamageAlchemy(cHitInfo* pHitInf
 }
 
 void uShlAlchemyCS03::evAlchemyValueZero() {
+    // Approximate from the ELF
     mPartsDisp[14] = 0;
     mPartsDisp[15] = 0;
     mPartsDisp[12] = 0;

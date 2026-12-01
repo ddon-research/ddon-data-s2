@@ -20,6 +20,7 @@ void* cPrimTagManager::operator new(size_t sz, u32 align) {
 }
 
 cPrimTagManager::cPrimTagManager(u32 size) {
+    // Approximate from the ELF
     mpIndexTags = nullptr;
     mpPrimTags = nullptr;
     mSize = size;

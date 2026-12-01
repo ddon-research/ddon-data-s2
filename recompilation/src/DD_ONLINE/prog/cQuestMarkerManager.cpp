@@ -274,6 +274,7 @@ MtUI* cQuestMarkerManager::createUI(MtProperty& prop) {
 }
 
 void cQuestMarkerManager::release() {
+    // Approximate from the ELF
     if (mSetupQuestListMarker.mpArray != nullptr) {
         MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSetupQuestListMarker.mpArray));
     }
@@ -517,6 +518,7 @@ __attribute__((weak)) bool cQuestMarkerManager::cMarkerData::setupMarkerAtLayout
 }
 
 cQuestMarkerManager::cMarkerData::~cMarkerData() {
+    // Approximate from the ELF
     if (mMarker.mLength != 0) {
         u32 v0_0 = mMarker.mLength;
         unsigned int i0_3 = 0;
@@ -574,6 +576,7 @@ __attribute__((weak)) void cQuestMarkerManager::cQuestSetMarkerInfoStage::move()
 }
 
 cQuestMarkerManager::cQuestSetMarkerInfoStage::~cQuestSetMarkerInfoStage() {
+    // Approximate from the ELF
     if (mpMarkerInfoNpc != nullptr) {
         mpMarkerInfoNpc->release();
         mpMarkerInfoNpc = nullptr;
@@ -615,6 +618,7 @@ __attribute__((weak)) void cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::mo
 }
 
 cQuestMarkerManager::cQuestSetMarkerInfoFieldArea::~cQuestSetMarkerInfoFieldArea() {
+    // Approximate from the ELF
     if (mpMarkerInfoNpc != nullptr) {
         mpMarkerInfoNpc->release();
         mpMarkerInfoNpc = nullptr;

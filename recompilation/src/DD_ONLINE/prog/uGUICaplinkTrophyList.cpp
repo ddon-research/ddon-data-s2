@@ -36,6 +36,7 @@ void* uGUICaplinkTrophyList::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUICaplinkTrophyList::~uGUICaplinkTrophyList() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -143,8 +144,7 @@ inline uGUICaplinkTrophyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 uGUICaplinkTrophyList::MyDTI uGUICaplinkTrophyList::DTI("uGUICaplinkTrophyList", &::uGUIBase::DTI, 5584ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICaplinkTrophyList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkTrophyList::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICaplinkTrophyList;
 }
 
 const MtDTI& uGUICaplinkTrophyList::cListItem::getDTI() const {

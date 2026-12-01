@@ -59,6 +59,7 @@ inline cShlParamCustomSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cShlParamCustomSpline::MyDTI cShlParamCustomSpline::DTI("cShlParamCustomSpline", &::cShlParamSpline::DTI, 560ul, 0u, 0u);
 
 MtObject* cShlParamCustomSpline::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamCustomSpline;
 }
 

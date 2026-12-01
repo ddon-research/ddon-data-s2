@@ -100,6 +100,7 @@ __attribute__((weak)) bool cLayoutSetOm::deleteAllUnit() {
 }
 
 void cLayoutSetOm::deleteUnit(MtObject* pObj) {
+    // Approximate from the ELF
     const MtDTI& t0 = pObj->getDTI();
     MT_CTSTR v0_1 = cOmControl::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {

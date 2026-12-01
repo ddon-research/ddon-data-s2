@@ -49,6 +49,7 @@ inline nCaplink::UserProfileContentModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_nam
 nCaplink::UserProfileContentModifyReqCtx::MyDTI nCaplink::UserProfileContentModifyReqCtx::DTI("UserProfileContentModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
 
 MtObject* nCaplink::UserProfileContentModifyReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::UserProfileContentModifyReqCtx;
 }
 

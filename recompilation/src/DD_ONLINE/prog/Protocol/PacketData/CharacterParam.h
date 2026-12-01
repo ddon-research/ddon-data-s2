@@ -297,6 +297,10 @@ inline CDataPlayPointData::CDataPlayPointData() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline void* CDataCharacterInfo::operator new(size_t sz, u32 align) {
+    return CDataCharacterInfo::getAllocator()->memAlloc(sz, align, CDataCharacterInfo::DTI.getID());
+}
+
 inline MtAllocator* CDataCharacterInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCharacterInfo::DTI);
 }

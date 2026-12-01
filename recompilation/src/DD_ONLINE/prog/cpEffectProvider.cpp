@@ -40,6 +40,7 @@ __attribute__((weak)) void cpEffectProvider::setup() {
 }
 
 void cpEffectProvider::after() {
+    // Approximate from the ELF
     if (mpOwner != nullptr) {
         for (u32 i = 0; i != 16; i = i + 1u) {
             if (mpMotSync[i] != nullptr) {

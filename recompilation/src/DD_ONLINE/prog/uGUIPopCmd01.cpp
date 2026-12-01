@@ -81,6 +81,7 @@ void uGUIPopCmd01::move() {
 }
 
 void uGUIPopCmd01::deleteDuplicateAll() {
+    // Approximate from the ELF
     this->uGUIBase::deleteDuplicateInstanceAll();
     if (mItems.mLength != 0) {
         u32 v0_0 = mItems.mLength;
@@ -136,6 +137,7 @@ s32 uGUIPopCmd01::getSMenuCursorY() {
 }
 
 void uGUIPopCmd01::updateInit() {
+    // Approximate from the ELF
     executeWindow(false);
     if (mPosInit) {
         if (mPosReserve.x == MtVector3::Zero.x) {
@@ -177,6 +179,7 @@ void uGUIPopCmd01::updateInit() {
 }
 
 void uGUIPopCmd01::updateWait() {
+    // Approximate from the ELF
     executeWindow(true);
     u32 i = 0;
     if (mItems.mLength != 0) {

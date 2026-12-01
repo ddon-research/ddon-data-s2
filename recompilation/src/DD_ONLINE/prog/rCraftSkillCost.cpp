@@ -89,11 +89,13 @@ template cCraftSkillCostData* rTbl2<cCraftSkillCostData>::getData(unsigned int);
 
 template bool rTbl2<cCraftSkillCostData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCraftSkillCostData>::loadCore(MtDataReader&);
 
 template const cCraftSkillCostData* rTbl2<cCraftSkillCostData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCraftSkillCostData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCraftSkillCostData>::~rTbl2();
 

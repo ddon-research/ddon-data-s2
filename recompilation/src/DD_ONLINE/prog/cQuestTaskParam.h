@@ -274,6 +274,14 @@ inline cQuestTaskParam::cQuestPoint::cQuestPoint() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cQuestTaskParam::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cQuestTaskParam::DTI);
+}
+
+inline void* cQuestTaskParam::operator new(size_t sz, u32 align) {
+    return cQuestTaskParam::getAllocator()->memAlloc(sz, align, cQuestTaskParam::DTI.getID());
+}
+
 inline void cQuestTaskParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cQuestTaskParam::DTI)->memFree(p_addr);
 }

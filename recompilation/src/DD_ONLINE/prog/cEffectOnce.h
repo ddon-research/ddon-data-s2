@@ -185,6 +185,12 @@ inline void* cOnceRequestEffectType::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cOnceRequestEffectType::cOnceRequestEffectType() {
+    this->mORETD.::MtArray::mpArray = nullptr;
+    this->mORETD.::MtArray::mLength = 0;
+    this->mORETD.::MtArray::mBufsiz = 0;
+}
+
 inline void* cOnceRequestEffectTypeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -200,6 +206,10 @@ inline void* cOnceRequestEffectTypeSuperErosionCamData::operator new(size_t sz, 
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* cOnceRequestEffectType::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cOnceRequestEffectType::DTI)->memAlloc(sz, align, ::cOnceRequestEffectType::DTI.::MtDTI::getID());
+}
 
 inline void cOnceRequestEffectType::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cOnceRequestEffectType::DTI)->memFree(p_addr);

@@ -16,6 +16,7 @@ __attribute__((weak)) nPhysics::AABB nPhysics::Phantom::get_circumscribed_aabb()
 }
 
 void nPhysics::Phantom::update() {
+    // Approximate from the ELF
     if (!mUpdate) {
         return;
     }

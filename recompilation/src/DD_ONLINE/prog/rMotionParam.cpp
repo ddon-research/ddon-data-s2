@@ -53,11 +53,13 @@ template cMotionParam* rTbl2<cMotionParam>::getData(unsigned int);
 
 template bool rTbl2<cMotionParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cMotionParam>::loadCore(MtDataReader&);
 
 template const cMotionParam* rTbl2<cMotionParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cMotionParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cMotionParam>::~rTbl2();
 

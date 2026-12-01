@@ -20,6 +20,7 @@ void* cCharParamEnemyFly::operator new(size_t sz, u32 align) {
 }
 
 cCharParamEnemyFly::cCharParamEnemyFly() {
+    // Approximate from the ELF
     mHoverAltitude[3] = 0.0f;
     mHoverAltitude[1] = 0.0f;
     mHoverAltitude[2] = 0.0f;
@@ -55,6 +56,7 @@ inline cCharParamEnemyFly::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cCharParamEnemyFly::MyDTI cCharParamEnemyFly::DTI("cCharParamEnemyFly", &::cCharParamEnemy::DTI, 520ul, 0u, 0u);
 
 MtObject* cCharParamEnemyFly::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCharParamEnemyFly;
 }
 

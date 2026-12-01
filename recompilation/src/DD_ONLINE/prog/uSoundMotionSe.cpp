@@ -33,6 +33,7 @@ const MtDTI& uSoundMotionSe::getDTI() const {
 }
 
 uSoundMotionSe::uSoundMotionSe() {
+    // Approximate from the ELF
     mpMotionSe = nullptr;
     mpTarModel = nullptr;
     mpAttributeSe = nullptr;
@@ -105,6 +106,7 @@ uSoundMotionSe::uSoundMotionSe() {
 }
 
 __attribute__((noinline)) uSoundMotionSe::~uSoundMotionSe() {
+    // Approximate from the ELF
     for (unsigned int i0_3 = 0; i0_3 != 16; i0_3 = i0_3 + 1u) {
         if (mpRequest[i0_3] != nullptr) {
             mpRequest[i0_3]->cResource::release();
@@ -324,6 +326,7 @@ void uSoundMotionSe::requestStream(rSoundStreamRequest* pRequest, u32 reqNo, u32
 }
 
 void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId) {
+    // Approximate from the ELF
     if ((sSound::mpInstance) != nullptr) {
         if (pRequest != nullptr) {
             const MtDTI& t0 = pRequest->getDTI();
@@ -359,6 +362,7 @@ void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId) {
 }
 
 void uSoundMotionSe::requestSe(cResource* pRequest, u32 reqNo, u32 thisId, MtVector3& pos) {
+    // Approximate from the ELF
     if ((sSound::mpInstance) != nullptr) {
         if (pRequest != nullptr) {
             const MtDTI& t0 = pRequest->getDTI();
@@ -440,6 +444,7 @@ u8 uSoundMotionSe::getMotSeSeqNum() {
 }
 
 s16 uSoundMotionSe::getReqNo(rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA* pMotionSeData) {
+    // Approximate from the ELF
     if (pMotionSeData != nullptr) {
         return static_cast<s16>(static_cast<unsigned short>(getReqId(pMotionSeData)));
     } else {

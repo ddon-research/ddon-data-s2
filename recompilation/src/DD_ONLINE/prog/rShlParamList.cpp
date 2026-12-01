@@ -51,6 +51,7 @@ inline cShlGroupParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cShlGroupParam::MyDTI cShlGroupParam::DTI("cShlGroupParam", &::MtObject::DTI, 104ul, 0u, 0u);
 
 MtObject* cShlGroupParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlGroupParam;
 }
 
@@ -73,6 +74,7 @@ __attribute__((weak)) void rShlParamList::clear() {
 }
 
 bool rShlParamList::load(MtStream& in) {
+    // Approximate from the ELF
     MtSerializer sz(65536);
     bool b4_11;
     if (sz.deserializeBinary(in, static_cast<u16>(31), static_cast<MtObject*>(this), MtSerializer::MODE_STATE) == nullptr) {
@@ -134,6 +136,7 @@ inline rShlParamList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 rShlParamList::MyDTI rShlParamList::DTI("rShlParamList", &::cResource::DTI, 160ul, 0u, 0u);
 
 MtObject* rShlParamList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rShlParamList;
 }
 

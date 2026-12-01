@@ -250,6 +250,7 @@ __attribute__((weak)) void sEffectExt::setEffect(rEffectProvider* pEPV, s32 Inde
 }
 
 void sEffectExt::setTypeEffect(rEffectProvider* pEPV, u32 effectType, const sEffectExt::EfcParam& param, uDDOModel* pOrigin, MtTypedArray<cEfcHandle>* pEffects) {
+    // Approximate from the ELF
     if (pEPV != nullptr) {
         u32 effectIndexSize = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pEPV) + 136);
         if (effectIndexSize != 0) {
@@ -339,6 +340,7 @@ void sEffectExt::setTypeEffect(rEffectProvider* pEPV, u32 effectType, const sEff
 }
 
 void sEffectExt::setTypeEffect(rEffectProvider* pEPV, s32 indexNo, u32 effectType, const sEffectExt::EfcParam& param, uDDOModel* pOrigin, MtTypedArray<cEfcHandle>* pEffects) {
+    // Approximate from the ELF
     if (pEPV != nullptr) {
         if (indexNo > -1) {
             if (indexNo < static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pEPV) + 136))) {
@@ -434,6 +436,7 @@ __attribute__((weak)) void sEffectExt::setEffectConstParam(uEffectExt* pEffectUn
 }
 
 uEffectExt* sEffectExt::setEffectStayQuat(rEffectList* pResource, uDDOModel* pParent, const MtQuaternion& Quat, const MtVector3& Pos, uDDOModel* pActor, u32 group, u32 material, u32 custom, MOVE_LINE MoveLine) {
+    // Approximate from the ELF
     uEffectExt* pEffectUnit = static_cast<uEffectExt*>(newEffect());
     if (pEffectUnit != nullptr) {
         pEffectUnit->setParam(pResource, group, material, Quat, Pos, 4u);
@@ -448,6 +451,7 @@ uEffectExt* sEffectExt::setEffectStayQuat(rEffectList* pResource, uDDOModel* pPa
 }
 
 uEffectExt* sEffectExt::setEffectStayDir(rEffectList* pResource, uDDOModel* pParent, const MtVector3& Dir, const MtVector3& Pos, u32 AxisType, u32 Order, uDDOModel* pActor, u32 group, u32 material, u32 custom, MOVE_LINE MoveLine) {
+    // Approximate from the ELF
     uEffectExt* pEffectUnit = static_cast<uEffectExt*>(newEffect());
     if (pEffectUnit != nullptr) {
         pEffectUnit->setParam(pResource, group, material, Dir, Pos, Order, AxisType);
@@ -524,8 +528,36 @@ __attribute__((weak)) void sEffectExt::setScrEffect(rEffectProvider* pResource, 
 }
 
 __attribute__((weak)) void sEffectExt::setEnchantEffect(uDDOModel* pUsePlayer, uDDOModel* pTargetWeapon, u32 elemType, bool isSub, MtTypedArray<cEfcHandle>* pEffects) {
-    DDON_STUB("sEffectExt::setEnchantEffect")
-    /* stub */
+    if (pUsePlayer != nullptr && pTargetWeapon != nullptr) {
+        // workaround
+        alignas(16) u8 t1[sizeof(EfcParam)];
+        EfcParam& param = *reinterpret_cast<EfcParam*>(t1);
+    
+        param.mPosition = MtVector3::Zero;
+        param.mDirection = MtVector3::Zero;
+        param.mMaterialFlag = 0u;
+        param.mScale = MtVector3::One;
+        param.mOptionFlag = 0u;
+        param.mMoveLine = LINE_21;
+        param.mCorrectColor.rgba = 0u;
+        param.mLoopFrame = -1;
+        param.mAxisType = 6u;
+        param.mOrder = 4u;
+        param.mExclusionTraits = 0u;
+        param.mMotSync = 0u;
+        param.mMotSyncLeave = 0u;
+        param.mMotSyncFreeSpeed = 0u;
+        param.__Reserve__ = 0u;
+        param.mMotSyncStartFrame = 0.0f;
+        param.mMotSyncEndFrame = 0.0f;
+        param.mMotSyncMotionNo = 0xffffu;
+        param.mMotSyncBlendIndex = 0xffu;
+        param.mDispCtrlFlag = 0u;
+    
+        param.mpParent = pTargetWeapon;
+        param.mJointNo = -1;
+        setEnchantEffect(pUsePlayer, param, elemType, isSub, pEffects);
+    }
 }
 
 __attribute__((weak)) void sEffectExt::setEnchantEffect(uDDOModel* pUsePlayer, u32 elemType, bool isSub, u32 jointNo, MtTypedArray<cEfcHandle>* pEffects) {
@@ -628,6 +660,7 @@ __attribute__((weak)) void sEffectExt::getEffect(cEfcHandle* pHandle, MtTypedArr
 }
 
 void sEffectExt::getEffect2D(cEfcHandle* pHandle, MtTypedArray<uEffect2DExt>* pArray) {
+    // Approximate from the ELF
     if (pHandle != nullptr) {
         if (pHandle->UnitType == 1) {
             if (mpEffect2D != nullptr) {
@@ -687,6 +720,7 @@ __attribute__((weak)) void sEffectExt::getCameraEffect(cEfcHandle* pHandle, MtTy
 }
 
 void sEffectExt::endEffect(cEfcHandle* pHandle, u32 endType) {
+    // Approximate from the ELF
     if (pHandle != nullptr) {
         const MtDTI& t0 = pHandle->getDTI();
         MT_CTSTR v0_1 = cEfcHandle::DTI.mName;
@@ -719,6 +753,7 @@ void sEffectExt::endEffect(cEfcHandle* pHandle, u32 endType) {
 }
 
 void sEffectExt::endEffect(MtTypedArray<cEfcHandle>* pEffects, u32 endType) {
+    // Approximate from the ELF
     u32 v2_0;
     if (pEffects->mLength == 0) {
         v2_0 = 0;
@@ -813,6 +848,7 @@ __attribute__((weak)) void sEffectExt::releaseEfcZone(u32 handle, u32 type) {
 }
 
 void sEffectExt::releaseEfcZoneAll() {
+    // Approximate from the ELF
     mZoneStack[0].releaseZoneAll();
     mZoneStack[1].releaseZoneAll();
     mZoneStack[2].releaseZoneAll();
@@ -890,6 +926,7 @@ bool sEffectExt::getZoneCheckPos(MtVector3& ckPos) {
 }
 
 bool sEffectExt::updateColorUpdateCount() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -937,6 +974,7 @@ const cOutlineParam* sEffectExt::getOutlineParam(sEffectExt::OUTLINE no) {
 }
 
 void sEffectExt::epvSetTimer(cEfcHandle* pHandle, u32 timer) {
+    // Approximate from the ELF
     if (pHandle != nullptr) {
         uEffectExt* t0 = getEffect(pHandle, 0u);
         if (t0 != nullptr) {
@@ -982,6 +1020,7 @@ void sEffectExt::epvSetTimer(cEfcHandle* pHandle, u32 timer) {
 }
 
 void sEffectExt::epvSetTransparency(cEfcHandle* pHandle, f32 rate) {
+    // Approximate from the ELF
     if (pHandle != nullptr) {
         uEffectExt* t0 = getEffect(pHandle, 0u);
         if (t0 != nullptr) {
@@ -1020,6 +1059,7 @@ void sEffectExt::epvSetTransparency(cEfcHandle* pHandle, f32 rate) {
 }
 
 void sEffectExt::epvSetPos(cEfcHandle* pHandle, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pHandle != nullptr) {
         uEffectExt* t0 = getEffect(pHandle, 0u);
         if (t0 != nullptr) {
@@ -1081,6 +1121,7 @@ void sEffectExt::epvSetPos(cEfcHandle* pHandle, const MtVector3& pos) {
 }
 
 void sEffectExt::epvSetScale(cEfcHandle* pHandle, const MtVector3& scale) {
+    // Approximate from the ELF
     if (pHandle != nullptr) {
         uEffectExt* t0 = getEffect(pHandle, 0u);
         if (t0 != nullptr) {
@@ -1239,6 +1280,7 @@ __attribute__((weak)) void sEffectExt::updateParentPtr() {
 }
 
 void sEffectExt::addInvalidHandle(cEfcHandle* pHandle) {
+    // Approximate from the ELF
     cEfcHandle* v0_0;
     if (pHandle != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
@@ -1442,9 +1484,9 @@ inline sEffectExt::cZoneEpvStack::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 sEffectExt::cZoneEpvStack::MyDTI sEffectExt::cZoneEpvStack::DTI("sEffectExt::cZoneEpvStack", &::MtObject::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sEffectExt::cZoneEpvStack::MyDTI::newInstance() const {
-    DDON_STUB("sEffectExt::cZoneEpvStack::MyDTI::newInstance")
-    return nullptr;
+MtObject* sEffectExt::cZoneEpvStack::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) sEffectExt::cZoneEpvStack;
 }
 
 const MtDTI& sEffectExt::cZoneEffectUnitLayout::getDTI() const {
@@ -1457,6 +1499,7 @@ inline sEffectExt::cZoneEffectUnitLayout::cZoneEffectUnitLayout() {
 }
 
 sEffectExt::cZoneEffectUnitLayout::~cZoneEffectUnitLayout() {
+    // Approximate from the ELF
     for (unsigned int i0_3 = 0; i0_3 != 256; i0_3 = i0_3 + 1u) {
         if (mpZoneEffectUnit.elems[i0_3] != nullptr) {
             delete mpZoneEffectUnit.elems[i0_3];
@@ -1512,6 +1555,7 @@ inline sEffectExt::cEfcCameraQuakeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 sEffectExt::cEfcCameraQuakeData::MyDTI sEffectExt::cEfcCameraQuakeData::DTI("sEffectExt::cEfcCameraQuakeData", &::MtObject::DTI, 96ul, 0u, 0u);
 
 MtObject* sEffectExt::cEfcCameraQuakeData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sEffectExt::cEfcCameraQuakeData;
 }
 
@@ -1524,6 +1568,7 @@ inline sEffectExt::cEfcCameraQuakeDataLarge::MyDTI::MyDTI(MT_CTSTR class_name, M
 sEffectExt::cEfcCameraQuakeDataLarge::MyDTI sEffectExt::cEfcCameraQuakeDataLarge::DTI("sEffectExt::cEfcCameraQuakeDataLarge", &::sEffectExt::cEfcCameraQuakeData::DTI, 96ul, 0u, 0u);
 
 MtObject* sEffectExt::cEfcCameraQuakeDataLarge::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sEffectExt::cEfcCameraQuakeDataLarge;
 }
 
@@ -1536,6 +1581,7 @@ inline sEffectExt::cEfcCameraQuakeDataMiddle::MyDTI::MyDTI(MT_CTSTR class_name, 
 sEffectExt::cEfcCameraQuakeDataMiddle::MyDTI sEffectExt::cEfcCameraQuakeDataMiddle::DTI("sEffectExt::cEfcCameraQuakeDataMiddle", &::sEffectExt::cEfcCameraQuakeData::DTI, 96ul, 0u, 0u);
 
 MtObject* sEffectExt::cEfcCameraQuakeDataMiddle::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sEffectExt::cEfcCameraQuakeDataMiddle;
 }
 
@@ -1548,6 +1594,7 @@ inline sEffectExt::cEfcCameraQuakeDataSmall::MyDTI::MyDTI(MT_CTSTR class_name, M
 sEffectExt::cEfcCameraQuakeDataSmall::MyDTI sEffectExt::cEfcCameraQuakeDataSmall::DTI("sEffectExt::cEfcCameraQuakeDataSmall", &::sEffectExt::cEfcCameraQuakeData::DTI, 96ul, 0u, 0u);
 
 MtObject* sEffectExt::cEfcCameraQuakeDataSmall::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sEffectExt::cEfcCameraQuakeDataSmall;
 }
 
@@ -1566,11 +1613,13 @@ template cVfxLightInfluence* rTbl2<cVfxLightInfluence>::getData(unsigned int);
 
 template bool rTbl2<cVfxLightInfluence>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cVfxLightInfluence>::loadCore(MtDataReader&);
 
 template const cVfxLightInfluence* rTbl2<cVfxLightInfluence>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cVfxLightInfluence>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cVfxLightInfluence>::~rTbl2();
 

@@ -33,6 +33,7 @@ const MtDTI& rQuestSequenceList::getDTI() const {
 }
 
 rQuestSequenceList::~rQuestSequenceList() {
+    // Approximate from the ELF
 }
 
 bool rQuestSequenceList::loadData(MtDataReader& r, cQuestSequence* pData) {
@@ -67,11 +68,13 @@ template cQuestSequence* rTbl2<cQuestSequence>::getData(unsigned int);
 
 template bool rTbl2<cQuestSequence>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cQuestSequence>::loadCore(MtDataReader&);
 
 template const cQuestSequence* rTbl2<cQuestSequence>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cQuestSequence>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cQuestSequence>::~rTbl2();
 

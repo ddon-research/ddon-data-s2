@@ -45,6 +45,7 @@ __attribute__((weak)) void sUnit::reset() {
 }
 
 void sUnit::move() {
+    // Approximate from the ELF
     nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_MOVE);
     if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
         return;
@@ -60,6 +61,7 @@ void sUnit::move() {
 }
 
 void sUnit::moveAfter() {
+    // Approximate from the ELF
     nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_MOVEAFTER);
     if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
         return;
@@ -75,6 +77,7 @@ void sUnit::moveAfter() {
 }
 
 void sUnit::sync() {
+    // Approximate from the ELF
     nSyncPoint::cSyncPointDefinition syncPoint(nSyncPoint::SP_BEFORE_SYNC);
     if (((sMain::mpInstance)->mSkip == 0) && (sMain::mpInstance)->mPause) {
         return;
@@ -210,6 +213,7 @@ __attribute__((weak)) void sUnit::applyWorldOffset(const MtVector3& offset, MOVE
 }
 
 bool sUnit::remove(cUnit* punit) {
+    // Approximate from the ELF
     if (punit != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -259,6 +263,7 @@ bool sUnit::remove(cUnit* punit) {
 }
 
 bool sUnit::addTop(MOVE_LINE n, cUnit* punit, u64 groupbit) {
+    // Approximate from the ELF
     if (punit != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -312,6 +317,7 @@ bool sUnit::addTop(MOVE_LINE n, cUnit* punit, u64 groupbit) {
 }
 
 __attribute__((weak)) bool sUnit::addBottom(MOVE_LINE n, cUnit* punit, u64 groupbit) {
+    // Approximate from the ELF
     if (punit != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -373,6 +379,7 @@ bool sUnit::addBottom(MOVE_LINE n, cUnit* punit, const cUnit* pSrcUnit) {
 }
 
 s32 sUnit::getUnitNum(MOVE_LINE n) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -397,6 +404,7 @@ s32 sUnit::getUnitNum(MOVE_LINE n) {
 }
 
 void sUnit::killAll(MOVE_LINE n) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -422,6 +430,7 @@ void sUnit::killAll(MOVE_LINE n) {
 }
 
 void sUnit::killAll() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -584,6 +593,7 @@ void sUnit::setDefaultUnitGroup(cUnit* punit) {
 }
 
 void sUnit::setUnitGroup(cUnit* punit, u32 group) {
+    // Approximate from the ELF
     if (punit == nullptr) {
         return;
     }
@@ -653,6 +663,7 @@ __attribute__((weak)) bool sUnit::isGroupMove(const cUnit* punit) const {
 }
 
 bool sUnit::isGroupMove(u32 group) const {
+    // Approximate from the ELF
     if (group < mGroupCount) {
         return ((static_cast<unsigned long>(mGroupMoveFlag) >> static_cast<unsigned long>(group & 63u)) & 1ul) != 0;
     } else {
@@ -669,6 +680,7 @@ const MtArray* sUnit::getGroupArray(u32 group) const {
 }
 
 __attribute__((weak)) void sUnit::removeUnitGroupAll(cUnit* punit) {
+    // Approximate from the ELF
     if (punit == nullptr) {
         return;
     }
@@ -757,6 +769,7 @@ __attribute__((weak)) u32 sUnit::getInvolveSphereUnits(cDraw* pDraw, cUnit* * pU
 }
 
 void sUnit::drawInvolvingArray(cDraw* pdraw, cUnit* * pUnitArray, u32 unit_num) {
+    // Approximate from the ELF
     nPrim::beginBranch(pdraw, static_cast<cDraw*>(nullptr), 0u, true);
     if (unit_num != 0) {
         cUnit* * p0_3 = pUnitArray;
@@ -794,6 +807,7 @@ u32 sUnit::getMoveLineOrder(u32 i) {
 }
 
 void sUnit::updateHardwareDispCtrl() {
+    // Approximate from the ELF
     u32 LineNum = mLineNum;
     if (LineNum != 0) {
         u32 LineIdx = 0;
@@ -844,6 +858,7 @@ MtUI* sUnit::MoveLine::createUI(MtProperty& prop) {
 }
 
 cUnit* sUnit::MoveLine::getUnit(u32 index) {
+    // Approximate from the ELF
     if (mpTop != nullptr) {
         cUnit* punit = mpTop;
         for (u32 v0_1 = index + 1u;;) {
@@ -870,6 +885,7 @@ void sUnit::MoveLine::setUnit(cUnit* punit, u32 i) {
 }
 
 u32 sUnit::MoveLine::getCount() {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (cUnit* punit = mpTop;;) {
         if (punit == nullptr) {
@@ -933,6 +949,7 @@ inline sUnit::UnitGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 sUnit::UnitGroup::MyDTI sUnit::UnitGroup::DTI("sUnit::UnitGroup", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* sUnit::UnitGroup::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sUnit::UnitGroup;
 }
 

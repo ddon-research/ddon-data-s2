@@ -5,10 +5,8 @@
 #include "cMenuBaseClan.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "Protocol/UserSession/S2C.h"
@@ -46,6 +44,7 @@ const MtDTI& cMenuApplyClan::getDTI() const {
 }
 
 cMenuApplyClan::~cMenuApplyClan() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuApplyClan::initApplyClan(u32 clanId, MtString& clanName) {
@@ -76,6 +75,7 @@ const MtDTI& cMenuApproveClan::getDTI() const {
 }
 
 cMenuApproveClan::~cMenuApproveClan() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuApproveClan::initApproveClan(u32 type, u32 reqId, MtString& charFirstName, MtString& charLastName) {
@@ -106,6 +106,7 @@ const MtDTI& cMenuApproveInvitedClan::getDTI() const {
 }
 
 cMenuApproveInvitedClan::~cMenuApproveInvitedClan() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuApproveInvitedClan::initApproveInvitedClan(u32 type, u32 inviteId, MtString& clanName) {
@@ -114,6 +115,7 @@ __attribute__((weak)) void cMenuApproveInvitedClan::initApproveInvitedClan(u32 t
 }
 
 nMenu::MENU_RET cMenuApproveInvitedClan::moveApproveInvitedClan() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -287,6 +289,7 @@ const MtDTI& cMenuCancelApplyClan::getDTI() const {
 }
 
 cMenuCancelApplyClan::~cMenuCancelApplyClan() {
+    // Approximate from the ELF
 }
 
 void cMenuCancelApplyClan::initCancelApplyClan(u32 reqId) {
@@ -297,6 +300,7 @@ void cMenuCancelApplyClan::initCancelApplyClan(u32 reqId) {
 }
 
 nMenu::MENU_RET cMenuCancelApplyClan::moveCancelApplyClan() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -410,6 +414,7 @@ void cMenuCancelClanScoutEntry::initCancelClanScoutEntry() {
 }
 
 nMenu::MENU_RET cMenuCancelClanScoutEntry::moveCancelClanScoutEntry() {
+    // Approximate from the ELF
     moveMenu();
     switch (mMenuRno[0]) {
         case 0:
@@ -523,6 +528,7 @@ void cMenuCancelInviteClan::initCancelInviteClan(u32 inviteId) {
 }
 
 nMenu::MENU_RET cMenuCancelInviteClan::moveCancelInviteClan() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -682,6 +688,7 @@ const MtDTI& cMenuClanApproveDirectInvite::getDTI() const {
 }
 
 cMenuClanApproveDirectInvite::~cMenuClanApproveDirectInvite() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanApproveDirectInvite::initClanApproveDirectInvite(u32 type, u32 clanId, MtString& clanName) {
@@ -690,6 +697,7 @@ __attribute__((weak)) void cMenuClanApproveDirectInvite::initClanApproveDirectIn
 }
 
 nMenu::MENU_RET cMenuClanApproveDirectInvite::moveClanApproveDirectInvite() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] == 0) {
         cMenuDialogFlow::RET t0 = moveDialogFlow();
@@ -781,6 +789,7 @@ const MtDTI& cMenuClanAuthority::getDTI() const {
 }
 
 cMenuClanAuthority::~cMenuClanAuthority() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanAuthority::initClanAuthority(u32 memberId, MtString& charFirstName, MtString& charLastName, u32 rank, u32 permission, bool change) {
@@ -810,6 +819,7 @@ const MtDTI& cMenuClanChangeMaster::getDTI() const {
 }
 
 cMenuClanChangeMaster::~cMenuClanChangeMaster() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanChangeMaster::initClanChangeMaster(u32 memberId, MtString& charFirstName, MtString& charLastName) {
@@ -840,6 +850,7 @@ const MtDTI& cMenuClanDirectInvite::getDTI() const {
 }
 
 cMenuClanDirectInvite::~cMenuClanDirectInvite() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanDirectInvite::initClanDirectInvite(u32 characterId, MtString& charFirstName, MtString& charLastName) {
@@ -887,6 +898,7 @@ const MtDTI& cMenuClanExpelMember::getDTI() const {
 }
 
 cMenuClanExpelMember::~cMenuClanExpelMember() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanExpelMember::initClanExpelMember(u32 memberId, MtString& charFirstName, MtString& charLastName) {
@@ -939,6 +951,7 @@ const MtDTI& cMenuClanInfoDisp::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuClanInfoDisp::moveClanInfoDisp() {
+    // Approximate from the ELF
     moveMenu();
     mBusyFlag = true;
     switch (mMenuRno[0]) {
@@ -1047,6 +1060,7 @@ const MtDTI& cMenuClanInfoManager::getDTI() const {
 }
 
 void cMenuClanInfoManager::initClanInfoManager(CClanParam& clanParam, s32 initTab, cMenuClanInfoManager::MODE mode, u32 prio) {
+    // Approximate from the ELF
     initMenu();
     mMode = mode;
     mpClanParam = &clanParam;
@@ -1196,6 +1210,7 @@ __attribute__((weak)) nMenu::MENU_RET cMenuClanMemberList::moveClanMemberList() 
 }
 
 bool cMenuClanMemberList::isMyClan() {
+    // Approximate from the ELF
     if (mClanId != 0) {
         if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isBelongClan()) {
             u32 t0 = mClanId;
@@ -1230,6 +1245,7 @@ const MtDTI& cMenuClanScoutEntry::getDTI() const {
 }
 
 cMenuClanScoutEntry::~cMenuClanScoutEntry() {
+    // Approximate from the ELF
 }
 
 void cMenuClanScoutEntry::initClanScoutEntry() {
@@ -1300,6 +1316,7 @@ const MtDTI& cMenuClanSetMemberRank::getDTI() const {
 }
 
 cMenuClanSetMemberRank::~cMenuClanSetMemberRank() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanSetMemberRank::initClanSetMemberRank(u32 memberId, s32 rank, MtString& charFirstName, MtString& charLastName) {
@@ -1330,6 +1347,7 @@ const MtDTI& cMenuCreateClan::getDTI() const {
 }
 
 cMenuCreateClan::~cMenuCreateClan() {
+    // Approximate from the ELF
 }
 
 void cMenuCreateClan::initCreateClan() {
@@ -1352,9 +1370,9 @@ inline cMenuCreateClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cMenuCreateClan::MyDTI cMenuCreateClan::DTI("cMenuCreateClan", &::cMenuBase::DTI, 440ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cMenuCreateClan::MyDTI::newInstance() const {
-    DDON_STUB("cMenuCreateClan::MyDTI::newInstance")
-    return nullptr;
+MtObject* cMenuCreateClan::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cMenuCreateClan;
 }
 
 const MtDTI& cMenuEditClan::getDTI() const {
@@ -1362,6 +1380,7 @@ const MtDTI& cMenuEditClan::getDTI() const {
 }
 
 cMenuEditClan::~cMenuEditClan() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuEditClan::initEditClan(s32 editType, CClanParam& dstParam, uGUIBase* pRefGUI) {
@@ -1401,9 +1420,9 @@ inline cMenuEditClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cMenuEditClan::MyDTI cMenuEditClan::DTI("cMenuEditClan", &::cMenuBase::DTI, 680ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cMenuEditClan::MyDTI::newInstance() const {
-    DDON_STUB("cMenuEditClan::MyDTI::newInstance")
-    return nullptr;
+MtObject* cMenuEditClan::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cMenuEditClan;
 }
 
 const MtDTI& cMenuEditClanComment::getDTI() const {
@@ -1562,6 +1581,7 @@ const MtDTI& cMenuEditClanMessage::getDTI() const {
 }
 
 nMenu::MENU_RET cMenuEditClanMessage::moveEditClanMessage() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 2) {
         if (mMenuRno[0] != 1) {
@@ -1847,6 +1867,7 @@ const MtDTI& cMenuInviteClan::getDTI() const {
 }
 
 cMenuInviteClan::~cMenuInviteClan() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuInviteClan::initInviteClan(u32 entryId, MtString& charFirstName, MtString& charLastName) {
@@ -1883,6 +1904,7 @@ void cMenuQuitClan::initQuitClan() {
 }
 
 nMenu::MENU_RET cMenuQuitClan::moveQuitClan() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {

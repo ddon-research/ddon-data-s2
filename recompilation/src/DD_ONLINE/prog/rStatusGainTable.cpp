@@ -58,11 +58,13 @@ template cStatusGain* rTbl2<cStatusGain>::getData(unsigned int);
 
 template bool rTbl2<cStatusGain>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cStatusGain>::loadCore(MtDataReader&);
 
 template const cStatusGain* rTbl2<cStatusGain>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cStatusGain>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cStatusGain>::~rTbl2();
 

@@ -268,6 +268,14 @@ inline void* uGUIFreeGroupChat::cPlInfo::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIFreeGroupChat::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIFreeGroupChat::DTI);
+}
+
+inline void* uGUIFreeGroupChat::operator new(size_t sz, u32 align) {
+    return uGUIFreeGroupChat::getAllocator()->memAlloc(sz, align, uGUIFreeGroupChat::DTI.getID());
+}
+
 inline void uGUIFreeGroupChat::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIFreeGroupChat::DTI)->memFree(p_addr);
 }

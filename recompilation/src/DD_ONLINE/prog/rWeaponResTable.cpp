@@ -30,6 +30,7 @@ const MtDTI& cWeaponResTable::getDTI() const {
 }
 
 cWeaponResTable::~cWeaponResTable() {
+    // Approximate from the ELF
 }
 
 void cWeaponResTable::createProperty(MtPropertyList& s) {
@@ -100,6 +101,7 @@ template cWeaponResTable* rTbl2<cWeaponResTable>::getData(unsigned int);
 
 template bool rTbl2<cWeaponResTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cWeaponResTable>::loadCore(MtDataReader&);
 
 template const cWeaponResTable* rTbl2<cWeaponResTable>::getData(unsigned int) const;

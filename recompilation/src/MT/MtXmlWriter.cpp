@@ -30,6 +30,7 @@ void MtXmlWriter::writeEndDocument() {
 }
 
 void MtXmlWriter::writeStartElement(MT_CTSTR name) {
+    // Approximate from the ELF
     if (mScopePt != 0) {
         if (mScope[mScopePt - 1].open != 0) {
             mScope[mScopePt - 1].open = 0;
@@ -73,6 +74,7 @@ void MtXmlWriter::writeStartElement(MT_CTSTR name) {
 }
 
 void MtXmlWriter::writeAttribute(MT_CTSTR attr, MT_CTSTR value) {
+    // Approximate from the ELF
     s32 t0 = mCachePt;
     mCachePt = t0 + 1;
     mCache[t0] = 32;
@@ -90,6 +92,7 @@ void MtXmlWriter::writeAttribute(MT_CTSTR attr, MT_CTSTR value) {
 }
 
 void MtXmlWriter::writeEndElement() {
+    // Approximate from the ELF
     if (mScopePt == 0) {
         return;
     } else {
@@ -147,6 +150,7 @@ void MtXmlWriter::flush() {
 }
 
 __attribute__((weak)) void MtXmlWriter::writeProcessingInstruction(MT_CTSTR name, MT_CTSTR text) {
+    // Approximate from the ELF
     s32 t0 = mCachePt;
     mCachePt = t0 + 1;
     mCache[t0] = 60;

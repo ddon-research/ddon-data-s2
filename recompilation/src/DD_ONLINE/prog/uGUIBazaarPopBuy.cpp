@@ -35,6 +35,7 @@ void* uGUIBazaarPopBuy::operator new(size_t sz, u32 align) {
 }
 
 uGUIBazaarPopBuy::~uGUIBazaarPopBuy() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -102,6 +103,7 @@ __attribute__((weak)) void uGUIBazaarPopBuy::hide() {
 }
 
 __attribute__((weak)) void uGUIBazaarPopBuy::setFocus(bool isFocus) {
+    // Approximate from the ELF
     mFocus = isFocus;
     if (isFocus) {
         mpMenuCtrl->resetItemNum(3, uGUIBazaarPopBuy::mMenuTag, 0);
@@ -229,6 +231,7 @@ __attribute__((weak)) void uGUIBazaarPopBuy::updateInit() {
 }
 
 void uGUIBazaarPopBuy::updateMove() {
+    // Approximate from the ELF
     if (mBagBoxBtn.uGUIBase::cReferenceUINumBox::isFocus()) {
         if (mBagBoxBtn.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
             mpMenuCtrl->setFocus(true);
@@ -277,6 +280,7 @@ __attribute__((weak)) void uGUIBazaarPopBuy::initialize() {
 }
 
 u32 uGUIBazaarPopBuy::evCtrlSelectMenu(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg->pSender != mpMenuCtrl) {
         if (msg->pSender != mpBagNumBoxCtrl) {
             if (msg->pSender == mpStorageNumBoxCtrl) {
@@ -383,6 +387,7 @@ u32 uGUIBazaarPopBuy::evCtrlStartMenu(cControl::Message* msg) {
 }
 
 u32 uGUIBazaarPopBuy::evCtrlDecSelectMenu(cControl::Message* msg) {
+    // Approximate from the ELF
     setInputEvent(68u);
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 1) {
@@ -409,6 +414,7 @@ u32 uGUIBazaarPopBuy::evCtrlDecSelectMenu(cControl::Message* msg) {
 }
 
 void uGUIBazaarPopBuy::calcBagHaveNum(u32 itemNo) {
+    // Approximate from the ELF
     sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_STORAGE);
     if (pBag != nullptr) {
         mBagNum[0] = static_cast<int>(pBag->getItemAddMaxNum(itemNo));

@@ -48,6 +48,7 @@ void cShlParamGeneErosionTentacle::createProperty(MtPropertyList& s) {
 }
 
 void cShlParamGeneErosionTentacle::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     if (shlList.mLength != 0) {
         u32 v0_0 = shlList.mLength;

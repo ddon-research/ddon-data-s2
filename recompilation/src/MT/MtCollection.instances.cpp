@@ -53,152 +53,14 @@
 #include "../DD_ONLINE/prog/Protocol/PacketData/SupportPoint.h"
 #include "../DD_ONLINE/prog/Protocol/PacketData/Warp.h"
 #include "../DD_ONLINE/prog/Protocol/PacketData/Weather.h"
-#include "../DD_ONLINE/prog/cAreaReleaseManager.h"
-#include "../DD_ONLINE/prog/cControl.h"
-#include "../DD_ONLINE/prog/cCraftRecipe.h"
-#include "../DD_ONLINE/prog/cCycle04QuestManager.h"
-#include "../DD_ONLINE/prog/cCycleQuestManagerBase.h"
-#include "../DD_ONLINE/prog/cCycleQuestSubCategoryManager.h"
-#include "../DD_ONLINE/prog/cDDMaterialCtrl.h"
 #include "../DD_ONLINE/prog/cEfcHandle.h"
 #include "../DD_ONLINE/prog/cEquipData.h"
-#include "../DD_ONLINE/prog/cFSMOrderParam.h"
-#include "../DD_ONLINE/prog/cFurniture.h"
-#include "../DD_ONLINE/prog/cGUIFloorManager.h"
-#include "../DD_ONLINE/prog/cLayoutSet.h"
-#include "../DD_ONLINE/prog/cLightQuestManager.h"
 #include "../DD_ONLINE/prog/cNetGameServer.h"
-#include "../DD_ONLINE/prog/cPawnQuestManager.h"
-#include "../DD_ONLINE/prog/cPlayPointInfo.h"
-#include "../DD_ONLINE/prog/cQuestMarkerManager.h"
-#include "../DD_ONLINE/prog/cQuestPhaseEvent.h"
-#include "../DD_ONLINE/prog/cQuestResourceLoadManager.h"
-#include "../DD_ONLINE/prog/cQuestResourceManager.h"
-#include "../DD_ONLINE/prog/cQuestTask.h"
-#include "../DD_ONLINE/prog/cQuestTaskParam.h"
-#include "../DD_ONLINE/prog/cStageCtrl.h"
-#include "../DD_ONLINE/prog/cZoneCategoryEffectExt.h"
-#include "../XFramework/cZoneLayout.h"
-#include "../DD_ONLINE/prog/cpDDMrlMgr.h"
-#include "../DD_ONLINE/prog/cpJob09.h"
-#include "../DD_ONLINE/prog/cpLockOn.h"
-#include "../DD_ONLINE/prog/cpReaction.h"
-#include "../DD_ONLINE/prog/cpShlShotCtrl.h"
-#include "../DD_ONLINE/prog/cpWaypoint.h"
-#include "../DD_ONLINE/prog/nFurnitureMenuFlow.h"
-#include "../DD_ONLINE/prog/nMarker.h"
 #include "../DD_ONLINE/prog/nNet.h"
 #include "../DD_ONLINE/prog/nQuest.h"
-#include "../XFramework/nZone.h"
-#include "../DD_ONLINE/prog/rAbilityList.h"
-#include "../DD_ONLINE/prog/rAreaInfo.h"
-#include "../DD_ONLINE/prog/rAreaInfoJointArea.h"
-#include "../DD_ONLINE/prog/rAreaInfoStage.h"
-#include "../DD_ONLINE/prog/rCraftRecipe.h"
-#include "../DD_ONLINE/prog/rCycleQuestInfo.h"
-#include "../DD_ONLINE/prog/rDungeonMarker.h"
-#include "../DD_ONLINE/prog/rEnemyGroup.h"
-#include "../DD_ONLINE/prog/rEventParam.h"
-#include "../DD_ONLINE/prog/rFieldAreaAdjoinList.h"
-#include "../DD_ONLINE/prog/rFieldAreaList.h"
-#include "../DD_ONLINE/prog/rFieldAreaMarkerInfo.h"
-#include "../DD_ONLINE/prog/rGUIMapSetting.h"
-#include "../DD_ONLINE/prog/rItemList.h"
-#include "../DD_ONLINE/prog/rJobTutorialQuestList.h"
-#include "../DD_ONLINE/prog/rLandInfo.h"
-#include "../DD_ONLINE/prog/rLayoutGroupParam.h"
-#include "../DD_ONLINE/prog/rLoadingParam.h"
-#include "../DD_ONLINE/prog/rMsgSet.h"
-#include "../DD_ONLINE/prog/rNpcLedgerList.h"
-#include "../DD_ONLINE/prog/rOmKey.h"
-#include "../DD_ONLINE/prog/rOmLoadList.h"
-#include "../DD_ONLINE/prog/rPawnQuestTalk.h"
-#include "../DD_ONLINE/prog/rPriorityThink.h"
-#include "../DD_ONLINE/prog/rQuestMarkerInfo.h"
-#include "../DD_ONLINE/prog/rQuestTextData.h"
-#include "../DD_ONLINE/prog/rSituationMsgCtrl.h"
-#include "../XFramework/rSoundDirectionalCurve.h"
-#include "../XFramework/rSoundEQ.h"
-#include "../DD_ONLINE/prog/rSoundMotionSe.h"
-#include "../XFramework/rSoundReverb.h"
-#include "../DD_ONLINE/prog/rSoundSequenceSe.h"
-#include "../DD_ONLINE/prog/rSoundSimpleCurve.h"
-#include "../DD_ONLINE/prog/rSoundSubMixer.h"
-#include "../DD_ONLINE/prog/rStageAdjoinList.h"
-#include "../DD_ONLINE/prog/rStageCustomPartsEx.h"
-#include "../DD_ONLINE/prog/rStageMap.h"
-#include "../DD_ONLINE/prog/rTblMenuComm.h"
-#include "../DD_ONLINE/prog/rTblMenuOption.h"
-#include "../DD_ONLINE/prog/rTutorialDialogMessage.h"
-#include "../DD_ONLINE/prog/rTutorialList.h"
-#include "../DD_ONLINE/prog/rTutorialQuestGroup.h"
-#include "../DD_ONLINE/prog/rWaypoint.h"
-#include "../DD_ONLINE/prog/rWaypoint2.h"
-#include "../DD_ONLINE/prog/sAIPawnTalkMgr.h"
-#include "../DD_ONLINE/prog/sBazaarManager.h"
-#include "../DD_ONLINE/prog/sCaplinkManager.h"
-#include "../XFramework/sCollision.h"
-#include "../DD_ONLINE/prog/sControlManager.h"
-#include "../DD_ONLINE/prog/sCraftManager.h"
-#include "../DD_ONLINE/prog/sEffectExt.h"
-#include "../DD_ONLINE/prog/sEventManager.h"
-#include "../DD_ONLINE/prog/sGUIExt.h"
-#include "../DD_ONLINE/prog/sGame.h"
-#include "../DD_ONLINE/prog/sHttpClient.h"
-#include "../DD_ONLINE/prog/sItemManager.h"
-#include "../DD_ONLINE/prog/sMarker.h"
-#include "../DD_ONLINE/prog/sObjCollision.h"
 #include "../DD_ONLINE/prog/sOmManager.h"
-#include "../DD_ONLINE/prog/sQuestManagerExt.h"
-#include "../DD_ONLINE/prog/sReward.h"
-#include "../DD_ONLINE/prog/sSetManager.h"
-#include "../DD_ONLINE/prog/sShlManager.h"
-#include "../DD_ONLINE/prog/sSoundExt.h"
-#include "../DD_ONLINE/prog/sSoundManager.h"
-#include "../DD_ONLINE/prog/sTalkManager.h"
-#include "../DD_ONLINE/prog/sTutorialGuide.h"
-#include "../DD_ONLINE/prog/sUnitManager.h"
 #include "../DD_ONLINE/prog/uGUIBase.h"
-#include "../DD_ONLINE/prog/uGUIBazaarItemSearch.h"
-#include "../DD_ONLINE/prog/uGUICaplinkFriendList.h"
-#include "../DD_ONLINE/prog/uGUICaplinkMenuBase.h"
-#include "../DD_ONLINE/prog/uGUICharaEditPartsWrap.h"
-#include "../DD_ONLINE/prog/uGUICharacterEdit.h"
-#include "../DD_ONLINE/prog/uGUICharacterSelect.h"
-#include "../DD_ONLINE/prog/uGUICommunityList.h"
-#include "../DD_ONLINE/prog/uGUICredit.h"
-#include "../DD_ONLINE/prog/uGUIEntryBoard.h"
-#include "../DD_ONLINE/prog/uGUIEntryBoardInfo.h"
-#include "../DD_ONLINE/prog/uGUIFreeGroupChat.h"
-#include "../DD_ONLINE/prog/uGUIGiveAndTake.h"
-#include "../DD_ONLINE/prog/uGUIItem01.h"
-#include "../DD_ONLINE/prog/uGUIJobSelect.h"
-#include "../DD_ONLINE/prog/uGUIMap.h"
-#include "../DD_ONLINE/prog/uGUIMenuTutorial.h"
-#include "../DD_ONLINE/prog/uGUIMissionInfo.h"
-#include "../DD_ONLINE/prog/uGUIMissionResult.h"
-#include "../DD_ONLINE/prog/uGUIMouseOverCursor.h"
-#include "../DD_ONLINE/prog/uGUINewspaper.h"
-#include "../DD_ONLINE/prog/uGUIPhotoUpload.h"
-#include "../DD_ONLINE/prog/uGUIPick01.h"
-#include "../DD_ONLINE/prog/uGUIPopCmd01.h"
-#include "../DD_ONLINE/prog/uGUIPopDetail01.h"
-#include "../DD_ONLINE/prog/uGUIPopFilter.h"
-#include "../DD_ONLINE/prog/uGUIPopListDialog.h"
-#include "../DD_ONLINE/prog/uGUIPopPartyList.h"
-#include "../DD_ONLINE/prog/uGUIQuestDelivery.h"
-#include "../DD_ONLINE/prog/uGUIRimWarp.h"
-#include "../DD_ONLINE/prog/uGUIServerSelect.h"
-#include "../DD_ONLINE/prog/uGUISkill.h"
-#include "../DD_ONLINE/prog/uGUISystemMsg.h"
-#include "../DD_ONLINE/prog/uGUIsMenuBase.h"
 #include "../DD_ONLINE/prog/uOmInstancing.h"
-#include "../XFramework/uScrollCollisionGeometry.h"
-#include "../DD_ONLINE/prog/uShlAlchemy.h"
-#include "../DD_ONLINE/prog/uShlAlchemyTrap.h"
-#include "../DD_ONLINE/prog/uShlEmMultiLock.h"
-#include "../DD_ONLINE/prog/uShlStateSurveillance.h"
-#include "../DD_ONLINE/prog/uSoundSubMixer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -213,11 +75,15 @@ template MtTypedArray<CDataAchieveCategoryStatus>::~MtTypedArray();
 
 template MtTypedArray<CDataAchieveRewardCommon>::~MtTypedArray();
 
+template MtTypedArray<CDataAchievementCategory>::~MtTypedArray();
+
 template MtTypedArray<CDataAchievementFurnitureReward>::~MtTypedArray();
 
 template MtTypedArray<CDataAchievementProgress>::~MtTypedArray();
 
 template MtTypedArray<CDataAchievementRewardProgress>::~MtTypedArray();
+
+template MtTypedArray<CDataActiveJobOrder>::~MtTypedArray();
 
 template MtTypedArray<CDataAreaBaseInfo>::~MtTypedArray();
 
@@ -335,6 +201,8 @@ template MtTypedArray<CDataCraftPawnList>::~MtTypedArray();
 
 template MtTypedArray<CDataCraftProgress>::~MtTypedArray();
 
+template MtTypedArray<CDataCraftRankLimitBreakRecipe>::~MtTypedArray();
+
 template MtTypedArray<CDataCraftSkillAnalyzeResult>::~MtTypedArray();
 
 template MtTypedArray<CDataCraftSkillRate>::~MtTypedArray();
@@ -403,6 +271,8 @@ template MtTypedArray<CDataEquipJobItem>::~MtTypedArray();
 
 template MtTypedArray<CDataEquipPreset>::~MtTypedArray();
 
+template MtTypedArray<CDataEventAchievementData>::~MtTypedArray();
+
 template MtTypedArray<CDataExpiredQuestList>::~MtTypedArray();
 
 template MtTypedArray<CDataFavoriteWarpPoint>::~MtTypedArray();
@@ -441,6 +311,10 @@ template MtTypedArray<CDataGPShopLineupElementItem>::~MtTypedArray();
 
 template MtTypedArray<CDataGPShopLineupElementPawn>::~MtTypedArray();
 
+template MtTypedArray<CDataGPShopLineupElementPawnVoice>::~MtTypedArray();
+
+template MtTypedArray<CDataGPShopPickupElement>::~MtTypedArray();
+
 template MtTypedArray<CDataGachaDrawGroupInfo>::~MtTypedArray();
 
 template MtTypedArray<CDataGachaDrawInfo>::~MtTypedArray();
@@ -460,6 +334,8 @@ template MtTypedArray<CDataGameServerListInfo>::~MtTypedArray();
 template MtTypedArray<CDataGatheringItemElement>::~MtTypedArray();
 
 template MtTypedArray<CDataGatheringItemGetRequest>::~MtTypedArray();
+
+template MtTypedArray<CDataGetDispelItem>::~MtTypedArray();
 
 template MtTypedArray<CDataGetRewardBoxItem>::~MtTypedArray();
 
@@ -488,6 +364,8 @@ template MtTypedArray<CDataJobBaseInfo>::~MtTypedArray();
 template MtTypedArray<CDataJobOrbDevoteElement>::~MtTypedArray();
 
 template MtTypedArray<CDataJobOrbTreeStatus>::~MtTypedArray();
+
+template MtTypedArray<CDataJobOrderProgress>::~MtTypedArray();
 
 template MtTypedArray<CDataJobPlayPoint>::~MtTypedArray();
 
@@ -572,6 +450,8 @@ template MtTypedArray<CDataPartyMemberMaxNum>::~MtTypedArray();
 template MtTypedArray<CDataPartyMemberMinimum>::~MtTypedArray();
 
 template MtTypedArray<CDataPawnCraftSkill>::~MtTypedArray();
+
+template MtTypedArray<CDataPawnDungeonNoticeData>::~MtTypedArray();
 
 template MtTypedArray<CDataPawnExpeditionClanSallySpotInfo>::~MtTypedArray();
 
@@ -744,6 +624,8 @@ template MtTypedArray<CDataUnlockEmotion>::~MtTypedArray();
 template MtTypedArray<CDataUnlockPawnTalk>::~MtTypedArray();
 
 template MtTypedArray<CDataUpdateMatchingProfileInfo>::~MtTypedArray();
+
+template MtTypedArray<CDataUpdateWalletPoint>::~MtTypedArray();
 
 template MtTypedArray<CDataUseSupportPointRes>::~MtTypedArray();
 

@@ -87,6 +87,7 @@ void cCamExParamNml::createProperty(MtPropertyList& s) {
 }
 
 cCamExParamNml::~cCamExParamNml() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cCamExParamNml::copy(const cCamExParam* pParam) {
@@ -160,6 +161,7 @@ void cCamExParamNml2::createProperty(MtPropertyList& s) {
 }
 
 cCamExParamNml2::~cCamExParamNml2() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cCamExParamNml2::copy(const cCamExParam* pParam) {

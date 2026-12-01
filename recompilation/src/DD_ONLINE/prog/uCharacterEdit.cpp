@@ -187,6 +187,7 @@ MtUI* uCharacterEdit::createUI(MtProperty& prop) {
 }
 
 void uCharacterEdit::updatePtr() {
+    // Approximate from the ELF
     this->uCharacterEditBase::updatePtr();
     if (mpGUIEdit != nullptr) {
         if (!mpGUIEdit->isEnable()) {
@@ -221,6 +222,7 @@ void uCharacterEdit::updatePtr() {
 }
 
 void uCharacterEdit::release() {
+    // Approximate from the ELF
     if (mpGUIEdit != nullptr) {
         mpGUIEdit->mEndType = 0;
         mpGUIEdit->end();
@@ -267,6 +269,7 @@ void uCharacterEdit::release() {
 }
 
 void uCharacterEdit::setup() {
+    // Approximate from the ELF
     this->cUnit::setup();
     static_cast<sUnitExt*>(sUnit::getInstance())->mIsUseCommandCache = false;
     sUnit::getInstance()->mbDrawCommandCacheEnableUpdate = false;
@@ -317,6 +320,7 @@ void uCharacterEdit::setup() {
 }
 
 void uCharacterEdit::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -334,6 +338,7 @@ void uCharacterEdit::kill() {
 }
 
 bool uCharacterEdit::moveLoadArc() {
+    // Approximate from the ELF
     bool t0 = this->uCharacterEditBase::moveLoadArc();
     if (mEditLoadRno != EDIT_LOAD_ARC_END) {
         if (mEditLoadRno == EDIT_LOAD_ARC_WAIT) {
@@ -384,6 +389,7 @@ __attribute__((weak)) uCharacterEdit::CHARA_REGIST_RESULT uCharacterEdit::charaR
 }
 
 uCharacterEdit::CHARA_REGIST_RESULT uCharacterEdit::charaRegistInGame() {
+    // Approximate from the ELF
     switch (mCharaRegistRno) {
         case REGIST_ROUTINE_SETUP:
         {
@@ -641,6 +647,7 @@ __attribute__((weak)) void uCharacterEdit::setModel(bool isAction) {
 }
 
 void uCharacterEdit::requestVoice() {
+    // Approximate from the ELF
     if (mpCharacterEdit == nullptr) {
         return;
     }
@@ -733,6 +740,7 @@ void uCharacterEdit::requestVoice() {
 }
 
 void uCharacterEdit::stopVoice() {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(mEdit - 1)) {
         case 0:
         {
@@ -861,6 +869,7 @@ __attribute__((weak)) void uCharacterEdit::resetRedoUndo() {
 }
 
 void uCharacterEdit::applyRedoUndo(cUndoData& data, bool isUndo) {
+    // Approximate from the ELF
     mBodyType = data.mBodyType;
     mNeedBodyPreset = data.mNeedBodyPreset;
     if (data.mEdit == nCharacterEdit::EDIT_TYPE_REDOUNDO_INIT) {
@@ -932,6 +941,7 @@ __attribute__((weak)) void uCharacterEdit::loadEditData(const cStorageDataEdit& 
 }
 
 void uCharacterEdit::randamFace() {
+    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
@@ -977,6 +987,7 @@ void uCharacterEdit::updatePartsAll() {
 }
 
 s32 uCharacterEdit::getEditParameter(nCharacterEdit::EDIT_TYPE type, cEditParam* pParam) {
+    // Approximate from the ELF
     MtProperty prop(getPropertyEditParameter(type, pParam));
     if (prop.mType <= 12u) {
         if (((5184ul >> static_cast<unsigned long>(prop.mType & 31u)) & 1ul) != 0) {
@@ -1019,6 +1030,7 @@ void uCharacterEdit::setEditPawnData(cCharacterData::stPawnData* pData) {
 }
 
 bool uCharacterEdit::isChargedVoiceData(u32 voiceType, u32 voiceUID) const {
+    // Approximate from the ELF
     u32 length = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPawnVoiceList.mLength;
     if (length != 0) {
         MtObject* * v0_4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mPawnVoiceList.mpArray;
@@ -1102,6 +1114,7 @@ __attribute__((weak)) void uCharacterEdit::registerCategoryParamList(s32 categor
 }
 
 void uCharacterEdit::applyStageType() {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mEdit - 3) <= 1) {
         mStageType = 2;
     } else {
@@ -1117,8 +1130,28 @@ __attribute__((weak)) uCharacterEditCameraBase* uCharacterEdit::createCamera() {
 }
 
 __attribute__((weak)) void uCharacterEdit::initEditCommon() {
-    DDON_STUB("uCharacterEdit::initEditCommon")
-    /* stub */
+    if (mpGUIEdit != nullptr) {
+        mpGUIEdit->mEndType = 0;
+        mpGUIEdit->end();
+    }
+    mpGUIEdit = nullptr;
+    mpGUIEdit = new (16u) uGUICharacterEdit;
+    if (mpGUIEdit != nullptr) {
+        mpGUIEdit->setMove(false);
+        mpGUIEdit->setEdit(mEdit);
+        mpGUIEdit->setCharacterEditUnit(this);
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIEdit, sUnitExt::GPT_UI_SUB);
+    }
+    if (mpGUIEdit != nullptr) {
+        mpGUIEdit->reboot();
+        mpGUIEdit->setFirstName(mName.mFirstName);
+        mpGUIEdit->setLastName(mName.mLastName);
+        mpGUIEdit->setLeftTopUserName(mName.mFirstName, mName.mLastName);
+    }
+    if (mpCamera != nullptr) {
+        mpCamera->mCameraRiviseSpeed = 0.25f;
+    }
+    mExit = EXIT_TYPE_NONE;
 }
 
 inline uCharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1148,6 +1181,7 @@ uCharacterEditBase::uCharacterEditBase() {
 }
 
 uCharacterEditBase::~uCharacterEditBase() {
+    // Approximate from the ELF
     this->uCharacterEditBase::release();
 }
 
@@ -1212,6 +1246,7 @@ void uCharacterEditBase::move() {
 }
 
 void uCharacterEditBase::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -1224,6 +1259,7 @@ void uCharacterEditBase::kill() {
 }
 
 __attribute__((weak)) void uCharacterEditBase::updatePtr() {
+    // Approximate from the ELF
     if (mpCamera != nullptr) {
         if (!mpCamera->isEnable()) {
             mpCamera = nullptr;
@@ -1259,6 +1295,7 @@ __attribute__((weak)) void uCharacterEditBase::updatePtr() {
 }
 
 __attribute__((weak)) void uCharacterEditBase::release() {
+    // Approximate from the ELF
     cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
     cArcLoaderBase* v0_7;
     if (mArcTicketEditCommon != t0) {
@@ -1362,6 +1399,7 @@ __attribute__((weak)) void uCharacterEditBase::release() {
 }
 
 __attribute__((weak)) bool uCharacterEditBase::moveLoadArc() {
+    // Approximate from the ELF
     mDisableCameraMove = true;
     switch (mProc) {
         case 0:
@@ -1449,6 +1487,7 @@ u32 uCharacterEditBase::getStageListNo(u32 idx) {
 }
 
 bool uCharacterEditBase::isStageChangeTime(u32 idx) const {
+    // Approximate from the ELF
     if ((mStageList.mpArray[idx] != nullptr) && static_cast<rEditStageParam::Info*>(mStageList.mpArray[idx])->isChangeTime()) {
         return true;
     }
@@ -1466,6 +1505,7 @@ void uCharacterEditBase::setAction(u32 ActNo, bool init) {
 }
 
 void uCharacterEditBase::setFaceAnime(s32 idx, bool force) {
+    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
@@ -1513,6 +1553,7 @@ const MtDTI& uCharacterEditCamera::getDTI() const {
 }
 
 uCharacterEditCamera::~uCharacterEditCamera() {
+    // Approximate from the ELF
 }
 
 inline uCharacterEditCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1580,6 +1621,7 @@ __attribute__((weak)) void uCharacterEditCameraBase::setup() {
 }
 
 void uCharacterEditCameraBase::move() {
+    // Approximate from the ELF
     this->uFreeCamera::move();
     if (mWaitFrame > 0) {
         mWaitFrame = mWaitFrame - 1;
@@ -1614,6 +1656,7 @@ void uCharacterEditCameraBase::setResetMode() {
 }
 
 cCharacterEditCameraParam* uCharacterEditCameraBase::getCameraParam(MT_CTSTR str) {
+    // Approximate from the ELF
     cCharacterEditCameraParam* v1_8;
     if (str == nullptr) {
         v1_8 = nullptr;

@@ -22,6 +22,7 @@ void* cpChargeCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpChargeCtrl::cpChargeCtrl() : mJustTimeMax() {
+    // Approximate from the ELF
     mIsCharging = false;
     mNowChargeLevel = 0;
     mCharge_Gi[4] = 0.0f;
@@ -69,6 +70,7 @@ __attribute__((weak)) void cpChargeCtrl::update(f32 deltaTime) {
 }
 
 void cpChargeCtrl::endCharge() {
+    // Approximate from the ELF
     init();
 }
 
@@ -100,6 +102,7 @@ __attribute__((weak)) f32 cpChargeCtrl::getChargeSpeedHosei() {
 }
 
 bool cpChargeCtrl::cheackJust() {
+    // Approximate from the ELF
     if (mNowChargeLevel != 0) {
         if (mJustTimeMax.elems[(static_cast<unsigned int>(mNowChargeLevel - 1) <= 4) ? static_cast<unsigned int>(mNowChargeLevel - 1) : 0u] > mJustCheck) {
             return true;
@@ -122,6 +125,7 @@ f32 cpChargeCtrl::getMaxJustTime() {
 }
 
 void cpChargeCtrl::chargeCut(f32 bairitu) {
+    // Approximate from the ELF
     float t0 = mCharge_Gi[mNowChargeLevel];
     f32 chargeMax = mChargeMax_Gi[mNowChargeLevel];
     mCharge_Gi[mNowChargeLevel] = t0 * bairitu;
@@ -135,6 +139,7 @@ inline cpChargeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cpChargeCtrl::MyDTI cpChargeCtrl::DTI("cpChargeCtrl", &::cpComponent::DTI, 200ul, 0u, 0u);
 
 MtObject* cpChargeCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpChargeCtrl;
 }
 

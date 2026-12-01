@@ -23,6 +23,7 @@ const MtDTI& cShlParamCompList::getComponentDTI() const {
 }
 
 cShlParamCompList::~cShlParamCompList() {
+    // Approximate from the ELF
     if (mShlComponent.mLength != 0) {
         u32 v0_0 = mShlComponent.mLength;
         unsigned int i0_3 = 0;
@@ -80,6 +81,7 @@ const MtDTI& cShlParamCompSelector::getComponentDTI() const {
 }
 
 cShlParamCompSelector::~cShlParamCompSelector() {
+    // Approximate from the ELF
     if (mShlComponent.mLength != 0) {
         u32 v0_0 = mShlComponent.mLength;
         unsigned int i0_3 = 0;

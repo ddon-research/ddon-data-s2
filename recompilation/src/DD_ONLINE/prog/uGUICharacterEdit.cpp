@@ -163,6 +163,7 @@ void uGUICharacterEdit::updatePtr() {
 }
 
 void uGUICharacterEdit::reboot() {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 17) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 17)) | 4;
     setPlayingFlow(getFlow(1u), true);
     mProcOld = mProc;
@@ -412,6 +413,7 @@ __attribute__((weak)) void uGUICharacterEdit::setPartsVisibleAll(bool b, uGUICha
 }
 
 void uGUICharacterEdit::deleteParts(uGUICharaEditPartsWrap::cPartsBase* pBase, bool first) {
+    // Approximate from the ELF
     if (pBase == nullptr) {
         return;
     }
@@ -440,6 +442,7 @@ void uGUICharacterEdit::deleteParts(uGUICharaEditPartsWrap::cPartsBase* pBase, b
 }
 
 s32 uGUICharacterEdit::getPartsOffsetY(uGUICharaEditPartsWrap::cPartsBase* pBase) {
+    // Approximate from the ELF
     if (pBase != nullptr) {
         const u32 id = pBase->getDTI().getID();
         if (id == uGUICharaEditPartsWrap::cPartsRadioButton::DTI.mID) {
@@ -535,6 +538,7 @@ __attribute__((weak)) uGUICharaEditPartsWrap::cPartsMyName* uGUICharacterEdit::c
 }
 
 s32 uGUICharacterEdit::getSliderPosFromVal(nCharacterEdit::EDIT_TYPE type, u32 div) {
+    // Approximate from the ELF
     uCharacterEdit* t0 = mpCharacterEdit;
     if (t0 != nullptr) {
         if (div != 0) {
@@ -553,6 +557,7 @@ s32 uGUICharacterEdit::getSliderPosFromVal(nCharacterEdit::EDIT_TYPE type, u32 d
 }
 
 void uGUICharacterEdit::initBottunCtrl_PrSub(cControl* & pCtrlSub) {
+    // Approximate from the ELF
     cControl* v0_3 = pCtrlSub;
     if (v0_3 != nullptr) {
         u32 v0_0 = mControls.mLength;
@@ -693,6 +698,7 @@ __attribute__((weak)) void uGUICharacterEdit::moveDialogInit() {
 }
 
 __attribute__((weak)) MT_CTSTR uGUICharacterEdit::getDialogExitMsg() {
+    // Approximate from the ELF
     sGUI* t0 = sGUI::getInstance();
     rGUIMessage* t1 = mpGUIMsgs.elems[2];
     MT_CTSTR mainMsg = static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(t1, 11u);
@@ -897,6 +903,7 @@ __attribute__((weak)) void uGUICharacterEdit::moveGpShop() {
 }
 
 void uGUICharacterEdit::moveSaveLoad() {
+    // Approximate from the ELF
     if (mpCharacterEdit != nullptr) {
         mpCharacterEdit->lockCameraMove();
         if (mSaveLoadRno != EDIT_SAVE_LOAD_ROUTINE_END) {
@@ -1004,6 +1011,7 @@ __attribute__((weak)) u32 uGUICharacterEdit::evCtrlCancel(cControl::Message* msg
 }
 
 u32 uGUICharacterEdit::evCtrlMoveV(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         mDir = static_cast<nCharacterEdit::DIR>(msg->reason != nGUIExt::BTN_START);
         if (mProc == PR_SUB) {
@@ -1285,6 +1293,7 @@ __attribute__((weak)) u32 uGUICharacterEdit::evParts(uGUICharaEditPartsWrap::cPa
 }
 
 void uGUICharacterEdit::changePersonal(uGUICharaEditPartsWrap::cPartsBase* pBase, nCharacterEdit::PARTS_EVENT ev) {
+    // Approximate from the ELF
     if (ev != nCharacterEdit::PARTS_EVENT_DECIDE) {
         if (ev == nCharacterEdit::PARTS_EVENT_CANCEL) {
             s32 t0 = mPersonalitySaveIdx;
@@ -1327,6 +1336,7 @@ __attribute__((weak)) void uGUICharacterEdit::evInputTopSubChild() {
 }
 
 void uGUICharacterEdit::evInputEditDefault() {
+    // Approximate from the ELF
     if (mpCharacterEdit != nullptr) {
         mpCharacterEdit->initEdit(false);
         mpCharacterEdit->updatePartsAll();
@@ -1364,6 +1374,7 @@ __attribute__((weak)) void uGUICharacterEdit::evInputOpenStageList() {
 }
 
 void uGUICharacterEdit::evInputCloseStageList(bool isCancel) {
+    // Approximate from the ELF
     u32 v0_8 = mListStageArray.mLength;
     if (v0_8 != 0) {
         cControl* v0_9 = mpBottunCtrl_StageSub;
@@ -1411,6 +1422,7 @@ __attribute__((weak)) void uGUICharacterEdit::evInputOpenEquipList() {
 }
 
 void uGUICharacterEdit::evInputCloseEquipList(bool isCancel) {
+    // Approximate from the ELF
     u32 t0 = mListEquipArray.mLength;
     if (t0 != 0) {
         cControl* v0_9 = mpBottunCtrl_EquipSub;
@@ -1565,6 +1577,7 @@ __attribute__((weak)) void uGUICharacterEdit::updateMainListFocus(bool isUpdate)
 }
 
 bool uGUICharacterEdit::isOffline() {
+    // Approximate from the ELF
     nGUIExt::CHARA_EDIT t0 = mEdit;
     if (cGUIUtility::isSalon(t0)) {
         sNetwork* t2 = sNetwork::getInstance();
@@ -1591,8 +1604,7 @@ inline uGUICharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 uGUICharacterEdit::MyDTI uGUICharacterEdit::DTI("uGUICharacterEdit", &::uGUIsMenuBase::DTI, 11344ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICharacterEdit::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacterEdit::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICharacterEdit;
 }
 
 const MtDTI& uGUICharacterEdit::cListStage::getDTI() const {
@@ -1630,8 +1642,7 @@ inline uGUICharacterEdit::cIndex::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 uGUICharacterEdit::cIndex::MyDTI uGUICharacterEdit::cIndex::DTI("uGUICharacterEdit::cIndex", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICharacterEdit::cIndex::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacterEdit::cIndex::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cIndex::DTI)->memAlloc(sizeof(cIndex), 16u, cIndex::DTI.getID())) cIndex;
 }
 
 const MtDTI& uGUICharacterEdit::cGUIUnderHelpMsg::getDTI() const {
@@ -1665,6 +1676,7 @@ const MtDTI& uGUICharacterEdit::cVerticalListEx::getDTI() const {
 }
 
 void uGUICharacterEdit::cVerticalListEx::reqPresetSE(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (!isCanUsePresetSE(pMsg)) {
         return;
     }

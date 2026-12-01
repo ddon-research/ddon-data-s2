@@ -33,8 +33,20 @@ __attribute__((weak)) MT_CTSTR MtString::stristr(MT_CTSTR from, MT_CTSTR key) {
 }
 
 __attribute__((weak)) void MtString::concat(MT_CHAR c) {
-    DDON_STUB("MtString::concat")
-    /* stub */
+    const MT_CHAR s[2] = {c, 0};
+    MtString t1(s);
+    if (t1.value != nullptr) {
+        if (value != nullptr) {
+            STRING* t2 = concat(value, t1.value);
+            if (value != nullptr && sceAtomicDecrement32(&value->ref) == 1) {
+                mpAllocator->memFree(value);
+            }
+            value = t2;
+        } else {
+            value = t1.value;
+            sceAtomicIncrement32(&value->ref);
+        }
+    }
 }
 
 __attribute__((weak)) void MtString::concat(MT_CTSTR str) {

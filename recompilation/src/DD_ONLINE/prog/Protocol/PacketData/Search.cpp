@@ -57,6 +57,7 @@ inline CDataPawnSearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 CDataPawnSearchParameter::MyDTI CDataPawnSearchParameter::DTI("CDataPawnSearchParameter", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
 
 MtObject* CDataPawnSearchParameter::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPawnSearchParameter;
 }
 

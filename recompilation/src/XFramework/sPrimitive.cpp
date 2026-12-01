@@ -45,11 +45,18 @@ __attribute__((weak)) cPrim* sPrimitive::getCPrim(cDraw* p_draw, sPrimitive::ePr
 }
 
 __attribute__((weak)) cPrim* sPrimitive::getCPrim(cDraw* p_draw, nDraw::PASS_TYPE pass, cUnit* p_unit) {
-    DDON_STUB("sPrimitive::getCPrim")
-    return nullptr;
+    const u8* t1 = reinterpret_cast<const u8*>(p_draw);
+    // workaround
+    t1 += 0x88;
+    cPrim* p_prim = mpPrim[*reinterpret_cast<const u32*>(t1)];
+    p_prim->setCDraw(p_draw);
+    p_prim->mDispLevel = static_cast<u32>(pass) & 0x1fu;
+    p_prim->mSubPriority = static_cast<u32>(reinterpret_cast<uintptr>(p_unit) >> 8);
+    return p_prim;
 }
 
 void sPrimitive::begin() {
+    // Approximate from the ELF
     u32 job_num = (sMain::mpInstance)->mJobThreadNum;
     mpTagManager->assignTags(&mpPrim[0], job_num);
     u32 ui;
@@ -101,6 +108,7 @@ __attribute__((weak)) s32 sPrimitive::endBranch(cDraw* p_draw, cDraw* sub_draw, 
 }
 
 void sPrimitive::initPrimitiveSys(u32 vb_size, u32 tag_size) {
+    // Approximate from the ELF
     if (mState != 1) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -145,6 +153,7 @@ void sPrimitive::initPrimitiveSys(u32 vb_size, u32 tag_size) {
 }
 
 void sPrimitive::termPrimitiveSys() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -237,6 +246,7 @@ MtUI* sPrimitive::createUI(MtProperty& prop) {
 }
 
 u32 sPrimitive::reserveTex(nPrim::Texture* * p_tex, u32* idx, u32 num_tex) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -292,6 +302,7 @@ u32 sPrimitive::reserveTex(nPrim::Texture* * p_tex, u32* idx, u32 num_tex) {
 }
 
 u32 sPrimitive::reserveBuffer(void* * ptr, u32 size) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

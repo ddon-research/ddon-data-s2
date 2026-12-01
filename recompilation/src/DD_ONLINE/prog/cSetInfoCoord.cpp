@@ -39,6 +39,7 @@ cSetInfoCoord::cSetInfoCoord() {
 }
 
 cSetInfoCoord::~cSetInfoCoord() {
+    // Approximate from the ELF
 }
 
 void cSetInfoCoord::createProperty(MtPropertyList& s) {
@@ -193,6 +194,7 @@ inline cSetInfoCoord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cSetInfoCoord::MyDTI cSetInfoCoord::DTI("cSetInfoCoord", &::cSetInfo::DTI, 72ul, 0u, 0u);
 
 MtObject* cSetInfoCoord::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cSetInfoCoord;
 }
 

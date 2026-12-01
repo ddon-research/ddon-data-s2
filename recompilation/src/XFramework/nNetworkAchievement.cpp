@@ -78,6 +78,7 @@ bool nNetwork::nAchievement::Object::addListener(nNetwork::nAchievement::Listene
 }
 
 void nNetwork::nAchievement::Object::removeListener(nNetwork::nAchievement::Listener* p) {
+    // Approximate from the ELF
     nNetwork::nAchievement::Listener* * p0 = &mpListener[0];
     s32 i = 0;
     if (mListenerNum > 0) {
@@ -95,6 +96,7 @@ void nNetwork::nAchievement::Object::removeListener(nNetwork::nAchievement::List
 }
 
 void nNetwork::nAchievement::Object::onInitComplete(u64 option, MtNetError* err) {
+    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onInitComplete(option, err);
@@ -103,6 +105,7 @@ void nNetwork::nAchievement::Object::onInitComplete(u64 option, MtNetError* err)
 }
 
 void nNetwork::nAchievement::Object::onStartComplete(MtNetError* err) {
+    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onStartComplete(err);
@@ -111,6 +114,7 @@ void nNetwork::nAchievement::Object::onStartComplete(MtNetError* err) {
 }
 
 void nNetwork::nAchievement::Object::onGetInfoComplete(s32 user_index, s32 id, bool is_award, MtNetError* err) {
+    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onGetInfoComplete(user_index, id, is_award, err);
@@ -119,6 +123,7 @@ void nNetwork::nAchievement::Object::onGetInfoComplete(s32 user_index, s32 id, b
 }
 
 void nNetwork::nAchievement::Object::onAwardComplete(s32 user_index, s32 id, MtNetError* err) {
+    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onAwardComplete(user_index, id, err);
@@ -127,6 +132,7 @@ void nNetwork::nAchievement::Object::onAwardComplete(s32 user_index, s32 id, MtN
 }
 
 void nNetwork::nAchievement::Object::onGetInfoListResult(s32 user_index, s32 id, bool is_award, MtNetError* err) {
+    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onGetInfoListResult(user_index, id, is_award, err);
@@ -135,6 +141,7 @@ void nNetwork::nAchievement::Object::onGetInfoListResult(s32 user_index, s32 id,
 }
 
 void nNetwork::nAchievement::Object::onGetInfoListComplete(s32 user_index) {
+    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onGetInfoListComplete(user_index);
@@ -143,6 +150,7 @@ void nNetwork::nAchievement::Object::onGetInfoListComplete(s32 user_index) {
 }
 
 void nNetwork::nAchievement::Object::onAwardListResult(s32 user_index, s32 id, MtNetError* err) {
+    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onAwardListResult(user_index, id, err);
@@ -151,6 +159,7 @@ void nNetwork::nAchievement::Object::onAwardListResult(s32 user_index, s32 id, M
 }
 
 void nNetwork::nAchievement::Object::onAwardListComplete(s32 user_index) {
+    // Approximate from the ELF
     for (s32 i = 0; i != 16; i = i + 1) {
         if (mpListener[i] != nullptr) {
             mpListener[i]->onAwardListComplete(user_index);

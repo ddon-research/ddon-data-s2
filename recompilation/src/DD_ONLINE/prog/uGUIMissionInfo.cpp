@@ -55,6 +55,7 @@ void* uGUIMissionInfo::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIMissionInfo::~uGUIMissionInfo() {
+    // Approximate from the ELF
     if (mpDetail != nullptr) {
         mpDetail->kill();
         mpDetail = nullptr;
@@ -119,6 +120,7 @@ void uGUIMissionInfo::updatePtr() {
 }
 
 bool uGUIMissionInfo::isSelectDecideButton() {
+    // Approximate from the ELF
     if (mpVCtrl != nullptr) {
         if (mpVCtrl->mCurrentPos != 0) {
             return false;
@@ -138,6 +140,7 @@ bool uGUIMissionInfo::isSelectDecideButton() {
 }
 
 void uGUIMissionInfo::initSystem(bool focus) {
+    // Approximate from the ELF
     if (mpVCtrl != nullptr) {
         if (mItemNum != 0) {
             mpVCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
@@ -209,6 +212,7 @@ __attribute__((weak)) void uGUIMissionInfo::moveInput() {
 }
 
 void uGUIMissionInfo::moveEvent() {
+    // Approximate from the ELF
     switch (getInputEvent() - 66u) {
         case 0:
         {
@@ -281,6 +285,7 @@ void uGUIMissionInfo::updateInit() {
 }
 
 __attribute__((weak)) void uGUIMissionInfo::updateWait() {
+    // Approximate from the ELF
     if (!mIsExecuteCtrl) {
         return;
     }
@@ -424,8 +429,7 @@ inline uGUIMissionInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUIMissionInfo::MyDTI uGUIMissionInfo::DTI("uGUIMissionInfo", &::uGUIsMenuBase::DTI, 5264ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIMissionInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMissionInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIMissionInfo;
 }
 
 const MtDTI& uGUIMissionInfo::cItem::getDTI() const {

@@ -52,6 +52,7 @@ __attribute__((weak)) void cpEnemyEffect::setResource(rEmEffectTable* pRes) {
 }
 
 void cpEnemyEffect::playEffectResTableIdx(u32 idx) {
+    // Approximate from the ELF
     if (mpEmEffectTableRes != nullptr) {
         if (mpEmEffectTableRes->getDataNum() != 0) {
             for (unsigned int i0_3 = 0;;) {

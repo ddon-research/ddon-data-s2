@@ -65,6 +65,7 @@ void uOmSwingModel::move() {
 }
 
 void uOmSwingModel::kill() {
+    // Approximate from the ELF
     if (mOmComp.mphEfc[1] != nullptr) {
         static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mOmComp.mphEfc[1], 1u);
         mOmComp.mphEfc[1] = nullptr;

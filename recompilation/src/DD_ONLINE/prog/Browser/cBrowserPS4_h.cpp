@@ -164,6 +164,7 @@ u32 cBrowserPS4::checkValidDevice() {
 }
 
 __attribute__((weak)) bool cBrowserPS4::checkInputMouse() {
+    // Approximate from the ELF
     sMouse::TYPE mouse_type = static_cast<sMouseExt*>(sMouse::getInstance())->getCurrentType();
     if (sMouse::getInstance()->isActive()) {
         u64 t0 = sMouse::getInstance()->mState[mouse_type].pos.xy;

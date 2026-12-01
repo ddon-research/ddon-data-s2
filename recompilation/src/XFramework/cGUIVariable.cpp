@@ -190,6 +190,7 @@ const MT_CTSTR* cGUIVariable::getEventPropertyTooltip() {
 static auto ddon_emit_0x01b73790 __attribute__((used)) = &cGUIVariable::setLoopValue;
 
 bool cGUIVariable::isLoopValue() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 12)) & 2) >> 1);
 }
 

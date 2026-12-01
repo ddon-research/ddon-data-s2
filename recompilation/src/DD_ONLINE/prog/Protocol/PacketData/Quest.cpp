@@ -145,6 +145,7 @@ inline CDataCycleContentsExtraReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 CDataCycleContentsExtraReward::MyDTI CDataCycleContentsExtraReward::DTI("CDataCycleContentsExtraReward", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataCycleContentsExtraReward::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataCycleContentsExtraReward;
 }
 
@@ -277,6 +278,7 @@ inline CDataCycleContentsReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 CDataCycleContentsReward::MyDTI CDataCycleContentsReward::DTI("CDataCycleContentsReward", &::CPacketDataBase::DTI, 112ul, 0u, 0u);
 
 MtObject* CDataCycleContentsReward::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataCycleContentsReward;
 }
 
@@ -357,6 +359,7 @@ inline CDataDeliveredItemRecord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 CDataDeliveredItemRecord::MyDTI CDataDeliveredItemRecord::DTI("CDataDeliveredItemRecord", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataDeliveredItemRecord::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataDeliveredItemRecord;
 }
 
@@ -432,9 +435,9 @@ inline CDataFortDefenseNoticeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 CDataFortDefenseNoticeData::MyDTI CDataFortDefenseNoticeData::DTI("CDataFortDefenseNoticeData", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataFortDefenseNoticeData::MyDTI::newInstance() const {
-    DDON_STUB("CDataFortDefenseNoticeData::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataFortDefenseNoticeData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataFortDefenseNoticeData;
 }
 
 const MtDTI& CDataFortDefensePlayStartData::getDTI() const {
@@ -449,9 +452,9 @@ inline CDataFortDefensePlayStartData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 CDataFortDefensePlayStartData::MyDTI CDataFortDefensePlayStartData::DTI("CDataFortDefensePlayStartData", &::CPacketDataBase::DTI, 144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataFortDefensePlayStartData::MyDTI::newInstance() const {
-    DDON_STUB("CDataFortDefensePlayStartData::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataFortDefensePlayStartData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataFortDefensePlayStartData;
 }
 
 const MtDTI& CDataGetRewardBoxItem::getDTI() const {
@@ -542,9 +545,9 @@ inline CDataLightQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 CDataLightQuestList::MyDTI CDataLightQuestList::DTI("CDataLightQuestList", &::CPacketDataBase::DTI, 504ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataLightQuestList::MyDTI::newInstance() const {
-    DDON_STUB("CDataLightQuestList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataLightQuestList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataLightQuestList;
 }
 
 const MtDTI& CDataLightQuestOrderList::getDTI() const {
@@ -563,9 +566,9 @@ inline CDataLightQuestOrderList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 CDataLightQuestOrderList::MyDTI CDataLightQuestOrderList::DTI("CDataLightQuestOrderList", &::CPacketDataBase::DTI, 448ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataLightQuestOrderList::MyDTI::newInstance() const {
-    DDON_STUB("CDataLightQuestOrderList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataLightQuestOrderList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataLightQuestOrderList;
 }
 
 const MtDTI& CDataLotQuestList::getDTI() const {
@@ -584,9 +587,9 @@ inline CDataLotQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 CDataLotQuestList::MyDTI CDataLotQuestList::DTI("CDataLotQuestList", &::CPacketDataBase::DTI, 472ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataLotQuestList::MyDTI::newInstance() const {
-    DDON_STUB("CDataLotQuestList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataLotQuestList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataLotQuestList;
 }
 
 const MtDTI& CDataLotQuestOrderList::getDTI() const {
@@ -605,9 +608,9 @@ inline CDataLotQuestOrderList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 CDataLotQuestOrderList::MyDTI CDataLotQuestOrderList::DTI("CDataLotQuestOrderList", &::CPacketDataBase::DTI, 424ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataLotQuestOrderList::MyDTI::newInstance() const {
-    DDON_STUB("CDataLotQuestOrderList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataLotQuestOrderList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataLotQuestOrderList;
 }
 
 const MtDTI& CDataMainQuestCompleteInfo::getDTI() const {
@@ -642,9 +645,9 @@ inline CDataMainQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 CDataMainQuestList::MyDTI CDataMainQuestList::DTI("CDataMainQuestList", &::CPacketDataBase::DTI, 440ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataMainQuestList::MyDTI::newInstance() const {
-    DDON_STUB("CDataMainQuestList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataMainQuestList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataMainQuestList;
 }
 
 const MtDTI& CDataMainQuestOrderList::getDTI() const {
@@ -663,9 +666,9 @@ inline CDataMainQuestOrderList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 CDataMainQuestOrderList::MyDTI CDataMainQuestOrderList::DTI("CDataMainQuestOrderList", &::CPacketDataBase::DTI, 416ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataMainQuestOrderList::MyDTI::newInstance() const {
-    DDON_STUB("CDataMainQuestOrderList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataMainQuestOrderList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataMainQuestOrderList;
 }
 
 const MtDTI& CDataOrderConditionInfo::getDTI() const {
@@ -704,6 +707,32 @@ MtObject* CDataPartyQuestProgressInfo::MyDTI::newInstance() const {
     return new (16u) CDataPartyQuestProgressInfo;
 }
 
+const MtDTI& CDataPawnDungeonNoticeData::getDTI() const {
+    return CDataPawnDungeonNoticeData::DTI;
+}
+
+inline CDataPawnDungeonNoticeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataPawnDungeonNoticeData::MyDTI CDataPawnDungeonNoticeData::DTI("CDataPawnDungeonNoticeData", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
+
+MtObject* CDataPawnDungeonNoticeData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataPawnDungeonNoticeData;
+}
+
+const MtDTI& CDataPawnDungeonPlayStartData::getDTI() const {
+    return CDataPawnDungeonPlayStartData::DTI;
+}
+
+inline CDataPawnDungeonPlayStartData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataPawnDungeonPlayStartData::MyDTI CDataPawnDungeonPlayStartData::DTI("CDataPawnDungeonPlayStartData", &::CPacketDataBase::DTI, 144ul, 0u, 0u);
+
+MtObject* CDataPawnDungeonPlayStartData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataPawnDungeonPlayStartData;
+}
+
 const MtDTI& CDataPawnDungeonReward::getDTI() const {
     return CDataPawnDungeonReward::DTI;
 }
@@ -738,6 +767,7 @@ inline CDataPriorityQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataPriorityQuest::MyDTI CDataPriorityQuest::DTI("CDataPriorityQuest", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* CDataPriorityQuest::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPriorityQuest;
 }
 
@@ -758,6 +788,7 @@ inline CDataPriorityQuestSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 CDataPriorityQuestSetting::MyDTI CDataPriorityQuestSetting::DTI("CDataPriorityQuestSetting", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataPriorityQuestSetting::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPriorityQuestSetting;
 }
 
@@ -971,6 +1002,7 @@ inline CDataQuestKeyItemPointRecord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 CDataQuestKeyItemPointRecord::MyDTI CDataQuestKeyItemPointRecord::DTI("CDataQuestKeyItemPointRecord", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataQuestKeyItemPointRecord::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataQuestKeyItemPointRecord;
 }
 
@@ -1011,6 +1043,7 @@ inline CDataQuestLayoutFlagSetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 CDataQuestLayoutFlagSetInfo::MyDTI CDataQuestLayoutFlagSetInfo::DTI("CDataQuestLayoutFlagSetInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataQuestLayoutFlagSetInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataQuestLayoutFlagSetInfo;
 }
 
@@ -1142,6 +1175,7 @@ inline CDataQuestPhaseEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataQuestPhaseEvent::MyDTI CDataQuestPhaseEvent::DTI("CDataQuestPhaseEvent", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataQuestPhaseEvent::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataQuestPhaseEvent;
 }
 
@@ -1177,9 +1211,9 @@ inline CDataQuestPointDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 CDataQuestPointDetail::MyDTI CDataQuestPointDetail::DTI("CDataQuestPointDetail", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataQuestPointDetail::MyDTI::newInstance() const {
-    DDON_STUB("CDataQuestPointDetail::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataQuestPointDetail::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataQuestPointDetail;
 }
 
 const MtDTI& CDataQuestPointDetailRecord::getDTI() const {
@@ -1218,9 +1252,9 @@ inline CDataQuestProcessState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 CDataQuestProcessState::MyDTI CDataQuestProcessState::DTI("CDataQuestProcessState", &::CPacketDataBase::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataQuestProcessState::MyDTI::newInstance() const {
-    DDON_STUB("CDataQuestProcessState::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataQuestProcessState::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataQuestProcessState;
 }
 
 const MtDTI& CDataQuestProgressWork::getDTI() const {
@@ -1315,9 +1349,9 @@ inline CDataRaidBossNoticeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 CDataRaidBossNoticeData::MyDTI CDataRaidBossNoticeData::DTI("CDataRaidBossNoticeData", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataRaidBossNoticeData::MyDTI::newInstance() const {
-    DDON_STUB("CDataRaidBossNoticeData::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataRaidBossNoticeData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataRaidBossNoticeData;
 }
 
 const MtDTI& CDataRaidBossPlayStartData::getDTI() const {
@@ -1374,9 +1408,9 @@ inline CDataRecommendedQuestInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 CDataRecommendedQuestInfoList::MyDTI CDataRecommendedQuestInfoList::DTI("CDataRecommendedQuestInfoList", &::CPacketDataBase::DTI, 208ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataRecommendedQuestInfoList::MyDTI::newInstance() const {
-    DDON_STUB("CDataRecommendedQuestInfoList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataRecommendedQuestInfoList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataRecommendedQuestInfoList;
 }
 
 const MtDTI& CDataRewardAbility::getDTI() const {
@@ -1416,6 +1450,7 @@ inline CDataRewardBoxItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataRewardBoxItem::MyDTI CDataRewardBoxItem::DTI("CDataRewardBoxItem", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataRewardBoxItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataRewardBoxItem;
 }
 
@@ -1436,6 +1471,7 @@ inline CDataRewardBoxRecord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataRewardBoxRecord::MyDTI CDataRewardBoxRecord::DTI("CDataRewardBoxRecord", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataRewardBoxRecord::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataRewardBoxRecord;
 }
 
@@ -1572,9 +1608,9 @@ inline CDataSetQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 CDataSetQuestList::MyDTI CDataSetQuestList::DTI("CDataSetQuestList", &::CPacketDataBase::DTI, 480ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataSetQuestList::MyDTI::newInstance() const {
-    DDON_STUB("CDataSetQuestList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataSetQuestList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataSetQuestList;
 }
 
 const MtDTI& CDataSetQuestOpenDate::getDTI() const {
@@ -1593,9 +1629,9 @@ inline CDataSetQuestOpenDate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 CDataSetQuestOpenDate::MyDTI CDataSetQuestOpenDate::DTI("CDataSetQuestOpenDate", &::CPacketDataBase::DTI, 216ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataSetQuestOpenDate::MyDTI::newInstance() const {
-    DDON_STUB("CDataSetQuestOpenDate::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataSetQuestOpenDate::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataSetQuestOpenDate;
 }
 
 const MtDTI& CDataSetQuestOrderList::getDTI() const {
@@ -1614,9 +1650,9 @@ inline CDataSetQuestOrderList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 CDataSetQuestOrderList::MyDTI CDataSetQuestOrderList::DTI("CDataSetQuestOrderList", &::CPacketDataBase::DTI, 464ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataSetQuestOrderList::MyDTI::newInstance() const {
-    DDON_STUB("CDataSetQuestOrderList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataSetQuestOrderList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataSetQuestOrderList;
 }
 
 const MtDTI& CDataTimeGainQuestList::getDTI() const {
@@ -1652,9 +1688,9 @@ inline CDataTimeGainQuestPlayStartData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 
 CDataTimeGainQuestPlayStartData::MyDTI CDataTimeGainQuestPlayStartData::DTI("CDataTimeGainQuestPlayStartData", &::CPacketDataBase::DTI, 168ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataTimeGainQuestPlayStartData::MyDTI::newInstance() const {
-    DDON_STUB("CDataTimeGainQuestPlayStartData::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataTimeGainQuestPlayStartData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataTimeGainQuestPlayStartData;
 }
 
 const MtDTI& CDataTimeLimitedQuestList::getDTI() const {
@@ -1673,9 +1709,9 @@ inline CDataTimeLimitedQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 CDataTimeLimitedQuestList::MyDTI CDataTimeLimitedQuestList::DTI("CDataTimeLimitedQuestList", &::CPacketDataBase::DTI, 448ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataTimeLimitedQuestList::MyDTI::newInstance() const {
-    DDON_STUB("CDataTimeLimitedQuestList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataTimeLimitedQuestList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataTimeLimitedQuestList;
 }
 
 const MtDTI& CDataTimeLimitedQuestOrderList::getDTI() const {
@@ -1694,9 +1730,9 @@ inline CDataTimeLimitedQuestOrderList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 CDataTimeLimitedQuestOrderList::MyDTI CDataTimeLimitedQuestOrderList::DTI("CDataTimeLimitedQuestOrderList", &::CPacketDataBase::DTI, 416ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataTimeLimitedQuestOrderList::MyDTI::newInstance() const {
-    DDON_STUB("CDataTimeLimitedQuestOrderList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataTimeLimitedQuestOrderList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataTimeLimitedQuestOrderList;
 }
 
 const MtDTI& CDataTutorialQuestList::getDTI() const {
@@ -1715,9 +1751,9 @@ inline CDataTutorialQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 CDataTutorialQuestList::MyDTI CDataTutorialQuestList::DTI("CDataTutorialQuestList", &::CPacketDataBase::DTI, 448ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataTutorialQuestList::MyDTI::newInstance() const {
-    DDON_STUB("CDataTutorialQuestList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataTutorialQuestList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataTutorialQuestList;
 }
 
 const MtDTI& CDataTutorialQuestOrderList::getDTI() const {
@@ -1736,9 +1772,9 @@ inline CDataTutorialQuestOrderList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 
 CDataTutorialQuestOrderList::MyDTI CDataTutorialQuestOrderList::DTI("CDataTutorialQuestOrderList", &::CPacketDataBase::DTI, 424ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataTutorialQuestOrderList::MyDTI::newInstance() const {
-    DDON_STUB("CDataTutorialQuestOrderList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataTutorialQuestOrderList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataTutorialQuestOrderList;
 }
 
 const MtDTI& CDataWorldManageQuestList::getDTI() const {
@@ -1757,9 +1793,9 @@ inline CDataWorldManageQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 CDataWorldManageQuestList::MyDTI CDataWorldManageQuestList::DTI("CDataWorldManageQuestList", &::CPacketDataBase::DTI, 448ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataWorldManageQuestList::MyDTI::newInstance() const {
-    DDON_STUB("CDataWorldManageQuestList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataWorldManageQuestList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataWorldManageQuestList;
 }
 
 const MtDTI& CDataWorldManageQuestOrderList::getDTI() const {
@@ -1778,8 +1814,8 @@ inline CDataWorldManageQuestOrderList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 CDataWorldManageQuestOrderList::MyDTI CDataWorldManageQuestOrderList::DTI("CDataWorldManageQuestOrderList", &::CPacketDataBase::DTI, 424ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataWorldManageQuestOrderList::MyDTI::newInstance() const {
-    DDON_STUB("CDataWorldManageQuestOrderList::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataWorldManageQuestOrderList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataWorldManageQuestOrderList;
 }
 

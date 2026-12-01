@@ -43,6 +43,24 @@ inline CDataRaidBossUnitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataRaidBossUnitInfo::MyDTI CDataRaidBossUnitInfo::DTI("CDataRaidBossUnitInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataRaidBossUnitInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataRaidBossUnitInfo;
+}
+
+const MtDTI& CDataRaidBossUploadInfo::getDTI() const {
+    return CDataRaidBossUploadInfo::DTI;
+}
+
+__attribute__((weak)) void CDataRaidBossUploadInfo::operator delete(void* p_addr) {
+    CDataRaidBossUploadInfo::getAllocator()->memFree(p_addr);
+}
+
+inline CDataRaidBossUploadInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataRaidBossUploadInfo::MyDTI CDataRaidBossUploadInfo::DTI("CDataRaidBossUploadInfo", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
+
+MtObject* CDataRaidBossUploadInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataRaidBossUploadInfo;
 }
 

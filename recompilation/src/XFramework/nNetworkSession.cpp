@@ -113,6 +113,7 @@ bool nNetwork::Session::callback(u32 callback_index, s32 route_index, const void
 }
 
 bool nNetwork::Session::addListener(nNetwork::SessionListener* p) {
+    // Approximate from the ELF
     bool b0_0;
     nNetwork::SessionListener* * p0_1;
     unsigned int i0_2;
@@ -146,6 +147,7 @@ bool nNetwork::Session::addListener(nNetwork::SessionListener* p) {
 }
 
 void nNetwork::Session::removeListener(nNetwork::SessionListener* p) {
+    // Approximate from the ELF
     if (p == mpListener[0]) {
         mpListener[0] = nullptr;
     }
@@ -210,6 +212,7 @@ __attribute__((weak)) void nNetwork::Session::updateMute(s32 member_index) {
 }
 
 void nNetwork::Session::sendMessage(s32 index, cRemoteCall& call) {
+    // Approximate from the ELF
     u8 buffer[1024];
     MtMemoryStream stream(static_cast<void*>(buffer), 1024u, 2u);
     ::cRemoteCall::writeOut(stream, call);

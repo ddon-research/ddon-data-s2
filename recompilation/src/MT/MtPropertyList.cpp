@@ -39,6 +39,7 @@ MtPropertyList::~MtPropertyList() {
 }
 
 MtProperty* MtPropertyList::find(MtProperty::TYPE type, MT_CTSTR name) const {
+    // Approximate from the ELF
     MtProperty* v3_8;
     if (mpElement == nullptr) {
         v3_8 = nullptr;
@@ -62,6 +63,7 @@ MtProperty* MtPropertyList::find(MtProperty::TYPE type, MT_CTSTR name) const {
 }
 
 MtProperty* MtPropertyList::find(MT_CTSTR name) const {
+    // Approximate from the ELF
     MtProperty* v2_8;
     if (mpElement == nullptr) {
         v2_8 = nullptr;
@@ -123,6 +125,7 @@ __attribute__((weak)) void MtPropertyList::clear() {
 }
 
 u32 MtPropertyList::length() {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (MtProperty* pe = mpElement;;) {
         if (pe == nullptr) {
@@ -136,6 +139,7 @@ u32 MtPropertyList::length() {
 }
 
 MtProperty* MtPropertyList::begin() const {
+    // Approximate from the ELF
     MtProperty* v0_2 = mpElement;
     MtProperty* v1_0;
     for (;;) {

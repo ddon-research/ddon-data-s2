@@ -54,6 +54,7 @@ MtUI* nNetwork::VoiceChat::createUI(MtProperty& prop) {
 }
 
 void nNetwork::VoiceChat::init() {
+    // Approximate from the ELF
     if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }
@@ -81,6 +82,7 @@ __attribute__((weak)) void nNetwork::VoiceChat::removeVoiceMember(s32 member_ind
 }
 
 void nNetwork::VoiceChat::setSessionIndex(u32 index) {
+    // Approximate from the ELF
     if (index <= 3u) {
         u32 t0 = mSessionIndex;
         if (t0 != index) {
@@ -300,6 +302,7 @@ __attribute__((weak)) void nNetwork::VoiceChat::process(s32 src_index, const voi
 }
 
 void nNetwork::VoiceChat::putVoiceData(u8* pbuf, u32 len, s32 dst, bool rel) {
+    // Approximate from the ELF
     if ((::sNetwork::mpInstance)->mpSession[mSessionIndex] == nullptr) {
         return;
     }

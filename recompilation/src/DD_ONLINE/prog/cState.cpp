@@ -149,6 +149,7 @@ __attribute__((weak)) void cStateLiveInjured::move() {
 }
 
 void cStateLiveInjured::final() {
+    // Approximate from the ELF
     mpModel->clearTouchType(nDDOModel::TOUCH_NONE);
     if ((mpModel->mUnitId & 16u) == 0) {
         return;
@@ -167,6 +168,7 @@ __attribute__((weak)) f32 cStateLiveInjured::checkIsInjured() {
 }
 
 void cStateLiveInjured::checkAbility() {
+    // Approximate from the ELF
     for (unsigned int i0_9 = 0; i0_9 != 8; i0_9 = i0_9 + 1u) {
         if (mUniqueId.elems[i0_9] != 0) {
             uBaseModel* pUnit = sSetManager::getInstance()->getLayoutUnit(mUniqueId.elems[i0_9]);
@@ -236,6 +238,7 @@ __attribute__((weak)) void cStateLiveLost::move() {
 }
 
 void cStateLiveLost::final() {
+    // Approximate from the ELF
     mpModel->clearTouchType(nDDOModel::TOUCH_NONE);
     if ((mpModel->mUnitId & 16u) == 0) {
         return;

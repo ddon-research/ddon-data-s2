@@ -105,8 +105,10 @@ template bool rTbl2<cOcdIrAdj>::load(MtStream&);
 
 template bool rTbl2<cOcdIrAdjPL>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cOcdIrAdj>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cOcdIrAdjPL>::loadCore(MtDataReader&);
 
 template const cOcdIrAdj* rTbl2<cOcdIrAdj>::getData(unsigned int) const;
@@ -117,7 +119,9 @@ template unsigned int rTbl2<cOcdIrAdj>::getDataNum() const;
 
 template unsigned int rTbl2<cOcdIrAdjPL>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cOcdIrAdj>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cOcdIrAdjPL>::~rTbl2();
 

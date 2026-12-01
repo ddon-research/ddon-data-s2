@@ -41,6 +41,7 @@ nCollision::cScrCollisionMoveMatrix::cScrCollisionMoveMatrix() {
 }
 
 nCollision::cScrCollisionMoveMatrix::~cScrCollisionMoveMatrix() {
+    // Approximate from the ELF
     if (maFlgAllocateMatrix[0]) {
         MtMatrix* t0 = mpaMatrix[0];
         ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(static_cast<void*>(t0));
@@ -112,6 +113,7 @@ void nCollision::cScrCollisionMoveMatrix::freeMatrixByID(u32 id) {
 }
 
 void nCollision::cScrCollisionMoveMatrix::initMatrixAll() {
+    // Approximate from the ELF
     mFlgMoveEnable = false;
     mFlgMatResetSet = true;
     if (maFlgAllocateMatrix[0]) {
@@ -225,6 +227,7 @@ static auto ddon_emit_0x01b85450 __attribute__((used)) = &nCollision::cScrCommon
 static auto ddon_emit_0x01b85460 __attribute__((used)) = &nCollision::cScrCommonFilter::getScrGroupIndex;
 
 void nCollision::cScrCommonFilter::setScrGroup(u8 NewGroupIndex) {
+    // Approximate from the ELF
     if (NewGroupIndex <= 32) {
         mScrGroup = static_cast<unsigned int>(1ul << static_cast<unsigned long>(NewGroupIndex & 63));
     } else {
@@ -234,6 +237,7 @@ void nCollision::cScrCommonFilter::setScrGroup(u8 NewGroupIndex) {
 }
 
 void nCollision::cScrCommonFilter::setScrGroupByBit(u32 GroupBit) {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     unsigned int v1_0;
     for (;;) {

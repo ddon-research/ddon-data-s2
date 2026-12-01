@@ -14,6 +14,7 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtVector3;
+class sVibrationExt;
 class uCamera;
 
 // Declarations
@@ -34,6 +35,7 @@ using u64 = __uint64_t;
 
 class sPadExt : public sPad
 {
+    friend class sVibrationExt;
 public:
     enum PAD_BTN_TYPE
     {
@@ -425,6 +427,10 @@ inline s32 sPadExt::getGamePadId() {
 
 inline void* sPadExt::cPadInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline bool sPadExt::cPadInfo::isVibration() {
+    return this->mIsVibEnable;
 }
 
 // Included after the classes: the generic bodies below need these complete.

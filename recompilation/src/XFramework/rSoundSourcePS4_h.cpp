@@ -60,6 +60,7 @@ const MtDTI& rSoundSourceStreamAT9::getDTI() const {
 }
 
 rSoundSourceStreamAT9::~rSoundSourceStreamAT9() {
+    // Approximate from the ELF
 }
 
 const MtDTI* rSoundSourceStreamAT9::getDTINative() const {
@@ -67,6 +68,7 @@ const MtDTI* rSoundSourceStreamAT9::getDTINative() const {
 }
 
 bool rSoundSourceStreamAT9::prepareToBuffer() {
+    // Approximate from the ELF
     if (mpStreamSourcePackage != nullptr) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -209,6 +211,7 @@ bool rSoundSourceStreamAT9::open() {
 }
 
 bool rSoundSourceStreamAT9::close() {
+    // Approximate from the ELF
     if (mpStreamSourcePackage != nullptr) {
         mOpenCtr = mOpenCtr - 1;
         return true;
@@ -249,6 +252,7 @@ __attribute__((weak)) u32 rSoundSourceStreamAT9::seek(u32 pos, u32* pid) {
 }
 
 __attribute__((weak)) u32 rSoundSourceStreamAT9::read(void* pdest, u32 size, u32* pid) {
+    // Approximate from the ELF
     if (mpStreamSourcePackage != nullptr) {
         return mpStreamSourcePackage->read(pdest, size, pid, mPackageFileOffset);
     } else {

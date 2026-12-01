@@ -140,6 +140,7 @@ f32 cpActionSelect::getAngleY() {
 }
 
 f32 cpActionSelect::getAngleYActBegin(u32 actNo) {
+    // Approximate from the ELF
     if (mpKeyCommand != nullptr) {
         if (mpKeyCommand->isActive()) {
             return mpKeyCommand->getAngleYActBegin(actNo);

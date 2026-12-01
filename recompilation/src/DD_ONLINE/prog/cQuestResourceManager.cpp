@@ -124,6 +124,7 @@ MT_CTSTR cQuestResourceManager::getLightQuestPurpose(u32 Idx) const {
 }
 
 cJobMasterCtrl* cQuestResourceManager::getJobMasterCtrlData(u32 JobId) const {
+    // Approximate from the ELF
     cJobMasterCtrl* v2_8;
     if (mpJobMasterCtrl == nullptr) {
         v2_8 = nullptr;
@@ -163,6 +164,7 @@ __attribute__((weak)) nQuest::QUEST_ID cQuestResourceManager::getJobTutorialQues
 }
 
 MT_CTSTR cQuestResourceManager::getCycleContentsName(u32 ContentType, u32 ContentSubType) {
+    // Approximate from the ELF
     if (mpCycleQuestInfo != nullptr) {
         u32 v0_2 = mpCycleQuestInfo->mCycleQuestInfo.mLength;
         if (v0_2 != 0) {
@@ -223,6 +225,7 @@ MT_CTSTR cQuestResourceManager::getCycleContentsName(u32 ContentType, u32 Conten
 }
 
 MT_CTSTR cQuestResourceManager::getCycleContentsInfo(u32 ContentType, u32 ContentSubType) {
+    // Approximate from the ELF
     if (mpCycleQuestInfo != nullptr) {
         u32 v0_2 = mpCycleQuestInfo->mCycleQuestInfo.mLength;
         if (v0_2 != 0) {
@@ -284,6 +287,7 @@ MT_CTSTR cQuestResourceManager::getCycleContentsInfo(u32 ContentType, u32 Conten
 }
 
 MT_CTSTR cQuestResourceManager::getCycleContentsOrderPlace(u32 ContentType, u32 ContentSubType) {
+    // Approximate from the ELF
     if (mpCycleQuestInfo != nullptr) {
         u32 v0_2 = mpCycleQuestInfo->mCycleQuestInfo.mLength;
         if (v0_2 != 0) {
@@ -344,6 +348,7 @@ MT_CTSTR cQuestResourceManager::getCycleContentsOrderPlace(u32 ContentType, u32 
 }
 
 u32 cQuestResourceManager::getCycleContentsGatherStageNo(u32 ContentType, u32 ContentSubType) {
+    // Approximate from the ELF
     unsigned int v3_0;
     if (mpCycleQuestInfo == nullptr) {
         v3_0 = 0;
@@ -377,6 +382,7 @@ u32 cQuestResourceManager::getCycleContentsGatherStageNo(u32 ContentType, u32 Co
 }
 
 u32 cQuestResourceManager::getCycleContentsGatherStartPos(u32 ContentType, u32 ContentSubType) {
+    // Approximate from the ELF
     unsigned int v3_0;
     if (mpCycleQuestInfo == nullptr) {
         v3_0 = 0;
@@ -410,6 +416,7 @@ u32 cQuestResourceManager::getCycleContentsGatherStartPos(u32 ContentType, u32 C
 }
 
 u32 cQuestResourceManager::getCycleContentsGatherNpcId(u32 ContentType, u32 ContentSubType) {
+    // Approximate from the ELF
     unsigned int v3_0;
     if (mpCycleQuestInfo == nullptr) {
         v3_0 = 0;
@@ -443,6 +450,7 @@ u32 cQuestResourceManager::getCycleContentsGatherNpcId(u32 ContentType, u32 Cont
 }
 
 u32 cQuestResourceManager::getCycleContentsCategory(u32 NpcId) {
+    // Approximate from the ELF
     unsigned int v2_0;
     if (mpCycleQuestInfo == nullptr) {
         v2_0 = 0;
@@ -471,6 +479,7 @@ u32 cQuestResourceManager::getCycleContentsCategory(u32 NpcId) {
 }
 
 u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId) {
+    // Approximate from the ELF
     unsigned int v2_0;
     if (mpCycleQuestInfo == nullptr) {
         v2_0 = 0;
@@ -499,6 +508,7 @@ u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId) {
 }
 
 u32 cQuestResourceManager::getCycleContentsSubCategory(u32 NpcId, u32 Id) {
+    // Approximate from the ELF
     if (mpCycleQuestInfo != nullptr) {
         u32 v0_2 = mpCycleQuestInfo->mCycleQuestInfo.mLength;
         if (v0_2 != 0) {
@@ -592,6 +602,7 @@ __attribute__((weak)) void cQuestResourceManager::release() {
 }
 
 void cQuestResourceManager::releaseRewardBox() {
+    // Approximate from the ELF
     if (mRewardBoxResource.mLength != 0) {
         u32 v0_0 = mRewardBoxResource.mLength;
         unsigned int i0_3 = 0;
@@ -620,6 +631,7 @@ void cQuestResourceManager::releaseRewardBox() {
 }
 
 void cQuestResourceManager::initGame() {
+    // Approximate from the ELF
     if (mpQuestSequence != nullptr) {
         mpQuestSequence->release();
         mpQuestSequence = nullptr;
@@ -760,6 +772,7 @@ __attribute__((weak)) void cQuestResourceManager::cQuestResource::loadExmineData
 }
 
 __attribute__((noinline)) cQuestResourceManager::cQuestResource::~cQuestResource() {
+    // Approximate from the ELF
     if (mpQuestText != nullptr) {
         mpQuestText->release();
         mpQuestText = nullptr;
@@ -820,6 +833,7 @@ __attribute__((weak)) void cQuestResourceManager::cQuestContentResource::loadRes
 }
 
 cQuestResourceManager::cQuestContentResource::~cQuestContentResource() {
+    // Approximate from the ELF
     cArcLoaderBase* const t0 = sArchiveManager::INVALID_TICKET;
     if (mArcTicket != t0) {
         sArchiveManager::getInstance()->returnTicket(mArcTicket);

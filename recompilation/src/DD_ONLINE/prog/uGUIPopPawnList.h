@@ -208,6 +208,14 @@ inline void* uGUIPopPawnList::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIPopPawnList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopPawnList::DTI);
+}
+
+inline void* uGUIPopPawnList::operator new(size_t sz, u32 align) {
+    return uGUIPopPawnList::getAllocator()->memAlloc(sz, align, uGUIPopPawnList::DTI.getID());
+}
+
 inline void uGUIPopPawnList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopPawnList::DTI)->memFree(p_addr);
 }

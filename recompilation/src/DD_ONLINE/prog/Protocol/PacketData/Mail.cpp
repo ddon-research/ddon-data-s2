@@ -85,6 +85,7 @@ inline CDataMailInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 CDataMailInfo::MyDTI CDataMailInfo::DTI("CDataMailInfo", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataMailInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataMailInfo;
 }
 

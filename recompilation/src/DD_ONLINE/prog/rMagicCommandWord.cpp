@@ -57,6 +57,7 @@ inline cMagicCommandWord::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cMagicCommandWord::MyDTI cMagicCommandWord::DTI("cMagicCommandWord", &::MtObject::DTI, 136ul, 0u, 0u);
 
 MtObject* cMagicCommandWord::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMagicCommandWord;
 }
 
@@ -95,11 +96,13 @@ template cMagicCommandWord* rTbl2<cMagicCommandWord>::getData(unsigned int);
 
 template bool rTbl2<cMagicCommandWord>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cMagicCommandWord>::loadCore(MtDataReader&);
 
 template const cMagicCommandWord* rTbl2<cMagicCommandWord>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cMagicCommandWord>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cMagicCommandWord>::~rTbl2();
 

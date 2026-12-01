@@ -115,6 +115,7 @@ cPlayerLoadManager::~cPlayerLoadManager() {
 }
 
 void cPlayerLoadManager::createWeaponEx(uHuman* pPl, u32 index, nWeapon::WEAPON_CATEGORY wepCategory, cWeaponResTable* pWepResData, u8 partsPatern, s8 colorPatern) {
+    // Approximate from the ELF
     bool t0 = cEquipData::isWepCategory(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(index));
     if (pWepResData == nullptr) {
         return;
@@ -196,6 +197,7 @@ void cPlayerLoadManager::setWeaponMotSe(uHuman* pHuman, u32 index, u32 itemId, u
 }
 
 void cPlayerLoadManager::setWeaponEPV(uHuman* pHuman, u32 index, u32 itemId) {
+    // Approximate from the ELF
     rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
     if (pParam == nullptr) {
         return;
@@ -224,6 +226,7 @@ __attribute__((weak)) void cPlayerLoadManager::setProtectorSeType(uHuman* pHuman
 }
 
 bool cPlayerLoadManager::isPlLoad(cContextInstance* pContext) {
+    // Approximate from the ELF
     if (pContext != nullptr) {
         if (!cContextInterface::getContextEquip(pContext).isEquipChangeAll(static_cast<u8>(1), true)) {
             if (cContextInterface::getHumanType(pContext) == 1) {
@@ -400,6 +403,7 @@ cWeaponResTable* cPlayerLoadManager::getWeaponArcTagEx(u16 wepId, u32 sex) {
 }
 
 bool cPlayerLoadManager::isLoadFinish() {
+    // Approximate from the ELF
     u32 i = 0;
     bool b2_0;
     for (;;) {

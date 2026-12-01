@@ -49,6 +49,7 @@ cpLockOnTargetManager::~cpLockOnTargetManager() {
 }
 
 void cpLockOnTargetManager::init(u32 maxLockOnNum, bool isSameMulti, nGUIAim::TARGET_MARKER_TYPE targetMarkerType, nDDOModel::LOCKON_TARGET_TYPE lockOnTargetType) {
+    // Approximate from the ELF
     mMaxNum = maxLockOnNum;
     mNextIndex = 0;
     mTargetMarkerIdNow = 0xFFFFFFFF;
@@ -115,6 +116,7 @@ void cpLockOnTargetManager::updateEfcHandle() {
 }
 
 void cpLockOnTargetManager::end(u32 index) {
+    // Approximate from the ELF
     mPtrs.elems[(index <= 7u) ? index : 0u].mpPtr = nullptr;
     elf_v_Z29GUIAIM_TARGET_MARKER_SAFE_ENDRj(mTargetMarkerIds.elems[(index <= 7u) ? index : 0u]);
     elf_v_Z29GUIAIM_TARGET_MARKER_SAFE_ENDRj(mTargetMarkerIdNow);

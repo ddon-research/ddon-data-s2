@@ -28,6 +28,7 @@ const MtDTI& rStartPos::getDTI() const {
 }
 
 rStartPos::~rStartPos() {
+    // Approximate from the ELF
     if (mInfoList.mLength != 0) {
         u32 v0_0 = mInfoList.mLength;
         unsigned int i0_3 = 0;
@@ -132,6 +133,7 @@ inline rStartPos::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 rStartPos::Info::MyDTI rStartPos::Info::DTI("rStartPos::Info", &::MtObject::DTI, 192ul, 0u, 0u);
 
 MtObject* rStartPos::Info::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rStartPos::Info;
 }
 

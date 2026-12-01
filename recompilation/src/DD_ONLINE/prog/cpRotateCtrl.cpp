@@ -71,6 +71,7 @@ void cpRotateCtrl::createProperty(MtPropertyList& s) {
 }
 
 void cpRotateCtrl::setFinalQuat(const MtQuaternion& FinalQuat, f32 speed) {
+    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
@@ -91,6 +92,7 @@ void cpRotateCtrl::setFinalQuat(const MtQuaternion& FinalQuat, f32 speed) {
 }
 
 void cpRotateCtrl::setFinalQuatByFrame(const MtQuaternion& FinalQuat, f32 frame) {
+    // Approximate from the ELF
     f32 speed = convertFrameToSpeed(FinalQuat, frame);
     if (mpModel == nullptr) {
         return;
@@ -112,6 +114,7 @@ void cpRotateCtrl::setFinalQuatByFrame(const MtQuaternion& FinalQuat, f32 frame)
 }
 
 void cpRotateCtrl::setFinalAngleY(f32 AngleY, f32 speed) {
+    // Approximate from the ELF
     MtQuaternion frame56(nDDOMath::calcQuaternionFromRotationY(AngleY));
     if (mpModel == nullptr) {
         return;
@@ -133,6 +136,7 @@ void cpRotateCtrl::setFinalAngleY(f32 AngleY, f32 speed) {
 }
 
 void cpRotateCtrl::setFinalAngleYByFrame(f32 AngleY, f32 frame) {
+    // Approximate from the ELF
     MtQuaternion frame56(nDDOMath::calcQuaternionFromRotationY(AngleY));
     f32 speed = convertFrameToSpeed(frame56, frame);
     if (mpModel == nullptr) {

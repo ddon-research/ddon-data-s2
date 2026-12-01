@@ -123,6 +123,7 @@ void nNetwork::nRanking::Object::DriverListener::onNtcFinalize() {
 }
 
 void nNetwork::nRanking::Object::DriverListener::onNtcDrop(MtNetError* err) {
+    // Approximate from the ELF
     (::sNetwork::mpInstance)->::sNetwork::procError(err);
     nNetwork::nRanking::Object* v0_10 = mpParent;
     for (unsigned int i0_3 = 0; i0_3 != 16; i0_3 = i0_3 + 1u) {

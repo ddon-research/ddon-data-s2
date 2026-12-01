@@ -59,6 +59,7 @@ const MtDTI& nHumanBow::cBowActParam::getDTI() const {
 }
 
 nHumanBow::cBowActParam::cBowActParam() {
+    // Approximate from the ELF
     cameraNoCharge = -1;
     cameraShotA = -1;
     cameraShotB = -1;
@@ -241,6 +242,7 @@ nHumanBow::cBowActParam::cBowActParam() {
 }
 
 nHumanBow::cBowActParam::~cBowActParam() {
+    // Approximate from the ELF
     if (shootCtrlList.mLength != 0) {
         u32 v0_0 = shootCtrlList.mLength;
         unsigned int i0_3 = 0;

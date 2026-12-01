@@ -51,6 +51,7 @@ cpStatusChange::cpStatusChange() {
 }
 
 __attribute__((noinline)) cpStatusChange::~cpStatusChange() {
+    // Approximate from the ELF
     if (mcStatusChange.mLength != 0) {
         u32 v0_0 = mcStatusChange.mLength;
         unsigned int i0_3 = 0;
@@ -135,6 +136,7 @@ __attribute__((weak)) void cpStatusChange::setConText(u32 groupoNo, u32 groupSub
 }
 
 void cpStatusChange::copyStatusOldBit() {
+    // Approximate from the ELF
     if (getOwner() == nullptr) {
         return;
     }
@@ -166,6 +168,7 @@ __attribute__((weak)) void cpStatusChange::checkNextGroup(u32 checkGroup, u32 ch
 }
 
 void cpStatusChange::setToContextAllBit() {
+    // Approximate from the ELF
     uDDOModel* pOwner = static_cast<uDDOModel*>(getOwner());
     if (pOwner != nullptr) {
         if (pOwner->isMaster()) {
@@ -231,6 +234,7 @@ __attribute__((weak)) bool cpStatusChange::callBackCheck(u32 index) {
 }
 
 bool cpStatusChange::repeatCheck_UnUse(u32 param) {
+    // Approximate from the ELF
     if (param < mcStatusChange.mLength) {
         if (mcStatusChange.getBuffer()[static_cast<int>(param)] != nullptr) {
             if (static_cast<cStatusChange*>(mcStatusChange.getBuffer()[static_cast<int>(param)])->mData.mStatus == 2) {
@@ -244,6 +248,7 @@ bool cpStatusChange::repeatCheck_UnUse(u32 param) {
 }
 
 bool cpStatusChange::repeat_ExecFunc(u32 repeatCount, u32 index) {
+    // Approximate from the ELF
     if (getOwner() != nullptr) {
         if (static_cast<uDDOModel*>(getOwner())->isEnemy()) {
             if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(getOwner()) + 9824)) != 0) {
@@ -340,6 +345,7 @@ void cpStatusChange::setEmMotageBit(rBitTable* pRes) {
 }
 
 void cpStatusChange::applyMontageFirstSet(u32 montage) {
+    // Approximate from the ELF
     if (getOwner() == nullptr) {
         return;
     }
@@ -351,6 +357,7 @@ void cpStatusChange::applyMontageFirstSet(u32 montage) {
 }
 
 void cpStatusChange::applyMontagePartsDisp() {
+    // Approximate from the ELF
     if (mpMontageEmResource != nullptr) {
         MtObject* v0_9 = getOwner();
         if (v0_9 != nullptr) {

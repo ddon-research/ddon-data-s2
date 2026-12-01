@@ -58,11 +58,13 @@ template cHumanEnemyCustomSkill* rTbl2<cHumanEnemyCustomSkill>::getData(unsigned
 
 template bool rTbl2<cHumanEnemyCustomSkill>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cHumanEnemyCustomSkill>::loadCore(MtDataReader&);
 
 template const cHumanEnemyCustomSkill* rTbl2<cHumanEnemyCustomSkill>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cHumanEnemyCustomSkill>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cHumanEnemyCustomSkill>::~rTbl2();
 

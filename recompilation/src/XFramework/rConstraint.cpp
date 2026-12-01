@@ -21,12 +21,14 @@ rConstraint::rConstraint() {
 }
 
 void rConstraint::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
     this->cResource::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mPri", &(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 116)), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mID", &(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 112)), 0u, 0u);
 }
 
 void rConstraint::copyUnitProperty(uConstraint* pSrcUnit) {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 116) = pSrcUnit->mPri;
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 112) = pSrcUnit->mID;
 }

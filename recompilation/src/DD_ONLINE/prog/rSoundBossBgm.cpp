@@ -54,6 +54,7 @@ __attribute__((weak)) bool rSoundBossBgm::load(MtStream& in) {
 }
 
 bool rSoundBossBgm::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     (&w)->writeS32(4342355);
     (&w)->writeS32(1);
@@ -79,6 +80,7 @@ MT_CTSTR rSoundBossBgm::getExt() const {
 }
 
 rSoundBossBgm::cSoundBossBgm* rSoundBossBgm::getBossBgmInfo(u32 enemyId) {
+    // Approximate from the ELF
     u32 listNum = getListNum();
     cSoundBossBgm* v2_0;
     if (listNum == 0) {

@@ -32,6 +32,7 @@ const MtDTI& rShakeCtrl::getDTI() const {
 }
 
 rShakeCtrl::~rShakeCtrl() {
+    // Approximate from the ELF
 }
 
 bool rShakeCtrl::loadData(MtDataReader& r, cShakeCtrl* pData) {
@@ -112,5 +113,6 @@ template const cShakeCtrl* rTbl2<cShakeCtrl>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cShakeCtrl>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cShakeCtrl>::~rTbl2();
 

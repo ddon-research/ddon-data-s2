@@ -232,6 +232,14 @@ inline void* uGUIEntryBoardRecruit::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "sMenu.h"
 
+inline MtAllocator* uGUIEntryBoardRecruit::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIEntryBoardRecruit::DTI);
+}
+
+inline void* uGUIEntryBoardRecruit::operator new(size_t sz, u32 align) {
+    return uGUIEntryBoardRecruit::getAllocator()->memAlloc(sz, align, uGUIEntryBoardRecruit::DTI.getID());
+}
+
 inline void uGUIEntryBoardRecruit::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIEntryBoardRecruit::DTI)->memFree(p_addr);
 }

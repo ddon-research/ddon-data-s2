@@ -41,6 +41,7 @@ cLayoutSet::cLayoutSet() {
 }
 
 cLayoutSet::~cLayoutSet() {
+    // Approximate from the ELF
     kill();
 }
 
@@ -55,6 +56,7 @@ __attribute__((weak)) void cLayoutSet::update() {
 }
 
 __attribute__((weak)) void cLayoutSet::kill() {
+    // Approximate from the ELF
     finish();
     if (isUseUnitData()) {
         if (mUnitDataArray.mLength != 0) {
@@ -111,6 +113,7 @@ void cLayoutSet::setRequest() {
 }
 
 MtObject* cLayoutSet::getUnit(u32 id) {
+    // Approximate from the ELF
     u32 i = 0;
     if (mUnitArray.mLength != 0) {
         do {
@@ -184,6 +187,7 @@ bool cLayoutSet::isLoadAreaChangeSet() const {
 }
 
 void cLayoutSet::moveSetUnit() {
+    // Approximate from the ELF
     if (mpRsrc != nullptr) {
         if (mpRsrc->isUsage()) {
             if (canSetUnit()) {
@@ -247,6 +251,7 @@ MtObject* cLayoutSet::setLayoutUnit(rLayout* pLayout, u32 no, bool isFroceSet, u
 }
 
 bool cLayoutSet::isUnitDataEmpty(u32 no) {
+    // Approximate from the ELF
     if (isUseUnitData()) {
         return static_cast<cUnitData*>(mUnitDataArray.getBuffer()[static_cast<int>(no)])->mState == STATE_EMPTY;
     } else {

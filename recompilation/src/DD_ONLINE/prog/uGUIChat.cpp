@@ -131,6 +131,7 @@ __attribute__((weak)) bool uGUIChat::setLog(cGUIObjMessage* objMessage, sChat::s
 }
 
 __attribute__((noinline)) uGUIChat::~uGUIChat() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -242,6 +243,7 @@ __attribute__((weak)) void uGUIChat::moveEvent() {
 }
 
 void uGUIChat::updateInit() {
+    // Approximate from the ELF
     mBootUpReq = true;
     if (mpCtrl != nullptr) {
         mpCtrl->setFocus(true);
@@ -313,6 +315,7 @@ void uGUIChat::updateWait() {
 }
 
 void uGUIChat::updateWaitMenu() {
+    // Approximate from the ELF
     mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
     if (mIsReqTellState) {
         if (mpCtrlMenu != nullptr) {
@@ -390,6 +393,7 @@ void uGUIChat::updateWaitFilterSubCmd() {
 }
 
 void uGUIChat::updateWaitFilterSubCmdDelete() {
+    // Approximate from the ELF
     mBtnGuide.uGUIBase::cReferenceUIBtnGuide::update();
     updateDisp();
     (&mPopWndwYoN.mBtnDecide)->update();
@@ -617,6 +621,7 @@ u32 uGUIChat::evCtrlAddChVlCancel(cControl::Message* msg) {
 }
 
 __attribute__((weak)) u32 uGUIChat::evCtrlAddChVlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (mpCtrlAddChVl != nullptr) {
             if (mpCtrlAddChVl->mCurrentPos == 1) {
@@ -788,6 +793,7 @@ u32 uGUIChat::evCtrlYoNDelCancel(cControl::Message* msg) {
 }
 
 u32 uGUIChat::evCtrlYoNDelClick(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mpCtrlYoNDel != nullptr) {
         s32 t0 = mpCtrlYoNDel->mCurrentPos;
         mPopWndwYoN.mBtnDecide.uGUIBase::cReferenceUIButton::setFocus(t0 == 0);
@@ -904,8 +910,7 @@ inline uGUIChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 uGUIChat::MyDTI uGUIChat::DTI("uGUIChat", &::uGUIBase::DTI, 34112ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIChat::MyDTI::newInstance() const {
-    DDON_STUB("uGUIChat::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIChat;
 }
 
 const MtDTI& uGUIChat::cWindow::getDTI() const {
@@ -999,6 +1004,7 @@ inline uGUIChat::cPopWndwAddress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 uGUIChat::cPopWndwAddress::MyDTI uGUIChat::cPopWndwAddress::DTI("uGUIChat::cPopWndwAddress", &::MtObject::DTI, 672ul, 0u, 0u);
 
 MtObject* uGUIChat::cPopWndwAddress::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIChat::cPopWndwAddress;
 }
 
@@ -1031,6 +1037,7 @@ const MtDTI& uGUIChat::cCheckList::getDTI() const {
 }
 
 uGUIChat::cCheckList::~cCheckList() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) MtSizeF uGUIChat::cCheckList::calcWindowSize(f32 totalWidth, f32 rowHeight, s32 rowNum, MtFloat2& outWindowFrameOffset, MtFloat2& outTitleOffset, MtFloat2& outCheckboxOffset, MtFloat2& outButtonOffset) {
@@ -1039,6 +1046,7 @@ __attribute__((weak)) MtSizeF uGUIChat::cCheckList::calcWindowSize(f32 totalWidt
 }
 
 void uGUIChat::cCheckList::setWindowSize(uGUIBase::cAdjustableWindow& window, const MtSize& windowSize) {
+    // Approximate from the ELF
     MtSizeF frame32;
     frame32.w = static_cast<float>(windowSize.w);
     frame32.h = static_cast<float>(windowSize.h);
@@ -1085,8 +1093,44 @@ void uGUIChat::cLogItem::setup(uGUIChat& owner, cGUIInstNull* inst_null_log_item
 }
 
 __attribute__((weak)) void uGUIChat::cLogItem::show(uGUIChat& owner, uGUIChat::cLogInfo& logInfo) {
-    DDON_STUB("uGUIChat::cLogItem::show")
-    /* stub */
+    MtFloat2 t1;
+    LogCursorInfo log_cursor_info = {};
+    // workaround
+    sChat::stMsgQueue* t7 = nullptr;
+    if (logInfo.getLogId() != -1) {
+        const u8* const t8 = reinterpret_cast<const u8*>(&logInfo);
+        memcpy(&t7, t8 + 0x28, sizeof(t7));
+    }
+    sChat::stMsgQueue* const msg_queue = t7;
+    if (msg_queue != nullptr && msg_queue->logId == logInfo.getLogId() &&
+        owner.setLog(mpOBJ_msg_id_m_id, *msg_queue, &log_cursor_info)) {
+        if (mpOBJ_msg_id_mouseover != nullptr) {
+            const f32 t4 = logInfo.getHeight();
+            t1.x = mpOBJ_msg_id_mouseover->getSize().x;
+            t1.y = t4;
+            mpOBJ_msg_id_mouseover->setSize(t1);
+        }
+        cGUIInstAnimation* const t2 = mpINST_msg_log_item;
+        sGUIExt* const t6 = static_cast<sGUIExt*>(sGUI::getInstance());
+        const s32 t5 = msg_queue->filterGroup;
+        MtVector4 t3 = t6->mChat.getLogColorScale(t5);
+        if (t2 != nullptr) {
+            t2->setColorScale(t3);
+        }
+    } else if (mpOBJ_msg_id_m_id != nullptr) {
+        // workaround
+        (*reinterpret_cast<void (***)(cGUIObjMessage*)>(mpOBJ_msg_id_m_id))[25](mpOBJ_msg_id_m_id);
+    }
+    mCursorInfo = log_cursor_info;
+    if (mpINST_Null_log_item != nullptr) {
+        mpINST_Null_log_item->setPositionY(logInfo.mTopPos);
+        if (mpINST_Null_log_item != nullptr) {
+            mpINST_Null_log_item->setVisible(true);
+            if (mpINST_Null_log_item != nullptr) {
+                mpINST_Null_log_item->setExecute(true);
+            }
+        }
+    }
 }
 
 inline uGUIChat::cLogItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1094,6 +1138,7 @@ inline uGUIChat::cLogItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 uGUIChat::cLogItem::MyDTI uGUIChat::cLogItem::DTI("uGUIChat::cLogItem", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
 
 MtObject* uGUIChat::cLogItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIChat::cLogItem;
 }
 
@@ -1111,6 +1156,7 @@ __attribute__((weak)) MtObject* uGUIChat::cLogInfo::MyDTI::newInstance() const {
 }
 
 uGUIChat::cLogList::~cLogList() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIChat::cLogList::setup(uGUIChat& owner) {

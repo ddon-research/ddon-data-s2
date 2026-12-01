@@ -12,6 +12,7 @@
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "../../MT/MtThread.h"
+#include "../../Middleware/Camellia/cCamellia.h"
 #include "cPacket.h"
 #include "../../XFramework/sMain.h"
 #ifndef DDON_STUB
@@ -62,6 +63,7 @@ __attribute__((weak)) void cSeedServerConnection::disconnect(cSeedServerConnecti
 }
 
 void cSeedServerConnection::move() {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(getStatus() - 1)) {
         case 0:
         {
@@ -220,6 +222,7 @@ MtObject* cSeedServerConnection::MyDTI::newInstance() const {
 }
 
 void cSeedServerConnection::cCalcBps::init() {
+    // Approximate from the ELF
     mTotalByte[9] = 0;
     mTotalByte[7] = 0;
     mTotalByte[8] = 0;
@@ -235,6 +238,7 @@ void cSeedServerConnection::cCalcBps::init() {
 }
 
 void cSeedServerConnection::cCalcBps::update(s32 byte, s32 sec) {
+    // Approximate from the ELF
     mTime = mTime - sMain::getInstance()->mDeltaTime;
     if (0.0f > mTime) {
         mTime = sMain::getInstance()->mFps * static_cast<float>(sec);
@@ -248,6 +252,7 @@ void cSeedServerConnection::cCalcBps::update(s32 byte, s32 sec) {
 }
 
 s32 cSeedServerConnection::cCalcBps::getBps(s32 value) {
+    // Approximate from the ELF
     return static_cast<s32>(static_cast<unsigned int>((static_cast<unsigned long>(static_cast<long>(value * (((((((((mTotalByte[1] + mTotalByte[0]) + mTotalByte[2]) + mTotalByte[3]) + mTotalByte[4]) + mTotalByte[5]) + mTotalByte[6]) + mTotalByte[7]) + mTotalByte[8]) + mTotalByte[9])) * 1717986919) >> 63) + ((static_cast<long>(value * (((((((((mTotalByte[1] + mTotalByte[0]) + mTotalByte[2]) + mTotalByte[3]) + mTotalByte[4]) + mTotalByte[5]) + mTotalByte[6]) + mTotalByte[7]) + mTotalByte[8]) + mTotalByte[9])) * 1717986919) >> 34)));
 }
 

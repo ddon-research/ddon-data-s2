@@ -54,8 +54,28 @@ __attribute__((weak)) bool uGUIPhoto::isNoStartPhoto() {
 }
 
 __attribute__((noinline)) uGUIPhoto::~uGUIPhoto() {
-    DDON_STUB("uGUIPhoto::~uGUIPhoto")
-    /* stub */
+    auto* t1 = static_cast<sGUIExt*>(sGUI::getInstance());
+    t1->mIsPhotoMode = false;
+    t1->mNDispGUIFromBaseF &= ~static_cast<u32>(BASEF_HUD);
+    t1->mMouse.setAnmTypeReq(sGUIExt::cMousePointer::ANMTYPE_NONE,
+                            sGUIExt::cMousePointer::ANMTYPEREQPRIO_MAX);
+    
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+    if (mpFrameGMDRes != nullptr) {
+        mpFrameGMDRes->release();
+        mpFrameGMDRes = nullptr;
+    }
+    
+    if (auto* t2 = sScreenShot::getInstance()) {
+        t2->requestKill();
+    }
 }
 
 bool uGUIPhoto::loadResource() {
@@ -206,6 +226,7 @@ void uGUIPhoto::initFrame() {
 }
 
 void uGUIPhoto::initList(u32 Index, cGUIInstAnimation* pInst) {
+    // Approximate from the ELF
     if (pInst == nullptr) {
         return;
     }
@@ -243,6 +264,7 @@ __attribute__((weak)) void uGUIPhoto::adjustScale() {
 }
 
 bool uGUIPhoto::isForceSamplerLinear(cGUIObject* pObj) const {
+    // Approximate from the ELF
     if (!this->uGUIBase::isForceSamplerLinear(pObj)) {
         if (mpFinder != nullptr) {
             if (mpFinder->mScale.x > 1.0f) {

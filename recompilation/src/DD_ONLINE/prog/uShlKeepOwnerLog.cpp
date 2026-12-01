@@ -149,6 +149,7 @@ void uShlKeepOwnerLog::setup() {
 }
 
 void uShlKeepOwnerLog::kill() {
+    // Approximate from the ELF
     this->uShlBase::kill();
     u32 num = mLogNodeArray.mLength;
     if (num != 0) {
@@ -166,6 +167,7 @@ void uShlKeepOwnerLog::kill() {
 }
 
 void uShlKeepOwnerLog::updatePtr() {
+    // Approximate from the ELF
     this->uShlBase::updatePtr();
     u32 length = mLogNodeArray.mLength;
     if (length != 0) {
@@ -183,6 +185,7 @@ void uShlKeepOwnerLog::updatePtr() {
 }
 
 void uShlKeepOwnerLog::updateEfcHandle() {
+    // Approximate from the ELF
     this->uShlBase::updateEfcHandle();
     u32 length = mLogNodeArray.mLength;
     if (length != 0) {
@@ -230,6 +233,7 @@ __attribute__((weak)) void uShlKeepOwnerLog::addLogNode() {
 }
 
 cShlLogNode* uShlKeepOwnerLog::findLastNode() {
+    // Approximate from the ELF
     if (static_cast<int>(mLogNodeArray.mLength - 1u) > -1) {
         return static_cast<cShlLogNode*>(mLogNodeArray.getBuffer()[static_cast<int>(mLogNodeArray.mLength - 1u)]);
     } else {
@@ -238,6 +242,7 @@ cShlLogNode* uShlKeepOwnerLog::findLastNode() {
 }
 
 void uShlKeepOwnerLog::eraseLastNode() {
+    // Approximate from the ELF
     u32 t0 = mLogNodeArray.mLength;
     if (static_cast<int>(t0 - 1u) > -1) {
         int v0_1;

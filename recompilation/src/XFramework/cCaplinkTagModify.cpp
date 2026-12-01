@@ -51,6 +51,7 @@ inline nCaplink::TagModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 nCaplink::TagModifyReqCtx::MyDTI nCaplink::TagModifyReqCtx::DTI("TagModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
 
 MtObject* nCaplink::TagModifyReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::TagModifyReqCtx;
 }
 

@@ -94,9 +94,28 @@ __attribute__((weak)) void cpVibration::setVibrationByArc(ARC_TAGID ArchiveTagId
     /* stub */
 }
 
-__attribute__((weak)) void cpVibration::reqVibration(u32 ResType, u32 ListNo, u32 Priority) {
-    DDON_STUB("cpVibration::reqVibration")
-    /* stub */
+void cpVibration::reqVibration(u32 ResType, u32 ListNo, u32 Priority) {
+    if (sVibration::getInstance() == nullptr) {
+        return;
+    }
+    
+    sSavedata* t1 = sSavedata::getInstance();
+    if (t1 != nullptr && !static_cast<sSavedataExt*>(t1)->getStorageData().mOptionSys.mPadVibration) {
+        return;
+    }
+    
+    if (sInputManager::getInstance()->getInputMode() != 0u) {
+        return;
+    }
+    if (ResType >= RESOURCE_TYPE_NUM || mprVibration[ResType] == nullptr) {
+        return;
+    }
+    
+    alignas(sVibration::VibFlag) u8 t2[sizeof(sVibration::VibFlag)];
+    // workaround
+    (sVibration::getInstance()->*reinterpret_cast<s32 (sVibration::*)(u32, u32, sVibration::VibFlag&, rVibration*)>(
+        static_cast<s32 (sVibration::*)(u32, u32, sVibration::VibFlag, rVibration*)>(&sVibration::reqVib)))(
+        ListNo, Priority, *::new (t2) sVibration::VibFlag(sVibrationExt::getGamePadVibFlag()), mprVibration[ResType]);
 }
 
 __attribute__((weak)) void cpVibration::reqVibrationDistance(u32 ResType, u32 ListNo, u32 Priority) {

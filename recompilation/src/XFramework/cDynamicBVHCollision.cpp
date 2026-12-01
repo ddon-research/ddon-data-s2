@@ -68,6 +68,7 @@ void cDynamicBVHCollision::removeLeaf(cDynamicBVHCollision::Node* pRemoveNode) {
 }
 
 void cDynamicBVHCollision::removeAll() {
+    // Approximate from the ELF
     if (mReservedNodeNoUseNum == mReservedNodeNoUseMax) {
         if (mpRoot != nullptr) {
             delete mpRoot;
@@ -108,6 +109,7 @@ void cDynamicBVHCollision::removeAll() {
 }
 
 void cDynamicBVHCollision::removeWorkBuffer() {
+    // Approximate from the ELF
     if (mNoUseNodeArray.mLength != 0) {
         u32 v0_0 = mNoUseNodeArray.mLength;
         unsigned int i0_3 = 0;
@@ -174,6 +176,7 @@ void cDynamicBVHCollision::applyWorldOffset(const MtVector3& offset) {
 }
 
 __attribute__((weak)) void cDynamicBVHCollision::applyWorldOffsetCore(const MtVector3& offset, cDynamicBVHCollision::Node* pNowNode) {
+    // Approximate from the ELF
     for (Node* v0_3 = pNowNode;;) {
         if (v0_3 == nullptr) {
             break;
@@ -210,6 +213,7 @@ __attribute__((weak)) cDynamicBVHCollision::Node* cDynamicBVHCollision::createNe
 }
 
 __attribute__((weak)) void cDynamicBVHCollision::splitAndStockNode(cDynamicBVHCollision::Node* pNode) {
+    // Approximate from the ELF
     if (pNode == nullptr) {
         return;
     }
@@ -290,6 +294,7 @@ __attribute__((weak)) void cDynamicBVHCollision::splitAndStockNode(cDynamicBVHCo
 }
 
 __attribute__((weak)) void cDynamicBVHCollision::unregistAllCore(cDynamicBVHCollision::Node* pNowNode) {
+    // Approximate from the ELF
     if (pNowNode == nullptr) {
         return;
     }
@@ -301,6 +306,7 @@ __attribute__((weak)) void cDynamicBVHCollision::unregistAllCore(cDynamicBVHColl
 }
 
 __attribute__((weak)) void cDynamicBVHCollision::deleteTreeAllCore(cDynamicBVHCollision::Node* pNowNode) {
+    // Approximate from the ELF
     if (pNowNode != nullptr) {
         for (Node* v0_0 = pNowNode;;) {
             unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_0) + 16);
@@ -369,6 +375,7 @@ cDynamicBVHCollision::Node::~Node() {
 }
 
 void cDynamicBVHCollision::Node::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
     s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mpChild", reinterpret_cast<MtObject* *>(&(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 16))), 32u, 2u);
     s << MtProperty(static_cast<MtObject*>(this), "mAABB", &mAABB, 0u, 0u);

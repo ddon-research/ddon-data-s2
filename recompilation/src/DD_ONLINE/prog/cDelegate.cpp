@@ -3,7 +3,6 @@
 #include "cDelegate.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/sCollision.h"
 #include "../../XFramework/uModel.h"

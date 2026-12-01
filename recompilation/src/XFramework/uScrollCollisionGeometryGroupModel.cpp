@@ -29,6 +29,7 @@ const MtDTI& uScrollCollisionGeometryGroupModel::getDTI() const {
 }
 
 __attribute__((noinline)) uScrollCollisionGeometryGroupModel::~uScrollCollisionGeometryGroupModel() {
+    // Approximate from the ELF
     if (mpRGeometryGroup != nullptr) {
         mpRGeometryGroup->release();
         mpRGeometryGroup = nullptr;
@@ -108,6 +109,7 @@ rGeometry2Group* uScrollCollisionGeometryGroupModel::getRegistResource() {
 }
 
 void uScrollCollisionGeometryGroupModel::registOwner(uModel* pOwner) {
+    // Approximate from the ELF
     if (pOwner == nullptr) {
         return;
     }

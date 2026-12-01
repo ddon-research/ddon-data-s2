@@ -54,6 +54,7 @@ __attribute__((noinline)) cShlParamGenerator::~cShlParamGenerator() {
 }
 
 void cShlParamGenerator::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     const cShlParamGenerator* pParam = static_cast<const cShlParamGenerator*>(pParamBase);
     isOwnerScaleOffset = pParam->isOwnerScaleOffset;
@@ -128,6 +129,7 @@ inline cShlParamGenerator::cShootCtrlParam::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 cShlParamGenerator::cShootCtrlParam::MyDTI cShlParamGenerator::cShootCtrlParam::DTI("cShlParamGenerator::cShootCtrlParam", &::MtObject::DTI, 80ul, 0u, 0u);
 
 MtObject* cShlParamGenerator::cShootCtrlParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamGenerator::cShootCtrlParam;
 }
 
@@ -136,6 +138,7 @@ const MtDTI& uShlGenerator::getDTI() const {
 }
 
 uShlGenerator::uShlGenerator() {
+    // Approximate from the ELF
     mInitDir.x = 0.0f;
     mInitDir.y = 0.0f;
     mIsLockon = false;
@@ -174,6 +177,7 @@ inline uShlGenerator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uShlGenerator::MyDTI uShlGenerator::DTI("uShlGenerator", &::uShlBase::DTI, 10960ul, 0u, 0u);
 
 MtObject* uShlGenerator::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uShlGenerator;
 }
 

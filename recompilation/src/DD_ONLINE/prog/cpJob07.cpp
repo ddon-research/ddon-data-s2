@@ -161,6 +161,7 @@ cpJob07::cpJob07() {
 }
 
 cpJob07::~cpJob07() {
+    // Approximate from the ELF
 }
 
 void cpJob07::setup() {
@@ -238,6 +239,7 @@ __attribute__((weak)) void cpJob07::callbackDamageAfter_apply(cHitInfoAfter* pHi
 }
 
 void cpJob07::makeBlowShrinkAttackInfo(cBlowShrinkDmInfo* pInfo, uDDOModel* pAttacker, uDDOModel* pDefender, u32 atkAdjustUniqueId) {
+    // Approximate from the ELF
     if (pInfo == nullptr) {
         return;
     }
@@ -265,6 +267,7 @@ __attribute__((weak)) void cpJob07::callbackHitLand() {
 }
 
 __attribute__((weak)) void cpJob07::shlHitCountTutorialFlg() {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;
@@ -387,6 +390,7 @@ void cpJob07::checkReplaceInfo(cHitInfoAfter& HitInfo) {
 }
 
 u8 cpJob07::getFuryLevel() {
+    // Approximate from the ELF
     if (mpHuman->isMaster()) {
         f32 needl1 = mpHuman->getJobAdjustParam(7u);
         f32 needl2 = mpHuman->getJobAdjustParam(8u);
@@ -412,6 +416,7 @@ __attribute__((weak)) void cpJob07::callbackReplaceHitInfo_Atk(cHitInfo* pHitInf
 }
 
 void cpJob07::replaceHitInfo_CUSTOM_14(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     uHuman* j0;
     uHuman* t0 = mpHuman;
     if (t0 == nullptr) {
@@ -501,6 +506,7 @@ __attribute__((weak)) f32 cpJob07::getAttitudeOfFuryIncreaseFuryParam() {
 }
 
 bool cpJob07::checkCndEnableDelayCombo() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (!mpHuman->mIsBeforeAttackHit && !mpHuman->isBeforeGuarded()) {
             return false;
@@ -528,6 +534,7 @@ __attribute__((weak)) bool cpJob07::checkCndIsAttitudeOfFury() const {
 }
 
 bool cpJob07::checkCndIsSuccessEndure() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
         if (mIsEndureSuccess) {
@@ -562,6 +569,7 @@ void cpJob07::resetFuryGaugerTime() {
 }
 
 void cpJob07::FuryNetProc() {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     u16 work = cContextInterface::getCustomWork(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter);
     if (mpHuman->isMaster()) {

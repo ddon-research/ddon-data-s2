@@ -24,8 +24,9 @@ static int g_createInstance_sema_name_counter;
 u32 httpPatchDL_CurrentIPAddress;
 
 __attribute__((weak)) HttpClient* HttpClient::createInstance() {
-    DDON_STUB("HttpClient::createInstance")
-    return nullptr;
+    MtString sema_name;
+    sema_name.format("HttpClient%d", g_createInstance_sema_name_counter++);
+    return new (16u) HttpClient(0u, 1u, sema_name.ptr());
 }
 
 void HttpClient::deleteInstance(HttpClient* ptr) {
@@ -41,6 +42,7 @@ __attribute__((noinline)) HttpClient::~HttpClient() {
 }
 
 HttpClient::Error HttpClient::request(HttpClient::Listener& listener, bool is_keepalive, MT_CTSTR uri_authority_str_ptr, MT_CTSTR uri_path_str_ptr, HttpClient::Method method, MT_CTSTR header_str_ptr, const void* data_ptr, s32 data_size) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }
@@ -92,6 +94,7 @@ bool HttpClient::isWaiting() const {
 }
 
 void HttpClient::endRequest() {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }
@@ -105,6 +108,7 @@ void HttpClient::endRequest() {
 }
 
 void HttpClient::setReceiveDataMaxSize(size_t data_size) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }
@@ -115,6 +119,7 @@ void HttpClient::setReceiveDataMaxSize(size_t data_size) {
 }
 
 void HttpClient::setUserAgent(MT_CTSTR str_ptr) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }
@@ -125,6 +130,7 @@ void HttpClient::setUserAgent(MT_CTSTR str_ptr) {
 }
 
 void HttpClient::setProxyServer(MT_STR str_ptr) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }
@@ -135,6 +141,7 @@ void HttpClient::setProxyServer(MT_STR str_ptr) {
 }
 
 void HttpClient::setSecurityFlags(u32 flags) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }
@@ -145,6 +152,7 @@ void HttpClient::setSecurityFlags(u32 flags) {
 }
 
 void HttpClient::setRedirectPolicy(HttpClient::RedirectPolicy policy) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         ::abort();
     }

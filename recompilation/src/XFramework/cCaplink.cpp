@@ -530,6 +530,7 @@ __attribute__((weak)) void nCaplink::Object::cWebsocketClientListener::onMessage
 }
 
 void nCaplink::Object::cWebsocketClientListener::onError(s32 code) {
+    // Approximate from the ELF
     nCaplink::Object* t0 = mpParent;
     if (t0->mRetry) {
         if (t0->mRetryTime > 10) {
@@ -594,6 +595,7 @@ __attribute__((weak)) void nCaplink::Object::cWebsocketClientListener::JsonParse
 }
 
 void nCaplink::Object::cWebsocketClientListener::JsonParser::number(s64 value) {
+    // Approximate from the ELF
     if (mbCode) {
         mpParent->mCode = static_cast<s32>(static_cast<unsigned int>(value));
     } else {

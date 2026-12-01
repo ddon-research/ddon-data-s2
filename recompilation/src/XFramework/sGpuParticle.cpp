@@ -285,6 +285,7 @@ __attribute__((noinline)) sGpuParticle::ContextInfParticle::~ContextInfParticle(
 }
 
 s32 sGpuParticle::ContextParticle::allocateParticle(cDraw* p_draw) {
+    // Approximate from the ELF
     u32 t0 = p_draw->mJobThreadIndex;
     if (mDrawCtx[t0].buffer_state == UNALLOCATED) {
         u32 t1 = mMaxCapacity;
@@ -369,8 +370,29 @@ s32 sGpuParticle::ContextParticle::allocateParticle(cDraw* p_draw) {
 }
 
 __attribute__((weak)) s32 sGpuParticle::ContextParticle::setParticle(cDraw* p_draw, const sGpuParticle::Particle& particle) {
-    DDON_STUB("sGpuParticle::ContextParticle::setParticle")
-    return {};
+    DrawCtx* p_ctx = &mDrawCtx[p_draw->mJobThreadIndex];
+    if (p_ctx->used >= mMaxCapacity) {
+        return 1;
+    }
+    
+    Particle* t_particle = static_cast<Particle*>(p_ctx->p_current_ptr);
+    t_particle[0] = particle;
+    t_particle[0].texcoord_scale[0] = -32767;
+    t_particle[0].texcoord_scale[1] = -32767;
+    t_particle[1] = particle;
+    t_particle[1].texcoord_scale[0] = 32767;
+    t_particle[1].texcoord_scale[1] = -32767;
+    t_particle[2] = particle;
+    t_particle[2].texcoord_scale[0] = -32767;
+    t_particle[2].texcoord_scale[1] = 32767;
+    t_particle[3] = particle;
+    t_particle[3].texcoord_scale[0] = 32767;
+    t_particle[3].texcoord_scale[1] = 32767;
+    
+    t_particle += 4;
+    ++p_ctx->used;
+    p_ctx->p_current_ptr = t_particle;
+    return 0;
 }
 
 __attribute__((weak)) s32 sGpuParticle::ContextParticle::drawParticleArray(cDraw* p_draw, nDraw::PASS_TYPE pass, u32 num, const nPrim::Material& material, s32 depth) {
@@ -379,6 +401,7 @@ __attribute__((weak)) s32 sGpuParticle::ContextParticle::drawParticleArray(cDraw
 }
 
 sGpuParticle::ContextParticle::~ContextParticle() {
+    // Approximate from the ELF
 }
 
 s32 sGpuParticle::ContextPoint::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
@@ -401,6 +424,7 @@ __attribute__((weak)) s32 sGpuParticle::ContextPoint::drawParticleArray(cDraw* p
 }
 
 sGpuParticle::ContextPoint::~ContextPoint() {
+    // Approximate from the ELF
 }
 
 s32 sGpuParticle::ContextLine::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {
@@ -422,9 +446,11 @@ __attribute__((weak)) s32 sGpuParticle::ContextLine::drawParticleArray(cDraw* p_
 }
 
 sGpuParticle::ContextLine::~ContextLine() {
+    // Approximate from the ELF
 }
 
 s32 sGpuParticle::ContextPolyline::allocateParticle(cDraw* p_draw) {
+    // Approximate from the ELF
     u32 t0 = p_draw->mJobThreadIndex;
     if (mPolyLineCtx[t0].p_ctx->buffer_state == UNALLOCATED) {
         u32 t1 = mMaxCapacity;
@@ -551,6 +577,7 @@ __attribute__((weak)) s32 sGpuParticle::ContextPolyline::drawParticleArray(cDraw
 }
 
 sGpuParticle::ContextPolyline::~ContextPolyline() {
+    // Approximate from the ELF
 }
 
 void sGpuParticle::ContextPolyline::update(cDraw* p_draw) {

@@ -20,6 +20,7 @@ inline cWeaponOffset::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cWeaponOffset::MyDTI cWeaponOffset::DTI("cWeaponOffset", &::MtObject::DTI, 208ul, 0u, 0u);
 
 MtObject* cWeaponOffset::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cWeaponOffset;
 }
 
@@ -68,11 +69,13 @@ template cWeaponOffset* rTbl2<cWeaponOffset>::getData(unsigned int);
 
 template bool rTbl2<cWeaponOffset>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cWeaponOffset>::loadCore(MtDataReader&);
 
 template const cWeaponOffset* rTbl2<cWeaponOffset>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cWeaponOffset>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cWeaponOffset>::~rTbl2();
 

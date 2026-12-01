@@ -36,6 +36,7 @@ const MtDTI& cContextInstChar::getDTI() const {
 }
 
 cContextInstChar::~cContextInstChar() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cContextInstChar::createProperty(MtPropertyList& s) {
@@ -200,10 +201,12 @@ bool cContextInstChar::isOcdAllTimerReset() const {
 }
 
 bool cContextInstChar::isOcdTimerReset(u32 OcdUID) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mOcdTimerResetBit[(OcdUID >> 12) & 15u]) >> static_cast<unsigned long>((OcdUID - 1u) & 31u)) & 1ul) != 0;
 }
 
 void cContextInstChar::resetOcdTimerReset() {
+    // Approximate from the ELF
     mOcdTimerResetBit[6] = 0;
     mOcdTimerResetBit[4] = 0;
     mOcdTimerResetBit[5] = 0;
@@ -317,6 +320,7 @@ const MtDTI& cContextInstEm::getDTI() const {
 }
 
 cContextInstEm::~cContextInstEm() {
+    // Approximate from the ELF
 }
 
 void cContextInstEm::createProperty(MtPropertyList& s) {
@@ -354,6 +358,7 @@ cContextInstHm::cContextInstHm() {
 }
 
 cContextInstHm::~cContextInstHm() {
+    // Approximate from the ELF
     if (mpCharacterEdit == nullptr) {
         return;
     }
@@ -435,6 +440,7 @@ const MtDTI& cContextInstNpc::getDTI() const {
 }
 
 cContextInstNpc::~cContextInstNpc() {
+    // Approximate from the ELF
 }
 
 void cContextInstNpc::createProperty(MtPropertyList& s) {

@@ -129,6 +129,7 @@ const MtDTI& cAITaskJobPrimList::getDTI() const {
 }
 
 cAITaskJobPrimList::~cAITaskJobPrimList() {
+    // Approximate from the ELF
     if (mpList != nullptr) {
         for (cAITaskJobPrim* v0_5 = mpList;;) {
             cAITaskJobPrim* t0 = v0_5->mpNext;

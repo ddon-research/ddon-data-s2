@@ -26,6 +26,7 @@ s16 rFieldAreaAdjoinList::getFieldAreaId() const {
 }
 
 rFieldAreaAdjoinList::cAdjoinInfo* rFieldAreaAdjoinList::getNextStageAdjoinInfo(s32 destinationStageNo, u8 priority) const {
+    // Approximate from the ELF
     u32 v0_4 = mArrayNum;
     cAdjoinInfo* v3_0;
     if (v0_4 == 0) {
@@ -62,6 +63,7 @@ MT_CTSTR rFieldAreaAdjoinList::getExt() const {
 }
 
 rFieldAreaAdjoinList::~rFieldAreaAdjoinList() {
+    // Approximate from the ELF
     if (mpArray == nullptr) {
         return;
     }
@@ -142,6 +144,7 @@ const MtDTI& rFieldAreaAdjoinList::cAdjoinInfo::getDTI() const {
 }
 
 rFieldAreaAdjoinList::cAdjoinInfo::~cAdjoinInfo() {
+    // Approximate from the ELF
     if (mPositions.mLength != 0) {
         u32 v0_0 = mPositions.mLength;
         unsigned int i0_3 = 0;

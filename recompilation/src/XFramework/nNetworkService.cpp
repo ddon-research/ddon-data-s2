@@ -59,6 +59,7 @@ __attribute__((weak)) void nNetwork::Context::move() {
 }
 
 void nNetwork::Context::reset() {
+    // Approximate from the ELF
     if (mpContext != nullptr) {
         delete mpContext;
         mpContext = nullptr;

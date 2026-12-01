@@ -61,6 +61,7 @@ __attribute__((weak)) void cHumanActBase::init() {
 }
 
 void cHumanActBase::move() {
+    // Approximate from the ELF
     mpHuman->mIsOmTiming = false;
     this->cAction::move();
     if (0.0f >= mpHuman->mEmotionTimer) {
@@ -92,6 +93,7 @@ void cHumanActBase::move() {
 }
 
 void cHumanActBase::final() {
+    // Approximate from the ELF
     this->cAction::final();
     uHuman* t0 = mpHuman;
     if (t0 == nullptr) {
@@ -120,6 +122,7 @@ __attribute__((weak)) void cHumanActBase::changeJobCommonMotion(u32& motNo) {
 }
 
 void cHumanActBase::getCustomSkillIDAndLevelFromActNo(u32 ActionNo) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376)) != 0) {
         nHuman::CUSTOM_SKILL_ENUM t0 = cHumanActId::getCustomSkillId(ActionNo, static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376)) + 40)));
         mCustomSkillID = t0;
@@ -266,6 +269,7 @@ __attribute__((weak)) void cHumanActEmotionBase::final() {
 }
 
 void cHumanActEmotionBase::setEmotionFingerMot() {
+    // Approximate from the ELF
     u32 emoNo = mpParam->getMotNo0();
     const MtDTI& t0 = getDTI();
     MT_CTSTR v0_1 = cHumanActEmotionLoopEnd::DTI.mName;
@@ -472,6 +476,7 @@ __attribute__((weak)) void cHumanActSetNpcMotMyRoom::move() {
 }
 
 void cHumanActSetNpcMotMyRoom::final() {
+    // Approximate from the ELF
     this->cAction::final();
     uHuman* t0 = mpHuman;
     if (t0 == nullptr) {
@@ -520,6 +525,7 @@ __attribute__((weak)) void cHumanActSetNpcMotion::move() {
 }
 
 void cHumanActSetNpcMotion::final() {
+    // Approximate from the ELF
     this->cAction::final();
     uHuman* t0 = mpHuman;
     if (t0 == nullptr) {
@@ -562,8 +568,26 @@ __attribute__((weak)) f32 nHumanActUtility::getAttackAngleY2(uHuman& human, f32 
 }
 
 __attribute__((weak)) f32 nHumanActUtility::getAttackAngleY3(uHuman& human, f32 range) {
-    DDON_STUB("nHumanActUtility::getAttackAngleY3")
-    return {};
+    f32 dist = human.getComAdjustParam(4u);
+    f32 angle = range;
+    if (range < 0.0f) {
+        angle = human.getComAdjustParam(3u);
+    }
+    angle *= 0.017453294f;
+    cpInput* t1 = human.getInputPtr();
+    sLockOnManager* t2 = sLockOnManager::mpInstance;
+    if (t1->mMoveInfo.type != cpInput::MV_NONE) {
+        cpLockOn::cLockOnTarget* pLock = t2->searchLockOnTarget(&human, cpLockOn::MODE_NEAREST, dist, angle, 0, 0.0f, nullptr);
+        if (pLock != nullptr) {
+            return nDDOMath::getTargetRadianY(pLock->mPos, human.mPos);
+        }
+        return human.getInputPtr()->mMoveInfo.angle;
+    }
+    cpLockOn::cLockOnTarget* pLock = t2->searchLockOnTarget(&human, cpLockOn::MODE_NEAREST, dist, angle, 0, 0.0f, nullptr);
+    if (pLock != nullptr) {
+        return nDDOMath::getTargetRadianY(pLock->mPos, human.mPos);
+    }
+    return human.mpRotateCtrl->getFinalAngleY();
 }
 
 __attribute__((weak)) f32 nHumanActUtility::getAttackAngleY4(uHuman& human, f32 range) {

@@ -70,6 +70,7 @@ void uGUIClanSearch::initFlow() {
 }
 
 void uGUIClanSearch::setupInstances() {
+    // Approximate from the ELF
     f32 j0;
     if (mpInstNullDesign != nullptr) {
         mpInstNullDesign->setVisible(false);
@@ -119,6 +120,7 @@ __attribute__((weak)) void uGUIClanSearch::setupControls() {
 }
 
 void uGUIClanSearch::updateControls() {
+    // Approximate from the ELF
     if (static_cast<int>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanSearchListPacket()->m_ClanList.mLength) > 0) {
         s32 t0 = mPageListSearchClan.getPageNum();
         if (mControlMgr.mControl[3].mItemNum != static_cast<unsigned int>(t0)) {
@@ -250,6 +252,7 @@ __attribute__((weak)) void uGUIClanSearch::moveInput() {
 }
 
 void uGUIClanSearch::moveEvent() {
+    // Approximate from the ELF
     const u32 event_id = getInputEvent();
     mPageListSearchClan.moveEvent(event_id);
     if ((mInputEventId & 0xFFFFFFFEu) != 52) {
@@ -274,6 +277,7 @@ __attribute__((weak)) void uGUIClanSearch::updateFocus() {
 }
 
 void uGUIClanSearch::onUpdateInit() {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5092) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5092)) | 2;
 }
 
@@ -290,8 +294,7 @@ inline uGUIClanSearch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uGUIClanSearch::MyDTI uGUIClanSearch::DTI("uGUIClanSearch", &::uGUIClanSearchBase::DTI, 5792ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIClanSearch::MyDTI::newInstance() const {
-    DDON_STUB("uGUIClanSearch::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIClanSearch;
 }
 
 __attribute__((weak)) void uGUIClanSearch::DispClan::setup(s32 index, uGUIClanSearch* owner, cGUIInstNull* pINST_Null, cGUIInstance* pINST_duplicated) {

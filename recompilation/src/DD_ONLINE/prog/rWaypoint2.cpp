@@ -25,6 +25,7 @@ MT_CTSTR rWaypoint2::getExt() const {
 }
 
 rWaypoint2::~rWaypoint2() {
+    // Approximate from the ELF
     if (mRouteList2.mLength != 0) {
         u32 v0_0 = mRouteList2.mLength;
         unsigned int i0_3 = 0;

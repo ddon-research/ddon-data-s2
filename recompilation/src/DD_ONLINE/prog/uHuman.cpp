@@ -499,6 +499,7 @@ __attribute__((weak)) u32 uHuman::actionConvert(u32 actNo) {
 }
 
 void uHuman::setupContextParam() {
+    // Approximate from the ELF
     this->uDDOModel::setupContextParam();
     if (mpContextPlayerInfo == nullptr) {
         return;
@@ -518,6 +519,7 @@ void uHuman::setupContextParam() {
 }
 
 void uHuman::setupBeforeContext(bool initSet) {
+    // Approximate from the ELF
     if (mGuardComponent.mpHpDamageCtrl == nullptr) {
         return;
     }
@@ -540,6 +542,7 @@ void uHuman::setupBeforeContext(bool initSet) {
 }
 
 void uHuman::setContextCalcParam(bool initSet) {
+    // Approximate from the ELF
     if (mpContextPlayerInfo == nullptr) {
         return;
     }
@@ -602,6 +605,7 @@ __attribute__((weak)) void uHuman::checkKeyCmdFunc() {
 }
 
 void uHuman::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (mpContextPlayerInfo == nullptr) {
         return;
     }
@@ -622,6 +626,7 @@ void uHuman::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
 }
 
 void uHuman::callbackReplaceHitInfo_Def(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (mpContextPlayerInfo == nullptr) {
         return;
     }
@@ -672,6 +677,7 @@ __attribute__((weak)) void uHuman::callbackDie(cUnitDieInfo& dieInfo) {
 }
 
 void uHuman::callbackAttack(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     this->uDDOModel::callbackAttack(pHitInfo);
     pHitInfo->mAtkAdjustUniqueId = getAtkAdjustUniqueId();
     mIsBeforeAttackHit = true;
@@ -710,6 +716,7 @@ __attribute__((weak)) void uHuman::callbackDamage(cHitInfo* pHitInfo) {
 }
 
 void uHuman::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -951,6 +958,7 @@ __attribute__((weak)) bool uHuman::callbackHealedAfter_apply(cHitInfoAfter* pHit
 }
 
 bool uHuman::callbackHealedAfter_apply_slave(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if ((this->uDDOModel::mUnitId & 1024u) == 0) {
         if (pHitInfo != nullptr) {
             bool t0 = isDamageAttrActive(16u);
@@ -999,6 +1007,7 @@ bool uHuman::callbackHealedAfter_apply_slave(cHitInfoAfter* pHitInfo) {
 }
 
 void uHuman::makeHealedAttackInfo(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (mpContextPlayerInfo != nullptr) {
         if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
             if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
@@ -1028,6 +1037,7 @@ void uHuman::makeHealedAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void uHuman::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -1116,11 +1126,23 @@ void uHuman::callbackQuake(cHitInfoAfter* pHitInfo) {
 }
 
 __attribute__((weak)) void uHuman::callbackStorm(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uHuman::callbackStorm")
-    /* stub */
+    uCharacter::callbackStorm(pHitInfo);
+    if (!mIsNoStorm) {
+        // workaround
+        MtVector3 dir = nDDOMath::normalizeOwnerXZ(
+            *reinterpret_cast<const MtVector3*>(&reinterpret_cast<const char*>(&mDmActParam)[0x20]), *this);
+        MtMatrix mat;
+        nDDOMath::calcRotateVectorYZ(mat, MtVector3::AxisY, dir, MtVector3::Zero, MtVector3::Zero);
+        mDamageQuat.setRotationMatrix(mat);
+        u32 ActNo = decideDamageReactionOnlyFront(pHitInfo, nHuman::ACT_DAMAGE_WIND_S, true);
+        mForceDmgActTimer = 30.0f;
+        getActionRequestPtr()->mDamageAction = ActNo;
+        getActionRequestPtr()->mDamageActionReq = ActNo;
+    }
 }
 
 bool uHuman::isEnableStorm(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (this->uCharacter::isEnableStorm(pHitInfo)) {
         if (getActMgrPtr() != nullptr) {
             if (mGuardComponent.mpActionRequest != nullptr) {
@@ -1139,6 +1161,7 @@ bool uHuman::isEnableStorm(cHitInfoAfter* pHitInfo) {
 }
 
 bool uHuman::isEnableQuake(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (this->uCharacter::isEnableQuake(pHitInfo)) {
         if (getActMgrPtr() != nullptr) {
             if (mGuardComponent.mpActionRequest != nullptr) {
@@ -1159,6 +1182,7 @@ bool uHuman::isEnableQuake(cHitInfoAfter* pHitInfo) {
 }
 
 void uHuman::callbackAttackTest(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     this->uDDOModel::callbackAttackTest(pHitInfo);
     searchCorepoint(pHitInfo);
     cpPawnThink* p_pw_think = getPawnThinkPtr();
@@ -1185,6 +1209,7 @@ void uHuman::callbackAttackTest(cHitInfo* pHitInfo) {
 }
 
 void uHuman::callbackAttackTest_ShlNotify(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (mpContextPlayerInfo == nullptr) {
         return;
     }
@@ -1235,6 +1260,7 @@ __attribute__((weak)) void uHuman::callbackChecked(cHitInfo* pHitInfo) {
 }
 
 void uHuman::callbackCatch(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     this->uDDOModel::callbackCatch(pHitInfo);
     callbackCatch_Sub(pHitInfo->mpAtkNode->getAttackParam(), pHitInfo->mpDfdModel, pHitInfo->mHitPos);
     if (mpContextPlayerInfo == nullptr) {
@@ -1257,6 +1283,7 @@ void uHuman::callbackCatch(cHitInfo* pHitInfo) {
 }
 
 void uHuman::callbackCatch_Shl(cShlNotifyInfo* pInfo) {
+    // Approximate from the ELF
     callbackCatch_Sub(pInfo->mpAttackParam, pInfo->mpDfdModel, pInfo->mHitPos);
     if (mpContextPlayerInfo == nullptr) {
         return;
@@ -1283,6 +1310,7 @@ __attribute__((weak)) void uHuman::callbackCatch_Sub(const cAttackParam* pAttack
 }
 
 void uHuman::callbackHitLand() {
+    // Approximate from the ELF
     if (mpContextPlayerInfo != nullptr) {
         if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
             if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
@@ -1384,6 +1412,7 @@ void uHuman::callbackHitLand() {
 }
 
 void uHuman::callbackFall() {
+    // Approximate from the ELF
     u32 t0 = getActMgrPtr()->getActionNo();
     if (t0 == 191) {
         return;
@@ -1413,6 +1442,7 @@ __attribute__((weak)) void uHuman::callbackAltitudeFallLand() {
 }
 
 void uHuman::callbackCreateShl(uShlBase* pShl) {
+    // Approximate from the ELF
     this->uDDOModel::callbackCreateShl(pShl);
     if (mpContextPlayerInfo == nullptr) {
         return;
@@ -1451,6 +1481,7 @@ __attribute__((weak)) void uHuman::callbackRescue(u32 unitParam, u32 touchType) 
 }
 
 void uHuman::callbackOcdSeal() {
+    // Approximate from the ELF
     if (mpContextPlayerInfo == nullptr) {
         return;
     }
@@ -1476,6 +1507,7 @@ __attribute__((weak)) void uHuman::callbackReqOcdAction(cOcdInfo& OcdInfo, bool 
 }
 
 void uHuman::callbackEquip(nCharacterData::EQUIP_SLOT_TYPE category, nCharacterData::EQUIP_TYPE type) {
+    // Approximate from the ELF
     if (mpContextPlayerInfo == nullptr) {
         return;
     }
@@ -1514,6 +1546,7 @@ void uHuman::callbackEquip(nCharacterData::EQUIP_SLOT_TYPE category, nCharacterD
 }
 
 void uHuman::notifyDeleteShell(s32 work) {
+    // Approximate from the ELF
     mIsShotDead = true;
     if (mpContextPlayerInfo == nullptr) {
         return;
@@ -1586,6 +1619,7 @@ __attribute__((weak)) void uHuman::initCharacterEdit() {
 }
 
 void uHuman::initCharacterEditCommon(rCharacterEdit* pRes) {
+    // Approximate from the ELF
     if (mpCharacterEdit == nullptr) {
         return;
     }
@@ -1677,6 +1711,7 @@ void uHuman::updateLegCtrl() {
 }
 
 void uHuman::initShakeCtrl() {
+    // Approximate from the ELF
     sArchiveManager* t0 = sArchiveManager::getInstance();
     ARC_TAGID t1 = rArchiveListArray::convTagId("Human");
     cResource* t2 = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_HUMAN_DAMAGE_SHAKE_CTRL"), 1u, false);
@@ -1763,6 +1798,7 @@ bool uHuman::isNowEmotion() {
 }
 
 bool uHuman::isNowEmotionLoop() {
+    // Approximate from the ELF
     u32 nowAct = getActMgrPtr()->getActionNo();
     if ((nowAct - 281u) <= 65u) {
         if ((nowAct - 283u) <= 19u) {
@@ -1779,6 +1815,7 @@ bool uHuman::isNowEmotionLoop() {
 }
 
 bool uHuman::isContinuousCallEmotion(u32 ReqActNo) {
+    // Approximate from the ELF
     if (getActMgrPtr() != nullptr) {
         u32 nowActNo = getActMgrPtr()->getActionNo();
         const MtDTI& t0 = getActMgrPtr()->getAction()->getDTI();
@@ -1820,6 +1857,7 @@ __attribute__((weak)) bool uHuman::isLimitedHealingCircle(nKeyCommand::stGeneric
 }
 
 bool uHuman::isLimitedAttackCircle(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if ((getActMgrPtr()->getActionNo() - 4096u) > 2u) {
         for (unsigned int i0_1 = 0; i0_1 <= 15u; i0_1 = i0_1 + 1u) {
             if (mLimitActCtrl.mLimitActList.elems[i0_1].mIsLimited) {
@@ -1833,6 +1871,7 @@ bool uHuman::isLimitedAttackCircle(nKeyCommand::stGenericParam& param) {
 }
 
 bool uHuman::isLimitedDefenceCircle(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if ((getActMgrPtr()->getActionNo() - 4101u) > 2u) {
         for (unsigned int i0_1 = 0; i0_1 <= 15u; i0_1 = i0_1 + 1u) {
             if (mLimitActCtrl.mLimitActList.elems[i0_1].mIsLimited) {
@@ -1846,6 +1885,7 @@ bool uHuman::isLimitedDefenceCircle(nKeyCommand::stGenericParam& param) {
 }
 
 bool uHuman::isLimitedGuardBit(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if ((getActMgrPtr()->getActionNo() - 4118u) > 2u) {
         for (unsigned int i0_1 = 0; i0_1 <= 15u; i0_1 = i0_1 + 1u) {
             if (mLimitActCtrl.mLimitActList.elems[i0_1].mIsLimited) {
@@ -1859,6 +1899,7 @@ bool uHuman::isLimitedGuardBit(nKeyCommand::stGenericParam& param) {
 }
 
 bool uHuman::isLimitedSoulFull(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if ((getActMgrPtr()->getActionNo() - 4123u) > 2u) {
         for (unsigned int i0_1 = 0; i0_1 <= 15u; i0_1 = i0_1 + 1u) {
             if (mLimitActCtrl.mLimitActList.elems[i0_1].mIsLimited) {
@@ -1872,6 +1913,7 @@ bool uHuman::isLimitedSoulFull(nKeyCommand::stGenericParam& param) {
 }
 
 bool uHuman::isLimitedIronCircle(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if ((getActMgrPtr()->getActionNo() - 4128u) > 2u) {
         for (unsigned int i0_1 = 0; i0_1 <= 15u; i0_1 = i0_1 + 1u) {
             if (mLimitActCtrl.mLimitActList.elems[i0_1].mIsLimited) {
@@ -1890,6 +1932,7 @@ __attribute__((weak)) bool uHuman::isLimitedSaintCircle(nKeyCommand::stGenericPa
 }
 
 bool uHuman::isLimitedSolaceCircle(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if ((getActMgrPtr()->getActionNo() - 4143u) > 2u) {
         for (unsigned int i0_1 = 0; i0_1 <= 15u; i0_1 = i0_1 + 1u) {
             if (mLimitActCtrl.mLimitActList.elems[i0_1].mIsLimited) {
@@ -1903,6 +1946,7 @@ bool uHuman::isLimitedSolaceCircle(nKeyCommand::stGenericParam& param) {
 }
 
 bool uHuman::isLimitedBlastOption(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if ((getActMgrPtr()->getActionNo() - 4148u) > 2u) {
         for (unsigned int i0_1 = 0; i0_1 <= 15u; i0_1 = i0_1 + 1u) {
             if (mLimitActCtrl.mLimitActList.elems[i0_1].mIsLimited) {
@@ -1916,6 +1960,7 @@ bool uHuman::isLimitedBlastOption(nKeyCommand::stGenericParam& param) {
 }
 
 bool uHuman::isCantBoostSpirit(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if (isMaster()) {
         if ((this->uDDOModel::mUnitId & 8u) != 0) {
             if (!static_cast<sGUIExt*>(sGUI::getInstance())->mIsEnableMenuUI) {
@@ -1955,6 +2000,7 @@ bool uHuman::isCantBoostSpirit(nKeyCommand::stGenericParam& param) {
 }
 
 bool uHuman::isNowBoosting(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if (isMaster()) {
         if ((this->uDDOModel::mUnitId & 8u) != 0) {
             if (static_cast<sGUIExt*>(sGUI::getInstance())->mIsEnableMenuUI) {
@@ -2005,6 +2051,7 @@ bool uHuman::isJob02Cs11End(nKeyCommand::stGenericParam& param) {
 }
 
 bool uHuman::isDeleteAllCircle(nKeyCommand::stGenericParam& param) {
+    // Approximate from the ELF
     if (mpContextPlayerInfo != nullptr) {
         if ((mpContextPlayerInfo->mCurrentJob_pri == 4) && ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpJob04) + 92)) != 0)) {
             return true;
@@ -2018,6 +2065,7 @@ bool uHuman::checkCanCounter(cHitInfoAfter& HitInfo) {
 }
 
 bool uHuman::isBattleModel() {
+    // Approximate from the ELF
     return static_cast<bool>(cContextInterface::getCustomWork(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter) & 1);
 }
 
@@ -2026,6 +2074,7 @@ bool uHuman::isBringOM() {
 }
 
 __attribute__((weak)) bool uHuman::isInvolveOCDAction() {
+    // Approximate from the ELF
     cpOcdCtrl* pOcdCtrl = getOcdCtrlPtr();
     if (pOcdCtrl != nullptr) {
         if (!pOcdCtrl->isOcdActive(4109u)) {
@@ -2163,6 +2212,7 @@ __attribute__((weak)) u16 uHuman::getMainWepElementType() {
 }
 
 void uHuman::checkReplaceInfo(cHitInfoAfter& HitInfo) {
+    // Approximate from the ELF
     this->uDDOModel::checkReplaceInfo(HitInfo);
     if (mpContextPlayerInfo == nullptr) {
         return;
@@ -2253,6 +2303,7 @@ __attribute__((weak)) void uHuman::LimitAutoRun() {
 }
 
 void uHuman::unLimitAutoRun() {
+    // Approximate from the ELF
     for (unsigned int i0_0 = 0; i0_0 != 16; i0_0 = i0_0 + 1u) {
         if (mLimitActCtrl.mLimitActList.elems[i0_0].mActID == 5) {
             mLimitActCtrl.mLimitActList.elems[i0_0].mIsLimited = false;
@@ -2557,6 +2608,7 @@ void uHuman::setBowUpperDir(const MtVector3& dir) {
 }
 
 void uHuman::checkCancellableAction() {
+    // Approximate from the ELF
     u32 nowAct = getActMgrPtr()->getActionNo();
     if ((nowAct - 27u) <= 3u) {
         bool t0 = isInvolveOCDAction();
@@ -2594,6 +2646,7 @@ void uHuman::checkCancellableAction() {
 }
 
 bool uHuman::isCanCustomCancelAction() {
+    // Approximate from the ELF
     if (isCancellableAction()) {
         if ((getContextPlayerInfo() != nullptr) && (0.0f >= getContextPlayerInfo()->mBaseInfo.mStamina_pri)) {
             return false;
@@ -2632,6 +2685,7 @@ __attribute__((weak)) nHuman::HUMAN_JOB_ROLE uHuman::getJobRole() {
 }
 
 void uHuman::createEquipUnit() {
+    // Approximate from the ELF
     uControl* pCtrl = getCtrl();
     if (pCtrl != nullptr) {
         cContextInstance* t0 = pCtrl->getContextInst();
@@ -2732,6 +2786,7 @@ __attribute__((weak)) u32 uHuman::getCustomEffectEpvIndex(nHuman::CUSTOM_SKILL_E
 }
 
 cpJobBase* uHuman::getJobComponent() const {
+    // Approximate from the ELF
     if (mpContextPlayerInfo != nullptr) {
         if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
             if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
@@ -2830,6 +2885,7 @@ __attribute__((weak)) uDDOModel* uHuman::getClimbEnemy() const {
 }
 
 void uHuman::initEnemyClimbInfo() {
+    // Approximate from the ELF
     mEnemyClimbInfo.init();
     mEnemyClimbInfo.mTgtPos = mPos;
     mEnemyClimbInfo.mTgtQuat.x = mQuat.x;
@@ -2888,6 +2944,7 @@ __attribute__((weak)) void uHuman::checkWaterResist() {
 }
 
 bool uHuman::checkCndEnableDelayCombo() const {
+    // Approximate from the ELF
     if (mpContextPlayerInfo != nullptr) {
         switch (static_cast<unsigned int>(mpContextPlayerInfo->mCurrentJob_pri - 1)) {
             case 0:
@@ -3075,6 +3132,7 @@ bool uHuman::checkEnableMenuUIAct() {
 }
 
 bool uHuman::cheackCanReqOcd(u32 id) {
+    // Approximate from the ELF
     if ((id - 4097u) <= 31u) {
         if (getContextPlayerInfo() != nullptr) {
             switch (id - 4097u) {
@@ -3494,6 +3552,7 @@ bool uHuman::isTouchNow() const {
 }
 
 bool uHuman::checkSeqCntMotionEnd(u32 type) {
+    // Approximate from the ELF
     if (type == 1) {
         if (!getSequenceCtrlPtr()->checkSequence(30u, 0u, MOT_BLEND1)) {
             if (!mMotion[1].isMotionNextEnd()) {
@@ -3565,6 +3624,7 @@ __attribute__((weak)) void uHuman::makeDamageDefenceInfo(cHitInfoAfter* pHitInfo
 }
 
 void uHuman::makeBlowShrinkAttackInfo(cBlowShrinkDmInfo* pInfo, uDDOModel* pAttacker, uDDOModel* pDefender, u32 atkAdjustUniqueId) {
+    // Approximate from the ELF
     if (pInfo == nullptr) {
         return;
     }
@@ -3618,6 +3678,7 @@ void uHuman::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void uHuman::makeOcdAttackInfoShl(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -3673,6 +3734,7 @@ __attribute__((weak)) void uHuman::makeOcdWepAttackInfo(cHitInfoAfter* pHitInfo)
 }
 
 void uHuman::makeOcdAttackInfoCore(cOcdDamageInfo& ocdDamageInfo, cEquipData& equipData, rItemList::rItemParam& item, nCharacterData::EQUIP_SLOT_TYPE category) {
+    // Approximate from the ELF
     if (mpContextPlayerInfo != nullptr) {
         for (unsigned int i0_9 = 0; i0_9 <= 30u; i0_9 += 1u) {
             cOcdDamageInfo::stDamageData* t0 = ocdDamageInfo.getOcdDataFromUID((i0_9 | 4096u) + 1u);
@@ -3857,6 +3919,7 @@ __attribute__((weak)) f32 uHuman::calcStaminaDamage(const cHitInfo* pHitInfo) co
 }
 
 void uHuman::makeHitSeInfo_Attack(cDamageSeInfo* pSeInfo) {
+    // Approximate from the ELF
     if (pSeInfo == nullptr) {
         return;
     }
@@ -3927,6 +3990,7 @@ void uHuman::resetContext() {
 }
 
 bool uHuman::isLimitedAction(s32 actID) {
+    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 15u; i0_1 = i0_1 + 1u) {
         if (mLimitActCtrl.mLimitActList.elems[i0_1].mIsLimited) {
             if (mLimitActCtrl.mLimitActList.elems[i0_1].mActID == actID) {
@@ -4041,6 +4105,7 @@ void uHuman::setScrCapsuleWallClimb() {
 }
 
 void uHuman::resetScrCapsule() {
+    // Approximate from the ELF
     if (getScrCollisionPtr() == nullptr) {
         return;
     }
@@ -4226,6 +4291,7 @@ __attribute__((weak)) void uHuman::checkDeadConsistency() {
 }
 
 void uHuman::checkStaminaOut() {
+    // Approximate from the ELF
     cContextPlayerInfo* pPlInfo = getContextPlayerInfo();
     u32 v0_0;
     if (getActMgrPtr() == nullptr) {
@@ -4297,6 +4363,7 @@ __attribute__((weak)) void uHuman::moveCliffFallCheck() {
 }
 
 void uHuman::updateEnchantColInfo() {
+    // Approximate from the ELF
     if (mEnchaColUidListIndex < mEnchaColUidListBottom) {
         s32 i;
         if (mEnchaColUidListIndex <= -1) {
@@ -4404,8 +4471,39 @@ __attribute__((weak)) void uHuman::checkLadder(uDDOModel* pLadder, u16 uid) {
 }
 
 __attribute__((weak)) void uHuman::requestJustEffect() {
-    DDON_STUB("uHuman::requestJustEffect")
-    /* stub */
+    if (!isMaster() || !mIsPlayer) {
+        return;
+    }
+    
+    // workaround
+    alignas(sEffectExt::EfcParam) unsigned char t1[sizeof(sEffectExt::EfcParam)];
+    sEffectExt::EfcParam& t2 = *reinterpret_cast<sEffectExt::EfcParam*>(t1);
+    
+    t2.mPosition = MtVector3::Zero;
+    t2.mDirection = MtVector3::Zero;
+    t2.mMaterialFlag = 0;
+    t2.mScale = MtVector3::One;
+    t2.mOptionFlag = 0;
+    t2.mMoveLine = LINE_21;
+    t2.mCorrectColor.rgba = 0;
+    t2.mLoopFrame = -1;
+    t2.mAxisType = 6;
+    t2.mOrder = 4;
+    t2.mExclusionTraits = 0;
+    t2.mMotSync = 0;
+    t2.mMotSyncLeave = 0;
+    t2.mMotSyncFreeSpeed = 0;
+    t2.__Reserve__ = 0;
+    t2.mMotSyncStartFrame = 0.0f;
+    t2.mMotSyncEndFrame = 0.0f;
+    t2.mMotSyncMotionNo = 0xffff;
+    t2.mMotSyncBlendIndex = 0xff;
+    t2.mDispCtrlFlag = 0;
+    t2.mpParent = this;
+    t2.mJointNo = -1;
+    
+    rEffectProvider* t3 = mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_COMMON);
+    static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(t3, 3, 6, t2, this);
 }
 
 __attribute__((weak)) void uHuman::setShellBloodOrb(const MtVector3& pos) {
@@ -4424,6 +4522,7 @@ __attribute__((weak)) void uHuman::setTouch(uDDOModel* pUnit, bool isTouchSave) 
 }
 
 void uHuman::setPawnTalkTouch(uDDOModel* pReqOwner) {
+    // Approximate from the ELF
     if (pReqOwner == nullptr) {
         return;
     }
@@ -4465,6 +4564,7 @@ __attribute__((weak)) void uHuman::callLevelUpDraw(u32 level) {
 }
 
 void uHuman::setEndDieAction() {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(getStateLivePtr()->getStateNo() - 512)) {
         case 0:
         {
@@ -4558,6 +4658,7 @@ __attribute__((weak)) bool uHuman::isEventEndWaitSet() {
 }
 
 bool uHuman::isEventBusy() const {
+    // Approximate from the ELF
     if (!sFlag::getInstance()->isHumanEventBusy()) {
         if ((sArea::getInstance()->mpArea[2] != nullptr) && static_cast<aStage*>(sArea::getInstance()->mpArea[2])->mEventBusy) {
             return true;
@@ -4569,6 +4670,7 @@ bool uHuman::isEventBusy() const {
 }
 
 bool uHuman::isBowUpActUpdate() {
+    // Approximate from the ELF
     return static_cast<bool>(cContextInterface::getBowNetUpdateFlag(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter) & 1u);
 }
 
@@ -4588,6 +4690,7 @@ void uHuman::pushBowUpNetData(const nHumanBow::stNetData& d) {
 }
 
 bool uHuman::isBowLowActUpdate() {
+    // Approximate from the ELF
     return static_cast<bool>((cContextInterface::getBowNetUpdateFlag(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter) & 2u) >> 1);
 }
 
@@ -4607,6 +4710,7 @@ void uHuman::pushBowLowNetData(const nHumanBow::stNetData& d) {
 }
 
 bool uHuman::isBowPeriodUpdate() {
+    // Approximate from the ELF
     return static_cast<bool>((cContextInterface::getBowNetUpdateFlag(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter) & 4u) >> 2);
 }
 
@@ -4634,6 +4738,7 @@ bool uHuman::checkCndCliffHang() {
 }
 
 void uHuman::draw(cDraw* pDraw) {
+    // Approximate from the ELF
     if (!isPossibleDrawFromDrawBuffer()) {
         if (isMaster()) {
             if ((this->uDDOModel::mUnitId & 8u) != 0) {
@@ -4895,6 +5000,7 @@ __attribute__((weak)) void uHuman::moveRecoverErosion() {
 }
 
 bool uHuman::isNowErosion() {
+    // Approximate from the ELF
     if (!getOcdCtrlPtr()->isOcdActive(4123u)) {
         if (!getOcdCtrlPtr()->isOcdActive(4124u)) {
             if (!getOcdCtrlPtr()->isOcdActive(4125u)) {
@@ -4923,6 +5029,7 @@ bool uHuman::isNowErosion() {
 }
 
 bool uHuman::checkSetErosionTouch() {
+    // Approximate from the ELF
     if (sArea::getInstance() != nullptr) {
         if (static_cast<sAreaExt*>(sArea::getInstance())->isJobActArea()) {
             if (getTouchType() != nDDOModel::TOUCH_NONE) {
@@ -4980,6 +5087,7 @@ void uHuman::requestOneWayWarp(const MtVector3& realPos, const f32 angle) {
 }
 
 bool uHuman::isCanOpenGameMenu() const {
+    // Approximate from the ELF
     if (getOcdCtrlPtr() != nullptr) {
         if (getOcdCtrlPtr()->isOcdActive(4126u)) {
             return false;
@@ -5013,8 +5121,7 @@ alignas(4) unsigned char uHuman_mAbilityVsEnemyDefenceTable_bytes[128] __asm__("
 alignas(4) unsigned char uHuman_mAbilitySkillupTable_bytes[1344] __asm__("_ZN6uHuman20mAbilitySkillupTableE") = {0x28, 0x01, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x29, 0x01, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x2b, 0x01, 0x00, 0x00, 0x1b, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x2c, 0x01, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x2e, 0x01, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x2f, 0x01, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x31, 0x01, 0x00, 0x00, 0x1b, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x32, 0x01, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x34, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x35, 0x01, 0x00, 0x00, 0x1e, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x37, 0x01, 0x00, 0x00, 0x1f, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x38, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x3a, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x3b, 0x01, 0x00, 0x00, 0x1e, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x3d, 0x01, 0x00, 0x00, 0x1f, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x3e, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x40, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x41, 0x01, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x43, 0x01, 0x00, 0x00, 0x23, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x44, 0x01, 0x00, 0x00, 0x24, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x46, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x47, 0x01, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x49, 0x01, 0x00, 0x00, 0x23, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x4a, 0x01, 0x00, 0x00, 0x24, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x4c, 0x01, 0x00, 0x00, 0x25, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x4d, 0x01, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x4f, 0x01, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x4f, 0x01, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x50, 0x01, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x52, 0x01, 0x00, 0x00, 0x25, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x53, 0x01, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x55, 0x01, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x55, 0x01, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x56, 0x01, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x58, 0x01, 0x00, 0x00, 0x29, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x59, 0x01, 0x00, 0x00, 0x2a, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x5b, 0x01, 0x00, 0x00, 0x2b, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x5c, 0x01, 0x00, 0x00, 0x2c, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x5e, 0x01, 0x00, 0x00, 0x29, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x5f, 0x01, 0x00, 0x00, 0x2a, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x61, 0x01, 0x00, 0x00, 0x2b, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x62, 0x01, 0x00, 0x00, 0x2c, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x64, 0x01, 0x00, 0x00, 0x2d, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x65, 0x01, 0x00, 0x00, 0x2e, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x67, 0x01, 0x00, 0x00, 0x2d, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x68, 0x01, 0x00, 0x00, 0x2f, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x6a, 0x01, 0x00, 0x00, 0x2e, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x6b, 0x01, 0x00, 0x00, 0x2f, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x6d, 0x01, 0x00, 0x00, 0x2e, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x6e, 0x01, 0x00, 0x00, 0x2f, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x70, 0x01, 0x00, 0x00, 0x30, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x71, 0x01, 0x00, 0x00, 0x31, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x73, 0x01, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x73, 0x01, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x74, 0x01, 0x00, 0x00, 0x32, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x76, 0x01, 0x00, 0x00, 0x30, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x77, 0x01, 0x00, 0x00, 0x31, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x79, 0x01, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x79, 0x01, 0x00, 0x00, 0x0b, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x7a, 0x01, 0x00, 0x00, 0x32, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x7c, 0x01, 0x00, 0x00, 0x33, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x7d, 0x01, 0x00, 0x00, 0x34, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x7f, 0x01, 0x00, 0x00, 0x35, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x80, 0x01, 0x00, 0x00, 0x36, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x82, 0x01, 0x00, 0x00, 0x33, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x83, 0x01, 0x00, 0x00, 0x34, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x85, 0x01, 0x00, 0x00, 0x35, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x86, 0x01, 0x00, 0x00, 0x36, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x88, 0x01, 0x00, 0x00, 0x37, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x89, 0x01, 0x00, 0x00, 0x38, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x8b, 0x01, 0x00, 0x00, 0x39, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x8c, 0x01, 0x00, 0x00, 0x3a, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x8e, 0x01, 0x00, 0x00, 0x37, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x8f, 0x01, 0x00, 0x00, 0x38, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x91, 0x01, 0x00, 0x00, 0x39, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x92, 0x01, 0x00, 0x00, 0x3a, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xad, 0x01, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xae, 0x01, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xaf, 0x01, 0x00, 0x00, 0x41, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xb0, 0x01, 0x00, 0x00, 0x42, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xb3, 0x01, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xb4, 0x01, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xb5, 0x01, 0x00, 0x00, 0x41, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xb6, 0x01, 0x00, 0x00, 0x42, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff};
 
 __attribute__((weak)) MtObject* uHuman::MyDTI::newInstance() const {
-    DDON_STUB("uHuman::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uHuman;
 }
 
 const MtDTI& uHuman::cEnemyClimbInfo::getDTI() const {
@@ -5026,6 +5133,7 @@ __attribute__((weak)) void uHuman::cEnemyClimbInfo::operator delete(void* p_addr
 }
 
 __attribute__((weak)) void uHuman::cEnemyClimbInfo::init() {
+    // Approximate from the ELF
     mShape = 0;
     mIsValid = false;
     mIsMultiAlign = false;
@@ -5221,6 +5329,7 @@ __attribute__((weak)) void uHuman::cLimitActCtrl::createProperty(MtPropertyList&
 }
 
 bool uHuman::cLimitActCtrl::isLimited(s32 actID) {
+    // Approximate from the ELF
     for (u32 i = 0; i <= 15u; i = i + 1u) {
         if (mLimitActList.elems[i].mIsLimited) {
             if (mLimitActList.elems[i].mActID == actID) {
@@ -5241,6 +5350,7 @@ inline uHuman::cLimitActCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 uHuman::cLimitActCtrl::MyDTI uHuman::cLimitActCtrl::DTI("uHuman::cLimitActCtrl", &::MtObject::DTI, 136ul, 0u, 0u);
 
 MtObject* uHuman::cLimitActCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uHuman::cLimitActCtrl;
 }
 

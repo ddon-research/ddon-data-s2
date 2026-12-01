@@ -45,6 +45,7 @@ uGUIMapMini::uGUIMapMini() {
 }
 
 uGUIMapMini::~uGUIMapMini() {
+    // Approximate from the ELF
 }
 
 bool uGUIMapMini::loadResource() {
@@ -98,6 +99,7 @@ __attribute__((weak)) void uGUIMapMini::moveInput() {
 }
 
 void uGUIMapMini::moveEvent() {
+    // Approximate from the ELF
     switch (getInputEvent() - 66u) {
         case 0:
         {
@@ -158,6 +160,7 @@ u32 uGUIMapMini::evCtrlSizeMove(cControl::Message* msg) {
 }
 
 u32 uGUIMapMini::evCtrlStart(cControl::Message* msg) {
+    // Approximate from the ELF
     u8 t0 = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData().mOptionSys.mActPltType;
     u32 free = evCtrlDirectLink(msg);
     if (t0 != 1) {

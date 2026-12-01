@@ -130,6 +130,7 @@ bool MtGeomLineSegment::isIntersect(const MtCylinder& cylinder) const {
 }
 
 bool MtGeomLineSegment::getClosest(const MtVector3& pos, MtContact* pContact) const {
+    // Approximate from the ELF
     f32 t;
     f32 t1 = MtCollision::sqrDistance(mLineSegment, pos, &t);
     if (pContact != nullptr) {
@@ -159,6 +160,7 @@ bool MtGeomLineSegment::getClosest(const MtVector3& pos, MtContact* pContact) co
 }
 
 bool MtGeomLineSegment::getClosest(const MtLine& line, MtContact* pContact) const {
+    // Approximate from the ELF
     float t0 = 0.001f;
     f32 t;
     f32 t2 = MtCollision::sqrDistance(mLineSegment, line, &t, static_cast<f32*>(nullptr), t0);
@@ -194,6 +196,7 @@ __attribute__((weak)) bool MtGeomLineSegment::getClosest(const MtRay& ray, MtCon
 }
 
 bool MtGeomLineSegment::getClosest(const MtLineSegment& ls, MtContact* pContact) const {
+    // Approximate from the ELF
     float t0 = 0.001f;
     f32 t;
     f32 t2 = MtCollision::sqrDistance(mLineSegment, ls, &t, static_cast<f32*>(nullptr), t0);
@@ -273,6 +276,7 @@ __attribute__((weak)) bool MtGeomLineSegment::getClosest(const MtPlane& plane, M
 }
 
 bool MtGeomLineSegment::getClosest(const MtPlaneXZ& planeXZ, MtContact* pContact) const {
+    // Approximate from the ELF
     f32 t;
     bool t0 = MtCollision::closest(mLineSegment, planeXZ, &t, static_cast<MtContact*>(nullptr));
     if (pContact != nullptr) {

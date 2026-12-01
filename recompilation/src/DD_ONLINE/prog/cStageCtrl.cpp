@@ -24,6 +24,7 @@ cStageCtrl::cStageCtrl() {
 }
 
 cStageCtrl::~cStageCtrl() {
+    // Approximate from the ELF
     if (mAreaArray.mLength != 0) {
         u32 v0_0 = mAreaArray.mLength;
         unsigned int i0_3 = 0;
@@ -58,6 +59,7 @@ void cStageCtrl::createProperty(MtPropertyList& s) {
 }
 
 void cStageCtrl::clear() {
+    // Approximate from the ELF
     if (mAreaArray.mLength != 0) {
         u32 v0_0 = mAreaArray.mLength;
         unsigned int i0_3 = 0;
@@ -88,6 +90,7 @@ void cStageCtrl::clear() {
 }
 
 cStageCtrl::Area* cStageCtrl::getArea(u32 idx) {
+    // Approximate from the ELF
     if (idx < mAreaArray.mLength) {
         return static_cast<Area*>(mAreaArray.getBuffer()[static_cast<int>(idx)]);
     } else {

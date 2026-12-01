@@ -104,6 +104,7 @@ const MtDTI& cMenuEditCommentEntryBoardItem::getDTI() const {
 }
 
 cMenuEditCommentEntryBoardItem::~cMenuEditCommentEntryBoardItem() {
+    // Approximate from the ELF
 }
 
 void cMenuEditCommentEntryBoardItem::initEditCommentEntryBoardItem() {
@@ -147,6 +148,7 @@ const MtDTI& cMenuEntryBoardInvite::getDTI() const {
 }
 
 cMenuEntryBoardInvite::~cMenuEntryBoardInvite() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuEntryBoardInvite::initEntryBoardInvite(s32 type, u32 characterId, MtString& firstName, MtString& lastName) {
@@ -177,6 +179,7 @@ const MtDTI& cMenuEntryBoardItem::getDTI() const {
 }
 
 cMenuEntryBoardItem::~cMenuEntryBoardItem() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuEntryBoardItem::initEntryBoardItem(u64 boardId, s32 type, nNet::stEntryBoardItemInfo& info, bool solo) {
@@ -195,6 +198,7 @@ __attribute__((weak)) void cMenuEntryBoardItem::exitMenu() {
 }
 
 void cMenuEntryBoardItem::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
+    // Approximate from the ELF
     s32 t0 = mType;
     pParts->attr = static_cast<u32>(t0 == 1);
     switch (static_cast<unsigned int>(menuId)) {
@@ -254,6 +258,7 @@ inline cMenuEntryBoardItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cMenuEntryBoardItem::MyDTI cMenuEntryBoardItem::DTI("cMenuEntryBoardItem", &::cMenuBase::DTI, 272ul, 0u, 0u);
 
 MtObject* cMenuEntryBoardItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuEntryBoardItem;
 }
 
@@ -404,6 +409,7 @@ __attribute__((weak)) void cMenuEntryBoardRecruit::refreshEntryBoardRecruit(MtTy
 }
 
 void cMenuEntryBoardRecruit::exitMenu() {
+    // Approximate from the ELF
     if (mRecruitData.mLength != 0) {
         u32 v0_0 = mRecruitData.mLength;
         unsigned int i0_3 = 0;
@@ -533,6 +539,7 @@ const MtDTI& cMenuInviteEntryBoardItem::getDTI() const {
 }
 
 void cMenuInviteEntryBoardItem::initInviteEntryBoardItem(nNet::stEntryBoardItemInfo* pDstInfo) {
+    // Approximate from the ELF
     initMenu();
     mpBoardInfo = pDstInfo;
     mIsJumpMemberList = false;
@@ -570,6 +577,7 @@ const MtDTI& cMenuJoinEntryBoardItem::getDTI() const {
 }
 
 cMenuJoinEntryBoardItem::~cMenuJoinEntryBoardItem() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuJoinEntryBoardItem::moveJoinEntryBoardItem() {
@@ -606,6 +614,7 @@ const MtDTI& cMenuLeaveEntryBoardItem::getDTI() const {
 }
 
 cMenuLeaveEntryBoardItem::~cMenuLeaveEntryBoardItem() {
+    // Approximate from the ELF
 }
 
 void cMenuLeaveEntryBoardItem::initLeaveEntryBoardItem() {
@@ -696,6 +705,7 @@ void cMenuRecreateEntryBoardItem::initRecreateEntryBoardItem() {
 }
 
 nMenu::MENU_RET cMenuRecreateEntryBoardItem::moveRecreateEntryBoardItem() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -814,6 +824,7 @@ void cMenuReleasePassEntryBoardItem::initReleasePassEntryBoardItem() {
 }
 
 nMenu::MENU_RET cMenuReleasePassEntryBoardItem::moveReleasePassEntryBoardItem() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {
@@ -936,6 +947,7 @@ void cMenuStartEntryBoardItem::initStartEntryBoardItem() {
 }
 
 nMenu::MENU_RET cMenuStartEntryBoardItem::moveStartEntryBoardItem() {
+    // Approximate from the ELF
     moveMenu();
     if (mMenuRno[0] != 1) {
         if (mMenuRno[0] == 0) {

@@ -51,11 +51,13 @@ template cEmBaseInfoSv* rTbl2<cEmBaseInfoSv>::getData(unsigned int);
 
 template bool rTbl2<cEmBaseInfoSv>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmBaseInfoSv>::loadCore(MtDataReader&);
 
 template const cEmBaseInfoSv* rTbl2<cEmBaseInfoSv>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmBaseInfoSv>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmBaseInfoSv>::~rTbl2();
 

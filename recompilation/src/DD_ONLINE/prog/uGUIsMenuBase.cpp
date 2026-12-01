@@ -97,6 +97,7 @@ void uGUIsMenuBase::move() {
 }
 
 void uGUIsMenuBase::setAllFocusOffForReferenceUI() {
+    // Approximate from the ELF
     u32 i = 0;
     if (mRefrenceUIArray.mLength != 0) {
         do {

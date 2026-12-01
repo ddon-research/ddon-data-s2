@@ -101,7 +101,10 @@ __attribute__((weak)) const MtGeomConvex* uScrollCollisionGeometry::getGeometryC
 }
 
 __attribute__((weak)) const MtAABB* uScrollCollisionGeometry::getGeometryBoundingAABBConst(u32 GeometryIndex) const {
-    DDON_STUB("uScrollCollisionGeometry::getGeometryBoundingAABBConst")
+    if (GeometryIndex < mColliderGeometryArray.length()) {
+        const cGeometryInfo& GeomInfo = *mColliderGeometryArray[GeometryIndex];
+        return reinterpret_cast<const MtAABB*>(reinterpret_cast<const char*>(&GeomInfo) + 0x20);
+    }
     return nullptr;
 }
 
@@ -116,6 +119,7 @@ __attribute__((weak)) const uScrollCollisionGeometry::cGeometryInfo& uScrollColl
 }
 
 bool uScrollCollisionGeometry::isGeometryActive(u32 GeometryIndex) const {
+    // Approximate from the ELF
     if (GeometryIndex < mColliderGeometryArray.mLength) {
         return (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mColliderGeometryArray.mpArray[GeometryIndex]) + 96)) != 0;
     } else {
@@ -153,6 +157,7 @@ void uScrollCollisionGeometry::setEnableStopSetControl(bool FlgStopSetControl) {
 }
 
 void uScrollCollisionGeometry::setScrMoveMatrix(const MtMatrix& MoveMatrix, bool FlgStopSet) {
+    // Approximate from the ELF
     mFlgReserveMatrixSet = true;
     mFlgUpdateOnce = true;
     mReserveMatrix.m[0].x = MoveMatrix.m[0].x;
@@ -248,6 +253,7 @@ void uScrollCollisionGeometry::setEnableAutoSyncMove(bool FlgEnableSet) {
 }
 
 void uScrollCollisionGeometry::moveForSystem() {
+    // Approximate from the ELF
     if ((mBeFlag - 1u) <= 1u) {
         if (mFlgEnableOwner) {
             if (mpOwner != nullptr) {

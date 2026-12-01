@@ -157,6 +157,7 @@ bool cScenario::isEnable() {
 }
 
 bool cScenario::isHit() {
+    // Approximate from the ELF
     return static_cast<bool>(mStatus & 1u);
 }
 
@@ -169,6 +170,7 @@ void cScenario::kill() {
 }
 
 bool cScenario::isDone() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 56)) & 8) >> 3);
 }
 
@@ -182,6 +184,7 @@ __attribute__((weak)) void cScenario::setStatus(u32 st, bool b) {
 }
 
 bool cScenario::isDetect() {
+    // Approximate from the ELF
     if (getArea() != nullptr) {
         if (getCheckType() == 1) {
             return mpParam->mDetectAttr == (mpParam->mDetectAttr & getArea()->mDetect);
@@ -296,6 +299,7 @@ cScenarioParam::~cScenarioParam() {
 }
 
 cScenarioParam& cScenarioParam::operator=(const cScenarioParam& s) {
+    // Approximate from the ELF
     mStatus = s.mStatus;
     mDetectAttr = s.mDetectAttr;
     mTaskType = s.mTaskType;

@@ -46,6 +46,7 @@ __attribute__((weak)) void cShlParamHitReactionConditionStick::createProperty(Mt
 }
 
 cShlParamHitReactionConditionStick::~cShlParamHitReactionConditionStick() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cShlParamHitReactionConditionStick::copy(const cShlParamBase* pParamBase) {
@@ -87,6 +88,7 @@ inline cShlParamHitReactionSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 cShlParamHitReactionSpline::MyDTI cShlParamHitReactionSpline::DTI("cShlParamHitReactionSpline", &::cShlParamSpline::DTI, 512ul, 0u, 0u);
 
 MtObject* cShlParamHitReactionSpline::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamHitReactionSpline;
 }
 
@@ -109,6 +111,7 @@ void cShlParamHitReactionStick::createProperty(MtPropertyList& s) {
 }
 
 cShlParamHitReactionStick::~cShlParamHitReactionStick() {
+    // Approximate from the ELF
 }
 
 void cShlParamHitReactionStick::copy(const cShlParamBase* pParamBase) {
@@ -132,6 +135,7 @@ const MtDTI& uShlHitReactionConditionStick::getDTI() const {
 }
 
 uShlHitReactionConditionStick::~uShlHitReactionConditionStick() {
+    // Approximate from the ELF
 }
 
 void uShlHitReactionConditionStick::initSub() {
@@ -188,9 +192,9 @@ inline uShlHitReactionSpline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uShlHitReactionSpline::MyDTI uShlHitReactionSpline::DTI("uShlHitReactionSpline", &::uShlSpline::DTI, 11536ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlHitReactionSpline::MyDTI::newInstance() const {
-    DDON_STUB("uShlHitReactionSpline::MyDTI::newInstance")
-    return nullptr;
+MtObject* uShlHitReactionSpline::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uShlHitReactionSpline;
 }
 
 const MtDTI& uShlHitReactionStick::getDTI() const {
@@ -198,6 +202,7 @@ const MtDTI& uShlHitReactionStick::getDTI() const {
 }
 
 uShlHitReactionStick::~uShlHitReactionStick() {
+    // Approximate from the ELF
 }
 
 void uShlHitReactionStick::initSub() {
@@ -223,8 +228,8 @@ inline uShlHitReactionStick::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 uShlHitReactionStick::MyDTI uShlHitReactionStick::DTI("uShlHitReactionStick", &::uShlStick::DTI, 11008ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uShlHitReactionStick::MyDTI::newInstance() const {
-    DDON_STUB("uShlHitReactionStick::MyDTI::newInstance")
-    return nullptr;
+MtObject* uShlHitReactionStick::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uShlHitReactionStick;
 }
 

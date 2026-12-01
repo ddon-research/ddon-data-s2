@@ -56,6 +56,7 @@ __attribute__((weak)) void cpEnemyLocalEst::checkStatusBit(u32 checkStatus, BitD
 }
 
 void cpEnemyLocalEst::checkStatusPartsNo(uDDOModel* pDDoModel, bool setUp) {
+    // Approximate from the ELF
     if (pDDoModel != nullptr) {
         if (mpEnemyLocalEstTableRes != nullptr) {
             if (mpEnemyLocalEstTableRes->getDataNum() != 0) {

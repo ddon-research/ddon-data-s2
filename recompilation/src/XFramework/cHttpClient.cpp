@@ -25,6 +25,7 @@ __attribute__((weak)) void cHttpClient::operator delete(void* p_addr) {
 }
 
 cHttpClient::cHttpClient() {
+    // Approximate from the ELF
     mEpollHandle = nullptr;
     mState = 0;
     mpListener = nullptr;
@@ -51,6 +52,7 @@ __attribute__((noinline)) cHttpClient::~cHttpClient() {
 }
 
 s32 cHttpClient::move() {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(mState - 1)) {
         case 0:
         {
@@ -195,6 +197,7 @@ cHttpClient::MyDTI cHttpClient::DTI("cHttpClient", &::MtObject::DTI, 32968ul, 0u
 MT_CTSTR cHttpClient::mpDefaultUserAgent = "";
 
 MtObject* cHttpClient::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cHttpClient;
 }
 

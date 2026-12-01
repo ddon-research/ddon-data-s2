@@ -85,6 +85,7 @@ __attribute__((weak)) void cPrim::setCDraw(cDraw* p_draw) {
 }
 
 void cPrim::clear() {
+    // Approximate from the ELF
     mpPrimBuffer->resetBuffer();
     mTexHandle.mCurrentIdx = 0;
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 752) = 0;
@@ -220,8 +221,23 @@ __attribute__((weak)) s32 cPrim::begin2DModel(cDraw* p_draw, rModel* p_model, co
 }
 
 __attribute__((weak)) s32 cPrim::end2DModel(cDraw* p_draw) {
-    DDON_STUB("cPrim::end2DModel")
-    return {};
+    p_draw->setupScene(mSave2DView, mSave2DProj, mSave2DViewport, 100);
+    
+    // workaround
+    cDraw::TARGET_STATE& t1 = *reinterpret_cast<cDraw::TARGET_STATE*>(reinterpret_cast<u8*>(p_draw) + 0x108);
+    if (mSave2DViewport.r != t1.scissor.r ||
+        mSave2DViewport.t != t1.scissor.t ||
+        mSave2DViewport.l != t1.scissor.l ||
+        mSave2DViewport.b != t1.scissor.b) {
+        t1.scissor = mSave2DViewport;
+        t1.rscissor = mSave2DViewport;
+        t1.rscissor.l /= 2;
+        t1.rscissor.t /= 2;
+        t1.rscissor.r /= 2;
+        t1.rscissor.b /= 2;
+        t1.modified = 1;
+    }
+    return 0;
 }
 
 __attribute__((weak)) s32 cPrim::draw2DModel(cDraw* p_draw, const MtRect& rect, u32 primitive_no, const MtMatrix& matrix, const MtColor& color, u32 intensity, const nPrim::Material& material, u32 volume, f32 envmap_power, const cPrim::UVOffset& uvoffset, bool clear_z) {

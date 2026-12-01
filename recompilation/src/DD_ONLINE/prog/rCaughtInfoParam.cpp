@@ -33,6 +33,7 @@ inline cCaughtInfoParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cCaughtInfoParam::MyDTI cCaughtInfoParam::DTI("cCaughtInfoParam", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cCaughtInfoParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCaughtInfoParam;
 }
 
@@ -78,5 +79,6 @@ template const cCaughtInfoParam* rTbl2<cCaughtInfoParam>::getData(unsigned int) 
 
 template unsigned int rTbl2<cCaughtInfoParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCaughtInfoParam>::~rTbl2();
 

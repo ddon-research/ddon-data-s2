@@ -53,6 +53,7 @@ const MtDTI& uGUIBazaar::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIBazaar::~uGUIBazaar() {
+    // Approximate from the ELF
     if (mpTopSel != nullptr) {
         mpTopSel->kill();
         mpTopSel = nullptr;
@@ -141,6 +142,7 @@ __attribute__((weak)) void uGUIBazaar::setup() {
 }
 
 void uGUIBazaar::kill() {
+    // Approximate from the ELF
     if (mpTopSel != nullptr) {
         mpTopSel->kill();
         mpTopSel = nullptr;
@@ -185,6 +187,7 @@ void uGUIBazaar::kill() {
 }
 
 void uGUIBazaar::updatePtr() {
+    // Approximate from the ELF
     if (mpTopSel != nullptr) {
         if (!mpTopSel->cUnit::isEnable()) {
             mpTopSel = nullptr;
@@ -249,6 +252,7 @@ __attribute__((weak)) void uGUIBazaar::moveInput() {
 }
 
 void uGUIBazaar::moveEvent() {
+    // Approximate from the ELF
     if (static_cast<int>(getInputEvent()) <= 65) {
         if (getInputEvent() != 4) {
             if (getInputEvent() == 5) {
@@ -557,6 +561,7 @@ __attribute__((weak)) void uGUIBazaar::createItemBox() {
 }
 
 void uGUIBazaar::createPriceSetConfirm() {
+    // Approximate from the ELF
     if (mpPopPriceSetting == nullptr) {
         return;
     }
@@ -663,6 +668,7 @@ void uGUIBazaar::createExhibitCancelAnnounce(bool isSuccess) {
 }
 
 void uGUIBazaar::createReExhibitConfirm() {
+    // Approximate from the ELF
     if (mpDealSheet != nullptr) {
         s32 listNo = mpDealSheet->getSelectBazaarListIdx();
         if (listNo > -1) {

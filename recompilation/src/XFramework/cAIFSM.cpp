@@ -28,6 +28,7 @@ const MtDTI& cAIFSM::getDTI() const {
 }
 
 cAIFSM::cAIFSM() {
+    // Approximate from the ELF
     mpOwner = nullptr;
     mCoreNum = 0;
     mpCurrentCore = nullptr;
@@ -84,6 +85,7 @@ __attribute__((weak)) bool cAIFSM::createCore(u32 num) {
 }
 
 bool cAIFSM::setResource(rAIFSM* pRes, u32 index) {
+    // Approximate from the ELF
     Core* t0 = mCoreList;
     if (t0 != nullptr) {
         if (index < mCoreNum) {
@@ -128,6 +130,7 @@ __attribute__((weak)) void cAIFSM::setDefaultUpdateFunc(cAIUserProcessCallback::
 }
 
 void cAIFSM::reset() {
+    // Approximate from the ELF
     mStatus = 0;
     if (mCoreNum != 0) {
         u32 v0_0 = mCoreNum;
@@ -230,6 +233,7 @@ __attribute__((weak)) bool cAIFSM::Core::createClusterStack(u32 size) {
 }
 
 void cAIFSM::Core::setStatus(u32 st) {
+    // Approximate from the ELF
     u32 t0 = mStatus;
     mStatus = st;
     if (t0 != st) {
@@ -353,6 +357,7 @@ MtUI* cAIFSM::Core::ClusterWork::createUI(MtProperty& prop) {
 }
 
 bool cAIFSM::Core::ClusterWork::setCluster(cAIFSMCluster* pCluster) {
+    // Approximate from the ELF
     mpCluster = pCluster;
     if (pCluster != nullptr) {
         if (mTransitionOnceStateList != nullptr) {
@@ -449,6 +454,7 @@ const MtDTI& cAIFSM::Core::ClearTransitionFromAllOnceParam::getDTI() const {
 }
 
 void cAIFSM::Core::ClearTransitionFromAllOnceParam::copy(cAICopiableParameter* pParam) {
+    // Approximate from the ELF
     mType = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 8);
     mStateID = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 12);
 }
@@ -482,6 +488,7 @@ const MtDTI& cAIFSMData::getDTI() const {
 }
 
 __attribute__((noinline)) cAIFSMData::~cAIFSMData() {
+    // Approximate from the ELF
     if (mpCore != nullptr) {
         if (mCoreNum != 0) {
             u32 v0_0 = mCoreNum;
@@ -532,6 +539,7 @@ cAIFSMData::Core* cAIFSMData::getCore(u32 index) const {
 static auto ddon_emit_0x01b6a820 __attribute__((used)) = &cAIFSMData::getCoreNum;
 
 void cAIFSMData::setCoreNum(u32 num) {
+    // Approximate from the ELF
     if (mpCore != nullptr) {
         if (mCoreNum != 0) {
             u32 v0_0 = mCoreNum;
@@ -577,6 +585,7 @@ inline cAIFSMData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cAIFSMData::MyDTI cAIFSMData::DTI("cAIFSMData", &::cAIObject::DTI, 104ul, 0u, 0u);
 
 MtObject* cAIFSMData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAIFSMData;
 }
 
@@ -585,6 +594,7 @@ const MtDTI& cAIFSMData::Core::getDTI() const {
 }
 
 __attribute__((noinline)) cAIFSMData::Core::~Core() {
+    // Approximate from the ELF
     if (mpCluster != nullptr) {
         if (mClusterNum != 0) {
             u32 v0_0 = mClusterNum;
@@ -646,6 +656,7 @@ void cAIFSMData::Core::createProperty(MtPropertyList& s) {
 static auto ddon_emit_0x01b6a880 __attribute__((used)) = &cAIFSMData::Core::getClusterNum;
 
 void cAIFSMData::Core::setClusterNum(u32 num) {
+    // Approximate from the ELF
     if (mpCluster != nullptr) {
         if (mClusterNum != 0) {
             u32 v0_0 = mClusterNum;
@@ -696,6 +707,7 @@ void cAIFSMData::Core::setCluster(cAIFSMData::Cluster* pCluster, u32 index) {
 }
 
 __attribute__((weak)) bool cAIFSMData::Core::createClusterLogList(u32 num) {
+    // Approximate from the ELF
     if (mpClusterLog != nullptr) {
         if (mClusterLogNum != 0) {
             u32 v0_0 = mClusterLogNum;
@@ -761,6 +773,7 @@ inline cAIFSMData::Core::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cAIFSMData::Core::MyDTI cAIFSMData::Core::DTI("cAIFSMData::Core", &::MtObject::DTI, 112ul, 0u, 0u);
 
 MtObject* cAIFSMData::Core::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAIFSMData::Core;
 }
 
@@ -824,6 +837,7 @@ void cAIFSMData::ClusterLog::setTransitionOnceState(u32 id, u32 index) {
 static auto ddon_emit_0x01b6a8a0 __attribute__((used)) = &cAIFSMData::ClusterLog::getTransitionOnceStateNum;
 
 void cAIFSMData::ClusterLog::setTransitionOnceStateNum(u32 num) {
+    // Approximate from the ELF
     if (mTransitionOnceStateList != nullptr) {
         MtMemoryAllocator::getAllocator(cAIFSMData::ClusterLog::DTI)->memFree(static_cast<void*>(mTransitionOnceStateList));
     }

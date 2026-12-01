@@ -103,6 +103,7 @@ const MtDTI& cQuestSvNoticeCallback::getNoticeClassDTI() const {
 }
 
 cQuestSvNoticeCallback& cQuestSvNoticeCallback::setNoticeDTI(const MtDTI& noticeClassDti) {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 56) = *reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(&noticeClassDti) + 48);
     mNoticeClassDti.mpLink = noticeClassDti.mpLink;
     mNoticeClassDti.mpParent = noticeClassDti.mpParent;

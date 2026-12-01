@@ -122,6 +122,7 @@ __attribute__((weak)) void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(u64
 }
 
 void nCaplink::NotifyTimeGetReqCtx::JsonParser::number(s64 value) {
+    // Approximate from the ELF
     if (mbMorning) {
         mpParent->mMorning = static_cast<s8>(static_cast<unsigned char>(value));
     } else {

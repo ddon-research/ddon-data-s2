@@ -769,6 +769,7 @@ __attribute__((weak)) bool sScreenShot::analyzeMessage(MtString& dst, MtString k
 }
 
 __attribute__((weak)) void sScreenShot::releaseUpload() {
+    // Approximate from the ELF
     cHttpClient* v2_4;
     if (mpHttpClient == nullptr) {
         return;

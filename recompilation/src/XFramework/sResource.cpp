@@ -39,6 +39,7 @@ __attribute__((noinline)) sResource::~sResource() {
 }
 
 void sResource::reset() {
+    // Approximate from the ELF
     unsigned int i3 = 64;
     do {
         setup();
@@ -286,6 +287,7 @@ __attribute__((weak)) void sResource::setRootDirectory(MT_CTSTR root_directory) 
 }
 
 bool sResource::isLoading() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         int t0 = scePthreadMutexLock(&mCS.mCSection);
         if (t0 != 0) {
@@ -378,6 +380,7 @@ __attribute__((weak)) void* sResource::loaderHandler(void* pArg) {
 }
 
 void sResource::addRef(cResource* pr) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -408,6 +411,7 @@ __attribute__((weak)) sResource::ResourceInfo* sResource::createResourceInfo(MT_
 }
 
 const MtDTI* sResource::getResourceDTI(MT_CTSTR ext, bool isNative, const MtDTI* pbase) {
+    // Approximate from the ELF
     u32 v0_9 = mTypeInfoNum;
     const MtDTI* v9_2;
     if (v0_9 == 0) {
@@ -560,6 +564,7 @@ MT_CTSTR sResource::TypeInfo::getSuper() const {
 }
 
 u32 sResource::TypeInfo::getSize() const {
+    // Approximate from the ELF
     return ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(mpDTI) + 48)) * 4u) & 0x1FFFFFCu;
 }
 
@@ -679,6 +684,7 @@ inline sResource::RemoteInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 sResource::RemoteInfo::MyDTI sResource::RemoteInfo::DTI("sResource::RemoteInfo", &::MtObject::DTI, 216ul, 0u, 0u);
 
 MtObject* sResource::RemoteInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sResource::RemoteInfo;
 }
 

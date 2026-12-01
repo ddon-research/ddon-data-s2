@@ -69,6 +69,7 @@ const MtDTI& cSoundZoneListener::getDTI() const {
 }
 
 cSoundZoneListener::cSoundZoneListener() {
+    // Approximate from the ELF
     mMyPos = MtVector3::Zero;
 }
 
@@ -97,6 +98,7 @@ inline cSoundZoneListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cSoundZoneListener::MyDTI cSoundZoneListener::DTI("cSoundZoneListener", &::cZoneListener::DTI, 64ul, 0u, 0u);
 
 MtObject* cSoundZoneListener::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cSoundZoneListener;
 }
 
@@ -175,6 +177,7 @@ void uSoundZoneBase::setupFromResource(rZone* pRes) {
 }
 
 void uSoundZoneBase::setupFromResource(rZone* pRes, const MtVector3& pos) {
+    // Approximate from the ELF
     if (pRes == nullptr) {
         return;
     }
@@ -259,6 +262,7 @@ cZoneLayout* uSoundZoneBase::getZoneLayout() {
 }
 
 void uSoundZoneBase::setQuat(MtQuaternion& quat) {
+    // Approximate from the ELF
     mQuat.x = quat.x;
     mQuat.y = quat.y;
     mQuat.z = quat.z;
@@ -298,6 +302,7 @@ uSoundZoneBase::cGroupManager* uSoundZoneBase::getGroupManagerFromGroupId(s32 gr
 }
 
 void uSoundZoneBase::updateZoneHit() {
+    // Approximate from the ELF
     cSoundZoneListener* t0 = getZoneListener();
     if (t0 != nullptr) {
         cZoneLayout* pZone = t0->getZoneLayout();
@@ -321,6 +326,7 @@ void uSoundZoneBase::updateZoneHit() {
 }
 
 void uSoundZoneBase::clearZoneHit() {
+    // Approximate from the ELF
     cSoundZoneListener* t0 = getZoneListener();
     if (t0 != nullptr) {
         cZoneLayout* pZone = t0->getZoneLayout();

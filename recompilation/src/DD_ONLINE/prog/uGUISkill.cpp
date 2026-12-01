@@ -68,6 +68,7 @@ const MtDTI& uGUISkill::getDTI() const {
 }
 
 __attribute__((noinline)) uGUISkill::~uGUISkill() {
+    // Approximate from the ELF
     if (mpAbilityAddData != nullptr) {
         mpAbilityAddData->release();
         mpAbilityAddData = nullptr;
@@ -103,6 +104,7 @@ __attribute__((noinline)) uGUISkill::~uGUISkill() {
 }
 
 bool uGUISkill::loadResource() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         if ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_SKILL_GUI"), 129u, 1473214131l))) == nullptr) {
             mpGUIRes;
@@ -190,6 +192,7 @@ void uGUISkill::kill() {
 }
 
 void uGUISkill::updatePtr() {
+    // Approximate from the ELF
     if (mpGUIPopTopSel != nullptr) {
         if (!mpGUIPopTopSel->cUnit::isEnable()) {
             mpGUIPopTopSel = nullptr;
@@ -247,6 +250,7 @@ __attribute__((weak)) void uGUISkill::setFlowId(u32 flow_id) {
 }
 
 void uGUISkill::setupWindowActive() {
+    // Approximate from the ELF
     if (static_cast<int>(mFlowId) <= 2) {
         if (mFlowId != 0) {
             setWindowActive(true);
@@ -486,6 +490,7 @@ __attribute__((weak)) void uGUISkill::setupAbilitySetList() {
 }
 
 void uGUISkill::setupAbilityCmd() {
+    // Approximate from the ELF
     uGUIPopCmd01* t0 = createPopCmd01(false);
     if ((mpGUIPopCmd = t0) == nullptr) {
         return;
@@ -515,6 +520,7 @@ __attribute__((weak)) void uGUISkill::setupAbilityDialog() {
 }
 
 void uGUISkill::setupPreset() {
+    // Approximate from the ELF
     mPresetL.mPresetNum = 10;
     if (mpPresetCtrl != nullptr) {
         mpPresetCtrl->resetItemNum(10, static_cast<const u32*>(nullptr), 0);
@@ -562,6 +568,7 @@ __attribute__((weak)) void uGUISkill::setupPresetCmd() {
 }
 
 void uGUISkill::setupPresetRename() {
+    // Approximate from the ELF
     cGUIObjMessage* t0 = mNameEdit.mpObjMsgTitle;
     setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 18u), 0u, false);
     mNameEdit.mTextBox.setMessage(&mPresetName.mStr[0]);
@@ -582,6 +589,7 @@ void uGUISkill::setupPresetRename() {
 }
 
 void uGUISkill::updatePresetRenameExec() {
+    // Approximate from the ELF
     if (!mNameEdit.mTextBox.isEndKeyboard()) {
         return;
     }
@@ -655,6 +663,7 @@ __attribute__((weak)) void uGUISkill::setupMockUp(u32 job_id) {
 }
 
 __attribute__((weak)) void uGUISkill::adjustJobCursor(bool isImmediate) {
+    // Approximate from the ELF
     if (mList.mCursor.mpInstance != nullptr) {
         mList.mCursor.mpInstance->setVisible(false);
         mTop.mGuide.setDispBit(0u);
@@ -747,6 +756,7 @@ __attribute__((weak)) void uGUISkill::createLvUp(u32 type, u32 job_id, u32 id, u
 }
 
 void uGUISkill::initList(s32 list_pos) {
+    // Approximate from the ELF
     u32 j0;
     if (mList.mListCtrl.mpOwner != nullptr) {
         u32 t0 = mList.mListCtrl.mpOwner->getBasePointerPriority();
@@ -980,6 +990,7 @@ __attribute__((weak)) void uGUISkill::eventChangeGroup() {
 }
 
 __attribute__((weak)) void uGUISkill::eventAdjustCursor() {
+    // Approximate from the ELF
     if (static_cast<int>(mFlowId) <= 9) {
         if (mFlowId == 5) {
             setupJobInfo();
@@ -1054,6 +1065,7 @@ __attribute__((weak)) u32 uGUISkill::evCtrlDecide(cControl::Message* msg) {
 }
 
 u32 uGUISkill::evCtrlCancel(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (mFlowId <= 28u) {
             if (((0x1EFFFC60ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
@@ -1066,6 +1078,7 @@ u32 uGUISkill::evCtrlCancel(cControl::Message* msg) {
 }
 
 u32 uGUISkill::evCtrlClose(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mFlowId <= 19u) {
         if (((0xC8C20ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
             this->uGUIBase::setInputEvent(68u);
@@ -1079,6 +1092,7 @@ u32 uGUISkill::evCtrlClose(cControl::Message* msg) {
 }
 
 u32 uGUISkill::evCtrlSubMenu(cControl::Message* msg) {
+    // Approximate from the ELF
     if ((mFlowId - 10u) <= 1u) {
         if (mPawnId == 0) {
             if (msg != nullptr) {
@@ -1097,6 +1111,7 @@ u32 uGUISkill::evCtrlSubMenu(cControl::Message* msg) {
 }
 
 u32 uGUISkill::evCtrlShortCut(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mpPullDownCtrl != nullptr) {
         if (mpPullDownCtrl->mCurrentPos != 0) {
             if ((mpListLRCtrl != nullptr) && (mpListLRCtrl->mCurrentPos != 0)) {
@@ -1146,6 +1161,7 @@ u32 uGUISkill::evCtrlShortCut(cControl::Message* msg) {
 }
 
 u32 uGUISkill::evCtrlPPMode(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
         if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
             if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 75)) != 0) {
@@ -1169,6 +1185,7 @@ __attribute__((weak)) u32 uGUISkill::evCtrlAdjustCursor(cControl::Message* msg) 
 }
 
 u32 uGUISkill::evCtrlAdjustTab(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mFlowId <= 18u) {
         if (((0x48400ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
             this->uGUIBase::setInputEvent(74u);
@@ -1184,6 +1201,7 @@ __attribute__((weak)) u32 uGUISkill::evCtrlMouseClick(cControl::Message* msg) {
 }
 
 u32 uGUISkill::evCtrlMouseDrag(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         msg->changeSE = 4;
         if (mFlowId != 18) {
@@ -1274,8 +1292,22 @@ bool uGUISkill::requestLearnCustomSkill() {
 }
 
 __attribute__((weak)) void uGUISkill::callbackLearnCustomSkill() {
-    DDON_STUB("uGUISkill::callbackLearnCustomSkill")
-    /* stub */
+    createLvUp(6u, mJobId, mSkillId, mSkillIconId, mSkillLv);
+    
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(
+        mpSeRes, 4u, reinterpret_cast<uintptr>(this), 0u, nullptr, nullptr);
+    
+    u32 t1;
+    if (mPawnId != 0) {
+        setUseIGUIExtNetFunc(static_cast<sGUIExt*>(sGUI::getInstance())->requestGetPawnLearnedCustomSkill(mPawnId, true));
+        t1 = static_cast<sGUIExt*>(sGUI::getInstance())->requestGetPawnSetCustomSkill(mPawnId, mJobId, true);
+    } else {
+        setUseIGUIExtNetFunc(static_cast<sGUIExt*>(sGUI::getInstance())->requestGetLearnedCustomSkill(true));
+        t1 = static_cast<sGUIExt*>(sGUI::getInstance())->requestGetSetCustomSkill(mJobId, true);
+    }
+    setUseIGUIExtNetFunc(t1);
+    mRequestFlag &= ~(1u << mRequestFlagNow);
+    requestServer(mFlowIdNext);
 }
 
 bool uGUISkill::requestLearnNormalSkill() {
@@ -1377,8 +1409,15 @@ bool uGUISkill::requestSetPreset() {
 }
 
 __attribute__((weak)) void uGUISkill::callbackSetPreset() {
-    DDON_STUB("uGUISkill::callbackSetPreset")
-    /* stub */
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(
+        mpSeRes, 2, reinterpret_cast<u64>(this), 0, 0, 0);
+    
+    setUseIGUIExtNetFunc(
+        mPawnId != 0
+            ? static_cast<sGUIExt*>(sGUI::getInstance())->requestGetPawnSetAbility(mPawnId, true)
+            : static_cast<sGUIExt*>(sGUI::getInstance())->requestGetSetAbility(true));
+    mRequestFlag &= ~(1u << mRequestFlagNow);
+    requestServer(mFlowIdNext);
 }
 
 bool uGUISkill::requestSetOffSkill() {
@@ -1424,8 +1463,7 @@ inline uGUISkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 uGUISkill::MyDTI uGUISkill::DTI("uGUISkill", &::uGUIBase::DTI, 36368ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUISkill::MyDTI::newInstance() const {
-    DDON_STUB("uGUISkill::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUISkill;
 }
 
 const MtDTI& uGUISkill::cListInfo::getDTI() const {

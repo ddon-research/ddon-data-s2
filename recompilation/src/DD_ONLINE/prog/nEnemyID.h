@@ -536,3 +536,7 @@ namespace nEnemy {
         u32 enemyFlag;  // offset: 0xc
     };
 }  // namespace nEnemy
+
+namespace nEnemy {
+extern const nEnemy::EM_BASIC_INFO emBaseInfoTbl[386];
+}

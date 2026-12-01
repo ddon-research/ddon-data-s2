@@ -36,6 +36,7 @@ inline cAIDEnum::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 cAIDEnum::MyDTI cAIDEnum::DTI("cAIDEnum", &::cAIObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cAIDEnum::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAIDEnum;
 }
 
@@ -44,6 +45,7 @@ const MtDTI& rAIConditionTree::getDTI() const {
 }
 
 rAIConditionTree::~rAIConditionTree() {
+    // Approximate from the ELF
     if (mpTreeList != nullptr) {
         if (mTreeNum != 0) {
             u32 v0_0 = mTreeNum;
@@ -92,6 +94,7 @@ bool rAIConditionTree::load(MtStream& in) {
 }
 
 void rAIConditionTree::clear() {
+    // Approximate from the ELF
     if (mpTreeList != nullptr) {
         if (mTreeNum != 0) {
             u32 v0_0 = mTreeNum;
@@ -131,6 +134,7 @@ __attribute__((weak)) void rAIConditionTree::copy(rAIConditionTree* pResource) {
 }
 
 void rAIConditionTree::move(rAIConditionTree* pResource) {
+    // Approximate from the ELF
     if (mpTreeList != nullptr) {
         if (mTreeNum != 0) {
             u32 v0_0 = mTreeNum;
@@ -219,6 +223,7 @@ void rAIConditionTree::move(rAIConditionTree* pResource) {
 }
 
 __attribute__((weak)) bool rAIConditionTree::createTreeList(u32 num) {
+    // Approximate from the ELF
     if (mpTreeList != nullptr) {
         if (mTreeNum != 0) {
             u32 v0_0 = mTreeNum;
@@ -498,6 +503,7 @@ inline rAIConditionTree::VariableNode::VariableInfo::MyDTI::MyDTI(MT_CTSTR class
 rAIConditionTree::VariableNode::VariableInfo::MyDTI rAIConditionTree::VariableNode::VariableInfo::DTI("rAIConditionTree::VariableNode::VariableInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* rAIConditionTree::VariableNode::VariableInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rAIConditionTree::VariableNode::VariableInfo;
 }
 
@@ -530,6 +536,7 @@ rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::ConstS32Node::getValueType() 
 }
 
 s32 rAIConditionTree::ConstS32Node::getS32() {
+    // Approximate from the ELF
     if (mIsBitNo) {
         return static_cast<s32>(static_cast<unsigned int>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue) & 31)));
     } else {
@@ -538,6 +545,7 @@ s32 rAIConditionTree::ConstS32Node::getS32() {
 }
 
 s64 rAIConditionTree::ConstS32Node::getS64() {
+    // Approximate from the ELF
     if (mIsBitNo) {
         return static_cast<s64>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue) & 63));
     } else {
@@ -602,6 +610,7 @@ rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::ConstS64Node::getValueType() 
 }
 
 s32 rAIConditionTree::ConstS64Node::getS32() {
+    // Approximate from the ELF
     if (mIsBitNo) {
         return static_cast<s32>(static_cast<unsigned int>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue) & 31)));
     } else {
@@ -610,6 +619,7 @@ s32 rAIConditionTree::ConstS64Node::getS32() {
 }
 
 s64 rAIConditionTree::ConstS64Node::getS64() {
+    // Approximate from the ELF
     if (mIsBitNo) {
         return static_cast<s64>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue) & 63));
     } else {
@@ -618,6 +628,7 @@ s64 rAIConditionTree::ConstS64Node::getS64() {
 }
 
 s32 rAIConditionTree::ConstS64Node::getBitNo() {
+    // Approximate from the ELF
     return static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 64));
 }
 
@@ -834,6 +845,7 @@ rAIConditionTreeNode::VALUE_TYPE rAIConditionTree::ConstEnumNode::getValueType()
 }
 
 s32 rAIConditionTree::ConstEnumNode::getS32() {
+    // Approximate from the ELF
     if (mIsBitNo) {
         return static_cast<s32>(static_cast<unsigned int>(1ul << static_cast<unsigned long>(static_cast<unsigned char>(mValue.mValue) & 31)));
     } else {
@@ -903,6 +915,7 @@ void rAIConditionTreeNode::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) bool rAIConditionTreeNode::createChildList(u32 num) {
+    // Approximate from the ELF
     if (mpChildList != nullptr) {
         if (mChildNum != 0) {
             u32 v0_0 = mChildNum;

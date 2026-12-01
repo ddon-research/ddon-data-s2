@@ -38,6 +38,7 @@ inline cShlParamJob10CS06::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cShlParamJob10CS06::MyDTI cShlParamJob10CS06::DTI("cShlParamJob10CS06", &::cShlParamCustomSpline::DTI, 560ul, 0u, 0u);
 
 MtObject* cShlParamJob10CS06::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamJob10CS06;
 }
 

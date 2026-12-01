@@ -374,6 +374,14 @@ inline void* uGUIQuestDelivery::cListInfo::operator new(size_t sz, void* p_addr)
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIQuestDelivery::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestDelivery::DTI);
+}
+
+inline void* uGUIQuestDelivery::operator new(size_t sz, u32 align) {
+    return uGUIQuestDelivery::getAllocator()->memAlloc(sz, align, uGUIQuestDelivery::DTI.getID());
+}
+
 inline void uGUIQuestDelivery::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIQuestDelivery::DTI)->memFree(p_addr);
 }

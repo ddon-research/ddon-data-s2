@@ -33,6 +33,7 @@ void* uGUIPopNumber01::operator new(size_t sz, u32 align) {
 }
 
 uGUIPopNumber01::~uGUIPopNumber01() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -143,6 +144,7 @@ __attribute__((weak)) void uGUIPopNumber01::moveEvent() {
 }
 
 void uGUIPopNumber01::updateInit() {
+    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mRefNumBox.uGUIBase::cReferenceUINumBox::update();
         setKeyControl();
@@ -160,6 +162,7 @@ void uGUIPopNumber01::updateInit() {
 }
 
 void uGUIPopNumber01::updateWait() {
+    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mRefNumBox.uGUIBase::cReferenceUINumBox::update();
         return;
@@ -173,6 +176,7 @@ void uGUIPopNumber01::updateWait() {
 }
 
 void uGUIPopNumber01::updateNumEdit() {
+    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mRefNumBox.uGUIBase::cReferenceUINumBox::update();
         if (mRefNumBox.mMode == uGUIBase::cReferenceUINumBox::MODE_DEFAULT) {
@@ -194,6 +198,7 @@ void uGUIPopNumber01::updateNumEdit() {
 }
 
 void uGUIPopNumber01::updatePopListDialog() {
+    // Approximate from the ELF
     if (mRefrenceUIArray.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i0_3)])->update();

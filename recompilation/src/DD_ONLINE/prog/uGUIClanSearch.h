@@ -253,6 +253,14 @@ inline void* uGUIClanSearchBase::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIClanSearch::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanSearch::DTI);
+}
+
+inline void* uGUIClanSearch::operator new(size_t sz, u32 align) {
+    return uGUIClanSearch::getAllocator()->memAlloc(sz, align, uGUIClanSearch::DTI.getID());
+}
+
 inline void uGUIClanSearch::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIClanSearch::DTI)->memFree(p_addr);
 }

@@ -63,6 +63,7 @@ void uEditSaveLoadFlow::setup() {
 }
 
 void uEditSaveLoadFlow::move() {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(mSaveLoadProcess - 1)) {
         case 0:
         {
@@ -127,6 +128,7 @@ void uEditSaveLoadFlow::move() {
 }
 
 void uEditSaveLoadFlow::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -208,6 +210,7 @@ void uEditSaveLoadFlow::setCharaInfo(s32 bodyType, MT_CTSTR firstName, MT_CTSTR 
 }
 
 __attribute__((weak)) void uEditSaveLoadFlow::processSelect() {
+    // Approximate from the ELF
     if (mProcessRno == 1) {
         if (mpGUISystemMsg != nullptr) {
             if (mpGUISystemMsg->mResult == uGUIBase::RESULT_EXIT) {

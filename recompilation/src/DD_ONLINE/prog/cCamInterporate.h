@@ -521,6 +521,29 @@ const MtDTI& cCamInterporateTime<Type>::getDTI() const {
     return cCamInterporateTime<Type>::DTI;
 }
 
+inline void* cCamInterAll::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamInterAll::DTI)->memAlloc(sz, align, ::cCamInterAll::DTI.::MtDTI::getID());
+}
+
+inline cCamInterAll::cCamInterAll() {
+    this->mIsEnd = true;
+    this->mInterFrameNow = 0.0f;
+    this->mInterFrame = 0.0f;
+    this->mInitC.x = ::MtVector3::Zero.x;
+    this->mInitC.y = ::MtVector3::Zero.y;
+    this->mInitC.z = ::MtVector3::Zero.z;
+    this->mInitC.pad_ = 0.0f;
+    this->mInitT.x = ::MtVector3::Zero.x;
+    this->mInitT.y = ::MtVector3::Zero.y;
+    this->mInitT.z = ::MtVector3::Zero.z;
+    this->mInitT.pad_ = 0.0f;
+    this->mInitU.x = ::MtVector3::Zero.x;
+    this->mInitU.y = ::MtVector3::Zero.y;
+    this->mInitU.z = ::MtVector3::Zero.z;
+    this->mInitU.pad_ = 0.0f;
+    this->mInitF = 0.0f;
+}
+
 inline MtAllocator* cCamInterporateRange::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamInterporateRange::DTI);
 }

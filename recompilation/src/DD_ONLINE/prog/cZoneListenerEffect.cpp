@@ -29,6 +29,7 @@ inline cZoneListenerEffect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cZoneListenerEffect::MyDTI cZoneListenerEffect::DTI("cZoneListenerEffect", &::cZoneListener::DTI, 64ul, 0u, 0u);
 
 MtObject* cZoneListenerEffect::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cZoneListenerEffect;
 }
 
@@ -104,6 +105,7 @@ __attribute__((noinline)) cZoneListenerEffectEFL::cZoneListenerEffectEFL() {
 }
 
 cZoneListenerEffectEFL::~cZoneListenerEffectEFL() {
+    // Approximate from the ELF
     for (u32 i = 0; i != 32; i = i + 1u) {
         if (mpResourceSet[i] != nullptr) {
             delete mpResourceSet[i];
@@ -122,6 +124,7 @@ MtVector3 cZoneListenerEffectEFL::myPos() {
 }
 
 void cZoneListenerEffectEFL::resetParam() {
+    // Approximate from the ELF
     mpElement = nullptr;
     mCheckPos.x = MtVector3::Zero.x;
     mCheckPos.y = MtVector3::Zero.y;

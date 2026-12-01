@@ -23,6 +23,7 @@ inline cFatAdjust::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cFatAdjust::MyDTI cFatAdjust::DTI("cFatAdjust", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cFatAdjust::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFatAdjust;
 }
 
@@ -63,5 +64,6 @@ template const cFatAdjust* rTbl2<cFatAdjust>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cFatAdjust>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cFatAdjust>::~rTbl2();
 

@@ -169,6 +169,7 @@ __attribute__((weak)) void sUnitExt::unitAllUpdatePtrSingle() {
 }
 
 void sUnitExt::evAddUnit(cUnit& unit) {
+    // Approximate from the ELF
     const MtDTI& t0 = unit.getDTI();
     MT_CTSTR v0_1 = uDDOModel::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {

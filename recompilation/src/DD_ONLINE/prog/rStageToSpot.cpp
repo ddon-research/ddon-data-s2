@@ -65,11 +65,13 @@ template cStageToSpot* rTbl2<cStageToSpot>::getData(unsigned int);
 
 template bool rTbl2<cStageToSpot>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cStageToSpot>::loadCore(MtDataReader&);
 
 template const cStageToSpot* rTbl2<cStageToSpot>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cStageToSpot>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cStageToSpot>::~rTbl2();
 

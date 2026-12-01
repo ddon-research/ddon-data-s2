@@ -19,6 +19,7 @@
 #endif
 
 void nCaplink::ChatGroupListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mChatGroupInfoTbl.mAutoDelete = true;
     if (mChatGroupInfoTbl.mLength != 0) {
@@ -77,6 +78,7 @@ inline nCaplink::ChatGroupListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 nCaplink::ChatGroupListGetReqCtx::MyDTI nCaplink::ChatGroupListGetReqCtx::DTI("ChatGroupListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 200ul, 0u, 0u);
 
 MtObject* nCaplink::ChatGroupListGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ChatGroupListGetReqCtx;
 }
 

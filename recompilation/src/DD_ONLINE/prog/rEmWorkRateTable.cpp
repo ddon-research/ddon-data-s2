@@ -58,11 +58,13 @@ template cEmWorkRateTable* rTbl2<cEmWorkRateTable>::getData(unsigned int);
 
 template bool rTbl2<cEmWorkRateTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmWorkRateTable>::loadCore(MtDataReader&);
 
 template const cEmWorkRateTable* rTbl2<cEmWorkRateTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmWorkRateTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmWorkRateTable>::~rTbl2();
 

@@ -16,6 +16,7 @@ const MtDTI& cAISvFSM::getDTI() const {
 }
 
 cAISvFSM::~cAISvFSM() {
+    // Approximate from the ELF
     if (mpFSMTop != nullptr) {
         for (FSMInfo* v0_5 = mpFSMTop;;) {
             FSMInfo* t0 = v0_5->mpNext;
@@ -53,6 +54,7 @@ __attribute__((weak)) void cAISvFSM::entryFSM(cAIFSM* pFSM) {
 }
 
 void cAISvFSM::removeFSM(cAIFSM* pFSM) {
+    // Approximate from the ELF
     lock();
     if (pFSM != nullptr) {
         for (FSMInfo* v0_4 = mpFSMTop;;) {
@@ -89,6 +91,7 @@ void cAISvFSM::removeFSM(cAIFSM* pFSM) {
 }
 
 cAISvFSM::FSMInfo* cAISvFSM::getFSMInfo(u32 index) {
+    // Approximate from the ELF
     if (mpFSMTop != nullptr) {
         FSMInfo* pFSM = mpFSMTop;
         for (u32 v0_1 = index + 1u;;) {
@@ -108,6 +111,7 @@ cAISvFSM::FSMInfo* cAISvFSM::getFSMInfo(u32 index) {
 }
 
 u32 cAISvFSM::getFSMInfoNum() {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (FSMInfo* pFSM = mpFSMTop;;) {
         if (pFSM == nullptr) {

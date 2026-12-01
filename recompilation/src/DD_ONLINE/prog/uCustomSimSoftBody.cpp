@@ -98,6 +98,7 @@ const MtSphere& uCustomSimSoftBody::getTargetBoundingSphere() const {
 }
 
 void uCustomSimSoftBody::getTargetBoundingAABB(MtAABB& aabb) const {
+    // Approximate from the ELF
     const MtSphere& t0 = getTargetBoundingSphere();
     const f32 t1 = t0.r;
     const f32 t2 = t0.pos.y;

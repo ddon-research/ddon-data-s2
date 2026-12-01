@@ -105,6 +105,7 @@ __attribute__((weak)) void cGUIUtility::makeDateString(u64 time, MtString& rStr)
 }
 
 void cGUIUtility::makeDateString(MtTime& rTime, MtString& rStr) {
+    // Approximate from the ELF
     if (rTime.mTime == (MtTime::mTmTime)) {
         rStr.format("%04d/%02d/%02d", (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 20)) + 1900u, (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 16)) + 1u, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 12));
     } else {
@@ -333,6 +334,7 @@ __attribute__((weak)) bool cGUIUtility::getCrestElementParamMsg(rItemList::rItem
 }
 
 bool cGUIUtility::isSalon(nGUIExt::CHARA_EDIT edit) {
+    // Approximate from the ELF
     return static_cast<unsigned int>(edit - 3) <= 1;
 }
 
@@ -388,6 +390,7 @@ __attribute__((weak)) const MtColor& cGUIUtility::getColorFromCraftColorNo(u32 c
 }
 
 bool cGUIUtility::isEnableEquipIcon(u32 SlotNo, u32 JobId, u32 EquipJewelryNum) {
+    // Approximate from the ELF
     if ((SlotNo - 10u) <= 4u) {
         if ((SlotNo - 10u) != 0) {
             if ((SlotNo - 10u) >= EquipJewelryNum) {
@@ -466,6 +469,7 @@ const rAcquirement::cNormalSkillData* cGUIUtility::getNormalSkillData(nHuman::JO
 }
 
 void cGUIUtility::setGUIUnitEnable(uGUIBase* pBase, bool b) {
+    // Approximate from the ELF
     if (pBase == nullptr) {
         return;
     }
@@ -491,6 +495,7 @@ __attribute__((weak)) void cGUIUtility::setCurrentFrameTree(cGUIObject* pObj, f3
 }
 
 void cGUIUtility::setCurrentFrameTree(cGUIInstAnimation* pInstAnim, f32 frame, bool fix) {
+    // Approximate from the ELF
     if (pInstAnim != nullptr) {
         if (pInstAnim->getRootObject() != nullptr) {
             for (cGUIObject* child = pInstAnim->getRootObject();;) {
@@ -525,8 +530,19 @@ __attribute__((weak)) MT_CTSTR cGUIUtility::GetSpotName(s32 spotId) {
 }
 
 __attribute__((weak)) MT_CTSTR cGUIUtility::GetMsgFromIndexName(const rGUIMessage* pGmd, MT_CTSTR index_seed, u32 id) {
-    DDON_STUB("cGUIUtility::GetMsgFromIndexName")
-    return {};
+    if (index_seed == nullptr) {
+        return nullptr;
+    }
+    
+    MtString index_name;
+    index_name.format(index_seed, id);
+    
+    MT_CTSTR t1 = index_name.ptr();
+    if (pGmd == nullptr) {
+        return nullptr;
+    }
+    const rGUIMessage::INDEX* t2 = pGmd->getIndex(t1);
+    return t2 != nullptr ? pGmd->getMessage(t2->index) : nullptr;
 }
 
 __attribute__((weak)) MT_CTSTR cGUIUtility::GetOmMapIconName(u32 omMapIcon) {
@@ -798,6 +814,7 @@ __attribute__((weak)) void cGUIUtility::GetChargeEffectMessage(MtString& ret_str
 }
 
 bool cGUIUtility::IsChargeAttributeEnable(u32 attr) {
+    // Approximate from the ELF
     if (!sGame::getInstance()->mCharData.mCharData.mOption.mIsDispCharges) {
         return false;
     }
@@ -943,6 +960,7 @@ __attribute__((weak)) MT_CTSTR cGUIUtility::getRawKeyIconTag(u32 key) {
 }
 
 MT_CTSTR cGUIUtility::getRawMouseIconTag(u32 mouse) {
+    // Approximate from the ELF
     if (static_cast<int>(mouse) <= 12287) {
         if (static_cast<int>(mouse) <= 8191) {
             if (static_cast<int>(mouse) <= 4095) {
@@ -1069,6 +1087,7 @@ s32 cGUIUtility::GetJobParamNum() {
 }
 
 const nGUIExt::JobParam* cGUIUtility::GetJobParam(s32 dispIndex) {
+    // Approximate from the ELF
     if (dispIndex > -1) {
         if (static_cast<unsigned int>(dispIndex) <= 9) {
             return &JobParams[dispIndex];
@@ -1078,6 +1097,7 @@ const nGUIExt::JobParam* cGUIUtility::GetJobParam(s32 dispIndex) {
 }
 
 const nGUIExt::JobParam* cGUIUtility::GetJobParamFromJobId(u32 jobId) {
+    // Approximate from the ELF
     const nGUIExt::JobParam* p0_1 = JobParams;
     unsigned int i0_2 = 0;
     const nGUIExt::JobParam* v1_0;
@@ -1103,6 +1123,7 @@ s32 cGUIUtility::GetValidJobNum() {
 }
 
 nHuman::JOB_ENUM cGUIUtility::GetValidJobId(s32 dispIndex) {
+    // Approximate from the ELF
     if (dispIndex > -1) {
         if (static_cast<unsigned int>(dispIndex) <= 9) {
             return JobParams[dispIndex].mJobId;
@@ -1112,6 +1133,7 @@ nHuman::JOB_ENUM cGUIUtility::GetValidJobId(s32 dispIndex) {
 }
 
 s32 cGUIUtility::GetValidJobIndex(nHuman::JOB_ENUM jobId) {
+    // Approximate from the ELF
     unsigned int i1 = 0;
     const nGUIExt::JobParam* p2 = JobParams;
     do {
@@ -1125,6 +1147,7 @@ s32 cGUIUtility::GetValidJobIndex(nHuman::JOB_ENUM jobId) {
 }
 
 MT_CTSTR cGUIUtility::GetJobInfoMsg(rGUIMessage* pGMDRes, u32 jobId) {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (const nGUIExt::JobParam* p0_1 = JobParams; i0_0 <= 9u; i0_0 = i0_0 + 1u, p0_1 += 1) {
         if (static_cast<unsigned int>(p0_1->mJobId) == jobId) {
@@ -1139,6 +1162,7 @@ MT_CTSTR cGUIUtility::GetJobInfoMsg(rGUIMessage* pGMDRes, u32 jobId) {
 }
 
 const CJobChangeInfo* cGUIUtility::GetJobChangeInfo(const JobChangeInfoVec& jobChangeList, s32 dispIndex) {
+    // Approximate from the ELF
     if (dispIndex > -1) {
         if (static_cast<unsigned int>(dispIndex) <= 9) {
             if (jobChangeList.size() == 0) {
@@ -1178,6 +1202,7 @@ __attribute__((weak)) u32 cGUIUtility::getMyPawnTotalJobLevel(u32 PawnId) {
 }
 
 bool cGUIUtility::IsDirectChat() {
+    // Approximate from the ELF
     if (sSavedata::getInstance() != nullptr) {
         cStorageData& t0 = static_cast<sSavedataExt*>(sSavedata::getInstance())->getStorageData();
         if (t0.mOptionSys.mActPltType != 0) {
@@ -1253,6 +1278,7 @@ bool cGUIUtility::IsValidOcdId(u32 ocdId) {
 }
 
 bool cGUIUtility::IsValidAccumulationOcdId(u32 ocdId) {
+    // Approximate from the ELF
     if ((ocdId - 4097u) <= 30u) {
         return ((0x5FF07F7ul >> static_cast<unsigned long>((ocdId - 4097u) & 63u)) & 1ul) != 0;
     } else {
@@ -1293,6 +1319,7 @@ __attribute__((weak)) bool cGUIUtility::GetJobItemEquipInfo(cGUIUtility::stJobIt
 }
 
 bool cGUIUtility::IsItemEnableSeal(const rItemList::rItemParam* itemParam) {
+    // Approximate from the ELF
     if (itemParam != nullptr) {
         if (itemParam->mCategory == 1) {
             return static_cast<unsigned int>(itemParam->getUseType() - 1) <= 1;
@@ -1325,8 +1352,17 @@ __attribute__((weak)) uGUISystemMsg* cGUIUtility::createPawnSelectDialog(MT_CTST
 }
 
 __attribute__((weak)) uGUIPopCmd01* cGUIUtility::createPopCmd01(MOVE_LINE moveLine, u32 pointerPriority, u64 unitGroup, bool isChatSubMenu, bool isSingleton) {
-    DDON_STUB("cGUIUtility::createPopCmd01")
-    return nullptr;
+    uGUIPopCmd01* pGUI = new (16u) uGUIPopCmd01(isChatSubMenu);
+    if (pGUI) {
+        if (isSingleton) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(pGUI);
+        } else {
+            sUnit::getInstance()->addBottom(moveLine, pGUI, unitGroup);
+        }
+        *reinterpret_cast<u32*>(reinterpret_cast<char*>(pGUI) + 0x69c) = pointerPriority;
+        static_cast<sGUIExt*>(sGUI::getInstance())->setPopReqSetting(pGUI);
+    }
+    return pGUI;
 }
 
 __attribute__((weak)) u64 cGUIUtility::getPastTime(u64 time) {
@@ -1345,6 +1381,7 @@ __attribute__((weak)) void cGUIUtility::setURL(MtString& Str, u32 Type, MT_CTSTR
 }
 
 void cGUIUtility::setItemAddURL(MtString& Str, u32 Type, u32 LineupID, u32 ItemID) {
+    // Approximate from the ELF
     if (LineupID != 0) {
         Str.format("lineupid=%d", LineupID);
     } else {
@@ -1366,6 +1403,7 @@ __attribute__((weak)) bool cGUIUtility::replaceNGWord(MtString& DestStr, MT_CTST
 }
 
 bool cGUIUtility::replaceNGWord(MtString& DestStr, const MtString& SrcStr) {
+    // Approximate from the ELF
     if (SrcStr.value != nullptr) {
         return cGUIUtility::replaceNGWord(DestStr, SrcStr.ptr(), SrcStr.value->length);
     } else {
@@ -1388,6 +1426,7 @@ u32 cGUIUtility::getCaplinkFriendAttrMsgIndex(u32 attr) {
 }
 
 __attribute__((weak)) bool cGUIUtility::copyParameterlValueSet(cGUIInstance* pDest, cGUIInstance* pOrg, s32 flag) {
+    // Approximate from the ELF
     if (pOrg != nullptr) {
         if (pDest != nullptr) {
             if (pDest->getDuplicateId() == pOrg->mId) {
@@ -1431,6 +1470,7 @@ __attribute__((weak)) bool cGUIUtility::copyParameterCheck(cGUIInstance* pDest, 
 }
 
 __attribute__((weak)) bool cGUIUtility::copyParameterLoop(cGUIInstance* pDest, cGUIInstance* pOrg, s32 flag) {
+    // Approximate from the ELF
     bool b0_0;
     if (pOrg != nullptr) {
         b0_0 = false;

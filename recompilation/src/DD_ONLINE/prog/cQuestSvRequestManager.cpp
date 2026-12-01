@@ -54,6 +54,7 @@ __attribute__((weak)) bool cQuestSvRequestManager::hasRequest(const MtObject* pF
 }
 
 bool cQuestSvRequestManager::canRequest(bool isDispAnnounce) {
+    // Approximate from the ELF
     sNetwork* t0 = sNetwork::getInstance();
     cNetGameServer* t1 = static_cast<sNetworkExt*>(t0)->getGameServer();
     sNetworkExt::NET_STAT t2 = t1->mStatus[43];
@@ -104,10 +105,12 @@ bool cQuestSvRequestManager::isEmpty() const {
 }
 
 bool cQuestSvRequestManager::canReqQuestProgres() const {
+    // Approximate from the ELF
     return (mpQuestProgressReq == nullptr) && (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[43] != sNetworkExt::NET_STAT_REQ);
 }
 
 __attribute__((weak)) cQuestSvRequestManager& cQuestSvRequestManager::pushRequest(cQuestSvRequest* pSvReq) {
+    // Approximate from the ELF
     if (pSvReq != nullptr) {
         const MtDTI& t0 = pSvReq->getDTI();
         MT_CTSTR v0_1 = cQuestSvReqQuestProgress::DTI.mName;
@@ -178,6 +181,7 @@ __attribute__((weak)) void cQuestSvRequestManager::deleteRequestQueue(nQuest::SC
 }
 
 void cQuestSvRequestManager::release() {
+    // Approximate from the ELF
     mpQuestProgressReq = nullptr;
     if (mQuestSvRequestQueue.mLength != 0) {
         u32 v0_0 = mQuestSvRequestQueue.mLength;
@@ -207,6 +211,7 @@ void cQuestSvRequestManager::release() {
 }
 
 void cQuestSvRequestManager::cancelQuestProgress() {
+    // Approximate from the ELF
     if (mpQuestProgressReq != nullptr) {
         if (!mpQuestProgressReq->waitsResult()) {
             mpQuestProgressReq->resetParam();
@@ -267,6 +272,7 @@ cQuestSvRequestManager::cQuestSvRequestManager() {
 }
 
 cQuestSvRequestManager::~cQuestSvRequestManager() {
+    // Approximate from the ELF
     mpQuestProgressReq = nullptr;
     if (mQuestSvRequestQueue.mLength != 0) {
         u32 v0_0 = mQuestSvRequestQueue.mLength;

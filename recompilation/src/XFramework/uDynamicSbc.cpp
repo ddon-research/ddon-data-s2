@@ -48,6 +48,7 @@ void uDynamicSbc::setup() {
 }
 
 void uDynamicSbc::move() {
+    // Approximate from the ELF
     if (mpOwner != nullptr) {
         u32 i = 0;
         uModel* v0_1 = mpOwner;
@@ -82,6 +83,7 @@ __attribute__((weak)) void uDynamicSbc::draw(cDraw* pdraw) {
 }
 
 void uDynamicSbc::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;

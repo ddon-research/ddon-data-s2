@@ -78,6 +78,7 @@ bool sKeyboardInterface::requestOpenPad(u32 option, cInputTextKeyboardHook* keyb
 }
 
 bool sKeyboardInterface::requestClose(bool isCancel) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mMode - 2) <= 1) {
         return false;
     } else {
@@ -96,6 +97,7 @@ bool sKeyboardInterface::requestClose(bool isCancel) {
 }
 
 void sKeyboardInterface::setKeyboardSetting(sKeyboardInterface::KEYBOARD_TYPE keyboardType, MT_CTSTR titleText, MT_CTSTR defaultText, s32 maxCharacterCount) {
+    // Approximate from the ELF
     mKeyboardType = keyboardType;
     nUnicode::ConvertUtf8toUcs16(&mTitleText[0], titleText, (static_cast<unsigned int>(maxCharacterCount) <= 1023) ? static_cast<unsigned int>(maxCharacterCount) : 1023u);
     nUnicode::ConvertUtf8toUcs16(&mDefaultText[0], defaultText, (static_cast<unsigned int>(maxCharacterCount) <= 1023) ? static_cast<unsigned int>(maxCharacterCount) : 1023u);

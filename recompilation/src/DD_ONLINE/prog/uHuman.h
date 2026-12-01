@@ -1713,6 +1713,14 @@ inline uHuman::cBlendMotionCtrl::cBlendMotionCtrl() {
 #include "cpItemThrow.h"
 #include "cpTransparencyCtrl.h"
 
+inline MtAllocator* uHuman::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uHuman::DTI);
+}
+
+inline void* uHuman::operator new(size_t sz, u32 align) {
+    return uHuman::getAllocator()->memAlloc(sz, align, uHuman::DTI.getID());
+}
+
 inline void uHuman::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uHuman::DTI)->memFree(p_addr);
 }

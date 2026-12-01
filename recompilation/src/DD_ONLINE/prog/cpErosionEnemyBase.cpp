@@ -58,6 +58,7 @@ __attribute__((weak)) void cpErosionEnemyBase::setup() {
 }
 
 void cpErosionEnemyBase::kill() {
+    // Approximate from the ELF
     if (mpErosionLinpunNode != nullptr) {
         mpEnemy->getObjCollisionPtr()->killNode(mpErosionLinpunNode);
     }
@@ -232,6 +233,7 @@ void cpErosionEnemyBase::reqOnSyncFlag(u64 syncFlag) {
 }
 
 bool cpErosionEnemyBase::isErosionCancelStatus(bool isCheckOcdCnacel) const {
+    // Approximate from the ELF
     if (!mpEnemy->isMoveFreeze()) {
         if (isCheckOcdCnacel) {
             if ((mpEnemy->getOcdCtrlPtr() != nullptr) && mpEnemy->getOcdCtrlPtr()->isOcdActive(16386u)) {

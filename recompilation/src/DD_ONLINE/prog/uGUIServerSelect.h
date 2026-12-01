@@ -437,6 +437,14 @@ inline void* uGUIServerSelectSMENUserver::operator new(size_t sz, void* p_addr) 
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIServerSelectBase::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::DTI);
+}
+
+inline void* uGUIServerSelectBase::operator new(size_t sz, u32 align) {
+    return uGUIServerSelectBase::getAllocator()->memAlloc(sz, align, uGUIServerSelectBase::DTI.getID());
+}
+
 inline void uGUIServerSelectBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::DTI)->memFree(p_addr);
 }

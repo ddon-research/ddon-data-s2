@@ -103,6 +103,7 @@ __attribute__((weak)) void uGUICaplinkMailNotice::moveEvent() {
 }
 
 void uGUICaplinkMailNotice::updateMove() {
+    // Approximate from the ELF
     mTop.mCheckItem[0].mCheck.uGUIBase::cReferenceUICheckbox::update();
     mTop.mCheckItem[1].mCheck.uGUIBase::cReferenceUICheckbox::update();
     mTop.mCheckItem[2].mCheck.uGUIBase::cReferenceUICheckbox::update();
@@ -183,7 +184,6 @@ inline uGUICaplinkMailNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 uGUICaplinkMailNotice::MyDTI uGUICaplinkMailNotice::DTI("uGUICaplinkMailNotice", &::uGUIBase::DTI, 4592ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICaplinkMailNotice::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkMailNotice::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICaplinkMailNotice;
 }
 

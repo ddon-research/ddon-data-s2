@@ -25,6 +25,7 @@ __attribute__((weak)) void nPhysics::ID_ARRAY::initialize(const u32 num, void* b
 }
 
 u32 nPhysics::ID_ARRAY::create() {
+    // Approximate from the ELF
     if (mCreatePosition == mRemovePosition) {
         if (mNumValidID == 0) {
             u32 t0 = mInvalidID[mCreatePosition];
@@ -55,6 +56,7 @@ u32 nPhysics::ID_ARRAY::create() {
 }
 
 void nPhysics::ID_ARRAY::remove(const u32 id) {
+    // Approximate from the ELF
     u32 j0;
     u32 j1;
     u32 j2;
@@ -88,6 +90,7 @@ void nPhysics::ID_ARRAY::remove(const u32 id) {
 }
 
 void nPhysics::ID_ARRAY::migrate(const u32 id) {
+    // Approximate from the ELF
     u32* j0;
     u32* j1;
     u32 t0 = mNumValidID;
@@ -112,6 +115,7 @@ void nPhysics::ID_ARRAY::migrate(const u32 id) {
 }
 
 void nPhysics::ID_ARRAY::restore(const u32 id) {
+    // Approximate from the ELF
     if (mNumMigratedID > 1u) {
         u32 t0 = mValidIDIndex[id];
         u32 t1 = mValidID[mMaxID - mNumMigratedID];
@@ -131,6 +135,7 @@ void nPhysics::ID_ARRAY::restore(const u32 id) {
 }
 
 void nPhysics::ID_ARRAY::clear() {
+    // Approximate from the ELF
     mNumValidID = 0;
     mNumMigratedID = 0;
     mCreatePosition = 0;

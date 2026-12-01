@@ -114,6 +114,7 @@ void uGUIGiveAndTake::updatePtr() {
 }
 
 void uGUIGiveAndTake::move() {
+    // Approximate from the ELF
     this->uGUIBase::move();
     if (mFlowId <= 6u) {
         if (((122ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
@@ -492,8 +493,7 @@ inline uGUIGiveAndTake::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUIGiveAndTake::MyDTI uGUIGiveAndTake::DTI("uGUIGiveAndTake", &::uGUIBase::DTI, 14496ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGiveAndTake::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGiveAndTake::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIGiveAndTake;
 }
 
 const MtDTI& uGUIGiveAndTake::cItemInfoList::getDTI() const {
@@ -529,6 +529,7 @@ const MtDTI& uGUIGiveAndTake::cItemList::getDTI() const {
 }
 
 uGUIGiveAndTake::cItemList::~cItemList() {
+    // Approximate from the ELF
 }
 
 inline uGUIGiveAndTake::cItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

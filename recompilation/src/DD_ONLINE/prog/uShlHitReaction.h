@@ -322,8 +322,14 @@ inline void* uShlHitReactionSpline::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uShlHitReactionSpline::uShlHitReactionSpline() {
+}
+
 inline void* uShlHitReactionStick::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uShlHitReactionStick::uShlHitReactionStick() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -351,12 +357,20 @@ inline const cShlParamHitReactionConditionStick* uShlHitReactionConditionStick::
     return static_cast<const cShlParamHitReactionConditionStick*>(this->::uShlBase::mpShlParam2);
 }
 
+inline void* uShlHitReactionSpline::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlHitReactionSpline::DTI)->memAlloc(sz, align, ::uShlHitReactionSpline::DTI.::MtDTI::getID());
+}
+
 inline void uShlHitReactionSpline::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uShlHitReactionSpline::DTI)->memFree(p_addr);
 }
 
 inline const cShlParamHitReactionSpline* uShlHitReactionSpline::getShlParam() const {
     return static_cast<const cShlParamHitReactionSpline*>(this->::uShlBase::mpShlParam2);
+}
+
+inline void* uShlHitReactionStick::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uShlHitReactionStick::DTI)->memAlloc(sz, align, ::uShlHitReactionStick::DTI.::MtDTI::getID());
 }
 
 inline void uShlHitReactionStick::operator delete(void* p_addr) {

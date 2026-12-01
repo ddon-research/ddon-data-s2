@@ -399,6 +399,7 @@ inline rNavigationMesh::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 rNavigationMesh::MyDTI rNavigationMesh::DTI("rNavigationMesh", &::rAIPathBase::DTI, 240ul, 0u, 0u);
 
 MtObject* rNavigationMesh::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rNavigationMesh;
 }
 
@@ -485,6 +486,7 @@ inline rNavigationMesh::nodeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 rNavigationMesh::nodeInfo::MyDTI rNavigationMesh::nodeInfo::DTI("rNavigationMesh::nodeInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* rNavigationMesh::nodeInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rNavigationMesh::nodeInfo;
 }
 

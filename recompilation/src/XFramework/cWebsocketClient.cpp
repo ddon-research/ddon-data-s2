@@ -179,6 +179,7 @@ __attribute__((noinline)) cWebsocketClient::~cWebsocketClient() {
 }
 
 bool cWebsocketClient::addListener(cWebsocketClient::cListener* pListener) {
+    // Approximate from the ELF
     u32 v0_0 = mpListenerArray.mLength;
     u32 v2_0;
     if (v0_0 == 0) {
@@ -221,6 +222,7 @@ bool cWebsocketClient::addListener(cWebsocketClient::cListener* pListener) {
 }
 
 void cWebsocketClient::removeListener(cWebsocketClient::cListener* pListener) {
+    // Approximate from the ELF
     if (mpListenerArray.mLength != 0) {
         u32 v0_0 = mpListenerArray.mLength;
         unsigned int i0_8 = 0;

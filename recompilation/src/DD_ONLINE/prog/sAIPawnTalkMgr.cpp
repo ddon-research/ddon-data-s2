@@ -81,6 +81,7 @@ __attribute__((weak)) void sAIPawnTalkMgr::initStage() {
 }
 
 void sAIPawnTalkMgr::reqPawnTalk(s32 talkPawnMemberIndex, u32 msgNo) {
+    // Approximate from the ELF
     if (msgNo == 0) {
         return;
     }
@@ -314,6 +315,7 @@ __attribute__((weak)) bool sAIPawnTalkMgr::cAIPawnTalkInfo::updatePawnTalkInfo(b
 }
 
 void sAIPawnTalkMgr::cAIPawnTalkInfo::loadPawnTalkMsgData() {
+    // Approximate from the ELF
     switch (mPawnPersonality - 1u) {
         case 0:
         {

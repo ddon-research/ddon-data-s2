@@ -46,9 +46,10 @@ constexpr CrcTable kCrc = reflected_crc32();
 }  // namespace
 
 #define DDON_CRC1(i) kCrc.value[i]
-#define DDON_CRC4(i) DDON_CRC1(i), DDON_CRC1(i + 1), DDON_CRC1(i + 2), DDON_CRC1(i + 3)
-#define DDON_CRC16(i) DDON_CRC4(i), DDON_CRC4(i + 4), DDON_CRC4(i + 8), DDON_CRC4(i + 12)
-#define DDON_CRC64(i) DDON_CRC16(i), DDON_CRC16(i + 16), DDON_CRC16(i + 32), DDON_CRC16(i + 48)
+#define DDON_CRC4(i) DDON_CRC1(i), DDON_CRC1((i) + 1), DDON_CRC1((i) + 2), DDON_CRC1((i) + 3)
+#define DDON_CRC16(i) DDON_CRC4(i), DDON_CRC4((i) + 4), DDON_CRC4((i) + 8), DDON_CRC4((i) + 12)
+#define DDON_CRC64(i) \
+    DDON_CRC16(i), DDON_CRC16((i) + 16), DDON_CRC16((i) + 32), DDON_CRC16((i) + 48)
 // Not defined in the bundle (a const object whose value its unit's bodies
 // would fold); 0xd7e39b reads it.
 const u32 MtCRC::mCRCtable[256] = {DDON_CRC64(0), DDON_CRC64(64), DDON_CRC64(128), DDON_CRC64(192)};
@@ -270,7 +271,7 @@ cResource* construct(const MtDTI& dti, MT_CTSTR path, u64 id) {
 // run: the request is the file's wall.
 void require_constructed(const MtDTI& dti, MT_CTSTR path, const char* via, u32 mode) {
     void* vptr = nullptr;
-    __builtin_memcpy(&vptr, &dti, sizeof vptr);
+    __builtin_memcpy(static_cast<void*>(&vptr), static_cast<const void*>(&dti), sizeof vptr);
     if (vptr == nullptr) {
         ddon_inner_requested(nullptr, path, via, mode, "class not constructed");
         ddon_trap(
@@ -469,9 +470,10 @@ int trial(void* context) {
 bool corpus_xfs(MtStream& in) {
     u32 head[8] = {};
     auto* bytes = reinterpret_cast<unsigned char*>(head);
+    constexpr u32 kHead = sizeof head;
     u32 got = 0;
-    while (got < sizeof head) {
-        u32 n = in.read(bytes + got, static_cast<u32>(sizeof head) - got);
+    while (got < kHead) {
+        u32 n = in.read(bytes + got, kHead - got);
         if (n == 0) {
             return false;
         }
@@ -794,8 +796,8 @@ void host_resources_init() {
     host_resources_vtable[2 + create_by_id] = reinterpret_cast<void*>(&host_create_by_id);
     host_resources_vtable[2 + add_ref] = reinterpret_cast<void*>(&host_add_ref);
     host_resources_vtable[2 + release] = reinterpret_cast<void*>(&host_release);
-    void* vptr = &host_resources_vtable[2];
-    __builtin_memcpy(host_resources, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_resources_vtable[2]);
+    __builtin_memcpy(host_resources, static_cast<const void*>(&vptr), sizeof vptr);
     ddon_resource_manager = reinterpret_cast<sResource*>(host_resources);
 }
 
@@ -881,6 +883,9 @@ void host_drive_type(MT_CTSTR path, MtFile::DRIVETYPE& type, u32& offset, MT_STR
     type = answer.type;
     offset = answer.length;
     if (mount != nullptr) {
+        // The engine's API gives no size for `mount`, and `answer.mount` is one of the prefix
+        // table's literals above.
+        // NOLINTNEXTLINE(clang-analyzer-security.insecureAPI.strcpy): so, unbounded
         __builtin_strcpy(mount, answer.mount);
     }
 }
@@ -1042,7 +1047,8 @@ public:
         // `long`, 8 bytes on every route with no system header (above): the PS4 and the
         // host are LP64, and the export's Windows build spells it `long long`
         // (windows-lp64.h), which a `long long` here would double (031 EXPORT-LP64-1).
-        long base = origin == ORG_BEGIN ? 0 : origin == ORG_CURRENT ? mPos : mBytes.size;
+        long base =
+            origin == ORG_BEGIN ? 0 : static_cast<long>(origin == ORG_CURRENT ? mPos : mBytes.size);
         long target = base + offset;
         if (target < 0 || target > static_cast<long>(mBytes.size)) {
             mRead = true;
@@ -1098,7 +1104,8 @@ bool writes_itself(cResource* resource) {
         slot_of(Save{member(SaveOf{})},
                 "rArchive's writer (host): save(MtStream&) is no virtual of cResource");
     void* const* vtable = nullptr;
-    __builtin_memcpy(&vtable, resource, sizeof vtable);
+    __builtin_memcpy(static_cast<void*>(&vtable), static_cast<const void*>(resource),
+                     sizeof vtable);
     return vtable[slot] != reinterpret_cast<void*>(&ddon_base_save);
 }
 
@@ -1188,7 +1195,7 @@ void note_archive_key(u64 id) { archive_keys.put(archive_keys.size, &id, sizeof 
 // The writer itself, named in the root's driver (`DerivedRoute::Host`).
 bool ddon_archive_save(const rArchive& root, MtStream& out) {
     const u32 count = root.*member(ArcCountOf{});
-    cResource* const* resources = root.*member(ArcResourcesOf{});
+    cResource* const* archived = root.*member(ArcResourcesOf{});
     const bool encrypted = root.*member(ArcEncryptedOf{}) != 0;
     rArchive::ARCHIVE_HDR header{};
     header.version = 7;  // rArchive::DATA_VERSION, the only one load takes
@@ -1214,7 +1221,7 @@ bool ddon_archive_save(const rArchive& root, MtStream& out) {
         for (u32 i = 0; i < count; ++i) {
             u64 key = 0;
             __builtin_memcpy(&key, archive_keys.data + i * 8ul, sizeof key);
-            if (resources[i] != nullptr && resources[i]->*member(IdOf{}) != key) {
+            if (archived[i] != nullptr && archived[i]->*member(IdOf{}) != key) {
                 return false;
             }
             image.put(sizeof header + i * 8ul, &key, sizeof key);
@@ -1247,7 +1254,7 @@ bool ddon_archive_save(const rArchive& root, MtStream& out) {
         if (entry.archive != &root) {
             continue;
         }
-        cResource* resource = resources[i];
+        cResource* resource = archived[i];
         if (resource != entry.answer) {
             ok = false;
             break;
@@ -1312,6 +1319,9 @@ bool ddon_archive_save(const rArchive& root, MtStream& out) {
             unsigned long packed = bound;
             ok = ok && compress2(data.data, &packed, raw.data, raw.size, -1) == 0;
             data.resize((packed + 7) & ~7ul);
+            // `bound`, and so `packed` (compress2 writes at least zlib's header), is not 0, so
+            // `data` holds bytes.
+            // NOLINTNEXTLINE(clang-analyzer-core.NullPointerArithm): so, never null
             __builtin_memset(data.data + packed, 0, data.size - packed);
             info.datasize = static_cast<u32>(data.size);
             info.orgsize = static_cast<u32>(raw.size);
@@ -1351,7 +1361,7 @@ namespace {
 // them, its save writes them back unchanged, and the report counts its loads
 // as "kept by a host class", apart from the game's. Exit: a PS4 build whose
 // ELF has the class.
-class HostKeptBytes final : public cResource {
+class HostKeptBytes : public cResource {
 public:
     class Dti final : public MtDTI {
     public:
@@ -1382,7 +1392,8 @@ public:
     }
     // rSoundSource's first two virtuals, at its slots 16 and 17: a sound
     // bank's loadEnd (0xe45d10) asks each source it requested to prepare, and
-    // these bytes are in memory from load on.
+    // these bytes are in memory from load on. New virtuals for their slots,
+    // so the class is not `final` (-Wunnecessary-virtual-specifier).
     virtual void initIdentifier(u32*) const {
         ddon_trap("rSoundSourceMSADPCM (host): initIdentifier, which no load calls");
     }
@@ -1478,13 +1489,13 @@ void host_render_init() {
     for (unsigned long i = 0; i < kRenderSlots; ++i) {
         host_render_vtable[2 + i] = reinterpret_cast<void*>(&host_render_other);
     }
-    void* vptr = &host_render_vtable[2];
-    __builtin_memcpy(host_render, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_render_vtable[2]);
+    __builtin_memcpy(host_render, static_cast<const void*>(&vptr), sizeof vptr);
     sRender* render = reinterpret_cast<sRender*>(host_render);
     const s32 screen[2] = {kScreenWidth, kScreenHeight};
     static_assert(sizeof(render->*member(ScreenSizeOf{})) == sizeof screen,
                   "MtSize is DWARF's two s32, w then h");
-    __builtin_memcpy(&(render->*member(ScreenSizeOf{})), screen, sizeof screen);
+    __builtin_memcpy(static_cast<void*>(&(render->*member(ScreenSizeOf{}))), screen, sizeof screen);
     ddon_render_instance = render;
 }
 
@@ -1525,8 +1536,8 @@ void host_archive_manager_init() {
     for (unsigned long i = 0; i < kArchiveManagerSlots; ++i) {
         host_archive_manager_vtable[2 + i] = reinterpret_cast<void*>(&host_archive_manager_other);
     }
-    void* vptr = &host_archive_manager_vtable[2];
-    __builtin_memcpy(host_archive_manager, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_archive_manager_vtable[2]);
+    __builtin_memcpy(host_archive_manager, static_cast<const void*>(&vptr), sizeof vptr);
     ddon_archive_manager_instance = reinterpret_cast<sArchiveManager*>(host_archive_manager);
 }
 
@@ -1584,10 +1595,10 @@ void host_ai_init() {
         host_user_process_vtable[2 + i] = reinterpret_cast<void*>(&host_user_process_other);
     }
     host_user_process_vtable[2 + dti] = reinterpret_cast<void*>(&host_user_process_dti);
-    void* vptr = &host_ai_vtable[2];
-    __builtin_memcpy(host_ai, &vptr, sizeof vptr);
-    vptr = &host_user_process_vtable[2];
-    __builtin_memcpy(host_user_process, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_ai_vtable[2]);
+    __builtin_memcpy(host_ai, static_cast<const void*>(&vptr), sizeof vptr);
+    vptr = static_cast<void*>(&host_user_process_vtable[2]);
+    __builtin_memcpy(host_user_process, static_cast<const void*>(&vptr), sizeof vptr);
     sAI* ai = reinterpret_cast<sAI*>(host_ai);
     cAISvUserProcess* service = reinterpret_cast<cAISvUserProcess*>(host_user_process);
     ai->*member(AiServiceTopOf{}) = service;
@@ -1625,8 +1636,8 @@ void host_scenario_init() {
     for (unsigned long i = 0; i < kHostSlots; ++i) {
         host_scenario_vtable[2 + i] = reinterpret_cast<void*>(&host_scenario_other);
     }
-    void* vptr = &host_scenario_vtable[2];
-    __builtin_memcpy(host_scenario, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_scenario_vtable[2]);
+    __builtin_memcpy(host_scenario, static_cast<const void*>(&vptr), sizeof vptr);
     ddon_scenario_instance = reinterpret_cast<sScenario*>(host_scenario);
 }
 
@@ -1852,8 +1863,8 @@ void host_null_material_init(sShader2* shader) {
     unsigned long release = slot_of(Release{&nDraw::Resource::release},
                                     "sShader2 (host): no slot for nDraw::Resource::release");
     host_material_vtable[2 + release] = reinterpret_cast<void*>(&host_material_release);
-    void* vptr = &host_material_vtable[2];
-    __builtin_memcpy(host_null_material, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_material_vtable[2]);
+    __builtin_memcpy(host_null_material, static_cast<const void*>(&vptr), sizeof vptr);
     nDraw::Material* material = reinterpret_cast<nDraw::Material*>(host_null_material);
     material->*member(DrawReferencesOf{}) = 1;
     shader->*member(ShaderNullMaterialOf{}) = material;
@@ -1870,8 +1881,8 @@ void host_shader_init() {
     for (unsigned long i = 0; i < kShaderSlots; ++i) {
         host_shader_vtable[2 + i] = reinterpret_cast<void*>(&host_shader_other);
     }
-    void* vptr = &host_shader_vtable[2];
-    __builtin_memcpy(host_shader, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_shader_vtable[2]);
+    __builtin_memcpy(host_shader, static_cast<const void*>(&vptr), sizeof vptr);
     sShader2* shader = reinterpret_cast<sShader2*>(host_shader);
     shader->*member(ShaderVersionOf{}) = kShaderVersion;
     shader->*member(ShaderSrgbOf{}) = kShaderSrgb;
@@ -1967,8 +1978,8 @@ void host_scene_init() {
     host_scene_vtable[2 + detail] = reinterpret_cast<void*>(&host_scene_detail);
     host_scene_vtable[2 + detail_main] = reinterpret_cast<void*>(&host_scene_detail_main);
     host_scene_vtable[2 + mip_limite] = reinterpret_cast<void*>(&host_scene_mip_limite);
-    void* vptr = &host_scene_vtable[2];
-    __builtin_memcpy(host_scene, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_scene_vtable[2]);
+    __builtin_memcpy(host_scene, static_cast<const void*>(&vptr), sizeof vptr);
     sSceneExt* scene = reinterpret_cast<sSceneExt*>(host_scene);
     scene->*member(TextureDetailOf{}) = kTextureDetail;
     scene->*member(TextureMipLimiteOf{}) = kTextureMipLimite;
@@ -2015,8 +2026,8 @@ void host_sound_init() {
     for (unsigned long i = 0; i < kHostSlots; ++i) {
         host_sound_vtable[2 + i] = reinterpret_cast<void*>(&host_sound_other);
     }
-    void* vptr = &host_sound_vtable[2];
-    __builtin_memcpy(host_sound, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_sound_vtable[2]);
+    __builtin_memcpy(host_sound, static_cast<const void*>(&vptr), sizeof vptr);
     sSoundExt* sound = reinterpret_cast<sSoundExt*>(host_sound);
     sound->*member(StreamSourcePackageOf{}) = kStreamSourcePackage;
     ddon_sound_instance = sound;
@@ -2143,8 +2154,8 @@ void host_gui_init() {
     }
     constexpr unsigned long mem_alloc_slot = 19;
     host_gui_vtable[2 + mem_alloc_slot] = reinterpret_cast<void*>(&ddon_gui_mem_alloc);
-    void* vptr = &host_gui_vtable[2];
-    __builtin_memcpy(host_gui, &vptr, sizeof vptr);
+    void* vptr = static_cast<void*>(&host_gui_vtable[2]);
+    __builtin_memcpy(host_gui, static_cast<const void*>(&vptr), sizeof vptr);
     constexpr u32 font_filter = 0x134935e4u;  // cGUIFontFilter
     host_gui_class(0, 0x367e3297u, "cGUIObjFreePolygonDDO", cGUIObj2D::DTI.getID(), 0x100u,
                    HostGuiDti::kNever);
@@ -2201,10 +2212,18 @@ const char* ddon_class_name(unsigned id) {
 }
 #endif
 
+// The host extensions: classes the PS4 build lacks that the PC files name.
+#include "extensions.h"
+
 void ddon_fixtures_init() {
     // Built before any file runs: its base constructor may be a stub, which
-    // must not count against a file.
-    static HostAllocator host;
+    // must not count against a file. Never destroyed, as the host's stub
+    // list is: the allocator table points at it to the end, and a static
+    // object built before it (the bundle's, a program's over the library) is
+    // destroyed after it at exit and may free through the table (031
+    // plan-HOST-ALLOCATOR-1). `::new`: the engine's classes declare their
+    // own `operator new`, which allocates through this table.
+    static HostAllocator& host = *::new HostAllocator;
     for (auto& allocator : ddon_allocator_types) {
         allocator = &host;
     }
@@ -2238,4 +2257,5 @@ void ddon_fixtures_init() {
     host_gui_init();
 #endif
     host_resources_init();
+    host_extensions_register();
 }

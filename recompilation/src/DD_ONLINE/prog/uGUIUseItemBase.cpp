@@ -45,6 +45,7 @@ const MtDTI& uGUIUseItemBase::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIUseItemBase::~uGUIUseItemBase() {
+    // Approximate from the ELF
     if (mIsEndShareUnitUse) {
         if (mpShareUnit != nullptr) {
             mpShareUnit->setFlowId(10u);
@@ -100,6 +101,7 @@ __attribute__((weak)) void uGUIUseItemBase::move() {
 }
 
 void uGUIUseItemBase::updatePtr() {
+    // Approximate from the ELF
     if (mpDetail != nullptr) {
         if (!mpDetail->isEnable()) {
             mpDetail = nullptr;
@@ -182,6 +184,7 @@ __attribute__((weak)) u32 uGUIUseItemBase::callbackGetItem(MtObject* pCaller, Mt
 }
 
 u32 uGUIUseItemBase::callbackGetItems(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if (pData != nullptr) {
         if (pData->isKindOf(nGUIItem::cItemList::DTI)) {
             if (static_cast<nGUIItem::cItemList*>(pData)->sendItems(mFromBagGroup, mToBagGroup) != nGUIItem::RET_TYPE_ERROR) {
@@ -204,6 +207,7 @@ __attribute__((weak)) u32 uGUIUseItemBase::callbackExchangeItem(MtObject* pCalle
 }
 
 u32 uGUIUseItemBase::callbackMoveItem(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if (pData != nullptr) {
         if (!pData->isKindOf(nGUIItem::cItem::DTI)) {
             return 1;
@@ -216,6 +220,7 @@ u32 uGUIUseItemBase::callbackMoveItem(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIUseItemBase::callbackEquipItem(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if (pData != nullptr) {
         if (!pData->isKindOf(uGUIUseItemBase::cEquipInfo::DTI)) {
             return 1;
@@ -235,6 +240,7 @@ u32 uGUIUseItemBase::callbackEquipItem(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIUseItemBase::callbackSellItem(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if (pData != nullptr) {
         if (pData->isKindOf(nGUIItem::cItem::DTI)) {
             if (mpUnitPopBuy != nullptr) {
@@ -260,6 +266,7 @@ __attribute__((weak)) u32 uGUIUseItemBase::callbackGetItemFromOm(MtObject* pCall
 }
 
 u32 uGUIUseItemBase::callbackSortMenu(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if (mpUnitPopCmd2 != nullptr) {
         mpUnitPopCmd2->kill();
         mpUnitPopCmd2 = nullptr;
@@ -298,6 +305,7 @@ void uGUIUseItemBase::updateExit() {
 }
 
 void uGUIUseItemBase::updateWaitPopup() {
+    // Approximate from the ELF
     if (mpUnitPopBuy != nullptr) {
         if (mIsShopExecute) {
             if (!mpUnitPopBuy->isActive()) {
@@ -411,6 +419,7 @@ u32 uGUIUseItemBase::evCtrlChangeBox(cControl::Message* msg) {
 }
 
 bool uGUIUseItemBase::isEndPopup() {
+    // Approximate from the ELF
     if (mpUnitPopBuy != nullptr) {
         if (mIsShopExecute) {
             if (mpUnitPopBuy->isActive()) {
@@ -528,8 +537,11 @@ void uGUIUseItemBase::releaseGlobalItem(bool isItemInit) {
 }
 
 __attribute__((weak)) bool uGUIUseItemBase::isCatchMode() {
-    DDON_STUB("uGUIUseItemBase::isCatchMode")
-    return {};
+    constexpr u32 t1 = 0x368;
+    
+    // workaround
+    return static_cast<sGUIExt*>(sGUI::getInstance())->getSendItemUnit() != nullptr &&
+           reinterpret_cast<sGUIExt::stSendItemParam*>(reinterpret_cast<u8*>(sGUI::getInstance()) + t1)->mItem.isEnableData();
 }
 
 __attribute__((weak)) u32 uGUIUseItemBase::_callbackGetItem(MtObject* pCaller, MtObject* pData) {
@@ -543,6 +555,7 @@ __attribute__((weak)) u32 uGUIUseItemBase::_callbackDiscardItem(MtObject* pCalle
 }
 
 u32 uGUIUseItemBase::_callbackDiscardItems(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if (pData != nullptr) {
         if (pData->isKindOf(nGUIItem::cItemList::DTI)) {
             if (static_cast<nGUIItem::cItemList*>(pData)->discard(mFromBagGroup, mToBagGroup) != nGUIItem::RET_TYPE_ERROR) {
@@ -560,6 +573,7 @@ u32 uGUIUseItemBase::_callbackDiscardItems(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIUseItemBase::_callbackSellItems(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if (pData != nullptr) {
         if (pData->isKindOf(nGUIItem::cItemList::DTI)) {
             if (static_cast<nGUIItem::cItemList*>(pData)->sell(mFromBagGroup, mToBagGroup) != nGUIItem::RET_TYPE_ERROR) {

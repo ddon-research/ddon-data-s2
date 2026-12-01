@@ -53,11 +53,13 @@ template cQuestHistoryData* rTbl2<cQuestHistoryData>::getData(unsigned int);
 
 template bool rTbl2<cQuestHistoryData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cQuestHistoryData>::loadCore(MtDataReader&);
 
 template const cQuestHistoryData* rTbl2<cQuestHistoryData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cQuestHistoryData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cQuestHistoryData>::~rTbl2();
 

@@ -763,6 +763,14 @@ inline rSoundRequest* uShlBase::getSeResource() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uShlBase::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uShlBase::DTI);
+}
+
+inline void* uShlBase::operator new(size_t sz, u32 align) {
+    return uShlBase::getAllocator()->memAlloc(sz, align, uShlBase::DTI.getID());
+}
+
 inline void* cShlParamBase::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamBase::DTI)->memAlloc(sz, align, ::cShlParamBase::DTI.::MtDTI::getID());
 }

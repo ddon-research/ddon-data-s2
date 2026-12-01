@@ -79,11 +79,13 @@ template cShotReqInfo2* rTbl2<cShotReqInfo2>::getData(unsigned int);
 
 template bool rTbl2<cShotReqInfo2>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cShotReqInfo2>::loadCore(MtDataReader&);
 
 template const cShotReqInfo2* rTbl2<cShotReqInfo2>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cShotReqInfo2>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cShotReqInfo2>::~rTbl2();
 

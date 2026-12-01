@@ -117,6 +117,7 @@ __attribute__((weak)) u32 rDDOModelMontage::applyColorBJ_NPC(cBakeModel* pBakeMo
 }
 
 bool rDDOModelMontage::isBodyShakeBust(u32 no) {
+    // Approximate from the ELF
     if (getModelType() <= 9u) {
         if (((658ul >> static_cast<unsigned long>(getModelType() & 31u)) & 1ul) != 0) {
             return static_cast<bool>(mpHeader->body[no].shakeBust);
@@ -196,6 +197,7 @@ __attribute__((weak)) u32 rDDOModelMontage::getHideInfo(u32 no) {
 }
 
 bool rDDOModelMontage::isPlayExpression(u32 no) {
+    // Approximate from the ELF
     if (getModelType() <= 9u) {
         if (((641ul >> static_cast<unsigned long>(getModelType() & 31u)) & 1ul) != 0) {
             return static_cast<bool>(mpHeader->expression[no].playExpression);

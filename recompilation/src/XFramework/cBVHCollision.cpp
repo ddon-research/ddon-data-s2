@@ -227,6 +227,7 @@ inline cBVHCollision::cWorkBuildOnlineFast::cWorkBuildOnlineFast() {
 }
 
 cBVHCollision::cWorkBuildOnlineFast::~cWorkBuildOnlineFast() {
+    // Approximate from the ELF
     if (mFlgMyLocalAABB) {
         MtAABB* t0 = mpLocalAABB;
         if (t0 != nullptr) {
@@ -254,6 +255,7 @@ inline cBVHCollision::cWorkBuildOnlineFast::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 cBVHCollision::cWorkBuildOnlineFast::MyDTI cBVHCollision::cWorkBuildOnlineFast::DTI("cBVHCollision::cWorkBuildOnlineFast", &::MtObject::DTI, 304ul, 0u, 0u);
 
 MtObject* cBVHCollision::cWorkBuildOnlineFast::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cBVHCollision::cWorkBuildOnlineFast;
 }
 

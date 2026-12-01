@@ -4,129 +4,585 @@
 #include <cstddef>
 
 // Dependencies
+#include "../PacketData/Achievement.h"
+#include "../PacketData/AreaMaster.h"
 #include "../PacketData/Character.h"
 #include "../PacketData/CharacterCommon.h"
 #include "../PacketData/CharacterEdit.h"
+#include "../PacketData/CharacterParam.h"
+#include "../PacketData/Cheat.h"
+#include "../PacketData/Clan.h"
 #include "../PacketData/Common.h"
+#include "../PacketData/Community.h"
 #include "../PacketData/Context.h"
 #include "../PacketData/Craft.h"
+#include "../PacketData/DispelItem.h"
+#include "../PacketData/Enemy.h"
 #include "../PacketData/EntryBoard.h"
 #include "../PacketData/Item.h"
+#include "../PacketData/ItemSort.h"
 #include "../../../../MT/MtCollection.h"
+#include "../../../../MT/MtStream.h"
 #include "../../../../MT/MtString.h"
 #include "../PacketData/Pawn.h"
 #include "../PacketData/Quest.h"
 #include "../PacketData/QuickParty.h"
+#include "../PacketData/RaidBoss.h"
 #include "../PacketData/Search.h"
+#include "../PacketData/Server.h"
 #include "../PacketData/Stage.h"
 #include "../PacketData/SupportPoint.h"
 
 // Forward declarations
+class CDataAchieveRewardCommon;
 class CDataArisenProfile;
+class CDataC2SChangeCharacterEquipInfo;
 class CDataChangeEquipJobItem;
 class CDataCharacterMsgSet;
+class CDataCharacterSearchParam;
+class CDataCheatInfo;
+class CDataClanScoutEntryParam;
+class CDataClanSearchParam;
+class CDataClanUserParam;
 class CDataCommonU32;
+class CDataCommonU64;
 class CDataCommonU8;
 class CDataCommunicationShortCut;
+class CDataCommunityCharacterBaseInfo;
+class CDataContextSetBase;
 class CDataContextSetInfo;
 class CDataCraftColorant;
 class CDataCraftElement;
 class CDataCraftMaterial;
 class CDataCraftSupportPawnID;
+class CDataDebugEnemySetPresetReq;
 class CDataEditInfo;
 class CDataEntryBoardItemSearchParameter;
 class CDataEntryItemParam;
+class CDataFurnitureLayoutData;
 class CDataGameItemStorage;
 class CDataGatheringItemGetRequest;
+class CDataGetDispelItem;
 class CDataGetRewardBoxItem;
+class CDataItemSort;
 class CDataItemStorageIndicateNum;
 class CDataItemUIDList;
+class CDataJobExpMode;
+class CDataMasterInfo;
+class CDataMatchingProfile;
 class CDataMoveItemUIDFromTo;
+class CDataOmData;
+class CDataOrderConditionInfo;
+class CDataPartnerPawnReward;
 class CDataPartySearchParameter;
+class CDataPawnFeedback;
 class CDataPawnHp;
+class CDataPawnInfo;
 class CDataPawnReaction;
+class CDataPawnSearchParameter;
 class CDataQuickPartyMatching;
+class CDataRaidBossUploadInfo;
+class CDataSelectItemInfo;
 class CDataShortCut;
 class CDataStageLayoutID;
+class CDataStorageItemUIDList;
 class CDataUseSupportPoint;
+class CDataWorldInfo;
 class CPacket;
+class MtMemoryStream;
 class MtString;
 
 // Declarations
+namespace nUserSession { class CPacket_C2S_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_ACHIEVEMENT_GET_PROGRESS_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_ACHIEVEMENT_GET_REWARD_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_ACHIEVEMENT_REWARD_RECEIVE_REQ; }
 namespace nUserSession { class CPacket_C2S_ACTIVATE_JOB_ORDER_REQ; }
+namespace nUserSession { class CPacket_C2S_ADD_BLACK_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_APPLY_FRIEND_REQ; }
+namespace nUserSession { class CPacket_C2S_APPROVE_FRIEND_REQ; }
+namespace nUserSession { class CPacket_C2S_AREA_CHANGE_REQ; }
+namespace nUserSession { class CPacket_C2S_AREA_RANK_UP_REQ; }
 namespace nUserSession { class CPacket_C2S_AREA_WARP_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_CANCEL_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_EXHIBIT_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_GET_CHARACTER_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_GET_ITEM_HISTORY_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_GET_ITEM_INFO_REQ; }
 namespace nUserSession { class CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ; }
 namespace nUserSession { class CPacket_C2S_BAZAAR_PROCEEDS_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_RECEIVE_PROCEEDS_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_RE_EXHIBIT_REQ; }
 namespace nUserSession { class CPacket_C2S_BOX_GACHA_BUY_REQ; }
+namespace nUserSession { class CPacket_C2S_BOX_GACHA_DRAW_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_BOX_GACHA_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_BOX_GACHA_RESET_REQ; }
+namespace nUserSession { class CPacket_C2S_BUY_AREA_QUEST_HINT_REQ; }
 namespace nUserSession { class CPacket_C2S_BUY_SHOP_GOODS_REQ; }
+namespace nUserSession { class CPacket_C2S_CANCEL_CRAFT_REQ; }
+namespace nUserSession { class CPacket_C2S_CANCEL_FRIEND_APPLICATION_REQ; }
+namespace nUserSession { class CPacket_C2S_CANCEL_PRIORITY_QUEST_REQ; }
+namespace nUserSession { class CPacket_C2S_CHANGE_CAP_TO_GP_REQ; }
+namespace nUserSession { class CPacket_C2S_CHANGE_CHARACTER_EQUIP_JOB_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_CHANGE_CHARACTER_EQUIP_REQ; }
+namespace nUserSession { class CPacket_C2S_CHANGE_CHARACTER_STORAGE_EQUIP_REQ; }
+namespace nUserSession { class CPacket_C2S_CHANGE_JOB_REQ; }
 namespace nUserSession { class CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_CHANGE_PAWN_EQUIP_REQ; }
+namespace nUserSession { class CPacket_C2S_CHANGE_PAWN_JOB_REQ; }
+namespace nUserSession { class CPacket_C2S_CHANGE_PAWN_STORAGE_EQUIP_REQ; }
+namespace nUserSession { class CPacket_C2S_CHARACTER_DEAD_NOTICE; }
+namespace nUserSession { class CPacket_C2S_CHARACTER_DOWN_CANCEL_NOTICE; }
+namespace nUserSession { class CPacket_C2S_CHARACTER_DOWN_NOTICE; }
+namespace nUserSession { class CPacket_C2S_CHARACTER_GOLDEN_REVIVE_REQ; }
+namespace nUserSession { class CPacket_C2S_CHARACTER_PENALTY_REVIVE_REQ; }
+namespace nUserSession { class CPacket_C2S_CHARACTER_POINT_REVIVE_REQ; }
+namespace nUserSession { class CPacket_C2S_CHARACTER_SEARCH_REQ; }
+namespace nUserSession { class CPacket_C2S_CHARACTER_START_BAD_STATUS_NOTICE; }
+namespace nUserSession { class CPacket_C2S_CHARGE_REVIVE_POINT_REQ; }
+namespace nUserSession { class CPacket_C2S_CHECK_QUEST_DISTRIBUTION_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_APPROVE_JOIN_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_BASE_GET_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_BASE_RELEASE_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_CANCEL_JOIN_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_CONCIERGE_GET_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_CONCIERGE_UPDATE_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_CREATE_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_EXPEL_MEMBER_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_GET_HISTORY_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_GET_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_GET_JOIN_REQUESTED_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_GET_MEMBER_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_GET_MEMBER_NUM_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_GET_MY_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_GET_MY_JOIN_REQUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_GET_MY_MEMBER_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_INVITE_ACCEPT_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_INVITE_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_LEAVE_MEMBER_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_NEGOTIATE_MASTER_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_PARTNER_PAWN_DATA_GET_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_PARTNER_PAWN_LIST_GET_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_REGISTER_JOIN_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SCOUT_ENTRY_APPROVE_INVITED_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_INVITE_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SCOUT_ENTRY_GET_MY_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SCOUT_ENTRY_INVITE_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SCOUT_ENTRY_REGISTER_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SCOUT_ENTRY_SEARCH_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SEARCH_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SETTING_UPDATE_REQ; }
 namespace nUserSession { class CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SHOP_BUY_FUNCTION_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SHOP_GET_BUFF_ITEM_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_CLAN_UPDATE_REQ; }
+namespace nUserSession { class CPacket_C2S_CLIENT_CHALLENGE_REQ; }
+namespace nUserSession { class CPacket_C2S_COG_GET_ID_REQ; }
+namespace nUserSession { class CPacket_C2S_COG_GET_SESSION_KEY_REQ; }
+namespace nUserSession { class CPacket_C2S_COG_LOGIN_SKIP_DISABLE_REQ; }
+namespace nUserSession { class CPacket_C2S_COG_LOGIN_SKIP_FLAG_REQ; }
+namespace nUserSession { class CPacket_C2S_COMMUNITY_CHARACTER_STATUS_GET_REQ; }
+namespace nUserSession { class CPacket_C2S_CONSUME_STORAGE_ITEM_REQ; }
 namespace nUserSession { class CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ; }
 namespace nUserSession { class CPacket_C2S_CRAFT_SKILL_UP_REQ; }
 namespace nUserSession { class CPacket_C2S_CRAFT_TIME_SAVE_REQ; }
+namespace nUserSession { class CPacket_C2S_CREATE_MYPAWN_REQ; }
+namespace nUserSession { class CPacket_C2S_CYCLE_CONTENTS_PLAY_END_REQ; }
+namespace nUserSession { class CPacket_C2S_CYCLE_CONTENTS_PLAY_START_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_ADD_JOB_ORDER_PROGRESS_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_ENEMY_SET_PRESET_FIX_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_GET_QUEST_FLAG_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_GET_QUEST_LAYOUT_FLAG_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_MAIN_QUEST_JUMP_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_PROB_DROP_CANCEL_SET; }
 namespace nUserSession { class CPacket_C2S_DEBUG_QUEST_FORCE_PROGRESS_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_QUEST_LAYOUT_FLAG_SET; }
+namespace nUserSession { class CPacket_C2S_DEBUG_QUEST_RESET_ALL_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_QUEST_RESET_REQ; }
+namespace nUserSession { class CPacket_C2S_DEBUG_SET_QUEST_FLAG_REQ; }
+namespace nUserSession { class CPacket_C2S_DECIDE_CHARACTER_ID_REQ; }
+namespace nUserSession { class CPacket_C2S_DECIDE_DELIVERY_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_DELETE_FAVORITE_PAWN_REQ; }
+namespace nUserSession { class CPacket_C2S_DELETE_MYPAWN_REQ; }
 namespace nUserSession { class CPacket_C2S_DELIVER_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_DLC_GET_BOUGHT_REQ; }
+namespace nUserSession { class CPacket_C2S_DLC_GET_HISTORY_REQ; }
+namespace nUserSession { class CPacket_C2S_DLC_USE_REQ; }
+namespace nUserSession { class CPacket_C2S_END_DISTRIBUTION_QUEST_CANCEL_REQ; }
+namespace nUserSession { class CPacket_C2S_END_RETURN_PREPARE_NOTICE; }
 namespace nUserSession { class CPacket_C2S_ENEMY_BREAK_REGION_NTC; }
 namespace nUserSession { class CPacket_C2S_ENEMY_GROUP_ENTRY_NOTICE; }
 namespace nUserSession { class CPacket_C2S_ENEMY_GROUP_LEAVE_NOTICE; }
 namespace nUserSession { class CPacket_C2S_ENEMY_KILL_REQ; }
 namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_CREATE_REQ; }
 namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_ENTRY_REQ; }
+namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ; }
+namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_FORCE_START_REQ; }
+namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_INFO_CHANGE_REQ; }
+namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_INFO_LOCK_REQ; }
+namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_INFO_MYSELF_REQ; }
+namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_INFO_REQ; }
 namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ; }
+namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ; }
 namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ; }
 namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ; }
+namespace nUserSession { class CPacket_C2S_EVENT_CODE_INPUT_REQ; }
+namespace nUserSession { class CPacket_C2S_EVENT_END_NTC; }
+namespace nUserSession { class CPacket_C2S_EVENT_START_NTC; }
+namespace nUserSession { class CPacket_C2S_EXCHANGE_DISPEL_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_EXCHANGE_OM_INSTANT_KEY_VALUE_REQ; }
+namespace nUserSession { class CPacket_C2S_FAVORITE_WARP_REQ; }
+namespace nUserSession { class CPacket_C2S_FURNITURE_LAYOUT_REQ; }
+namespace nUserSession { class CPacket_C2S_FURNITURE_LIST_GET_REQ; }
+namespace nUserSession { class CPacket_C2S_GACHA_BUY_REQ; }
+namespace nUserSession { class CPacket_C2S_GACHA_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GAME_TIME_GET_BASEINFO_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_ABILITY_COST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_ACQUIRABLE_ABILITY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_ACQUIRABLE_NORMAL_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_ACQUIRABLE_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_ALL_JOB_ORB_ELEMENT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_ALL_ORB_ELEMENT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_BASE_INFO_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_BONUS_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_INFO_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_MASTER_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_POINT_DEBUG_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_QUEST_HINT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_RELEASE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_SUPPLY_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_SUPPLY_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_WARP_POINT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AVAILABLE_BACKGROUND_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_BLACK_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CAP_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CAP_TO_GP_CHANGE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CHARACTER_EQUIP_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CHARACTER_PROFILE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CHEAT_INFO_RES; }
+namespace nUserSession { class CPacket_C2S_GET_COMMUNICATION_SHORTCUT_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CRAFT_IR_COLLECTION_VALUE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CRAFT_LOCKED_ELEMENT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CRAFT_PRODUCT_INFO_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_CRAFT_PRODUCT_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_CRAFT_RECIPE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CRAFT_SETTING_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CURRENT_SET_ABILITY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CURRENT_SET_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CYCLE_CONTENTS_NEWS_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CYCLE_CONTENTS_NOW_POINT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CYCLE_CONTENTS_POINT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CYCLE_CONTENTS_REWARD_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CYCLE_CONTENTS_STATE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_DISPEL_ITEM_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_DROP_ITEM_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_DROP_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_DROP_ITEM_SET_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_END_CONTENTS_GROUP_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_ENEMY_SET_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_EQUIP_PRESET_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_FAVORITE_PAWN_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_FAVORITE_WARP_POINT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_FREE_RENTAL_PAWN_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_FRIEND_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_GAME_SETTING_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_GATHERING_ITEM_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_GATHERING_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_GP_DETAIL_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_GP_PERIOD_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_GP_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_INSTANT_KEY_VALUE_STR_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_INSTANT_KEY_VALUE_UL_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_ITEM_SET_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_JOB_CHANGE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_JOB_MASTER_ORDER_PROGRESS_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_JOB_ORB_TREE_STATUS_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_LEADER_AREA_RELEASE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_LEARNED_ABILITY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_LEARNED_NORMAL_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_LEARNED_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_LEGEND_PAWN_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_LIGHT_QUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_LOGIN_ANNOUNCEMENT_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_LOST_PAWN_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_LOT_QUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_MAIN_QUEST_COMPLETE_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_MAIN_QUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_MATCHING_PROFILE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_MESSAGE_SET_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_MYPAWN_DATA_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_MYPAWN_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_MY_CHARACTER_PROFILE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_NORA_PAWN_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_OFFICIAL_PAWN_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_ALL_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_ORB_GAIN_EXTEND_PARAM_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_PARTY_PAWN_DATA_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_ABILITY_COST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_EQUIP_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_HISTORY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_LEARNED_ABILITY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_LEARNED_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_SET_ABILITY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_SET_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PAWN_TOTAL_SCORE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PENALTY_HEAL_STAY_PRICE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PLAY_POINT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_POST_ITEM_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PRESET_ABILITY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_PRIORITY_QUEST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_QUEST_COMPLETE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_QUEST_DETAIL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_QUEST_LAYOUT_FLAG_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_QUEST_PARTY_BONUS_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_QUEST_SCHEDULE_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REAL_TIME_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_RECENT_CHARACTER_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_RECOMMENDED_QUEST_INFO_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REGISTERED_PAWN_DATA_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REGISTERED_PAWN_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_RELEASE_ABILITY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_RELEASE_ORB_ELEMENT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_RELEASE_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_RELEASE_WARP_POINT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_RENTED_PAWN_DATA_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_RENTED_PAWN_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_RETURN_LOCATION_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REVIVE_CHARGEABLE_TIME_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REVIVE_POINT_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_REWARD_BOX_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REWARD_BOX_LIST_NUM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REWARD_BOX_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SCREEN_SHOT_CATEGORY_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SERVER_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SET_ABILITY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SET_CONTEXT_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SET_QUEST_INFO_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SET_QUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SET_QUEST_OPEN_DATE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SET_SKILL_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SHOP_GOODS_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SHORTCUT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_SPOT_INFO_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_STAGE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_STAY_PRICE_REQ; }
 namespace nUserSession { class CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_TIME_LIMITED_QUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_TUTORIAL_QUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_USER_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_WARP_POINT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_WORLD_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_WORLD_MANAGE_QUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_COURSE_GET_AVAILABLE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_COURSE_GET_VALID_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_COURSE_USE_FROM_AVAILABLE_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_EDIT_GET_GP_PRICE_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_EDIT_GET_VOICE_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_VOICE_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_DISPLAY_BUY_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_DISPLAY_GET_LINEUP_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_DISPLAY_GET_TYPE_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_GET_BUY_HISTORY_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_GET_CAP_CHARGE_URL_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_GET_COURSE_LINEUP_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_GET_ITEM_LINEUP_REQ; }
+namespace nUserSession { class CPacket_C2S_GP_SHOP_GET_PAWN_LINEUP_REQ; }
+namespace nUserSession { class CPacket_C2S_GROUP_CHAT_GET_MEMBER_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_GROUP_CHAT_INVITE_CHARACTER_REQ; }
+namespace nUserSession { class CPacket_C2S_GROUP_CHAT_KICK_CHARACTER_REQ; }
+namespace nUserSession { class CPacket_C2S_GROUP_CHAT_LEAVE_CHARACTER_REQ; }
+namespace nUserSession { class CPacket_C2S_HP_RECOVERY_CHARACTER_COMPLETE_NOTICE; }
+namespace nUserSession { class CPacket_C2S_HP_RECOVERY_COMPLETE_NOTICE; }
+namespace nUserSession { class CPacket_C2S_HP_RECOVERY_PAWN_COMPLETE_NOTICE; }
 namespace nUserSession { class CPacket_C2S_JOB_VALUE_SHOP_BUY_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ; }
+namespace nUserSession { class CPacket_C2S_JOIN_PARTY_MYPAWN_REQ; }
+namespace nUserSession { class CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ; }
 namespace nUserSession { class CPacket_C2S_LEADER_QUEST_PROGRESS_REQUEST_REQ; }
 namespace nUserSession { class CPacket_C2S_LEARN_ABILITY_REQ; }
+namespace nUserSession { class CPacket_C2S_LEARN_NORMAL_SKILL_REQ; }
 namespace nUserSession { class CPacket_C2S_LEARN_PAWN_ABILITY_REQ; }
 namespace nUserSession { class CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ; }
 namespace nUserSession { class CPacket_C2S_LEARN_PAWN_SKILL_REQ; }
 namespace nUserSession { class CPacket_C2S_LEARN_SKILL_REQ; }
+namespace nUserSession { class CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ; }
+namespace nUserSession { class CPacket_C2S_LOADING_GET_INFO_REQ; }
 namespace nUserSession { class CPacket_C2S_LOBBY_CHAT_MSG_REQ; }
+namespace nUserSession { class CPacket_C2S_LOBBY_DATA_MSG_REQ; }
+namespace nUserSession { class CPacket_C2S_LOBBY_JOIN_REQ; }
+namespace nUserSession { class CPacket_C2S_LOBBY_LEAVE_REQ; }
 namespace nUserSession { class CPacket_C2S_LOGIN_REQ; }
+namespace nUserSession { class CPacket_C2S_LOGOUT_REQ; }
+namespace nUserSession { class CPacket_C2S_LOST_PAWN_GOLDEN_REVIVE_REQ; }
+namespace nUserSession { class CPacket_C2S_LOST_PAWN_POINT_REVIVE_REQ; }
+namespace nUserSession { class CPacket_C2S_LOST_PAWN_REVIVE_REQ; }
 namespace nUserSession { class CPacket_C2S_LOST_PAWN_WALLET_REVIVE_REQ; }
+namespace nUserSession { class CPacket_C2S_MAIL_DELETE_REQ; }
+namespace nUserSession { class CPacket_C2S_MAIL_GET_LIST_DATA_REQ; }
+namespace nUserSession { class CPacket_C2S_MAIL_GET_LIST_FOOT_REQ; }
+namespace nUserSession { class CPacket_C2S_MAIL_GET_LIST_HEAD_REQ; }
+namespace nUserSession { class CPacket_C2S_MAIL_GET_TEXT_REQ; }
 namespace nUserSession { class CPacket_C2S_MAIL_SEND_REQ; }
+namespace nUserSession { class CPacket_C2S_MASTER_THROW_REQ; }
 namespace nUserSession { class CPacket_C2S_MOVE_IN_SERVER_REQ; }
 namespace nUserSession { class CPacket_C2S_MOVE_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_MOVE_OUT_SERVER_REQ; }
+namespace nUserSession { class CPacket_C2S_MY_ROOM_BGM_UPDATE_REQ; }
+namespace nUserSession { class CPacket_C2S_MY_ROOM_RELEASE_REQ; }
+namespace nUserSession { class CPacket_C2S_NG_WORD_GET_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTNER_PAWN_SET_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_BREAKUP_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_CHANGE_LEADER_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_CREATE_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_GET_CONTENT_NUMBER_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_INVITE_CANCEL_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_INVITE_CHARACTER_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_INVITE_ENTRY_CANCEL_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_INVITE_ENTRY_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_INVITE_PREPARE_ACCEPT_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_INVITE_REFUSE_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_INVITE_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_JOIN_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_LEAVE_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_MEMBER_KICK_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_MEMBER_SET_VALUE_REQ; }
 namespace nUserSession { class CPacket_C2S_PARTY_SEARCH_REQ; }
+namespace nUserSession { class CPacket_C2S_PARTY_WARP_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_DEAD_NOTICE; }
+namespace nUserSession { class CPacket_C2S_PAWN_DOWN_CANCEL_NOTICE; }
+namespace nUserSession { class CPacket_C2S_PAWN_DOWN_NOTICE; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_CANCEL_SALLY_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_GET_MY_SALLY_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_REWARD_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_SALLY_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_GOLDEN_REVIVE_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_LIKABILITY_REWARD_GET_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_LIKABILITY_REWARD_LIST_GET_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_LOST_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_POINT_REVIVE_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_START_BAD_STATUS_NOTICE; }
+namespace nUserSession { class CPacket_C2S_PHOTO_GET_AUTH_ADDRESS_REQ; }
+namespace nUserSession { class CPacket_C2S_PHOTO_TAKE_NTC; }
+namespace nUserSession { class CPacket_C2S_PING_REQ; }
+namespace nUserSession { class CPacket_C2S_PLAY_END_REQ; }
+namespace nUserSession { class CPacket_C2S_PLAY_ENTRY_CANCEL_REQ; }
+namespace nUserSession { class CPacket_C2S_PLAY_ENTRY_REQ; }
+namespace nUserSession { class CPacket_C2S_PLAY_INTERRUPT_ANSWER_REQ; }
+namespace nUserSession { class CPacket_C2S_PLAY_INTERRUPT_REQ; }
+namespace nUserSession { class CPacket_C2S_PLAY_START_REQ; }
+namespace nUserSession { class CPacket_C2S_PLAY_START_TIMER_REQ; }
 namespace nUserSession { class CPacket_C2S_PL_TOUCH_OM_NOTICE; }
+namespace nUserSession { class CPacket_C2S_PRESENT_FOR_PARTNER_PAWN_REQ; }
+namespace nUserSession { class CPacket_C2S_PRT_READY_SET_RETURN_SESSION; }
+namespace nUserSession { class CPacket_C2S_QUEST_CANCEL_REQ; }
+namespace nUserSession { class CPacket_C2S_QUEST_COMPLETE_FLAG_CLEAR_REQ; }
+namespace nUserSession { class CPacket_C2S_QUEST_LOG_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_QUEST_ORDER_REQ; }
 namespace nUserSession { class CPacket_C2S_QUEST_PROGRESS_REQ; }
+namespace nUserSession { class CPacket_C2S_QUICK_PARTY_CANCEL_NTC; }
+namespace nUserSession { class CPacket_C2S_QUICK_PARTY_ENTRY_REQ; }
+namespace nUserSession { class CPacket_C2S_QUICK_PARTY_REFUSE_NTC; }
+namespace nUserSession { class CPacket_C2S_QUICK_PARTY_REGISTER_QUEST_REQ; }
 namespace nUserSession { class CPacket_C2S_QUICK_PARTY_REGISTER_REQ; }
+namespace nUserSession { class CPacket_C2S_RANKING_BOARD_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ; }
 namespace nUserSession { class CPacket_C2S_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_REQ; }
 namespace nUserSession { class CPacket_C2S_RANKING_DATA_RANK_REQ; }
+namespace nUserSession { class CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ; }
+namespace nUserSession { class CPacket_C2S_REGISTER_FAVORITE_WARP_REQ; }
+namespace nUserSession { class CPacket_C2S_REGISTER_PRESET_ABILITY_REQ; }
+namespace nUserSession { class CPacket_C2S_RELEASE_JOB_ORB_ELEMENT_REQ; }
+namespace nUserSession { class CPacket_C2S_RELEASE_ORB_ELEMENT_REQ; }
+namespace nUserSession { class CPacket_C2S_RELEASE_PAWN_ORB_ELEMENT_REQ; }
+namespace nUserSession { class CPacket_C2S_RELEASE_WARP_POINT_REQ; }
+namespace nUserSession { class CPacket_C2S_REMOVE_BLACK_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_REMOVE_FRIEND_REQ; }
+namespace nUserSession { class CPacket_C2S_RENTAL_PAWN_LOST_REQ; }
 namespace nUserSession { class CPacket_C2S_RENT_REGISTERED_PAWN_REQ; }
+namespace nUserSession { class CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ; }
+namespace nUserSession { class CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ; }
 namespace nUserSession { class CPacket_C2S_RESERVE_SERVER_REQ; }
+namespace nUserSession { class CPacket_C2S_RESET_CRAFTPOINT_REQ; }
+namespace nUserSession { class CPacket_C2S_RESET_JOBPOINT_REQ; }
+namespace nUserSession { class CPacket_C2S_RETURN_RENTED_PAWN_REQ; }
+namespace nUserSession { class CPacket_C2S_SELL_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE; }
+namespace nUserSession { class CPacket_C2S_SEND_BINARY_MSG_NOTICE; }
+namespace nUserSession { class CPacket_C2S_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_REQ; }
 namespace nUserSession { class CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_SEND_TELL_MSG_REQ; }
 namespace nUserSession { class CPacket_C2S_SERVER_UI_COMMAND_REQ; }
 namespace nUserSession { class CPacket_C2S_SET_ABILITY_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_ARISEN_PROFILE_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_CHARACTER_BIN_SAVEDATA_REQ; }
 namespace nUserSession { class CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_CONTEXT_BASE_NOTICE; }
 namespace nUserSession { class CPacket_C2S_SET_CONTEXT_NOTICE; }
+namespace nUserSession { class CPacket_C2S_SET_FAVORITE_PAWN_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_INSTANT_KEY_VALUE_STR_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_INSTANT_KEY_VALUE_UL_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_MATCHING_PROFILE_REQ; }
 namespace nUserSession { class CPacket_C2S_SET_MESSAGE_SET_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_OBJECTIVE_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_OFF_ABILITY_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_OFF_PAWN_ABILITY_REQ; }
 namespace nUserSession { class CPacket_C2S_SET_OFF_PAWN_SKILL_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_OFF_SKILL_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_OM_INSTANT_KEY_VALUE_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_ONLINE_STATUS_REQ; }
 namespace nUserSession { class CPacket_C2S_SET_PAWN_ABILITY_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ; }
 namespace nUserSession { class CPacket_C2S_SET_PAWN_PROFILE_REQ; }
 namespace nUserSession { class CPacket_C2S_SET_PAWN_SKILL_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_PRESET_ABILITY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_PRESET_ABILITY_NAME_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_PRIORITY_QUEST_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_RAID_BOSS_INFO_REQ; }
 namespace nUserSession { class CPacket_C2S_SET_SHORTCUT_LIST_REQ; }
 namespace nUserSession { class CPacket_C2S_SET_SKILL_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_WORLD_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_STAMP_BONUS_ADD_TOTAL_NUM_REQ; }
+namespace nUserSession { class CPacket_C2S_STAMP_BONUS_CHECK_REQ; }
+namespace nUserSession { class CPacket_C2S_STAMP_BONUS_GET_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_STAMP_BONUS_RECIEVE_REQ; }
 namespace nUserSession { class CPacket_C2S_START_ATTACH_ELEMENT_REQ; }
 namespace nUserSession { class CPacket_C2S_START_CRAFT_REQ; }
 namespace nUserSession { class CPacket_C2S_START_DETACH_ELEMENT_REQ; }
@@ -134,21 +590,59 @@ namespace nUserSession { class CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ; }
 namespace nUserSession { class CPacket_C2S_START_EQUIP_GRADE_UP_REQ; }
 namespace nUserSession { class CPacket_C2S_STAY_INN_REQ; }
 namespace nUserSession { class CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ; }
+namespace nUserSession { class CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ; }
 namespace nUserSession { class CPacket_C2S_SUPPORT_POINT_USE_REQ; }
+namespace nUserSession { class CPacket_C2S_SYSTEM_MAIL_DELETE_REQ; }
+namespace nUserSession { class CPacket_C2S_SYSTEM_MAIL_GET_ALL_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_SYSTEM_MAIL_GET_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_SYSTEM_MAIL_GET_LIST_DATA_REQ; }
+namespace nUserSession { class CPacket_C2S_SYSTEM_MAIL_GET_LIST_FOOT_REQ; }
+namespace nUserSession { class CPacket_C2S_SYSTEM_MAIL_GET_LIST_HEAD_REQ; }
+namespace nUserSession { class CPacket_C2S_SYSTEM_MAIL_GET_TEXT_REQ; }
+namespace nUserSession { class CPacket_C2S_TRANING_ROOM_GET_ENEMY_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_TRANING_ROOM_SET_ENEMY_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_ARISEN_PROFILE_SHARE_RANGE_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_CHARACTER_EDIT_PARAM_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_EQUIP_PRESET_NAME_REQ; }
 namespace nUserSession { class CPacket_C2S_UPDATE_EQUIP_PRESET_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_EXP_MODE_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_HIDE_CHARACTER_LANTERN_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_HIDE_PAWN_HEAD_ARMOR_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_HIDE_PAWN_LANTERN_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_LAST_BASE_NTC; }
 namespace nUserSession { class CPacket_C2S_UPDATE_PAWN_EDIT_PARAM_REQ; }
 namespace nUserSession { class CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_PAWN_SHARE_RANGE_REQ; }
+namespace nUserSession { class CPacket_C2S_URL_GET_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_USER_LIST_MAX_NUM_REQ; }
+namespace nUserSession { class CPacket_C2S_USE_BAG_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_USE_JOB_ITEMS_REQ; }
+namespace nUserSession { class CPacket_C2S_WARP_END_NTC; }
 namespace nUserSession { class CPacket_C2S_WARP_REQ; }
+namespace nUserSession { class CPacket_C2S_WEATHER_FORECAST_GET_REQ; }
 
 // Type aliases from DWARF
 using CArisenProfile = CDataArisenProfile;
+using CCharacterSearchParam = CDataCharacterSearchParam;
+using CClanScoutEntryParam = CDataClanScoutEntryParam;
+using CClanSearchParam = CDataClanSearchParam;
+using CClanUserParam = CDataClanUserParam;
+using CCommunityCharacterBaseInfo = CDataCommunityCharacterBaseInfo;
+using CContextSetBase = CDataContextSetBase;
 using CContextSetInfo = CDataContextSetInfo;
 using CEditInfo = CDataEditInfo;
 using CEntryBoardItemSearchParameter = CDataEntryBoardItemSearchParameter;
 using CEntryItemParam = CDataEntryItemParam;
+using CMatchingProfile = CDataMatchingProfile;
+using COmData = CDataOmData;
 using CPartySearchParameter = CDataPartySearchParameter;
+using CPawnInfo = CDataPawnInfo;
+using CPawnSearchParameter = CDataPawnSearchParameter;
 using CQuickPartyMatching = CDataQuickPartyMatching;
+using CRaidBossUploadInfo = CDataRaidBossUploadInfo;
 using CStageLayoutID = CDataStageLayoutID;
+using CWorldInfo = CDataWorldInfo;
 using __uint64_t = long unsigned int;
 using b8 = bool;
 using f32 = float;
@@ -158,6 +652,84 @@ using u16 = unsigned short;
 using u32 = unsigned int;
 using u64 = __uint64_t;
 using u8 = unsigned char;
+
+namespace nUserSession {
+    class CPacket_C2S_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_REQ
+    {
+    public:
+        CPacket_C2S_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ACHIEVEMENT_GET_PROGRESS_LIST_REQ
+    {
+    public:
+        CPacket_C2S_ACHIEVEMENT_GET_PROGRESS_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_REQ
+    {
+    public:
+        CPacket_C2S_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ACHIEVEMENT_GET_REWARD_LIST_REQ
+    {
+    public:
+        CPacket_C2S_ACHIEVEMENT_GET_REWARD_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ACHIEVEMENT_REWARD_RECEIVE_REQ
+    {
+    public:
+        CPacket_C2S_ACHIEVEMENT_REWARD_RECEIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataAchieveRewardCommon>& in_RewardList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataAchieveRewardCommon>& RewardList() const;
+        MtTypedArray<CDataAchieveRewardCommon>& RewardList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataAchieveRewardCommon> m_RewardList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
 
 namespace nUserSession {
     class CPacket_C2S_ACTIVATE_JOB_ORDER_REQ
@@ -183,6 +755,96 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_ADD_BLACK_LIST_REQ
+    {
+    public:
+        CPacket_C2S_ADD_BLACK_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, const CCommunityCharacterBaseInfo& in_CharacterInfo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CCommunityCharacterBaseInfo& CharacterInfo() const;
+        CCommunityCharacterBaseInfo& CharacterInfo();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CCommunityCharacterBaseInfo m_CharacterInfo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x38
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_APPLY_FRIEND_REQ
+    {
+    public:
+        CPacket_C2S_APPLY_FRIEND_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_APPROVE_FRIEND_REQ
+    {
+    public:
+        CPacket_C2S_APPROVE_FRIEND_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID, u8 in_IsApproved);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        u8 IsApproved() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        u8 m_ucIsApproved;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_AREA_CHANGE_REQ
+    {
+    public:
+        CPacket_C2S_AREA_CHANGE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_StageId, u32 in_JumpType);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 StageId() const;
+        u32 JumpType() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unStageId;  // offset: 0x4
+        u32 m_unJumpType;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_AREA_RANK_UP_REQ
+    {
+    public:
+        CPacket_C2S_AREA_RANK_UP_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_AREA_WARP_REQ
     {
     public:
@@ -204,6 +866,112 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_BAZAAR_CANCEL_REQ
+    {
+    public:
+        CPacket_C2S_BAZAAR_CANCEL_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_BazaarId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 BazaarId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullBazaarId;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BAZAAR_EXHIBIT_REQ
+    {
+    public:
+        CPacket_C2S_BAZAAR_EXHIBIT_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_StorageType, const char* in_strItemUID, u32 in_Num, u32 in_Price, u8 in_Flag);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 StorageType() const;
+        const char* ItemUID() const;
+        u32 Num() const;
+        u32 Price() const;
+        u8 Flag() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucStorageType;  // offset: 0x2
+        MtString m_wstrItemUID;  // offset: 0x8
+        u32 m_unNum;  // offset: 0x10
+        u32 m_unPrice;  // offset: 0x14
+        u8 m_ucFlag;  // offset: 0x18
+        bool m_bIsReceived;  // offset: 0x19
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BAZAAR_GET_CHARACTER_LIST_REQ
+    {
+    public:
+        CPacket_C2S_BAZAAR_GET_CHARACTER_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_REQ
+    {
+    public:
+        CPacket_C2S_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BAZAAR_GET_ITEM_HISTORY_INFO_REQ
+    {
+    public:
+        CPacket_C2S_BAZAAR_GET_ITEM_HISTORY_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ItemId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ItemId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unItemId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BAZAAR_GET_ITEM_INFO_REQ
+    {
+    public:
+        CPacket_C2S_BAZAAR_GET_ITEM_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ItemId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ItemId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unItemId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ
     {
     public:
@@ -218,6 +986,23 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x0
         MtTypedArray<CDataCommonU32> m_ItemIdList;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ
+    {
+    public:
+        CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ItemId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ItemId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unItemId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
     };
 }  // namespace nUserSession
 
@@ -246,6 +1031,40 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_BAZAAR_RECEIVE_PROCEEDS_REQ
+    {
+    public:
+        CPacket_C2S_BAZAAR_RECEIVE_PROCEEDS_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BAZAAR_RE_EXHIBIT_REQ
+    {
+    public:
+        CPacket_C2S_BAZAAR_RE_EXHIBIT_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_BazaarId, u32 in_Price);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 BazaarId() const;
+        u32 Price() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullBazaarId;  // offset: 0x8
+        u32 m_unPrice;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x14
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_BOX_GACHA_BUY_REQ
     {
     public:
@@ -265,6 +1084,74 @@ namespace nUserSession {
         u32 m_unSettlementId;  // offset: 0xc
         u32 m_unPrice;  // offset: 0x10
         bool m_bIsReceived;  // offset: 0x14
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BOX_GACHA_DRAW_INFO_REQ
+    {
+    public:
+        CPacket_C2S_BOX_GACHA_DRAW_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_Id);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Id() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BOX_GACHA_LIST_REQ
+    {
+    public:
+        CPacket_C2S_BOX_GACHA_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BOX_GACHA_RESET_REQ
+    {
+    public:
+        CPacket_C2S_BOX_GACHA_RESET_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_Id);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Id() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_BUY_AREA_QUEST_HINT_REQ
+    {
+    public:
+        CPacket_C2S_BUY_AREA_QUEST_HINT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID, u32 in_QuestScheduleID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaID() const;
+        u32 QuestScheduleID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaID;  // offset: 0x4
+        u32 m_unQuestScheduleID;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
     };
 }  // namespace nUserSession
 
@@ -292,6 +1179,145 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_CANCEL_CRAFT_REQ
+    {
+    public:
+        CPacket_C2S_CANCEL_CRAFT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CraftMainPawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CraftMainPawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCraftMainPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CANCEL_FRIEND_APPLICATION_REQ
+    {
+    public:
+        CPacket_C2S_CANCEL_FRIEND_APPLICATION_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CANCEL_PRIORITY_QUEST_REQ
+    {
+    public:
+        CPacket_C2S_CANCEL_PRIORITY_QUEST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHANGE_CAP_TO_GP_REQ
+    {
+    public:
+        CPacket_C2S_CHANGE_CAP_TO_GP_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ChangeListID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ChangeListID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unChangeListID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHANGE_CHARACTER_EQUIP_JOB_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_CHANGE_CHARACTER_EQUIP_JOB_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataChangeEquipJobItem>& in_ChangeCharacterEquipJobItemList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataChangeEquipJobItem>& ChangeCharacterEquipJobItemList() const;
+        MtTypedArray<CDataChangeEquipJobItem>& ChangeCharacterEquipJobItemList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataChangeEquipJobItem> m_ChangeCharacterEquipJobItemList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHANGE_CHARACTER_EQUIP_REQ
+    {
+    public:
+        CPacket_C2S_CHANGE_CHARACTER_EQUIP_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& ChangeCharacterEquipList() const;
+        MtTypedArray<CDataC2SChangeCharacterEquipInfo>& ChangeCharacterEquipList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataC2SChangeCharacterEquipInfo> m_ChangeCharacterEquipList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHANGE_CHARACTER_STORAGE_EQUIP_REQ
+    {
+    public:
+        CPacket_C2S_CHANGE_CHARACTER_STORAGE_EQUIP_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& ChangeCharacterEquipList() const;
+        MtTypedArray<CDataC2SChangeCharacterEquipInfo>& ChangeCharacterEquipList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataC2SChangeCharacterEquipInfo> m_ChangeCharacterEquipList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHANGE_JOB_REQ
+    {
+    public:
+        CPacket_C2S_CHANGE_JOB_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_JobID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 JobID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJobID;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ
     {
     public:
@@ -308,6 +1334,783 @@ namespace nUserSession {
         u32 m_unPawnID;  // offset: 0x4
         MtTypedArray<CDataChangeEquipJobItem> m_ChangeCharacterEquipJobItemList;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHANGE_PAWN_EQUIP_REQ
+    {
+    public:
+        CPacket_C2S_CHANGE_PAWN_EQUIP_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& ChangeCharacterEquipList() const;
+        MtTypedArray<CDataC2SChangeCharacterEquipInfo>& ChangeCharacterEquipList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        MtTypedArray<CDataC2SChangeCharacterEquipInfo> m_ChangeCharacterEquipList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHANGE_PAWN_JOB_REQ
+    {
+    public:
+        CPacket_C2S_CHANGE_PAWN_JOB_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_JobID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        u8 JobID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        u8 m_ucJobID;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHANGE_PAWN_STORAGE_EQUIP_REQ
+    {
+    public:
+        CPacket_C2S_CHANGE_PAWN_STORAGE_EQUIP_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& ChangeCharacterEquipList() const;
+        MtTypedArray<CDataC2SChangeCharacterEquipInfo>& ChangeCharacterEquipList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        MtTypedArray<CDataC2SChangeCharacterEquipInfo> m_ChangeCharacterEquipList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHARACTER_DEAD_NOTICE
+    {
+    public:
+        CPacket_C2S_CHARACTER_DEAD_NOTICE();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHARACTER_DOWN_CANCEL_NOTICE
+    {
+    public:
+        CPacket_C2S_CHARACTER_DOWN_CANCEL_NOTICE();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHARACTER_DOWN_NOTICE
+    {
+    public:
+        CPacket_C2S_CHARACTER_DOWN_NOTICE();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHARACTER_GOLDEN_REVIVE_REQ
+    {
+    public:
+        CPacket_C2S_CHARACTER_GOLDEN_REVIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_HpMax);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 HpMax() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unHpMax;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHARACTER_PENALTY_REVIVE_REQ
+    {
+    public:
+        CPacket_C2S_CHARACTER_PENALTY_REVIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_HpMax);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 HpMax() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unHpMax;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHARACTER_POINT_REVIVE_REQ
+    {
+    public:
+        CPacket_C2S_CHARACTER_POINT_REVIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_HpMax);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 HpMax() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unHpMax;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHARACTER_SEARCH_REQ
+    {
+    public:
+        CPacket_C2S_CHARACTER_SEARCH_REQ();
+        s32 WritePacket(CPacket* pPacket, const CCharacterSearchParam& in_SearchParam);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CCharacterSearchParam& SearchParam() const;
+        CCharacterSearchParam& SearchParam();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CCharacterSearchParam m_SearchParam;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x20
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHARACTER_START_BAD_STATUS_NOTICE
+    {
+    public:
+        CPacket_C2S_CHARACTER_START_BAD_STATUS_NOTICE();
+        s32 WritePacket(CPacket* pPacket, u32 in_StatusID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 StatusID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unStatusID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHARGE_REVIVE_POINT_REQ
+    {
+    public:
+        CPacket_C2S_CHARGE_REVIVE_POINT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CHECK_QUEST_DISTRIBUTION_REQ
+    {
+    public:
+        CPacket_C2S_CHECK_QUEST_DISTRIBUTION_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_APPROVE_JOIN_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_APPROVE_JOIN_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_RequestID, b8 in_IsApprove);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 RequestID() const;
+        b8 IsApprove() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unRequestID;  // offset: 0x4
+        b8 m_bIsApprove;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_BASE_GET_INFO_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_BASE_GET_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_BASE_RELEASE_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_BASE_RELEASE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_CANCEL_JOIN_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_CANCEL_JOIN_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_CONCIERGE_GET_LIST_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_CONCIERGE_GET_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_CONCIERGE_UPDATE_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_CONCIERGE_UPDATE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_NpcId, u32 in_Price);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 NpcId() const;
+        u32 Price() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unNpcId;  // offset: 0x4
+        u32 m_unPrice;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_CREATE_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_CREATE_REQ();
+        s32 WritePacket(CPacket* pPacket, const CClanUserParam& in_CreateParam);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CClanUserParam& CreateParam() const;
+        CClanUserParam& CreateParam();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CClanUserParam m_CreateParam;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x50
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_EXPEL_MEMBER_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_EXPEL_MEMBER_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_GET_HISTORY_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_GET_HISTORY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_GET_INFO_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_GET_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ClanID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ClanID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unClanID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_GET_JOIN_REQUESTED_LIST_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_GET_JOIN_REQUESTED_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_GET_MEMBER_LIST_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_GET_MEMBER_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ClanID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ClanID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unClanID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_GET_MEMBER_NUM_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_GET_MEMBER_NUM_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ClanID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ClanID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unClanID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_GET_MY_INFO_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_GET_MY_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_GET_MY_JOIN_REQUEST_LIST_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_GET_MY_JOIN_REQUEST_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_GET_MY_MEMBER_LIST_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_GET_MY_MEMBER_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_INVITE_ACCEPT_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_INVITE_ACCEPT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ClanId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ClanId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unClanId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_INVITE_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_INVITE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_LEAVE_MEMBER_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_LEAVE_MEMBER_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_NEGOTIATE_MASTER_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_NEGOTIATE_MASTER_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_PARTNER_PAWN_DATA_GET_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_PARTNER_PAWN_DATA_GET_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_PARTNER_PAWN_LIST_GET_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_PARTNER_PAWN_LIST_GET_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_REGISTER_JOIN_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_REGISTER_JOIN_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ClanID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ClanID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unClanID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SCOUT_ENTRY_APPROVE_INVITED_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SCOUT_ENTRY_APPROVE_INVITED_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_InviteID, b8 in_IsApprove);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 InviteID() const;
+        b8 IsApprove() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unInviteID;  // offset: 0x4
+        b8 m_bIsApprove;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_INVITE_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_INVITE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_InviteID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 InviteID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unInviteID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SCOUT_ENTRY_GET_MY_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SCOUT_ENTRY_GET_MY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SCOUT_ENTRY_INVITE_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SCOUT_ENTRY_INVITE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ScoutEntryID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ScoutEntryID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unScoutEntryID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SCOUT_ENTRY_REGISTER_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SCOUT_ENTRY_REGISTER_REQ();
+        s32 WritePacket(CPacket* pPacket, const CClanScoutEntryParam& in_Param);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CClanScoutEntryParam& Param() const;
+        CClanScoutEntryParam& Param();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CClanScoutEntryParam m_Param;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SCOUT_ENTRY_SEARCH_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SCOUT_ENTRY_SEARCH_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SEARCH_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SEARCH_REQ();
+        s32 WritePacket(CPacket* pPacket, const CClanSearchParam& in_SearchParam);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CClanSearchParam& SearchParam() const;
+        CClanSearchParam& SearchParam();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CClanSearchParam m_SearchParam;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x38
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SETTING_UPDATE_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SETTING_UPDATE_REQ();
+        s32 WritePacket(CPacket* pPacket, b8 in_IsMemberNotice);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 IsMemberNotice() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bIsMemberNotice;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
     };
 }  // namespace nUserSession
 
@@ -329,6 +2132,210 @@ namespace nUserSession {
         u32 m_unRank;  // offset: 0x8
         u32 m_unPermission;  // offset: 0xc
         bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_LineupId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 LineupId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unLineupId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SHOP_BUY_FUNCTION_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SHOP_BUY_FUNCTION_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_LineupId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 LineupId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unLineupId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SHOP_GET_BUFF_ITEM_LIST_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SHOP_GET_BUFF_ITEM_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLAN_UPDATE_REQ
+    {
+    public:
+        CPacket_C2S_CLAN_UPDATE_REQ();
+        s32 WritePacket(CPacket* pPacket, const CClanUserParam& in_CreateParam);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CClanUserParam& CreateParam() const;
+        CClanUserParam& CreateParam();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CClanUserParam m_CreateParam;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x50
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CLIENT_CHALLENGE_REQ
+    {
+    public:
+        CPacket_C2S_CLIENT_CHALLENGE_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_CommonKeySrcSize, const u8(&in_CommonKeyEnc)[259], u8 in_PasswordSrcSize, u8 in_PasswordEncSize, const u8(&in_PasswordEnc)[62]);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 CommonKeySrcSize() const;
+        auto CommonKeyEnc() -> u8(&)[259];
+        u8 PasswordSrcSize() const;
+        u8 PasswordEncSize() const;
+        auto PasswordEnc() -> u8(&)[62];
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucCommonKeySrcSize;  // offset: 0x2
+        u8 m_ucCommonKeyEnc[259];  // offset: 0x3
+        u8 m_ucPasswordSrcSize;  // offset: 0x106
+        u8 m_ucPasswordEncSize;  // offset: 0x107
+        u8 m_ucPasswordEnc[62];  // offset: 0x108
+        bool m_bIsReceived;  // offset: 0x146
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_COG_GET_ID_REQ
+    {
+    public:
+        CPacket_C2S_COG_GET_ID_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_COG_GET_SESSION_KEY_REQ
+    {
+    public:
+        CPacket_C2S_COG_GET_SESSION_KEY_REQ();
+        s32 WritePacket(CPacket* pPacket, b8 in_Update);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 Update() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bUpdate;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_COG_LOGIN_SKIP_DISABLE_REQ
+    {
+    public:
+        CPacket_C2S_COG_LOGIN_SKIP_DISABLE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_COG_LOGIN_SKIP_FLAG_REQ
+    {
+    public:
+        CPacket_C2S_COG_LOGIN_SKIP_FLAG_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_COMMUNITY_CHARACTER_STATUS_GET_REQ
+    {
+    public:
+        CPacket_C2S_COMMUNITY_CHARACTER_STATUS_GET_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_Type);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Type() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unType;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CONSUME_STORAGE_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_CONSUME_STORAGE_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataStorageItemUIDList>& in_ConsumeItemList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataStorageItemUIDList>& ConsumeItemList() const;
+        MtTypedArray<CDataStorageItemUIDList>& ConsumeItemList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataStorageItemUIDList> m_ConsumeItemList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
     };
 }  // namespace nUserSession
 
@@ -405,6 +2412,188 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_CREATE_MYPAWN_REQ
+    {
+    public:
+        CPacket_C2S_CREATE_MYPAWN_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo, const CPawnInfo& in_PawnInfo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 SlotNo() const;
+        const CPawnInfo& PawnInfo() const;
+        CPawnInfo& PawnInfo();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucSlotNo;  // offset: 0x2
+        CPawnInfo m_PawnInfo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x238
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CYCLE_CONTENTS_PLAY_END_REQ
+    {
+    public:
+        CPacket_C2S_CYCLE_CONTENTS_PLAY_END_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_CYCLE_CONTENTS_PLAY_START_REQ
+    {
+    public:
+        CPacket_C2S_CYCLE_CONTENTS_PLAY_START_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CycleContentsScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCycleContentsScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_ADD_JOB_ORDER_PROGRESS_REQ
+    {
+    public:
+        CPacket_C2S_DEBUG_ADD_JOB_ORDER_PROGRESS_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_JobID, u8 in_Type, u32 in_ID, u32 in_Rank, u32 in_Num);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 JobID() const;
+        u8 Type() const;
+        u32 ID() const;
+        u32 Rank() const;
+        u32 Num() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJobID;  // offset: 0x2
+        u8 m_ucType;  // offset: 0x3
+        u32 m_unID;  // offset: 0x4
+        u32 m_unRank;  // offset: 0x8
+        u32 m_unNum;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_REQ
+    {
+    public:
+        CPacket_C2S_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId, s32 in_Point);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CycleContentsScheduleId() const;
+        s32 Point() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCycleContentsScheduleId;  // offset: 0x4
+        s32 m_nPoint;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_ENEMY_SET_PRESET_FIX_REQ
+    {
+    public:
+        CPacket_C2S_DEBUG_ENEMY_SET_PRESET_FIX_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataDebugEnemySetPresetReq>& in_DebugEnemySetPresetReqList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataDebugEnemySetPresetReq>& DebugEnemySetPresetReqList() const;
+        MtTypedArray<CDataDebugEnemySetPresetReq>& DebugEnemySetPresetReqList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataDebugEnemySetPresetReq> m_DebugEnemySetPresetReqList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_GET_QUEST_FLAG_REQ
+    {
+    public:
+        CPacket_C2S_DEBUG_GET_QUEST_FLAG_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_GET_QUEST_LAYOUT_FLAG_REQ
+    {
+    public:
+        CPacket_C2S_DEBUG_GET_QUEST_LAYOUT_FLAG_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_MAIN_QUEST_JUMP_REQ
+    {
+    public:
+        CPacket_C2S_DEBUG_MAIN_QUEST_JUMP_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_PROB_DROP_CANCEL_SET
+    {
+    public:
+        CPacket_C2S_DEBUG_PROB_DROP_CANCEL_SET();
+        s32 WritePacket(CPacket* pPacket, b8 in_value);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 value() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bvalue;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_DEBUG_QUEST_FORCE_PROGRESS_REQ
     {
     public:
@@ -422,6 +2611,148 @@ namespace nUserSession {
         u32 m_unQuestScheduleId;  // offset: 0x8
         u16 m_usProcessNo;  // offset: 0xc
         bool m_bIsReceived;  // offset: 0xe
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_QUEST_LAYOUT_FLAG_SET
+    {
+    public:
+        CPacket_C2S_DEBUG_QUEST_LAYOUT_FLAG_SET();
+        s32 WritePacket(CPacket* pPacket, u32 in_FlagNo, b8 in_value);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 FlagNo() const;
+        b8 value() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unFlagNo;  // offset: 0x4
+        b8 m_bvalue;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_QUEST_RESET_ALL_REQ
+    {
+    public:
+        CPacket_C2S_DEBUG_QUEST_RESET_ALL_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_QuestType);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 QuestType() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucQuestType;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_QUEST_RESET_REQ
+    {
+    public:
+        CPacket_C2S_DEBUG_QUEST_RESET_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DEBUG_SET_QUEST_FLAG_REQ
+    {
+    public:
+        CPacket_C2S_DEBUG_SET_QUEST_FLAG_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_FlagNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 FlagNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unFlagNo;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DECIDE_CHARACTER_ID_REQ
+    {
+    public:
+        CPacket_C2S_DECIDE_CHARACTER_ID_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DECIDE_DELIVERY_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_DECIDE_DELIVERY_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId, u16 in_ProcessNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        u16 ProcessNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        u16 m_usProcessNo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xa
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DELETE_FAVORITE_PAWN_REQ
+    {
+    public:
+        CPacket_C2S_DELETE_FAVORITE_PAWN_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DELETE_MYPAWN_REQ
+    {
+    public:
+        CPacket_C2S_DELETE_MYPAWN_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo, b8 in_IsKeepEquip);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 SlotNo() const;
+        b8 IsKeepEquip() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucSlotNo;  // offset: 0x2
+        b8 m_bIsKeepEquip;  // offset: 0x3
+        bool m_bIsReceived;  // offset: 0x4
     };
 }  // namespace nUserSession
 
@@ -444,6 +2775,83 @@ namespace nUserSession {
         u16 m_usProcessNo;  // offset: 0x8
         MtTypedArray<CDataItemUIDList> m_ItemUIDList;  // offset: 0x10
         bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DLC_GET_BOUGHT_REQ
+    {
+    public:
+        CPacket_C2S_DLC_GET_BOUGHT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DLC_GET_HISTORY_REQ
+    {
+    public:
+        CPacket_C2S_DLC_GET_HISTORY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_DLC_USE_REQ
+    {
+    public:
+        CPacket_C2S_DLC_USE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_UseDLCLineupID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 UseDLCLineupID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unUseDLCLineupID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_END_DISTRIBUTION_QUEST_CANCEL_REQ
+    {
+    public:
+        CPacket_C2S_END_DISTRIBUTION_QUEST_CANCEL_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_END_RETURN_PREPARE_NOTICE
+    {
+    public:
+        CPacket_C2S_END_RETURN_PREPARE_NOTICE();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -581,6 +2989,107 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ
+    {
+    public:
+        CPacket_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ENTRY_BOARD_ITEM_FORCE_START_REQ
+    {
+    public:
+        CPacket_C2S_ENTRY_BOARD_ITEM_FORCE_START_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ENTRY_BOARD_ITEM_INFO_CHANGE_REQ
+    {
+    public:
+        CPacket_C2S_ENTRY_BOARD_ITEM_INFO_CHANGE_REQ();
+        s32 WritePacket(CPacket* pPacket, const char* in_strPassword, const CEntryItemParam& in_Param);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const char* Password() const;
+        const CEntryItemParam& Param() const;
+        CEntryItemParam& Param();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtString m_wstrPassword;  // offset: 0x8
+        CEntryItemParam m_Param;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x58
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ENTRY_BOARD_ITEM_INFO_LOCK_REQ
+    {
+    public:
+        CPacket_C2S_ENTRY_BOARD_ITEM_INFO_LOCK_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ENTRY_BOARD_ITEM_INFO_MYSELF_REQ
+    {
+    public:
+        CPacket_C2S_ENTRY_BOARD_ITEM_INFO_MYSELF_REQ();
+        s32 WritePacket(CPacket* pPacket, b8 in_IsNotice);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 IsNotice() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bIsNotice;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ENTRY_BOARD_ITEM_INFO_REQ
+    {
+    public:
+        CPacket_C2S_ENTRY_BOARD_ITEM_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_BoardID, u32 in_EntryID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 BoardID() const;
+        u32 EntryID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullBoardID;  // offset: 0x8
+        u32 m_unEntryID;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x14
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ
     {
     public:
@@ -595,6 +3104,21 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x0
         MtTypedArray<CDataCommonU32> m_CharacterIds;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ
+    {
+    public:
+        CPacket_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -623,6 +3147,21 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ
+    {
+    public:
+        CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ
     {
     public:
@@ -645,6 +3184,497 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_EVENT_CODE_INPUT_REQ
+    {
+    public:
+        CPacket_C2S_EVENT_CODE_INPUT_REQ();
+        s32 WritePacket(CPacket* pPacket, const char* in_strCode);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const char* Code() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtString m_wstrCode;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_EVENT_END_NTC
+    {
+    public:
+        CPacket_C2S_EVENT_END_NTC();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_EVENT_START_NTC
+    {
+    public:
+        CPacket_C2S_EVENT_START_NTC();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_EXCHANGE_DISPEL_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_EXCHANGE_DISPEL_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataGetDispelItem>& in_GetDispelItemList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataGetDispelItem>& GetDispelItemList() const;
+        MtTypedArray<CDataGetDispelItem>& GetDispelItemList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataGetDispelItem> m_GetDispelItemList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_EXCHANGE_OM_INSTANT_KEY_VALUE_REQ
+    {
+    public:
+        CPacket_C2S_EXCHANGE_OM_INSTANT_KEY_VALUE_REQ();
+        s32 WritePacket(CPacket* pPacket, const COmData& in_Data);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const COmData& Data() const;
+        COmData& Data();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        COmData m_Data;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x18
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_FAVORITE_WARP_REQ
+    {
+    public:
+        CPacket_C2S_FAVORITE_WARP_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_SlotNo, u32 in_AreaID, u32 in_Price);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 SlotNo() const;
+        u32 AreaID() const;
+        u32 Price() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unSlotNo;  // offset: 0x4
+        u32 m_unAreaID;  // offset: 0x8
+        u32 m_unPrice;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_FURNITURE_LAYOUT_REQ
+    {
+    public:
+        CPacket_C2S_FURNITURE_LAYOUT_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataFurnitureLayoutData>& in_LayoutList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataFurnitureLayoutData>& LayoutList() const;
+        MtTypedArray<CDataFurnitureLayoutData>& LayoutList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataFurnitureLayoutData> m_LayoutList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_FURNITURE_LIST_GET_REQ
+    {
+    public:
+        CPacket_C2S_FURNITURE_LIST_GET_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GACHA_BUY_REQ
+    {
+    public:
+        CPacket_C2S_GACHA_BUY_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_Id, u32 in_DrawGroupId, u32 in_SettlementId, u32 in_Price);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Id() const;
+        u32 DrawGroupId() const;
+        u32 SettlementId() const;
+        u32 Price() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unId;  // offset: 0x4
+        u32 m_unDrawGroupId;  // offset: 0x8
+        u32 m_unSettlementId;  // offset: 0xc
+        u32 m_unPrice;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x14
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GACHA_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GACHA_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GAME_TIME_GET_BASEINFO_REQ
+    {
+    public:
+        CPacket_C2S_GAME_TIME_GET_BASEINFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_ABILITY_COST_REQ
+    {
+    public:
+        CPacket_C2S_GET_ABILITY_COST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_ACQUIRABLE_ABILITY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_ACQUIRABLE_ABILITY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Job);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Job() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJob;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_ACQUIRABLE_NORMAL_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_ACQUIRABLE_NORMAL_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Job);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Job() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJob;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_ACQUIRABLE_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_ACQUIRABLE_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Job);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Job() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJob;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_ALL_JOB_ORB_ELEMENT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_ALL_JOB_ORB_ELEMENT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_JobID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 JobID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJobID;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_ALL_ORB_ELEMENT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_ALL_ORB_ELEMENT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_UnitType, u8 in_PageNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 UnitType() const;
+        u8 PageNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucUnitType;  // offset: 0x2
+        u8 m_ucPageNo;  // offset: 0x3
+        bool m_bIsReceived;  // offset: 0x4
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_BASE_INFO_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_BASE_INFO_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_BONUS_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_BONUS_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_INFO_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_INFO_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_MASTER_INFO_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_MASTER_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_POINT_DEBUG_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_POINT_DEBUG_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID, u32 in_Point);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaID() const;
+        u32 Point() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaID;  // offset: 0x4
+        u32 m_unPoint;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_QUEST_HINT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_QUEST_HINT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_RELEASE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_RELEASE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_SUPPLY_INFO_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_SUPPLY_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_SUPPLY_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_SUPPLY_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID, u8 in_StorageType, const MtTypedArray<CDataSelectItemInfo>& in_SelectItemInfoList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaID() const;
+        u8 StorageType() const;
+        const MtTypedArray<CDataSelectItemInfo>& SelectItemInfoList() const;
+        MtTypedArray<CDataSelectItemInfo>& SelectItemInfoList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaID;  // offset: 0x4
+        u8 m_ucStorageType;  // offset: 0x8
+        MtTypedArray<CDataSelectItemInfo> m_SelectItemInfoList;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AREA_WARP_POINT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_AREA_WARP_POINT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CurrentAreaID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CurrentAreaID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCurrentAreaID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_AVAILABLE_BACKGROUND_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_AVAILABLE_BACKGROUND_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_BLACK_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_BLACK_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ
     {
     public:
@@ -661,6 +3691,103 @@ namespace nUserSession {
         MtString m_wstrfilteringContentId;  // offset: 0x8
         MtTypedArray<CDataCommonU32> m_AchievementId;  // offset: 0x10
         bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CAP_REQ
+    {
+    public:
+        CPacket_C2S_GET_CAP_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CAP_TO_GP_CHANGE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CAP_TO_GP_CHANGE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CHARACTER_EQUIP_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CHARACTER_EQUIP_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CHARACTER_PROFILE_REQ
+    {
+    public:
+        CPacket_C2S_GET_CHARACTER_PROFILE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CHEAT_INFO_RES
+    {
+    public:
+        CPacket_C2S_GET_CHEAT_INFO_RES();
+        s32 WritePacket(CPacket* pPacket, s32 in_Result, const MtTypedArray<CDataCheatInfo>& in_Info);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 Result() const;
+        const MtTypedArray<CDataCheatInfo>& Info() const;
+        MtTypedArray<CDataCheatInfo>& Info();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        s32 m_nResult;  // offset: 0x4
+        MtTypedArray<CDataCheatInfo> m_Info;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_COMMUNICATION_SHORTCUT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_COMMUNICATION_SHORTCUT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -689,6 +3816,55 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_GET_CRAFT_IR_COLLECTION_VALUE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CRAFT_IR_COLLECTION_VALUE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CRAFT_LOCKED_ELEMENT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CRAFT_LOCKED_ELEMENT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CRAFT_PRODUCT_INFO_REQ
+    {
+    public:
+        CPacket_C2S_GET_CRAFT_PRODUCT_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CraftMainPawnID, u8 in_DebugFlag);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CraftMainPawnID() const;
+        u8 DebugFlag() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCraftMainPawnID;  // offset: 0x4
+        u8 m_ucDebugFlag;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_GET_CRAFT_PRODUCT_REQ
     {
     public:
@@ -706,6 +3882,21 @@ namespace nUserSession {
         u32 m_unStorageType;  // offset: 0x8
         u8 m_ucDebugFlag;  // offset: 0xc
         bool m_bIsReceived;  // offset: 0xd
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -747,6 +3938,215 @@ namespace nUserSession {
         u32 m_unOffset;  // offset: 0x4
         s32 m_nNum;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CRAFT_SETTING_REQ
+    {
+    public:
+        CPacket_C2S_GET_CRAFT_SETTING_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CURRENT_SET_ABILITY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CURRENT_SET_ABILITY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CURRENT_SET_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CURRENT_SET_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CycleContentsScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCycleContentsScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CYCLE_CONTENTS_NEWS_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CYCLE_CONTENTS_NEWS_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CYCLE_CONTENTS_NOW_POINT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CYCLE_CONTENTS_NOW_POINT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CycleContentsScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCycleContentsScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CYCLE_CONTENTS_POINT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CYCLE_CONTENTS_POINT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CycleContentsScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCycleContentsScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CycleContentsScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCycleContentsScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CYCLE_CONTENTS_REWARD_REQ
+    {
+    public:
+        CPacket_C2S_GET_CYCLE_CONTENTS_REWARD_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CycleContentsScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCycleContentsScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CycleContentsScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCycleContentsScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_CYCLE_CONTENTS_STATE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_CYCLE_CONTENTS_STATE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_DISPEL_ITEM_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_DISPEL_ITEM_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Category);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Category() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucCategory;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ
+    {
+    public:
+        CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -794,6 +4194,41 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_GET_DROP_ITEM_SET_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_DROP_ITEM_SET_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, const CStageLayoutID& in_LayoutId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CStageLayoutID& LayoutId() const;
+        CStageLayoutID& LayoutId();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CStageLayoutID m_LayoutId;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x20
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_END_CONTENTS_GROUP_REQ
+    {
+    public:
+        CPacket_C2S_GET_END_CONTENTS_GROUP_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_GroupID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 GroupID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unGroupID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_GET_ENEMY_SET_LIST_REQ
     {
     public:
@@ -810,6 +4245,98 @@ namespace nUserSession {
         CStageLayoutID m_LayoutId;  // offset: 0x8
         u8 m_ucSubGroupId;  // offset: 0x20
         bool m_bIsReceived;  // offset: 0x21
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_EQUIP_PRESET_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_EQUIP_PRESET_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_FAVORITE_PAWN_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_FAVORITE_PAWN_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_FAVORITE_WARP_POINT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_FAVORITE_WARP_POINT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_FREE_RENTAL_PAWN_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_FREE_RENTAL_PAWN_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_FRIEND_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_FRIEND_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_GAME_SETTING_REQ
+    {
+    public:
+        CPacket_C2S_GET_GAME_SETTING_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -855,6 +4382,87 @@ namespace nUserSession {
         u32 m_unPosId;  // offset: 0x20
         MtTypedArray<CDataGatheringItemGetRequest> m_GatheringItemGetRequestList;  // offset: 0x28
         bool m_bIsReceived;  // offset: 0x48
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_GP_DETAIL_REQ
+    {
+    public:
+        CPacket_C2S_GET_GP_DETAIL_REQ();
+        s32 WritePacket(CPacket* pPacket, b8 in_IsAll);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 IsAll() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bIsAll;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_GP_PERIOD_REQ
+    {
+    public:
+        CPacket_C2S_GET_GP_PERIOD_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_GP_REQ
+    {
+    public:
+        CPacket_C2S_GET_GP_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_INSTANT_KEY_VALUE_STR_REQ
+    {
+    public:
+        CPacket_C2S_GET_INSTANT_KEY_VALUE_STR_REQ();
+        s32 WritePacket(CPacket* pPacket, const char* in_strKey);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const char* Key() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtString m_wstrKey;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_INSTANT_KEY_VALUE_UL_REQ
+    {
+    public:
+        CPacket_C2S_GET_INSTANT_KEY_VALUE_UL_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_Key);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Key() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unKey;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
     };
 }  // namespace nUserSession
 
@@ -913,6 +4521,318 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_GET_JOB_CHANGE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_JOB_CHANGE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_JOB_MASTER_ORDER_PROGRESS_REQ
+    {
+    public:
+        CPacket_C2S_GET_JOB_MASTER_ORDER_PROGRESS_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_JobID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 JobID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJobID;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_JOB_ORB_TREE_STATUS_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_JOB_ORB_TREE_STATUS_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_LEADER_AREA_RELEASE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_LEADER_AREA_RELEASE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_LEARNED_ABILITY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_LEARNED_ABILITY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_LEARNED_NORMAL_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_LEARNED_NORMAL_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_LEARNED_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_LEARNED_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_LEGEND_PAWN_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_LEGEND_PAWN_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_LIGHT_QUEST_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_LIGHT_QUEST_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_BaseID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 BaseID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unBaseID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_LOGIN_ANNOUNCEMENT_REQ
+    {
+    public:
+        CPacket_C2S_GET_LOGIN_ANNOUNCEMENT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_LOST_PAWN_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_LOST_PAWN_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_LOT_QUEST_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_LOT_QUEST_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_LotQuestType);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 LotQuestType() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unLotQuestType;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_MAIN_QUEST_COMPLETE_INFO_REQ
+    {
+    public:
+        CPacket_C2S_GET_MAIN_QUEST_COMPLETE_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_MAIN_QUEST_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_MAIN_QUEST_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_MATCHING_PROFILE_REQ
+    {
+    public:
+        CPacket_C2S_GET_MATCHING_PROFILE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_MESSAGE_SET_REQ
+    {
+    public:
+        CPacket_C2S_GET_MESSAGE_SET_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_MYPAWN_DATA_REQ
+    {
+    public:
+        CPacket_C2S_GET_MYPAWN_DATA_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo, s32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 SlotNo() const;
+        s32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucSlotNo;  // offset: 0x2
+        s32 m_nPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_MYPAWN_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_MYPAWN_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_MY_CHARACTER_PROFILE_REQ
+    {
+    public:
+        CPacket_C2S_GET_MY_CHARACTER_PROFILE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_NORA_PAWN_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_NORA_PAWN_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ
     {
     public:
@@ -929,6 +4849,98 @@ namespace nUserSession {
         u32 m_unListNo;  // offset: 0x4
         MtTypedArray<CDataGetRewardBoxItem> m_GetRewardBoxItemList;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_REQ
+    {
+    public:
+        CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_OFFICIAL_PAWN_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_OFFICIAL_PAWN_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_ALL_REQ
+    {
+    public:
+        CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_ALL_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_REQ
+    {
+    public:
+        CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_Key);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Key() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unKey;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_ORB_GAIN_EXTEND_PARAM_REQ
+    {
+    public:
+        CPacket_C2S_GET_ORB_GAIN_EXTEND_PARAM_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -954,6 +4966,588 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ
+    {
+    public:
+        CPacket_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_ABILITY_COST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_ABILITY_COST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_EQUIP_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_EQUIP_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_HISTORY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_HISTORY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_LEARNED_ABILITY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_LEARNED_ABILITY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_LEARNED_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_LEARNED_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_SET_ABILITY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_SET_ABILITY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_SET_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_SET_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        u8 Job() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        u8 m_ucJob;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PAWN_TOTAL_SCORE_REQ
+    {
+    public:
+        CPacket_C2S_GET_PAWN_TOTAL_SCORE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PENALTY_HEAL_STAY_PRICE_REQ
+    {
+    public:
+        CPacket_C2S_GET_PENALTY_HEAL_STAY_PRICE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PLAY_POINT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PLAY_POINT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_POST_ITEM_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_POST_ITEM_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PRESET_ABILITY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PRESET_ABILITY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_PRIORITY_QUEST_REQ
+    {
+    public:
+        CPacket_C2S_GET_PRIORITY_QUEST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_QUEST_COMPLETE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_QUEST_COMPLETE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_QuestType);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 QuestType() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucQuestType;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_QUEST_DETAIL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_QUEST_DETAIL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_QUEST_LAYOUT_FLAG_REQ
+    {
+    public:
+        CPacket_C2S_GET_QUEST_LAYOUT_FLAG_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_FlagNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 FlagNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unFlagNo;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_QUEST_PARTY_BONUS_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_QUEST_PARTY_BONUS_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_QUEST_SCHEDULE_INFO_REQ
+    {
+    public:
+        CPacket_C2S_GET_QUEST_SCHEDULE_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_REAL_TIME_REQ
+    {
+    public:
+        CPacket_C2S_GET_REAL_TIME_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_RECENT_CHARACTER_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_RECENT_CHARACTER_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_RECOMMENDED_QUEST_INFO_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_RECOMMENDED_QUEST_INFO_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_REGISTERED_PAWN_DATA_REQ
+    {
+    public:
+        CPacket_C2S_GET_REGISTERED_PAWN_DATA_REQ();
+        s32 WritePacket(CPacket* pPacket, s32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        s32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        s32 m_nPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ
+    {
+    public:
+        CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIdList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataCommonU32>& CharacterIdList() const;
+        MtTypedArray<CDataCommonU32>& CharacterIdList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataCommonU32> m_CharacterIdList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_REGISTERED_PAWN_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_REGISTERED_PAWN_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, const CPawnSearchParameter& in_SearchParam);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CPawnSearchParameter& SearchParam() const;
+        CPawnSearchParameter& SearchParam();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CPawnSearchParameter m_SearchParam;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x90
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_RELEASE_ABILITY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_RELEASE_ABILITY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_RELEASE_ORB_ELEMENT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_RELEASE_ORB_ELEMENT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_RELEASE_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_RELEASE_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_RELEASE_WARP_POINT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_RELEASE_WARP_POINT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_RENTED_PAWN_DATA_REQ
+    {
+    public:
+        CPacket_C2S_GET_RENTED_PAWN_DATA_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo, s32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 SlotNo() const;
+        s32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucSlotNo;  // offset: 0x2
+        s32 m_nPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_RENTED_PAWN_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_RENTED_PAWN_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_RETURN_LOCATION_REQ
+    {
+    public:
+        CPacket_C2S_GET_RETURN_LOCATION_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_REVIVE_CHARGEABLE_TIME_REQ
+    {
+    public:
+        CPacket_C2S_GET_REVIVE_CHARGEABLE_TIME_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_REVIVE_POINT_REQ
+    {
+    public:
+        CPacket_C2S_GET_REVIVE_POINT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_GET_REWARD_BOX_ITEM_REQ
     {
     public:
@@ -974,6 +5568,246 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_GET_REWARD_BOX_LIST_NUM_REQ
+    {
+    public:
+        CPacket_C2S_GET_REWARD_BOX_LIST_NUM_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_REWARD_BOX_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_REWARD_BOX_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SCREEN_SHOT_CATEGORY_REQ
+    {
+    public:
+        CPacket_C2S_GET_SCREEN_SHOT_CATEGORY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SERVER_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_SERVER_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SET_ABILITY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_SET_ABILITY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SET_CONTEXT_REQ
+    {
+    public:
+        CPacket_C2S_GET_SET_CONTEXT_REQ();
+        s32 WritePacket(CPacket* pPacket, const CContextSetBase& in_ContextBase);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CContextSetBase& ContextBase() const;
+        CContextSetBase& ContextBase();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CContextSetBase m_ContextBase;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SET_QUEST_INFO_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_SET_QUEST_INFO_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_DistributeID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 DistributeID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unDistributeID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SET_QUEST_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_SET_QUEST_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_DistributeID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 DistributeID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unDistributeID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SET_QUEST_OPEN_DATE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_SET_QUEST_OPEN_DATE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SET_SKILL_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_SET_SKILL_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Job);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Job() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJob;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SHOP_GOODS_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_SHOP_GOODS_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ShopID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ShopID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unShopID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SHORTCUT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_SHORTCUT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_SPOT_INFO_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_SPOT_INFO_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_STAGE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_STAGE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_STAY_PRICE_REQ
+    {
+    public:
+        CPacket_C2S_GET_STAY_PRICE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_InnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 InnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unInnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ
     {
     public:
@@ -988,6 +5822,456 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x0
         MtTypedArray<CDataCommonU8> m_StorageList;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_TIME_LIMITED_QUEST_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_TIME_LIMITED_QUEST_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_TUTORIAL_QUEST_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_TUTORIAL_QUEST_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_StageNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 StageNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unStageNo;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_USER_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_USER_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_WARP_POINT_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_WARP_POINT_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CurrentPointID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CurrentPointID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCurrentPointID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_WORLD_INFO_REQ
+    {
+    public:
+        CPacket_C2S_GET_WORLD_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_WorldID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 WorldID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unWorldID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GET_WORLD_MANAGE_QUEST_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GET_WORLD_MANAGE_QUEST_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_COURSE_GET_AVAILABLE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GP_COURSE_GET_AVAILABLE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_COURSE_GET_VALID_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GP_COURSE_GET_VALID_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_COURSE_USE_FROM_AVAILABLE_REQ
+    {
+    public:
+        CPacket_C2S_GP_COURSE_USE_FROM_AVAILABLE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AvailableId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AvailableId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAvailableId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_EDIT_GET_GP_PRICE_REQ
+    {
+    public:
+        CPacket_C2S_GP_EDIT_GET_GP_PRICE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_EDIT_GET_VOICE_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GP_EDIT_GET_VOICE_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_LineupId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 LineupId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unLineupId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_VOICE_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_VOICE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_LineupId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 LineupId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unLineupId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_DISPLAY_BUY_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_DISPLAY_BUY_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_DisplayLineupId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 DisplayLineupId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unDisplayLineupId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_DISPLAY_GET_LINEUP_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_DISPLAY_GET_LINEUP_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_DisplayID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 DisplayID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unDisplayID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_DISPLAY_GET_TYPE_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_DISPLAY_GET_TYPE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_GET_BUY_HISTORY_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_GET_BUY_HISTORY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_GET_CAP_CHARGE_URL_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_GET_CAP_CHARGE_URL_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_GET_COURSE_LINEUP_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_GET_COURSE_LINEUP_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_GET_ITEM_LINEUP_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_GET_ITEM_LINEUP_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GP_SHOP_GET_PAWN_LINEUP_REQ
+    {
+    public:
+        CPacket_C2S_GP_SHOP_GET_PAWN_LINEUP_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GROUP_CHAT_GET_MEMBER_LIST_REQ
+    {
+    public:
+        CPacket_C2S_GROUP_CHAT_GET_MEMBER_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_GroupID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 GroupID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullGroupID;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GROUP_CHAT_INVITE_CHARACTER_REQ
+    {
+    public:
+        CPacket_C2S_GROUP_CHAT_INVITE_CHARACTER_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_GroupID, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 GroupID() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullGroupID;  // offset: 0x8
+        u32 m_unCharacterID;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x14
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GROUP_CHAT_KICK_CHARACTER_REQ
+    {
+    public:
+        CPacket_C2S_GROUP_CHAT_KICK_CHARACTER_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_GroupID, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 GroupID() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullGroupID;  // offset: 0x8
+        u32 m_unCharacterID;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x14
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_GROUP_CHAT_LEAVE_CHARACTER_REQ
+    {
+    public:
+        CPacket_C2S_GROUP_CHAT_LEAVE_CHARACTER_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_GroupID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 GroupID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullGroupID;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_HP_RECOVERY_CHARACTER_COMPLETE_NOTICE
+    {
+    public:
+        CPacket_C2S_HP_RECOVERY_CHARACTER_COMPLETE_NOTICE();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_HP_RECOVERY_COMPLETE_NOTICE
+    {
+    public:
+        CPacket_C2S_HP_RECOVERY_COMPLETE_NOTICE();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_HP_RECOVERY_PAWN_COMPLETE_NOTICE
+    {
+    public:
+        CPacket_C2S_HP_RECOVERY_PAWN_COMPLETE_NOTICE();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
     };
 }  // namespace nUserSession
 
@@ -1015,6 +6299,59 @@ namespace nUserSession {
         u8 m_ucStorageType;  // offset: 0x9
         u32 m_unPrice;  // offset: 0xc
         bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ
+    {
+    public:
+        CPacket_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_JobId, u8 in_JobValueType);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 JobId() const;
+        u8 JobValueType() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJobId;  // offset: 0x2
+        u8 m_ucJobValueType;  // offset: 0x3
+        bool m_bIsReceived;  // offset: 0x4
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_JOIN_PARTY_MYPAWN_REQ
+    {
+    public:
+        CPacket_C2S_JOIN_PARTY_MYPAWN_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 SlotNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucSlotNo;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ
+    {
+    public:
+        CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 SlotNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucSlotNo;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
     };
 }  // namespace nUserSession
 
@@ -1061,6 +6398,25 @@ namespace nUserSession {
         u32 m_unAbilityID;  // offset: 0x4
         u8 m_ucAbilityLv;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_LEARN_NORMAL_SKILL_REQ
+    {
+    public:
+        CPacket_C2S_LEARN_NORMAL_SKILL_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Job, u32 in_SkillNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Job() const;
+        u32 SkillNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJob;  // offset: 0x2
+        u32 m_unSkillNo;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
     };
 }  // namespace nUserSession
 
@@ -1151,6 +6507,38 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ
+    {
+    public:
+        CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_BaseID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 BaseID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unBaseID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_LOADING_GET_INFO_REQ
+    {
+    public:
+        CPacket_C2S_LOADING_GET_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_LOBBY_CHAT_MSG_REQ
     {
     public:
@@ -1168,6 +6556,62 @@ namespace nUserSession {
         u32 m_unTargetID;  // offset: 0x4
         MtString m_wstrMessage;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_LOBBY_DATA_MSG_REQ
+    {
+    public:
+        CPacket_C2S_LOBBY_DATA_MSG_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Type, u32 in_CharacterID, const MtMemoryStream& in_Data);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Type() const;
+        u32 CharacterID() const;
+        const MtMemoryStream& Data() const;
+        MtMemoryStream& Data();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucType;  // offset: 0x2
+        u32 m_unCharacterID;  // offset: 0x4
+        MtMemoryStream m_Data;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_LOBBY_JOIN_REQ
+    {
+    public:
+        CPacket_C2S_LOBBY_JOIN_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID, u32 in_UserListMaxNum);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        u32 UserListMaxNum() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        u32 m_unUserListMaxNum;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_LOBBY_LEAVE_REQ
+    {
+    public:
+        CPacket_C2S_LOBBY_LEAVE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -1193,6 +6637,72 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_LOGOUT_REQ
+    {
+    public:
+        CPacket_C2S_LOGOUT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_LOST_PAWN_GOLDEN_REVIVE_REQ
+    {
+    public:
+        CPacket_C2S_LOST_PAWN_GOLDEN_REVIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_LOST_PAWN_POINT_REVIVE_REQ
+    {
+    public:
+        CPacket_C2S_LOST_PAWN_POINT_REVIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_LOST_PAWN_REVIVE_REQ
+    {
+    public:
+        CPacket_C2S_LOST_PAWN_REVIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_LOST_PAWN_WALLET_REVIVE_REQ
     {
     public:
@@ -1214,6 +6724,89 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_MAIL_DELETE_REQ
+    {
+    public:
+        CPacket_C2S_MAIL_DELETE_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_Id);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 Id() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullId;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_MAIL_GET_LIST_DATA_REQ
+    {
+    public:
+        CPacket_C2S_MAIL_GET_LIST_DATA_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_Offset, u32 in_Num);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Offset() const;
+        u32 Num() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unOffset;  // offset: 0x4
+        u32 m_unNum;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_MAIL_GET_LIST_FOOT_REQ
+    {
+    public:
+        CPacket_C2S_MAIL_GET_LIST_FOOT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_MAIL_GET_LIST_HEAD_REQ
+    {
+    public:
+        CPacket_C2S_MAIL_GET_LIST_HEAD_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_MAIL_GET_TEXT_REQ
+    {
+    public:
+        CPacket_C2S_MAIL_GET_TEXT_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_Id);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 Id() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullId;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_MAIL_SEND_REQ
     {
     public:
@@ -1230,6 +6823,24 @@ namespace nUserSession {
         MtTypedArray<CDataCommonU32> m_CharacterIdList;  // offset: 0x8
         MtString m_wstrMailText;  // offset: 0x28
         bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_MASTER_THROW_REQ
+    {
+    public:
+        CPacket_C2S_MASTER_THROW_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataMasterInfo>& in_Info);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataMasterInfo>& Info() const;
+        MtTypedArray<CDataMasterInfo>& Info();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataMasterInfo> m_Info;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
     };
 }  // namespace nUserSession
 
@@ -1275,6 +6886,351 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_MOVE_OUT_SERVER_REQ
+    {
+    public:
+        CPacket_C2S_MOVE_OUT_SERVER_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_MY_ROOM_BGM_UPDATE_REQ
+    {
+    public:
+        CPacket_C2S_MY_ROOM_BGM_UPDATE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_BgmAcquirementNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 BgmAcquirementNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unBgmAcquirementNo;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_MY_ROOM_RELEASE_REQ
+    {
+    public:
+        CPacket_C2S_MY_ROOM_RELEASE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_NG_WORD_GET_LIST_REQ
+    {
+    public:
+        CPacket_C2S_NG_WORD_GET_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_VersionNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 VersionNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullVersionNo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_REQ
+    {
+    public:
+        CPacket_C2S_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTNER_PAWN_SET_REQ
+    {
+    public:
+        CPacket_C2S_PARTNER_PAWN_SET_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_BREAKUP_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_BREAKUP_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_CHANGE_LEADER_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_CHANGE_LEADER_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_CREATE_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_CREATE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_GET_CONTENT_NUMBER_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_GET_CONTENT_NUMBER_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_INVITE_CANCEL_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_INVITE_CANCEL_REQ();
+        s32 WritePacket(CPacket* pPacket, u16 in_ServerId, u32 in_PartyId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u16 ServerId() const;
+        u32 PartyId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u16 m_usServerId;  // offset: 0x2
+        u32 m_unPartyId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_INVITE_CHARACTER_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_INVITE_CHARACTER_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_INVITE_ENTRY_CANCEL_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_INVITE_ENTRY_CANCEL_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_INVITE_ENTRY_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_INVITE_ENTRY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_INVITE_PREPARE_ACCEPT_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_INVITE_PREPARE_ACCEPT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_INVITE_REFUSE_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_INVITE_REFUSE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_INVITE_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_INVITE_REQ();
+        s32 WritePacket(CPacket* pPacket, u16 in_ServerId, u32 in_PartyId, u32 in_Sequence, u8 in_PartyJoinNum);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u16 ServerId() const;
+        u32 PartyId() const;
+        u32 Sequence() const;
+        u8 PartyJoinNum() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u16 m_usServerId;  // offset: 0x2
+        u32 m_unPartyId;  // offset: 0x4
+        u32 m_unSequence;  // offset: 0x8
+        u8 m_ucPartyJoinNum;  // offset: 0xc
+        bool m_bIsReceived;  // offset: 0xd
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_JOIN_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_JOIN_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PartyId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PartyId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPartyId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_LEAVE_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_LEAVE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_MEMBER_KICK_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_MEMBER_KICK_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_MemberIndex);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 MemberIndex() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucMemberIndex;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_MEMBER_SET_VALUE_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_MEMBER_SET_VALUE_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Index, u8 in_Value);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Index() const;
+        u8 Value() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucIndex;  // offset: 0x2
+        u8 m_ucValue;  // offset: 0x3
+        bool m_bIsReceived;  // offset: 0x4
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_PARTY_SEARCH_REQ
     {
     public:
@@ -1289,6 +7245,153 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x0
         CPartySearchParameter m_SearchParam;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x38
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PARTY_WARP_REQ
+    {
+    public:
+        CPacket_C2S_PARTY_WARP_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_DEAD_NOTICE
+    {
+    public:
+        CPacket_C2S_PAWN_DEAD_NOTICE();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_DOWN_CANCEL_NOTICE
+    {
+    public:
+        CPacket_C2S_PAWN_DOWN_CANCEL_NOTICE();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_DOWN_NOTICE
+    {
+    public:
+        CPacket_C2S_PAWN_DOWN_NOTICE();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_EXPEDITION_CANCEL_SALLY_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_EXPEDITION_CANCEL_SALLY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Price);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Price() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucPrice;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Price);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Price() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucPrice;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_EXPEDITION_GET_MY_SALLY_INFO_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_EXPEDITION_GET_MY_SALLY_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnRewardBoxId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnRewardBoxId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnRewardBoxId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
     };
 }  // namespace nUserSession
 
@@ -1313,6 +7416,351 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_INFO_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_REWARD_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_REWARD_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_EXPEDITION_SALLY_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_EXPEDITION_SALLY_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_AreaId, u32 in_SpotId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 AreaId() const;
+        u32 SpotId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unAreaId;  // offset: 0x4
+        u32 m_unSpotId;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_GOLDEN_REVIVE_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_GOLDEN_REVIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId, u32 in_HpMax);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        u32 HpMax() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        u32 m_unHpMax;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_LIKABILITY_REWARD_GET_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_LIKABILITY_REWARD_GET_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataPartnerPawnReward>& in_RewardUidList, u64 in_UpdateHairUid);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataPartnerPawnReward>& RewardUidList() const;
+        MtTypedArray<CDataPartnerPawnReward>& RewardUidList();
+        u64 UpdateHairUid() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataPartnerPawnReward> m_RewardUidList;  // offset: 0x8
+        u64 m_ullUpdateHairUid;  // offset: 0x28
+        bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_LIKABILITY_REWARD_LIST_GET_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_LIKABILITY_REWARD_LIST_GET_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_LOST_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_LOST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_POINT_REVIVE_REQ
+    {
+    public:
+        CPacket_C2S_PAWN_POINT_REVIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId, u32 in_HpMax);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        u32 HpMax() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        u32 m_unHpMax;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PAWN_START_BAD_STATUS_NOTICE
+    {
+    public:
+        CPacket_C2S_PAWN_START_BAD_STATUS_NOTICE();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u32 in_StatusID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        u32 StatusID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        u32 m_unStatusID;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PHOTO_GET_AUTH_ADDRESS_REQ
+    {
+    public:
+        CPacket_C2S_PHOTO_GET_AUTH_ADDRESS_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PHOTO_TAKE_NTC
+    {
+    public:
+        CPacket_C2S_PHOTO_TAKE_NTC();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PING_REQ
+    {
+    public:
+        CPacket_C2S_PING_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCheatInfo>& in_Info);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataCheatInfo>& Info() const;
+        MtTypedArray<CDataCheatInfo>& Info();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataCheatInfo> m_Info;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PLAY_END_REQ
+    {
+    public:
+        CPacket_C2S_PLAY_END_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PLAY_ENTRY_CANCEL_REQ
+    {
+    public:
+        CPacket_C2S_PLAY_ENTRY_CANCEL_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PLAY_ENTRY_REQ
+    {
+    public:
+        CPacket_C2S_PLAY_ENTRY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PLAY_INTERRUPT_ANSWER_REQ
+    {
+    public:
+        CPacket_C2S_PLAY_INTERRUPT_ANSWER_REQ();
+        s32 WritePacket(CPacket* pPacket, b8 in_IsInterrupt);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 IsInterrupt() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bIsInterrupt;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PLAY_INTERRUPT_REQ
+    {
+    public:
+        CPacket_C2S_PLAY_INTERRUPT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PLAY_START_REQ
+    {
+    public:
+        CPacket_C2S_PLAY_START_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PLAY_START_TIMER_REQ
+    {
+    public:
+        CPacket_C2S_PLAY_START_TIMER_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_PL_TOUCH_OM_NOTICE
     {
     public:
@@ -1329,6 +7777,107 @@ namespace nUserSession {
         CStageLayoutID m_LayoutId;  // offset: 0x8
         u32 m_unPosId;  // offset: 0x20
         bool m_bIsReceived;  // offset: 0x24
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PRESENT_FOR_PARTNER_PAWN_REQ
+    {
+    public:
+        CPacket_C2S_PRESENT_FOR_PARTNER_PAWN_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataItemUIDList>& in_ItemUIDList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataItemUIDList>& ItemUIDList() const;
+        MtTypedArray<CDataItemUIDList>& ItemUIDList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataItemUIDList> m_ItemUIDList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_PRT_READY_SET_RETURN_SESSION
+    {
+    public:
+        CPacket_C2S_PRT_READY_SET_RETURN_SESSION();
+        s32 WritePacket(CPacket* pPacket, b8 in_IsReturnSession);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 IsReturnSession() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bIsReturnSession;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_QUEST_CANCEL_REQ
+    {
+    public:
+        CPacket_C2S_QUEST_CANCEL_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_QUEST_COMPLETE_FLAG_CLEAR_REQ
+    {
+    public:
+        CPacket_C2S_QUEST_COMPLETE_FLAG_CLEAR_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_QUEST_LOG_INFO_REQ
+    {
+    public:
+        CPacket_C2S_QUEST_LOG_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_QUEST_ORDER_REQ
+    {
+    public:
+        CPacket_C2S_QUEST_ORDER_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
     };
 }  // namespace nUserSession
 
@@ -1356,6 +7905,71 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_QUICK_PARTY_CANCEL_NTC
+    {
+    public:
+        CPacket_C2S_QUICK_PARTY_CANCEL_NTC();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_QUICK_PARTY_ENTRY_REQ
+    {
+    public:
+        CPacket_C2S_QUICK_PARTY_ENTRY_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_QUICK_PARTY_REFUSE_NTC
+    {
+    public:
+        CPacket_C2S_QUICK_PARTY_REFUSE_NTC();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_QUICK_PARTY_REGISTER_QUEST_REQ
+    {
+    public:
+        CPacket_C2S_QUICK_PARTY_REGISTER_QUEST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId, const CQuickPartyMatching& in_QuickPartyMatching);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        const CQuickPartyMatching& QuickPartyMatching() const;
+        CQuickPartyMatching& QuickPartyMatching();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        CQuickPartyMatching m_QuickPartyMatching;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x20
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_QUICK_PARTY_REGISTER_REQ
     {
     public:
@@ -1374,6 +7988,21 @@ namespace nUserSession {
         u32 m_unNum;  // offset: 0x8
         CQuickPartyMatching m_QuickPartyMatching;  // offset: 0x10
         bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_RANKING_BOARD_LIST_REQ
+    {
+    public:
+        CPacket_C2S_RANKING_BOARD_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -1440,6 +8069,184 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ
+    {
+    public:
+        CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_FriendNo, b8 in_IsFavorite);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 FriendNo() const;
+        b8 IsFavorite() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unFriendNo;  // offset: 0x4
+        b8 m_bIsFavorite;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_REGISTER_FAVORITE_WARP_REQ
+    {
+    public:
+        CPacket_C2S_REGISTER_FAVORITE_WARP_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_SlotNo, u32 in_WarpPointID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 SlotNo() const;
+        u32 WarpPointID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unSlotNo;  // offset: 0x4
+        u32 m_unWarpPointID;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_REGISTER_PRESET_ABILITY_REQ
+    {
+    public:
+        CPacket_C2S_REGISTER_PRESET_ABILITY_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_PresetNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        u8 PresetNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        u8 m_ucPresetNo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_RELEASE_JOB_ORB_ELEMENT_REQ
+    {
+    public:
+        CPacket_C2S_RELEASE_JOB_ORB_ELEMENT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ElementID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ElementID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unElementID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_RELEASE_ORB_ELEMENT_REQ
+    {
+    public:
+        CPacket_C2S_RELEASE_ORB_ELEMENT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ElementID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ElementID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unElementID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_RELEASE_PAWN_ORB_ELEMENT_REQ
+    {
+    public:
+        CPacket_C2S_RELEASE_PAWN_ORB_ELEMENT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u32 in_ElementID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        u32 ElementID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        u32 m_unElementID;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_RELEASE_WARP_POINT_REQ
+    {
+    public:
+        CPacket_C2S_RELEASE_WARP_POINT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_WarpPointID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 WarpPointID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unWarpPointID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_REMOVE_BLACK_LIST_REQ
+    {
+    public:
+        CPacket_C2S_REMOVE_BLACK_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_CharacterId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 CharacterId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unCharacterId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_REMOVE_FRIEND_REQ
+    {
+    public:
+        CPacket_C2S_REMOVE_FRIEND_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_FriendNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 FriendNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unFriendNo;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_RENTAL_PAWN_LOST_REQ
+    {
+    public:
+        CPacket_C2S_RENTAL_PAWN_LOST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_RENT_REGISTERED_PAWN_REQ
     {
     public:
@@ -1459,6 +8266,38 @@ namespace nUserSession {
         u64 m_ullUpdated;  // offset: 0x8
         u32 m_unRentalCost;  // offset: 0x10
         bool m_bIsReceived;  // offset: 0x14
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ
+    {
+    public:
+        CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_JobID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 JobID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJobID;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ
+    {
+    public:
+        CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
     };
 }  // namespace nUserSession
 
@@ -1487,6 +8326,143 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_RESET_CRAFTPOINT_REQ
+    {
+    public:
+        CPacket_C2S_RESET_CRAFTPOINT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_RESET_JOBPOINT_REQ
+    {
+    public:
+        CPacket_C2S_RESET_JOBPOINT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_SkillID, u8 in_SkillLv, u32 in_AbilityID, u8 in_AbilityLv, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 SkillID() const;
+        u8 SkillLv() const;
+        u32 AbilityID() const;
+        u8 AbilityLv() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unSkillID;  // offset: 0x4
+        u8 m_ucSkillLv;  // offset: 0x8
+        u32 m_unAbilityID;  // offset: 0xc
+        u8 m_ucAbilityLv;  // offset: 0x10
+        u32 m_unPawnID;  // offset: 0x14
+        bool m_bIsReceived;  // offset: 0x18
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_RETURN_RENTED_PAWN_REQ
+    {
+    public:
+        CPacket_C2S_RETURN_RENTED_PAWN_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo, const MtTypedArray<CDataPawnFeedback>& in_PawnFeedbackList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 SlotNo() const;
+        const MtTypedArray<CDataPawnFeedback>& PawnFeedbackList() const;
+        MtTypedArray<CDataPawnFeedback>& PawnFeedbackList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucSlotNo;  // offset: 0x2
+        MtTypedArray<CDataPawnFeedback> m_PawnFeedbackList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SELL_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_SELL_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataStorageItemUIDList>& in_SellItemList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataStorageItemUIDList>& SellItemList() const;
+        MtTypedArray<CDataStorageItemUIDList>& SellItemList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataStorageItemUIDList> m_SellItemList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE
+    {
+    public:
+        CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE();
+        s32 WritePacket(CPacket* pPacket, const MtMemoryStream& in_Data);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtMemoryStream& Data() const;
+        MtMemoryStream& Data();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtMemoryStream m_Data;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SEND_BINARY_MSG_NOTICE
+    {
+    public:
+        CPacket_C2S_SEND_BINARY_MSG_NOTICE();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIDList, const MtMemoryStream& in_Data);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataCommonU32>& CharacterIDList() const;
+        MtTypedArray<CDataCommonU32>& CharacterIDList();
+        const MtMemoryStream& Data() const;
+        MtMemoryStream& Data();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataCommonU32> m_CharacterIDList;  // offset: 0x8
+        MtMemoryStream m_Data;  // offset: 0x28
+        bool m_bIsReceived;  // offset: 0x50
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_REQ
+    {
+    public:
+        CPacket_C2S_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataOrderConditionInfo>& in_OrderConditionInfoList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataOrderConditionInfo>& OrderConditionInfoList() const;
+        MtTypedArray<CDataOrderConditionInfo>& OrderConditionInfoList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataOrderConditionInfo> m_OrderConditionInfoList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ
     {
     public:
@@ -1501,6 +8477,26 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x0
         MtTypedArray<CDataCommonU32> m_QuestScheduleIdList;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SEND_TELL_MSG_REQ
+    {
+    public:
+        CPacket_C2S_SEND_TELL_MSG_REQ();
+        s32 WritePacket(CPacket* pPacket, const CCommunityCharacterBaseInfo& in_CharacterInfo, const char* in_strMessage);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CCommunityCharacterBaseInfo& CharacterInfo() const;
+        CCommunityCharacterBaseInfo& CharacterInfo();
+        const char* Message() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CCommunityCharacterBaseInfo m_CharacterInfo;  // offset: 0x8
+        MtString m_wstrMessage;  // offset: 0x38
+        bool m_bIsReceived;  // offset: 0x40
     };
 }  // namespace nUserSession
 
@@ -1551,6 +8547,41 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_SET_ARISEN_PROFILE_REQ
+    {
+    public:
+        CPacket_C2S_SET_ARISEN_PROFILE_REQ();
+        s32 WritePacket(CPacket* pPacket, const CArisenProfile& in_ArisenProfile);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CArisenProfile& ArisenProfile() const;
+        CArisenProfile& ArisenProfile();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CArisenProfile m_ArisenProfile;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_CHARACTER_BIN_SAVEDATA_REQ
+    {
+    public:
+        CPacket_C2S_SET_CHARACTER_BIN_SAVEDATA_REQ();
+        s32 WritePacket(CPacket* pPacket, const u8(&in_Bin)[1024]);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        auto Bin() -> u8(&)[1024];
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucBin[1024];  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x402
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ
     {
     public:
@@ -1564,6 +8595,24 @@ namespace nUserSession {
     private:
         u16 m_usError;  // offset: 0x0
         MtTypedArray<CDataCommunicationShortCut> m_ShortcutList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_CONTEXT_BASE_NOTICE
+    {
+    public:
+        CPacket_C2S_SET_CONTEXT_BASE_NOTICE();
+        s32 WritePacket(CPacket* pPacket, const CContextSetBase& in_ContextBase);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CContextSetBase& ContextBase() const;
+        CContextSetBase& ContextBase();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CContextSetBase m_ContextBase;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x28
     };
 }  // namespace nUserSession
@@ -1587,6 +8636,97 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_SET_FAVORITE_PAWN_REQ
+    {
+    public:
+        CPacket_C2S_SET_FAVORITE_PAWN_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_INSTANT_KEY_VALUE_STR_REQ
+    {
+    public:
+        CPacket_C2S_SET_INSTANT_KEY_VALUE_STR_REQ();
+        s32 WritePacket(CPacket* pPacket, const char* in_strKey, const char* in_strValue);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const char* Key() const;
+        const char* Value() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtString m_wstrKey;  // offset: 0x8
+        MtString m_wstrValue;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x18
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_INSTANT_KEY_VALUE_UL_REQ
+    {
+    public:
+        CPacket_C2S_SET_INSTANT_KEY_VALUE_UL_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_Key, u32 in_Value);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Key() const;
+        u32 Value() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unKey;  // offset: 0x4
+        u32 m_unValue;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ
+    {
+    public:
+        CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ();
+        s32 WritePacket(CPacket* pPacket, const CDataItemSort& in_SortData);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CDataItemSort& SortData() const;
+        CDataItemSort& SortData();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CDataItemSort m_SortData;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x418
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_MATCHING_PROFILE_REQ
+    {
+    public:
+        CPacket_C2S_SET_MATCHING_PROFILE_REQ();
+        s32 WritePacket(CPacket* pPacket, const CMatchingProfile& in_MatchingProfile);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CMatchingProfile& MatchingProfile() const;
+        CMatchingProfile& MatchingProfile();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CMatchingProfile m_MatchingProfile;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x40
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_SET_MESSAGE_SET_REQ
     {
     public:
@@ -1601,6 +8741,61 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x0
         MtTypedArray<CDataCharacterMsgSet> m_MessageSetList;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_OBJECTIVE_REQ
+    {
+    public:
+        CPacket_C2S_SET_OBJECTIVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_No, u8 in_Type);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 No() const;
+        u8 Type() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucNo;  // offset: 0x2
+        u8 m_ucType;  // offset: 0x3
+        bool m_bIsReceived;  // offset: 0x4
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_OFF_ABILITY_REQ
+    {
+    public:
+        CPacket_C2S_SET_OFF_ABILITY_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_SlotNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 SlotNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucSlotNo;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_OFF_PAWN_ABILITY_REQ
+    {
+    public:
+        CPacket_C2S_SET_OFF_PAWN_ABILITY_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_SlotNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        u8 SlotNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        u8 m_ucSlotNo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
     };
 }  // namespace nUserSession
 
@@ -1626,6 +8821,62 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_SET_OFF_SKILL_REQ
+    {
+    public:
+        CPacket_C2S_SET_OFF_SKILL_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_Job, u8 in_SlotNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 Job() const;
+        u8 SlotNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucJob;  // offset: 0x2
+        u8 m_ucSlotNo;  // offset: 0x3
+        bool m_bIsReceived;  // offset: 0x4
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_OM_INSTANT_KEY_VALUE_REQ
+    {
+    public:
+        CPacket_C2S_SET_OM_INSTANT_KEY_VALUE_REQ();
+        s32 WritePacket(CPacket* pPacket, const COmData& in_Data);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const COmData& Data() const;
+        COmData& Data();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        COmData m_Data;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x18
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_ONLINE_STATUS_REQ
+    {
+    public:
+        CPacket_C2S_SET_ONLINE_STATUS_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_StatusID, b8 in_IsSaveSetting);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 StatusID() const;
+        b8 IsSaveSetting() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucStatusID;  // offset: 0x2
+        b8 m_bIsSaveSetting;  // offset: 0x3
+        bool m_bIsReceived;  // offset: 0x4
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_SET_PAWN_ABILITY_REQ
     {
     public:
@@ -1647,6 +8898,25 @@ namespace nUserSession {
         u32 m_unAbilityID;  // offset: 0xc
         u8 m_ucAbilityLv;  // offset: 0x10
         bool m_bIsReceived;  // offset: 0x11
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ
+    {
+    public:
+        CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnId, const char* in_strComment);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnId() const;
+        const char* Comment() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnId;  // offset: 0x4
+        MtString m_wstrComment;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
     };
 }  // namespace nUserSession
 
@@ -1698,6 +8968,79 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_SET_PRESET_ABILITY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_SET_PRESET_ABILITY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_PresetNo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        u8 PresetNo() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        u8 m_ucPresetNo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_PRESET_ABILITY_NAME_REQ
+    {
+    public:
+        CPacket_C2S_SET_PRESET_ABILITY_NAME_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_PresetNo, const char* in_strPresetName);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 PresetNo() const;
+        const char* PresetName() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucPresetNo;  // offset: 0x2
+        MtString m_wstrPresetName;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_PRIORITY_QUEST_REQ
+    {
+    public:
+        CPacket_C2S_SET_PRIORITY_QUEST_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_QuestScheduleId);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 QuestScheduleId() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unQuestScheduleId;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_RAID_BOSS_INFO_REQ
+    {
+    public:
+        CPacket_C2S_SET_RAID_BOSS_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, const CRaidBossUploadInfo& in_UploadInfo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const CRaidBossUploadInfo& UploadInfo() const;
+        CRaidBossUploadInfo& UploadInfo();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        CRaidBossUploadInfo m_UploadInfo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x40
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_SET_SHORTCUT_LIST_REQ
     {
     public:
@@ -1735,6 +9078,88 @@ namespace nUserSession {
         u32 m_unSkillID;  // offset: 0x4
         u8 m_ucSkillLv;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SET_WORLD_INFO_REQ
+    {
+    public:
+        CPacket_C2S_SET_WORLD_INFO_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_WorldID, const CWorldInfo& in_WorldInfo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 WorldID() const;
+        const CWorldInfo& WorldInfo() const;
+        CWorldInfo& WorldInfo();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unWorldID;  // offset: 0x4
+        CWorldInfo m_WorldInfo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x68
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_STAMP_BONUS_ADD_TOTAL_NUM_REQ
+    {
+    public:
+        CPacket_C2S_STAMP_BONUS_ADD_TOTAL_NUM_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_STAMP_BONUS_CHECK_REQ
+    {
+    public:
+        CPacket_C2S_STAMP_BONUS_CHECK_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_STAMP_BONUS_GET_LIST_REQ
+    {
+    public:
+        CPacket_C2S_STAMP_BONUS_GET_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_STAMP_BONUS_RECIEVE_REQ
+    {
+    public:
+        CPacket_C2S_STAMP_BONUS_RECIEVE_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_BonusType);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 BonusType() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucBonusType;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
     };
 }  // namespace nUserSession
 
@@ -1916,6 +9341,21 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ
+    {
+    public:
+        CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_SUPPORT_POINT_USE_REQ
     {
     public:
@@ -1930,6 +9370,218 @@ namespace nUserSession {
         u16 m_usError;  // offset: 0x0
         MtTypedArray<CDataUseSupportPoint> m_UsePointList;  // offset: 0x8
         bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SYSTEM_MAIL_DELETE_REQ
+    {
+    public:
+        CPacket_C2S_SYSTEM_MAIL_DELETE_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_Id);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 Id() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullId;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SYSTEM_MAIL_GET_ALL_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_SYSTEM_MAIL_GET_ALL_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_Id);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 Id() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullId;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SYSTEM_MAIL_GET_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_SYSTEM_MAIL_GET_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_Id, const MtTypedArray<CDataCommonU64>& in_AttachmentIdList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 Id() const;
+        const MtTypedArray<CDataCommonU64>& AttachmentIdList() const;
+        MtTypedArray<CDataCommonU64>& AttachmentIdList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullId;  // offset: 0x8
+        MtTypedArray<CDataCommonU64> m_AttachmentIdList;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x30
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SYSTEM_MAIL_GET_LIST_DATA_REQ
+    {
+    public:
+        CPacket_C2S_SYSTEM_MAIL_GET_LIST_DATA_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_Offset, u32 in_Num);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 Offset() const;
+        u32 Num() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unOffset;  // offset: 0x4
+        u32 m_unNum;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SYSTEM_MAIL_GET_LIST_FOOT_REQ
+    {
+    public:
+        CPacket_C2S_SYSTEM_MAIL_GET_LIST_FOOT_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SYSTEM_MAIL_GET_LIST_HEAD_REQ
+    {
+    public:
+        CPacket_C2S_SYSTEM_MAIL_GET_LIST_HEAD_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_SYSTEM_MAIL_GET_TEXT_REQ
+    {
+    public:
+        CPacket_C2S_SYSTEM_MAIL_GET_TEXT_REQ();
+        s32 WritePacket(CPacket* pPacket, u64 in_Id);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u64 Id() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u64 m_ullId;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_TRANING_ROOM_GET_ENEMY_LIST_REQ
+    {
+    public:
+        CPacket_C2S_TRANING_ROOM_GET_ENEMY_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_TRANING_ROOM_SET_ENEMY_REQ
+    {
+    public:
+        CPacket_C2S_TRANING_ROOM_SET_ENEMY_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_ID, u32 in_LV);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 ID() const;
+        u32 LV() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unID;  // offset: 0x4
+        u32 m_unLV;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0xc
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_UPDATE_ARISEN_PROFILE_SHARE_RANGE_REQ
+    {
+    public:
+        CPacket_C2S_UPDATE_ARISEN_PROFILE_SHARE_RANGE_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_CharacterShareRange, u8 in_PawnShareRange);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 CharacterShareRange() const;
+        u8 PawnShareRange() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucCharacterShareRange;  // offset: 0x2
+        u8 m_ucPawnShareRange;  // offset: 0x3
+        bool m_bIsReceived;  // offset: 0x4
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_UPDATE_CHARACTER_EDIT_PARAM_REQ
+    {
+    public:
+        CPacket_C2S_UPDATE_CHARACTER_EDIT_PARAM_REQ();
+        s32 WritePacket(CPacket* pPacket, u8 in_UpdateType, const CEditInfo& in_EditInfo);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u8 UpdateType() const;
+        const CEditInfo& EditInfo() const;
+        CEditInfo& EditInfo();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u8 m_ucUpdateType;  // offset: 0x2
+        CEditInfo m_EditInfo;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x90
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_UPDATE_EQUIP_PRESET_NAME_REQ
+    {
+    public:
+        CPacket_C2S_UPDATE_EQUIP_PRESET_NAME_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PresetNo, const char* in_strPresetName);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PresetNo() const;
+        const char* PresetName() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPresetNo;  // offset: 0x4
+        MtString m_wstrPresetName;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x10
     };
 }  // namespace nUserSession
 
@@ -1953,6 +9605,109 @@ namespace nUserSession {
         u32 m_unType;  // offset: 0xc
         MtString m_wstrPresetName;  // offset: 0x10
         bool m_bIsReceived;  // offset: 0x18
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_UPDATE_EXP_MODE_REQ
+    {
+    public:
+        CPacket_C2S_UPDATE_EXP_MODE_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataJobExpMode>& in_UpdateExpModeList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataJobExpMode>& UpdateExpModeList() const;
+        MtTypedArray<CDataJobExpMode>& UpdateExpModeList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataJobExpMode> m_UpdateExpModeList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_REQ
+    {
+    public:
+        CPacket_C2S_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_REQ();
+        s32 WritePacket(CPacket* pPacket, b8 in_Hide);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 Hide() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bHide;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_UPDATE_HIDE_CHARACTER_LANTERN_REQ
+    {
+    public:
+        CPacket_C2S_UPDATE_HIDE_CHARACTER_LANTERN_REQ();
+        s32 WritePacket(CPacket* pPacket, b8 in_Hide);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 Hide() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bHide;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_UPDATE_HIDE_PAWN_HEAD_ARMOR_REQ
+    {
+    public:
+        CPacket_C2S_UPDATE_HIDE_PAWN_HEAD_ARMOR_REQ();
+        s32 WritePacket(CPacket* pPacket, b8 in_Hide);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 Hide() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bHide;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_UPDATE_HIDE_PAWN_LANTERN_REQ
+    {
+    public:
+        CPacket_C2S_UPDATE_HIDE_PAWN_LANTERN_REQ();
+        s32 WritePacket(CPacket* pPacket, b8 in_Hide);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        b8 Hide() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        b8 m_bHide;  // offset: 0x2
+        bool m_bIsReceived;  // offset: 0x3
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_UPDATE_LAST_BASE_NTC
+    {
+    public:
+        CPacket_C2S_UPDATE_LAST_BASE_NTC();
+        s32 WritePacket(CPacket* pPacket, u32 in_BaseID);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 BaseID() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unBaseID;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
     };
 }  // namespace nUserSession
 
@@ -1999,6 +9754,109 @@ namespace nUserSession {
 }  // namespace nUserSession
 
 namespace nUserSession {
+    class CPacket_C2S_UPDATE_PAWN_SHARE_RANGE_REQ
+    {
+    public:
+        CPacket_C2S_UPDATE_PAWN_SHARE_RANGE_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_ShareRange);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 PawnID() const;
+        u8 ShareRange() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unPawnID;  // offset: 0x4
+        u8 m_ucShareRange;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x9
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_URL_GET_LIST_REQ
+    {
+    public:
+        CPacket_C2S_URL_GET_LIST_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_USER_LIST_MAX_NUM_REQ
+    {
+    public:
+        CPacket_C2S_USER_LIST_MAX_NUM_REQ();
+        s32 WritePacket(CPacket* pPacket, u32 in_MaxNum);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        u32 MaxNum() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        u32 m_unMaxNum;  // offset: 0x4
+        bool m_bIsReceived;  // offset: 0x8
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_USE_BAG_ITEM_REQ
+    {
+    public:
+        CPacket_C2S_USE_BAG_ITEM_REQ();
+        s32 WritePacket(CPacket* pPacket, const char* in_strUID, u32 in_Num);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const char* UID() const;
+        u32 Num() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtString m_wstrUID;  // offset: 0x8
+        u32 m_unNum;  // offset: 0x10
+        bool m_bIsReceived;  // offset: 0x14
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_USE_JOB_ITEMS_REQ
+    {
+    public:
+        CPacket_C2S_USE_JOB_ITEMS_REQ();
+        s32 WritePacket(CPacket* pPacket, const MtTypedArray<CDataItemUIDList>& in_ItemUIDList);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        const MtTypedArray<CDataItemUIDList>& ItemUIDList() const;
+        MtTypedArray<CDataItemUIDList>& ItemUIDList();
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        MtTypedArray<CDataItemUIDList> m_ItemUIDList;  // offset: 0x8
+        bool m_bIsReceived;  // offset: 0x28
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_WARP_END_NTC
+    {
+    public:
+        CPacket_C2S_WARP_END_NTC();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+namespace nUserSession {
     class CPacket_C2S_WARP_REQ
     {
     public:
@@ -2018,3 +9876,1158 @@ namespace nUserSession {
         bool m_bIsReceived;  // offset: 0x10
     };
 }  // namespace nUserSession
+
+namespace nUserSession {
+    class CPacket_C2S_WEATHER_FORECAST_GET_REQ
+    {
+    public:
+        CPacket_C2S_WEATHER_FORECAST_GET_REQ();
+        s32 WritePacket(CPacket* pPacket);
+        s32 ReadPacket(CPacket*);
+        u16 Error() const;
+        bool isReceived() const;
+    private:
+        u16 m_usError;  // offset: 0x0
+        bool m_bIsReceived;  // offset: 0x2
+    };
+}  // namespace nUserSession
+
+inline nUserSession::CPacket_C2S_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_REQ::CPacket_C2S_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_ACHIEVEMENT_GET_PROGRESS_LIST_REQ::CPacket_C2S_ACHIEVEMENT_GET_PROGRESS_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_REQ::CPacket_C2S_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_ACHIEVEMENT_GET_REWARD_LIST_REQ::CPacket_C2S_ACHIEVEMENT_GET_REWARD_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_APPLY_FRIEND_REQ::CPacket_C2S_APPLY_FRIEND_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_APPROVE_FRIEND_REQ::CPacket_C2S_APPROVE_FRIEND_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_AREA_CHANGE_REQ::CPacket_C2S_AREA_CHANGE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_AREA_RANK_UP_REQ::CPacket_C2S_AREA_RANK_UP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_CANCEL_REQ::CPacket_C2S_BAZAAR_CANCEL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_GET_CHARACTER_LIST_REQ::CPacket_C2S_BAZAAR_GET_CHARACTER_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_REQ::CPacket_C2S_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_HISTORY_INFO_REQ::CPacket_C2S_BAZAAR_GET_ITEM_HISTORY_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_INFO_REQ::CPacket_C2S_BAZAAR_GET_ITEM_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ::CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_RECEIVE_PROCEEDS_REQ::CPacket_C2S_BAZAAR_RECEIVE_PROCEEDS_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BAZAAR_RE_EXHIBIT_REQ::CPacket_C2S_BAZAAR_RE_EXHIBIT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BOX_GACHA_DRAW_INFO_REQ::CPacket_C2S_BOX_GACHA_DRAW_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BOX_GACHA_LIST_REQ::CPacket_C2S_BOX_GACHA_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BOX_GACHA_RESET_REQ::CPacket_C2S_BOX_GACHA_RESET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BUY_AREA_QUEST_HINT_REQ::CPacket_C2S_BUY_AREA_QUEST_HINT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CANCEL_CRAFT_REQ::CPacket_C2S_CANCEL_CRAFT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CANCEL_FRIEND_APPLICATION_REQ::CPacket_C2S_CANCEL_FRIEND_APPLICATION_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CANCEL_PRIORITY_QUEST_REQ::CPacket_C2S_CANCEL_PRIORITY_QUEST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CHANGE_CAP_TO_GP_REQ::CPacket_C2S_CHANGE_CAP_TO_GP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CHANGE_JOB_REQ::CPacket_C2S_CHANGE_JOB_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CHANGE_PAWN_JOB_REQ::CPacket_C2S_CHANGE_PAWN_JOB_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CHARACTER_DEAD_NOTICE::CPacket_C2S_CHARACTER_DEAD_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_CHARACTER_DOWN_CANCEL_NOTICE::CPacket_C2S_CHARACTER_DOWN_CANCEL_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_CHARACTER_DOWN_NOTICE::CPacket_C2S_CHARACTER_DOWN_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_CHARACTER_GOLDEN_REVIVE_REQ::CPacket_C2S_CHARACTER_GOLDEN_REVIVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CHARACTER_PENALTY_REVIVE_REQ::CPacket_C2S_CHARACTER_PENALTY_REVIVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CHARACTER_POINT_REVIVE_REQ::CPacket_C2S_CHARACTER_POINT_REVIVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CHARACTER_START_BAD_STATUS_NOTICE::CPacket_C2S_CHARACTER_START_BAD_STATUS_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_CHARGE_REVIVE_POINT_REQ::CPacket_C2S_CHARGE_REVIVE_POINT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CHECK_QUEST_DISTRIBUTION_REQ::CPacket_C2S_CHECK_QUEST_DISTRIBUTION_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_APPROVE_JOIN_REQ::CPacket_C2S_CLAN_APPROVE_JOIN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_BASE_GET_INFO_REQ::CPacket_C2S_CLAN_BASE_GET_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_BASE_RELEASE_REQ::CPacket_C2S_CLAN_BASE_RELEASE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_CANCEL_JOIN_REQ::CPacket_C2S_CLAN_CANCEL_JOIN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_CONCIERGE_GET_LIST_REQ::CPacket_C2S_CLAN_CONCIERGE_GET_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_CONCIERGE_UPDATE_REQ::CPacket_C2S_CLAN_CONCIERGE_UPDATE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_EXPEL_MEMBER_REQ::CPacket_C2S_CLAN_EXPEL_MEMBER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_GET_HISTORY_REQ::CPacket_C2S_CLAN_GET_HISTORY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_GET_INFO_REQ::CPacket_C2S_CLAN_GET_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_GET_JOIN_REQUESTED_LIST_REQ::CPacket_C2S_CLAN_GET_JOIN_REQUESTED_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_GET_MEMBER_LIST_REQ::CPacket_C2S_CLAN_GET_MEMBER_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_GET_MEMBER_NUM_REQ::CPacket_C2S_CLAN_GET_MEMBER_NUM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_GET_MY_INFO_REQ::CPacket_C2S_CLAN_GET_MY_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_GET_MY_JOIN_REQUEST_LIST_REQ::CPacket_C2S_CLAN_GET_MY_JOIN_REQUEST_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_GET_MY_MEMBER_LIST_REQ::CPacket_C2S_CLAN_GET_MY_MEMBER_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_INVITE_ACCEPT_REQ::CPacket_C2S_CLAN_INVITE_ACCEPT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_INVITE_REQ::CPacket_C2S_CLAN_INVITE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_LEAVE_MEMBER_REQ::CPacket_C2S_CLAN_LEAVE_MEMBER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_NEGOTIATE_MASTER_REQ::CPacket_C2S_CLAN_NEGOTIATE_MASTER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_PARTNER_PAWN_DATA_GET_REQ::CPacket_C2S_CLAN_PARTNER_PAWN_DATA_GET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_PARTNER_PAWN_LIST_GET_REQ::CPacket_C2S_CLAN_PARTNER_PAWN_LIST_GET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_REGISTER_JOIN_REQ::CPacket_C2S_CLAN_REGISTER_JOIN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_APPROVE_INVITED_REQ::CPacket_C2S_CLAN_SCOUT_ENTRY_APPROVE_INVITED_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_INVITE_REQ::CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_INVITE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_REQ::CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_REQ::CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_REQ::CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_GET_MY_REQ::CPacket_C2S_CLAN_SCOUT_ENTRY_GET_MY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_INVITE_REQ::CPacket_C2S_CLAN_SCOUT_ENTRY_INVITE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_SEARCH_REQ::CPacket_C2S_CLAN_SCOUT_ENTRY_SEARCH_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SETTING_UPDATE_REQ::CPacket_C2S_CLAN_SETTING_UPDATE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ::CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SHOP_BUY_FUNCTION_ITEM_REQ::CPacket_C2S_CLAN_SHOP_BUY_FUNCTION_ITEM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SHOP_GET_BUFF_ITEM_LIST_REQ::CPacket_C2S_CLAN_SHOP_GET_BUFF_ITEM_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_REQ::CPacket_C2S_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_COG_GET_ID_REQ::CPacket_C2S_COG_GET_ID_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_COG_GET_SESSION_KEY_REQ::CPacket_C2S_COG_GET_SESSION_KEY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_COG_LOGIN_SKIP_DISABLE_REQ::CPacket_C2S_COG_LOGIN_SKIP_DISABLE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_COG_LOGIN_SKIP_FLAG_REQ::CPacket_C2S_COG_LOGIN_SKIP_FLAG_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_COMMUNITY_CHARACTER_STATUS_GET_REQ::CPacket_C2S_COMMUNITY_CHARACTER_STATUS_GET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CYCLE_CONTENTS_PLAY_END_REQ::CPacket_C2S_CYCLE_CONTENTS_PLAY_END_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CYCLE_CONTENTS_PLAY_START_REQ::CPacket_C2S_CYCLE_CONTENTS_PLAY_START_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_REQ::CPacket_C2S_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_GET_QUEST_FLAG_REQ::CPacket_C2S_DEBUG_GET_QUEST_FLAG_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_GET_QUEST_LAYOUT_FLAG_REQ::CPacket_C2S_DEBUG_GET_QUEST_LAYOUT_FLAG_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_MAIN_QUEST_JUMP_REQ::CPacket_C2S_DEBUG_MAIN_QUEST_JUMP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_PROB_DROP_CANCEL_SET::CPacket_C2S_DEBUG_PROB_DROP_CANCEL_SET() {
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_QUEST_LAYOUT_FLAG_SET::CPacket_C2S_DEBUG_QUEST_LAYOUT_FLAG_SET() {
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_QUEST_RESET_ALL_REQ::CPacket_C2S_DEBUG_QUEST_RESET_ALL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_QUEST_RESET_REQ::CPacket_C2S_DEBUG_QUEST_RESET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DEBUG_SET_QUEST_FLAG_REQ::CPacket_C2S_DEBUG_SET_QUEST_FLAG_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DECIDE_CHARACTER_ID_REQ::CPacket_C2S_DECIDE_CHARACTER_ID_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DECIDE_DELIVERY_ITEM_REQ::CPacket_C2S_DECIDE_DELIVERY_ITEM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DELETE_FAVORITE_PAWN_REQ::CPacket_C2S_DELETE_FAVORITE_PAWN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DELETE_MYPAWN_REQ::CPacket_C2S_DELETE_MYPAWN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DLC_GET_BOUGHT_REQ::CPacket_C2S_DLC_GET_BOUGHT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DLC_GET_HISTORY_REQ::CPacket_C2S_DLC_GET_HISTORY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_DLC_USE_REQ::CPacket_C2S_DLC_USE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_END_DISTRIBUTION_QUEST_CANCEL_REQ::CPacket_C2S_END_DISTRIBUTION_QUEST_CANCEL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_END_RETURN_PREPARE_NOTICE::CPacket_C2S_END_RETURN_PREPARE_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_FORCE_START_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_FORCE_START_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_LOCK_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_LOCK_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_MYSELF_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_MYSELF_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_EVENT_END_NTC::CPacket_C2S_EVENT_END_NTC() {
+}
+
+inline nUserSession::CPacket_C2S_EVENT_START_NTC::CPacket_C2S_EVENT_START_NTC() {
+}
+
+inline nUserSession::CPacket_C2S_FURNITURE_LIST_GET_REQ::CPacket_C2S_FURNITURE_LIST_GET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GACHA_LIST_REQ::CPacket_C2S_GACHA_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GAME_TIME_GET_BASEINFO_REQ::CPacket_C2S_GAME_TIME_GET_BASEINFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_ABILITY_COST_REQ::CPacket_C2S_GET_ABILITY_COST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_ACQUIRABLE_ABILITY_LIST_REQ::CPacket_C2S_GET_ACQUIRABLE_ABILITY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_ACQUIRABLE_NORMAL_SKILL_LIST_REQ::CPacket_C2S_GET_ACQUIRABLE_NORMAL_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_ACQUIRABLE_SKILL_LIST_REQ::CPacket_C2S_GET_ACQUIRABLE_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_ALL_JOB_ORB_ELEMENT_LIST_REQ::CPacket_C2S_GET_ALL_JOB_ORB_ELEMENT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_ALL_ORB_ELEMENT_LIST_REQ::CPacket_C2S_GET_ALL_ORB_ELEMENT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AREA_BASE_INFO_LIST_REQ::CPacket_C2S_GET_AREA_BASE_INFO_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AREA_BONUS_LIST_REQ::CPacket_C2S_GET_AREA_BONUS_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AREA_INFO_LIST_REQ::CPacket_C2S_GET_AREA_INFO_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AREA_MASTER_INFO_REQ::CPacket_C2S_GET_AREA_MASTER_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AREA_POINT_DEBUG_REQ::CPacket_C2S_GET_AREA_POINT_DEBUG_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AREA_QUEST_HINT_LIST_REQ::CPacket_C2S_GET_AREA_QUEST_HINT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AREA_RELEASE_LIST_REQ::CPacket_C2S_GET_AREA_RELEASE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AREA_SUPPLY_INFO_REQ::CPacket_C2S_GET_AREA_SUPPLY_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AREA_WARP_POINT_LIST_REQ::CPacket_C2S_GET_AREA_WARP_POINT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_AVAILABLE_BACKGROUND_LIST_REQ::CPacket_C2S_GET_AVAILABLE_BACKGROUND_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_BLACK_LIST_REQ::CPacket_C2S_GET_BLACK_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CAP_REQ::CPacket_C2S_GET_CAP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CAP_TO_GP_CHANGE_LIST_REQ::CPacket_C2S_GET_CAP_TO_GP_CHANGE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CHARACTER_EQUIP_LIST_REQ::CPacket_C2S_GET_CHARACTER_EQUIP_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CHARACTER_PROFILE_REQ::CPacket_C2S_GET_CHARACTER_PROFILE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_COMMUNICATION_SHORTCUT_LIST_REQ::CPacket_C2S_GET_COMMUNICATION_SHORTCUT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CRAFT_IR_COLLECTION_VALUE_LIST_REQ::CPacket_C2S_GET_CRAFT_IR_COLLECTION_VALUE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CRAFT_LOCKED_ELEMENT_LIST_REQ::CPacket_C2S_GET_CRAFT_LOCKED_ELEMENT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CRAFT_PRODUCT_INFO_REQ::CPacket_C2S_GET_CRAFT_PRODUCT_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ::CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CRAFT_SETTING_REQ::CPacket_C2S_GET_CRAFT_SETTING_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CURRENT_SET_ABILITY_LIST_REQ::CPacket_C2S_GET_CURRENT_SET_ABILITY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CURRENT_SET_SKILL_LIST_REQ::CPacket_C2S_GET_CURRENT_SET_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_REQ::CPacket_C2S_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_NEWS_LIST_REQ::CPacket_C2S_GET_CYCLE_CONTENTS_NEWS_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_NOW_POINT_LIST_REQ::CPacket_C2S_GET_CYCLE_CONTENTS_NOW_POINT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_POINT_LIST_REQ::CPacket_C2S_GET_CYCLE_CONTENTS_POINT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_REQ::CPacket_C2S_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_REWARD_REQ::CPacket_C2S_GET_CYCLE_CONTENTS_REWARD_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_REQ::CPacket_C2S_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_STATE_LIST_REQ::CPacket_C2S_GET_CYCLE_CONTENTS_STATE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_DISPEL_ITEM_LIST_REQ::CPacket_C2S_GET_DISPEL_ITEM_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ::CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_END_CONTENTS_GROUP_REQ::CPacket_C2S_GET_END_CONTENTS_GROUP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_EQUIP_PRESET_LIST_REQ::CPacket_C2S_GET_EQUIP_PRESET_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_FAVORITE_PAWN_LIST_REQ::CPacket_C2S_GET_FAVORITE_PAWN_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_FAVORITE_WARP_POINT_LIST_REQ::CPacket_C2S_GET_FAVORITE_WARP_POINT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_FREE_RENTAL_PAWN_LIST_REQ::CPacket_C2S_GET_FREE_RENTAL_PAWN_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_FRIEND_LIST_REQ::CPacket_C2S_GET_FRIEND_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_GAME_SETTING_REQ::CPacket_C2S_GET_GAME_SETTING_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_GP_DETAIL_REQ::CPacket_C2S_GET_GP_DETAIL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_GP_PERIOD_REQ::CPacket_C2S_GET_GP_PERIOD_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_GP_REQ::CPacket_C2S_GET_GP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_INSTANT_KEY_VALUE_UL_REQ::CPacket_C2S_GET_INSTANT_KEY_VALUE_UL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_JOB_CHANGE_LIST_REQ::CPacket_C2S_GET_JOB_CHANGE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_JOB_MASTER_ORDER_PROGRESS_REQ::CPacket_C2S_GET_JOB_MASTER_ORDER_PROGRESS_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_JOB_ORB_TREE_STATUS_LIST_REQ::CPacket_C2S_GET_JOB_ORB_TREE_STATUS_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_LEADER_AREA_RELEASE_LIST_REQ::CPacket_C2S_GET_LEADER_AREA_RELEASE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_LEARNED_ABILITY_LIST_REQ::CPacket_C2S_GET_LEARNED_ABILITY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_LEARNED_NORMAL_SKILL_LIST_REQ::CPacket_C2S_GET_LEARNED_NORMAL_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_LEARNED_SKILL_LIST_REQ::CPacket_C2S_GET_LEARNED_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_LEGEND_PAWN_LIST_REQ::CPacket_C2S_GET_LEGEND_PAWN_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_LIGHT_QUEST_LIST_REQ::CPacket_C2S_GET_LIGHT_QUEST_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_LOGIN_ANNOUNCEMENT_REQ::CPacket_C2S_GET_LOGIN_ANNOUNCEMENT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_LOST_PAWN_LIST_REQ::CPacket_C2S_GET_LOST_PAWN_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_LOT_QUEST_LIST_REQ::CPacket_C2S_GET_LOT_QUEST_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_MAIN_QUEST_COMPLETE_INFO_REQ::CPacket_C2S_GET_MAIN_QUEST_COMPLETE_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_MAIN_QUEST_LIST_REQ::CPacket_C2S_GET_MAIN_QUEST_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_MATCHING_PROFILE_REQ::CPacket_C2S_GET_MATCHING_PROFILE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_MESSAGE_SET_REQ::CPacket_C2S_GET_MESSAGE_SET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_MYPAWN_DATA_REQ::CPacket_C2S_GET_MYPAWN_DATA_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_MYPAWN_LIST_REQ::CPacket_C2S_GET_MYPAWN_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_MY_CHARACTER_PROFILE_REQ::CPacket_C2S_GET_MY_CHARACTER_PROFILE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_NORA_PAWN_LIST_REQ::CPacket_C2S_GET_NORA_PAWN_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_REQ::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_REQ::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_OFFICIAL_PAWN_LIST_REQ::CPacket_C2S_GET_OFFICIAL_PAWN_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_ALL_REQ::CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_ALL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_REQ::CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_ORB_GAIN_EXTEND_PARAM_REQ::CPacket_C2S_GET_ORB_GAIN_EXTEND_PARAM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ::CPacket_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_ABILITY_COST_REQ::CPacket_C2S_GET_PAWN_ABILITY_COST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_EQUIP_LIST_REQ::CPacket_C2S_GET_PAWN_EQUIP_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_HISTORY_LIST_REQ::CPacket_C2S_GET_PAWN_HISTORY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_LEARNED_ABILITY_LIST_REQ::CPacket_C2S_GET_PAWN_LEARNED_ABILITY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_REQ::CPacket_C2S_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_LEARNED_SKILL_LIST_REQ::CPacket_C2S_GET_PAWN_LEARNED_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_REQ::CPacket_C2S_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_SET_ABILITY_LIST_REQ::CPacket_C2S_GET_PAWN_SET_ABILITY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_SET_SKILL_LIST_REQ::CPacket_C2S_GET_PAWN_SET_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PAWN_TOTAL_SCORE_REQ::CPacket_C2S_GET_PAWN_TOTAL_SCORE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PENALTY_HEAL_STAY_PRICE_REQ::CPacket_C2S_GET_PENALTY_HEAL_STAY_PRICE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PLAY_POINT_LIST_REQ::CPacket_C2S_GET_PLAY_POINT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_POST_ITEM_LIST_REQ::CPacket_C2S_GET_POST_ITEM_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PRESET_ABILITY_LIST_REQ::CPacket_C2S_GET_PRESET_ABILITY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_PRIORITY_QUEST_REQ::CPacket_C2S_GET_PRIORITY_QUEST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_QUEST_COMPLETE_LIST_REQ::CPacket_C2S_GET_QUEST_COMPLETE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_QUEST_DETAIL_LIST_REQ::CPacket_C2S_GET_QUEST_DETAIL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_QUEST_LAYOUT_FLAG_REQ::CPacket_C2S_GET_QUEST_LAYOUT_FLAG_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_QUEST_PARTY_BONUS_LIST_REQ::CPacket_C2S_GET_QUEST_PARTY_BONUS_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_QUEST_SCHEDULE_INFO_REQ::CPacket_C2S_GET_QUEST_SCHEDULE_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_REAL_TIME_REQ::CPacket_C2S_GET_REAL_TIME_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_RECENT_CHARACTER_LIST_REQ::CPacket_C2S_GET_RECENT_CHARACTER_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_RECOMMENDED_QUEST_INFO_LIST_REQ::CPacket_C2S_GET_RECOMMENDED_QUEST_INFO_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_DATA_REQ::CPacket_C2S_GET_REGISTERED_PAWN_DATA_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_RELEASE_ABILITY_LIST_REQ::CPacket_C2S_GET_RELEASE_ABILITY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_RELEASE_ORB_ELEMENT_LIST_REQ::CPacket_C2S_GET_RELEASE_ORB_ELEMENT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_RELEASE_SKILL_LIST_REQ::CPacket_C2S_GET_RELEASE_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_RELEASE_WARP_POINT_LIST_REQ::CPacket_C2S_GET_RELEASE_WARP_POINT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_RENTED_PAWN_DATA_REQ::CPacket_C2S_GET_RENTED_PAWN_DATA_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_RENTED_PAWN_LIST_REQ::CPacket_C2S_GET_RENTED_PAWN_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_RETURN_LOCATION_REQ::CPacket_C2S_GET_RETURN_LOCATION_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_REVIVE_CHARGEABLE_TIME_REQ::CPacket_C2S_GET_REVIVE_CHARGEABLE_TIME_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_REVIVE_POINT_REQ::CPacket_C2S_GET_REVIVE_POINT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_REWARD_BOX_LIST_NUM_REQ::CPacket_C2S_GET_REWARD_BOX_LIST_NUM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_REWARD_BOX_LIST_REQ::CPacket_C2S_GET_REWARD_BOX_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SCREEN_SHOT_CATEGORY_REQ::CPacket_C2S_GET_SCREEN_SHOT_CATEGORY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SERVER_LIST_REQ::CPacket_C2S_GET_SERVER_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SET_ABILITY_LIST_REQ::CPacket_C2S_GET_SET_ABILITY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SET_QUEST_INFO_LIST_REQ::CPacket_C2S_GET_SET_QUEST_INFO_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SET_QUEST_LIST_REQ::CPacket_C2S_GET_SET_QUEST_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SET_QUEST_OPEN_DATE_LIST_REQ::CPacket_C2S_GET_SET_QUEST_OPEN_DATE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SET_SKILL_LIST_REQ::CPacket_C2S_GET_SET_SKILL_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SHOP_GOODS_LIST_REQ::CPacket_C2S_GET_SHOP_GOODS_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SHORTCUT_LIST_REQ::CPacket_C2S_GET_SHORTCUT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_SPOT_INFO_LIST_REQ::CPacket_C2S_GET_SPOT_INFO_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_STAGE_LIST_REQ::CPacket_C2S_GET_STAGE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_STAY_PRICE_REQ::CPacket_C2S_GET_STAY_PRICE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_TIME_LIMITED_QUEST_LIST_REQ::CPacket_C2S_GET_TIME_LIMITED_QUEST_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_TUTORIAL_QUEST_LIST_REQ::CPacket_C2S_GET_TUTORIAL_QUEST_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_USER_LIST_REQ::CPacket_C2S_GET_USER_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_WARP_POINT_LIST_REQ::CPacket_C2S_GET_WARP_POINT_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_WORLD_INFO_REQ::CPacket_C2S_GET_WORLD_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_WORLD_MANAGE_QUEST_LIST_REQ::CPacket_C2S_GET_WORLD_MANAGE_QUEST_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_COURSE_GET_AVAILABLE_LIST_REQ::CPacket_C2S_GP_COURSE_GET_AVAILABLE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_COURSE_GET_VALID_LIST_REQ::CPacket_C2S_GP_COURSE_GET_VALID_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_COURSE_USE_FROM_AVAILABLE_REQ::CPacket_C2S_GP_COURSE_USE_FROM_AVAILABLE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_EDIT_GET_GP_PRICE_REQ::CPacket_C2S_GP_EDIT_GET_GP_PRICE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_EDIT_GET_VOICE_LIST_REQ::CPacket_C2S_GP_EDIT_GET_VOICE_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_REQ::CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_VOICE_REQ::CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_VOICE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_DISPLAY_BUY_REQ::CPacket_C2S_GP_SHOP_DISPLAY_BUY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_DISPLAY_GET_LINEUP_REQ::CPacket_C2S_GP_SHOP_DISPLAY_GET_LINEUP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_DISPLAY_GET_TYPE_REQ::CPacket_C2S_GP_SHOP_DISPLAY_GET_TYPE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_GET_BUY_HISTORY_REQ::CPacket_C2S_GP_SHOP_GET_BUY_HISTORY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_GET_CAP_CHARGE_URL_REQ::CPacket_C2S_GP_SHOP_GET_CAP_CHARGE_URL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_GET_COURSE_LINEUP_REQ::CPacket_C2S_GP_SHOP_GET_COURSE_LINEUP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_GET_ITEM_LINEUP_REQ::CPacket_C2S_GP_SHOP_GET_ITEM_LINEUP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GP_SHOP_GET_PAWN_LINEUP_REQ::CPacket_C2S_GP_SHOP_GET_PAWN_LINEUP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GROUP_CHAT_GET_MEMBER_LIST_REQ::CPacket_C2S_GROUP_CHAT_GET_MEMBER_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GROUP_CHAT_INVITE_CHARACTER_REQ::CPacket_C2S_GROUP_CHAT_INVITE_CHARACTER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GROUP_CHAT_KICK_CHARACTER_REQ::CPacket_C2S_GROUP_CHAT_KICK_CHARACTER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GROUP_CHAT_LEAVE_CHARACTER_REQ::CPacket_C2S_GROUP_CHAT_LEAVE_CHARACTER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_HP_RECOVERY_CHARACTER_COMPLETE_NOTICE::CPacket_C2S_HP_RECOVERY_CHARACTER_COMPLETE_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_HP_RECOVERY_COMPLETE_NOTICE::CPacket_C2S_HP_RECOVERY_COMPLETE_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_HP_RECOVERY_PAWN_COMPLETE_NOTICE::CPacket_C2S_HP_RECOVERY_PAWN_COMPLETE_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ::CPacket_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_JOIN_PARTY_MYPAWN_REQ::CPacket_C2S_JOIN_PARTY_MYPAWN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ::CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_LEARN_NORMAL_SKILL_REQ::CPacket_C2S_LEARN_NORMAL_SKILL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ::CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_LOADING_GET_INFO_REQ::CPacket_C2S_LOADING_GET_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_LOBBY_JOIN_REQ::CPacket_C2S_LOBBY_JOIN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_LOBBY_LEAVE_REQ::CPacket_C2S_LOBBY_LEAVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_LOGOUT_REQ::CPacket_C2S_LOGOUT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_LOST_PAWN_GOLDEN_REVIVE_REQ::CPacket_C2S_LOST_PAWN_GOLDEN_REVIVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_LOST_PAWN_POINT_REVIVE_REQ::CPacket_C2S_LOST_PAWN_POINT_REVIVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_LOST_PAWN_REVIVE_REQ::CPacket_C2S_LOST_PAWN_REVIVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_MAIL_DELETE_REQ::CPacket_C2S_MAIL_DELETE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_MAIL_GET_LIST_DATA_REQ::CPacket_C2S_MAIL_GET_LIST_DATA_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_MAIL_GET_LIST_FOOT_REQ::CPacket_C2S_MAIL_GET_LIST_FOOT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_MAIL_GET_LIST_HEAD_REQ::CPacket_C2S_MAIL_GET_LIST_HEAD_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_MAIL_GET_TEXT_REQ::CPacket_C2S_MAIL_GET_TEXT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_MOVE_OUT_SERVER_REQ::CPacket_C2S_MOVE_OUT_SERVER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_MY_ROOM_BGM_UPDATE_REQ::CPacket_C2S_MY_ROOM_BGM_UPDATE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_MY_ROOM_RELEASE_REQ::CPacket_C2S_MY_ROOM_RELEASE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_NG_WORD_GET_LIST_REQ::CPacket_C2S_NG_WORD_GET_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_REQ::CPacket_C2S_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTNER_PAWN_SET_REQ::CPacket_C2S_PARTNER_PAWN_SET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_BREAKUP_REQ::CPacket_C2S_PARTY_BREAKUP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_CHANGE_LEADER_REQ::CPacket_C2S_PARTY_CHANGE_LEADER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_CREATE_REQ::CPacket_C2S_PARTY_CREATE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_GET_CONTENT_NUMBER_REQ::CPacket_C2S_PARTY_GET_CONTENT_NUMBER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_INVITE_CANCEL_REQ::CPacket_C2S_PARTY_INVITE_CANCEL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_INVITE_CHARACTER_REQ::CPacket_C2S_PARTY_INVITE_CHARACTER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_INVITE_ENTRY_CANCEL_REQ::CPacket_C2S_PARTY_INVITE_ENTRY_CANCEL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_INVITE_ENTRY_REQ::CPacket_C2S_PARTY_INVITE_ENTRY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_INVITE_PREPARE_ACCEPT_REQ::CPacket_C2S_PARTY_INVITE_PREPARE_ACCEPT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_INVITE_REFUSE_REQ::CPacket_C2S_PARTY_INVITE_REFUSE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_JOIN_REQ::CPacket_C2S_PARTY_JOIN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_LEAVE_REQ::CPacket_C2S_PARTY_LEAVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_MEMBER_KICK_REQ::CPacket_C2S_PARTY_MEMBER_KICK_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_MEMBER_SET_VALUE_REQ::CPacket_C2S_PARTY_MEMBER_SET_VALUE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PARTY_WARP_REQ::CPacket_C2S_PARTY_WARP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_DEAD_NOTICE::CPacket_C2S_PAWN_DEAD_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_DOWN_CANCEL_NOTICE::CPacket_C2S_PAWN_DOWN_CANCEL_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_DOWN_NOTICE::CPacket_C2S_PAWN_DOWN_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_CANCEL_SALLY_REQ::CPacket_C2S_PAWN_EXPEDITION_CANCEL_SALLY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_REQ::CPacket_C2S_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_REQ::CPacket_C2S_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_MY_SALLY_INFO_REQ::CPacket_C2S_PAWN_EXPEDITION_GET_MY_SALLY_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_REQ::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_REQ::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_INFO_REQ::CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_REWARD_REQ::CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_REWARD_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_EXPEDITION_SALLY_REQ::CPacket_C2S_PAWN_EXPEDITION_SALLY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_GOLDEN_REVIVE_REQ::CPacket_C2S_PAWN_GOLDEN_REVIVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_REQ::CPacket_C2S_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_LIKABILITY_REWARD_LIST_GET_REQ::CPacket_C2S_PAWN_LIKABILITY_REWARD_LIST_GET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_LOST_REQ::CPacket_C2S_PAWN_LOST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_POINT_REVIVE_REQ::CPacket_C2S_PAWN_POINT_REVIVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PAWN_START_BAD_STATUS_NOTICE::CPacket_C2S_PAWN_START_BAD_STATUS_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_PHOTO_GET_AUTH_ADDRESS_REQ::CPacket_C2S_PHOTO_GET_AUTH_ADDRESS_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PHOTO_TAKE_NTC::CPacket_C2S_PHOTO_TAKE_NTC() {
+}
+
+inline nUserSession::CPacket_C2S_PLAY_END_REQ::CPacket_C2S_PLAY_END_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PLAY_ENTRY_CANCEL_REQ::CPacket_C2S_PLAY_ENTRY_CANCEL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PLAY_ENTRY_REQ::CPacket_C2S_PLAY_ENTRY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PLAY_INTERRUPT_ANSWER_REQ::CPacket_C2S_PLAY_INTERRUPT_ANSWER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PLAY_INTERRUPT_REQ::CPacket_C2S_PLAY_INTERRUPT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PLAY_START_REQ::CPacket_C2S_PLAY_START_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PLAY_START_TIMER_REQ::CPacket_C2S_PLAY_START_TIMER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_PRT_READY_SET_RETURN_SESSION::CPacket_C2S_PRT_READY_SET_RETURN_SESSION() {
+}
+
+inline nUserSession::CPacket_C2S_QUEST_CANCEL_REQ::CPacket_C2S_QUEST_CANCEL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_QUEST_COMPLETE_FLAG_CLEAR_REQ::CPacket_C2S_QUEST_COMPLETE_FLAG_CLEAR_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_QUEST_LOG_INFO_REQ::CPacket_C2S_QUEST_LOG_INFO_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_QUEST_ORDER_REQ::CPacket_C2S_QUEST_ORDER_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_QUICK_PARTY_CANCEL_NTC::CPacket_C2S_QUICK_PARTY_CANCEL_NTC() {
+}
+
+inline nUserSession::CPacket_C2S_QUICK_PARTY_ENTRY_REQ::CPacket_C2S_QUICK_PARTY_ENTRY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_QUICK_PARTY_REFUSE_NTC::CPacket_C2S_QUICK_PARTY_REFUSE_NTC() {
+}
+
+inline nUserSession::CPacket_C2S_RANKING_BOARD_LIST_REQ::CPacket_C2S_RANKING_BOARD_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ::CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_REGISTER_FAVORITE_WARP_REQ::CPacket_C2S_REGISTER_FAVORITE_WARP_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_REGISTER_PRESET_ABILITY_REQ::CPacket_C2S_REGISTER_PRESET_ABILITY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_RELEASE_JOB_ORB_ELEMENT_REQ::CPacket_C2S_RELEASE_JOB_ORB_ELEMENT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_RELEASE_ORB_ELEMENT_REQ::CPacket_C2S_RELEASE_ORB_ELEMENT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_RELEASE_PAWN_ORB_ELEMENT_REQ::CPacket_C2S_RELEASE_PAWN_ORB_ELEMENT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_RELEASE_WARP_POINT_REQ::CPacket_C2S_RELEASE_WARP_POINT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_REMOVE_BLACK_LIST_REQ::CPacket_C2S_REMOVE_BLACK_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_REMOVE_FRIEND_REQ::CPacket_C2S_REMOVE_FRIEND_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_RENTAL_PAWN_LOST_REQ::CPacket_C2S_RENTAL_PAWN_LOST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ::CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ::CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_RESET_CRAFTPOINT_REQ::CPacket_C2S_RESET_CRAFTPOINT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_CHARACTER_BIN_SAVEDATA_REQ::CPacket_C2S_SET_CHARACTER_BIN_SAVEDATA_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_FAVORITE_PAWN_REQ::CPacket_C2S_SET_FAVORITE_PAWN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_INSTANT_KEY_VALUE_UL_REQ::CPacket_C2S_SET_INSTANT_KEY_VALUE_UL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_OBJECTIVE_REQ::CPacket_C2S_SET_OBJECTIVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_OFF_ABILITY_REQ::CPacket_C2S_SET_OFF_ABILITY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_OFF_PAWN_ABILITY_REQ::CPacket_C2S_SET_OFF_PAWN_ABILITY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_OFF_SKILL_REQ::CPacket_C2S_SET_OFF_SKILL_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_ONLINE_STATUS_REQ::CPacket_C2S_SET_ONLINE_STATUS_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_PRESET_ABILITY_LIST_REQ::CPacket_C2S_SET_PRESET_ABILITY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_PRIORITY_QUEST_REQ::CPacket_C2S_SET_PRIORITY_QUEST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_STAMP_BONUS_ADD_TOTAL_NUM_REQ::CPacket_C2S_STAMP_BONUS_ADD_TOTAL_NUM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_STAMP_BONUS_CHECK_REQ::CPacket_C2S_STAMP_BONUS_CHECK_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_STAMP_BONUS_GET_LIST_REQ::CPacket_C2S_STAMP_BONUS_GET_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_STAMP_BONUS_RECIEVE_REQ::CPacket_C2S_STAMP_BONUS_RECIEVE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ::CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SYSTEM_MAIL_DELETE_REQ::CPacket_C2S_SYSTEM_MAIL_DELETE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_ALL_ITEM_REQ::CPacket_C2S_SYSTEM_MAIL_GET_ALL_ITEM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_LIST_DATA_REQ::CPacket_C2S_SYSTEM_MAIL_GET_LIST_DATA_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_LIST_FOOT_REQ::CPacket_C2S_SYSTEM_MAIL_GET_LIST_FOOT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_LIST_HEAD_REQ::CPacket_C2S_SYSTEM_MAIL_GET_LIST_HEAD_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_TEXT_REQ::CPacket_C2S_SYSTEM_MAIL_GET_TEXT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_TRANING_ROOM_GET_ENEMY_LIST_REQ::CPacket_C2S_TRANING_ROOM_GET_ENEMY_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_TRANING_ROOM_SET_ENEMY_REQ::CPacket_C2S_TRANING_ROOM_SET_ENEMY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_ARISEN_PROFILE_SHARE_RANGE_REQ::CPacket_C2S_UPDATE_ARISEN_PROFILE_SHARE_RANGE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_REQ::CPacket_C2S_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_HIDE_CHARACTER_LANTERN_REQ::CPacket_C2S_UPDATE_HIDE_CHARACTER_LANTERN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_HIDE_PAWN_HEAD_ARMOR_REQ::CPacket_C2S_UPDATE_HIDE_PAWN_HEAD_ARMOR_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_HIDE_PAWN_LANTERN_REQ::CPacket_C2S_UPDATE_HIDE_PAWN_LANTERN_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_LAST_BASE_NTC::CPacket_C2S_UPDATE_LAST_BASE_NTC() {
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_PAWN_SHARE_RANGE_REQ::CPacket_C2S_UPDATE_PAWN_SHARE_RANGE_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_URL_GET_LIST_REQ::CPacket_C2S_URL_GET_LIST_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_USER_LIST_MAX_NUM_REQ::CPacket_C2S_USER_LIST_MAX_NUM_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_WARP_END_NTC::CPacket_C2S_WARP_END_NTC() {
+}
+
+inline nUserSession::CPacket_C2S_WEATHER_FORECAST_GET_REQ::CPacket_C2S_WEATHER_FORECAST_GET_REQ() {
+}

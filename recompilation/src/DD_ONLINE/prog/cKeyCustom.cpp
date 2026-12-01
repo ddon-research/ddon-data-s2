@@ -111,6 +111,7 @@ cKeyCustomManager::cKeyCustomManager() {
 }
 
 cKeyCustomManager::~cKeyCustomManager() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cKeyCustomManager::createProperty(MtPropertyList& s) {
@@ -147,6 +148,7 @@ __attribute__((weak)) void cKeyCustomManager::checkOverlap() {
 }
 
 bool cKeyCustomManager::isExistOverlap() {
+    // Approximate from the ELF
     if (mCustomArray.mLength != 0) {
         u32 i = 0;
         do {

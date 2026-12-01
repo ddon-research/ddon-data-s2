@@ -49,6 +49,7 @@ inline nCaplink::ChatReadReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 nCaplink::ChatReadReqCtx::MyDTI nCaplink::ChatReadReqCtx::DTI("ChatReadReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
 
 MtObject* nCaplink::ChatReadReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ChatReadReqCtx;
 }
 

@@ -28,6 +28,7 @@ MT_CTSTR rEffectAnim::getExt() const {
 }
 
 bool rEffectAnim::load(MtStream& in) {
+    // Approximate from the ELF
     u32 fileSize = in.getLength();
     if (fileSize != 0) {
         u8* pTempBuff = static_cast<u8*>(MtMemory::mpAllocatorType[7]->memAlloc(fileSize, 16u));
@@ -96,6 +97,7 @@ bool rEffectAnim::load(MtStream& in) {
 }
 
 bool rEffectAnim::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)) != 0) {
         u32 t0 = mParamBuffSize;
@@ -140,6 +142,7 @@ MtUI* rEffectAnim::createUI(MtProperty& prop) {
 }
 
 rEffectAnim::~rEffectAnim() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 120)) == 0) {
         return;
     }
@@ -152,6 +155,7 @@ inline rEffectAnim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 rEffectAnim::MyDTI rEffectAnim::DTI("rEffectAnim", &::cResource::DTI, 128ul, 0u, 0u);
 
 MtObject* rEffectAnim::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rEffectAnim;
 }
 

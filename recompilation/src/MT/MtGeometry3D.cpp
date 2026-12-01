@@ -70,6 +70,7 @@ void MtGeometry::createProperty(MtPropertyList& s) {
 }
 
 void MtGeometry::getBoundingAABB(MtAABB& aabb) const {
+    // Approximate from the ELF
     const f32 t0 = MtVector3::One.y;
     const f32 t1 = MtVector3::One.z;
     aabb.minpos.x = -MtVector3::One.x;

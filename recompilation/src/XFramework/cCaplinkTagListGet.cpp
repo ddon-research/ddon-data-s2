@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::TagListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mTagInfoTbl.mAutoDelete = true;
     if (mTagInfoTbl.mLength != 0) {
@@ -78,6 +79,7 @@ inline nCaplink::TagListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 nCaplink::TagListGetReqCtx::MyDTI nCaplink::TagListGetReqCtx::DTI("TagListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::TagListGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::TagListGetReqCtx;
 }
 

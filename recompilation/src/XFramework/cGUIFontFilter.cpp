@@ -17,6 +17,7 @@ cGUIFontFilter::~cGUIFontFilter() {
 }
 
 void cGUIFontFilter::calcBufferSize(nGUI::MTAG::DRAW& dw) {
+    // Approximate from the ELF
     u32 t0 = dw.totalCharNum;
     u32 t1 = getDrawCharCount();
     dw.totalVertexNum = (t0 * t1) * 4u;

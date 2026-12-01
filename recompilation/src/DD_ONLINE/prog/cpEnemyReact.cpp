@@ -248,6 +248,7 @@ __attribute__((weak)) void cpEnemyReact::addTimer(f32 ftimer) {
 }
 
 bool cpEnemyReact::checkCountConditions(u32 reactCheckType, rEnemyReactResEx* pRes, uDDOModel* pDdoModel, cHitInfoAfter* pHitInfoAfter, cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     bool b14_0;
     if (pDdoModel != nullptr) {
         if (pRes != nullptr) {

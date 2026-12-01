@@ -427,6 +427,7 @@ public:
 public:
     class cBazaarItemPrimLimit : public MtObject
     {
+        friend class sBazaarManager;
     public:
         class MyDTI;
     public:
@@ -480,6 +481,7 @@ public:
 public:
     class cBazaarExhibitItemCtrl : public MtObject
     {
+        friend class sBazaarManager;
     public:
         class MyDTI;
     public:
@@ -869,6 +871,10 @@ inline sBazaarManager::cBazaarCharListCtrl::cBazaarCharListCtrl() {
     this->mUpdateCntOld = 0;
 }
 
+inline s32 sBazaarManager::cBazaarCharListCtrl::getSelectNo() {
+    return this->mSelectNo;
+}
+
 inline void* sBazaarManager::cBazaarCharListData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -928,6 +934,10 @@ inline sBazaarManager::cBazaarItemListData::cBazaarItemListData() {
     this->mItemId = 0;
     this->mEventNum = 0;
     this->mpItemParam = nullptr;
+}
+
+inline u32 sBazaarManager::cBazaarItemListData::getItemId() {
+    return this->mItemId;
 }
 
 inline void* sBazaarManager::cBazaarItemInfoCtrl::operator new(size_t sz, void* p_addr) {

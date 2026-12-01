@@ -59,6 +59,7 @@ __attribute__((weak)) void cParticleGenerator::initParam() {
 }
 
 void cParticleGenerator::resetParam() {
+    // Approximate from the ELF
     this->cParticleManager::resetParam();
     if (((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 104)) >> 12) & 15u) <= 6u) {
         if (((102ul >> static_cast<unsigned long>((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 104)) >> 12) & 15u)) & 1ul) != 0) {
@@ -125,6 +126,7 @@ __attribute__((weak)) bool cParticleGenerator::move() {
 }
 
 void cParticleGenerator::updateConst() {
+    // Approximate from the ELF
     updateWorldMatrix();
     if (mpPath != nullptr) {
         if ((mPathInitFlag & 1u) != 0) {
@@ -165,6 +167,7 @@ bool cParticleGenerator::isDraw(cDraw* pDraw) const {
 }
 
 cParticle* cParticleGenerator::closeParticle(cParticle* pParticle) {
+    // Approximate from the ELF
     pParticle->kill();
     cParticle* t0 = pParticle->mpNext;
     if (pParticle->mpPrev != nullptr) {
@@ -344,6 +347,7 @@ __attribute__((weak)) bool cParticleGenerator::isSynchroBoundary(cSynchronizatio
 }
 
 void cParticleGenerator::applyParticleWorldOffsetLoop(const MtVector3& Offset) {
+    // Approximate from the ELF
     for (cParticle* pParticle = mpMoveTopParticle;;) {
         if (pParticle == nullptr) {
             break;
@@ -766,6 +770,7 @@ __attribute__((weak)) u32 cParticleGenerator::calcVertexPosDiv(sGpuParticle::Par
 }
 
 bool cParticleGenerator::extractLinePos(nPrim::Vertex* pVertex, u32 Max, cEffectValueU32& Line) {
+    // Approximate from the ELF
     nPrim::Vertex* p0_0 = pVertex;
     unsigned int i0_2 = 0xFFFFFFFF;
     f32 v0_4 = mParticleScale * (mParticleScale * 0.1f);
@@ -826,6 +831,7 @@ bool cParticleGenerator::extractLinePos(nPrim::Vertex* pVertex, u32 Max, cEffect
 }
 
 bool cParticleGenerator::extractLinePos(MtVector3* pPos, u32 Max, cEffectValueU32& Line) {
+    // Approximate from the ELF
     MtVector3* p0_0 = pPos;
     unsigned int i0_2 = 0xFFFFFFFF;
     f32 v0_4 = mParticleScale * (mParticleScale * 0.1f);
@@ -896,6 +902,7 @@ __attribute__((weak)) bool cParticleGenerator::setIntervalFrame() {
 }
 
 u32 cParticleGenerator::correctSetNum(u32 SetNum) {
+    // Approximate from the ELF
     if (mParticleVolume == 1) {
         unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 480);
         if (mDecreaseWaitTimer == 0) {
@@ -1052,6 +1059,7 @@ __attribute__((weak)) u32 cParticleGenerator::moveParticlePosCollisionBounce(cPa
 }
 
 void cParticleGenerator::setCollEffect(rEffectList* pEffectList, u32 GroupFlag, u32 MaterialFlag, const MtVector3& Dir, const MtVector3& Pos, u32 Order, u32 AxisType) {
+    // Approximate from the ELF
     if (!mpOwner->isCreateChildUnit()) {
         return;
     }

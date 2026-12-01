@@ -111,6 +111,7 @@ __attribute__((weak)) void cCycleQuestSubCategoryManager::registTask(const RaidB
 }
 
 void cCycleQuestSubCategoryManager::deleteTaskWithoutMainTask() {
+    // Approximate from the ELF
     const u32 taskNum = mQuestTask.mLength;
     if (taskNum != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -179,6 +180,7 @@ cCycleQuestSubCategoryManager::cCycleQuestSubCategoryManager() : cQuestManagerBa
 }
 
 __attribute__((noinline)) cCycleQuestSubCategoryManager::~cCycleQuestSubCategoryManager() {
+    // Approximate from the ELF
     if (mTaskInfo.mLength != 0) {
         u32 v0_0 = mTaskInfo.mLength;
         unsigned int i0_3 = 0;
@@ -237,6 +239,7 @@ __attribute__((weak)) void cCycleQuestSubCategoryManager::move() {
 }
 
 void cCycleQuestSubCategoryManager::release() {
+    // Approximate from the ELF
     if (mSituationInfo.mLength != 0) {
         u32 v0_0 = mSituationInfo.mLength;
         unsigned int i0_3 = 0;

@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::ContentAchievementGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     ::memset(static_cast<void*>(&mAchievement[0]), 0, 2732ul);
     mExtended.mAutoDelete = true;
@@ -78,6 +79,7 @@ inline nCaplink::ContentAchievementGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, 
 nCaplink::ContentAchievementGetReqCtx::MyDTI nCaplink::ContentAchievementGetReqCtx::DTI("ContentAchievementGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
 
 MtObject* nCaplink::ContentAchievementGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentAchievementGetReqCtx;
 }
 
@@ -103,6 +105,7 @@ __attribute__((weak)) void nCaplink::ContentAchievementGetReqCtx::JsonParser::be
 }
 
 void nCaplink::ContentAchievementGetReqCtx::JsonParser::endObject() {
+    // Approximate from the ELF
     nCaplink::cAchievementExtendedInfo* t0 = mpAddInfo;
     if (t0 == nullptr) {
         return;
@@ -156,14 +159,21 @@ void nCaplink::ContentAchievementGetReqCtx::JsonParser::fieldName(MT_CTSTR chars
 }
 
 __attribute__((weak)) void nCaplink::ContentAchievementGetReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ContentAchievementGetReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        auto* t1 = mpParent;
+        char t2[256];
+        ::MtCharset::convertUTF8toSJIS(chars, -1, t2, sizeof(t2));
+        t1->mDetailMessage = t2;
+    } else if (mbAchievement) {
+        ::memcpy(mpListener->mAchievement, chars, sizeof(mpListener->mAchievement));
+    }
 }
 
 __attribute__((weak)) void nCaplink::ContentAchievementGetReqCtx::JsonParser::number(u64 value) {
 }
 
 void nCaplink::ContentAchievementGetReqCtx::JsonParser::number(s64 value) {
+    // Approximate from the ELF
     if (mbCode) {
         mpParent->mCode = static_cast<s32>(static_cast<unsigned int>(value));
     } else {

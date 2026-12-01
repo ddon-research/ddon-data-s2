@@ -59,6 +59,7 @@ void cCamExParamMot::createProperty(MtPropertyList& s) {
 }
 
 cCamExParamMot::~cCamExParamMot() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamMot::createCamImpInstance(uCameraGame* pCamera) const {
@@ -116,6 +117,7 @@ __attribute__((weak)) void cCamImpMot::moveSub(MtVector3& idealCam, MtVector3& i
 }
 
 void cCamImpMot::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
+    // Approximate from the ELF
     uCameraGame* t0 = mpC;
     cameraPos = t0->mIdealPosCam;
     targetPos = t0->mIdealPosTar;
@@ -170,6 +172,7 @@ __attribute__((weak)) void cCamImpMotTar::moveSub(MtVector3& idealCam, MtVector3
 }
 
 void cCamImpMotTar::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
+    // Approximate from the ELF
     uCameraGame* t0 = mpC;
     cameraPos = t0->mIdealPosCam;
     targetPos = t0->mIdealPosTar;

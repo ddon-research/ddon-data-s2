@@ -27,6 +27,7 @@ inline cEmScaleTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cEmScaleTable::MyDTI cEmScaleTable::DTI("cEmScaleTable", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cEmScaleTable::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cEmScaleTable;
 }
 
@@ -61,11 +62,13 @@ template cEmScaleTable* rTbl2<cEmScaleTable>::getData(unsigned int);
 
 template bool rTbl2<cEmScaleTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmScaleTable>::loadCore(MtDataReader&);
 
 template const cEmScaleTable* rTbl2<cEmScaleTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmScaleTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmScaleTable>::~rTbl2();
 

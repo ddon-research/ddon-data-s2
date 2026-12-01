@@ -19,6 +19,7 @@ const MtDTI& uCnsTurnUpper::getDTI() const {
 }
 
 uCnsTurnUpper::uCnsTurnUpper() {
+    // Approximate from the ELF
     mJoint = 0;
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 244) = 0;
     mScl.x = 1.0f;
@@ -65,6 +66,7 @@ void uCnsTurnUpper::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
 }
 
 void uCnsTurnUpper::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpCnsTurnUpperRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsTurnUpper::getResource), reinterpret_cast<MT_MFUNC>(&::uConstraint::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mScl", &mScl, 0u, 0u);
@@ -97,6 +99,7 @@ inline uCnsTurnUpper::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uCnsTurnUpper::MyDTI uCnsTurnUpper::DTI("uCnsTurnUpper", &::uConstraint::DTI, 256ul, 0u, 0u);
 
 MtObject* uCnsTurnUpper::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uCnsTurnUpper;
 }
 

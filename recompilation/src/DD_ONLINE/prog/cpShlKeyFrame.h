@@ -137,6 +137,10 @@ inline cpShlKeyFrame::cpShlKeyFrame() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cShlParamCompKeyFrame::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamCompKeyFrame::DTI)->memAlloc(sz, align, ::cShlParamCompKeyFrame::DTI.::MtDTI::getID());
+}
+
 inline void* cpShlKeyFrame::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cpShlKeyFrame::DTI)->memAlloc(sz, align, ::cpShlKeyFrame::DTI.::MtDTI::getID());
 }

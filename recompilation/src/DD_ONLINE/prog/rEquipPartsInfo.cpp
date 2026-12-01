@@ -27,6 +27,7 @@ void rEquipPartsInfo::clear() {
 }
 
 bool rEquipPartsInfo::load(MtStream& in) {
+    // Approximate from the ELF
     u32 size = in.getLength();
     void* t0 = MtMemoryAllocator::getAllocator(rEquipPartsInfo::DTI)->memAlloc(size, 16u);
     mpHeader = static_cast<HEADER*>(t0);

@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::FriendEntrySendListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mFriendEntryInfoTbl.mAutoDelete = true;
     if (mFriendEntryInfoTbl.mLength != 0) {
@@ -77,6 +78,7 @@ inline nCaplink::FriendEntrySendListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name,
 nCaplink::FriendEntrySendListGetReqCtx::MyDTI nCaplink::FriendEntrySendListGetReqCtx::DTI("FriendEntrySendListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::FriendEntrySendListGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendEntrySendListGetReqCtx;
 }
 

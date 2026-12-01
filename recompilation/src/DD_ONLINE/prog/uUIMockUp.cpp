@@ -58,6 +58,7 @@ void* uUIMockUp::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uUIMockUp::~uUIMockUp() {
+    // Approximate from the ELF
     delList();
     if (mpEdit == nullptr) {
         return;
@@ -120,8 +121,29 @@ void uUIMockUp::setup() {
 }
 
 __attribute__((weak)) void uUIMockUp::setupMyPlayerModel() {
-    DDON_STUB("uUIMockUp::setupMyPlayerModel")
-    /* stub */
+    mCS.lock();
+    mLocalInfo.mMode = MODE_PLAYER;
+    createModel(false);
+    if (mpModel != nullptr) {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer != nullptr) {
+            rCharacterEdit* pRes = cContextInterface::getCharacterEdit(sContextManager::getInstance()->getContextMyPlayer());
+            mpModel->setupEdit(pRes);
+            constexpr size_t t1 = 0x1e58;
+            // workaround
+            mpModel->setMotionList(*reinterpret_cast<rMotionList* const*>(
+                reinterpret_cast<const u8*>(static_cast<const uModel*>(pPlayer)) + t1), 0u);
+            mpModel->setMotion(0u, 0.0f, 0.0f, 1.0f, 0u);
+            mpModel->setAngle(0.0f);
+            if (pRes != nullptr && pRes->mpEditParam != nullptr) {
+                setupCameraDist(pRes->mpEditParam->mHeight.getValue());
+            }
+            resetEquip();
+        }
+        mLocalInfo.mpData = pPlayer;
+    }
+    updateVertices();
+    mCS.unlock();
 }
 
 __attribute__((weak)) void uUIMockUp::setupPawnModel() {
@@ -130,8 +152,32 @@ __attribute__((weak)) void uUIMockUp::setupPawnModel() {
 }
 
 __attribute__((weak)) void uUIMockUp::setupFromSaveData(cCharacterData* pEdit, rMotionList* pmot) {
-    DDON_STUB("uUIMockUp::setupFromSaveData")
-    /* stub */
+    if (pEdit == nullptr) {
+        return;
+    }
+    
+    // workaround
+    mCS.lock();
+    mLocalInfo.mMode = MODE_SAVEDATA;
+    mLocalInfo.mpData = pEdit;
+    mpCharacterData = pEdit;
+    mpMotionList = pmot;
+    createModel(false);
+    
+    if (mpModel != nullptr) {
+        // workaround
+        cCharacterData::stCharacterEdit& t1 =
+            reinterpret_cast<cCharacterData::stCharacterData*>(reinterpret_cast<u8*>(pEdit) + sizeof(MtObject))->mCharacterEdit;
+        mpModel->setupEdit(&t1);
+        mpModel->setMotionList(pmot, 0u);
+        mpModel->setMotion(0u, 0.0f, 0.0f, 1.0f, 0u);
+        mpModel->setAngle(0.0f);
+        setupCameraDist(t1.mHeight);
+        resetEquip();
+    }
+    
+    updateVertices();
+    mCS.unlock();
 }
 
 void uUIMockUp::setupPawnModelContext(const cContextInstHm* pPawnContext) {
@@ -242,6 +288,7 @@ __attribute__((weak)) void uUIMockUp::setMannequinEquip(u32 itemId, s32 color, c
 }
 
 void uUIMockUp::setMannequinEquip(const cContextInstHm* pContext, u32 itemId, s32 color, cItemParam* pParam) {
+    // Approximate from the ELF
     if (pContext == nullptr) {
         u32 t0 = cContextInterface::getSex(sContextManager::getInstance()->getContextMyPlayer());
         const rItemList::rItemParam* pParamRes = sItemManager::getInstance()->getItemParam(itemId);
@@ -282,6 +329,7 @@ __attribute__((weak)) void uUIMockUp::endMannequinMode() {
 }
 
 bool uUIMockUp::isEquipEnable(const cContextInstHm* pContext, u32 itemId) {
+    // Approximate from the ELF
     if (pContext == nullptr) {
         cContextInstHm* t0 = sContextManager::getInstance()->getContextMyPlayer();
         const rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
@@ -430,11 +478,11 @@ u32 uUIMockUp::mRefCount;
 uUIMockUp* uUIMockUp::mMockUpList[5];
 
 __attribute__((weak)) MtObject* uUIMockUp::MyDTI::newInstance() const {
-    DDON_STUB("uUIMockUp::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uUIMockUp;
 }
 
 void uUIMockUp::DispInfo::setMannequineItem(u32 item_id, s32 color, const cItemParam* pItemParam) {
+    // Approximate from the ELF
     mItemData[0].mId = 0;
     mItemData[0].mCraftElementItemNo[2] = 0;
     mItemData[0].mCraftElementItemNo[3] = 0;
@@ -1582,6 +1630,7 @@ void uUIMockUp::DispInfo::setMannequineItem(u32 item_id, s32 color, const cItemP
 }
 
 void uUIMockUp::DispInfo::setItem(u32 item_id, s32 color, const cItemParam* pItemParam) {
+    // Approximate from the ELF
     sItemManager* t0 = sItemManager::getInstance();
     rItemList::rItemParam* pParam = t0->getItemParam(item_id);
     if (pParam == nullptr) {

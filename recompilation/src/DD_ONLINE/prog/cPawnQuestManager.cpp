@@ -53,6 +53,7 @@ __attribute__((weak)) void cPawnQuestManager::getQuestList() {
 }
 
 void cPawnQuestManager::release() {
+    // Approximate from the ELF
     this->cQuestManagerBase::release();
     if (mPawnQuestInfoList.mLength != 0) {
         u32 v0_0 = mPawnQuestInfoList.mLength;
@@ -107,6 +108,7 @@ cPawnQuestManager::cPawnQuestManager() : cQuestManagerBase("Pawn quest") {
 }
 
 cPawnQuestManager::~cPawnQuestManager() {
+    // Approximate from the ELF
     if (mPawnQuestInfoList.mLength != 0) {
         u32 v0_0 = mPawnQuestInfoList.mLength;
         unsigned int i0_3 = 0;

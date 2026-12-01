@@ -150,6 +150,7 @@ inline CDataPresetAbilityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 CDataPresetAbilityParam::MyDTI CDataPresetAbilityParam::DTI("CDataPresetAbilityParam", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataPresetAbilityParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPresetAbilityParam;
 }
 
@@ -250,6 +251,7 @@ inline CDataSkillParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 CDataSkillParam::MyDTI CDataSkillParam::DTI("CDataSkillParam", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataSkillParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataSkillParam;
 }
 

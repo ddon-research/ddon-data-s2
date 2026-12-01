@@ -232,6 +232,7 @@ __attribute__((weak)) void sCaplinkManager::addListener(nCaplink::ContextListene
 }
 
 void sCaplinkManager::updateListener() {
+    // Approximate from the ELF
     if (mListener.mLength != 0) {
         unsigned int i0_3 = 0;
         u32 v1_0;
@@ -319,6 +320,7 @@ void sCaplinkManager::updateListener() {
 }
 
 bool sCaplinkManager::isDispErrorDialog() {
+    // Approximate from the ELF
     if (mListener.mLength != 0) {
         u32 i = 0;
         do {
@@ -387,6 +389,7 @@ __attribute__((weak)) void sCaplinkManager::userProfileContentListGetCallback() 
 }
 
 void sCaplinkManager::userProfileContentModify(MT_CTSTR content_id, MT_CTSTR character_name, MT_CTSTR comment, s8 online_privacy, s8 visible) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -426,6 +429,7 @@ __attribute__((weak)) void sCaplinkManager::userProfileContentModifyCallback() {
 }
 
 void sCaplinkManager::userProfileGet(MT_CTSTR unique_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -487,6 +491,7 @@ __attribute__((weak)) void sCaplinkManager::userIgnoreListGetCallback() {
 }
 
 void sCaplinkManager::userIgnoreRemove(MT_CTSTR unique_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -528,6 +533,7 @@ __attribute__((weak)) void sCaplinkManager::friendEntrySendCallback() {
 }
 
 void sCaplinkManager::friendEntryCancel(MT_CTSTR unique_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -579,6 +585,7 @@ __attribute__((weak)) void sCaplinkManager::friendEntrySendListGetCallback() {
 }
 
 void sCaplinkManager::friendEntryReply(MT_CTSTR unique_id, s32 reply) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -622,6 +629,7 @@ __attribute__((weak)) void sCaplinkManager::friendListGetCallback() {
 }
 
 void sCaplinkManager::friendAttribute(MT_CTSTR unique_id, s8 attribute) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -687,6 +695,7 @@ __attribute__((weak)) void sCaplinkManager::friendTagFreeCallback() {
 }
 
 void sCaplinkManager::friendRelease(MT_CTSTR unique_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -768,6 +777,7 @@ __attribute__((weak)) void sCaplinkManager::contentInviteCallback() {
 }
 
 void sCaplinkManager::contentInviteTotalGet() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -809,6 +819,7 @@ __attribute__((weak)) void sCaplinkManager::contentInviteListGetCallback() {
 }
 
 void sCaplinkManager::contentInviteRemove(MT_CTSTR unique_id, MT_CTSTR content_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -878,6 +889,7 @@ __attribute__((weak)) void sCaplinkManager::chatListGetCallback() {
 }
 
 void sCaplinkManager::chatLastId(s8 id_type, MT_CTSTR unique_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -924,6 +936,7 @@ __attribute__((weak)) void sCaplinkManager::chatSendCallback() {
 }
 
 void sCaplinkManager::chatRead(s32 chat_type, MT_CTSTR unique_id, s32 chat_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -967,6 +980,7 @@ __attribute__((weak)) void sCaplinkManager::chatGroupCreateCallback() {
 }
 
 void sCaplinkManager::chatGroupResign(MT_CTSTR group_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1002,6 +1016,7 @@ __attribute__((weak)) void sCaplinkManager::chatGroupResignCallback() {
 }
 
 void sCaplinkManager::chatGroupRemove(s32 chat_type, MT_CTSTR group_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1037,6 +1052,7 @@ __attribute__((weak)) void sCaplinkManager::chatGroupRemoveCallback() {
 }
 
 void sCaplinkManager::chatGroupMemberAdd(MT_CTSTR group_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1072,6 +1088,7 @@ __attribute__((weak)) void sCaplinkManager::chatGroupMemberAddCallback() {
 }
 
 void sCaplinkManager::chatGroupMemberListGet(MT_CTSTR group_id, s32 offset, s32 count) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1107,6 +1124,7 @@ __attribute__((weak)) void sCaplinkManager::chatGroupMemberListGetCallback() {
 }
 
 void sCaplinkManager::chatGroupMemberReject(MT_CTSTR group_id, MT_CTSTR unique_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1144,6 +1162,7 @@ __attribute__((weak)) void sCaplinkManager::chatGroupMemberRejectCallback() {
 }
 
 void sCaplinkManager::chatGroupMemberLeave(MT_CTSTR group_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1187,6 +1206,7 @@ __attribute__((weak)) void sCaplinkManager::chatGroupListGetCallback() {
 }
 
 void sCaplinkManager::chatGroupModify(MT_CTSTR group_id, MT_CTSTR group_name, s32 group_skin_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1232,6 +1252,7 @@ __attribute__((weak)) void sCaplinkManager::resourcePresetListGetCallback() {
 }
 
 void sCaplinkManager::notify() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1322,6 +1343,7 @@ __attribute__((weak)) void sCaplinkManager::notifyAppListGetCallback() {
 }
 
 void sCaplinkManager::notifyAppRead(s32 notify_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1355,6 +1377,7 @@ __attribute__((weak)) void sCaplinkManager::notifyAppReadCallback() {
 }
 
 void sCaplinkManager::notifyDeviceSetting() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1388,6 +1411,7 @@ __attribute__((weak)) void sCaplinkManager::notifyDeviceSettingCallback() {
 }
 
 void sCaplinkManager::notifyDeviceSettingModify(s8 all, s8 profile, s8 fri, s8 timeline, s8 chat, s8 game) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1421,6 +1445,7 @@ __attribute__((weak)) void sCaplinkManager::notifyDeviceSettingModifyCallback() 
 }
 
 void sCaplinkManager::notifyTimeGet() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1454,6 +1479,7 @@ __attribute__((weak)) void sCaplinkManager::notifyTimeGetCallback() {
 }
 
 void sCaplinkManager::notifyTimeModify(s8 morning, s8 afternoon, s8 evening, s8 midnight) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1525,6 +1551,7 @@ __attribute__((weak)) bool sCaplinkManager::setupWebsocket() {
 }
 
 const sCaplinkManager::cIconUrl* sCaplinkManager::getIconUrlFromIndex(u32 index) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1558,6 +1585,7 @@ __attribute__((weak)) void sCaplinkManager::loadProfIcon(s32 id, MT_CTSTR url) {
 }
 
 bool sCaplinkManager::isLoadingProfIcon(s32 id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1582,6 +1610,7 @@ bool sCaplinkManager::isLoadingProfIcon(s32 id) {
 }
 
 bool sCaplinkManager::setupProfIcon() {
+    // Approximate from the ELF
     if (mRnoProfIcon != 2) {
         if (mRnoProfIcon == 1) {
             sCaplinkManager::getInstance()->resourcePresetListGet(static_cast<s8>(0), static_cast<s32>(mUpdateOffset), static_cast<s32>(mUpdateCount));
@@ -1704,6 +1733,7 @@ __attribute__((weak)) void sCaplinkManager::deleteFriendData(MT_CTSTR unique_id)
 }
 
 u32 sCaplinkManager::getContentIndex(MT_CTSTR content_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1758,6 +1788,7 @@ __attribute__((weak)) void sCaplinkManager::setGroupChatData(const sCaplinkManag
 }
 
 u32 sCaplinkManager::getGroupChatIndex(s8 id_type, MT_CTSTR unique_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1804,6 +1835,7 @@ __attribute__((weak)) void sCaplinkManager::deleteChatMember(MT_CTSTR unique_id)
 }
 
 bool sCaplinkManager::isChatMember(MT_CTSTR unique_id) {
+    // Approximate from the ELF
     if (unique_id != nullptr) {
         u32 v0_9 = mChatMember.mLength;
         if (v0_9 == 0) {
@@ -1833,6 +1865,7 @@ __attribute__((weak)) void sCaplinkManager::sortChatList() {
 }
 
 __attribute__((weak)) void sCaplinkManager::clearChatList() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1934,6 +1967,7 @@ __attribute__((weak)) void sCaplinkManager::clearChatList() {
 }
 
 __attribute__((weak)) void sCaplinkManager::addChatList(const nCaplink::WebsocketNotifyChat* notify) {
+    // Approximate from the ELF
     if (notify == nullptr) {
         return;
     }
@@ -1990,6 +2024,7 @@ __attribute__((weak)) sCaplinkManager::cChatInfo* sCaplinkManager::createChatInf
 }
 
 nCaplink::cUserBaseInfo* sCaplinkManager::getChatListUser(u32 index) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2023,6 +2058,7 @@ __attribute__((weak)) void sCaplinkManager::resetDate() {
 }
 
 void sCaplinkManager::resetList() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3062,6 +3098,7 @@ __attribute__((weak)) void sCaplinkManager::resetFriendList() {
 }
 
 __attribute__((weak)) void sCaplinkManager::setReqFlag(u32 flag, bool isDispError) {
+    // Approximate from the ELF
     if (flag <= 10u) {
         if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer()) {
             if (mThreadSafe || (cSystem::mJobSafe)) {
@@ -3138,6 +3175,7 @@ void sCaplinkManager::reqGroupChatListUpdate(bool isDispError) {
 }
 
 void sCaplinkManager::reqChatListUpdate(s32 id_type, MT_CTSTR id, bool is_forward) {
+    // Approximate from the ELF
     if (id == nullptr) {
         return;
     }
@@ -3408,6 +3446,7 @@ __attribute__((weak)) MtObject* sCaplinkManager::cProfIconLoader::MyDTI::newInst
 }
 
 void sCaplinkManager::cDate::copy(MtTime& t) {
+    // Approximate from the ELF
     if (t.mTime == (MtTime::mTmTime)) {
         mYear = static_cast<unsigned short>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 20)) + 1900u);
         mMonth = static_cast<unsigned char>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 16)) + 1u);

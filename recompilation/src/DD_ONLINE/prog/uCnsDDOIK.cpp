@@ -85,6 +85,7 @@ __attribute__((weak)) MtVector3 uCnsDDOIK::calcUpVectorArm(const MtVector3& Inne
 }
 
 __attribute__((noinline)) uCnsDDOIK::~uCnsDDOIK() {
+    // Approximate from the ELF
     if (mpCnsIKRes == nullptr) {
         return;
     }
@@ -105,6 +106,7 @@ MtUI* uCnsDDOIK::createUI(MtProperty& prop) {
 }
 
 void uCnsDDOIK::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpCnsIKRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsDDOIK::getResource), reinterpret_cast<MT_MFUNC>(&::uCnsDDOIK::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "Dir", reinterpret_cast<s32*>(&(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 484))), 0u, 0u);
@@ -255,6 +257,7 @@ __attribute__((weak)) void uCnsDDOIK::setJointInfoNum(s32 Num) {
 static auto ddon_emit_0x01ad36f0 __attribute__((used)) = &uCnsDDOIK::getJointInfoNum;
 
 u32 uCnsDDOIK::getDependentJointNum() {
+    // Approximate from the ELF
     if (mEffectorTargetModelEnable) {
         if (mpEffectorTargetModel != nullptr) {
             if (mpEffectorTargetModel->mJointTable[*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 3832)] != 0xFF) {
@@ -280,6 +283,7 @@ u32 uCnsDDOIK::getDependentJointNum() {
 }
 
 uModel::Joint* uCnsDDOIK::getDependentJoint(u32 Idx) {
+    // Approximate from the ELF
     if (mEffectorTargetModelEnable) {
         if (!mUpVectorTargetModelEnable) {
             if (mpEffectorTargetModel != nullptr) {
@@ -325,6 +329,7 @@ __attribute__((weak)) void uCnsDDOIK::draw(cDraw* pDraw) {
 }
 
 void uCnsDDOIK::setPri(u32 Pri) {
+    // Approximate from the ELF
     this->uConstraint::setPri(Pri);
     for (s32 i = 0; i <= 3; i += 1) {
         if (mJointInfo[i].mJntNo == -1) {
@@ -351,6 +356,7 @@ void uCnsDDOIK::setEffectorPos(const MtVector3& Pos) {
 }
 
 void uCnsDDOIK::setEffectorRot(const MtMatrix& mat) {
+    // Approximate from the ELF
     mEffectorMat.m[0].x = mat.m[0].x;
     mEffectorMat.m[0].y = mat.m[0].y;
     mEffectorMat.m[0].z = mat.m[0].z;
@@ -383,8 +389,7 @@ inline uCnsDDOIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 uCnsDDOIK::MyDTI uCnsDDOIK::DTI("uCnsDDOIK", &::uConstraint::DTI, 3904ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uCnsDDOIK::MyDTI::newInstance() const {
-    DDON_STUB("uCnsDDOIK::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uCnsDDOIK;
 }
 
 const MtDTI& uCnsDDOIK::JointInfo::getDTI() const {
@@ -425,6 +430,7 @@ inline uCnsDDOIK::JointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 uCnsDDOIK::JointInfo::MyDTI uCnsDDOIK::JointInfo::DTI("uCnsDDOIK::JointInfo", &::MtObject::DTI, 672ul, 0u, 0u);
 
 MtObject* uCnsDDOIK::JointInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uCnsDDOIK::JointInfo;
 }
 

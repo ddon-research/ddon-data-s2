@@ -57,6 +57,7 @@ inline nCaplink::LoginCogKeyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 nCaplink::LoginCogKeyReqCtx::MyDTI nCaplink::LoginCogKeyReqCtx::DTI("LoginCogKeyReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
 
 MtObject* nCaplink::LoginCogKeyReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::LoginCogKeyReqCtx;
 }
 

@@ -141,6 +141,7 @@ __attribute__((weak)) s32 rEditStageParam::getStageListNo(u32 type, u32 index) {
 }
 
 u32 rEditStageParam::getStageListNum(u32 type) {
+    // Approximate from the ELF
     unsigned int v1_3;
     if (type >= getListNum()) {
         v1_3 = 0;
@@ -231,6 +232,7 @@ bool rEditStageParam::Info::load(MtDataReader& r) {
 }
 
 bool rEditStageParam::Info::save(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeString(&mModelSdl[0]);
     w.writeString(&mFilterSdl[0]);
     w.writeString(&mLightSdl[0]);

@@ -47,6 +47,7 @@ void uStageCraftPawnCtrl::setup() {
 }
 
 void uStageCraftPawnCtrl::move() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) == 1) {
         moveMain();
     } else {
@@ -65,6 +66,7 @@ void uStageCraftPawnCtrl::move() {
 }
 
 void uStageCraftPawnCtrl::requestUpdatePawn() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 8)) != 1) {
         return;
     }
@@ -81,6 +83,7 @@ __attribute__((weak)) void uStageCraftPawnCtrl::moveMain() {
 }
 
 __attribute__((weak)) void uStageCraftPawnCtrl::updatePawnList() {
+    // Approximate from the ELF
     memset(static_cast<void*>(&mMainPawnList[0]), 0, 640ul);
     if (sCraftManager::getInstance()->getMyPawnNum() > 0) {
         for (int i0_3 = 0;;) {
@@ -138,6 +141,7 @@ __attribute__((weak)) void uStageCraftPawnCtrl::updateWorkPawnDispCore(u32(*Pawn
 }
 
 void uStageCraftPawnCtrl::onDispPawn(uControlNpc* pCtrlNpc, u32 PawnId) {
+    // Approximate from the ELF
     cNetGameServer* v1_0;
     if (pCtrlNpc == nullptr) {
         return;

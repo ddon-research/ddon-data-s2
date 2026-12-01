@@ -119,6 +119,7 @@ void uGUIMap::kill() {
 }
 
 void uGUIMap::draw(cDraw* pDraw) {
+    // Approximate from the ELF
     mIsDrawMap = false;
     if ((mFuncF & 2u) == 0) {
         if (mpInstNull_ofst != nullptr) {
@@ -134,6 +135,7 @@ void uGUIMap::draw(cDraw* pDraw) {
 }
 
 void uGUIMap::updatePtr() {
+    // Approximate from the ELF
     if (mpSubMenu != nullptr) {
         if (!mpSubMenu->isEnable()) {
             mpSubMenu = nullptr;
@@ -176,6 +178,7 @@ __attribute__((weak)) void uGUIMap::updateDisp() {
 }
 
 void uGUIMap::changeLandType() {
+    // Approximate from the ELF
     u32 t0 = sMarker::getInstance()->getDispFieldAreaIdFromLandId(static_cast<u32>(mLandType));
     MT_CTSTR t1 = sMarker::getInstance()->getFieldAreaName(t0);
     if (mpObjMsgLand != nullptr) {
@@ -313,6 +316,7 @@ __attribute__((weak)) void uGUIMap::evSubMenu() {
 }
 
 void uGUIMap::setupMarker() {
+    // Approximate from the ELF
     if (mMarker.mLength != 0) {
         u32 v0_0 = mMarker.mLength;
         unsigned int i0_3 = 0;
@@ -430,6 +434,7 @@ void uGUIMap::execPosition() {
 }
 
 void uGUIMap::execFooter() {
+    // Approximate from the ELF
     if (mpInstMask != nullptr) {
         if (mpInstFooter != nullptr) {
             const MtDTI& t0 = mpInstFooter->getDTI();
@@ -505,6 +510,7 @@ __attribute__((weak)) void uGUIMap::zoomInput() {
 }
 
 __attribute__((weak)) void uGUIMap::markerInput() {
+    // Approximate from the ELF
     if (isEnableControlExecution()) {
         if (sInputManager::getInstance()->getKeyCommon(nKeyCustom::KEY_CUSTOM_UI_MAP_FREEMARKER, nKeyCustom::GET_TRG, nKeyCustom::MODE_CUSTOM, 0u) == 0) {
             return;
@@ -625,6 +631,7 @@ __attribute__((weak)) MtVector3 uGUIMap::getNearPlayerPosCalc(const nMarker::cMa
 }
 
 u32 uGUIMap::submenuCallBack(MtObject* pDummy, MtObject* pUnit) {
+    // Approximate from the ELF
     if (pUnit != nullptr) {
         cLandId* pId = static_cast<cLandId*>(pUnit);
         u32 t0 = pId->mLandId;
@@ -654,8 +661,7 @@ __attribute__((weak)) void uGUIMap::changeSubMenuDispState() {
 }
 
 __attribute__((weak)) MtObject* uGUIMap::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMap::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIMap;
 }
 
 const MtDTI& uGUIMap::cLandId::getDTI() const {
@@ -675,6 +681,7 @@ const MtDTI& uGUIMap::cMarker::getDTI() const {
 }
 
 uGUIMap::cMarker::~cMarker() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIMap::cMarker::setMarkerPos(f32 fZoomRate, f32 fRot, MtFloat2 wh, MtFloat4 rect) {
@@ -718,6 +725,7 @@ inline uGUIMap::cMarkerLandInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 uGUIMap::cMarkerLandInfo::MyDTI uGUIMap::cMarkerLandInfo::DTI("uGUIMap::cMarkerLandInfo", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* uGUIMap::cMarkerLandInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIMap::cMarkerLandInfo;
 }
 

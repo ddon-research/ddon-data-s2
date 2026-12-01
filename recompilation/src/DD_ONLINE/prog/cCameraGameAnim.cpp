@@ -108,6 +108,7 @@ cCamExParamAnim::cCamExParamAnim() {
 }
 
 cCamExParamAnim::~cCamExParamAnim() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamAnim::createCamImpInstance(uCameraGame* pCamera) const {
@@ -150,6 +151,7 @@ void cCamExParamAnim2::createProperty(MtPropertyList& s) {
 }
 
 cCamExParamAnim2::~cCamExParamAnim2() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamAnim2::createCamImpInstance(uCameraGame* pCamera) const {
@@ -206,6 +208,7 @@ __attribute__((weak)) void cCamImpAnim::moveSub(MtVector3& idealCam, MtVector3& 
 }
 
 void cCamImpAnim::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
+    // Approximate from the ELF
     uCameraGame* t0 = mpC;
     cameraPos = t0->mIdealPosCam;
     targetPos = t0->mIdealPosTar;
@@ -260,8 +263,7 @@ inline cCamImpAnim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cCamImpAnim::MyDTI cCamImpAnim::DTI("cCamImpAnim", &::cCamImpBase::DTI, 7616ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cCamImpAnim::MyDTI::newInstance() const {
-    DDON_STUB("cCamImpAnim::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cCamImpAnim;
 }
 
 const MtDTI& cCamImpAnimTar::getDTI() const {
@@ -298,6 +300,7 @@ __attribute__((weak)) void cCamImpAnimTar::moveSub(MtVector3& idealCam, MtVector
 }
 
 void cCamImpAnimTar::interporateSub(MtVector3& cameraPos, MtVector3& targetPos) {
+    // Approximate from the ELF
     uCameraGame* t0 = mpC;
     cameraPos = t0->mIdealPosCam;
     targetPos = t0->mIdealPosTar;

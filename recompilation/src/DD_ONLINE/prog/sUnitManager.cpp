@@ -34,6 +34,7 @@ sUnitManager::sUnitManager() {
 }
 
 __attribute__((noinline)) sUnitManager::~sUnitManager() {
+    // Approximate from the ELF
     if (mLODDistData.mLength != 0) {
         u32 v0_0 = mLODDistData.mLength;
         unsigned int i0_3 = 0;
@@ -113,6 +114,7 @@ __attribute__((weak)) bool sUnitManager::update() {
 }
 
 void sUnitManager::addUnit(uBaseModel* p, u32 unique_id, u32 line, u64 unit_group, u32 add_type) {
+    // Approximate from the ELF
     if (p == nullptr) {
         return;
     }
@@ -201,6 +203,7 @@ __attribute__((weak)) void sUnitManager::releaseUnit(uBaseModel* p) {
 }
 
 void sUnitManager::releaseUnit(u32 uniqId) {
+    // Approximate from the ELF
     uBaseModel* p = getLayoutUnit(uniqId);
     if (p != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
@@ -286,6 +289,7 @@ void sUnitManager::releaseUnit(u32 uniqId) {
 }
 
 __attribute__((weak)) void sUnitManager::releaseUnitAll() {
+    // Approximate from the ELF
     update();
     u32 num = mRefArray.mLength;
     if (num != 0) {
@@ -321,6 +325,7 @@ __attribute__((weak)) void sUnitManager::releaseUnitAll() {
 }
 
 uBaseModel* sUnitManager::getLayoutUnit(u32 uid) {
+    // Approximate from the ELF
     u32 num = mRefArray.mLength;
     if (num != 0) {
         MtObject* * v0_1 = mRefArray.getBuffer();

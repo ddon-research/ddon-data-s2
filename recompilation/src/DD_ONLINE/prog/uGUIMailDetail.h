@@ -211,6 +211,14 @@ inline void uGUIMailDetail::evCancel() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIMailDetail::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMailDetail::DTI);
+}
+
+inline void* uGUIMailDetail::operator new(size_t sz, u32 align) {
+    return uGUIMailDetail::getAllocator()->memAlloc(sz, align, uGUIMailDetail::DTI.getID());
+}
+
 inline void uGUIMailDetail::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMailDetail::DTI)->memFree(p_addr);
 }

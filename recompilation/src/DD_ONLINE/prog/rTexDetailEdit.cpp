@@ -20,6 +20,7 @@ const MtDTI& rTexDetailEdit::getDTI() const {
 }
 
 rTexDetailEdit::~rTexDetailEdit() {
+    // Approximate from the ELF
     if (mEditList.mLength != 0) {
         u32 v0_0 = mEditList.mLength;
         unsigned int i0_3 = 0;
@@ -62,6 +63,7 @@ bool rTexDetailEdit::create() {
 }
 
 void rTexDetailEdit::clear() {
+    // Approximate from the ELF
     if (mEditList.mLength != 0) {
         u32 v0_0 = mEditList.mLength;
         unsigned int i0_3 = 0;

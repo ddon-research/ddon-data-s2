@@ -27,6 +27,7 @@ const MtDTI& cWepCateResTbl::getDTI() const {
 }
 
 cWepCateResTbl::~cWepCateResTbl() {
+    // Approximate from the ELF
 }
 
 void cWepCateResTbl::createProperty(MtPropertyList& s) {
@@ -84,6 +85,7 @@ template cWepCateResTbl* rTbl2<cWepCateResTbl>::getData(unsigned int);
 
 template bool rTbl2<cWepCateResTbl>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cWepCateResTbl>::loadCore(MtDataReader&);
 
 template const cWepCateResTbl* rTbl2<cWepCateResTbl>::getData(unsigned int) const;

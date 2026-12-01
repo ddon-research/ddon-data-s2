@@ -88,6 +88,7 @@ __attribute__((weak)) void uGUIClanScout::setupControls() {
 }
 
 void uGUIClanScout::updateControls() {
+    // Approximate from the ELF
     mControlMgr.offAllFocus();
     mControlMgr.setCategoryFocus(0u, true);
     if (static_cast<int>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanScoutEntryListPacket()->m_SearchResult.mLength) > 0) {
@@ -151,6 +152,7 @@ __attribute__((weak)) void uGUIClanScout::moveInput() {
 }
 
 void uGUIClanScout::moveEvent() {
+    // Approximate from the ELF
     const u32 event_id = getInputEvent();
     mPageListScoutEntry.moveEvent(event_id);
     if ((mInputEventId & 0xFFFFFFFEu) != 52) {
@@ -170,6 +172,7 @@ u32 uGUIClanScout::evCtrlCancel(cControl::Message* msg) {
 }
 
 void uGUIClanScout::onUpdateInit() {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 4396) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 4396)) | 2;
 }
 
@@ -186,8 +189,7 @@ inline uGUIClanScout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uGUIClanScout::MyDTI uGUIClanScout::DTI("uGUIClanScout", &::uGUIClanScoutBase::DTI, 5888ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIClanScout::MyDTI::newInstance() const {
-    DDON_STUB("uGUIClanScout::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIClanScout;
 }
 
 __attribute__((weak)) void uGUIClanScout::ScoutEntry::setup(s32 index, uGUIClanScout* owner, cGUIInstNull* pINST_Null, cGUIInstance* pINST_duplicated) {
@@ -328,9 +330,11 @@ uGUIClanScoutEntry::uGUIClanScoutEntry() {
 }
 
 uGUIClanScoutEntry::~uGUIClanScoutEntry() {
+    // Approximate from the ELF
 }
 
 s32 uGUIClanScoutEntry::getSMenuCursorY() {
+    // Approximate from the ELF
     const s32 pos_v = mControlMgr.getCurrentPos(0u);
     switch (static_cast<unsigned int>(pos_v)) {
         case 0:
@@ -404,6 +408,7 @@ __attribute__((weak)) void uGUIClanScoutEntry::moveInput() {
 }
 
 void uGUIClanScoutEntry::moveEvent() {
+    // Approximate from the ELF
     if (static_cast<int>(getInputEvent()) <= 55) {
         if (getInputEvent() == 4) {
             evDecide();
@@ -458,6 +463,7 @@ __attribute__((weak)) void uGUIClanScoutEntry::evDecide() {
 }
 
 __attribute__((weak)) void uGUIClanScoutEntry::evCheckListDecide() {
+    // Approximate from the ELF
     sMenu* v0_10 = sMenu::getInstance();
     s32 t0 = mControlMgr.getCurrentPos(0u);
     if (t0 != 2) {
@@ -590,6 +596,7 @@ void uGUIClanScoutEntry::onUpdateInit() {
 }
 
 void uGUIClanScoutEntry::onUpdateWait() {
+    // Approximate from the ELF
     updateFocus();
     u32 i = 0;
     if (mRefrenceUIArray.mLength != 0) {
@@ -610,7 +617,6 @@ inline uGUIClanScoutEntry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 uGUIClanScoutEntry::MyDTI uGUIClanScoutEntry::DTI("uGUIClanScoutEntry", &::uGUIClanScoutBase::DTI, 6496ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIClanScoutEntry::MyDTI::newInstance() const {
-    DDON_STUB("uGUIClanScoutEntry::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIClanScoutEntry;
 }
 

@@ -652,6 +652,7 @@ bool cEditParam::load(MtDataReader& in) {
 }
 
 bool cEditParam::save(MtDataWriter& out) {
+    // Approximate from the ELF
     out.writeU32(mVersion);
     out.writeU32(mUnitType);
     out.writeU32(mFlag);
@@ -942,6 +943,7 @@ __attribute__((weak)) void cEditParam::copy(const cEditParam* pSrc, bool DoNotCo
 }
 
 void cEditParam::copyConstValue(u32 sex) {
+    // Approximate from the ELF
     if (sex != 0) {
         cResource* pRes = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_HUMAN_F_PRESET_EDT", 1u, false);
         if (pRes != nullptr) {
@@ -1039,6 +1041,7 @@ void cEditParam::copyToCharacterData(cCharacterData::stCharacterEdit* pDst) {
 }
 
 void cEditParam::copyFromCharacterData(const cCharacterData::stCharacterEdit* pSrc) {
+    // Approximate from the ELF
     mVersion = pSrc->mVersion;
     const u8 t0 = pSrc->mBodyType;
     mBodyType = t0;
@@ -1218,6 +1221,7 @@ void cEditParam::copyFromCharacterData(const cCharacterData::stCharacterEdit* pS
 }
 
 void cEditParam::copyToStrageData(cStorageDataEdit* pDstData) const {
+    // Approximate from the ELF
     if (pDstData == nullptr) {
         return;
     }
@@ -1286,6 +1290,7 @@ void cEditParam::copyToStrageData(cStorageDataEdit* pDstData) const {
 }
 
 void cEditParam::copyFromStrageData(const cStorageDataEdit* pSrcData) {
+    // Approximate from the ELF
     if (pSrcData == nullptr) {
         return;
     }

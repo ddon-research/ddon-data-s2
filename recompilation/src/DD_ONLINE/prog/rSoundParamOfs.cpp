@@ -109,11 +109,13 @@ template cSoundParamOfs* rTbl2<cSoundParamOfs>::getData(unsigned int);
 
 template bool rTbl2<cSoundParamOfs>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cSoundParamOfs>::loadCore(MtDataReader&);
 
 template const cSoundParamOfs* rTbl2<cSoundParamOfs>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cSoundParamOfs>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cSoundParamOfs>::~rTbl2();
 

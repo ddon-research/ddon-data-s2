@@ -137,6 +137,7 @@ void* cpJob05::operator new(size_t sz, u32 align) {
 }
 
 cpJob05::~cpJob05() {
+    // Approximate from the ELF
 }
 
 void cpJob05::setup() {
@@ -349,8 +350,36 @@ __attribute__((weak)) bool cpJob05::changeElement(cpJob05::CHANGE_ELEMENT_MODE m
 }
 
 __attribute__((weak)) nDDOGame::ELEMENT_TYPE cpJob05::getEnchantType() {
-    DDON_STUB("cpJob05::getEnchantType")
-    return {};
+    uHuman* const t1 = mpHuman;
+    if (t1 == nullptr) {
+        return nDDOGame::ELEMENT_TYPE_FIRE;
+    }
+    if (!t1->isMaster()) {
+        cContextInterface& Con = t1->mContextInterface;
+        switch (static_cast<u16>((cContextInterface::getCustomWork(Con.mpContextInstance, Con.mpContextCharacter) >> 8) & 7)) {
+        case 0:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+            break;
+        case 1:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_ICE;
+            break;
+        case 2:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_THUNDER;
+            break;
+        case 3:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_HOLY;
+            break;
+        case 4:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_DARK;
+            break;
+        default:
+            mEnchantType = nDDOGame::ELEMENT_TYPE_FIRE;
+            break;
+        }
+        resetGuardCharge();
+        addGuardCharge(cContextInterface::getFJobWork0(Con.mpContextInstance), true);
+    }
+    return mEnchantType;
 }
 
 bool cpJob05::isElementChangeAction() const {
@@ -358,6 +387,7 @@ bool cpJob05::isElementChangeAction() const {
 }
 
 nHuman::HM_SKILL_LV cpJob05::getElementChangeLV() const {
+    // Approximate from the ELF
     nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8220u, nHuman::JOB_ID_05);
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
     if (t0 != 0) {
@@ -385,6 +415,7 @@ __attribute__((weak)) void cpJob05::subGuardChargeStockSize(f32 stockNum) {
 }
 
 bool cpJob05::isButtonNagaoshi(u32 inputType) const {
+    // Approximate from the ELF
     if (inputType == 8) {
         const f32 t0 = mRBButtonTimer;
         return t0 > mpHuman->getJobAdjustParam(49u);
@@ -403,6 +434,7 @@ __attribute__((weak)) void cpJob05::callbackEquipJob(nCharacterData::EQUIP_SLOT_
 }
 
 bool cpJob05::checkSkillLevel(s32 ActNo, nHuman::HM_SKILL_LV skillLv) const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (static_cast<unsigned int>(ActNo - 8213) <= 2) {
             nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8213u, nHuman::JOB_ID_05);

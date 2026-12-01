@@ -26,6 +26,7 @@ namespace nEnemy {
 }  // namespace nEnemy
 
 // Declarations
+class CDataDebugEnemySetPresetReq;
 class CDataNamedEnemyParamClient;
 class CDataTraningRoomEnemyHeader;
 namespace nEnemy { struct stRegionBreakActList; }
@@ -57,6 +58,41 @@ namespace nEnemy {
     MT_CTSTR makeArcPath(u32 enemyId, MT_CHAR* path);
 
 }  // namespace nEnemy
+
+class CDataDebugEnemySetPresetReq : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataDebugEnemySetPresetReq();
+    explicit CDataDebugEnemySetPresetReq(u32, u32, u32, u32);
+public:
+    u32 m_ulStageId;  // offset: 0x8
+    u32 m_ulGroupId;  // offset: 0xc
+    u32 m_ulPresetId;  // offset: 0x10
+    u32 m_ulElementId;  // offset: 0x14
+    static MyDTI DTI;
+};
 
 class CDataNamedEnemyParamClient : public CPacketDataBase
 {
@@ -146,6 +182,17 @@ public:
     static MyDTI DTI;
 };
 
+inline void* CDataDebugEnemySetPresetReq::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataDebugEnemySetPresetReq::CDataDebugEnemySetPresetReq() {
+    this->m_ulPresetId = 0;
+    this->m_ulElementId = 0;
+    this->m_ulStageId = 0;
+    this->m_ulGroupId = 0;
+}
+
 inline void* CDataNamedEnemyParamClient::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -186,7 +233,16 @@ inline CDataTraningRoomEnemyHeader::CDataTraningRoomEnemyHeader() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline void* CDataDebugEnemySetPresetReq::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataDebugEnemySetPresetReq::DTI)->memAlloc(sz, align, ::CDataDebugEnemySetPresetReq::DTI.::MtDTI::getID());
+}
+
+inline void CDataDebugEnemySetPresetReq::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataDebugEnemySetPresetReq::DTI)->memFree(p_addr);
+}
 
 inline MtAllocator* CDataNamedEnemyParamClient::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataNamedEnemyParamClient::DTI);

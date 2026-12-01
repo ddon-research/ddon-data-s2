@@ -46,6 +46,7 @@ const MtDTI& uGUIPartyList::getDTI() const {
 }
 
 bool uGUIPartyList::Show(uGUIBase* base) {
+    // Approximate from the ELF
     if (base != nullptr) {
         if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(base) + 32265)) != 0) {
             base->mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPartyList::updateInit);
@@ -64,6 +65,7 @@ __attribute__((weak)) bool uGUIPartyList::IsShortCutWait(uGUIBase* base) {
 }
 
 void uGUIPartyList::SetSearchSettingParty(uGUIBase* base, cCharacterData::stSearchFilterSetting& settingParty) {
+    // Approximate from the ELF
     if (base == nullptr) {
         return;
     }
@@ -122,6 +124,7 @@ s32 uGUIPartyList::getSMenuCursorY() {
         14,
         15,
     };
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(mMode - 1)) {
         case 0:
         {
@@ -325,6 +328,7 @@ __attribute__((weak)) void uGUIPartyList::setupPlayerInfo(uGUIPartyList::cPlayer
 }
 
 void uGUIPartyList::setTitleText(uGUIPartyList::MODE mode, u32 dispMode) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mode) <= 16) {
         if (((0x1300Eul >> (static_cast<unsigned long>(mode) & 31)) & 1ul) != 0) {
             if (dispMode == 1) {
@@ -379,8 +383,7 @@ inline uGUIPartyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uGUIPartyList::MyDTI uGUIPartyList::DTI("uGUIPartyList", &::uGUIBase::DTI, 37024ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPartyList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPartyList::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPartyList;
 }
 
 const MtDTI& uGUIPartyList::cTitle::getDTI() const {
@@ -435,6 +438,7 @@ const MtDTI& uGUIPartyList::cGUIPageListPartyMember::getDTI() const {
 }
 
 s32 uGUIPartyList::cGUIPageListPartyMember::getItemNum() const {
+    // Approximate from the ELF
     return (sMenu::getInstance()->mPartyMemberList.mReqMemberNum + sMenu::getInstance()->mPartyMemberList.mPartyMemberNum) + sMenu::getInstance()->mPartyMemberList.mInviteMemberNum;
 }
 

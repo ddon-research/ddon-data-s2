@@ -356,6 +356,22 @@ inline void* uGUIClanScoutEntry::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "sMenu.h"
 
+inline MtAllocator* uGUIClanScout::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanScout::DTI);
+}
+
+inline void* uGUIClanScout::operator new(size_t sz, u32 align) {
+    return uGUIClanScout::getAllocator()->memAlloc(sz, align, uGUIClanScout::DTI.getID());
+}
+
+inline MtAllocator* uGUIClanScoutEntry::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanScoutEntry::DTI);
+}
+
+inline void* uGUIClanScoutEntry::operator new(size_t sz, u32 align) {
+    return uGUIClanScoutEntry::getAllocator()->memAlloc(sz, align, uGUIClanScoutEntry::DTI.getID());
+}
+
 inline void uGUIClanScout::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIClanScout::DTI)->memFree(p_addr);
 }

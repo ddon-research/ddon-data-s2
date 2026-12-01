@@ -44,6 +44,7 @@ const MtDTI& uGUIRankingBoard::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIRankingBoard::~uGUIRankingBoard() {
+    // Approximate from the ELF
     if (mpGMDRes != nullptr) {
         mpGMDRes->release();
         mpGMDRes = nullptr;
@@ -180,6 +181,7 @@ __attribute__((weak)) void uGUIRankingBoard::setupRankBase() {
 }
 
 void uGUIRankingBoard::setPlInfoPanel(u32 period, bool isJoin) {
+    // Approximate from the ELF
     if (mMyRank.mpInstAnim == nullptr) {
         return;
     }

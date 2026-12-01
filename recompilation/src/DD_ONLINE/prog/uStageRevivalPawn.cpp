@@ -71,6 +71,7 @@ __attribute__((weak)) void uStageRevivalPawn::move() {
 }
 
 void uStageRevivalPawn::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -119,6 +120,7 @@ void uStageRevivalPawn::kill() {
 }
 
 void uStageRevivalPawn::updatePtr() {
+    // Approximate from the ELF
     u32 i = 0;
     sEffect* v0_5 = sEffect::getInstance();
     sEffect* v2_5;
@@ -154,6 +156,7 @@ __attribute__((weak)) void uStageRevivalPawn::createProperty(MtPropertyList& s) 
 }
 
 bool uStageRevivalPawn::isReviveFinish() {
+    // Approximate from the ELF
     if (mRno1 == 0) {
         if (mKillNpc[mIndex] != 0) {
             if (mKillNpc[mIndex] != 7) {

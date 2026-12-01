@@ -35,6 +35,7 @@ cGeneralPoint::cGeneralPoint() {
 }
 
 uBaseModel* cGeneralPoint::getBaseModelOwner() {
+    // Approximate from the ELF
     MtObject* p_owner = mpOwner;
     MtObject* v2_0;
     if (p_owner == nullptr) {
@@ -62,6 +63,7 @@ uBaseModel* cGeneralPoint::getBaseModelOwner() {
 }
 
 uDDOModel* cGeneralPoint::getDDOModelOwner() {
+    // Approximate from the ELF
     MtObject* p_owner = mpOwner;
     MtObject* v2_0;
     if (p_owner == nullptr) {
@@ -89,6 +91,7 @@ uDDOModel* cGeneralPoint::getDDOModelOwner() {
 }
 
 const uDDOModel* cGeneralPoint::getDDOModelOwner() const {
+    // Approximate from the ELF
     MtObject* v0_2 = mpOwner;
     const MtDTI& t0 = v0_2->getDTI();
     MT_CTSTR v0_1 = uDDOModel::DTI.mName;

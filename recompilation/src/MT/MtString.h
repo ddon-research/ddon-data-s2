@@ -23,10 +23,13 @@ class cMenuLostPawnRevive;
 class cMenuSubMenu;
 namespace nCaplink { class ContextListener; }
 namespace nUserSession { class CPacket_S2C_ADD_BLACK_LIST_RES; }
+namespace nUserSession { class CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_SHOP_BUY_ITEM_NTC; }
+namespace nUserSession { class CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC; }
 namespace nUserSession { class CPacket_S2C_LOBBY_CHAT_MSG_NOTICE; }
 namespace nUserSession { class CPacket_S2C_MAIL_SEND_NTC; }
+namespace nUserSession { class CPacket_S2C_SEND_TELL_MSG_NOTICE; }
 namespace nUserSession { class CPacket_S2C_SEND_TELL_MSG_RES; }
 namespace nUserSession { class CPacket_S2C_SYSTEM_MAIL_SEND_NTC; }
 class rItemList;
@@ -89,10 +92,13 @@ class MtString
     friend class nCaplink::ContextListener;
     friend void nDDOIO::writeData(MtDataWriter& w, const MtString& data);
     friend class nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES;
+    friend class nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC;
     friend class nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC;
     friend class nUserSession::CPacket_S2C_CLAN_SHOP_BUY_ITEM_NTC;
+    friend class nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC;
     friend class nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_NOTICE;
     friend class nUserSession::CPacket_S2C_MAIL_SEND_NTC;
+    friend class nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE;
     friend class nUserSession::CPacket_S2C_SEND_TELL_MSG_RES;
     friend class nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC;
     friend class rItemList;

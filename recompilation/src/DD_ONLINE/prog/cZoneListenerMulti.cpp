@@ -43,6 +43,7 @@ inline cZoneContactInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cZoneContactInfo::MyDTI cZoneContactInfo::DTI("cZoneContactInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cZoneContactInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cZoneContactInfo;
 }
 
@@ -60,6 +61,7 @@ void cZoneContactInfoList::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void cZoneContactInfoList::initList() {
+    // Approximate from the ELF
     if (mContactPairListStart.mLength != 0) {
         u32 v0_0 = mContactPairListStart.mLength;
         unsigned int i0_3 = 0;
@@ -182,6 +184,7 @@ __attribute__((weak)) void cZoneMultiListener::moveMultiListener(cZoneMultiStack
 }
 
 void cZoneMultiListener::notified(const nZone::cLayoutElement& e) {
+    // Approximate from the ELF
     if (mNotifiedStackNum <= 47u) {
         mNotifiedStack.elems[mNotifiedStackNum].pElement = &e;
         u32 t0 = mNotifiedStackNum;
@@ -233,6 +236,7 @@ __attribute__((weak)) void cZoneMultiStack::releaseZone(u32 handle) {
 }
 
 void cZoneMultiStack::releaseZoneAll() {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) == 0) {
         if (mNotifiedStack.mAutoDelete) {
             u32 v3_0;

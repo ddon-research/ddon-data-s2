@@ -34,6 +34,7 @@ MtDTI& cShlParamHoming::getShlDTI() const {
 }
 
 cShlParamHoming::~cShlParamHoming() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cShlParamHoming::createProperty(MtPropertyList& s) {
@@ -93,6 +94,7 @@ MtDTI& cShlParamJob08CS12Npc::getShlDTI() const {
 }
 
 cShlParamJob08CS12Npc::~cShlParamJob08CS12Npc() {
+    // Approximate from the ELF
 }
 
 void cShlParamJob08CS12Npc::createProperty(MtPropertyList& s) {
@@ -145,6 +147,7 @@ const MtDTI& uShlHoming::getDTI() const {
 }
 
 uShlHoming::uShlHoming() {
+    // Approximate from the ELF
     mHomingPos.z = 0.0f;
     mHomingPos.pad_ = 0.0f;
     mHomingPos.x = 0.0f;
@@ -202,6 +205,7 @@ inline uShlHoming::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 uShlHoming::MyDTI uShlHoming::DTI("uShlHoming", &::uShlSpeed::DTI, 11232ul, 0u, 0u);
 
 MtObject* uShlHoming::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uShlHoming;
 }
 
@@ -237,6 +241,7 @@ inline uShlJob08CS12Npc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 uShlJob08CS12Npc::MyDTI uShlJob08CS12Npc::DTI("uShlJob08CS12Npc", &::uShlHoming::DTI, 11232ul, 0u, 0u);
 
 MtObject* uShlJob08CS12Npc::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uShlJob08CS12Npc;
 }
 

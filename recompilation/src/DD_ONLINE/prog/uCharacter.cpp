@@ -333,6 +333,7 @@ void uCharacter::setupActPreInit() {
 }
 
 void uCharacter::setupContextAction(bool recvFlag) {
+    // Approximate from the ELF
     if (recvFlag) {
         return;
     }
@@ -371,8 +372,42 @@ __attribute__((weak)) void uCharacter::callbackRescue(u32 unitParam, u32 touchty
 }
 
 __attribute__((weak)) void uCharacter::callbackOcdRescue(u32 ocdType) {
-    DDON_STUB("uCharacter::callbackOcdRescue")
-    /* stub */
+    if (!isMaster() || !isHuman()) {
+        return;
+    }
+    
+    switch (ocdType) {
+    case 0u: {
+        uHuman* pHu = static_cast<uHuman*>(this);
+        f32 stamina = pHu->getComAdjustParam(0x32u);
+        // workaround
+        reinterpret_cast<cStaminaCtrl*>(reinterpret_cast<u8*>(pHu) + 0x3218)
+            ->requestExternalUpdate(stamina,
+            static_cast<nStamina::VALUE_TYPE>(0), static_cast<nStamina::UPDATE_TYPE>(1),
+            static_cast<nStamina::CONTINUATION_TYPE>(1), 0xcu, cStaminaCtrl::PRIO_MIN);
+    
+        if (getActMgrPtr() != nullptr &&
+            (getActMgrPtr()->getActionNo() == 0x1eu || getActMgrPtr()->getActionNo() == 0x1du)) {
+            getActionRequestPtr()->mEndAction = 0x1fu;
+            getActionRequestPtr()->mEndActionReq = 0x1fu;
+        }
+        break;
+    }
+    case 1u:
+        if (getOcdCtrlPtr()->isOcdActive(0x1004u)) {
+            getOcdCtrlPtr()->reqOcdCure(0x1004u);
+        }
+        if (getOcdCtrlPtr()->isOcdActive(0x1003u)) {
+            getOcdCtrlPtr()->reqOcdCure(0x1003u);
+        }
+        if (getOcdCtrlPtr()->isOcdActive(0x100cu)) {
+            getOcdCtrlPtr()->reqOcdCure(0x100cu);
+        }
+        if (getOcdCtrlPtr()->isOcdActive(0x100du)) {
+            getOcdCtrlPtr()->reqOcdCure(0x100du);
+        }
+        break;
+    }
 }
 
 __attribute__((weak)) void uCharacter::callbackRespawn(bool setupFlag) {
@@ -411,6 +446,7 @@ void uCharacter::callbackReturnTerritory(bool setupFlag) {
 }
 
 void uCharacter::checkReturnTerritory(bool forceReturnTeritory) {
+    // Approximate from the ELF
     if (mGuardComponent.mpLayout == nullptr) {
         return;
     }
@@ -538,6 +574,7 @@ __attribute__((weak)) void uCharacter::effectCondistionFromScr() {
 }
 
 void uCharacter::clearOcdAll() {
+    // Approximate from the ELF
     cpOcdCtrl* pOcdCtrl = getOcdCtrlPtr();
     unsigned int i0_3;
     if (pOcdCtrl == nullptr) {
@@ -884,6 +921,7 @@ void uCharacter::startStopSloTimer(f32 rate, f32 time, bool is_attacker, nObjCol
 }
 
 __attribute__((weak)) void uCharacter::playGuardHitStop(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     f32 time = sObjCollision::getInstance()->getSystemParam(sObjCollision::GUARD_STOP_TIME);
     uDDOModel* t0 = pHitInfo->mpAtkModel;
     if (mGuardComponent.mpWorkRate == nullptr) {
@@ -932,6 +970,7 @@ __attribute__((weak)) bool uCharacter::getLifeAreaPointForEnemy(cGeneralPoint* *
 }
 
 bool uCharacter::makeDamageVec(nObjCollision::stDmageVecInfo* pInfo, nObjCollision::REACTION_TYPE reactionTyep, bool isAir, u32 type) {
+    // Approximate from the ELF
     if (mDmActParam.getAttackParam() != nullptr) {
         if (reactionTyep != nObjCollision::REACTION_BLOW) {
             if (reactionTyep == nObjCollision::REACTION_STORM) {
@@ -956,6 +995,7 @@ bool uCharacter::makeDamageVec(nObjCollision::stDmageVecInfo* pInfo, nObjCollisi
 }
 
 __attribute__((weak)) bool uCharacter::makeDamageVec(nObjCollision::stDmageVecInfo* pInfo, nObjCollision::REACTION_TYPE reactionTyep, bool isAir, u32 type, u32 Lv) {
+    // Approximate from the ELF
     const cAttackParam* pAttackParam = mDmActParam.getAttackParam();
     if (pAttackParam != nullptr) {
         if (Lv == 0) {
@@ -1186,6 +1226,7 @@ void uCharacter::setNamedId(u32 namedId) {
 }
 
 cNamedParam* uCharacter::getNamedParam() const {
+    // Approximate from the ELF
     uControl* v0_3 = getCtrl();
     if (v0_3 != nullptr) {
         const MtDTI& t0 = v0_3->getDTI();

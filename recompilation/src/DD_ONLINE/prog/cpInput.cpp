@@ -48,6 +48,7 @@ cpInput::cpInput() {
 }
 
 cpInput::~cpInput() {
+    // Approximate from the ELF
 }
 
 void cpInput::setOwner(MtObject* pOwner) {
@@ -162,6 +163,7 @@ __attribute__((weak)) void cpInput::updateBtnInfoToggle(nKeyCustom::KB_CUSTOM kb
 }
 
 void cpInput::clearBowTggle() {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144) = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) & 0xBFFFFFF3u;
 }
 

@@ -836,6 +836,7 @@ t64 rGUI::getUpdateTime2() const {
 }
 
 nGUI::ANIMATION* rGUI::getAnimation(u32 id) const {
+    // Approximate from the ELF
     u32 v0_0 = mpHeader->animationNum;
     if (v0_0 != 0) {
         unsigned int i0_1 = 0;
@@ -856,6 +857,7 @@ nGUI::ANIMATION* rGUI::getAnimation(u32 id) const {
 }
 
 nGUI::TEXTURE* rGUI::getTextureFromId(u32 id) const {
+    // Approximate from the ELF
     if (mpHeader->pTexture != nullptr) {
         u32 v0_2 = mpHeader->textureNum;
         if (v0_2 != 0) {
@@ -883,6 +885,7 @@ __attribute__((weak)) rTexture* rGUI::replaceTexture(u32 id, rTexture* pTexture)
 }
 
 nGUI::FONT* rGUI::getFontFromId(u32 id) const {
+    // Approximate from the ELF
     if (mpHeader->pFont != nullptr) {
         u32 v0_2 = mpHeader->fontNum;
         if (v0_2 != 0) {
@@ -909,6 +912,7 @@ u32 rGUI::getFontFilterNum() const {
 }
 
 cGUIFontFilter* rGUI::getFontFilterFromId(u32 id) const {
+    // Approximate from the ELF
     cGUIFontFilter* v2_0;
     if (mpFontFilter == nullptr) {
         v2_0 = nullptr;
@@ -936,6 +940,7 @@ cGUIFontFilter* rGUI::getFontFilterFromId(u32 id) const {
 }
 
 nGUI::MESSAGE* rGUI::getMessageFromId(u32 id) const {
+    // Approximate from the ELF
     if (mpHeader->pMessage != nullptr) {
         u32 v0_2 = mpHeader->messageNum;
         if (v0_2 != 0) {
@@ -958,6 +963,7 @@ nGUI::MESSAGE* rGUI::getMessageFromId(u32 id) const {
 }
 
 nGUI::GUIRESOURCE* rGUI::getGUIResourceFromId(u32 id) const {
+    // Approximate from the ELF
     if (mpHeader->pGUIResource != nullptr) {
         u32 v0_2 = mpHeader->guiResourceNum;
         if (v0_2 != 0) {
@@ -980,6 +986,7 @@ nGUI::GUIRESOURCE* rGUI::getGUIResourceFromId(u32 id) const {
 }
 
 nGUI::GENERALRESOURCE* rGUI::getGeneralResourceFromId(u32 id) const {
+    // Approximate from the ELF
     if (mpHeader->pGeneralResource != nullptr) {
         u32 v0_2 = mpHeader->generalResourceNum;
         if (v0_2 != 0) {
@@ -1002,10 +1009,12 @@ nGUI::GENERALRESOURCE* rGUI::getGeneralResourceFromId(u32 id) const {
 }
 
 bool rGUI::isUseAlphaMask() const {
+    // Approximate from the ELF
     return static_cast<bool>(mAttr & 1u);
 }
 
 bool rGUI::is3D() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 120)) & 2) >> 1);
 }
 
@@ -1014,6 +1023,7 @@ static auto ddon_emit_0x01b9dd70 __attribute__((used)) = &rGUI::getFramerateMode
 static auto ddon_emit_0x01b9dd80 __attribute__((used)) = &rGUI::setFramerateMode;
 
 const rGUI::InstanceNeedObjectInfo* rGUI::getInstanceNeedObjectInfoPtr(u32 InstanceID) const {
+    // Approximate from the ELF
     u32 v0_2 = mpHeader->instanceNum;
     InstanceNeedObjectInfo* v2_0;
     if (v0_2 == 0) {
@@ -1131,6 +1141,7 @@ inline rGUI::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u
 rGUI::MyDTI rGUI::DTI("rGUI", &::cResource::DTI, 248ul, 0u, 0u);
 
 MtObject* rGUI::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rGUI;
 }
 

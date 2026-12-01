@@ -53,6 +53,7 @@ uGUIClanStatus::uGUIClanStatus() {
 }
 
 __attribute__((noinline)) uGUIClanStatus::~uGUIClanStatus() {
+    // Approximate from the ELF
     if (mpGUIAreaInfo == nullptr) {
         return;
     }
@@ -106,6 +107,7 @@ s32 uGUIClanStatus::getSMenuTab() {
         1,
         2,
     };
+    // Approximate from the ELF
     const s32 tab_id = mControlMgr.getCurrentPos(0u);
     if (static_cast<unsigned int>(tab_id) <= 2) {
         return tab_selects[tab_id];
@@ -123,6 +125,7 @@ void uGUIClanStatus::resetMemberListSize(u32 listSize, u32 cursorPos) {
 }
 
 void uGUIClanStatus::initMembers() {
+    // Approximate from the ELF
     if (sMenu::getInstance()->mClanInfoManager.isMove()) {
         if (sMenu::getInstance()->mClanInfoManager.mpClanParam != nullptr) {
             mIsMyClan = (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanParam.m_ClanServerParam.m_unID != 0) && (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanParam.m_ClanServerParam.m_unID == sMenu::getInstance()->mClanInfoManager.mpClanParam->m_ClanServerParam.m_unID);
@@ -152,6 +155,7 @@ void uGUIClanStatus::setupInstances() {
 }
 
 void uGUIClanStatus::setupObjects() {
+    // Approximate from the ELF
     this->uGUIClanStatusBase::setupObjects();
     setObjectMessageFromId(10u, 2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 19u), 0u, false);
     setObjectMessageFromId(10u, 4u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 18u), 0u, false);
@@ -238,6 +242,7 @@ u32 uGUIClanStatus::evCtrlAreaInfo(cControl::Message* msg) {
 }
 
 void uGUIClanStatus::onUpdateInit() {
+    // Approximate from the ELF
     const s32 tab_select = sMenu::getInstance()->mClanInfoManager.mMenuCursor[0];
     if (tab_select != 2) {
         if (tab_select == 1) {
@@ -304,6 +309,7 @@ __attribute__((weak)) void uGUIClanStatus::onUpdateWait() {
 }
 
 void uGUIClanStatus::updateEdit() {
+    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mClanEmblem.updateArcLoader(getDeltaTime());
         return;
@@ -317,6 +323,7 @@ void uGUIClanStatus::updateEdit() {
 }
 
 void uGUIClanStatus::updateAreaInfo() {
+    // Approximate from the ELF
     if (mRefrenceUIArray.mLength == 0) {
         mClanEmblem.updateArcLoader(getDeltaTime());
         return;
@@ -335,6 +342,7 @@ __attribute__((weak)) void uGUIClanStatus::updateDispStatus() {
 }
 
 void uGUIClanStatus::updateDispHistory() {
+    // Approximate from the ELF
     f32 t0 = getDeltaTime();
     bool t1 = mHistoryList.mScrollList.uGUIBase::cScrollList::update(t0);
     u32 t3 = mHistoryList.mScrollList.mVisualInfoArray.mLength;
@@ -392,8 +400,7 @@ __attribute__((weak)) void uGUIClanStatus::hideHistoryListItem(uGUIBase::cScroll
 }
 
 __attribute__((weak)) MtObject* uGUIClanStatus::MyDTI::newInstance() const {
-    DDON_STUB("uGUIClanStatus::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIClanStatus;
 }
 
 const MtDTI& uGUIClanStatus::cHistoryItem::getDTI() const {
@@ -401,8 +408,30 @@ const MtDTI& uGUIClanStatus::cHistoryItem::getDTI() const {
 }
 
 __attribute__((weak)) void uGUIClanStatus::cHistoryItem::show(uGUIClanStatus::cHistoryInfo& info) {
-    DDON_STUB("uGUIClanStatus::cHistoryItem::show")
-    /* stub */
+    const u64 date = info.getDate();
+    {
+        MtString t1;
+        cGUIUtility::makeDateString(date, t1);
+        cGUIObjMessage* const t3 = mpOBJ_msg_list_m_date;
+        const MT_CTSTR t2 = t1.ptr();
+        if (t3 != nullptr) {
+            t3->setMessage(t2, static_cast<u32>(strlen(t2)));
+        }
+    }
+    
+    // workaround
+    const MT_CTSTR detail = reinterpret_cast<const MtString*>(
+        reinterpret_cast<const MT_CHAR*>(&info) + 0x30)->ptr();
+    if (mpOBJ_msg_list_m_history != nullptr) {
+        mpOBJ_msg_list_m_history->setMessage(detail, static_cast<u32>(strlen(detail)));
+    }
+    
+    if (mpINST_Null_list != nullptr) {
+        mpINST_Null_list->setPositionY(info.mTopPos);
+        if (mpINST_Null_list != nullptr) {
+            mpINST_Null_list->setVisible(true);
+        }
+    }
 }
 
 inline uGUIClanStatus::cHistoryItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -418,6 +447,7 @@ const MtDTI& uGUIClanStatus::cHistoryInfo::getDTI() const {
 }
 
 uGUIClanStatus::cHistoryInfo::~cHistoryInfo() {
+    // Approximate from the ELF
 }
 
 inline uGUIClanStatus::cHistoryInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -430,6 +460,7 @@ __attribute__((weak)) MtObject* uGUIClanStatus::cHistoryInfo::MyDTI::newInstance
 }
 
 uGUIClanStatus::cHistoryList::~cHistoryList() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIClanStatus::cHistoryList::setup(uGUIClanStatus& owner, uGUIClanStatus::HistoryItems& items) {
@@ -442,6 +473,7 @@ const MtDTI& uGUIClanStatusBase::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIClanStatusBase::~uGUIClanStatusBase() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -606,6 +638,7 @@ __attribute__((weak)) void uGUIClanStatusBase::hideListItemMember(uGUIBase::cScr
 }
 
 void uGUIClanStatusBase::updateDispMember() {
+    // Approximate from the ELF
     f32 t0 = getDeltaTime();
     bool t1 = mScrollListMember.uGUIBase::cScrollList::update(t0);
     u32 t3 = mScrollListMember.length();
@@ -676,8 +709,7 @@ inline uGUIClanStatusBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 uGUIClanStatusBase::MyDTI uGUIClanStatusBase::DTI("uGUIClanStatusBase", &::uGUIBase::DTI, 11520ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIClanStatusBase::MyDTI::newInstance() const {
-    DDON_STUB("uGUIClanStatusBase::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIClanStatusBase;
 }
 
 const MtDTI& uGUIClanStatusBase::cScrollListItemMember::getDTI() const {
@@ -706,7 +738,20 @@ inline uGUIClanStatusBase::cScrollListInfoMember::MyDTI::MyDTI(MT_CTSTR class_na
 uGUIClanStatusBase::cScrollListInfoMember::MyDTI uGUIClanStatusBase::cScrollListInfoMember::DTI("uGUIClanStatusBase::cScrollListInfoMember", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIClanStatusBase::cScrollListInfoMember::MyDTI::newInstance() const {
-    DDON_STUB("uGUIClanStatusBase::cScrollListInfoMember::MyDTI::newInstance")
-    return nullptr;
+    uGUIClanStatusBase::cScrollListInfoMember* t1 = static_cast<uGUIClanStatusBase::cScrollListInfoMember*>(
+        MtMemoryAllocator::getAllocator(uGUIClanStatusBase::cScrollListInfoMember::DTI)->memAlloc(
+            sizeof(uGUIClanStatusBase::cScrollListInfoMember), 16u, uGUIClanStatusBase::cScrollListInfoMember::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUIClanStatusBase::cScrollListInfoMember(*t1);
+    return t1;
 }
 

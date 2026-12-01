@@ -47,8 +47,42 @@ void cWSCEpv::setupCmd(cWeatherScriptIO& io) const {
 }
 
 __attribute__((weak)) bool cWSCEpv::updateCmd(cWeatherScriptIO& io) const {
-    DDON_STUB("cWSCEpv::updateCmd")
-    return {};
+    cWSCParam* p_param = io.getWSCParam(static_cast<const void*>(this));
+    if (p_param != nullptr && p_param->mpEfcHandle == nullptr) {
+        rEffectProvider* p_res = static_cast<rEffectProvider*>(p_param->mpRes.mpPtr);
+        if (p_res != nullptr && p_res->isUsage()) {
+            // workaround
+            alignas(sEffectExt::EfcParam) unsigned char prm[sizeof(sEffectExt::EfcParam)];
+            sEffectExt::EfcParam& t1 = *reinterpret_cast<sEffectExt::EfcParam*>(prm);
+            ::new (&t1.mPosition) MtVector3(MtVector3::Zero);
+            ::new (&t1.mDirection) MtVector3(MtVector3::Zero);
+            t1.mMaterialFlag = 0;
+            ::new (&t1.mScale) MtVector3(MtVector3::One);
+            t1.mJointNo = -1;
+            t1.mOptionFlag = 0;
+            t1.mMoveLine = static_cast<MOVE_LINE>(0x15);
+            t1.mpParent = nullptr;
+            memset(&t1.mCorrectColor, 0, sizeof(t1.mCorrectColor));
+            t1.mLoopFrame = -1;
+            t1.mAxisType = 6;
+            t1.mOrder = 4;
+            t1.mExclusionTraits = 0;
+            t1.mMotSync = 0;
+            t1.mMotSyncLeave = 0;
+            t1.mMotSyncFreeSpeed = 0;
+            t1.__Reserve__ = 0;
+            t1.mMotSyncStartFrame = 0.0f;
+            t1.mMotSyncEndFrame = 0.0f;
+            t1.mMotSyncMotionNo = 0xffff;
+            t1.mMotSyncBlendIndex = 0xff;
+            t1.mDispCtrlFlag = 0;
+            // workaround
+            p_res = static_cast<rEffectProvider*>(static_cast<cResource* const volatile&>(p_param->mpRes.mpPtr));
+            p_param->mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+                p_res, mIndexNo, mElementNo, t1, nullptr);
+        }
+    }
+    return mEndFrame <= 0.0f;
 }
 
 __attribute__((weak)) void cWSCEpv::endCmd(cWeatherScriptIO& io) const {
@@ -68,6 +102,7 @@ inline cWSCEpv::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 cWSCEpv::MyDTI cWSCEpv::DTI("cWSCEpv", &::cWeatherScriptCmd::DTI, 96ul, 0u, 0u);
 
 MtObject* cWSCEpv::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cWSCEpv;
 }
 
@@ -129,6 +164,7 @@ inline cWSCSound::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cWSCSound::MyDTI cWSCSound::DTI("cWSCSound", &::cWeatherScriptCmd::DTI, 96ul, 0u, 0u);
 
 MtObject* cWSCSound::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cWSCSound;
 }
 
@@ -174,6 +210,7 @@ inline cWSCSoundRnd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cWSCSoundRnd::MyDTI cWSCSoundRnd::DTI("cWSCSoundRnd", &::cWeatherScriptCmd::DTI, 112ul, 0u, 0u);
 
 MtObject* cWSCSoundRnd::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cWSCSoundRnd;
 }
 
@@ -204,6 +241,7 @@ inline cWSCSoundVolume::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cWSCSoundVolume::MyDTI cWSCSoundVolume::DTI("cWSCSoundVolume", &::cWeatherScriptCmd::DTI, 88ul, 0u, 0u);
 
 MtObject* cWSCSoundVolume::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cWSCSoundVolume;
 }
 
@@ -220,6 +258,7 @@ inline cWSCTimer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cWSCTimer::MyDTI cWSCTimer::DTI("cWSCTimer", &::cWeatherScriptCmd::DTI, 80ul, 0u, 0u);
 
 MtObject* cWSCTimer::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cWSCTimer;
 }
 
@@ -270,6 +309,7 @@ inline cWeatherScriptCmd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cWeatherScriptCmd::MyDTI cWeatherScriptCmd::DTI("cWeatherScriptCmd", &::cWeatherObjectRes::DTI, 80ul, 0u, 0u);
 
 MtObject* cWeatherScriptCmd::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cWeatherScriptCmd;
 }
 
@@ -310,6 +350,7 @@ __attribute__((weak)) void cWeatherScriptIO::operator delete(void* p_addr) {
 }
 
 void cWeatherScriptIO::updatePtr() {
+    // Approximate from the ELF
     u32 num = mWSCParams.mLength;
     if (num != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -337,6 +378,7 @@ __attribute__((weak)) cWSCParam* cWeatherScriptIO::getWSCParam(const void* pOwne
 }
 
 void cWeatherScriptIO::releaseWSCParamAll() {
+    // Approximate from the ELF
     mMoveFrame = 0.0f;
     mReqSoundVolumeAdd = 0.0f;
     u32 num = mWSCParams.mLength;

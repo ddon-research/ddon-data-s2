@@ -47,6 +47,7 @@ void cShlParamGeneTarget::createPropertyEffect(MtPropertyList& s) {
 }
 
 void cShlParamGeneTarget::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     if (shlList.mLength != 0) {
         u32 v0_0 = shlList.mLength;
@@ -106,6 +107,7 @@ inline cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI::MyDTI(MT_CTSTR cla
 cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI cShlParamGeneTarget::cShootCtrlParamGeneTarget::DTI("cShlParamGeneTarget::cShootCtrlParamGeneTarget", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cShlParamGeneTarget::cShootCtrlParamGeneTarget::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamGeneTarget::cShootCtrlParamGeneTarget;
 }
 

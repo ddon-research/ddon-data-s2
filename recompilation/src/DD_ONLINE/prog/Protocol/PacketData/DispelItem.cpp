@@ -132,6 +132,7 @@ inline CDataDispelLotData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataDispelLotData::MyDTI CDataDispelLotData::DTI("CDataDispelLotData", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
 
 MtObject* CDataDispelLotData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataDispelLotData;
 }
 
@@ -189,5 +190,21 @@ CDataDispelResultInfo::MyDTI CDataDispelResultInfo::DTI("CDataDispelResultInfo",
 
 MtObject* CDataDispelResultInfo::MyDTI::newInstance() const {
     return new (16u) CDataDispelResultInfo;
+}
+
+const MtDTI& CDataGetDispelItem::getDTI() const {
+    return CDataGetDispelItem::DTI;
+}
+
+void* CDataGetDispelItem::operator new(size_t sz, u32 align) {
+    return CDataGetDispelItem::getAllocator()->memAlloc(sz, align, CDataGetDispelItem::DTI.getID());
+}
+
+inline CDataGetDispelItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGetDispelItem::MyDTI CDataGetDispelItem::DTI("CDataGetDispelItem", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
+
+MtObject* CDataGetDispelItem::MyDTI::newInstance() const {
+    return new (16u) CDataGetDispelItem;
 }
 

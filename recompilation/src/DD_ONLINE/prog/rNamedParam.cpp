@@ -239,11 +239,13 @@ template cNamedParam* rTbl2<cNamedParam>::getData(unsigned int);
 
 template bool rTbl2<cNamedParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cNamedParam>::loadCore(MtDataReader&);
 
 template const cNamedParam* rTbl2<cNamedParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cNamedParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cNamedParam>::~rTbl2();
 

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include "cpHpDamageCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -31,6 +32,7 @@
 #include "cpOcdCtrl.h"
 #include "../../generated/shared/nDDOGame.h"
 #include "nDDOUtility.h"
+#include "nEnemyID.h"
 #include "../../generated/shared/nErosionEnemy.h"
 #include "nJobParam.h"
 #include "nObjCollision.h"
@@ -73,6 +75,7 @@ inline cDamageEffInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cDamageEffInfo::MyDTI cDamageEffInfo::DTI("cDamageEffInfo", &::MtObject::DTI, 112ul, 0u, 0u);
 
 MtObject* cDamageEffInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cDamageEffInfo;
 }
 
@@ -85,6 +88,7 @@ inline cDamageSeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cDamageSeInfo::MyDTI cDamageSeInfo::DTI("cDamageSeInfo", &::MtObject::DTI, 144ul, 0u, 0u);
 
 MtObject* cDamageSeInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cDamageSeInfo;
 }
 
@@ -127,6 +131,7 @@ __attribute__((weak)) void cpHpDamageCtrl::before() {
 }
 
 void cpHpDamageCtrl::update() {
+    // Approximate from the ELF
     u32 v0_0;
     unsigned int i0_3;
     f32 f0;
@@ -231,6 +236,7 @@ void cpHpDamageCtrl::updatePtr() {
 }
 
 bool cpHpDamageCtrl::isDead() {
+    // Approximate from the ELF
     u32 v0_0 = mParentRegionStatusArray.mLength;
     bool v3_0;
     if (v0_0 != 0) {
@@ -256,6 +262,7 @@ bool cpHpDamageCtrl::isDead() {
 }
 
 bool cpHpDamageCtrl::isDead(u32 index) const {
+    // Approximate from the ELF
     u32 v0_0 = mParentRegionStatusArray.mLength;
     bool v3_0;
     if (v0_0 != 0) {
@@ -286,6 +293,7 @@ __attribute__((weak)) bool cpHpDamageCtrl::isDeadDying() const {
 }
 
 HP_DATATYPE cpHpDamageCtrl::getHpRoot() const {
+    // Approximate from the ELF
     u32 v0_0 = mParentRegionStatusArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mParentRegionStatusArray.mpArray;
@@ -306,6 +314,7 @@ HP_DATATYPE cpHpDamageCtrl::getHpRoot() const {
 }
 
 HP_DATATYPE cpHpDamageCtrl::getHpMaxRoot() const {
+    // Approximate from the ELF
     u32 v0_0 = mParentRegionStatusArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mParentRegionStatusArray.mpArray;
@@ -326,6 +335,7 @@ HP_DATATYPE cpHpDamageCtrl::getHpMaxRoot() const {
 }
 
 HP_DATATYPE cpHpDamageCtrl::getHp(const u32 index) const {
+    // Approximate from the ELF
     u32 v0_0 = mParentRegionStatusArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mParentRegionStatusArray.mpArray;
@@ -346,6 +356,7 @@ HP_DATATYPE cpHpDamageCtrl::getHp(const u32 index) const {
 }
 
 HP_DATATYPE cpHpDamageCtrl::getHpMax(const u32 index) const {
+    // Approximate from the ELF
     u32 v0_0 = mParentRegionStatusArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mParentRegionStatusArray.mpArray;
@@ -366,6 +377,7 @@ HP_DATATYPE cpHpDamageCtrl::getHpMax(const u32 index) const {
 }
 
 void cpHpDamageCtrl::healHp(const HP_DATATYPE hp, const u32 index, bool isForce) {
+    // Approximate from the ELF
     u32 v0_2 = mParentRegionStatusArray.mLength;
     if (v0_2 != 0) {
         MtObject* * v0_3 = mParentRegionStatusArray.mpArray;
@@ -386,6 +398,7 @@ void cpHpDamageCtrl::healHp(const HP_DATATYPE hp, const u32 index, bool isForce)
 }
 
 void cpHpDamageCtrl::addDamage(HP_DATATYPE damage, bool isNoDeath, u32 index) {
+    // Approximate from the ELF
     u32 v0_3 = mParentRegionStatusArray.mLength;
     if (v0_3 != 0) {
         MtObject* * v0_1 = mParentRegionStatusArray.mpArray;
@@ -407,6 +420,7 @@ void cpHpDamageCtrl::addDamage(HP_DATATYPE damage, bool isNoDeath, u32 index) {
 }
 
 f32 cpHpDamageCtrl::getHpRate(u32 index) const {
+    // Approximate from the ELF
     u32 v0_0 = mParentRegionStatusArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mParentRegionStatusArray.mpArray;
@@ -447,6 +461,7 @@ cChildRegionStatus* cpHpDamageCtrl::getChildRegion(u32 index) const {
 }
 
 cParentRegionStatus* cpHpDamageCtrl::findParentRegionFromNo(u32 no) const {
+    // Approximate from the ELF
     if (mParentRegionStatusArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -462,6 +477,7 @@ cParentRegionStatus* cpHpDamageCtrl::findParentRegionFromNo(u32 no) const {
 }
 
 cChildRegionStatus* cpHpDamageCtrl::findChildRegionFromNo(u32 no) const {
+    // Approximate from the ELF
     if (mChildRegionStatusArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -482,6 +498,7 @@ __attribute__((weak)) void cpHpDamageCtrl::addChildRegion(cChildRegionStatusPara
 }
 
 void cpHpDamageCtrl::regionRegenerateAll() {
+    // Approximate from the ELF
     u32 v0_9 = mParentRegionStatusArray.mLength;
     if (v0_9 != 0) {
         for (u32 i = 0;;) {
@@ -508,6 +525,7 @@ void cpHpDamageCtrl::regionRegenerateAll() {
 }
 
 __attribute__((weak)) void cpHpDamageCtrl::regionRegenerate(nRegionStatus::P_REGION_TYPE regionNo) {
+    // Approximate from the ELF
     u32 num = mParentRegionStatusArray.mLength;
     if (num != 0) {
         MtObject* * v0_1 = mParentRegionStatusArray.mpArray;
@@ -538,6 +556,7 @@ __attribute__((weak)) void cpHpDamageCtrl::regionRegenerate(nRegionStatus::P_REG
 }
 
 void cpHpDamageCtrl::regionErosionRegenerateCateAll() {
+    // Approximate from the ELF
     u32 v0_9 = mParentRegionStatusArray.mLength;
     if (v0_9 != 0) {
         for (u32 i = 0;;) {
@@ -566,6 +585,7 @@ void cpHpDamageCtrl::regionErosionRegenerateCateAll() {
 }
 
 __attribute__((weak)) void cpHpDamageCtrl::regionErosionRegenerateCateInit() {
+    // Approximate from the ELF
     if ((mpModel->mUnitId & 2u) != 0) {
         cpErosionEnemy* pCpErosionEnemy = static_cast<uEnemy*>(mpModel)->getErosionEnemy();
         if (pCpErosionEnemy != nullptr) {
@@ -628,6 +648,7 @@ void cpHpDamageCtrl::regionErosionRegeneratePriority() {
 }
 
 void cpHpDamageCtrl::setupRegionDie(nRegionStatus::P_REGION_CATEGORY category) {
+    // Approximate from the ELF
     u32 v0_0 = mParentRegionStatusArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mParentRegionStatusArray.mpArray;
@@ -650,6 +671,7 @@ void cpHpDamageCtrl::setupRegionDie(nRegionStatus::P_REGION_CATEGORY category) {
 }
 
 cParentRegionStatus* cpHpDamageCtrl::findRegionFromCategory(nRegionStatus::P_REGION_CATEGORY category) const {
+    // Approximate from the ELF
     if (mParentRegionStatusArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -665,6 +687,7 @@ cParentRegionStatus* cpHpDamageCtrl::findRegionFromCategory(nRegionStatus::P_REG
 }
 
 nRegionStatus::REGION_REGENERATE_PRIORITY cpHpDamageCtrl::getRegenerateProprity(nRegionStatus::P_REGION_TYPE type) const {
+    // Approximate from the ELF
     if (mParentRegionStatusArray.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -720,6 +743,7 @@ __attribute__((weak)) void cpHpDamageCtrl::initParentRegion(rParentRegionStatusP
 }
 
 void cpHpDamageCtrl::initChildRegion(rChildRegionStatusParam* pChildParamRes) {
+    // Approximate from the ELF
     if (pChildParamRes != nullptr) {
         if (mChildRegionStatusArray.mLength != 0) {
             u32 v0_0 = mChildRegionStatusArray.mLength;
@@ -807,6 +831,7 @@ __attribute__((weak)) void cpHpDamageCtrl::callbackHealedAfter_calc(cHitInfoAfte
 }
 
 void cpHpDamageCtrl::checkReplaceInfo(cHitInfoAfter& HitInfo) {
+    // Approximate from the ELF
     if (HitInfo.mCommonInfo.mpAttackParam != nullptr) {
         if (HitInfo.mCommonInfo.mpAttackParam->mAttackID == 19) {
             u32 v0_0 = mParentRegionStatusArray.mLength;
@@ -907,6 +932,7 @@ __attribute__((weak)) void cpHpDamageCtrl::callDamageSe(const cDamageSeInfo* pSe
 }
 
 void cpHpDamageCtrl::resetEndurance_ActShake() {
+    // Approximate from the ELF
     mShakeInfo.reset();
     u32 i = 0;
     if (mParentRegionStatusArray.mLength != 0) {
@@ -933,6 +959,7 @@ void cpHpDamageCtrl::resetEndurance_RageStart() {
 }
 
 void cpHpDamageCtrl::makeDamageAdj(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
     if (pAttacker == nullptr) {
         return;
@@ -975,8 +1002,31 @@ __attribute__((weak)) void cpHpDamageCtrl::calcDamage(cHitInfoAfter* pHitInfo) {
 }
 
 __attribute__((weak)) void cpHpDamageCtrl::calcDamagePrepare(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpHpDamageCtrl::calcDamagePrepare")
-    /* stub */
+    uDDOModel* t1 = pHitInfo->mCommonInfo.getAttckerPtr();
+    if (t1 && t1->isHuman()) {
+        sObjCollision* t4 = sObjCollision::getInstance();
+        const cContextPlayerInfo* t2 = static_cast<uHuman*>(t1)->getContextPlayerInfo();
+        pHitInfo->mCommonInfo.mpAtkDmJobAdjParam = t4->getDmJobAdjParam(
+            static_cast<nHuman::JOB_ENUM>(t2 ? t2->getJob() : 0xff));
+    }
+    
+    pHitInfo->mHpDamageInfo.mLvAdj = pHitInfo->mCommonInfo.getLvAdj(nObjCollision::LV_ADJ_DAMAGE);
+    pHitInfo->mHpDamageInfo.mAtDmAdjRatePhys = calcAtdmRate(pHitInfo, true);
+    pHitInfo->mHpDamageInfo.mAtDmAdjRateMagic = calcAtdmRate(pHitInfo, false);
+    
+    const cDmJobAdjParam* pJobAdjData = pHitInfo->mCommonInfo.mpAtkDmJobAdjParam;
+    if (pJobAdjData) {
+        // workaround
+        const char* t3 = reinterpret_cast<const char*>(pJobAdjData);
+        pHitInfo->mHpDamageInfo.mJobAdjEnchantDamage = *reinterpret_cast<const f32*>(t3 + 0x18);
+        pHitInfo->mHpDamageInfo.mJobActionRateAdj = *reinterpret_cast<const f32*>(t3 + 0xc);
+        if (pHitInfo->mHpDamageInfo.mAtDmAdjRatePhys > *reinterpret_cast<const f32*>(t3 + 0x2c)) {
+            pHitInfo->mHpDamageInfo.mAtDmAdjRatePhys = *reinterpret_cast<const f32*>(t3 + 0x2c);
+        }
+        if (pHitInfo->mHpDamageInfo.mAtDmAdjRateMagic > *reinterpret_cast<const f32*>(t3 + 0x30)) {
+            pHitInfo->mHpDamageInfo.mAtDmAdjRateMagic = *reinterpret_cast<const f32*>(t3 + 0x30);
+        }
+    }
 }
 
 __attribute__((weak)) f32 cpHpDamageCtrl::calcFinalAttack(cHitInfoAfter* pHitInfo, bool isEnchant) const {
@@ -1005,8 +1055,44 @@ __attribute__((weak)) f32 cpHpDamageCtrl::calcShakeDamageCore(cHitInfoAfter* pHi
 }
 
 __attribute__((weak)) void cpHpDamageCtrl::applyDamageToHp(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("cpHpDamageCtrl::applyDamageToHp")
-    /* stub */
+    // Approximate from the ELF
+    if (pHitInfo != nullptr) {
+        uDDOModel* t0 = pHitInfo->mCommonInfo.getAttckerPtr();
+        if (sObjCollision::getInstance()->isDamageApply(t0, pHitInfo->mCommonInfo.mpDfdModel, pHitInfo)) {
+            cParentRegionStatus* t2 = pHitInfo->mCommonInfo.mpParentRegion[0];
+            if (t2 != nullptr) {
+                t2->callbackDamageAfter(pHitInfo);
+                if (!t2->isMainRegion()) {
+                    if (t2->isDamageToMain()) {
+                        u32 v0_0 = mParentRegionStatusArray.mLength;
+                        if (v0_0 != 0) {
+                            MtObject* * v0_1 = mParentRegionStatusArray.mpArray;
+                            for (unsigned int i0_2 = 0;;) {
+                                if (v0_1[i0_2] != nullptr) {
+                                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 0) {
+                                        static_cast<cParentRegionStatus*>(v0_1[i0_2])->callbackDamageAfter(pHitInfo);
+                                        return;
+                                    }
+                                }
+                                if ((i0_2 + 1u) < v0_0) {
+                                    i0_2 = i0_2 + 1u;
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (pHitInfo->mCommonInfo.mpDfdModel != nullptr) {
+                    if ((pHitInfo->mCommonInfo.mpDfdModel->mUnitId & 2u) != 0) {
+                        MT_CHAR str[512];
+                        sprintf(str, "敵のダメージ部位が登録されていないため、ダメージを反映できません。\n「ddoDoc/02_セクション/プログラマ/プログラマ向け資料/敵パラメータ不具合確認方法」の「ダメージ部位の設定確認」を参考に\nem%xの部位関連のリソースを確認して下さい。", nEnemy::emBaseInfoTbl[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pHitInfo->mCommonInfo.mpDfdModel) + 10008)].id);
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cpHpDamageCtrl::checkShrinkBlow(cHitInfoAfter* pHitInfo) {
@@ -1025,6 +1111,7 @@ __attribute__((weak)) void cpHpDamageCtrl::applyShrinkBlowDamage_Shake(cHitInfoA
 }
 
 void cpHpDamageCtrl::applyShrinkBlowDamage_Down(cHitInfoAfter* pHitInfo, cParentRegionStatus* pRegionP, uDDOModel* pDefender, bool isCalc) {
+    // Approximate from the ELF
     bool t0 = pHitInfo->checkAttackParamGuard(nObjCollision::GUARD_ANGLE_NO_GUARD);
     if (pHitInfo->mBlowShrinkDmInfo.getForceDownType() != nObjCollision::FORCE_REACTION_ATTACK_PARAM) {
         if (pHitInfo->mBlowShrinkDmInfo.getForceDownType() == nObjCollision::FORCE_REACTION_COMPONENT) {
@@ -1163,6 +1250,7 @@ __attribute__((weak)) void cpHpDamageCtrl::setDeadRecover(HP_DATATYPE hp) {
 }
 
 void cpHpDamageCtrl::registAbsorpReqMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
+    // Approximate from the ELF
     bool* v0_0 = &mAbsorpReqArray.elems[0].mIsSeted;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 16, i0_1 = i0_1 + 1u) {
         if (!(*v0_0)) {
@@ -1176,6 +1264,7 @@ void cpHpDamageCtrl::registAbsorpReqMsg(const nObjCondition::stHolyAbsorpReqMsg&
 }
 
 void cpHpDamageCtrl::receiveAbsorpReqNetMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
+    // Approximate from the ELF
     bool* v0_0 = &mAbsorpReqArray.elems[0].mIsSeted;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 16, i0_1 = i0_1 + 1u) {
         if (!(*v0_0)) {
@@ -1194,6 +1283,7 @@ __attribute__((weak)) void cpHpDamageCtrl::checkHolyAbsorpReq() {
 }
 
 void cpHpDamageCtrl::registSoulAbsorpReqMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
+    // Approximate from the ELF
     bool* v0_0 = &mSoulAbsorpReqArray.elems[0].mIsSeted;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 16, i0_1 = i0_1 + 1u) {
         if (!(*v0_0)) {
@@ -1207,6 +1297,7 @@ void cpHpDamageCtrl::registSoulAbsorpReqMsg(const nObjCondition::stHolyAbsorpReq
 }
 
 void cpHpDamageCtrl::receiveSoulAbsorpReqNetMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
+    // Approximate from the ELF
     bool* v0_0 = &mSoulAbsorpReqArray.elems[0].mIsSeted;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 16, i0_1 = i0_1 + 1u) {
         if (!(*v0_0)) {

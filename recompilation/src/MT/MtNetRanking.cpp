@@ -53,6 +53,7 @@ void MtNetRanking::createProperty(MtPropertyList& s) {
 }
 
 void MtNetRanking::addListener(MtNetRanking::Listener* listener) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -72,6 +73,7 @@ void MtNetRanking::addListener(MtNetRanking::Listener* listener) {
 }
 
 void MtNetRanking::removeListener(MtNetRanking::Listener* listener) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -146,6 +148,7 @@ __attribute__((weak)) void MtNetRanking::cbAnsGetAttachFail(MtNetRequest* req, M
 }
 
 bool MtNetRanking::canMoveRequest(MtNetRequest* req) {
+    // Approximate from the ELF
     s32 t0 = req->getId();
     if (t0 == 2307) {
         if (mRequestController.isMove(2306)) {
@@ -167,6 +170,7 @@ __attribute__((weak)) s32 MtNetRanking::startRequest(MtNetRequest* req) {
 }
 
 s32 MtNetRanking::moveRequest(MtNetRequest* req) {
+    // Approximate from the ELF
     if (req != nullptr) {
         switch (static_cast<unsigned int>(req->getId() - 2305)) {
             case 0:
@@ -203,6 +207,7 @@ void MtNetRanking::endRequest(MtNetRequest* req) {
 }
 
 void MtNetRanking::startFailRequest(MtNetRequest* req) {
+    // Approximate from the ELF
     MtNetError err;
     req->getFatal(&err);
     s32 t0 = req->getId();

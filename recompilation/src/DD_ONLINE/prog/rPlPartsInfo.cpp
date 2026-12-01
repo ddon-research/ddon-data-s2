@@ -33,6 +33,7 @@ void rPlPartsInfo::clear() {
 }
 
 bool rPlPartsInfo::load(MtStream& in) {
+    // Approximate from the ELF
     u32 size = in.getLength();
     void* t0 = MtMemoryAllocator::getAllocator(rPlPartsInfo::DTI)->memAlloc(size, 16u);
     mpHeader = static_cast<HEADER*>(t0);

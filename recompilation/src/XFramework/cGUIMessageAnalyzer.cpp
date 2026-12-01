@@ -110,6 +110,7 @@ __attribute__((weak)) void cGUIMessageAnalyzer::addTagLineAlignment(nGUI::MTAG::
 }
 
 nGUI::MTAG* cGUIMessageAnalyzer::getPage(nGUI::MTAG* pMTag, u32 pageIndex) {
+    // Approximate from the ELF
     if (pMTag != nullptr) {
         unsigned int i0_0 = 0;
         nGUI::MTAG* v0_2 = pMTag;
@@ -136,6 +137,7 @@ nGUI::MTAG* cGUIMessageAnalyzer::getPage(nGUI::MTAG* pMTag, u32 pageIndex) {
 }
 
 nGUI::MTAG* cGUIMessageAnalyzer::getCharMTAG(nGUI::MTAG* pMTag, u32 index, bool countIcon) {
+    // Approximate from the ELF
     if (countIcon) {
         nGUI::MTAG* v0_1 = pMTag;
         for (unsigned int i0_2 = 0;;) {
@@ -193,6 +195,7 @@ nGUI::MTAG* cGUIMessageAnalyzer::getCharMTAG(nGUI::MTAG* pMTag, u32 index, bool 
 }
 
 u32 cGUIMessageAnalyzer::getLineCharCount(nGUI::MTAG* pMTag, u32 lineIndex, u32 pageIndex, bool countIcon) {
+    // Approximate from the ELF
     unsigned int v10_0;
     if (pMTag == nullptr) {
         v10_0 = 0;

@@ -14,6 +14,7 @@ const MtDTI& nPhysics::InertiaTensor::getDTI() const {
 }
 
 nPhysics::InertiaTensor::InertiaTensor() {
+    // Approximate from the ELF
     mBasic.m[0].x = ::MtMatrix::Zero.m[0].x;
     mBasic.m[0].y = ::MtMatrix::Zero.m[0].y;
     mBasic.m[0].z = ::MtMatrix::Zero.m[0].z;
@@ -81,6 +82,7 @@ nPhysics::InertiaTensor::InertiaTensor() {
 }
 
 void nPhysics::InertiaTensor::setInertiaTensor(const MtMatrix& inertia_tensor) {
+    // Approximate from the ELF
     mBasic.m[0].x = inertia_tensor.m[0].x;
     mBasic.m[0].y = inertia_tensor.m[0].y;
     mBasic.m[0].z = inertia_tensor.m[0].z;
@@ -156,6 +158,7 @@ inline nPhysics::InertiaTensor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 nPhysics::InertiaTensor::MyDTI nPhysics::InertiaTensor::DTI("nPhysics::InertiaTensor", &::MtObject::DTI, 272ul, 0u, 0u);
 
 MtObject* nPhysics::InertiaTensor::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nPhysics::InertiaTensor;
 }
 

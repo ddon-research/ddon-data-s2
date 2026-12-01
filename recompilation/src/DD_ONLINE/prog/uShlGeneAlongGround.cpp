@@ -52,6 +52,7 @@ inline cShlParamGeneAlongGround::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cShlParamGeneAlongGround::MyDTI cShlParamGeneAlongGround::DTI("cShlParamGeneAlongGround", &::cShlParamGenerator::DTI, 432ul, 0u, 0u);
 
 MtObject* cShlParamGeneAlongGround::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamGeneAlongGround;
 }
 
@@ -89,6 +90,7 @@ inline uShlGeneAlongGround::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 uShlGeneAlongGround::MyDTI uShlGeneAlongGround::DTI("uShlGeneAlongGround", &::uShlGenerator::DTI, 10976ul, 0u, 0u);
 
 MtObject* uShlGeneAlongGround::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uShlGeneAlongGround;
 }
 

@@ -45,6 +45,7 @@ void* cpItemThrow::operator new(size_t sz, u32 align) {
 }
 
 cpItemThrow::cpItemThrow() : mBackUpItemTblList() {
+    // Approximate from the ELF
     mIsItemMode = false;
     mIsRequestThrowAct = false;
     mpItemModel = nullptr;
@@ -144,6 +145,7 @@ __attribute__((weak)) void cpItemThrow::createItemOmModel() {
 }
 
 void cpItemThrow::releaseItemModel() {
+    // Approximate from the ELF
     uDDOModel* v0_3 = mpItemModel;
     if (v0_3 != nullptr) {
         uHuman* v0_4 = mpHuman;
@@ -208,6 +210,7 @@ inline cpItemThrow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cpItemThrow::MyDTI cpItemThrow::DTI("cpItemThrow", &::cpComponent::DTI, 152ul, 0u, 0u);
 
 MtObject* cpItemThrow::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpItemThrow;
 }
 

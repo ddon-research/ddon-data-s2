@@ -30,6 +30,7 @@ bool nNetMsgData::isIncludePacket(u32 bit, u32 includePacket) {
 }
 
 void nNetMsgData::decomposeOcdActiveMsg(nObjCondition::stOcdActiveInfo& dstInfo, const nObjCondition::stOcdActiveMsg& srcMsg) {
+    // Approximate from the ELF
     const u8 t0 = srcMsg.mOcdUIDMsg;
     dstInfo.mBank = static_cast<u8>(static_cast<unsigned long>(t0) >> 5);
     dstInfo.mIndex = t0 & 31;
@@ -39,6 +40,7 @@ void nNetMsgData::decomposeOcdActiveMsg(nObjCondition::stOcdActiveInfo& dstInfo,
 }
 
 void nNetMsgData::composeOcdActiveMsg(nObjCondition::stOcdActiveMsg& dstMsg, const nObjCondition::stOcdActiveInfo& srcInfo) {
+    // Approximate from the ELF
     const u8 t0 = srcInfo.mActiveLv;
     const u8 t1 = srcInfo.mImmuneLv;
     dstMsg.mOcdUIDMsg = static_cast<unsigned char>(static_cast<unsigned long>(srcInfo.mIndex) | static_cast<unsigned long>(static_cast<long>(srcInfo.mBank) * 32));
@@ -88,6 +90,7 @@ void nNetMsgData::Head::freeData(nNetMsgData::Head::stMsgHead* pData) {
 }
 
 u8 nNetMsgData::Head::stMsgHead::getMsgId() const {
+    // Approximate from the ELF
     return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 8);
 }
 

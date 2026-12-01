@@ -54,6 +54,7 @@ __attribute__((noinline)) nPhysics::System::~System() {
 }
 
 void nPhysics::System::reset() {
+    // Approximate from the ELF
     if (mThreadSafe || (::cSystem::mJobSafe)) {
         if (::scePthreadMutexLock(&mCS.mCSection) != 0) {
             ::abort();
@@ -186,6 +187,7 @@ void nPhysics::System::begin() {
 }
 
 void nPhysics::System::end() {
+    // Approximate from the ELF
     bool t0 = mRunningThread;
     if (!t0) {
         return;
@@ -208,6 +210,7 @@ __attribute__((weak)) void nPhysics::System::applyWorldOffset(const MtVector3& o
 }
 
 nPhysics::RigidBody* nPhysics::System::createRigidBody() {
+    // Approximate from the ELF
     const u32 instance_index = mRigidBodyID.create();
     if (instance_index != 0xFFFFFFFFu) {
         nPhysics::RigidBody* t0 = mRigidBodyInstance;
@@ -231,6 +234,7 @@ nPhysics::RigidBody* nPhysics::System::createRigidBody() {
 }
 
 void nPhysics::System::removeRigidBody(nPhysics::RigidBody* rigid_body) {
+    // Approximate from the ELF
     if (rigid_body == nullptr) {
         return;
     }
@@ -272,6 +276,7 @@ nPhysics::Constraint::Object* nPhysics::System::createConstraint(const MtDTI& dt
 }
 
 void nPhysics::System::removeConstraint(nPhysics::Constraint::Object* constraint) {
+    // Approximate from the ELF
     if (constraint == nullptr) {
         return;
     }
@@ -305,6 +310,7 @@ __attribute__((weak)) void nPhysics::System::step() {
 }
 
 void nPhysics::System::disable_rigid_body(nPhysics::RigidBody* rigid_body) {
+    // Approximate from the ELF
     u32 t0 = (::sMain::mpInstance)->::sMain::getJobThreadIndex();
     mRigidBodyDisableList[t0].mNum = mRigidBodyDisableList[t0].mNum + 1;
     if (mRigidBodyDisableList[t0].mTop != nullptr) {
@@ -321,6 +327,7 @@ void nPhysics::System::disable_rigid_body(nPhysics::RigidBody* rigid_body) {
 }
 
 void nPhysics::System::enable_rigid_body(nPhysics::RigidBody* rigid_body) {
+    // Approximate from the ELF
     u32 t0 = (::sMain::mpInstance)->::sMain::getJobThreadIndex();
     mRigidBodyEnableList[t0].mNum = mRigidBodyEnableList[t0].mNum + 1;
     if (mRigidBodyEnableList[t0].mTop != nullptr) {
@@ -569,6 +576,7 @@ __attribute__((weak)) void nPhysics::System::setMaterial(const u32 index, const 
 }
 
 void nPhysics::System::addStepEndCallback(MtObject* object, MT_MFUNC function) {
+    // Approximate from the ELF
     if (::scePthreadMutexLock(&mCriticalSectionCallback.mCSection) != 0) {
         ::abort();
     }
@@ -579,6 +587,7 @@ void nPhysics::System::addStepEndCallback(MtObject* object, MT_MFUNC function) {
 }
 
 void nPhysics::System::removeStepEndCallback(MtObject* object, MT_MFUNC function) {
+    // Approximate from the ELF
     if (::scePthreadMutexLock(&mCriticalSectionCallback.mCSection) != 0) {
         ::abort();
     }

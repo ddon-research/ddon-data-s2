@@ -39,6 +39,7 @@ void cAction::preInit() {
 }
 
 void cAction::init() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (mpModel->mGuardComponent.mpActionRequest != nullptr) {
             if (mpModel->getStateActionPtr() != nullptr) {

@@ -150,6 +150,7 @@ __attribute__((weak)) cZoneLayout::cInGameGroupManager* cZoneLayout::getGroupMan
 }
 
 cZoneLayout::cInGameGroupManager* cZoneLayout::getGroupManagerFromIndex(s32 GroupIndex) {
+    // Approximate from the ELF
     if (GroupIndex < static_cast<int>(mGroupManagerArray.mLength)) {
         return static_cast<cInGameGroupManager*>(mGroupManagerArray.mpArray[static_cast<unsigned int>(GroupIndex)]);
     } else {
@@ -270,6 +271,7 @@ __attribute__((weak)) void cZoneLayout::cInGameGroupManager::setLayoutEnableAll(
 }
 
 bool cZoneLayout::cInGameGroupManager::isEnableStopShape() const {
+    // Approximate from the ELF
     if (mpDynamicBvhMaster != nullptr) {
         if (mpResourceGroupManager != nullptr) {
             u32 t0 = mpDynamicBvhMaster->mDynamicBVH.getInsertLeafNum();

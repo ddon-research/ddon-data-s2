@@ -72,6 +72,7 @@ rSoundSubMixer::rSoundSubMixer() {
 }
 
 __attribute__((noinline)) rSoundSubMixer::~rSoundSubMixer() {
+    // Approximate from the ELF
     if (mpSimpleCurve[0] != nullptr) {
         mpSimpleCurve[0]->cResource::release();
         mpSimpleCurve[0] = nullptr;
@@ -253,6 +254,7 @@ __attribute__((weak)) void rSoundSubMixer::add(rSoundSubMixer::Fader* pFader) {
 }
 
 void rSoundSubMixer::clear() {
+    // Approximate from the ELF
     if (mFaders.mLength != 0) {
         u32 v0_0 = mFaders.mLength;
         unsigned int i0_3 = 0;

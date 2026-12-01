@@ -71,11 +71,13 @@ template cEmDamageDirInfo* rTbl2<cEmDamageDirInfo>::getData(unsigned int);
 
 template bool rTbl2<cEmDamageDirInfo>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmDamageDirInfo>::loadCore(MtDataReader&);
 
 template const cEmDamageDirInfo* rTbl2<cEmDamageDirInfo>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmDamageDirInfo>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmDamageDirInfo>::~rTbl2();
 

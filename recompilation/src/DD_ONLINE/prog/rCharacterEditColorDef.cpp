@@ -32,6 +32,7 @@ const MtDTI& rCharacterEditColorDef::getDTI() const {
 }
 
 bool rCharacterEditColorDef::loadData(MtDataReader& r, cCharacterEditColorDef* pData) {
+    // Approximate from the ELF
     pData->loadData(r);
     nDDOIO::readData(r, pData->mUse);
     f32 t1 = r.readF32();
@@ -70,11 +71,13 @@ template cCharacterEditColorDef* rTbl2<cCharacterEditColorDef>::getData(unsigned
 
 template bool rTbl2<cCharacterEditColorDef>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCharacterEditColorDef>::loadCore(MtDataReader&);
 
 template const cCharacterEditColorDef* rTbl2<cCharacterEditColorDef>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCharacterEditColorDef>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCharacterEditColorDef>::~rTbl2();
 

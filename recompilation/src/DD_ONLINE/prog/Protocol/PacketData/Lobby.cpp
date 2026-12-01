@@ -24,6 +24,7 @@ inline CDataLobbyInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 CDataLobbyInfo::MyDTI CDataLobbyInfo::DTI("CDataLobbyInfo", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataLobbyInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataLobbyInfo;
 }
 

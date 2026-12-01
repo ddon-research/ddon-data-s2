@@ -244,12 +244,25 @@ void cCamExParamLockCore<ParentClass>::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "mLockOnPosInterRate", &this->mLockOnPosInterRate, 0u, 0u);
 }
 
+inline cCamImpLock::cCamImpLock() {
+    this->mpParamLock = nullptr;
+    this->mInitLock = false;
+    this->mIdealRotX = 0.0f;
+    this->mIdealRotY = 0.0f;
+    this->mRevWait = 0.0f;
+    this->mMarginWait = 0.0f;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
 inline MtAllocator* cCamExParamLock::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamExParamLock::DTI);
+}
+
+inline void* cCamImpLock::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamImpLock::DTI)->memAlloc(sz, align, ::cCamImpLock::DTI.::MtDTI::getID());
 }
 
 inline void cCamImpLock::operator delete(void* p_addr) {

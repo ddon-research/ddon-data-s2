@@ -38,8 +38,44 @@ __attribute__((weak)) void cCyclePartInfo::partInit() {
 }
 
 __attribute__((weak)) void cCyclePartInfo::partEnd() {
-    DDON_STUB("cCyclePartInfo::partEnd")
-    /* stub */
+    if (mPartType == nEffectCycle::PART_TYPE_EFFCT_CALL) {
+        if (mIsEndEffect) {
+            // workaround
+            alignas(sEffectExt::EfcParam) unsigned char t1[sizeof(sEffectExt::EfcParam)];
+            sEffectExt::EfcParam& t2 = *reinterpret_cast<sEffectExt::EfcParam*>(t1);
+            new (&t2.mPosition) MtVector3(MtVector3::Zero);
+            new (&t2.mDirection) MtVector3(MtVector3::Zero);
+            t2.mMaterialFlag = 0;
+            new (&t2.mScale) MtVector3(MtVector3::One);
+            t2.mOptionFlag = 0;
+            t2.mMoveLine = static_cast<decltype(t2.mMoveLine)>(0x15);
+            memset(&t2.mCorrectColor, 0, sizeof(t2.mCorrectColor));
+            t2.mLoopFrame = -1;
+            t2.mAxisType = 6;
+            t2.mOrder = 4;
+            t2.mExclusionTraits = 0;
+            t2.mMotSync = 0;
+            t2.mMotSyncLeave = 0;
+            t2.mMotSyncFreeSpeed = 0;
+            t2.__Reserve__ = 0;
+            t2.mMotSyncStartFrame = 0.0f;
+            t2.mMotSyncEndFrame = 0.0f;
+            t2.mMotSyncMotionNo = 0xffff;
+            t2.mMotSyncBlendIndex = 0xff;
+            t2.mDispCtrlFlag = 0;
+            t2.mpParent = mpModel;
+            t2.mJointNo = 0;
+            static_cast<sEffectExt*>(sEffect::getInstance())->setCommonEffect(
+                mEpvFinishIndex, mEpvFinishElement, t2, nullptr, 0u);
+        }
+        if (mpEfcHandle != nullptr) {
+            static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, sEffectExt::EFC_END_TYPE_FINISH);
+            mpEfcHandle = nullptr;
+        }
+    }
+    mPartPhase = (mPartKillPhase & ~1u) == nEffectCycle::PART_KILL_PAHSE_RESERVE
+        ? nEffectCycle::PART_PAHSE_KILL
+        : nEffectCycle::PART_PAHSE_WAIT;
 }
 
 inline cCyclePartInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -78,6 +114,7 @@ __attribute__((weak)) void cEffectCycleCtrl::createProperty(MtPropertyList& s) {
 }
 
 void cEffectCycleCtrl::updatePtr() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (!mpModel->isEnable()) {
             mpModel = nullptr;
@@ -103,6 +140,7 @@ void cEffectCycleCtrl::updatePtr() {
 }
 
 void cEffectCycleCtrl::updateEfcHandle() {
+    // Approximate from the ELF
     if (mEffectPartArray.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t0 = mEffectPartArray.getBuffer()[static_cast<int>(i0_3)];
@@ -129,6 +167,7 @@ __attribute__((weak)) void cEffectCycleCtrl::update() {
 }
 
 void cEffectCycleCtrl::kill() {
+    // Approximate from the ELF
     if (static_cast<int>(mEffectPartArray.mLength) > 0) {
         u32 v0_0 = mEffectPartArray.mLength;
         s32 i = 0;
@@ -176,6 +215,7 @@ __attribute__((weak)) void cEffectCycleCtrl::reqestForceKillCyclePart(s32 Order)
 }
 
 bool cEffectCycleCtrl::isOrderExist(s32 Order) const {
+    // Approximate from the ELF
     u32 v0_1 = mEffectPartArray.mLength;
     if (v0_1 != 0) {
         MtObject* * v0_4 = mEffectPartArray.mpArray;
@@ -196,6 +236,7 @@ bool cEffectCycleCtrl::isOrderExist(s32 Order) const {
 }
 
 void cEffectCycleCtrl::setEffectFlag(bool flag) {
+    // Approximate from the ELF
     u32 v0_0 = mEffectPartArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mEffectPartArray.getBuffer();
@@ -213,6 +254,7 @@ void cEffectCycleCtrl::setEffectFlag(bool flag) {
 }
 
 void cEffectCycleCtrl::setEndEffectFlag(bool flag) {
+    // Approximate from the ELF
     u32 v0_0 = mEffectPartArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mEffectPartArray.getBuffer();
@@ -230,6 +272,7 @@ void cEffectCycleCtrl::setEndEffectFlag(bool flag) {
 }
 
 void cEffectCycleCtrl::setOutLineFlag(bool flag) {
+    // Approximate from the ELF
     u32 v0_0 = mEffectPartArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mEffectPartArray.getBuffer();
@@ -252,6 +295,7 @@ __attribute__((weak)) void cEffectCycleCtrl::updateEffectCycle() {
 }
 
 void cEffectCycleCtrl::registCyclePart(cCyclePartInfo* pInfo) {
+    // Approximate from the ELF
     u32 v0_2 = mEffectPartArray.mLength;
     MtObject* * v0_1;
     s32 i;

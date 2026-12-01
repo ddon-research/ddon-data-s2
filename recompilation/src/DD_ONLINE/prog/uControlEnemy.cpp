@@ -23,6 +23,7 @@ const MtDTI& uControlEnemy::getDTI() const {
 }
 
 uControlEnemy::~uControlEnemy() {
+    // Approximate from the ELF
 }
 
 void uControlEnemy::createProperty(MtPropertyList& s) {
@@ -30,6 +31,7 @@ void uControlEnemy::createProperty(MtPropertyList& s) {
 }
 
 void uControlEnemy::move() {
+    // Approximate from the ELF
     this->uControl::move();
     if (mpModel != nullptr) {
         return;

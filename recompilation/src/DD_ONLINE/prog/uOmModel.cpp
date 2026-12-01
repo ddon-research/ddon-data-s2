@@ -225,6 +225,7 @@ void uOmModel::callbackCheck(cHitInfo* pHitInfo) {
 }
 
 void uOmModel::callbackChecked(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     this->uDDOModel::callbackChecked(pHitInfo);
     cOmControl* pctrl = mOmComp.mpOmControl;
     if (pctrl == nullptr) {
@@ -281,6 +282,7 @@ void uOmModel::makeHitSeInfo_Attack(cDamageSeInfo* pSeInfo) {
 }
 
 void uOmModel::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -306,6 +308,7 @@ void uOmModel::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void uOmModel::makeOcdAttackInfoShl(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -450,6 +453,7 @@ __attribute__((weak)) void uOmShell::move() {
 }
 
 void uOmShell::kill() {
+    // Approximate from the ELF
     rSoundRequest* prsrq = static_cast<rSoundRequest*>(sResource::getInstance()->create(rSoundRequest::DTI, "sound\\se\\om\\om603000\\om603000", 1u));
     static_cast<sSoundExt*>(sSound::getInstance())->keyOffSe(prsrq, 65u, reinterpret_cast<const uintptr>(this), sSoundExt::SE_SEARCH_KEY_ALL);
     if (prsrq != nullptr) {

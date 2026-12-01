@@ -32,6 +32,7 @@ inline cHealedInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cHealedInfo::MyDTI cHealedInfo::DTI("cHealedInfo", &::MtObject::DTI, 96ul, 0u, 0u);
 
 MtObject* cHealedInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cHealedInfo;
 }
 
@@ -54,6 +55,7 @@ cHitInfoAfter::~cHitInfoAfter() {
 }
 
 void cHitInfoAfter::makeInfoFromDmMsg(const cDamageMsg* pDmMsg, uDDOModel* pReceiver) {
+    // Approximate from the ELF
     if (pDmMsg == nullptr) {
         return;
     }
@@ -102,6 +104,7 @@ bool cHitInfoAfter::checkAttackParamAngleFlag(u32 flag) const {
 }
 
 bool cHitInfoAfter::checkAttackParamGuard(nObjCollision::GUARD_ANGLE_TYPE type) const {
+    // Approximate from the ELF
     if (mCommonInfo.mpAttackParam != nullptr) {
         return mCommonInfo.mpAttackParam->mGuardAngle == static_cast<unsigned int>(type);
     } else {
@@ -238,6 +241,7 @@ inline cHpDamageInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cHpDamageInfo::MyDTI cHpDamageInfo::DTI("cHpDamageInfo", &::MtObject::DTI, 152ul, 0u, 0u);
 
 MtObject* cHpDamageInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cHpDamageInfo;
 }
 

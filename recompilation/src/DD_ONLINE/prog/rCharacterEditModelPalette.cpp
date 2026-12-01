@@ -35,6 +35,7 @@ const MtDTI& rCharacterEditModelPalette::getDTI() const {
 }
 
 rCharacterEditModelPalette::~rCharacterEditModelPalette() {
+    // Approximate from the ELF
 }
 
 bool rCharacterEditModelPalette::loadData(MtDataReader& r, cCharacterEditModelPalette* pData) {
@@ -99,5 +100,6 @@ template const cCharacterEditModelPalette* rTbl2<cCharacterEditModelPalette>::ge
 
 template unsigned int rTbl2<cCharacterEditModelPalette>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCharacterEditModelPalette>::~rTbl2();
 

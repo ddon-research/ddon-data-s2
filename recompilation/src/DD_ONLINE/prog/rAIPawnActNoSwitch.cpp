@@ -37,6 +37,7 @@ const MtDTI& rAIPawnActNoSwitch::getDTI() const {
 }
 
 rAIPawnActNoSwitch::~rAIPawnActNoSwitch() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) bool rAIPawnActNoSwitch::loadCore(MtDataReader& r) {
@@ -45,6 +46,7 @@ __attribute__((weak)) bool rAIPawnActNoSwitch::loadCore(MtDataReader& r) {
 }
 
 bool rAIPawnActNoSwitch::loadData(MtDataReader& r, cAIPawnActNoSwitch* pData) {
+    // Approximate from the ELF
     pData->mEmActNo = r.readU32();
     pData->mPwActNo = r.readU32();
     cPwActSwTypeFlag* held0 = &pData->mTypeFlag;
@@ -102,5 +104,6 @@ template const cAIPawnActNoSwitch* rTbl2<cAIPawnActNoSwitch>::getData(unsigned i
 
 template unsigned int rTbl2<cAIPawnActNoSwitch>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cAIPawnActNoSwitch>::~rTbl2();
 

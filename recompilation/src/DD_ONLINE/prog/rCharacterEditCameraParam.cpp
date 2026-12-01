@@ -22,6 +22,7 @@ const MtDTI& cCharacterEditCameraParam::getDTI() const {
 }
 
 cCharacterEditCameraParam::~cCharacterEditCameraParam() {
+    // Approximate from the ELF
 }
 
 inline cCharacterEditCameraParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -48,6 +49,7 @@ inline cCharacterEditCameraParam::cCameraParam::MyDTI::MyDTI(MT_CTSTR class_name
 cCharacterEditCameraParam::cCameraParam::MyDTI cCharacterEditCameraParam::cCameraParam::DTI("cCharacterEditCameraParam::cCameraParam", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cCharacterEditCameraParam::cCameraParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCharacterEditCameraParam::cCameraParam;
 }
 
@@ -88,11 +90,13 @@ template cCharacterEditCameraParam* rTbl2<cCharacterEditCameraParam>::getData(un
 
 template bool rTbl2<cCharacterEditCameraParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCharacterEditCameraParam>::loadCore(MtDataReader&);
 
 template const cCharacterEditCameraParam* rTbl2<cCharacterEditCameraParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCharacterEditCameraParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCharacterEditCameraParam>::~rTbl2();
 

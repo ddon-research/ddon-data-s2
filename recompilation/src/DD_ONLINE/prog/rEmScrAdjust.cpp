@@ -53,11 +53,13 @@ template cEmScrAdjust* rTbl2<cEmScrAdjust>::getData(unsigned int);
 
 template bool rTbl2<cEmScrAdjust>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmScrAdjust>::loadCore(MtDataReader&);
 
 template const cEmScrAdjust* rTbl2<cEmScrAdjust>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmScrAdjust>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmScrAdjust>::~rTbl2();
 

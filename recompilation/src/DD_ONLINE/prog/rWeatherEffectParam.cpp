@@ -38,6 +38,7 @@ cEffectCorrectParam::~cEffectCorrectParam() {
 }
 
 void cEffectCorrectParam::lerpEffectColorParam(stEffectColorParam* pDst, const stEffectColorParam& a, const stEffectColorParam& b, f32 rate) {
+    // Approximate from the ELF
     pDst->Color.rgba = static_cast<u32>(((static_cast<unsigned long>((((((b.Color.rgba >> 8) & 255u) - ((a.Color.rgba >> 8) & 255u)) * static_cast<int>(256.0f * rate)) + (a.Color.rgba & 0xFFFFFF00u)) & 0xFF00u) | static_cast<unsigned long>((((a.Color.rgba >> 16) * 0x10000u) + ((((((b.Color.rgba >> 16) & 255u) - ((a.Color.rgba >> 16) & 255u)) * static_cast<int>(256.0f * rate)) >> 8) * 0x10000u)) & 0xFF0000u)) | static_cast<unsigned long>(static_cast<unsigned char>(a.Color.rgba + (static_cast<unsigned int>((static_cast<unsigned char>(b.Color.rgba) - static_cast<unsigned char>(a.Color.rgba)) * static_cast<int>(256.0f * rate)) >> 8)))) | static_cast<unsigned long>(((a.Color.rgba >> 24) * 0x1000000u) + (((((b.Color.rgba >> 24) - (a.Color.rgba >> 24)) * static_cast<int>(256.0f * rate)) >> 8) * 0x1000000u)));
     pDst->ColorBlend = nDDOMath::lerp(a.ColorBlend, b.ColorBlend, rate);
     pDst->Intensity = nDDOMath::lerp(a.Intensity, b.Intensity, rate);
@@ -62,6 +63,7 @@ const MtDTI& rWeatherEffectParam::getDTI() const {
 }
 
 __attribute__((noinline)) rWeatherEffectParam::~rWeatherEffectParam() {
+    // Approximate from the ELF
     unsigned int i0_10 = 0;
     u32 v1_0;
     unsigned int i1_3;

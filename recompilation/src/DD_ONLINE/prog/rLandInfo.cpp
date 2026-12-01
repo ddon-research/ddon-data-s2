@@ -25,6 +25,7 @@ MT_CTSTR rLandInfo::getExt() const {
 }
 
 rLandInfo::~rLandInfo() {
+    // Approximate from the ELF
     if (mLandInfo.mLength != 0) {
         u32 v0_0 = mLandInfo.mLength;
         unsigned int i0_3 = 0;
@@ -95,6 +96,7 @@ const MtDTI& rLandInfo::cLandInfo::getDTI() const {
 }
 
 rLandInfo::cLandInfo::~cLandInfo() {
+    // Approximate from the ELF
     if (mAreaArray.mLength != 0) {
         u32 v0_0 = mAreaArray.mLength;
         unsigned int i0_3 = 0;
@@ -132,6 +134,7 @@ inline rLandInfo::cLandInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 rLandInfo::cLandInfo::MyDTI rLandInfo::cLandInfo::DTI("rLandInfo::cLandInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* rLandInfo::cLandInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rLandInfo::cLandInfo;
 }
 

@@ -35,6 +35,7 @@ const MtDTI& rIKCtrl::getDTI() const {
 }
 
 rIKCtrl::~rIKCtrl() {
+    // Approximate from the ELF
 }
 
 bool rIKCtrl::loadData(MtDataReader& r, cIKCtrl* pData) {
@@ -114,5 +115,6 @@ template const cIKCtrl* rTbl2<cIKCtrl>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cIKCtrl>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cIKCtrl>::~rTbl2();
 

@@ -121,6 +121,7 @@ __attribute__((weak)) bool rMsgSet::save(MtStream& out) {
 }
 
 rMsgSet::cMsgGroup* rMsgSet::getGroupData(u32 Idx) {
+    // Approximate from the ELF
     if (Idx < mArray.mLength) {
         return static_cast<cMsgGroup*>(mArray.getBuffer()[static_cast<int>(Idx)]);
     } else {
@@ -129,6 +130,7 @@ rMsgSet::cMsgGroup* rMsgSet::getGroupData(u32 Idx) {
 }
 
 __attribute__((weak)) void rMsgSet::deleteAllocateMemory() {
+    // Approximate from the ELF
     if (mArray.mAutoDelete) {
         if (mArray.mLength != 0) {
             u32 v0_0 = mArray.mLength;
@@ -204,6 +206,7 @@ const MtDTI& rMsgSet::cMsgGroup::getDTI() const {
 }
 
 rMsgSet::cMsgGroup::~cMsgGroup() {
+    // Approximate from the ELF
     if (mMsgData.mAutoDelete) {
         u32 v3_0;
         if (mMsgData.mLength != 0) {
@@ -294,6 +297,7 @@ __attribute__((weak)) bool rMsgSet::cMsgGroup::save(MtDataWriter& w) {
 }
 
 rMsgSet::cMsgData* rMsgSet::cMsgGroup::getMsgData(u32 Idx) {
+    // Approximate from the ELF
     if (Idx < mMsgData.mLength) {
         return static_cast<cMsgData*>(mMsgData.getBuffer()[static_cast<int>(Idx)]);
     } else {
@@ -343,6 +347,7 @@ bool rMsgSet::cMsgData::load(MtDataReader& r) {
 }
 
 __attribute__((weak)) bool rMsgSet::cMsgData::save(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeU32(mMsgSerial);
     w.writeU32(mGmdIndex);
     w.writeU32(mMsgType);

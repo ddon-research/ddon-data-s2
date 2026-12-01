@@ -7,6 +7,7 @@
 #endif
 
 bool nErosionEnemy::isErosionRegion(nRegionStatus::P_REGION_CATEGORY category) {
+    // Approximate from the ELF
     return static_cast<unsigned int>(category - 1) <= 3;
 }
 

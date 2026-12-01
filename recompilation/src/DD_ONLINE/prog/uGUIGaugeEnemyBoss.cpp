@@ -132,11 +132,25 @@ void uGUIGaugeEnemyBoss::updateExit() {
 }
 
 __attribute__((weak)) void uGUIGaugeEnemyBoss::updateWait() {
-    DDON_STUB("uGUIGaugeEnemyBoss::updateWait")
-    /* stub */
+    if (mpCharacter == nullptr || !mpCharacter->isEnable() || mpCharacter->getHp(0u) == 0) {
+        changeFlow(8u);
+    } else if (!mIsInitDisp) {
+        if (static_cast<u32>(reinterpret_cast<const uGUIGaugeEnemy::RageShrinkIcon::STATE&>(mRageShrinkIcon)) <= uGUIGaugeEnemy::RageShrinkIcon::STATE_RAGE &&
+            (static_cast<u32>(mRageShrinkIcon.checkState(mpCharacter, false)) & ~1u) == uGUIGaugeEnemy::RageShrinkIcon::STATE_CHANCE) {
+            changeFlow(15u);
+        } else if (mpCharacter != nullptr && mpCharacter->isEnable() &&
+                   static_cast<f32>(mpCharacter->getHp(0u)) < mGaugeInfo.mHpLast) {
+            changeFlow(7u);
+        }
+    }
+    updateDisp();
+    if (mpInstNullDesign != nullptr) {
+        mpInstNullDesign->setVisible(!mIsInitDisp);
+    }
 }
 
 void uGUIGaugeEnemyBoss::updateDamage() {
+    // Approximate from the ELF
     bool t0 = mIsInitDisp;
     if (!t0) {
         uCharacter* t1 = mpCharacter;
@@ -228,7 +242,6 @@ inline uGUIGaugeEnemyBoss::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 uGUIGaugeEnemyBoss::MyDTI uGUIGaugeEnemyBoss::DTI("uGUIGaugeEnemyBoss", &::uGUIBase::DTI, 8304ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGaugeEnemyBoss::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGaugeEnemyBoss::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIGaugeEnemyBoss;
 }
 

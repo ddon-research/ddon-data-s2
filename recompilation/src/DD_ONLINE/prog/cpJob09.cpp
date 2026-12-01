@@ -149,6 +149,7 @@ cpJob09::cpJob09() {
 }
 
 cpJob09::~cpJob09() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cpJob09::setup() {
@@ -174,8 +175,36 @@ __attribute__((weak)) void cpJob09::update() {
 }
 
 __attribute__((weak)) void cpJob09::after() {
-    DDON_STUB("cpJob09::after")
-    /* stub */
+    cpJobBase::after();
+    
+    if (mpHuman != nullptr) {
+        cpActionManager* t1 = mpHuman->getActMgrPtr();
+        if (t1 != nullptr) {
+            SPAlCHEMY_INPUT_TYPE t2 = SPAlCHEMY_INPUT_TYPE_ATTACK2;
+            switch (t1->getActionNo()) {
+                case nHuman::ACT_JOB_09_CLIMB_SP_ALCHEMY_START:
+                    t2 = SPAlCHEMY_INPUT_TYPE_ATTACK1;
+                case nHuman::ACT_JOB_09_SP_ALCHEMY_START:
+                case nHuman::ACT_JOB_09_AIR_SP_ALCHEMY_START:
+                    // workaround
+                    if (reinterpret_cast<const u8*>(mpHuman)[0x1345] & 0x4u) {
+                        mIsSpAlchmy = true;
+                        mSpAlchemyInputType = t2;
+                    }
+                    break;
+            }
+        }
+    }
+    
+    if (mpHuman != nullptr && mIsGoldBody) {
+        mpHuman->addInvType(static_cast<nObjCollision::UNIT_INV_TYPE>(12));
+    }
+    if (mpHuman != nullptr && mIsGraze) {
+        mpHuman->addInvType(nObjCollision::INV_TYPE_GRAZE);
+    }
+    if (mpHuman != nullptr && isGrazeEntry()) {
+        mpHuman->addInvType(static_cast<nObjCollision::UNIT_INV_TYPE>(21));
+    }
 }
 
 __attribute__((weak)) void cpJob09::updatePtr() {
@@ -224,6 +253,7 @@ __attribute__((weak)) void cpJob09::setupJobData() {
 }
 
 void cpJob09::callbackAttack(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     addAlchemyValue(pHitInfo);
     storeCS03Target(pHitInfo);
     uHuman* t0 = mpHuman;
@@ -248,6 +278,7 @@ void cpJob09::callbackAttack(cHitInfo* pHitInfo) {
 }
 
 void cpJob09::callbackCreateShl(uShlBase* pShl) {
+    // Approximate from the ELF
     bool t0 = mpHuman->isMaster();
     if (pShl == nullptr) {
         return;
@@ -303,6 +334,7 @@ void cpJob09::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void cpJob09::resetSpAlchemyLevel() {
+    // Approximate from the ELF
     mSpAlchemyJustCount = 0;
     nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8201u, nHuman::JOB_ID_09);
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -355,6 +387,7 @@ bool cpJob09::finishSpAlchemy() {
 }
 
 void cpJob09::getSpAlchemyCorePos(s32& joint, MtVector3& pos, const cpJob09::SP_ALCHEMY_STAT stat) {
+    // Approximate from the ELF
     if (stat == STAT_CLIMB) {
         joint = 0;
         pos.x = 40.0f;
@@ -393,6 +426,7 @@ __attribute__((weak)) void cpJob09::medalAlchem() {
 }
 
 void cpJob09::requestChangeMedal(s32 index) {
+    // Approximate from the ELF
     changeMedalType(static_cast<const s32>(!sPlayerManager::getInstance()->isItemSeal(mpHuman) ? static_cast<unsigned int>(index) : 0u));
 }
 
@@ -404,6 +438,7 @@ __attribute__((weak)) bool cpJob09::canEndureInClimb() {
 }
 
 bool cpJob09::canMedalChange(bool check_anime_end) const {
+    // Approximate from the ELF
     if (mpHuman->checkEnableMenuUIAct()) {
         if (mpHuman->getActMgrPtr() != nullptr) {
             if (mpHuman->getActMgrPtr()->getActionNo() == 391) {
@@ -439,6 +474,7 @@ __attribute__((weak)) void cpJob09::changeMedalType(const s32 index) {
 }
 
 void cpJob09::updateCS03Shl() {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mpHuman->isMaster()) {
             if (mpHuman != nullptr) {
@@ -542,6 +578,7 @@ __attribute__((weak)) bool cpJob09::changeElement() {
 }
 
 nHuman::HM_SKILL_LV cpJob09::getElementLv() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
         if (t0 != 0) {
@@ -663,6 +700,7 @@ void cpJob09::resetEffectCtrlData() {
 }
 
 __attribute__((weak)) void cpJob09::finishAlchemyCoreEffec(bool call_finish) {
+    // Approximate from the ELF
     if (mpEfcHandle != nullptr) {
         static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 1u);
         mpEfcHandle = nullptr;
@@ -746,6 +784,7 @@ __attribute__((weak)) void cpJob09::addShl(uShlBase* pShl, cpJob09::JOB09_SHL_TY
 }
 
 void cpJob09::getJob09ShlArray(const cpJob09::JOB09_SHL_TYPE type, MtTypedArray<uShlBase>* pArray) {
+    // Approximate from the ELF
     if (pArray != nullptr) {
         if (mJob09ShlInfo.mLength != 0) {
             JOB09_SHL_TYPE v0_3 = type;
@@ -800,6 +839,7 @@ __attribute__((weak)) void cpJob09::updateAlchemyEvaluationSubWriteData(MtTypedA
 }
 
 void cpJob09::requestStateBurst(uShlAlchemy* pShl, const MtVector3& hit_pos) {
+    // Approximate from the ELF
     f32 v0_3 = pShl->getAlchemyValue();
     if (mBurstShlAlchemyValue > v0_3) {
     } else {
@@ -837,6 +877,7 @@ void cpJob09::requestStateBurst(uShlAlchemy* pShl, const MtVector3& hit_pos) {
 }
 
 bool cpJob09::isExistShlBurst() {
+    // Approximate from the ELF
     u32 v0_4 = mShlArray.mLength;
     if (v0_4 != 0) {
         MtObject* * v0_2 = mShlArray.mpArray;
@@ -873,6 +914,7 @@ bool cpJob09::isExistShlBurst() {
 }
 
 void cpJob09::clearBurstShl() {
+    // Approximate from the ELF
     u32 v0_0 = mShlArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mShlArray.mpArray;
@@ -914,6 +956,7 @@ __attribute__((weak)) void cpJob09::finishStickInEffect(bool set_finish_effect, 
 }
 
 uShlAlchemy* cpJob09::getBurstShl() const {
+    // Approximate from the ELF
     u32 v0_1 = mShlArray.mLength;
     MtObject* v5_0;
     if (v0_1 != 0) {
@@ -1036,6 +1079,7 @@ __attribute__((weak)) void cpJob09::callBackDamageGraze(cHitInfoAfter* pHitInfo)
 }
 
 nHuman::HM_SKILL_LV cpJob09::getFrightBoardLevel() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
         if (t0 != 0) {
@@ -1051,6 +1095,7 @@ nHuman::HM_SKILL_LV cpJob09::getFrightBoardLevel() const {
 }
 
 bool cpJob09::checkCndEnableDelayCombo() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8215u, nHuman::JOB_ID_09);
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -1071,6 +1116,7 @@ bool cpJob09::checkCndEnableDelayCombo() const {
 }
 
 bool cpJob09::checkCndEnableSecondJump() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mCountSecondJump != 0) {
             return false;
@@ -1305,6 +1351,7 @@ bool cpJob09::checkCndEnableSecondJump() const {
 }
 
 bool cpJob09::checkCndEnableAirCS06() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mCountAirCS06 != 0) {
             return false;
@@ -1336,6 +1383,7 @@ bool cpJob09::checkCndEnableAirCS06() const {
 }
 
 bool cpJob09::checkCndEnableAirCS10() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mCountCS10 != 0) {
             return false;
@@ -1367,6 +1415,7 @@ bool cpJob09::checkCndEnableAirCS10() const {
 }
 
 void cpJob09::callbackAttackSubShellCommon(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     addAlchemyValue(pHitInfo);
     storeCS03Target(pHitInfo);
     uHuman* t0 = mpHuman;
@@ -1401,6 +1450,7 @@ __attribute__((weak)) void cpJob09::callbackCSChange() {
 }
 
 void cpJob09::callbackWarpInStage() {
+    // Approximate from the ELF
     u32 count1 = mShlArray.mLength;
     u32 count2 = mCS03ShlArray.mLength;
     if (count1 != 0) {

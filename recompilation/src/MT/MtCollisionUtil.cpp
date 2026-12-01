@@ -13,7 +13,6 @@
 #include "MtProperty.h"
 #include "MtPropertyList.h"
 #include "MtString.h"
-#include "../XFramework/cDynamicBVHCollision.h"
 #include "../DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchTypes.h"
 #include "../DD_ONLINE/prog/HttpPatchDL/modules/network/networkHttpDownloadManager.h"
 #include "../XFramework/sCollision.h"
@@ -46,6 +45,7 @@ void MtCollisionUtil::MtArrayEx::createProperty(MtPropertyList& s) {
 }
 
 void MtCollisionUtil::MtArrayEx::resize(u32 siz) {
+    // Approximate from the ELF
     u32 t0 = mLength;
     u32 v3_11;
     if (mAutoDelete) {

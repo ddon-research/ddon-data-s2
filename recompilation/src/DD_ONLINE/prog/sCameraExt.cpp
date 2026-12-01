@@ -99,6 +99,7 @@ __attribute__((weak)) void sCameraExt::clear() {
 }
 
 void sCameraExt::init() {
+    // Approximate from the ELF
     if (!((sGame::getInstance()->mCharData.mCharData.mOption.mCamPosType == 0) || (static_cast<unsigned char>(sGame::getInstance()->mCharData.mCharData.mOption.mCamPosType + 2) == 3))) {
         mDefaultPreset = 2;
     } else {
@@ -143,6 +144,7 @@ __attribute__((weak)) void sCameraExt::setGameCamera(u32 id) {
 }
 
 void sCameraExt::setMotionCamera(uCamera* pCam) {
+    // Approximate from the ELF
     if (mpOldCamera != nullptr) {
         return;
     }
@@ -165,6 +167,7 @@ void sCameraExt::setMotionCamera(uCamera* pCam) {
 }
 
 void sCameraExt::cancelMotionCamera(f32 interFrame) {
+    // Approximate from the ELF
     uCamera* t0 = mpOldCamera;
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -276,6 +279,7 @@ void sCameraExt::createQuakeList() {
 }
 
 void sCameraExt::setQuake(u32 resIndex, uintptr task) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -306,6 +310,7 @@ void sCameraExt::setQuake(u32 resIndex, uintptr task) {
 }
 
 void sCameraExt::setQuakePos(u32 resIndex, uintptr task, const MtVector3& pos) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -336,6 +341,7 @@ void sCameraExt::setQuakePos(u32 resIndex, uintptr task, const MtVector3& pos) {
 }
 
 void sCameraExt::cancelQuake(u32 resIndex, uintptr task) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -366,6 +372,7 @@ void sCameraExt::cancelQuake(u32 resIndex, uintptr task) {
 }
 
 void sCameraExt::cancelQuakeTask(uintptr task) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -396,6 +403,7 @@ void sCameraExt::cancelQuakeTask(uintptr task) {
 }
 
 void sCameraExt::cancelQuakeAll() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -433,6 +441,7 @@ void sCameraExt::cancelQuakeAll() {
 }
 
 void sCameraExt::resetGameCamera() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -455,6 +464,7 @@ __attribute__((weak)) bool sCameraExt::requestExGameCamera(const cCamExParam* pP
 }
 
 bool sCameraExt::requestExGameCameraCmnActResource(u32 no, const uDDOModel* pReqOwner, bool isForceSet) {
+    // Approximate from the ELF
     if (sPlayerManager::getInstance()->mpMyPlayer != nullptr) {
         if (mprParamListCmnAct != nullptr) {
             if (mRequestStop != 0) {
@@ -534,6 +544,7 @@ bool sCameraExt::requestExGameCameraCmnActResource(u32 no, const uDDOModel* pReq
 }
 
 bool sCameraExt::requestExGameCameraCmnEvtResource(u32 no, const uDDOModel* pReqOwner, bool isForceSet) {
+    // Approximate from the ELF
     if (sPlayerManager::getInstance()->mpMyPlayer != nullptr) {
         if (mprParamListCmnEvt != nullptr) {
             if (mRequestStop != 0) {
@@ -613,6 +624,7 @@ bool sCameraExt::requestExGameCameraCmnEvtResource(u32 no, const uDDOModel* pReq
 }
 
 bool sCameraExt::requestExGameCameraJobResource(u32 no, const uDDOModel* pReqOwner, bool isForceSet) {
+    // Approximate from the ELF
     if (sPlayerManager::getInstance()->mpMyPlayer != nullptr) {
         if (mprParamListJob != nullptr) {
             if (mRequestStop != 0) {
@@ -815,6 +827,7 @@ bool sCameraExt::requestExGameCameraJobResource(u32 no, const uDDOModel* pReqOwn
 }
 
 void sCameraExt::requestRecoil(f32 scaleX, f32 frameX, f32 scaleY, f32 frameY) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -880,6 +893,7 @@ void sCameraExt::resetPhotoModeException() {
 }
 
 void sCameraExt::resetFallinstantdeath() {
+    // Approximate from the ELF
     if (mpGameCamera == nullptr) {
         return;
     }
@@ -903,6 +917,7 @@ void sCameraExt::resetFallinstantdeath() {
 }
 
 bool sCameraExt::isCtrlCameraPhotoMode() {
+    // Approximate from the ELF
     if (mPhotoMode) {
         if (mpGameCamera != nullptr) {
             if (!mpGameCamera->mIsCtrlX) {

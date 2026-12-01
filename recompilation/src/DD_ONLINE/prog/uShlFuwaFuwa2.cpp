@@ -85,8 +85,22 @@ void uShlFuwaFuwa2::draw(cDraw* pDraw) {
 }
 
 __attribute__((weak)) void uShlFuwaFuwa2::initSub() {
-    DDON_STUB("uShlFuwaFuwa2::initSub")
-    /* stub */
+    this->uShlSpeed::initSub();
+    
+    uDDOModel* pTgt = static_cast<uDDOModel*>(sSetManager::getInstance()->getLayoutUnit(
+        // workaround
+        *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(&mShotReqInfo) + 0x80)));
+    
+    if (pTgt && pTgt->isEnable()) {
+        setTarget(pTgt);
+        cGeneralPoint* t1 = pTgt->getLockOnPtr()->getLockOnTarget(0u);
+        // workaround
+        if (*reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(&mLockOnTarget) + 0x8) >= 0) {
+            *reinterpret_cast<cGeneralPoint**>(&mLockOnTarget) = t1;
+        }
+    }
+    
+    mFuwaCtrl2.init(this, getShlParam()->mFuwaFuwaInfoArray.elems[0]);
 }
 
 __attribute__((weak)) void uShlFuwaFuwa2::updateSub() {

@@ -71,6 +71,7 @@ __attribute__((weak)) void cDDMaterialCtrl::update() {
 }
 
 void cDDMaterialCtrl::setCommonState() {
+    // Approximate from the ELF
     if (mpBakeModel != nullptr) {
         if (mpBakeModel->mMaterialNum != 0) {
             unsigned int i0_3 = 0;
@@ -111,6 +112,7 @@ __attribute__((weak)) void cDDMaterialCtrl::setCommonState(nDraw::Material* pmat
 }
 
 __attribute__((weak)) void cDDMaterialCtrl::setCacheNone() {
+    // Approximate from the ELF
     if (!static_cast<cShaderDataDamage*>(mBaseShaderData.mpArray[mBaseShaderMode])->mIsCacheNone) {
         if (!static_cast<cShaderDataStatusAilments*>(mShaderData.mpArray[mShaderMode])->mIsCacheNone) {
             if (!static_cast<cShaderDataEmission*>(mEmissionData.mpArray[mEmissionMode])->mIsCacheNone) {
@@ -345,6 +347,7 @@ const MtDTI& cDDMaterialCtrl::cShaderDataDamage::getDTI() const {
 }
 
 bool cDDMaterialCtrl::cShaderDataDamage::isSetCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     unsigned long v2_0;
     if (pm != nullptr) {
         const MtDTI& t0 = pm->getDTI();
@@ -380,6 +383,7 @@ __attribute__((weak)) void cDDMaterialCtrl::cShaderDataDamage::setCommonState(cD
 }
 
 void cDDMaterialCtrl::cShaderDataDamage::setCommonCB(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     if (isSetCommonState(pm, pBaseModel, index)) {
         const MtDTI& t0 = pm->getDTI();
         MT_CTSTR v0_1 = nDraw::DDMrlStdEstObj::DTI.mName;
@@ -506,6 +510,7 @@ bool cDDMaterialCtrl::cShaderDataStatusAilments::isEnd() {
 }
 
 bool cDDMaterialCtrl::cShaderDataStatusAilments::isSetCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     unsigned long v2_0;
     if (pm != nullptr) {
         const MtDTI& t0 = pm->getDTI();
@@ -536,6 +541,7 @@ bool cDDMaterialCtrl::cShaderDataStatusAilments::isSetCommonState(cDDMaterialCtr
 }
 
 void cDDMaterialCtrl::cShaderDataStatusAilments::setCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     const MtDTI* v0_0;
     MT_CTSTR v0_1;
     if (!isSetCommonState(pm, pBaseModel, index)) {
@@ -569,6 +575,7 @@ __attribute__((weak)) void cDDMaterialCtrl::cShaderDataStatusAilments::setCommon
 }
 
 void cDDMaterialCtrl::cShaderDataStatusAilments::setTextureForMaterial(cDDMaterialCtrl::TitleMaterial* pm) {
+    // Approximate from the ELF
     const MtDTI& t0 = pm->getDTI();
     MT_CTSTR v0_1 = nDraw::DDMrlStdEstObj::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -675,6 +682,7 @@ static auto ddon_emit_0x01964540 __attribute__((used)) = &cDDMaterialCtrl::cShad
 static auto ddon_emit_0x01964550 __attribute__((used)) = &cDDMaterialCtrl::cShaderDataOutline::setColorType;
 
 void cDDMaterialCtrl::cShaderDataOutline::setOColor(MtVector4& set) {
+    // Approximate from the ELF
     mOColor.x = set.x;
     mOColor.y = set.y;
     mOColor.z = set.z;
@@ -682,6 +690,7 @@ void cDDMaterialCtrl::cShaderDataOutline::setOColor(MtVector4& set) {
 }
 
 void cDDMaterialCtrl::cShaderDataOutline::setIColor(MtVector4& set) {
+    // Approximate from the ELF
     mIColor.x = set.x;
     mIColor.y = set.y;
     mIColor.z = set.z;
@@ -732,6 +741,7 @@ inline cDDMaterialCtrl::cShaderDataEmission::MyDTI::MyDTI(MT_CTSTR class_name, M
 cDDMaterialCtrl::cShaderDataEmission::MyDTI cDDMaterialCtrl::cShaderDataEmission::DTI("cDDMaterialCtrl::cShaderDataEmission", &::cDDMaterialCtrl::cShaderData::DTI, 128ul, 0u, 0u);
 
 MtObject* cDDMaterialCtrl::cShaderDataEmission::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cDDMaterialCtrl::cShaderDataEmission;
 }
 
@@ -773,6 +783,7 @@ const MtDTI& cDDMaterialCtrl::cShaderDataAnimation::getDTI() const {
 }
 
 cDDMaterialCtrl::cShaderDataAnimation::~cShaderDataAnimation() {
+    // Approximate from the ELF
     if (mAnimData.mLength != 0) {
         u32 v0_0 = mAnimData.mLength;
         unsigned int i0_3 = 0;
@@ -801,6 +812,7 @@ cDDMaterialCtrl::cShaderDataAnimation::~cShaderDataAnimation() {
 }
 
 void cDDMaterialCtrl::cShaderDataAnimation::init(uBaseModel* bm, cBakeModel* pBakeModel, cDDMaterialCtrl* pMaterialCtrl) {
+    // Approximate from the ELF
     mpOwner = bm;
     mpBakeModel = pBakeModel;
     mpMaterialCtrl = pMaterialCtrl;
@@ -874,6 +886,7 @@ __attribute__((weak)) MtFloat4 cDDMaterialCtrl::cShaderDataAnimation::getEndValu
 }
 
 void cDDMaterialCtrl::cShaderDataAnimation::setAnimation(cDDMaterialCtrl::TitleMaterial* pm, s32 AnimIndex, MT_CTSTR AnimName, f32 StartFrame) {
+    // Approximate from the ELF
     if (AnimName != nullptr) {
         int t0 = strcmp(AnimName, "Death");
         pm->setAnimation(static_cast<nDraw::Material::SLOT_TYPE>(t0 == 0), AnimIndex);
@@ -888,9 +901,9 @@ inline cDDMaterialCtrl::cShaderDataAnimation::MyDTI::MyDTI(MT_CTSTR class_name, 
 
 cDDMaterialCtrl::cShaderDataAnimation::MyDTI cDDMaterialCtrl::cShaderDataAnimation::DTI("cDDMaterialCtrl::cShaderDataAnimation", &::cDDMaterialCtrl::cShaderDataMaterial::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataAnimation::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataAnimation::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataAnimation::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cDDMaterialCtrl::cShaderDataAnimation;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataAnimation::cAnimData::getDTI() const {
@@ -910,6 +923,7 @@ const MtDTI& cDDMaterialCtrl::cShaderDataAnimationToDefault::getDTI() const {
 }
 
 cDDMaterialCtrl::cShaderDataAnimationToDefault::~cShaderDataAnimationToDefault() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) s32 cDDMaterialCtrl::cShaderDataAnimationToDefault::getEndValueInt(const nDraw::Animation::PARAM_INT* ParamInt, cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
@@ -1047,6 +1061,7 @@ __attribute__((weak)) void cDDMaterialCtrl::cShaderDataBloodStain::setCommonStat
 }
 
 bool cDDMaterialCtrl::cShaderDataBloodStain::isSetCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     if (pm != nullptr) {
         const MtDTI& t0 = pm->getDTI();
         MT_CTSTR v0_1 = nDraw::DDMrlStdEstObj::DTI.mName;
@@ -1134,6 +1149,7 @@ u32 cDDMaterialCtrl::cShaderDataFireDamage::getMyShaderMode() {
 }
 
 bool cDDMaterialCtrl::cShaderDataFireDamage::isSetCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     if (pm != nullptr) {
         const MtDTI& t0 = pm->getDTI();
         MT_CTSTR v0_1 = nDraw::DDMrlStdEstObj::DTI.mName;
@@ -1174,6 +1190,7 @@ __attribute__((weak)) void cDDMaterialCtrl::cShaderDataFire::init(uBaseModel* bm
 }
 
 void cDDMaterialCtrl::cShaderDataFire::setCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     if (isSetCommonState(pm, pBaseModel, index)) {
         const MtDTI& t0 = pm->getDTI();
         MT_CTSTR v0_1 = nDraw::DDMrlStdEstObj::DTI.mName;
@@ -1230,6 +1247,7 @@ __attribute__((weak)) void cDDMaterialCtrl::cShaderDataFreeze::init(uBaseModel* 
 }
 
 void cDDMaterialCtrl::cShaderDataFreeze::setCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     if (isSetCommonState(pm, pBaseModel, index)) {
         const MtDTI& t0 = pm->getDTI();
         MT_CTSTR v0_1 = nDraw::DDMrlStdEstObj::DTI.mName;
@@ -1317,6 +1335,7 @@ __attribute__((weak)) void cDDMaterialCtrl::cShaderDataWetOil::init(uBaseModel* 
 }
 
 void cDDMaterialCtrl::cShaderDataWetOil::setCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     if (isSetCommonState(pm, pBaseModel, index)) {
         const MtDTI& t0 = pm->getDTI();
         MT_CTSTR v0_1 = nDraw::DDMrlStdEstObj::DTI.mName;
@@ -1346,6 +1365,7 @@ __attribute__((weak)) void cDDMaterialCtrl::cShaderDataWetOil::setExclusiveCB(cD
 }
 
 void cDDMaterialCtrl::cShaderDataWetOil::setTextureForMaterial(cDDMaterialCtrl::TitleMaterial* pm) {
+    // Approximate from the ELF
     const MtDTI& t0 = pm->getDTI();
     MT_CTSTR v0_1 = nDraw::DDMrlStdEstObj::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -1432,6 +1452,7 @@ __attribute__((weak)) void cDDMaterialCtrl::cShaderDataStone::init(uBaseModel* b
 }
 
 void cDDMaterialCtrl::cShaderDataStone::setCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
+    // Approximate from the ELF
     if (isSetCommonState(pm, pBaseModel, index)) {
         const MtDTI& t0 = pm->getDTI();
         MT_CTSTR v0_1 = nDraw::DDMrlStdEstObj::DTI.mName;
@@ -1460,6 +1481,7 @@ u32 cDDMaterialCtrl::cShaderDataStone::getAlimentsTextureId() {
 }
 
 void cDDMaterialCtrl::cShaderDataStone::update() {
+    // Approximate from the ELF
     mFactorS = getResetFactorS();
     f32 t0 = sMain::getInstance()->mDeltaTime;
     f32 t1 = mPassageFrame;
@@ -1504,6 +1526,7 @@ u32 cDDMaterialCtrl::cShaderDataGold::getAlimentsTextureId() {
 }
 
 void cDDMaterialCtrl::cShaderDataGold::update() {
+    // Approximate from the ELF
     mFactorS = getResetFactorS();
     f32 t0 = sMain::getInstance()->mDeltaTime;
     f32 t1 = mPassageFrame;
@@ -1548,6 +1571,7 @@ u32 cDDMaterialCtrl::cShaderDataErosion::getAlimentsTextureId() {
 }
 
 void cDDMaterialCtrl::cShaderDataErosion::update() {
+    // Approximate from the ELF
     if (mLevel != -1) {
         mFactorS = getResetFactorS();
         f32 t0 = sMain::getInstance()->mDeltaTime;
@@ -1588,6 +1612,7 @@ void cDDMaterialCtrl::cShaderDataErosion::update() {
 }
 
 void cDDMaterialCtrl::cShaderDataErosion::requestLevel(s32 OcdBadErisionLv) {
+    // Approximate from the ELF
     mPassageFrame = 0.0f;
     mLevel = static_cast<s32>(((((OcdBadErisionLv - 4123) <= -2) ? 0xFFFFFFFFu : static_cast<unsigned int>(OcdBadErisionLv - 4123)) <= 3u) ? (((OcdBadErisionLv - 4123) <= -2) ? 0xFFFFFFFFu : static_cast<unsigned int>(OcdBadErisionLv - 4123)) : 3u);
 }
@@ -1673,6 +1698,7 @@ inline cDDMaterialCtrl::cShaderDataEmissionEye::MyDTI::MyDTI(MT_CTSTR class_name
 cDDMaterialCtrl::cShaderDataEmissionEye::MyDTI cDDMaterialCtrl::cShaderDataEmissionEye::DTI("cDDMaterialCtrl::cShaderDataEmissionEye", &::cDDMaterialCtrl::cShaderDataEmission::DTI, 128ul, 0u, 0u);
 
 MtObject* cDDMaterialCtrl::cShaderDataEmissionEye::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cDDMaterialCtrl::cShaderDataEmissionEye;
 }
 
@@ -1845,6 +1871,7 @@ inline cDDMaterialCtrl::cShaderDataMaterialDead::MyDTI::MyDTI(MT_CTSTR class_nam
 cDDMaterialCtrl::cShaderDataMaterialDead::MyDTI cDDMaterialCtrl::cShaderDataMaterialDead::DTI("cDDMaterialCtrl::cShaderDataMaterialDead", &::cDDMaterialCtrl::cShaderDataMaterial::DTI, 64ul, 0u, 0u);
 
 MtObject* cDDMaterialCtrl::cShaderDataMaterialDead::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cDDMaterialCtrl::cShaderDataMaterialDead;
 }
 
@@ -1979,6 +2006,7 @@ cDDMaterialCtrl::cShaderDataWaterColor::~cShaderDataWaterColor() {
 }
 
 void cDDMaterialCtrl::cShaderDataWaterColor::init(uBaseModel* bm, cBakeModel* pBakeModel, cDDMaterialCtrl* pMaterialCtrl) {
+    // Approximate from the ELF
     mpOwner = bm;
     mpBakeModel = pBakeModel;
     mpMaterialCtrl = pMaterialCtrl;
@@ -2079,6 +2107,7 @@ const MtDTI& cDDMaterialCtrl::cShaderDataSdl::getDTI() const {
 }
 
 cDDMaterialCtrl::cShaderDataSdl::~cShaderDataSdl() {
+    // Approximate from the ELF
     if (mSdlData.mLength != 0) {
         u32 v0_0 = mSdlData.mLength;
         unsigned int i0_3 = 0;
@@ -2144,6 +2173,7 @@ static auto ddon_emit_0x01964640 __attribute__((used)) = &cDDMaterialCtrl::cShad
 static auto ddon_emit_0x01964660 __attribute__((used)) = &cDDMaterialCtrl::cShaderDataSdl::setUVTransformEnable;
 
 cDDMaterialCtrl::cShaderDataSdlData* cDDMaterialCtrl::cShaderDataSdl::getSdlData(u32 index) {
+    // Approximate from the ELF
     return static_cast<cShaderDataSdlData*>(mSdlData.getBuffer()[static_cast<int>(index)]);
 }
 
@@ -2476,8 +2506,43 @@ __attribute__((weak)) void cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::upd
 }
 
 __attribute__((weak)) void cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::setCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::setCommonState")
-    /* stub */
+    if (!isSetCommonState(pm, pBaseModel, index)) {
+        return;
+    }
+    
+    nDraw::ConstantTable* pct = pm->getConstantBuffer(0x6c80120eu);
+    if (!pct) {
+        return;
+    }
+    
+    MtVector4 AlbedoBlendColor;
+    for (u32 t1 = 0; t1 < 4; ++t1) {
+        (&AlbedoBlendColor.x)[t1] = mAlbedoBlendIntensity * (&mAlbedoBlendColor.x)[t1];
+    }
+    *reinterpret_cast<f32*>(reinterpret_cast<size_t>(&AlbedoBlendColor) + sizeof(MtFloat3)) =
+        *reinterpret_cast<const f32*>(reinterpret_cast<size_t>(&mAlbedoBlendColor) + sizeof(MtFloat3));
+    
+    MtVector3 AlbedoColor(mAlbedoIntensity * mAlbedoColor.x,
+                          mAlbedoIntensity * mAlbedoColor.y,
+                          mAlbedoIntensity * mAlbedoColor.z);
+    MtVector3 SpecularColor(mSpecularIntensity * mSpecularColor.x,
+                            mSpecularIntensity * mSpecularColor.y,
+                            mSpecularIntensity * mSpecularColor.z);
+    MtVector3 ReflectiveColor(mReflectiveIntensity * mReflectiveColor.x,
+                              mReflectiveIntensity * mReflectiveColor.y,
+                              mReflectiveIntensity * mReflectiveColor.z);
+    MtVector3 EmissionColor(mEmissionIntensity * mEmissionColor.x,
+                            mEmissionIntensity * mEmissionColor.y,
+                            mEmissionIntensity * mEmissionColor.z);
+    
+    pm->setVectorF(0x5b804c01u, &AlbedoBlendColor.x);
+    pm->setVectorF(0x5b801801u, &AlbedoColor.x);
+    pm->setVectorF(0x5b828801u, &SpecularColor.x);
+    memcpy(reinterpret_cast<u32*>(pct) + 6,
+           reinterpret_cast<const void*>(reinterpret_cast<size_t>(&ReflectiveColor) + sizeof(u64)),
+           sizeof(f32));
+    memcpy(reinterpret_cast<u32*>(pct) + 4, &ReflectiveColor, sizeof(u64));
+    pm->setVectorF(0x5b82c801u, &EmissionColor.x);
 }
 
 bool cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::isSetCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
@@ -2551,6 +2616,7 @@ inline cDDMaterialCtrl::cShaderDataMaterialElementEnemy::MyDTI::MyDTI(MT_CTSTR c
 cDDMaterialCtrl::cShaderDataMaterialElementEnemy::MyDTI cDDMaterialCtrl::cShaderDataMaterialElementEnemy::DTI("cDDMaterialCtrl::cShaderDataMaterialElementEnemy", &::cDDMaterialCtrl::cShaderDataMaterial::DTI, 96ul, 0u, 0u);
 
 MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemy::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cDDMaterialCtrl::cShaderDataMaterialElementEnemy;
 }
 
@@ -2637,6 +2703,7 @@ void cDDMaterialCtrl::cShaderDataMaterialOmBlink::init(uBaseModel* bm, cBakeMode
 }
 
 void cDDMaterialCtrl::cShaderDataMaterialOmBlink::update() {
+    // Approximate from the ELF
     if ((mPassageFrame * (360.0f / mLoopFrame)) >= 0.0f) {
         float t0 = _FSin(0.017453294f * ((mPassageFrame * (360.0f / mLoopFrame)) - (360.0f * static_cast<float>(static_cast<int>((mPassageFrame * (360.0f / mLoopFrame)) / 360.0f)))), 0u, 0);
         mIntensity = nDDOMath::lerp(sOmManager::getInstance()->getDiffuseIntensityMin(), sOmManager::getInstance()->getDiffuseIntensityMax(), __builtin_fabsf(t0));

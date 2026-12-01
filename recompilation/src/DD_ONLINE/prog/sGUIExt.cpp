@@ -261,6 +261,7 @@ __attribute__((noinline)) sGUIExt::~sGUIExt() {
 }
 
 sGUIExt::stGatheringData* sGUIExt::getGatheringData(MtObject* pWho) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -312,6 +313,7 @@ sGUIExt::stGatheringData* sGUIExt::getGatheringData(MtObject* pWho) {
 }
 
 void sGUIExt::releaseGatheringData(MtObject* pWho) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -368,6 +370,7 @@ void sGUIExt::releaseGatheringData(MtObject* pWho) {
 }
 
 void sGUIExt::resetSendItemParameter(bool isInitItem) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -386,6 +389,7 @@ void sGUIExt::resetSendItemParameter(bool isInitItem) {
 }
 
 void sGUIExt::setSendItemParameter(cUnit* pUnit, nGUIItem::cItem& item) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -481,6 +485,7 @@ void sGUIExt::onMagicBowShot() {
 }
 
 void sGUIExt::begin() {
+    // Approximate from the ELF
     this->sGUI::begin();
     if (sCamera::getInstance() != nullptr) {
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(sCamera::getInstance()) + 3516) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(sCamera::getInstance()) + 3516)) & 247;
@@ -519,6 +524,7 @@ void sGUIExt::reset() {
 }
 
 void sGUIExt::updatePtr() {
+    // Approximate from the ELF
     if (mpSingletonMenu != nullptr) {
         if (!mpSingletonMenu->isEnable()) {
             mpSingletonMenu = nullptr;
@@ -822,6 +828,7 @@ void sGUIExt::createProperty(MtPropertyList& s) {
 }
 
 bool sGUIExt::callbackInvalidCharacter(cGUIMessageAnalyzer* pAnalyzer, rGUIFont* pFont, u32 code) {
+    // Approximate from the ELF
     const rGUIFont::CHAR* const font_char = pFont->searchChar(9633u);
     if ((pFont->mAttr & 1u) != 0) {
         if ((font_char != nullptr) && ((font_char->isValid & 1u) != 0)) {
@@ -838,6 +845,7 @@ bool sGUIExt::callbackInvalidCharacter(cGUIMessageAnalyzer* pAnalyzer, rGUIFont*
 }
 
 void sGUIExt::setupIconFont(u8 uType) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -981,6 +989,7 @@ __attribute__((weak)) void sGUIExt::deleteResidentResource() {
 }
 
 void sGUIExt::killResidentUnit() {
+    // Approximate from the ELF
     if (mMouse.mpGUI != nullptr) {
         mMouse.mpGUI->kill();
         mMouse.mpGUI = nullptr;
@@ -1089,6 +1098,7 @@ __attribute__((weak)) MT_CTSTR sGUIExt::getLandNameFromId(u32 land_id) {
 }
 
 MT_CTSTR sGUIExt::getJobName(u32 job_id) {
+    // Approximate from the ELF
     const nGUIExt::JobParam* const job_param = cGUIUtility::GetJobParamFromJobId(job_id);
     if (job_param != nullptr) {
         rGUIMessage* t0 = mpMsgJobName;
@@ -1134,6 +1144,7 @@ MT_CTSTR sGUIExt::getWeaponCtgrName(u32 uWeaponCtgr) {
         12,
         0,
     };
+    // Approximate from the ELF
     if (uWeaponCtgr <= 14u) {
         rGUIMessage* t0 = mpMsgWeaponCtgrName;
         if (t0 != nullptr) {
@@ -1181,6 +1192,7 @@ const cWarpLocation* sGUIExt::getWarpInfo(u32 idx) {
 }
 
 const cAchievementData* sGUIExt::getAchievementData(u32 achievement_id) {
+    // Approximate from the ELF
     cAchievementData* v2_0;
     if (mpAchievement == nullptr) {
         v2_0 = nullptr;
@@ -1234,6 +1246,7 @@ __attribute__((weak)) cAcquirement::cSkillDataBase* sGUIExt::getSkillDataBase(cA
 }
 
 u32 sGUIExt::getCharacterEditMode() {
+    // Approximate from the ELF
     cUnit* v0_3 = mpUnitCharacterEdit;
     nGUIExt::CHARA_EDIT v2_8;
     if (v0_3 == nullptr) {
@@ -1372,6 +1385,7 @@ void sGUIExt::finishGameUI() {
 }
 
 bool sGUIExt::isBlackOut() {
+    // Approximate from the ELF
     if ((sArea::getInstance() != nullptr) && static_cast<sAreaExt*>(sArea::getInstance())->isAreaLoading()) {
         return true;
     }
@@ -1402,6 +1416,7 @@ __attribute__((weak)) void sGUIExt::setSingletonMenu(uGUIBase* p) {
 }
 
 void sGUIExt::killSingletonMenu() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1420,6 +1435,7 @@ void sGUIExt::killSingletonMenu() {
 }
 
 bool sGUIExt::isExitSituationForSingletonMenu() {
+    // Approximate from the ELF
     uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
     if (pPlayer != nullptr) {
         if (!pPlayer->isDead()) {
@@ -1435,6 +1451,7 @@ void sGUIExt::noticeUpdateButtonGuide() {
 }
 
 bool sGUIExt::setActiveNumBox(void* numBox) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1460,6 +1477,7 @@ bool sGUIExt::setActiveNumBox(void* numBox) {
 }
 
 void sGUIExt::resetActiveNumBox(void* numBox) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1483,6 +1501,7 @@ bool sGUIExt::isActiveNumBox() {
 }
 
 void sGUIExt::saveString(u32 Type, MT_CTSTR pString, u32 Arg) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1505,6 +1524,7 @@ __attribute__((weak)) void sGUIExt::getSaveString(u32 Type, MtString& OutBuff, u
 }
 
 void sGUIExt::setPS4ShareNG(bool IsNG) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1718,10 +1738,12 @@ __attribute__((weak)) u32 sGUIExt::getEquipSlotTableIndexFromEquipSlotType(u32 e
 }
 
 void sGUIExt::callbackJobChange(void* param) {
+    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF = static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & 0xFFFFFBFFu;
 }
 
 u32 sGUIExt::requestGetJobChangeList(bool isForceUpdate) {
+    // Approximate from the ELF
     if (!isForceUpdate && (mNetMgr.getJobChangeList().mLength != 0)) {
         return 0;
     }
@@ -1741,6 +1763,7 @@ u32 sGUIExt::requestGetJobChangeList(bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetCustomSkillParam(u32 job_id, bool isForceUpdate) {
+    // Approximate from the ELF
     if (((static_cast<unsigned long>(mNetMgr.mData.ReleasedJobBit) >> static_cast<unsigned long>(job_id & 31u)) & 1ul) != 0) {
         if (!isForceUpdate && mNetMgr.isReceiveCustomSkillParam(job_id)) {
             return 0;
@@ -1765,6 +1788,7 @@ u32 sGUIExt::requestGetCustomSkillParam(u32 job_id, bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetAbilityParam(u32 job_id, bool isForceUpdate) {
+    // Approximate from the ELF
     if (job_id != 0) {
         if (((static_cast<unsigned long>(mNetMgr.mData.ReleasedJobBit) >> static_cast<unsigned long>(job_id & 31u)) & 1ul) != 0) {
             if (!isForceUpdate && (((static_cast<unsigned long>(mNetMgr.mData.ReceiveAbilityParam) >> static_cast<unsigned long>(job_id & 31u)) & 1ul) != 0)) {
@@ -1809,6 +1833,7 @@ u32 sGUIExt::requestGetAbilityParam(u32 job_id, bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetLearnedCustomSkill(bool isForceUpdate) {
+    // Approximate from the ELF
     if (mNetMgr.mData.ReceiveCustomSkill && !isForceUpdate) {
         return 0;
     }
@@ -1828,6 +1853,7 @@ u32 sGUIExt::requestGetLearnedCustomSkill(bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetLearnedNormalSkill(bool isForceUpdate) {
+    // Approximate from the ELF
     if (mNetMgr.mData.ReceiveNormalSkill && !isForceUpdate) {
         return 0;
     }
@@ -1847,6 +1873,7 @@ u32 sGUIExt::requestGetLearnedNormalSkill(bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetLearnedAbility(bool isForceUpdate) {
+    // Approximate from the ELF
     if (mNetMgr.mData.ReceiveAbility && !isForceUpdate) {
         return 0;
     }
@@ -1866,6 +1893,7 @@ u32 sGUIExt::requestGetLearnedAbility(bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetSetCustomSkill(u32 job_id, bool isForceUpdate) {
+    // Approximate from the ELF
     if (((static_cast<unsigned long>(mNetMgr.mData.ReleasedJobBit) >> static_cast<unsigned long>(job_id & 31u)) & 1ul) != 0) {
         if (((static_cast<unsigned long>(mNetMgr.mData.ReceiveSetCustomSkill) & (1ul << static_cast<unsigned long>(static_cast<unsigned char>(job_id) & 31))) != 0) && !isForceUpdate) {
             return 0;
@@ -1890,6 +1918,7 @@ u32 sGUIExt::requestGetSetCustomSkill(u32 job_id, bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetSetAbility(bool isForceUpdate) {
+    // Approximate from the ELF
     if (mNetMgr.mData.ReceiveSetAbility && !isForceUpdate) {
         return 0;
     }
@@ -1909,6 +1938,7 @@ u32 sGUIExt::requestGetSetAbility(bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetPresetAbility(bool isForceUpdate) {
+    // Approximate from the ELF
     if (mNetMgr.mData.ReceivePresetAbility && !isForceUpdate) {
         return 0;
     }
@@ -1928,6 +1958,7 @@ u32 sGUIExt::requestGetPresetAbility(bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetAbilityCost(bool isForceUpdate) {
+    // Approximate from the ELF
     if (mNetMgr.mData.ReceiveAbilityCost && !isForceUpdate) {
         return 0;
     }
@@ -1947,6 +1978,7 @@ u32 sGUIExt::requestGetAbilityCost(bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetDogmaOrb(bool isForceUpdate) {
+    // Approximate from the ELF
     if (mNetMgr.mData.ReceiveDogmaOrb && !isForceUpdate) {
         return 0;
     }
@@ -1967,6 +1999,7 @@ u32 sGUIExt::requestGetDogmaOrb(bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetOrbGainExtendParam(bool isForceUpdate) {
+    // Approximate from the ELF
     if (mNetMgr.mData.ReceiveOrbGainExtendParam && !isForceUpdate) {
         return 0;
     }
@@ -1986,6 +2019,7 @@ u32 sGUIExt::requestGetOrbGainExtendParam(bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetPawnDogmaOrb(u32 PawnId, bool isForceUpdate) {
+    // Approximate from the ELF
     if (mNetMgr.mData.ReceiveDogmaOrb && !isForceUpdate) {
         return 0;
     }
@@ -2006,6 +2040,7 @@ u32 sGUIExt::requestGetPawnDogmaOrb(u32 PawnId, bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetPawnLearnedCustomSkill(u32 pawn_id, bool isForceUpdate) {
+    // Approximate from the ELF
     checkPawnSkillReceiveId(pawn_id);
     if (mNetMgr.mData.ReceivePawnCustomSkill && !isForceUpdate) {
         return 0;
@@ -2027,6 +2062,7 @@ u32 sGUIExt::requestGetPawnLearnedCustomSkill(u32 pawn_id, bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetPawnLearnedNormalSkill(u32 pawn_id, bool isForceUpdate) {
+    // Approximate from the ELF
     checkPawnSkillReceiveId(pawn_id);
     if (mNetMgr.mData.ReceivePawnNormalSkill && !isForceUpdate) {
         return 0;
@@ -2048,6 +2084,7 @@ u32 sGUIExt::requestGetPawnLearnedNormalSkill(u32 pawn_id, bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetPawnLearnedAbility(u32 pawn_id, bool isForceUpdate) {
+    // Approximate from the ELF
     checkPawnSkillReceiveId(pawn_id);
     if (mNetMgr.mData.ReceivePawnAbility && !isForceUpdate) {
         return 0;
@@ -2069,6 +2106,7 @@ u32 sGUIExt::requestGetPawnLearnedAbility(u32 pawn_id, bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetPawnSetCustomSkill(u32 pawn_id, u32 job_id, bool isForceUpdate) {
+    // Approximate from the ELF
     checkPawnSkillReceiveId(pawn_id);
     if ((((static_cast<unsigned long>(mNetMgr.mData.ReceivePawnSetCustomSkill) >> static_cast<unsigned long>(job_id & 31u)) & 1ul) != 0) && !isForceUpdate) {
         return 0;
@@ -2091,6 +2129,7 @@ u32 sGUIExt::requestGetPawnSetCustomSkill(u32 pawn_id, u32 job_id, bool isForceU
 }
 
 u32 sGUIExt::requestGetPawnSetAbility(u32 pawn_id, bool isForceUpdate) {
+    // Approximate from the ELF
     checkPawnSkillReceiveId(pawn_id);
     if (mNetMgr.mData.ReceivePawnSetAbility && !isForceUpdate) {
         return 0;
@@ -2112,6 +2151,7 @@ u32 sGUIExt::requestGetPawnSetAbility(u32 pawn_id, bool isForceUpdate) {
 }
 
 u32 sGUIExt::requestGetPawnAbilityCost(u32 pawn_id, bool isForceUpdate) {
+    // Approximate from the ELF
     checkPawnSkillReceiveId(pawn_id);
     if (mNetMgr.mData.ReceivePawnAbilityCost && !isForceUpdate) {
         return 0;
@@ -2133,6 +2173,7 @@ u32 sGUIExt::requestGetPawnAbilityCost(u32 pawn_id, bool isForceUpdate) {
 }
 
 __attribute__((weak)) void sGUIExt::checkPawnSkillReceiveId(u32 pawn_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2166,6 +2207,7 @@ __attribute__((weak)) void sGUIExt::checkPawnSkillReceiveId(u32 pawn_id) {
 }
 
 u32 sGUIExt::requestSaveArisenCardData(const CDataArisenProfile& Profile) {
+    // Approximate from the ELF
     mNetMgr.setArisenCardProfile(Profile);
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -2183,6 +2225,7 @@ u32 sGUIExt::requestSaveArisenCardData(const CDataArisenProfile& Profile) {
 }
 
 u32 sGUIExt::requestSavePawnCardData(u32 PawnId, const CDataArisenProfile& Profile, MtString& Comment) {
+    // Approximate from the ELF
     mNetMgr.setArisenCardProfile(Profile);
     mNetMgr.setArisenCardComment(Comment);
     if (mThreadSafe || (cSystem::mJobSafe)) {
@@ -2217,6 +2260,7 @@ __attribute__((weak)) void sGUIExt::getMargeJobChangeList(u32 pawn_id, JobChange
 }
 
 bool sGUIExt::isPawnDisableAbility(u32 abilityId) {
+    // Approximate from the ELF
     u32 i = 0;
     unsigned short* p3 = &mNetMgr.mData.PawnDisableAbility[0];
     do {
@@ -2230,6 +2274,7 @@ bool sGUIExt::isPawnDisableAbility(u32 abilityId) {
 }
 
 bool sGUIExt::isLearnedNormalSkill(const NormalSkillParamVec& list, u32 job_id, u32 index) {
+    // Approximate from the ELF
     if (list.mLength != 0) {
         u32 i = 0;
         do {
@@ -2247,6 +2292,7 @@ bool sGUIExt::isLearnedNormalSkill(const NormalSkillParamVec& list, u32 job_id, 
 }
 
 const CSkillLevelParam* sGUIExt::getCustomSkillLevelParam(const SkillLevelParamVec& list, u32 lv) {
+    // Approximate from the ELF
     if (lv == 0) {
         return nullptr;
     }
@@ -2278,6 +2324,7 @@ __attribute__((weak)) void sGUIExt::clearJobOrbTreeInfo() {
 }
 
 const CJobOrbTreeStatus* sGUIExt::getJobOrbTreeInfo(u8 job_id) {
+    // Approximate from the ELF
     u8* v0_0 = &mJobOrbTreeInfoList[0].m_ucJobID;
     for (unsigned int i0_1 = 0; i0_1 <= 9u; v0_0 += 16, i0_1 = i0_1 + 1u) {
         if ((*v0_0) == job_id) {
@@ -2293,6 +2340,7 @@ __attribute__((weak)) void sGUIExt::setJobOrbTreeInfo(const CJobOrbTreeStatus& i
 }
 
 u32 sGUIExt::requestPawnContext(u32 pawn_id, cContextInstHm* pRecvContext) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2321,6 +2369,7 @@ __attribute__((weak)) void sGUIExt::setRecvPawnData(const cCharacterData::stPawn
 }
 
 void sGUIExt::clearRequestPawnContext() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2342,6 +2391,7 @@ __attribute__((weak)) rTexture* sGUIExt::getCaplinkIcon(u32 index) {
 }
 
 void sGUIExt::setCaplinkIcon(void* ppng, size_t size, s32 id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2373,6 +2423,7 @@ void sGUIExt::setCaplinkIcon(void* ppng, size_t size, s32 id) {
 }
 
 void sGUIExt::loadCaplinkProfileIcon() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2412,6 +2463,7 @@ void sGUIExt::loadCaplinkProfileIcon() {
 }
 
 void sGUIExt::loadCaplinkTrophyIcon() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2451,6 +2503,7 @@ void sGUIExt::loadCaplinkTrophyIcon() {
 }
 
 void sGUIExt::deleteCaplinkIcon() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2697,6 +2750,7 @@ u32 sGUIExt::getEmotionIdx(u32 uCtgr, u32 uIndex) {
 }
 
 u32 sGUIExt::getEmotionResIdxFromEmotionIdx(u32 uCtgr, u32 uEmotionIdx) {
+    // Approximate from the ELF
     unsigned int v2_0;
     if (mpTblMenuCommEmotion == nullptr) {
         v2_0 = 0;
@@ -2978,6 +3032,7 @@ __attribute__((weak)) void sGUIExt::finishChat() {
 }
 
 void sGUIExt::noticeChatLogReset() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -2997,6 +3052,7 @@ void sGUIExt::noticeChatLogReset() {
 }
 
 bool sGUIExt::noticeChatLogAdd(s32 sFiterGrp) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3039,6 +3095,7 @@ bool sGUIExt::noticeChatLogAdd(s32 sFiterGrp) {
 }
 
 void sGUIExt::updateChatForm() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3083,6 +3140,7 @@ bool sGUIExt::isChatInput() {
 }
 
 void sGUIExt::setupChatTell() {
+    // Approximate from the ELF
     uGUIChat* t0 = mChat.mpGUIChat;
     if (t0 == nullptr) {
         return;
@@ -3165,11 +3223,28 @@ __attribute__((weak)) MtRectF sGUIExt::getChatFormSize() const {
 }
 
 __attribute__((weak)) void sGUIExt::createDamage() {
-    DDON_STUB("sGUIExt::createDamage")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIDamage != nullptr) {
+        mpGUIDamage->kill();
+        mpGUIDamage = nullptr;
+    }
+    mpGUIDamage = new (16u) uGUIDamage();
+    if (mpGUIDamage != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIDamage, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteDamage() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3188,6 +3263,7 @@ void sGUIExt::deleteDamage() {
 }
 
 void sGUIExt::generateDamageUI(u8 uType, s32 sValue, f32 fRate, u32 uDmgF, const MtVector3* vPos) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3205,11 +3281,28 @@ void sGUIExt::generateDamageUI(u8 uType, s32 sValue, f32 fRate, u32 uDmgF, const
 }
 
 __attribute__((weak)) void sGUIExt::createShakeStick() {
-    DDON_STUB("sGUIExt::createShakeStick")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIShakeStick != nullptr) {
+        mpGUIShakeStick->kill();
+        mpGUIShakeStick = nullptr;
+    }
+    mpGUIShakeStick = new (16u) uGUIShakeStick();
+    if (mpGUIShakeStick != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIShakeStick, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteShakeStick() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3228,6 +3321,7 @@ void sGUIExt::deleteShakeStick() {
 }
 
 void sGUIExt::setShakeStickCount(s32 count, s32 countMax) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3245,6 +3339,7 @@ void sGUIExt::setShakeStickCount(s32 count, s32 countMax) {
 }
 
 void sGUIExt::setShakeStickSuccess() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3376,6 +3471,7 @@ void sGUIExt::clearInfomation(bool isHideInfomation) {
 }
 
 void sGUIExt::createActionPalette() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3398,6 +3494,7 @@ void sGUIExt::createActionPalette() {
 }
 
 void sGUIExt::deleteActionPalette() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3421,6 +3518,7 @@ __attribute__((weak)) void sGUIExt::setActionPaletteVisible(bool bVisible) {
 }
 
 void sGUIExt::setActionPaletteSCMEditMode(u32 uMode, bool bFKey) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3443,11 +3541,28 @@ void sGUIExt::setActionPaletteSCMEditMode(u32 uMode, bool bFKey) {
 }
 
 __attribute__((weak)) void sGUIExt::createFKeyPalette() {
-    DDON_STUB("sGUIExt::createFKeyPalette")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIFKeyPalette != nullptr) {
+        mpGUIFKeyPalette->kill();
+        mpGUIFKeyPalette = nullptr;
+    }
+    mpGUIFKeyPalette = new (16u) uGUIFKeyPalette();
+    if (mpGUIFKeyPalette != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIFKeyPalette, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteFKeyPalette() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3466,6 +3581,7 @@ void sGUIExt::deleteFKeyPalette() {
 }
 
 void sGUIExt::updateFKeyPaletteGuide() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3553,11 +3669,28 @@ bool sGUIExt::isGachaActiveGameMenu() {
 }
 
 __attribute__((weak)) void sGUIExt::createQuestActive() {
-    DDON_STUB("sGUIExt::createQuestActive")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIQuestActive != nullptr) {
+        mpGUIQuestActive->kill();
+        mpGUIQuestActive = nullptr;
+    }
+    mpGUIQuestActive = new (16u) uGUIQuestActive();
+    if (mpGUIQuestActive != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIQuestActive, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteQuestActive() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3576,6 +3709,7 @@ void sGUIExt::deleteQuestActive() {
 }
 
 void sGUIExt::addQuestActiveContentPoint(u32 point) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3593,6 +3727,7 @@ void sGUIExt::addQuestActiveContentPoint(u32 point) {
 }
 
 void sGUIExt::addQuestActiveContentTime(f32 time) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3610,6 +3745,7 @@ void sGUIExt::addQuestActiveContentTime(f32 time) {
 }
 
 void sGUIExt::setMoveQuestActive(bool flg) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3647,11 +3783,28 @@ __attribute__((weak)) void sGUIExt::clearQueueAnnounce() {
 }
 
 __attribute__((weak)) void sGUIExt::createGauge() {
-    DDON_STUB("sGUIExt::createGauge")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIGauge != nullptr) {
+        mpGUIGauge->kill();
+        mpGUIGauge = nullptr;
+    }
+    mpGUIGauge = new (16u) uGUIGauge();
+    if (mpGUIGauge != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIGauge, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteGauge() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3670,6 +3823,7 @@ void sGUIExt::deleteGauge() {
 }
 
 void sGUIExt::setGaugeVisible(bool bVisible) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3695,6 +3849,7 @@ bool sGUIExt::isGaugeVisible() {
 }
 
 void sGUIExt::addGauge(s32 memberIndex) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3712,6 +3867,7 @@ void sGUIExt::addGauge(s32 memberIndex) {
 }
 
 void sGUIExt::removeGauge(s32 memberIndex) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3729,6 +3885,7 @@ void sGUIExt::removeGauge(s32 memberIndex) {
 }
 
 const sGUIExt::cLifeGaugeWork* sGUIExt::refLifeGaugeWork(s32 memberIndex) const {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(memberIndex) <= 7) {
         return &mLifeGaugeWorks.elems[static_cast<unsigned int>(memberIndex)];
     } else {
@@ -3737,11 +3894,28 @@ const sGUIExt::cLifeGaugeWork* sGUIExt::refLifeGaugeWork(s32 memberIndex) const 
 }
 
 __attribute__((weak)) void sGUIExt::createGaugeExp() {
-    DDON_STUB("sGUIExt::createGaugeExp")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIGaugeExp != nullptr) {
+        mpGUIGaugeExp->kill();
+        mpGUIGaugeExp = nullptr;
+    }
+    mpGUIGaugeExp = new (16u) uGUIGaugeExp();
+    if (mpGUIGaugeExp != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIGaugeExp, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteGaugeExp() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3765,11 +3939,28 @@ __attribute__((weak)) void sGUIExt::attachGaugeEnemyBoss(uCharacter* pCharacter,
 }
 
 __attribute__((weak)) void sGUIExt::createGaugeSkill() {
-    DDON_STUB("sGUIExt::createGaugeSkill")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIGaugeSkill != nullptr) {
+        mpGUIGaugeSkill->kill();
+        mpGUIGaugeSkill = nullptr;
+    }
+    mpGUIGaugeSkill = new (16u) uGUIGaugeSkill();
+    if (mpGUIGaugeSkill != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIGaugeSkill, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteGaugeSkill() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3793,6 +3984,7 @@ __attribute__((weak)) void sGUIExt::setGaugeSkillVisible(bool isVisible) {
 }
 
 void sGUIExt::gaugeSkillRendaStart(nKeyCustom::KB_CUSTOM keyCustom, bool isIgnoreModifierKey) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3810,6 +4002,7 @@ void sGUIExt::gaugeSkillRendaStart(nKeyCustom::KB_CUSTOM keyCustom, bool isIgnor
 }
 
 void sGUIExt::gaugeSkillRendaEnd() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3827,6 +4020,7 @@ void sGUIExt::gaugeSkillRendaEnd() {
 }
 
 void sGUIExt::gaugeSkillRendaUpdate(u32 count, u32 countMax, u32 level, u32 levelMax) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3849,13 +4043,45 @@ __attribute__((weak)) void sGUIExt::createGaugeSorcery() {
 }
 
 __attribute__((weak)) void sGUIExt::createGaugeArts() {
-    DDON_STUB("sGUIExt::createGaugeArts")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIGaugeArts != nullptr) {
+        mpGUIGaugeArts->kill();
+        mpGUIGaugeArts = nullptr;
+    }
+    mpGUIGaugeArts = new (16u) uGUIGaugeArts();
+    if (mpGUIGaugeArts != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIGaugeArts, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 __attribute__((weak)) void sGUIExt::createGaugeArtsV01_03() {
-    DDON_STUB("sGUIExt::createGaugeArtsV01_03")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIGaugeArtsV01_03 != nullptr) {
+        mpGUIGaugeArtsV01_03->kill();
+        mpGUIGaugeArtsV01_03 = nullptr;
+    }
+    mpGUIGaugeArtsV01_03 = new (16u) uGUIGaugeArtsV01_03();
+    if (mpGUIGaugeArtsV01_03 != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIGaugeArtsV01_03, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 __attribute__((weak)) void sGUIExt::createHudJob10Gauge() {
@@ -3864,6 +4090,7 @@ __attribute__((weak)) void sGUIExt::createHudJob10Gauge() {
 }
 
 void sGUIExt::deleteHudJob10Gauge() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3882,6 +4109,7 @@ void sGUIExt::deleteHudJob10Gauge() {
 }
 
 void sGUIExt::HudJob10Gauge_updateState(nGUIHudJob10::GAUGE_MODE geugeMode, f32 geugeValue, f32 geugeValueMax) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3899,6 +4127,7 @@ void sGUIExt::HudJob10Gauge_updateState(nGUIHudJob10::GAUGE_MODE geugeMode, f32 
 }
 
 void sGUIExt::createJobHud(u32 jobId) {
+    // Approximate from the ELF
     if (static_cast<int>(jobId) <= 254) {
         switch (jobId - 3u) {
             case 0:
@@ -3951,11 +4180,28 @@ __attribute__((weak)) void sGUIExt::deleteJobHud() {
 }
 
 __attribute__((weak)) void sGUIExt::createTouchTargetSelector() {
-    DDON_STUB("sGUIExt::createTouchTargetSelector")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUITouchTargetSelector != nullptr) {
+        mpGUITouchTargetSelector->kill();
+        mpGUITouchTargetSelector = nullptr;
+    }
+    mpGUITouchTargetSelector = new (16u) uGUITouchTargetSelector();
+    if (mpGUITouchTargetSelector != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUITouchTargetSelector, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteTouchTargetSelector() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3974,11 +4220,28 @@ void sGUIExt::deleteTouchTargetSelector() {
 }
 
 __attribute__((weak)) void sGUIExt::createTextHud() {
-    DDON_STUB("sGUIExt::createTextHud")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUITextHud != nullptr) {
+        mpGUITextHud->kill();
+        mpGUITextHud = nullptr;
+    }
+    mpGUITextHud = new (16u) uGUITextHud();
+    if (mpGUITextHud != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUITextHud, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteTextHud() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -3997,6 +4260,7 @@ void sGUIExt::deleteTextHud() {
 }
 
 void sGUIExt::startTextHud(u32 hudMsgId, u32 optionHudMsgId) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4014,6 +4278,7 @@ void sGUIExt::startTextHud(u32 hudMsgId, u32 optionHudMsgId) {
 }
 
 void sGUIExt::startTextHud(u32 hudMsgId, nKeyCustom::KB_CUSTOM keyCustom, bool isIgnoreModifier) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4031,6 +4296,7 @@ void sGUIExt::startTextHud(u32 hudMsgId, nKeyCustom::KB_CUSTOM keyCustom, bool i
 }
 
 void sGUIExt::endTextHud() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4069,6 +4335,7 @@ __attribute__((weak)) void sGUIExt::createHudCustomSkillPallet() {
 }
 
 void sGUIExt::deleteHudCustomSkillPallet() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4087,6 +4354,7 @@ void sGUIExt::deleteHudCustomSkillPallet() {
 }
 
 void sGUIExt::showHudCustomSkillPallet(nHuman::CUSTOM_SKILL_GROUP customSkillGroup) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4105,6 +4373,7 @@ void sGUIExt::showHudCustomSkillPallet(nHuman::CUSTOM_SKILL_GROUP customSkillGro
 }
 
 void sGUIExt::hideHudCustomSkillPallet() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4122,6 +4391,7 @@ void sGUIExt::hideHudCustomSkillPallet() {
 }
 
 void sGUIExt::switchHudCustomSkillPallet(nHuman::CUSTOM_SKILL_GROUP customSkillGroup) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4139,11 +4409,28 @@ void sGUIExt::switchHudCustomSkillPallet(nHuman::CUSTOM_SKILL_GROUP customSkillG
 }
 
 __attribute__((weak)) void sGUIExt::createShakeEnemy() {
-    DDON_STUB("sGUIExt::createShakeEnemy")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIShakeEnemy != nullptr) {
+        mpGUIShakeEnemy->kill();
+        mpGUIShakeEnemy = nullptr;
+    }
+    mpGUIShakeEnemy = new (16u) uGUIShakeEnemy();
+    if (mpGUIShakeEnemy != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIShakeEnemy, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteShakeEnemy() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4162,11 +4449,28 @@ void sGUIExt::deleteShakeEnemy() {
 }
 
 __attribute__((weak)) void sGUIExt::createEngageInfo() {
-    DDON_STUB("sGUIExt::createEngageInfo")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIEngageInfo != nullptr) {
+        mpGUIEngageInfo->kill();
+        mpGUIEngageInfo = nullptr;
+    }
+    mpGUIEngageInfo = new (16u) uGUIEngageInfo();
+    if (mpGUIEngageInfo != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIEngageInfo, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteEngageInfo() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4264,6 +4568,7 @@ void sGUIExt::createSystemMsg(MT_CTSTR msg) {
 }
 
 void sGUIExt::deleteSystemMsg() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4296,6 +4601,7 @@ __attribute__((weak)) void sGUIExt::setSystemMsgWindowInfo(sGUIExt::stSystemMsg 
 }
 
 void sGUIExt::setSystemMsgMode(u32 uMode) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4313,6 +4619,7 @@ void sGUIExt::setSystemMsgMode(u32 uMode) {
 }
 
 void sGUIExt::setSystemMsgSkipType(u32 uSkipType) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4330,6 +4637,7 @@ void sGUIExt::setSystemMsgSkipType(u32 uSkipType) {
 }
 
 void sGUIExt::setSystemMsgCntSkipChk(f32 fCnt) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4347,6 +4655,7 @@ void sGUIExt::setSystemMsgCntSkipChk(f32 fCnt) {
 }
 
 void sGUIExt::addSystemMsgChoiceInfo(MT_CTSTR msg, u32 uScheduleId, s32 sPage) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4372,6 +4681,7 @@ s32 sGUIExt::getSystemMsgChoicePos(s32 sPage) {
 }
 
 void sGUIExt::exitSystemMsg() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4391,6 +4701,7 @@ void sGUIExt::exitSystemMsg() {
 }
 
 void sGUIExt::setSystemMsgMAWText(u32 uIdx, s32 sNum, s32 sPage) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4408,6 +4719,7 @@ void sGUIExt::setSystemMsgMAWText(u32 uIdx, s32 sNum, s32 sPage) {
 }
 
 void sGUIExt::setSystemMsgRealText(MT_CTSTR pText, s32 sPage) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4425,11 +4737,28 @@ void sGUIExt::setSystemMsgRealText(MT_CTSTR pText, s32 sPage) {
 }
 
 __attribute__((weak)) void sGUIExt::createChargesHUD() {
-    DDON_STUB("sGUIExt::createChargesHUD")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIChargesHUD != nullptr) {
+        mpGUIChargesHUD->kill();
+        mpGUIChargesHUD = nullptr;
+    }
+    mpGUIChargesHUD = new (16u) uGUIChargesHUD();
+    if (mpGUIChargesHUD != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIChargesHUD, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deleteChargesHUD() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4448,6 +4777,7 @@ void sGUIExt::deleteChargesHUD() {
 }
 
 void sGUIExt::addDataChargesHUD(u32 charges, u32 disp_flag, MT_CTSTR edit) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4465,6 +4795,7 @@ void sGUIExt::addDataChargesHUD(u32 charges, u32 disp_flag, MT_CTSTR edit) {
 }
 
 void sGUIExt::addAttributeChargesHUD(u32 attr, u32 disp_flag) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4482,6 +4813,7 @@ void sGUIExt::addAttributeChargesHUD(u32 attr, u32 disp_flag) {
 }
 
 void sGUIExt::deleteDataChargesHUD() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4499,6 +4831,7 @@ void sGUIExt::deleteDataChargesHUD() {
 }
 
 void sGUIExt::setPointerPos(const MtVector2& pos, bool isMove) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4516,6 +4849,7 @@ void sGUIExt::setPointerPos(const MtVector2& pos, bool isMove) {
 }
 
 void sGUIExt::hidePointer(u32 uPrio) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4533,6 +4867,7 @@ void sGUIExt::hidePointer(u32 uPrio) {
 }
 
 void sGUIExt::pickPointerSkill(u32 id, u32 type, u32 lv, u32 uPrio) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4550,6 +4885,7 @@ void sGUIExt::pickPointerSkill(u32 id, u32 type, u32 lv, u32 uPrio) {
 }
 
 void sGUIExt::releasePointerItem() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4567,6 +4903,7 @@ void sGUIExt::releasePointerItem() {
 }
 
 void sGUIExt::clearPointerGuideMsg() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4585,6 +4922,7 @@ void sGUIExt::clearPointerGuideMsg() {
 }
 
 void sGUIExt::updatePointerGuide(u32 uPrio) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4606,6 +4944,7 @@ void sGUIExt::updatePointerGuide(u32 uPrio) {
 }
 
 __attribute__((weak)) void sGUIExt::setPointerGuideMsg(MT_CTSTR msg, u32 height_type, bool isForceDraw, nKeyCustom::KB_CUSTOM keyCustom) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4655,6 +4994,7 @@ MtVector2 sGUIExt::getPointerRequestPosPrev() {
 }
 
 void sGUIExt::setPopReqSetting(uGUIPopCmd01* pGUI) {
+    // Approximate from the ELF
     if (pGUI == nullptr) {
         return;
     }
@@ -4676,6 +5016,7 @@ void sGUIExt::setPopReqSetting(uGUIPopCmd01* pGUI) {
 }
 
 bool sGUIExt::isEnablePosPopCmd() {
+    // Approximate from the ELF
     if (mpGUIPointer != nullptr) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -4709,11 +5050,28 @@ bool sGUIExt::isEnablePosPopCmd() {
 }
 
 __attribute__((weak)) void sGUIExt::createNpcWindow() {
-    DDON_STUB("sGUIExt::createNpcWindow")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUINpcWindow != nullptr) {
+        mpGUINpcWindow->kill();
+        mpGUINpcWindow = nullptr;
+    }
+    mpGUINpcWindow = new (16u) uGUINpcWindow();
+    if (mpGUINpcWindow != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUINpcWindow, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::restartNpcWindow() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4731,6 +5089,7 @@ void sGUIExt::restartNpcWindow() {
 }
 
 void sGUIExt::killNpcWindow() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4749,6 +5108,7 @@ void sGUIExt::killNpcWindow() {
 }
 
 void sGUIExt::addNpcWindowText(MT_CTSTR text) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4774,6 +5134,7 @@ MT_CTSTR sGUIExt::getNpcWindowText(s32 sPage) {
 }
 
 void sGUIExt::setNpcWindowInfo(MT_CTSTR name, u32 uNpcGender, u32 uNpcEnj, bool bNpcEnjDisp) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4794,6 +5155,7 @@ void sGUIExt::setNpcWindowInfo(MT_CTSTR name, u32 uNpcGender, u32 uNpcEnj, bool 
 }
 
 void sGUIExt::setNpcWindowTimer(f32 fSec) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4811,6 +5173,7 @@ void sGUIExt::setNpcWindowTimer(f32 fSec) {
 }
 
 void sGUIExt::setNpcWindowChoiceTitle(MT_CTSTR text, s32 sPage) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4829,6 +5192,7 @@ void sGUIExt::setNpcWindowChoiceTitle(MT_CTSTR text, s32 sPage) {
 }
 
 void sGUIExt::addNpcWindowChoiceInfo(MT_CTSTR text, u32 uScheduleId, nHuman::JOB_ENUM job, s32 sPage, bool isDispLv) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4880,6 +5244,7 @@ u32 sGUIExt::getNpcWindowFinalPageIdx() {
 }
 
 void sGUIExt::finishNpcWindow() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4897,6 +5262,7 @@ void sGUIExt::finishNpcWindow() {
 }
 
 void sGUIExt::deleteNpcWindow() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4915,6 +5281,7 @@ void sGUIExt::deleteNpcWindow() {
 }
 
 void sGUIExt::setNpcWindowMAWText(u32 uIdx, MT_CTSTR pMsg, s32 sPage) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4932,6 +5299,7 @@ void sGUIExt::setNpcWindowMAWText(u32 uIdx, MT_CTSTR pMsg, s32 sPage) {
 }
 
 void sGUIExt::setNpcWindowMAWText(u32 uIdx, s32 sNum, s32 sPage) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4954,6 +5322,7 @@ __attribute__((weak)) void sGUIExt::setNpcWindowScheduleId(nQuest::SCHEDULE_ID s
 }
 
 void sGUIExt::setNpcWindowAutoColor(bool autoColor) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -4971,6 +5340,7 @@ void sGUIExt::setNpcWindowAutoColor(bool autoColor) {
 }
 
 void sGUIExt::setNpcWindowAutoClear(bool autoClear) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5018,6 +5388,7 @@ bool sGUIExt::isExecuteQuestBoard() {
 }
 
 void sGUIExt::createClanQuestBoard() {
+    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->createShopTitle(sGUIExt::SHOPTITLE_TYPE::CLAN_QUEST_BOARD, sGUIExt::SHOPTITLE_TYPE::NODISP);
     if (mpGUIClanQuestBoard != nullptr) {
         return;
@@ -5059,6 +5430,7 @@ u32 sGUIExt::getQuestInfoResult() {
 }
 
 void sGUIExt::createDelivery() {
+    // Approximate from the ELF
     if (mpGUIQuestDelivery != nullptr) {
         return;
     }
@@ -5107,6 +5479,7 @@ __attribute__((weak)) void sGUIExt::createShopTitle(MT_CTSTR title, MT_CTSTR sub
 }
 
 void sGUIExt::deleteShopTitle() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5125,6 +5498,7 @@ void sGUIExt::deleteShopTitle() {
 }
 
 void sGUIExt::createMapGrid(u32 uMapType) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5148,6 +5522,7 @@ __attribute__((weak)) void sGUIExt::setFocusMap(uGUIMap* pGUIMap) {
 }
 
 uGUIMap* sGUIExt::getFocusMap() {
+    // Approximate from the ELF
     uGUIMap* v2_0;
     if (mMap.getGUIMap() == nullptr) {
         v2_0 = nullptr;
@@ -5174,6 +5549,7 @@ uGUIMap* sGUIExt::getFocusMap() {
 }
 
 void sGUIExt::setMapModeMini(u32 uMode) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5195,6 +5571,7 @@ u32 sGUIExt::getMapModeMini() {
 }
 
 void sGUIExt::setMapMapType(u32 uType, u32 uTargetStage) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5233,11 +5610,28 @@ __attribute__((weak)) void sGUIExt::setLoadingAreaNo(s32 sStageNo, s32 sStartPos
 }
 
 __attribute__((weak)) void sGUIExt::createPlaceName() {
-    DDON_STUB("sGUIExt::createPlaceName")
-    /* stub */
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIPlace != nullptr) {
+        mpGUIPlace->kill();
+        mpGUIPlace = nullptr;
+    }
+    mpGUIPlace = new (16u) uGUIPlace();
+    if (mpGUIPlace != nullptr) {
+        sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_UI_AREA1), mpGUIPlace, sUnitExt::GPT_UI_SUB);
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
 void sGUIExt::deletePlaceName() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5256,6 +5650,7 @@ void sGUIExt::deletePlaceName() {
 }
 
 void sGUIExt::dispStageName(s32 sStageNo) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5276,6 +5671,7 @@ void sGUIExt::dispStageName(s32 sStageNo) {
 }
 
 void sGUIExt::dispSpotName(u32 spotId) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5301,6 +5697,7 @@ __attribute__((weak)) void sGUIExt::createInputText() {
 }
 
 bool sGUIExt::isInputTextVisible() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5319,6 +5716,7 @@ bool sGUIExt::isInputTextVisible() {
 }
 
 f32 sGUIExt::getInputTextCaretWidth() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5337,6 +5735,7 @@ f32 sGUIExt::getInputTextCaretWidth() {
 }
 
 void sGUIExt::setInputTextPosScale(const cGUIObjMessage* objMessage, const MtVector3& unitPos, f32 scale) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5354,6 +5753,7 @@ void sGUIExt::setInputTextPosScale(const cGUIObjMessage* objMessage, const MtVec
 }
 
 void sGUIExt::setInputTextProperty(const MtFloat2& pos, const MtSize& fontSize, const MtFloat2& messageSize, u32 autoWrap, u32 layout, u32 controlPoint, f32 instNullScale, f32 inputModeIconWidth, bool isWallpaper, const MtFloat2* maskSize) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5371,6 +5771,7 @@ void sGUIExt::setInputTextProperty(const MtFloat2& pos, const MtSize& fontSize, 
 }
 
 void sGUIExt::setInputTextProperty(const cGUIObjMessage* objMessage, const MtVector3& unitPos, f32 instNullScale, f32 inputModeIconWidth, const cGUIObjPolygon* objMask) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5393,6 +5794,7 @@ __attribute__((weak)) const MtRectF sGUIExt::applyInputTextContext(const nInputT
 }
 
 void sGUIExt::applyCandidateList(const nInputText::CandidateList& candidateList, const MtRectF& compositionRect, bool isDispCompositionRectSide) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5502,6 +5904,7 @@ void sGUIExt::resetPriorityBrowser() {
 }
 
 void sGUIExt::stopBrowserOperate() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5519,6 +5922,7 @@ void sGUIExt::stopBrowserOperate() {
 }
 
 void sGUIExt::cancelStopBrowserOperate() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5550,6 +5954,7 @@ __attribute__((weak)) void sGUIExt::setupBrowserDrawByLoadingState() {
 }
 
 bool sGUIExt::isBrowserInputEnable() {
+    // Approximate from the ELF
     if ((mMenuUIF & 20u) != 0) {
         return false;
     } else {
@@ -5581,6 +5986,7 @@ __attribute__((weak)) bool sGUIExt::initEventBanner() {
 }
 
 void sGUIExt::wakeupEventBanner() {
+    // Approximate from the ELF
     if (!mIsEventBannerInit) {
         initEventBanner();
     }
@@ -5625,6 +6031,7 @@ void sGUIExt::exitEventBanner() {
 }
 
 void sGUIExt::setActiveEventBanner(bool IsActive) {
+    // Approximate from the ELF
     if (mpGUIBrowserBG != nullptr) {
         mpGUIBrowserBG->setWindowActive(IsActive);
         mpGUIBrowserBG->mIsKeyOff = !IsActive;
@@ -5669,6 +6076,7 @@ inline void sGUIExt::mgrBrowser() {
 }
 
 void sGUIExt::setOpenCommunityList(uGUICommunityList* pGUICommunityList) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5752,6 +6160,7 @@ __attribute__((weak)) void sGUIExt::moveGainInfoQueue() {
 }
 
 void sGUIExt::movePointer() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -5813,6 +6222,7 @@ void sGUIExt::movePointer() {
 }
 
 void sGUIExt::movePointerGuide() {
+    // Approximate from the ELF
     if (mRequestPointerGude.mpUnit != nullptr) {
         if (mRequestPointerGude.mType == 2) {
             sGUI* t0 = sGUI::getInstance();
@@ -5878,6 +6288,7 @@ __attribute__((weak)) void sGUIExt::setSameWordMap(rGUIMessage* pRes, bool isRes
 }
 
 void sGUIExt::setSameWordMap(rReplaceWardGmdList* pRes, bool isReset) {
+    // Approximate from the ELF
     if (pRes != nullptr) {
         if (isReset) {
             if (mSameWardInfoArray.mLength != 0) {
@@ -6007,6 +6418,7 @@ __attribute__((weak)) void sGUIExt::sortPrioHandleDistCam(u32 uPrioGrp) {
 }
 
 bool sGUIExt::isHighResolution() {
+    // Approximate from the ELF
     if (sRender::getInstance() != nullptr) {
         if (sRender::getInstance()->mScreenSize.w <= 1679) {
             return false;
@@ -6029,6 +6441,7 @@ __attribute__((weak)) nCharacterEdit::EDIT_NAME_CHECK sGUIExt::checkEditNameType
 }
 
 bool sGUIExt::isLobbyWarpRequest(s32 stage_no) {
+    // Approximate from the ELF
     if (static_cast<sAreaExt*>(sArea::getInstance())->isLobby() && (sGame::getInstance()->mStageNo == stage_no)) {
         return true;
     }
@@ -6213,8 +6626,7 @@ alignas(4) unsigned char sGUIExt_CRAFT_COLOR_BLACK_bytes[4] __asm__("_ZN7sGUIExt
 alignas(16) unsigned char sGUIExt_NPC_QUEST_INFO_POS_bytes[16] __asm__("_ZN7sGUIExt18NPC_QUEST_INFO_POSE") = {0x00, 0x00, 0xc2, 0x42, 0x00, 0x00, 0xe4, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 __attribute__((weak)) MtObject* sGUIExt::MyDTI::newInstance() const {
-    DDON_STUB("sGUIExt::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sGUIExt;
 }
 
 const MtDTI& sGUIExt::cMousePointer::getDTI() const {
@@ -6271,6 +6683,7 @@ inline sGUIExt::cMousePointer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 sGUIExt::cMousePointer::MyDTI sGUIExt::cMousePointer::DTI("sGUIExt::cMousePointer", &::MtObject::DTI, 128ul, 0u, 0u);
 
 MtObject* sGUIExt::cMousePointer::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sGUIExt::cMousePointer;
 }
 
@@ -6388,6 +6801,7 @@ sGUIExt::cSEPlayer::~cSEPlayer() {
 }
 
 void sGUIExt::cSEPlayer::play(u32 id) {
+    // Approximate from the ELF
     static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpRes, id, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
 }
 
@@ -6538,6 +6952,7 @@ __attribute__((weak)) void sGUIExt::cMap::move() {
 }
 
 void sGUIExt::cMap::updateQuestMarkerList() {
+    // Approximate from the ELF
     if (mMapType == 3) {
         if (!sMarker::getInstance()->isLoadFieldAreaResource(static_cast<s32>(mTargetStage))) {
             sMarker::getInstance()->changeFieldAreaResourceFromStageNo(static_cast<s32>(mTargetStage));
@@ -6653,6 +7068,7 @@ __attribute__((weak)) MtVector2 sGUIExt::cMap::getPos2SetQuestHintDiscoveredOfs(
 }
 
 u32 sGUIExt::cMap::getGridIdx(u32 uRows, u32 uCols, s32 sFloor) {
+    // Approximate from the ELF
     if (mMapGrid.mLength != 0) {
         u32 i = 0;
         do {
@@ -6725,6 +7141,7 @@ bool sGUIExt::cMap::isFieldMapOnCurrent() {
 }
 
 s32 sGUIExt::cMap::getStageNoDisplayedMap() {
+    // Approximate from the ELF
     sGUI* t0 = sGUI::getInstance();
     if ((static_cast<sGUIExt*>(t0)->mMap.mMapType == 0) && static_cast<sAreaExt*>(sArea::getInstance())->isField()) {
         const rFieldAreaList::cFieldAreaInfo* pFieldAreaInfo = sMarker::getInstance()->getFieldAreaInfo(static_cast<u32>(mMapLandType));
@@ -6770,12 +7187,14 @@ s32 sGUIExt::cMap::getStageNoDisplayedMap() {
 }
 
 void sGUIExt::cMap::reqSendReservFreeMarkerAll() {
+    // Approximate from the ELF
     mIsSendReservFreeMarker[2] = true;
     mIsSendReservFreeMarker[0] = true;
     mIsSendReservFreeMarker[1] = true;
 }
 
 void sGUIExt::cMap::clearSendReservFreeMarkerIdx() {
+    // Approximate from the ELF
     mIsSendReservFreeMarker[2] = false;
     mIsSendReservFreeMarker[0] = false;
     mIsSendReservFreeMarker[1] = false;
@@ -6880,6 +7299,7 @@ __attribute__((weak)) bool sGUIExt::cMap::isEnableQuestHintIcon(u32 scheduleId, 
 }
 
 bool sGUIExt::cMap::addMarkerSave(sGUIExt::cMap::cMarkerSave* addMarker) {
+    // Approximate from the ELF
     if (addMarker != nullptr) {
         u32 t0 = mMarkerSaveArray.mLength;
         u32 t1 = mMarkerSaveArray.mBufsiz;
@@ -6924,6 +7344,7 @@ const sGUIExt::cMap::cMarkerSave* sGUIExt::cMap::getMarkerSaveFromIdx(u32 Idx) {
 }
 
 s32 sGUIExt::cMap::getMarkerSaveIndex(u32 uID, s32 type) {
+    // Approximate from the ELF
     if (mMarkerSaveArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -6998,6 +7419,7 @@ __attribute__((weak)) MtObject* sGUIExt::cMap::MyDTI::newInstance() const {
 }
 
 sGUIExt::cMap::cMapGrid::~cMapGrid() {
+    // Approximate from the ELF
 }
 
 const MtDTI& sGUIExt::cMap::cMarkerSave::getDTI() const {
@@ -7045,6 +7467,7 @@ sGUIExt::cSCM::cSCM() {
 }
 
 __attribute__((noinline)) sGUIExt::cSCM::~cSCM() {
+    // Approximate from the ELF
     if (listSCMSaveToServer.mLength != 0) {
         u32 v0_0 = listSCMSaveToServer.mLength;
         unsigned int i0_3 = 0;
@@ -7802,6 +8225,7 @@ MtObject* sGUIExt::cWardInfo::MyDTI::newInstance() const {
 }
 
 __attribute__((noinline)) sGUIExt::cSameWardInfo::~cSameWardInfo() {
+    // Approximate from the ELF
     if (mSrcWardInfo.mLength != 0) {
         u32 v0_0 = mSrcWardInfo.mLength;
         unsigned int i0_3 = 0;
@@ -7867,9 +8291,9 @@ inline sGUIExt::cSameWardInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 sGUIExt::cSameWardInfo::MyDTI sGUIExt::cSameWardInfo::DTI("sGUIExt::cSameWardInfo", &::MtObject::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sGUIExt::cSameWardInfo::MyDTI::newInstance() const {
-    DDON_STUB("sGUIExt::cSameWardInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* sGUIExt::cSameWardInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) sGUIExt::cSameWardInfo;
 }
 
 const MtDTI& sGUIExt::cReplaceWardMap::getDTI() const {

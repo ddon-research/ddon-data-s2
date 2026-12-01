@@ -226,6 +226,7 @@ void uGUIGPShop::updateWait() {
 }
 
 void uGUIGPShop::updateShop() {
+    // Approximate from the ELF
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     updateGP();
     manageExecBrowser();
@@ -269,6 +270,7 @@ void uGUIGPShop::updateShop() {
 }
 
 void uGUIGPShop::updateCharge() {
+    // Approximate from the ELF
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     updateGP();
     manageExecBrowser();
@@ -341,6 +343,7 @@ __attribute__((weak)) void uGUIGPShop::updateChangePage() {
 }
 
 __attribute__((weak)) void uGUIGPShop::initCommon() {
+    // Approximate from the ELF
     cGUIInstance* t0 = getInstance(311u, false);
     mpTitleEng = static_cast<cGUIObjMessage*>(getObjectFromId(t0, 2u));
     mpTitleJp = static_cast<cGUIObjMessage*>(getObjectFromId(t0, 3u));
@@ -726,6 +729,7 @@ u32 uGUIGPShop::evCtrlShopMenuCancel(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlShopMenuDecide(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (mpServerRequestFunc == static_cast<uGUIBase::ServerRequestFunc>(0)) {
         s32 t0 = mShopControl.getCurrentPos(0u);
         if (t0 != 2) {
@@ -759,6 +763,7 @@ u32 uGUIGPShop::evCtrlShopMenuCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlShopMenuMouseClick(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (pMsg->click_vol != 2) {
             if (pMsg->click_vol == 1) {
@@ -899,6 +904,7 @@ u32 uGUIGPShop::evCtrlShopCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlShopCursorLR(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (pMsg->reason == nGUIExt::TRG_RIGHT) {
             mShopCursorX = static_cast<s32>((mShopCursorX - (((mShopCursorX + (static_cast<unsigned int>(mShopCursorX + 3) >> 31)) + 3u) & 0xFFFFFFFEu)) + 3u);
@@ -936,6 +942,7 @@ u32 uGUIGPShop::evCtrlChargeCancel(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlChargeDecide(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if ((mpCAPChargeButton != nullptr) && (mShopControl.getCurrentPos(5u) == 0)) {
         if (!mIsNGCAPCharge) {
             if (sSoundManager::getInstance()->getBattleState() == sBattleState::SYS_STATE_BATTLE) {
@@ -1010,6 +1017,7 @@ u32 uGUIGPShop::evCtrlStatusMenuCancel(cControl::Message* pMsg) {
 }
 
 __attribute__((weak)) u32 uGUIGPShop::evCtrlStatusMenuDecide(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (mStatusControl.getCurrentPos(0u) == 1) {
         if (mIsGPDialogOpen) {
             setInputEvent(66u);
@@ -1104,6 +1112,7 @@ u32 uGUIGPShop::evCtrlNoUseDecide(cControl::Message* pMsg) {
 }
 
 u32 uGUIGPShop::evCtrlNoUseCursorLR(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         if (pMsg->reason == nGUIExt::TRG_RIGHT) {
             mNoUseCursorX = static_cast<s32>((mNoUseCursorX - (((mNoUseCursorX + (static_cast<unsigned int>(mNoUseCursorX + 3) >> 31)) + 3u) & 0xFFFFFFFEu)) + 3u);
@@ -1145,6 +1154,7 @@ __attribute__((weak)) void uGUIGPShop::updateShopCursor(bool IsOperate) {
 }
 
 __attribute__((weak)) void uGUIGPShop::updateShopButton(bool IsOperate) {
+    // Approximate from the ELF
     s32 v0_0 = mShopControl.getCurrentPos(4u);
     int i0_1 = 0;
     for (s32* v0_2 = &mShopItem[0].mIndex; i0_1 <= 8; i0_1 = i0_1 + 1, v0_2 += 54) {
@@ -1197,6 +1207,7 @@ __attribute__((weak)) void uGUIGPShop::updateUsedCursor(bool IsOperate) {
 }
 
 void uGUIGPShop::updateUsedButton(bool IsOperate) {
+    // Approximate from the ELF
     s32* v0_3 = &mUsedList[0].mIndex;
     for (unsigned int i0_8 = 0; i0_8 <= 7u; v0_3 += 58, i0_8 = i0_8 + 1u) {
         s32 t0 = *v0_3;
@@ -1237,6 +1248,7 @@ __attribute__((weak)) void uGUIGPShop::updateNoUseCursor(bool IsOperate) {
 }
 
 void uGUIGPShop::updateNoUseButton(bool IsOperate) {
+    // Approximate from the ELF
     s32* v0_3 = &mNoUseList[0].mIndex;
     for (unsigned int i0_8 = 0; i0_8 <= 7u; v0_3 += 58, i0_8 = i0_8 + 1u) {
         s32 t0 = *v0_3;
@@ -1277,8 +1289,15 @@ __attribute__((weak)) void uGUIGPShop::updateGP() {
 }
 
 __attribute__((weak)) void uGUIGPShop::updateCAP() {
-    DDON_STUB("uGUIGPShop::updateCAP")
-    /* stub */
+    if (mpCapNum != nullptr) {
+        MtString str;
+        if (mIsGetCAPSuccess) {
+            str.format("%d", mCAPNum);
+        } else {
+            str.format("-");
+        }
+        setObjectMessage(mpCapNum, str.ptr(), 0u, false);
+    }
 }
 
 __attribute__((weak)) void uGUIGPShop::updateScrollChargeListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
@@ -1376,6 +1395,7 @@ void uGUIGPShop::updateScrollShopListHide(uGUIBase::cScrollListItemBase* pDispIt
 }
 
 __attribute__((weak)) void uGUIGPShop::setType(u32 Type) {
+    // Approximate from the ELF
     mType = Type;
     switch (Type) {
         case 0:
@@ -1769,6 +1789,7 @@ __attribute__((weak)) bool uGUIGPShop::buyRequestServer() {
 }
 
 bool uGUIGPShop::useRequestServer() {
+    // Approximate from the ELF
     nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES* ppacket = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGPShopCourseAvailableListPacket();
     if (ppacket != nullptr) {
         cNetGameServer* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
@@ -1897,6 +1918,7 @@ __attribute__((weak)) void uGUIGPShop::manageExecBrowser() {
 }
 
 void uGUIGPShop::changeShopMenu() {
+    // Approximate from the ELF
     s32 t0 = mShopControl.getCurrentPos(0u);
     if (t0 == 1) {
         mType = 0;
@@ -1929,6 +1951,7 @@ void uGUIGPShop::changeShopMenu() {
 }
 
 void uGUIGPShop::changeStatusList() {
+    // Approximate from the ELF
     if (mStatusControl.getCurrentPos(0u) == 0) {
         s32 t0 = mStatusControl.getCurrentPos(1u);
         if (t0 != 2) {
@@ -1987,6 +2010,7 @@ void uGUIGPShop::changeStatusList() {
 }
 
 void uGUIGPShop::shiftShopList() {
+    // Approximate from the ELF
     setKeyStatus(1u);
     updateShopCursor(true);
     updateShopButton(true);
@@ -2004,6 +2028,7 @@ void uGUIGPShop::shiftShopList() {
 }
 
 void uGUIGPShop::shiftHistoryList() {
+    // Approximate from the ELF
     cGUIInstAnimation* t0 = mStatusMenuList[2].pInst;
     if (mShopMenuCursor.mpInstance != nullptr) {
         mShopMenuCursor.mpInstance->setVisible(false);
@@ -2094,8 +2119,7 @@ void uGUIGPShop::funcErrorGetCAPCallBackAfterBrowser(nError::ERROR_CODE Error) {
 }
 
 __attribute__((weak)) MtObject* uGUIGPShop::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIGPShop;
 }
 
 const MtDTI& uGUIGPShop::cScrollShopDispList::getDTI() const {
@@ -2166,6 +2190,7 @@ inline uGUIGPShop::cScrollHistoryDispList::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 uGUIGPShop::cScrollHistoryDispList::MyDTI uGUIGPShop::cScrollHistoryDispList::DTI("uGUIGPShop::cScrollHistoryDispList", &::uGUIBase::cScrollListItemBase::DTI, 128ul, 0u, 0u);
 
 MtObject* uGUIGPShop::cScrollHistoryDispList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIGPShop::cScrollHistoryDispList;
 }
 
@@ -2190,8 +2215,21 @@ inline uGUIGPShop::cScrollShopItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 uGUIGPShop::cScrollShopItemList::MyDTI uGUIGPShop::cScrollShopItemList::DTI("uGUIGPShop::cScrollShopItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGPShop::cScrollShopItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::cScrollShopItemList::MyDTI::newInstance")
-    return nullptr;
+    uGUIGPShop::cScrollShopItemList* t1 = static_cast<uGUIGPShop::cScrollShopItemList*>(
+        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollShopItemList::DTI)->memAlloc(
+            sizeof(uGUIGPShop::cScrollShopItemList), 16u, uGUIGPShop::cScrollShopItemList::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUIGPShop::cScrollShopItemList(*t1);
+    return t1;
 }
 
 const MtDTI& uGUIGPShop::cScrollChargeItemList::getDTI() const {
@@ -2203,8 +2241,21 @@ inline uGUIGPShop::cScrollChargeItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 uGUIGPShop::cScrollChargeItemList::MyDTI uGUIGPShop::cScrollChargeItemList::DTI("uGUIGPShop::cScrollChargeItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGPShop::cScrollChargeItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::cScrollChargeItemList::MyDTI::newInstance")
-    return nullptr;
+    uGUIGPShop::cScrollChargeItemList* t1 = static_cast<uGUIGPShop::cScrollChargeItemList*>(
+        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollChargeItemList::DTI)->memAlloc(
+            sizeof(uGUIGPShop::cScrollChargeItemList), 16u, uGUIGPShop::cScrollChargeItemList::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUIGPShop::cScrollChargeItemList(*t1);
+    return t1;
 }
 
 const MtDTI& uGUIGPShop::cScrollTicketItemList::getDTI() const {
@@ -2216,8 +2267,21 @@ inline uGUIGPShop::cScrollTicketItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 uGUIGPShop::cScrollTicketItemList::MyDTI uGUIGPShop::cScrollTicketItemList::DTI("uGUIGPShop::cScrollTicketItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGPShop::cScrollTicketItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::cScrollTicketItemList::MyDTI::newInstance")
-    return nullptr;
+    uGUIGPShop::cScrollTicketItemList* t1 = static_cast<uGUIGPShop::cScrollTicketItemList*>(
+        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollTicketItemList::DTI)->memAlloc(
+            sizeof(uGUIGPShop::cScrollTicketItemList), 16u, uGUIGPShop::cScrollTicketItemList::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUIGPShop::cScrollTicketItemList(*t1);
+    return t1;
 }
 
 const MtDTI& uGUIGPShop::cScrollStatusItemList::getDTI() const {
@@ -2225,6 +2289,7 @@ const MtDTI& uGUIGPShop::cScrollStatusItemList::getDTI() const {
 }
 
 void uGUIGPShop::cScrollStatusItemList::addMouseTouchList(cControl* pCtrl, s32 Pos) {
+    // Approximate from the ELF
     if (pCtrl == nullptr) {
         return;
     }
@@ -2253,8 +2318,21 @@ inline uGUIGPShop::cScrollHistoryItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 uGUIGPShop::cScrollHistoryItemList::MyDTI uGUIGPShop::cScrollHistoryItemList::DTI("uGUIGPShop::cScrollHistoryItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGPShop::cScrollHistoryItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::cScrollHistoryItemList::MyDTI::newInstance")
-    return nullptr;
+    uGUIGPShop::cScrollHistoryItemList* t1 = static_cast<uGUIGPShop::cScrollHistoryItemList*>(
+        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollHistoryItemList::DTI)->memAlloc(
+            sizeof(uGUIGPShop::cScrollHistoryItemList), 16u, uGUIGPShop::cScrollHistoryItemList::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUIGPShop::cScrollHistoryItemList(*t1);
+    return t1;
 }
 
 const MtDTI& uGUIGPShop::cScrollCOGItemList::getDTI() const {
@@ -2266,7 +2344,20 @@ inline uGUIGPShop::cScrollCOGItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 uGUIGPShop::cScrollCOGItemList::MyDTI uGUIGPShop::cScrollCOGItemList::DTI("uGUIGPShop::cScrollCOGItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGPShop::cScrollCOGItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::cScrollCOGItemList::MyDTI::newInstance")
-    return nullptr;
+    uGUIGPShop::cScrollCOGItemList* t1 = static_cast<uGUIGPShop::cScrollCOGItemList*>(
+        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollCOGItemList::DTI)->memAlloc(
+            sizeof(uGUIGPShop::cScrollCOGItemList), 16u, uGUIGPShop::cScrollCOGItemList::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUIGPShop::cScrollCOGItemList(*t1);
+    return t1;
 }
 

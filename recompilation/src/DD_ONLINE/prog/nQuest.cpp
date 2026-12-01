@@ -60,6 +60,7 @@ bool nQuest::isPartyQuest(nQuest::QUEST_TYPE questType) {
         static_cast<const nQuest::QUEST_TYPE>(7),
         static_cast<const nQuest::QUEST_TYPE>(8),
     };
+    // Approximate from the ELF
     u32 i = 0;
     const nQuest::QUEST_TYPE* p2 = PARTY_QUEST_TABLE;
     do {
@@ -79,6 +80,7 @@ bool nQuest::isSoloQuest(nQuest::QUEST_TYPE questType) {
         static_cast<const nQuest::QUEST_TYPE>(4),
         static_cast<const nQuest::QUEST_TYPE>(10),
     };
+    // Approximate from the ELF
     u32 i = 0;
     const nQuest::QUEST_TYPE* p2 = SOLO_QUEST_TABLE;
     do {
@@ -92,6 +94,7 @@ bool nQuest::isSoloQuest(nQuest::QUEST_TYPE questType) {
 }
 
 bool nQuest::isCycleContents(nQuest::QUEST_TYPE questType) {
+    // Approximate from the ELF
     u32 i = 0;
     const nQuest::QUEST_TYPE* p2 = nQuest::cycleContentTypeTbl;
     do {
@@ -110,6 +113,7 @@ bool nQuest::isContents(nQuest::QUEST_TYPE questType) {
         static_cast<const nQuest::QUEST_TYPE>(7),
         static_cast<const nQuest::QUEST_TYPE>(8),
     };
+    // Approximate from the ELF
     u32 i = 0;
     const nQuest::QUEST_TYPE* p2 = CONTENTS_TABLE;
     do {
@@ -133,6 +137,7 @@ bool nQuest::isQuestListSet(nQuest::QUEST_TYPE questType) {
         static_cast<const nQuest::QUEST_TYPE>(7),
         static_cast<const nQuest::QUEST_TYPE>(8),
     };
+    // Approximate from the ELF
     u32 i = 0;
     const nQuest::QUEST_TYPE* p2 = QUEST_LIST_SET_TABLE;
     do {
@@ -210,6 +215,7 @@ bool nQuest::isCyclePhaseQuest(nQuest::CYCLE_CONTENTS_NOTICE_TYPE type) {
         static_cast<const nQuest::CYCLE_CONTENTS_NOTICE_TYPE>(4),
         static_cast<const nQuest::CYCLE_CONTENTS_NOTICE_TYPE>(5),
     };
+    // Approximate from the ELF
     u32 i = 0;
     const nQuest::CYCLE_CONTENTS_NOTICE_TYPE* p2 = list;
     do {
@@ -248,8 +254,22 @@ __attribute__((weak)) nQuest::RET_DISABLE_ORDER_CONDITION_TYPE nQuest::getEnable
 }
 
 __attribute__((weak)) bool nQuest::isDispActiveQuest(nQuest::SCHEDULE_ID ScheduleId) {
-    DDON_STUB("nQuest::isDispActiveQuest")
-    return {};
+    nQuest::QUEST_ID questId = ::sQuestManagerExt::getInstance()->getQuestId(ScheduleId);
+    if (nQuest::INVALID_QUEST_ID == questId) {
+        return false;
+    }
+    if (::sQuestManagerExt::getInstance()->getActiveQuestDispType() == 0) {
+        return true;
+    }
+    nQuest::QUEST_TYPE type = ::sQuestManagerExt::getInstance()->getQuestType(questId);
+    if (type == nQuest::QUEST_TYPE_MANAGER_NUM) {
+        return false;
+    }
+    if (type == nQuest::QUEST_TYPE_LIGHT || type == nQuest::QUEST_TYPE_TUTORIAL) {
+        cNetGameServer* t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+        return static_cast<u32>(t1->getLeaderMemberIndex()) == t1->getCharacterId();
+    }
+    return true;
 }
 
 nQuest::SCHEDULE_ID::operator unsigned int() const {
@@ -321,8 +341,7 @@ inline nQuest::cQuestInfoBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 nQuest::cQuestInfoBase::MyDTI nQuest::cQuestInfoBase::DTI("nQuest::cQuestInfoBase", &::MtObject::DTI, 8ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nQuest::cQuestInfoBase::MyDTI::newInstance() const {
-    DDON_STUB("nQuest::cQuestInfoBase::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cQuestInfoBase::DTI)->memAlloc(sizeof(cQuestInfoBase), 16u, cQuestInfoBase::DTI.getID())) cQuestInfoBase;
 }
 
 const MtDTI& nQuest::cOrderCondition::getDTI() const {
@@ -334,6 +353,7 @@ void* nQuest::cOrderCondition::operator new(size_t sz, u32 align) {
 }
 
 nQuest::ORDER_CONDITION_TYPE nQuest::cOrderCondition::getConditionType() const {
+    // Approximate from the ELF
     return static_cast<nQuest::ORDER_CONDITION_TYPE>(mConditionType);
 }
 
@@ -351,14 +371,34 @@ nQuest::cOrderCondition::cOrderCondition(u8 type, u32 param1, u32 param2) {
 }
 
 nQuest::cOrderCondition::~cOrderCondition() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void nQuest::cOrderCondition::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void nQuest::cOrderCondition::updateConditionMessage() {
-    DDON_STUB("nQuest::cOrderCondition::updateConditionMessage")
-    /* stub */
+    if (mIsMsgCreated) {
+        return;
+    }
+    
+    bool isFinishedLoading = ::sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(nQuest::QUEST_ID(mConditionParam1));
+    if (!isFinishedLoading) {
+        return;
+    }
+    
+    switch (mConditionType) {
+    case nQuest::ORDER_CONDITION_TYPE_MAIN_QUEST_CLEAR:
+        mConditionParam1Message.format("%s", ::sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(mConditionParam1)));
+        break;
+    case nQuest::ORDER_CONDITION_TYPE_TUTORIAL_QUEST_CLEAR:
+        mConditionParam1Message.format("%s", ::sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(mConditionParam1)));
+        break;
+    case nQuest::ORDER_CONDITION_TYPE_END_QUEST_CLEAR:
+        mConditionParam1Message.format("%s", ::sQuestManagerExt::getInstance()->getQuestName(nQuest::QUEST_ID(mConditionParam1)));
+        break;
+    }
+    mIsMsgCreated = true;
 }
 
 __attribute__((weak)) bool nQuest::cOrderCondition::loadConditionInfo() {
@@ -371,6 +411,7 @@ inline nQuest::cOrderCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 nQuest::cOrderCondition::MyDTI nQuest::cOrderCondition::DTI("nQuest::cOrderCondition", &::nQuest::cQuestInfoBase::DTI, 40ul, 0u, 0u);
 
 MtObject* nQuest::cOrderCondition::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nQuest::cOrderCondition;
 }
 
@@ -559,6 +600,7 @@ nQuest::cDeliveredItemInfo::cDeliveredItemInfo() : mItemId(0u), mNeedItemNum(sta
 }
 
 nQuest::cDeliveredItemInfo::~cDeliveredItemInfo() {
+    // Approximate from the ELF
     if (mCharacterDeliverInfo.mLength != 0) {
         u32 v0_0 = mCharacterDeliverInfo.mLength;
         unsigned int i0_3 = 0;
@@ -718,6 +760,7 @@ s32 nQuest::cQuestMarker::getStageNo() const {
 }
 
 void nQuest::cQuestMarker::setStageNo(s32 stageNo) {
+    // Approximate from the ELF
     mMarkerInfo.setStageNo(static_cast<short>(stageNo));
 }
 
@@ -798,6 +841,7 @@ void* nQuest::cCycleContentsInfo::operator new(size_t sz, u32 align) {
 }
 
 MT_CTSTR nQuest::cCycleContentsInfo::getContentsName() const {
+    // Approximate from the ELF
     return ::sQuestManagerExt::getInstance()->getCycleContentsName(static_cast<nQuest::CYCLE_CONTENTS_CATEGORY>(mCycleContentsCategory), static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(mCycleContentsSubCategory));
 }
 
@@ -806,6 +850,7 @@ bool nQuest::cCycleContentsInfo::isPlayContents() const {
 }
 
 u32 nQuest::cCycleContentsInfo::getRanking() const {
+    // Approximate from the ELF
     if (mContentsRank.mLength != 0) {
         u32 i = 0;
         do {
@@ -823,6 +868,7 @@ u32 nQuest::cCycleContentsInfo::getPoint() const {
 }
 
 u32 nQuest::cCycleContentsInfo::getRankPoint() const {
+    // Approximate from the ELF
     if (mContentsRank.mLength != 0) {
         u32 i = 0;
         do {
@@ -836,18 +882,22 @@ u32 nQuest::cCycleContentsInfo::getRankPoint() const {
 }
 
 MT_CTSTR nQuest::cCycleContentsInfo::getContentsInfo() const {
+    // Approximate from the ELF
     return ::sQuestManagerExt::getInstance()->getCycleContentsInfo(static_cast<nQuest::CYCLE_CONTENTS_CATEGORY>(mCycleContentsCategory), static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(mCycleContentsSubCategory));
 }
 
 MT_CTSTR nQuest::cCycleContentsInfo::getOrderPlace() const {
+    // Approximate from the ELF
     return ::sQuestManagerExt::getInstance()->getCycleContentsOrderPlace(static_cast<nQuest::CYCLE_CONTENTS_CATEGORY>(mCycleContentsCategory), static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(mCycleContentsSubCategory));
 }
 
 MT_CTSTR nQuest::cCycleContentsInfo::getPhaseName() const {
+    // Approximate from the ELF
     return ::sQuestManagerExt::getInstance()->getCycleContentsSituationName(static_cast<nQuest::CYCLE_CONTENTS_CATEGORY>(mCycleContentsCategory), static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(mCycleContentsSubCategory), mPeriod, getSituation());
 }
 
 MT_CTSTR nQuest::cCycleContentsInfo::getPhaseInfo() const {
+    // Approximate from the ELF
     return ::sQuestManagerExt::getInstance()->getCycleContentsSituationInfo(static_cast<nQuest::CYCLE_CONTENTS_CATEGORY>(mCycleContentsCategory), static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(mCycleContentsSubCategory), mPeriod, getSituation());
 }
 
@@ -895,6 +945,7 @@ nQuest::CYCLE_CONTENTS_PERIOD nQuest::cCycleContentsInfo::getCycleContentsPeriod
 }
 
 nQuest::CYCLE_CONTENTS_PERIOD nQuest::cCycleContentsInfo::getCycleContentsPeriodRealTime() const {
+    // Approximate from the ELF
     cCycleQuestManagerBase* pMgr = ::sQuestManagerExt::getInstance()->getCycleContentsMgr(static_cast<nQuest::CYCLE_CONTENTS_CATEGORY>(mCycleContentsCategory), static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(mCycleContentsSubCategory));
     if (pMgr != nullptr) {
         return pMgr->getCycleContentsPeriodFromSubCategory(static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(mCycleContentsSubCategory));
@@ -1086,6 +1137,7 @@ u32 nQuest::cGUINewspaperSetQuestInfo::getTargetEnemyLv(u32 idx) const {
 }
 
 bool nQuest::cGUINewspaperSetQuestInfo::hasEnemyInfo(u32 enemyGroupId, u32 enemyLv) const {
+    // Approximate from the ELF
     const u32 emIdNum = mTargetEnemyArray.mLength;
     if (emIdNum != 0) {
         MtObject* * v0_4 = mTargetEnemyArray.mpArray;
@@ -1221,6 +1273,7 @@ __attribute__((weak)) nQuest::cCycleContentsResultPointInfo* nQuest::cCycleConte
 }
 
 nQuest::cCycleContentsResultPointInfo::RESULT_POINT_TYPE nQuest::cCycleContentsResultPointInfo::getType() const {
+    // Approximate from the ELF
     return static_cast<nQuest::cCycleContentsResultPointInfo::RESULT_POINT_TYPE>(mType);
 }
 
@@ -1281,10 +1334,12 @@ __attribute__((weak)) nQuest::cCycleContentsResultRewardInfo* nQuest::cCycleCont
 }
 
 nQuest::cCycleContentsResultRewardInfo::RESULT_REWARD_TYPE nQuest::cCycleContentsResultRewardInfo::getType() const {
+    // Approximate from the ELF
     return static_cast<nQuest::cCycleContentsResultRewardInfo::RESULT_REWARD_TYPE>(mType);
 }
 
 u32 nQuest::cCycleContentsResultRewardInfo::getItemId() const {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mType - 1) <= 1) {
         return mParam01;
     } else {
@@ -1293,6 +1348,7 @@ u32 nQuest::cCycleContentsResultRewardInfo::getItemId() const {
 }
 
 u32 nQuest::cCycleContentsResultRewardInfo::getItemNum() const {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mType - 1) <= 1) {
         return mParam02;
     } else {
@@ -1317,6 +1373,7 @@ u32 nQuest::cCycleContentsResultRewardInfo::getRim() const {
 }
 
 u32 nQuest::cCycleContentsResultRewardInfo::getJobPoint() const {
+    // Approximate from the ELF
     if (mType != 5) {
         if (mType == 9) {
             return mParam01;
@@ -1329,6 +1386,7 @@ u32 nQuest::cCycleContentsResultRewardInfo::getJobPoint() const {
 }
 
 u32 nQuest::cCycleContentsResultRewardInfo::getExp() const {
+    // Approximate from the ELF
     if (mType != 6) {
         if (mType == 10) {
             return mParam01;
@@ -1434,6 +1492,7 @@ nQuest::cCycleContentsResultInfo::cCycleContentsResultInfo() {
 }
 
 __attribute__((noinline)) nQuest::cCycleContentsResultInfo::~cCycleContentsResultInfo() {
+    // Approximate from the ELF
     if (mPointList.mLength != 0) {
         u32 v0_0 = mPointList.mLength;
         unsigned int i0_3 = 0;
@@ -1519,6 +1578,7 @@ MT_CTSTR nQuest::cCycleContentsRankingInfo::getClanName() const {
 }
 
 u32 nQuest::cCycleContentsRankingInfo::getPoint() const {
+    // Approximate from the ELF
     return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 40);
 }
 
@@ -1527,6 +1587,7 @@ u32 nQuest::cCycleContentsRankingInfo::getRank() const {
 }
 
 nQuest::cCycleContentsRankingInfo::~cCycleContentsRankingInfo() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void nQuest::cCycleContentsRankingInfo::createProperty(MtPropertyList& s) {
@@ -1537,6 +1598,7 @@ inline nQuest::cCycleContentsRankingInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 nQuest::cCycleContentsRankingInfo::MyDTI nQuest::cCycleContentsRankingInfo::DTI("nQuest::cCycleContentsRankingInfo", &::nQuest::cQuestInfoBase::DTI, 48ul, 0u, 0u);
 
 MtObject* nQuest::cCycleContentsRankingInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nQuest::cCycleContentsRankingInfo;
 }
 
@@ -1550,6 +1612,7 @@ __attribute__((weak)) nQuest::cCycleContentsRankingRewardInfo* nQuest::cCycleCon
 }
 
 void nQuest::cCycleContentsRankingRewardInfo::addReward(nQuest::cCycleContentsRankingRewardInfo* pInfo, nQuest::cCycleContentsResultRewardInfo* pReward) {
+    // Approximate from the ELF
     u32 t0 = pInfo->mRewardList.mLength;
     u32 t1 = pInfo->mRewardList.mBufsiz;
     if (t0 < t1) {
@@ -1581,6 +1644,7 @@ const nQuest::CycleContentsResultRewardList& nQuest::cCycleContentsRankingReward
 }
 
 nQuest::cCycleContentsRankingRewardInfo::~cCycleContentsRankingRewardInfo() {
+    // Approximate from the ELF
     if (mRewardList.mLength != 0) {
         u32 v0_0 = mRewardList.mLength;
         unsigned int i0_3 = 0;
@@ -1634,6 +1698,7 @@ __attribute__((weak)) nQuest::cCycleContentsBorderRewardInfo* nQuest::cCycleCont
 }
 
 void nQuest::cCycleContentsBorderRewardInfo::addReward(nQuest::cCycleContentsBorderRewardInfo* pInfo, nQuest::cCycleContentsResultRewardInfo* pReward) {
+    // Approximate from the ELF
     u32 t0 = pInfo->mRewardList.mLength;
     u32 t1 = pInfo->mRewardList.mBufsiz;
     if (t0 < t1) {
@@ -1665,6 +1730,7 @@ const nQuest::CycleContentsResultRewardList& nQuest::cCycleContentsBorderRewardI
 }
 
 nQuest::cCycleContentsBorderRewardInfo::~cCycleContentsBorderRewardInfo() {
+    // Approximate from the ELF
     if (mRewardList.mLength != 0) {
         u32 v0_0 = mRewardList.mLength;
         unsigned int i0_3 = 0;
@@ -1722,6 +1788,7 @@ __attribute__((weak)) void nQuest::cQuestCommand::createProperty(MtPropertyList&
 }
 
 void nQuest::cQuestCommand::copy(const CDataQuestCommand* pSrc) {
+    // Approximate from the ELF
     m_usCommand = pSrc->m_usCommand;
     m_nParam01 = pSrc->m_nParam01;
     m_nParam02 = pSrc->m_nParam02;
@@ -2727,6 +2794,7 @@ nQuest::QUEST_ID nQuest::cGUIAreaMasterData::getQuestId() const {
 }
 
 MT_CTSTR nQuest::cGUIAreaMasterData::getQuestName() const {
+    // Approximate from the ELF
     if (!::sQuestManagerExt::getInstance()->isMyOrderQuest(mScheduleId) && !::sQuestManagerExt::getInstance()->isDiscoverdQuest(mScheduleId)) {
         cQuestTask* t2 = ::sQuestManagerExt::getInstance()->getQuestTask(mScheduleId);
         if (t2 != nullptr) {
@@ -3090,10 +3158,12 @@ __attribute__((weak)) nQuest::QUEST_ID nQuest::cCycleContentsSituationInfo::getQ
 }
 
 MT_CTSTR nQuest::cCycleContentsSituationInfo::getContentsName() const {
+    // Approximate from the ELF
     return ::sQuestManagerExt::getInstance()->getCycleContentsSituationName(static_cast<nQuest::CYCLE_CONTENTS_CATEGORY>(mCycleContentsCategory), static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(mCycleContentsSubCategory), 2u, mSituationNo);
 }
 
 MT_CTSTR nQuest::cCycleContentsSituationInfo::getContentsInfo() const {
+    // Approximate from the ELF
     return ::sQuestManagerExt::getInstance()->getCycleContentsSituationDetailedInfo(static_cast<nQuest::CYCLE_CONTENTS_CATEGORY>(mCycleContentsCategory), static_cast<nQuest::CYCLE_CONTENTS_SUB_CATEGORY>(mCycleContentsSubCategory), 2u, mSituationNo);
 }
 
@@ -3114,6 +3184,7 @@ u32 nQuest::cCycleContentsSituationInfo::getOrderConditionNum() const {
 }
 
 u32 nQuest::cCycleContentsSituationInfo::getOrderConditionType(u32 idx) const {
+    // Approximate from the ELF
     if (idx < mOrderConditions.mLength) {
         return mOrderConditions[idx]->mConditionType;
     } else {
@@ -3122,6 +3193,7 @@ u32 nQuest::cCycleContentsSituationInfo::getOrderConditionType(u32 idx) const {
 }
 
 MT_CTSTR nQuest::cCycleContentsSituationInfo::getOrderConditionMsg(u32 idx) const {
+    // Approximate from the ELF
     if (idx < mOrderConditions.mLength) {
         return ::sQuestManagerExt::getInstance()->getOrderConditionText(mOrderConditions[idx]->mConditionType);
     } else {
@@ -3164,6 +3236,7 @@ __attribute__((weak)) void nQuest::cCycleContentsSituationInfo::addOrderConditio
 }
 
 void nQuest::cCycleContentsSituationInfo::updateOrderConditionInfo() {
+    // Approximate from the ELF
     u32 i = 0;
     if (mOrderConditions.mLength != 0) {
         do {
@@ -3193,6 +3266,7 @@ inline nQuest::cCycleContentsSituationInfo::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 nQuest::cCycleContentsSituationInfo::MyDTI nQuest::cCycleContentsSituationInfo::DTI("nQuest::cCycleContentsSituationInfo", &::nQuest::cQuestInfoBase::DTI, 120ul, 0u, 0u);
 
 MtObject* nQuest::cCycleContentsSituationInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nQuest::cCycleContentsSituationInfo;
 }
 
@@ -3223,6 +3297,7 @@ nQuest::RET_DISABLE_ORDER_CONDITION_TYPE nQuest::cEndContentsGroupQuestInfo::get
 }
 
 u32 nQuest::cEndContentsGroupQuestInfo::getOrderConditionType(u32 idx) const {
+    // Approximate from the ELF
     if (idx < mOrderConditions.mLength) {
         return mOrderConditions[idx]->mConditionType;
     } else {
@@ -3231,6 +3306,7 @@ u32 nQuest::cEndContentsGroupQuestInfo::getOrderConditionType(u32 idx) const {
 }
 
 MT_CTSTR nQuest::cEndContentsGroupQuestInfo::getOrderConditionMsg(u32 idx) const {
+    // Approximate from the ELF
     if (idx < mOrderConditions.mLength) {
         return ::sQuestManagerExt::getInstance()->getOrderConditionText(mOrderConditions[idx]->mConditionType);
     } else {
@@ -3249,6 +3325,7 @@ __attribute__((weak)) void nQuest::cEndContentsGroupQuestInfo::addOrderCondition
 }
 
 void nQuest::cEndContentsGroupQuestInfo::updateOrderConditionInfo() {
+    // Approximate from the ELF
     u32 i = 0;
     if (mOrderConditions.mLength != 0) {
         do {

@@ -45,6 +45,7 @@ sGrass::~sGrass() {
 }
 
 void sGrass::addGrass(MtObject* pgrass) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -106,6 +107,7 @@ void sGrass::addGrass(MtObject* pgrass) {
 }
 
 void sGrass::removeGrass(MtObject* pgrass) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -232,6 +234,7 @@ __attribute__((weak)) void sGrass::initGeometry() {
 }
 
 void sGrass::releaseGeometry() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -286,6 +289,7 @@ __attribute__((weak)) void sGrass::initLightMask() {
 }
 
 void sGrass::releaseLightMask() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

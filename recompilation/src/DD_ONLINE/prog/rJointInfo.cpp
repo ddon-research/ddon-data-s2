@@ -30,6 +30,7 @@ inline cJointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cJointInfo::MyDTI cJointInfo::DTI("cJointInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cJointInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cJointInfo;
 }
 
@@ -66,11 +67,13 @@ template cJointInfo* rTbl2<cJointInfo>::getData(unsigned int);
 
 template bool rTbl2<cJointInfo>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cJointInfo>::loadCore(MtDataReader&);
 
 template const cJointInfo* rTbl2<cJointInfo>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cJointInfo>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cJointInfo>::~rTbl2();
 

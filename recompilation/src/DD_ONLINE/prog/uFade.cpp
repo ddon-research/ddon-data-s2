@@ -56,6 +56,7 @@ __attribute__((weak)) void uFade::move() {
 }
 
 void uFade::kill() {
+    // Approximate from the ELF
     if (mpScheduler != nullptr) {
         if (mpScheduler->isEnable()) {
             mpScheduler->kill();
@@ -72,8 +73,27 @@ void uFade::kill() {
 }
 
 __attribute__((weak)) bool uFade::createScheduler(s32 type) {
-    DDON_STUB("uFade::createScheduler")
-    return {};
+    if (type >= TYPE_NUM) {
+        return false;
+    }
+    
+    mFadeType = type;
+    bool ret = false;
+    rScheduler* rsrc = static_cast<rScheduler*>(
+        sArchiveManager::getInstance()->createRes(rScheduler::DTI, mFadeSchedulerTbl[type], 1u, false));
+    if (rsrc != nullptr) {
+        mpScheduler = new (16u) uScheduler();
+        if (mpScheduler != nullptr) {
+            mpScheduler->setData(rsrc);
+            mpScheduler->setFrame(0u);
+            mpScheduler->setPause(false);
+            mpScheduler->mLoop = false;
+            sUnit::getInstance()->addBottom(LINE_25, mpScheduler, u64{0});
+            ret = true;
+        }
+        rsrc->release();
+    }
+    return ret;
 }
 
 inline uFade::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

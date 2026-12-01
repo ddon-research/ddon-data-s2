@@ -4,8 +4,11 @@
 # headers only); src/ holds its implementation, the engine services the
 # loads need (src/engine.cpp, src/host.cpp; src/isolate_posix.cpp forks an
 # inner load, src/isolate_other.cpp is Windows', where it cannot) and the SDK stand-ins
-# (src/sdk.cpp); roots/ holds the roots it offers, generated from the load
-# report the export was made from. Built on the Linux and Windows hosts.
+# (src/sdk.cpp); roots/ holds the roots it offers: roots.cpp expands
+# roots.inc's one line per root through src/root.h's hooks, and roots.h
+# includes the roots' headers and their records' field lists, both generated
+# from the load report the export was made from. Built on the Linux and
+# Windows hosts.
 #
 # A program links it with ddon_add_trap_linked_executable(<name> OBJECTS
 # <its objects> ddon_resource WHOLE_ARCHIVE LIBRARIES ${DDON_RESOURCE_LIBRARIES}
@@ -31,10 +34,9 @@ if(DDON_PLATFORM STREQUAL "windows")
 endif()
 set(DDON_RESOURCE_LINK_OPTIONS ${ddon_link_options} PARENT_SCOPE)
 
-file(GLOB ddon_library_roots CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/roots/*.cpp)
 add_library(ddon_resource OBJECT
   src/resource.cpp src/host.cpp src/isolate_posix.cpp src/isolate_other.cpp src/engine.cpp src/sdk.cpp
-  ${ddon_zlib_adapter} ${ddon_library_roots})
+  ${ddon_zlib_adapter} roots/roots.cpp)
 target_include_directories(ddon_resource
   PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
   PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/include/ddon
@@ -42,4 +44,4 @@ target_include_directories(ddon_resource
 target_link_libraries(ddon_resource PUBLIC ddon_reconstruction ZLIB::ZLIB)
 # A root's field dump reads its records' private members, as a debugger
 # would.
-set_source_files_properties(${ddon_library_roots} PROPERTIES COMPILE_OPTIONS -fno-access-control)
+set_source_files_properties(roots/roots.cpp PROPERTIES COMPILE_OPTIONS -fno-access-control)

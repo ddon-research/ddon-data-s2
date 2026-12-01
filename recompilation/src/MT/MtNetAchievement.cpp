@@ -30,6 +30,7 @@ void MtNetAchievement::createProperty(MtPropertyList& s) {
 }
 
 void MtNetAchievement::addListener(MtNetAchievement::Listener* listener) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -49,6 +50,7 @@ void MtNetAchievement::addListener(MtNetAchievement::Listener* listener) {
 }
 
 void MtNetAchievement::removeListener(MtNetAchievement::Listener* listener) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -86,6 +88,7 @@ __attribute__((weak)) void MtNetAchievement::reqAward(u32* req_seq, s32 user_ind
 }
 
 bool MtNetAchievement::canMoveRequest(MtNetRequest* req) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(req->getId() - 1025)) {
         case 0:
         {
@@ -218,6 +221,7 @@ __attribute__((weak)) s32 MtNetAchievement::startRequest(MtNetRequest* req) {
 }
 
 s32 MtNetAchievement::moveRequest(MtNetRequest* req) {
+    // Approximate from the ELF
     if (req != nullptr) {
         switch (static_cast<unsigned int>(req->getId() - 1025)) {
             case 0:
@@ -269,6 +273,7 @@ __attribute__((weak)) void MtNetAchievement::startFailRequest(MtNetRequest* req)
 }
 
 __attribute__((weak)) s32 MtNetAchievement::moveInit(MtNetRequest* req) {
+    // Approximate from the ELF
     mUserInfoTbl[0].isValid = false;
     mUserInfoTbl[0].isRemove = false;
     mUserInfoTbl[0].isRequest = false;

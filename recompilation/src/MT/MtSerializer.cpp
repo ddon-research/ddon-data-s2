@@ -37,6 +37,7 @@ __attribute__((weak)) MtObject* MtSerializer::deserializeXML(MtStream& in, MT_CT
 }
 
 bool MtSerializer::serializeBinary(MtStream& out, u16 version, MtObject* proot, MtSerializer::MODE mode, const MtDTI* prootdti) {
+    // Approximate from the ELF
     if (out.isWritable()) {
         MtDataWriter w(out, 4096u, 4096u);
         return serializeBinary(w, version, proot, mode, prootdti);

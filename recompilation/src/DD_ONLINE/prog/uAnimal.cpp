@@ -117,6 +117,7 @@ inline uAnimal::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 uAnimal::MyDTI uAnimal::DTI("uAnimal", &::uDDOModel::DTI, 9376ul, 0u, 0u);
 
 MtObject* uAnimal::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uAnimal;
 }
 
@@ -176,6 +177,7 @@ __attribute__((weak)) void uAnimal::ActWalk::move() {
 }
 
 MtObject* uAnimal::ActWalk::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uAnimal::ActWalk;
 }
 
@@ -194,6 +196,7 @@ __attribute__((weak)) void uAnimal::ActRun::move() {
 }
 
 MtObject* uAnimal::ActRun::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uAnimal::ActRun;
 }
 
@@ -202,6 +205,7 @@ const MtDTI& uAnimal::ActTurn::getDTI() const {
 }
 
 void uAnimal::ActTurn::init() {
+    // Approximate from the ELF
     this->cAction::init();
     mpAnimal = static_cast<uAnimal*>(mpModel);
     u32 t0 = MtRandom::instance.nrand();
@@ -248,6 +252,7 @@ void uAnimal::ActTurn::init() {
 }
 
 void uAnimal::ActTurn::move() {
+    // Approximate from the ELF
     if (mpAnimal->mModelType == 9) {
         MtVector3 frame56(mpAnimal->getAngle());
         mpAnimal->setAngle(frame56.y + (mTurnAngleY * sMain::getInstance()->mDeltaTime));
@@ -314,6 +319,7 @@ __attribute__((weak)) void uAnimal::ActEscape::move() {
 }
 
 MtObject* uAnimal::ActEscape::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uAnimal::ActEscape;
 }
 

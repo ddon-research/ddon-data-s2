@@ -86,6 +86,7 @@ __attribute__((weak)) void cpInvincibleCtrl::removeInvType(nObjCollision::UNIT_I
 }
 
 bool cpInvincibleCtrl::isInvTypeActive(nObjCollision::UNIT_INV_TYPE type) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(getInvTypeFlagPrivate()) >> (static_cast<unsigned long>(type) & 31)) & 1ul) != 0;
 }
 

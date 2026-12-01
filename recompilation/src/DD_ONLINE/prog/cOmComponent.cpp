@@ -59,6 +59,7 @@
 #endif
 
 cOmComponent::cOmComponent() {
+    // Approximate from the ELF
     mIsCallSe = false;
     mpSoundRequest = nullptr;
     mpuCatchOld = nullptr;
@@ -74,6 +75,7 @@ cOmComponent::cOmComponent() {
 }
 
 cOmComponent::~cOmComponent() {
+    // Approximate from the ELF
     for (u32 fcnt = 0; fcnt != 16; fcnt = fcnt + 1u) {
         if (mphEfc[fcnt] != nullptr) {
             static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mphEfc[fcnt], 4u);
@@ -106,8 +108,33 @@ void cOmComponent::move(uBaseModel* pum) {
 }
 
 __attribute__((weak)) void cOmComponent::kill(uBaseModel* pum) {
-    DDON_STUB("cOmComponent::kill")
-    /* stub */
+    if (mpOmModel != nullptr) {
+        static_cast<sSoundExt*>(sSound::getInstance())->keyOffSe(
+            mpSoundRequest, 1u, reinterpret_cast<const uintptr>(mpOmModel), sSoundExt::SE_SEARCH_KEY_ALL);
+    }
+    if (mpSoundRequest != nullptr) {
+        mpSoundRequest->release();
+        mpSoundRequest = nullptr;
+    }
+    
+    if (mOmType != 1u) {
+        return;
+    }
+    uOmModel* puom = static_cast<uOmModel*>(pum);
+    if (puom == nullptr) {
+        return;
+    }
+    puom->setMotionList(nullptr, 0u);
+    cpObjCollisionBase* t1 = static_cast<cpObjCollisionBase*>(
+        puom->mComponentMgr.getRootComponent()->find(cpObjCollisionBase::DTI, true, true));
+    if (t1 != nullptr) {
+        t1->setResource(static_cast<rObjCollision*>(nullptr), 0u);
+        t1->killNodeAll();
+    }
+    if (puom->mOmComp.mphEfc[1] != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(puom->mOmComp.mphEfc[1], 1u);
+        puom->mOmComp.mphEfc[1] = nullptr;
+    }
 }
 
 void cOmComponent::reqKill() {
@@ -197,6 +224,7 @@ void cOmComponent::killNodeAll(uOmModel* puom) {
 }
 
 void cOmComponent::keyOffSe() {
+    // Approximate from the ELF
     if (mpOmModel == nullptr) {
         return;
     }
@@ -204,6 +232,7 @@ void cOmComponent::keyOffSe() {
 }
 
 void cOmComponent::initMotionSe(uOmModel* puom, const cOmParam* pParam) {
+    // Approximate from the ELF
     if (puom == nullptr) {
         return;
     }
@@ -240,6 +269,7 @@ __attribute__((weak)) void cOmComponent::initEffectProvider(uOmModel* puom, rEff
 }
 
 void cOmComponent::updateEfcHandle() {
+    // Approximate from the ELF
     for (u32 fcnt = 0; fcnt != 16; fcnt = fcnt + 1u) {
         if (mphEfc[fcnt] != nullptr) {
             if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mphEfc[fcnt])) {
@@ -256,6 +286,7 @@ __attribute__((weak)) void cOmComponent::setEffect(s32 index, uOmModel* puom) {
 }
 
 void cOmComponent::finishFx(s32 index, uOmModel* puom) {
+    // Approximate from the ELF
     if (puom == nullptr) {
         return;
     }

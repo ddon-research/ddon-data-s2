@@ -47,6 +47,7 @@ __attribute__((weak)) void uFog::moveAfter() {
 }
 
 void uFog::sync() {
+    // Approximate from the ELF
     if (mpModel == nullptr) {
         if (mpImplicitSurface != nullptr) {
             if (mpFogFrontDepth == nullptr) {

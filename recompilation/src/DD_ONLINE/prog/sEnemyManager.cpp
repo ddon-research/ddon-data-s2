@@ -113,6 +113,7 @@ u32 sEnemyManager::getLodDistDataKindNum() {
 }
 
 u32 sEnemyManager::getLodDistDataKind(uBaseModel* bm) {
+    // Approximate from the ELF
     if (bm != nullptr) {
         const MtDTI& t0 = bm->getDTI();
         MT_CTSTR v0_1 = uEnemy::DTI.mName;
@@ -156,6 +157,7 @@ f32 sEnemyManager::getShakeChanceAdjust(u32 index) const {
 }
 
 const cHumanEnemyEquip* sEnemyManager::getHumanEnemyEquipData(u32 presetId) const {
+    // Approximate from the ELF
     if (mprHumanEmPriset != nullptr) {
         if (mprHumanEmPriset->getDataNum() != 0) {
             unsigned int i0_3 = 0;
@@ -196,6 +198,7 @@ const cHumanEnemyEquip* sEnemyManager::getHumanEnemyEquipData(u32 presetId) cons
 }
 
 const cHumanEnemyCustomSkill* sEnemyManager::getHumanEnemyCustomSkill(u32 presetId) const {
+    // Approximate from the ELF
     if (mprHumanEmPriset != nullptr) {
         if (mprHumanEmPriset->getDataNum() != 0) {
             unsigned int i0_3 = 0;
@@ -260,6 +263,7 @@ __attribute__((weak)) bool sEnemyManager::isRageEnemy() {
 }
 
 f32 sEnemyManager::getEmAdjustParam(nEnemy::EM_ADJUST_PARAM param) const {
+    // Approximate from the ELF
     if (mpEnemyAdjustParam != nullptr) {
         if (static_cast<unsigned int>(param) < mpEnemyAdjustParam->getDataNum()) {
             cAdjustParam* pParam = mpEnemyAdjustParam->getData(static_cast<u32>(param));
@@ -277,6 +281,7 @@ f32 sEnemyManager::getEmAdjustParam(nEnemy::EM_ADJUST_PARAM param) const {
 }
 
 u32 sEnemyManager::getEnemyGroupId(u32 em_id) {
+    // Approximate from the ELF
     u32 v6_1;
     if (mpEnemyGroup == nullptr) {
         v6_1 = 0;
@@ -333,6 +338,7 @@ u32 sEnemyManager::getEnemyGroupId(u32 em_id) {
 }
 
 s32 sEnemyManager::getMsgIndexFromEnemyId(u32 em_id) {
+    // Approximate from the ELF
     u32 v6_1;
     if (mpEnemyGroup == nullptr) {
         v6_1 = 0;

@@ -50,6 +50,18 @@ MtObject* CDataCommonU32::MyDTI::newInstance() const {
     return new (16u) CDataCommonU32;
 }
 
+const MtDTI& CDataCommonU64::getDTI() const {
+    return CDataCommonU64::DTI;
+}
+
+inline CDataCommonU64::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataCommonU64::MyDTI CDataCommonU64::DTI("CDataCommonU64", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
+
+MtObject* CDataCommonU64::MyDTI::newInstance() const {
+    return new (16u) CDataCommonU64;
+}
+
 const MtDTI& CDataCommonU8::getDTI() const {
     return CDataCommonU8::DTI;
 }

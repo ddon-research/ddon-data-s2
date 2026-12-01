@@ -23,6 +23,7 @@ const MtDTI& cCraftParam::getDTI() const {
 }
 
 cCraftParam::cCraftParam() {
+    // Approximate from the ELF
     init();
 }
 
@@ -35,6 +36,7 @@ void cCraftParam::createProperty(MtPropertyList& s) {
 }
 
 void cCraftParam::init() {
+    // Approximate from the ELF
     mCraftPlusParam = 0;
     mCraftElementItemNo[2] = 0;
     mCraftElementItemNo[3] = 0;
@@ -47,6 +49,7 @@ void cCraftParam::init() {
 }
 
 void cCraftParam::copyParam(const cCraftParam* pSrc, rItemList::rItemParam* pItemParam) {
+    // Approximate from the ELF
     if (pSrc == nullptr) {
         return;
     }
@@ -105,6 +108,7 @@ void cCraftParam::setPlusParam(u8 plus, rItemList::rItemParam* pItemParam) {
 }
 
 u32 cCraftParam::getElementEquipNum() const {
+    // Approximate from the ELF
     return static_cast<u32>(((((mCraftElementItemNo[0] != 0) - (mCraftElementItemNo[1] <= 0u)) - (mCraftElementItemNo[2] <= 0u)) - (mCraftElementItemNo[3] <= 0u)) + 3);
 }
 
@@ -113,6 +117,7 @@ inline cCraftParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cCraftParam::MyDTI cCraftParam::DTI("cCraftParam", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cCraftParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCraftParam;
 }
 
@@ -175,6 +180,7 @@ u8 cItemParam::getColorSortNo() const {
 }
 
 bool cItemParam::isPlayerEquip() const {
+    // Approximate from the ELF
     if (mEquipCharID != 0) {
         if ((mEquipCharType == 1) && (mEquipCharID == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId)) {
             return true;
@@ -184,6 +190,7 @@ bool cItemParam::isPlayerEquip() const {
 }
 
 bool cItemParam::isPawnEquip() const {
+    // Approximate from the ELF
     if (mEquipCharID != 0) {
         if ((mEquipCharType == 2) && (mEquipCharID != static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId)) {
             return true;

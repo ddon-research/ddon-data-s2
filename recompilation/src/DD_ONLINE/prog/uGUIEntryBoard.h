@@ -227,6 +227,14 @@ inline void* uGUIEntryBoard::cData::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIEntryBoard::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIEntryBoard::DTI);
+}
+
+inline void* uGUIEntryBoard::operator new(size_t sz, u32 align) {
+    return uGUIEntryBoard::getAllocator()->memAlloc(sz, align, uGUIEntryBoard::DTI.getID());
+}
+
 inline void uGUIEntryBoard::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIEntryBoard::DTI)->memFree(p_addr);
 }

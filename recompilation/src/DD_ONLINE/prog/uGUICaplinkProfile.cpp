@@ -127,6 +127,7 @@ void* uGUICaplinkProfile::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUICaplinkProfile::~uGUICaplinkProfile() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -166,6 +167,7 @@ void uGUICaplinkProfile::draw(cDraw* pDraw) {
 }
 
 void uGUICaplinkProfile::setUniqueId(uGUIBase* pParent, MT_CTSTR unique_id) {
+    // Approximate from the ELF
     mpParent = pParent;
     if (unique_id != nullptr) {
         if (unique_id != (&mUniqueId.mStr[0])) {
@@ -214,6 +216,7 @@ __attribute__((weak)) void uGUICaplinkProfile::moveEvent() {
 }
 
 void uGUICaplinkProfile::updateMove() {
+    // Approximate from the ELF
     switch (mFlowId - 1u) {
         case 0:
         {
@@ -291,6 +294,7 @@ __attribute__((weak)) void uGUICaplinkProfile::setupList() {
 }
 
 void uGUICaplinkProfile::setupInfo() {
+    // Approximate from the ELF
     cGUIObjMessage* t0 = mInfo.mpObjMsgTitle;
     setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 56u), 0u, false);
     cGUIObjMessage* t1 = mInfo.mpObjMsgNameTitle;
@@ -322,6 +326,7 @@ void uGUICaplinkProfile::setupInfo() {
 }
 
 void uGUICaplinkProfile::setupGame() {
+    // Approximate from the ELF
     setPlayingFlow(getFlow(20u), false);
     play(0.0f);
     if (mpPageCtrl != nullptr) {

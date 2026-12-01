@@ -112,11 +112,13 @@ template cMagicChantParam* rTbl2<cMagicChantParam>::getData(unsigned int);
 
 template bool rTbl2<cMagicChantParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cMagicChantParam>::loadCore(MtDataReader&);
 
 template const cMagicChantParam* rTbl2<cMagicChantParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cMagicChantParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cMagicChantParam>::~rTbl2();
 

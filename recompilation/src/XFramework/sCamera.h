@@ -260,10 +260,29 @@ inline void* sCamera::Viewport::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sCamera::Viewport::Viewport() {
+    this->mDisplay = 0;
+    this->mVisible = false;
+    this->mNo = 0;
+    this->mPriority = 0;
+    this->mMode = 0;
+    this->mpSceneTexture = nullptr;
+    this->mpTestCamera = nullptr;
+    this->mpCamera = nullptr;
+    this->mRegion.r = 0;
+    this->mRegion.b = 0;
+    this->mRegion.l = 0;
+    this->mRegion.t = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
 inline void sCamera::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCamera::DTI)->memFree(p_addr);
+}
+
+inline void* sCamera::Viewport::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCamera::Viewport::DTI)->memAlloc(sz, align, ::sCamera::Viewport::DTI.::MtDTI::mID);
 }

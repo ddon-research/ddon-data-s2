@@ -22,6 +22,7 @@ const MtDTI& rStageAdjoinList::getDTI() const {
 }
 
 rStageAdjoinList::cAdjoinInfo* rStageAdjoinList::getNextStageAdjoinInfo(s32 destinationStageNo) const {
+    // Approximate from the ELF
     if (mAdjoinInfo.mLength != 0) {
         unsigned int i2 = 0;
         do {
@@ -49,6 +50,7 @@ MT_CTSTR rStageAdjoinList::getExt() const {
 }
 
 __attribute__((noinline)) rStageAdjoinList::~rStageAdjoinList() {
+    // Approximate from the ELF
     if (mAdjoinInfo.mLength != 0) {
         u32 v0_0 = mAdjoinInfo.mLength;
         unsigned int i0_3 = 0;
@@ -153,6 +155,7 @@ const MtDTI& rStageAdjoinList::cAdjoinInfo::getDTI() const {
 }
 
 rStageAdjoinList::cAdjoinInfo::~cAdjoinInfo() {
+    // Approximate from the ELF
     if (mIndex.mLength != 0) {
         u32 v0_0 = mIndex.mLength;
         unsigned int i0_3 = 0;

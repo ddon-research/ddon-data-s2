@@ -42,6 +42,7 @@ void* uGUIBazaarDealSheet::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIBazaarDealSheet::~uGUIBazaarDealSheet() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -127,6 +128,7 @@ void uGUIBazaarDealSheet::stay() {
 }
 
 u32 uGUIBazaarDealSheet::getSelectNo() {
+    // Approximate from the ELF
     u32 v0_1 = mCurrentOld;
     unsigned int i0_2 = 0;
     for (u32* v0_3 = &mDealData[0].mTag; i0_2 <= 4u; i0_2 += 1u, v0_3 += 140) {
@@ -151,6 +153,7 @@ __attribute__((weak)) void uGUIBazaarDealSheet::createMenuTag() {
 }
 
 bool uGUIBazaarDealSheet::sortByCustomSort(const uGUIBazaarDealSheet::cListData* src, const uGUIBazaarDealSheet::cListData* dst, u32 param) {
+    // Approximate from the ELF
     if (param != 0) {
         if (dst->mSortState < src->mSortState) {
             return false;
@@ -182,6 +185,7 @@ void uGUIBazaarDealSheet::moveInput() {
 }
 
 void uGUIBazaarDealSheet::moveEvent() {
+    // Approximate from the ELF
     u32 t0 = getInputEvent();
     if (static_cast<int>(t0) <= 65) {
         if ((t0 - 52u) > 1u) {
@@ -539,8 +543,7 @@ inline uGUIBazaarDealSheet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 uGUIBazaarDealSheet::MyDTI uGUIBazaarDealSheet::DTI("uGUIBazaarDealSheet", &::uGUIBase::DTI, 6032ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIBazaarDealSheet::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBazaarDealSheet::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIBazaarDealSheet;
 }
 
 const MtDTI& uGUIBazaarDealSheet::cDealData::getDTI() const {

@@ -52,6 +52,7 @@ void cpActionManager::setID(s32 id) {
 }
 
 cpActionManager* cpActionManager::getActionManager(u32 id) {
+    // Approximate from the ELF
     if (mpTop != nullptr) {
         for (cpActionManager* v0_0 = mpTop;;) {
             if (v0_0->mID == id) {
@@ -156,8 +157,24 @@ __attribute__((weak)) const cActParam* cpActionManager::getActParam() {
 }
 
 __attribute__((weak)) const cActParam* cpActionManager::getActParam(u32 ActNo) {
-    DDON_STUB("cpActionManager::getActParam")
-    return nullptr;
+    if (ActNo == 0xFFFFFFFFu) {
+        return nullptr;
+    }
+    if (mActExParam.mReplaceActParam) {
+        // workaround
+        reinterpret_cast<u32*>(&mActExParamActList)[0] = mActExParam.mUParam[0];
+        reinterpret_cast<u32*>(&mActExParamActList)[1] = mActExParam.mUParam[1];
+        reinterpret_cast<u32*>(&mActExParamActList)[2] = mActExParam.mUParam[2];
+        reinterpret_cast<u32*>(&mActExParamActList)[3] = mActExParam.mUParam[3];
+        reinterpret_cast<f32*>(&mActExParamActList)[4] = mActExParam.mFParam[0];
+        reinterpret_cast<f32*>(&mActExParamActList)[5] = mActExParam.mFParam[1];
+        reinterpret_cast<f32*>(&mActExParamActList)[6] = mActExParam.mFParam[2];
+        reinterpret_cast<f32*>(&mActExParamActList)[7] = mActExParam.mFParam[3];
+        return &mActExParamActList;
+    }
+    u32 bank = (ActNo >> 12) & 15u;
+    u32 index = ActNo & 0xFFFF0FFFu;
+    return &mpActList[bank][index].mParam;
 }
 
 const cActNetParam* cpActionManager::getActNetParam() {

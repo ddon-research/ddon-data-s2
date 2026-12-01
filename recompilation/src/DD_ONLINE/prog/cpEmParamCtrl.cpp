@@ -49,6 +49,7 @@ __attribute__((weak)) void cpEmParamCtrl::setup() {
 }
 
 void cpEmParamCtrl::update() {
+    // Approximate from the ELF
     if (mpEnemy == nullptr) {
         return;
     }

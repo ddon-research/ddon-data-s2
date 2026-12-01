@@ -75,6 +75,7 @@ u32 cPawnAIAction::getPawnAIActInterNum() const {
 }
 
 cPawnAIActInter* cPawnAIAction::getPawnAIActInter(u32 idx) {
+    // Approximate from the ELF
     if (idx < mpActInters.mLength) {
         return static_cast<cPawnAIActInter*>(mpActInters.getBuffer()[static_cast<int>(idx)]);
     } else {
@@ -121,6 +122,7 @@ __attribute__((weak)) void cPawnAIAction::findActInterfaceFromGroup(MtTypedArray
 }
 
 void cPawnAIAction::findActInterfaceFromGroup(MtTypedArray<cPawnAIAction>* pDst, uCharacter* pOwner, MtTypedArray<cPawnAIAction>& src, const cAIPawnActionGroupFlag& group) {
+    // Approximate from the ELF
     u32 num = src.mLength;
     MtRandom::instance.nrand();
     if (num != 0) {
@@ -161,6 +163,7 @@ __attribute__((weak)) cPawnAIAction* cPawnAIAction::findActInterfaceFromID(MtTyp
 }
 
 cPawnAIAction* cPawnAIAction::findActInterfaceFromID(MtTypedArray<cPawnAIAction>& src, u32 id) {
+    // Approximate from the ELF
     if (src.mLength != 0) {
         u32 i = 0;
         do {
@@ -234,6 +237,7 @@ const MtDTI& rPawnAIAction::getDTI() const {
 }
 
 rPawnAIAction::~rPawnAIAction() {
+    // Approximate from the ELF
 }
 
 bool rPawnAIAction::loadData(MtDataReader& r, cPawnAIAction* pData) {
@@ -286,5 +290,6 @@ template const cPawnAIAction* rTbl2<cPawnAIAction>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cPawnAIAction>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cPawnAIAction>::~rTbl2();
 

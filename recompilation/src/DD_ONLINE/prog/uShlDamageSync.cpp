@@ -37,6 +37,7 @@ MtDTI& cShlParamDamageSync::getShlDTI() const {
 }
 
 cShlParamDamageSync::~cShlParamDamageSync() {
+    // Approximate from the ELF
 }
 
 void cShlParamDamageSync::createProperty(MtPropertyList& s) {
@@ -68,6 +69,7 @@ MtDTI& cShlParamDamageSyncBreak::getShlDTI() const {
 }
 
 cShlParamDamageSyncBreak::~cShlParamDamageSyncBreak() {
+    // Approximate from the ELF
 }
 
 void cShlParamDamageSyncBreak::createProperty(MtPropertyList& s) {
@@ -99,6 +101,7 @@ MtDTI& cShlParamDamageSyncCtrl::getShlDTI() const {
 }
 
 cShlParamDamageSyncCtrl::~cShlParamDamageSyncCtrl() {
+    // Approximate from the ELF
 }
 
 void cShlParamDamageSyncCtrl::createProperty(MtPropertyList& s) {

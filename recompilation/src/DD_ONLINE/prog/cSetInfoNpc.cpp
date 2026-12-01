@@ -52,6 +52,7 @@ __attribute__((noinline)) cSetInfoNpc::cSetInfoNpc() {
 }
 
 cSetInfoNpc::~cSetInfoNpc() {
+    // Approximate from the ELF
 }
 
 void cSetInfoNpc::createProperty(MtPropertyList& s) {

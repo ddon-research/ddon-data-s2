@@ -79,6 +79,7 @@ const MtDTI& cZCEFLControl::getDTI() const {
 }
 
 cZCEFLControl::~cZCEFLControl() {
+    // Approximate from the ELF
     if (mSetList.mLength != 0) {
         u32 v0_0 = mSetList.mLength;
         unsigned int i0_3 = 0;
@@ -116,6 +117,7 @@ MtUI* cZCEFLControl::createUI(MtProperty& prop) {
 }
 
 cZCEFLControl::cResourceSet* cZCEFLControl::getResourceSet(u32 Index) {
+    // Approximate from the ELF
     if (Index < mSetList.mLength) {
         return static_cast<cResourceSet*>(mSetList.getBuffer()[static_cast<int>(Index)]);
     } else {
@@ -124,6 +126,7 @@ cZCEFLControl::cResourceSet* cZCEFLControl::getResourceSet(u32 Index) {
 }
 
 void cZCEFLControl::setResourceSet(cZCEFLControl::cResourceSet* pResourceSet, u32 Index) {
+    // Approximate from the ELF
     if (Index < mSetList.mLength) {
         if (pResourceSet != mSetList.getBuffer()[static_cast<int>(Index)]) {
             if (mSetList.getBuffer()[static_cast<int>(Index)] != nullptr) {

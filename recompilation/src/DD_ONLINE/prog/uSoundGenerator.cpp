@@ -121,6 +121,7 @@ inline cSoundGeneratorLayoutInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 cSoundGeneratorLayoutInfo::MyDTI cSoundGeneratorLayoutInfo::DTI("cSoundGeneratorLayoutInfo", &::cSoundLayoutInfo::DTI, 40ul, 0u, 0u);
 
 MtObject* cSoundGeneratorLayoutInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cSoundGeneratorLayoutInfo;
 }
 
@@ -132,6 +133,7 @@ cSoundGeneratorListener::~cSoundGeneratorListener() {
 }
 
 void cSoundGeneratorListener::notified(const nZone::cLayoutElement& e) {
+    // Approximate from the ELF
     MtObject* v0_3 = e.getExtendObj();
     if (v0_3 != nullptr) {
         const MtDTI& t0 = e.mpShapeInfo->getDTI();
@@ -250,6 +252,7 @@ const MtDTI& nSoundGenerator::cSeContents::getDTI() const {
 }
 
 nSoundGenerator::cSeContents::~cSeContents() {
+    // Approximate from the ELF
     if (mpRequest == nullptr) {
         return;
     }
@@ -284,6 +287,7 @@ const MtDTI& nSoundGenerator::cSeqSeContents::getDTI() const {
 }
 
 nSoundGenerator::cSeqSeContents::~cSeqSeContents() {
+    // Approximate from the ELF
     if (mpSequenceSe == nullptr) {
         return;
     }
@@ -317,6 +321,7 @@ const MtDTI& nSoundGenerator::cStreamContents::getDTI() const {
 }
 
 nSoundGenerator::cStreamContents::~cStreamContents() {
+    // Approximate from the ELF
     if (mpStreamRequest == nullptr) {
         return;
     }
@@ -361,6 +366,7 @@ uSoundGenerator::uSoundGenerator() {
 }
 
 uSoundGenerator::~uSoundGenerator() {
+    // Approximate from the ELF
     sZone::getInstance()->removeListener(static_cast<cZoneListener*>(&mZoneListener));
 }
 
@@ -394,10 +400,12 @@ cSoundZoneListener* uSoundGenerator::getZoneListener() {
 }
 
 MtVector3 uSoundGenerator::getZoneListenerPos() {
+    // Approximate from the ELF
     return (&mZoneListener)->myPos();
 }
 
 void uSoundGenerator::setZoneListenerPos(const MtVector3& NewListenerPos) {
+    // Approximate from the ELF
     (&mZoneListener)->setMyPos(NewListenerPos);
 }
 
@@ -534,6 +542,7 @@ __attribute__((weak)) void uSoundGenerator::cGeneratorGroupManager::evRegisterRe
 }
 
 uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation* uSoundGenerator::cGeneratorGroupManager::getPlayInfomation(u32 index) {
+    // Approximate from the ELF
     if (mpPlayInfomation != nullptr) {
         if (mpResourceGroupManager->mGroupID == -1) {
             if (index < mpResourceGroupManager->getGroupLayoutIndexNum()) {
@@ -592,6 +601,7 @@ inline uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::MyDTI::MyD
 uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::MyDTI uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::DTI("uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uSoundGenerator::cGeneratorGroupManager::cSoundPlayInfomation;
 }
 

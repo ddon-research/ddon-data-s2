@@ -225,6 +225,7 @@ void cAIUserProcessContainer::addProcess(cAIUserProcess* pProc) {
 }
 
 void cAIUserProcessContainer::eraseProcessAll() {
+    // Approximate from the ELF
     if (mpProcessListTop != nullptr) {
         for (cAIUserProcess* pdel = mpProcessListTop;;) {
             cAIUserProcess* t0 = pdel->mpNext;
@@ -239,6 +240,7 @@ void cAIUserProcessContainer::eraseProcessAll() {
 }
 
 u32 cAIUserProcessContainer::getProcessNum() {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (cAIUserProcess* pc = mpProcessListTop;;) {
         if (pc == nullptr) {
@@ -255,6 +257,7 @@ __attribute__((weak)) void cAIUserProcessContainer::setProcessNum(u32 num) {
 }
 
 cAIUserProcess* cAIUserProcessContainer::getProcess(u32 index) {
+    // Approximate from the ELF
     cAIUserProcess* v1_0;
     if (index == 0) {
         v1_0 = mpProcessListTop;
@@ -283,6 +286,7 @@ cAIUserProcess* cAIUserProcessContainer::getProcess(u32 index) {
 }
 
 cAIUserProcess* cAIUserProcessContainer::searchProcess(MT_CTSTR n) {
+    // Approximate from the ELF
     cAIUserProcess* v2_8;
     if (mpProcessListTop == nullptr) {
         v2_8 = nullptr;
@@ -357,6 +361,7 @@ inline cAIUserProcessReference::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cAIUserProcessReference::MyDTI cAIUserProcessReference::DTI("cAIUserProcessReference", &::cAIResource::DTI, 24ul, 0u, 0u);
 
 MtObject* cAIUserProcessReference::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAIUserProcessReference;
 }
 

@@ -164,6 +164,7 @@ __attribute__((weak)) bool cPawnActInterActBindAnchor::isEnableActInterPre(uChar
 }
 
 bool cPawnActInterActBindAnchor::isEnableActInterTarget(uCharacter& owner, cGeneralPoint* pTarget, u32 baseActNo, const cPawnEnableArea* pEnableArea, const MtVector3* pEnableAreaPos) const {
+    // Approximate from the ELF
     if (mType == 0) {
         if (pTarget != nullptr) {
             uDDOModel* t0 = pTarget->getDDOModelOwner();
@@ -452,6 +453,7 @@ __attribute__((weak)) bool cPawnActInterActEnchant::isEnableActInterPre(uCharact
 }
 
 bool cPawnActInterActEnchant::isEnableActInterTarget(uCharacter& owner, cGeneralPoint* pTarget, u32 baseActNo, const cPawnEnableArea* pEnableArea, const MtVector3* pEnableAreaPos) const {
+    // Approximate from the ELF
     if ((owner.getPawnThinkPtr() != nullptr) && (owner.getPawnThinkPtr()->mEnemyList.mLength == 0)) {
         return false;
     }
@@ -699,9 +701,9 @@ inline cPawnActInterActNo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cPawnActInterActNo::MyDTI cPawnActInterActNo::DTI("cPawnActInterActNo", &::cPawnActInterBase::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPawnActInterActNo::MyDTI::newInstance() const {
-    DDON_STUB("cPawnActInterActNo::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPawnActInterActNo::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cPawnActInterActNo;
 }
 
 const MtDTI& cPawnActInterActProvoke::getDTI() const {
@@ -1122,6 +1124,7 @@ __attribute__((weak)) bool cPawnActInterDamage::isUseKamae(cPawnActInterIO& para
 }
 
 bool cPawnActInterDamage::isUseUkemi(cPawnActInterIO& param, uCharacter& owner) {
+    // Approximate from the ELF
     if ((owner.mObjStatus & 8ul) != 0) {
         if ((owner.uDDOModel::mUnitId & 16u) != 0) {
             u8 t0 = cContextInterface::getJob(owner.mContextInterface.mpContextInstance);
@@ -1217,6 +1220,7 @@ __attribute__((weak)) void cPawnActInterDisableMgr::updatePawnActInterDisableMgr
 }
 
 void cPawnActInterDisableMgr::updatePtr() {
+    // Approximate from the ELF
     for (u32 i = 0; i != 512; i = i + 32u) {
         if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i) + 24)) != 0) {
             if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i) + 24)) + 16)) & 7u) - 1u) > 1u) {
@@ -1407,6 +1411,7 @@ cPawnActInterEscapeNotice::~cPawnActInterEscapeNotice() {
 }
 
 ACTINTER_CODERET cPawnActInterEscapeNotice::initInter(cPawnActInterIO& param, uCharacter& owner) {
+    // Approximate from the ELF
     param.mFreeF32.elems[0] = 0.0f;
     param.mFreeF32.elems[1] = 0.0f;
     param.mFreeU32.elems[2] = 0;
@@ -1858,9 +1863,9 @@ inline cPawnActInterMove::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 cPawnActInterMove::MyDTI cPawnActInterMove::DTI("cPawnActInterMove", &::cPawnActInterBase::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPawnActInterMove::MyDTI::newInstance() const {
-    DDON_STUB("cPawnActInterMove::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPawnActInterMove::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cPawnActInterMove;
 }
 
 const MtDTI& cPawnActInterMoveAlchemyTrap::getDTI() const {
@@ -1920,6 +1925,7 @@ const MtDTI& cPawnActInterMoveJump::getDTI() const {
 }
 
 ACTINTER_CODERET cPawnActInterMoveJump::initInter(cPawnActInterIO& param, uCharacter& owner) {
+    // Approximate from the ELF
     param.mFreeU32.elems[0] = 0;
     param.mFreeF32.elems[0] = 0.0f;
     param.mFreeU32.elems[1] = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&owner) + 8944)) >> 1) & 1u;
@@ -2051,6 +2057,7 @@ cPawnActInterReload::~cPawnActInterReload() {
 }
 
 bool cPawnActInterReload::isEnableActInterTarget(uCharacter& owner, cGeneralPoint* pTarget, u32 baseActNo, const cPawnEnableArea* pEnableArea, const MtVector3* pEnableAreaPos) const {
+    // Approximate from the ELF
     cpComponent* t0 = owner.mComponentMgr.getRootComponent()->find(cpJob03::DTI, true, true);
     if (t0 != nullptr) {
         if ((owner.uDDOModel::mUnitId & 1152u) != 0) {
@@ -2069,6 +2076,7 @@ bool cPawnActInterReload::isEnableActInterTarget(uCharacter& owner, cGeneralPoin
 }
 
 ACTINTER_CODERET cPawnActInterReload::initInter(cPawnActInterIO& param, uCharacter& owner) {
+    // Approximate from the ELF
     param.mFreeU32.elems[0] = 0;
     param.mFreeF32.elems[0] = 0.0f;
     u32 t0 = mReloadType;
@@ -2265,9 +2273,9 @@ inline cPawnActInterSearchCorePoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 
 cPawnActInterSearchCorePoint::MyDTI cPawnActInterSearchCorePoint::DTI("cPawnActInterSearchCorePoint", &::cPawnActInterBase::DTI, 24ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPawnActInterSearchCorePoint::MyDTI::newInstance() const {
-    DDON_STUB("cPawnActInterSearchCorePoint::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPawnActInterSearchCorePoint::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cPawnActInterSearchCorePoint;
 }
 
 const MtDTI& cPawnActInterSearchMaskPoint::getDTI() const {
@@ -2516,6 +2524,7 @@ ACTINTER_CODERET cPawnActInterWarp::initInter(cPawnActInterIO& param, uCharacter
 }
 
 ACTINTER_CODERET cPawnActInterWarp::updateInter(cPawnActInterIO& param, uCharacter& owner) {
+    // Approximate from the ELF
     if (param.mFreeU32.elems[0] == 1) {
         MtVector3 target_pos;
         if (param.calcTargetOfsPos(&target_pos, 0u)) {
@@ -2578,6 +2587,7 @@ __attribute__((weak)) void cPawnActInterface::resetActInter() {
 }
 
 void cPawnActInterface::addPawnActInterPre(cPawnActInterBase* pCode) {
+    // Approximate from the ELF
     if (pCode == nullptr) {
         return;
     }
@@ -2600,6 +2610,7 @@ void cPawnActInterface::addPawnActInterPre(cPawnActInterBase* pCode) {
 }
 
 void cPawnActInterface::addPawnActInter(cPawnActInterBase* pCode) {
+    // Approximate from the ELF
     if (pCode == nullptr) {
         return;
     }

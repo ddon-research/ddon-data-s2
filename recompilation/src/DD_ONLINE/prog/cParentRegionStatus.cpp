@@ -125,6 +125,7 @@ bool cParentRegionStatus::isMainRegion() const {
 }
 
 bool cParentRegionStatus::healHp(HP_DATATYPE addHp, bool isForce) {
+    // Approximate from the ELF
     if (!isForce) {
         if (mpOwnerHpDmageCtrl != nullptr) {
             if (mpOwnerHpDmageCtrl->isDeadDying()) {
@@ -234,6 +235,7 @@ void cParentRegionStatus::regenerateMasterSlave() {
 }
 
 bool cParentRegionStatus::isEnableRegenerate(bool isMaster) const {
+    // Approximate from the ELF
     if (mNo != 0) {
         if (isMaster) {
             if (mpOwnerHpDmageCtrl != nullptr) {
@@ -269,6 +271,7 @@ void cParentRegionStatus::updatePtr() {
 }
 
 void cParentRegionStatus::applyRegionBreakInfo() {
+    // Approximate from the ELF
     if (mpRegionBreakInfo != nullptr) {
         cpLockOn* pOcLockOn = mpOwnerModel->getLockOnPtr();
         u32 dataNum = mpRegionBreakInfo->getDataNum();

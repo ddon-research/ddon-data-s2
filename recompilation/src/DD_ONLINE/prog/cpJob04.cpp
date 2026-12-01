@@ -190,6 +190,7 @@ cpJob04::cpJob04() {
 }
 
 cpJob04::~cpJob04() {
+    // Approximate from the ELF
 }
 
 void cpJob04::setup() {
@@ -226,6 +227,7 @@ void cpJob04::after() {
 }
 
 void cpJob04::notifyDeleteShell(s32 work) {
+    // Approximate from the ELF
     if (work <= 8199) {
         if (work <= 4102) {
             if (work == 4098) {
@@ -535,6 +537,7 @@ void cpJob04::unLimitCircleAllActAir() {
 }
 
 void cpJob04::setHealSpotTimer(u32 skillLev) {
+    // Approximate from the ELF
     switch (skillLev - 1u) {
         case 0:
         {
@@ -630,6 +633,7 @@ void cpJob04::killHealSpot() {
 }
 
 void cpJob04::setCureSpotTimer(u32 skillLev) {
+    // Approximate from the ELF
     switch (skillLev - 1u) {
         case 0:
         {
@@ -725,6 +729,7 @@ void cpJob04::killCureSpot() {
 }
 
 void cpJob04::setEnergySpotTimer(u32 skillLev) {
+    // Approximate from the ELF
     switch (skillLev - 1u) {
         case 0:
         {
@@ -830,6 +835,7 @@ __attribute__((weak)) void cpJob04::createCustomCircle(const cpJob04::CIRCLE_PAR
 }
 
 void cpJob04::deleteAtherNormalCircle(const cpJob04::CIRCLE_PARAM& data) {
+    // Approximate from the ELF
     if (data.SkillID != 1) {
         mpHuman->mLimitActCtrl.setLimitedActInfo(8198, false);
         mpHuman->mLimitActCtrl.setLimitedActInfo(8203, false);
@@ -850,6 +856,7 @@ void cpJob04::deleteAtherNormalCircle(const cpJob04::CIRCLE_PARAM& data) {
 }
 
 void cpJob04::deleteAtherCustomCircle(const cpJob04::CIRCLE_PARAM& data) {
+    // Approximate from the ELF
     if (data.SkillID != 1) {
         mpHuman->mLimitActCtrl.setLimitedActInfo(4096, false);
         mCircleFlgs = mCircleFlgs & 0xFFFFFFFEu;
@@ -904,6 +911,7 @@ void cpJob04::deleteAtherCustomCircle(const cpJob04::CIRCLE_PARAM& data) {
 }
 
 void cpJob04::circleEnd(u32 act) {
+    // Approximate from the ELF
     if (static_cast<int>(act) <= 8210) {
         if (static_cast<int>(act) <= 8200) {
             if (static_cast<int>(act) <= 4145) {
@@ -942,6 +950,7 @@ void cpJob04::circleEnd(u32 act) {
 }
 
 void cpJob04::circleEndAir(u32 act) {
+    // Approximate from the ELF
     if (static_cast<int>(act) <= 8211) {
         if (static_cast<int>(act) <= 8201) {
             if (static_cast<int>(act) <= 4146) {
@@ -980,6 +989,7 @@ void cpJob04::circleEndAir(u32 act) {
 }
 
 void cpJob04::normalCircleActionProc(u32 act) {
+    // Approximate from the ELF
     if (act == 8200) {
         mpHuman->mLimitActCtrl.setLimitedActInfo(8198, true);
         mpHuman->mLimitActCtrl.setLimitedActInfo(8203, true);
@@ -1007,6 +1017,7 @@ void cpJob04::normalCircleActionProc(u32 act) {
 }
 
 void cpJob04::customCircleActionProc(u32 act) {
+    // Approximate from the ELF
     if (act == 4098) {
         mpHuman->mLimitActCtrl.setLimitedActInfo(4096, true);
         mCircleFlgs = mCircleFlgs | 1u;
@@ -1208,6 +1219,7 @@ __attribute__((weak)) const uDDOModel* cpJob04::getOptionBigShlSecond() {
 }
 
 bool cpJob04::isCanFloating() {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) != 0) {
         nHuman::GROW_NORMAL_SKILL_ENUM t1 = cHumanActId::getNormalSkillId(8205u, static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) + 40)));
@@ -1306,6 +1318,7 @@ __attribute__((weak)) void cpJob04::clearCustomCircle() {
 }
 
 void cpJob04::shlHitCountTutorialFlg(s32 id) {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;
@@ -1348,6 +1361,7 @@ __attribute__((weak)) bool cpJob04::isActiveShiftNormalCircle() {
 }
 
 bool cpJob04::isActiveShiftCustomCircle() {
+    // Approximate from the ELF
     u16 work = cContextInterface::getCustomWork(mpHuman->mContextInterface.mpContextInstance, mpHuman->mContextInterface.mpContextCharacter);
     if (((static_cast<unsigned long>(work) >> 8) & 112ul) == 0) {
         return static_cast<bool>(static_cast<unsigned long>(work) >> 15);

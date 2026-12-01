@@ -101,6 +101,7 @@ void uGUISkillLvUp::setLvUpInfo(u32 type, u32 job_id, u32 id, u32 icon_id, u32 l
 }
 
 void uGUISkillLvUp::updateMove() {
+    // Approximate from the ELF
     const nGUI::FLOW* pFlow = getPlayingFlow();
     if (pFlow != nullptr) {
         if (pFlow->id == 2) {

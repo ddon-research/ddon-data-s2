@@ -77,6 +77,7 @@ __attribute__((weak)) void uGUIAnnounce::callbackAnimationEvent(u32 instanceID, 
 }
 
 bool uGUIAnnounce::checkSameMsg(MT_CTSTR pMsg, MT_CTSTR pAnalyze0, MT_CTSTR pAnalyze1, u32 analyzeNum1, u32 analyzeNum2) {
+    // Approximate from the ELF
     if (pMsg != (&mText.mStr[0])) {
         if (pMsg != nullptr) {
             if (strcmp(&mText.mStr[0], pMsg) == 0) {
@@ -290,6 +291,7 @@ void uGUIAnnounce::updateEntryBoardReady() {
 }
 
 void uGUIAnnounce::updateEntryBoardDepart() {
+    // Approximate from the ELF
     u32 t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->mMyBoardInfo.memberNumMin;
     s32 t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionMemberNum(true);
     nQuest::SCHEDULE_ID scid(sQuestManagerExt::getInstance()->getNowCallEntryBoardScheduleID());

@@ -104,6 +104,7 @@ uGUITutorialAnnounce::uGUITutorialAnnounce() : uGUIBase(0u, false) {
 }
 
 uGUITutorialAnnounce::~uGUITutorialAnnounce() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -137,8 +138,15 @@ void uGUITutorialAnnounce::kill() {
 }
 
 __attribute__((weak)) void uGUITutorialAnnounce::move() {
-    DDON_STUB("uGUITutorialAnnounce::move")
-    /* stub */
+    this->uGUIBase::move();
+    if (*reinterpret_cast<uGUIQueueAnnounce* const*>(
+            // workaround
+            reinterpret_cast<const u8*>(static_cast<sGUIExt*>(sGUI::getInstance())) + 0x3250
+        ) != nullptr && getInstNull() != nullptr) {
+        MtVector4 v4ColScale = getInstNull()->getColorScale();
+        v4ColScale.w = 0.5f;
+        getInstNull()->setColorScale(v4ColScale);
+    }
 }
 
 void uGUITutorialAnnounce::updateInit() {

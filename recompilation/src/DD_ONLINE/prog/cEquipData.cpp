@@ -80,6 +80,7 @@ __attribute__((weak)) cEquipData& cEquipData::operator=(const cEquipData& source
 }
 
 u32 cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_TYPE category) {
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_SLOT_TYPE* p2 = cEquipData::mEquipTbl;
     do {
@@ -93,6 +94,7 @@ u32 cEquipData::convEquipCateToIndex(nCharacterData::EQUIP_SLOT_TYPE category) {
 }
 
 u32 cEquipData::convEquipCateWepToIndex(nCharacterData::EQUIP_SLOT_TYPE category) {
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_SLOT_TYPE* p2 = cEquipData::mEquipWepTbl;
     do {
@@ -116,6 +118,7 @@ __attribute__((weak)) nCharacterData::EQUIP_CATEGORY cEquipData::convSlotTypeToE
 }
 
 bool cEquipData::isWepCategory(nCharacterData::EQUIP_SLOT_TYPE category) {
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_SLOT_TYPE* p2 = cEquipData::mEquipWepTbl;
     do {
@@ -129,6 +132,7 @@ bool cEquipData::isWepCategory(nCharacterData::EQUIP_SLOT_TYPE category) {
 }
 
 u32 cEquipData::convEquipCateArmorToIndex(nCharacterData::EQUIP_SLOT_TYPE category) {
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_SLOT_TYPE* p2 = cEquipData::mEquipArmorTbl;
     do {
@@ -142,6 +146,7 @@ u32 cEquipData::convEquipCateArmorToIndex(nCharacterData::EQUIP_SLOT_TYPE catego
 }
 
 bool cEquipData::isArmorCategory(nCharacterData::EQUIP_SLOT_TYPE category) {
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_SLOT_TYPE* p2 = cEquipData::mEquipArmorTbl;
     do {
@@ -180,6 +185,7 @@ void cEquipData::setEquipVisual(bool flag) {
 }
 
 bool cEquipData::checkEquipVisual() const {
+    // Approximate from the ELF
     return static_cast<bool>(mEquipOpt & 1);
 }
 
@@ -192,10 +198,12 @@ void cEquipData::setHelmVisualOff(bool flag) {
 }
 
 bool cEquipData::checkHelmVisualOff() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(mEquipOpt & 2) >> 1);
 }
 
 bool cEquipData::checkHelmVisualChange() {
+    // Approximate from the ELF
     if ((mEquipOptOld & 2) != 0) {
         if ((mEquipOpt & 2) == 0) {
             return true;
@@ -220,10 +228,12 @@ void cEquipData::setLanternVisualOff(bool flag) {
 }
 
 bool cEquipData::checkLanternVisualOff() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(mEquipOpt & 4) >> 2);
 }
 
 bool cEquipData::checkLanternVisualChange() {
+    // Approximate from the ELF
     if ((mEquipOptOld & 4) != 0) {
         if ((mEquipOpt & 4) == 0) {
             return true;
@@ -260,6 +270,7 @@ __attribute__((weak)) void cEquipData::setEquipNoItemParam(u8 category, u8 type,
 }
 
 bool cEquipData::isEquipChangeAll(u8 type, bool isMarge) {
+    // Approximate from the ELF
     unsigned int i0_3 = 0;
     bool b1_0;
     for (;;) {
@@ -288,6 +299,7 @@ __attribute__((weak)) bool cEquipData::isEquipChange(u8 type, u32 category, bool
 }
 
 void cEquipData::condisionInit() {
+    // Approximate from the ELF
     unsigned int i0_4 = 0;
     const nCharacterData::EQUIP_SLOT_TYPE* p1_1;
     unsigned int i1_3;
@@ -359,6 +371,7 @@ __attribute__((weak)) u32 cEquipData::getItemRankAverage() const {
 }
 
 u32 cEquipData::getMainWeaponItemRank() const {
+    // Approximate from the ELF
     const rItemList::rItemParam* pMainWepParam = sItemManager::getInstance()->getItemParam(*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 16));
     if (pMainWepParam != nullptr) {
         return pMainWepParam->mRank;
@@ -386,122 +399,152 @@ __attribute__((weak)) void cEquipData::calcWeightDownElement(rItemList::rParam* 
 }
 
 void cEquipData::calcSpredSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[10] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[10];
 }
 
 void cEquipData::calcFreezeSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[11] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[11];
 }
 
 void cEquipData::calcShockSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[12] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[12];
 }
 
 void cEquipData::calcCrossSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[13] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[13];
 }
 
 void cEquipData::calcBlindSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[3] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[3];
 }
 
 void cEquipData::calcAttackUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStAttack = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStAttack;
 }
 
 void cEquipData::calcMagicAttackUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStMagicAttack = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStMagicAttack;
 }
 
 void cEquipData::calcPowerRevUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStPowerRev = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStPowerRev;
 }
 
 void cEquipData::calcStanSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[23] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[23];
 }
 
 void cEquipData::calcPoisonSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[0] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[0];
 }
 
 void cEquipData::calcSlowSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[1] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[1];
 }
 
 void cEquipData::calcSleepSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[4] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[4];
 }
 
 void cEquipData::calcWaterSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[5] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[5];
 }
 
 void cEquipData::calcOilSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[2] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[2];
 }
 
 void cEquipData::calcSealSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[6] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[6];
 }
 
 void cEquipData::calcSoftBodySavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[7] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[7];
 }
 
 void cEquipData::calcStoneSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[8] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[8];
 }
 
 void cEquipData::calcGoldSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[9] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[9];
 }
 
 void cEquipData::calcFallFireSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[14] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[14];
 }
 
 void cEquipData::calcFallIceSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[15] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[15];
 }
 
 void cEquipData::calcFallThunderSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[16] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[16];
 }
 
 void cEquipData::calcFallSaintSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[17] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[17];
 }
 
 void cEquipData::calcFallBlindSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[18] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[18];
 }
 
 void cEquipData::calcFallAttackSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[19] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[19];
 }
 
 void cEquipData::calcFallDefSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[20] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[20];
 }
 
 void cEquipData::calcFallMagicSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[21] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[21];
 }
 
 void cEquipData::calcFallMagicDefSavUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamU16[22] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamU16[22];
 }
 
 void cEquipData::calcDefenceUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStDefense = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStDefense;
 }
 
 void cEquipData::calcMagicDefenseUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStMagicDefense = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStMagicDefense;
 }
 
 void cEquipData::calcDurabilityUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStDurability = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStDurability;
 }
 
@@ -524,22 +567,27 @@ __attribute__((weak)) void cEquipData::calcShinRyokuRevUpElement(rItemList::rPar
 }
 
 void cEquipData::calcFireEleDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamS16[0] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamS16[0];
 }
 
 void cEquipData::calcIceEleDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamS16[1] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamS16[1];
 }
 
 void cEquipData::calcThunderEleDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamS16[2] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamS16[2];
 }
 
 void cEquipData::calcSaintEleDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamS16[3] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamS16[3];
 }
 
 void cEquipData::calcDarkEleDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mKindParamS16[4] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamS16[4];
 }
 
@@ -669,66 +717,82 @@ __attribute__((weak)) void cEquipData::calcFallMagicDefenceDefUpElement(rItemLis
 }
 
 void cEquipData::calcVsEm00UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[1] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[1];
 }
 
 void cEquipData::calcVsEm01UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[2] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[2];
 }
 
 void cEquipData::calcVsEm02UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[3] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[3];
 }
 
 void cEquipData::calcVsEm03UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[4] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[4];
 }
 
 void cEquipData::calcVsEm04UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[5] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[5];
 }
 
 void cEquipData::calcVsEm05UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[6] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[6];
 }
 
 void cEquipData::calcVsEm06UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[7] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[7];
 }
 
 void cEquipData::calcVsEm07UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[8] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[8];
 }
 
 void cEquipData::calcVsEm08UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[9] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[9];
 }
 
 void cEquipData::calcVsEm09UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[10] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[10];
 }
 
 void cEquipData::calcVsEm10UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[11] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[11];
 }
 
 void cEquipData::calcVsEm11UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[12] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[12];
 }
 
 void cEquipData::calcVsEm12UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[13] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[13];
 }
 
 void cEquipData::calcVsEm13UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[14] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[14];
 }
 
 void cEquipData::calcVsEm14UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[15] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[15];
 }
 
 void cEquipData::calcVsEm15UpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
     mStVsEm[16] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStVsEm[16];
 }
 

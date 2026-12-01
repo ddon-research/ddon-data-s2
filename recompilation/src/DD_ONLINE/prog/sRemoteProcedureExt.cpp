@@ -58,8 +58,18 @@ void sRemoteProcedureExt::move() {
 }
 
 __attribute__((weak)) void sRemoteProcedureExt::sendNetwork(MtObject* pobj, s32 sendMemberType, u32 characterId, u32 protocol, u32 rpc_id) {
-    DDON_STUB("sRemoteProcedureExt::sendNetwork")
-    /* stub */
+    if (pobj) {
+        nNetMsg::cNetMsgBase* pRpc = static_cast<nNetMsg::cNetMsgBase*>(pobj);
+        // workaround
+        MtMemoryStream* pStream = *reinterpret_cast<MtMemoryStream**>(reinterpret_cast<u8*>(pRpc) + 0x10);
+        if (pStream) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->sendRpc(
+                // workaround
+                static_cast<s32>(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(pRpc) + 0x50)),
+                static_cast<u8*>(pStream->getBuffer()), pStream->getPosition(),
+                sendMemberType, characterId, protocol);
+        }
+    }
 }
 
 __attribute__((weak)) void sRemoteProcedureExt::receiveNetwork(s32 sessionId, u32 characterId, u8* data_ptr, u32 data_size) {

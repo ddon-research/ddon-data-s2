@@ -2677,6 +2677,13 @@ inline void* cDDMaterialCtrl::cShaderDataAnimation::operator new(size_t sz, void
     return p_addr;
 }
 
+inline cDDMaterialCtrl::cShaderDataAnimation::cShaderDataAnimation() {
+    this->mAnimData.::MtArray::mpArray = nullptr;
+    this->mAnimData.::MtArray::mBufsiz = 0;
+    this->mAnimData.::MtArray::mLength = 0;
+    this->mAnimData.::MtArray::mAutoDelete = true;
+}
+
 inline void* cDDMaterialCtrl::cShaderDataAnimation::cAnimData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3197,6 +3204,10 @@ inline void* cDDMaterialCtrl::cShaderDataMaterial::operator new(size_t sz, u32 a
 
 inline void cDDMaterialCtrl::cShaderDataMaterial::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterial::DTI)->memFree(p_addr);
+}
+
+inline void* cDDMaterialCtrl::cShaderDataAnimation::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataAnimation::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataAnimation::DTI.::MtDTI::getID());
 }
 
 inline void cDDMaterialCtrl::cShaderDataAnimation::operator delete(void* p_addr) {

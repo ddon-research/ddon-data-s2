@@ -34,6 +34,7 @@ const MtDTI& rEnemyReactResEx::getDTI() const {
 }
 
 rEnemyReactResEx::~rEnemyReactResEx() {
+    // Approximate from the ELF
 }
 
 bool rEnemyReactResEx::loadData(MtDataReader& r, cEnemyReactRes* pData) {
@@ -116,5 +117,6 @@ template const cEnemyReactRes* rTbl2<cEnemyReactRes>::getData(unsigned int) cons
 
 template unsigned int rTbl2<cEnemyReactRes>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEnemyReactRes>::~rTbl2();
 

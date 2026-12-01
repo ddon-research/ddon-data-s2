@@ -129,6 +129,7 @@ void via::module::http_patch::ParallelsListenerManager::storeDLRetryStatus(HTTPD
 }
 
 void via::module::http_patch::ParallelsListenerManager::addDownloadSizeProc(void* this_ptr, const s64 size) {
+    // Approximate from the ELF
     via::module::http_patch::HttpPatchManager* t0 = ::via::module::http_patch::HttpPatchManager::instance();
     if (::scePthreadMutexLock(&t0->mMutex_Download_Size.mCSection) != 0) {
         ::abort();
@@ -140,6 +141,7 @@ void via::module::http_patch::ParallelsListenerManager::addDownloadSizeProc(void
 }
 
 void via::module::http_patch::ParallelsListenerManager::subDownloadSizeProc(void* this_ptr, const s64 size) {
+    // Approximate from the ELF
     via::module::http_patch::HttpPatchManager* t0 = ::via::module::http_patch::HttpPatchManager::instance();
     if (::scePthreadMutexLock(&t0->mMutex_Download_Size.mCSection) != 0) {
         ::abort();

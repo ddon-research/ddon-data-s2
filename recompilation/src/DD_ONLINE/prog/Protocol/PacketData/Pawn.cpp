@@ -33,6 +33,7 @@ inline CDataFreeRentalPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 CDataFreeRentalPawnList::MyDTI CDataFreeRentalPawnList::DTI("CDataFreeRentalPawnList", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataFreeRentalPawnList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataFreeRentalPawnList;
 }
 
@@ -53,6 +54,7 @@ inline CDataLostPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 CDataLostPawnList::MyDTI CDataLostPawnList::DTI("CDataLostPawnList", &::CPacketDataBase::DTI, 104ul, 0u, 0u);
 
 MtObject* CDataLostPawnList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataLostPawnList;
 }
 
@@ -69,6 +71,7 @@ inline CDataNoraPawnInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 CDataNoraPawnInfo::MyDTI CDataNoraPawnInfo::DTI("CDataNoraPawnInfo", &::CPacketDataBase::DTI, 200ul, 0u, 0u);
 
 MtObject* CDataNoraPawnInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataNoraPawnInfo;
 }
 
@@ -255,6 +258,7 @@ inline CDataPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 CDataPawnList::MyDTI CDataPawnList::DTI("CDataPawnList", &::CPacketDataBase::DTI, 104ul, 0u, 0u);
 
 MtObject* CDataPawnList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPawnList;
 }
 
@@ -271,6 +275,7 @@ inline CDataPawnListData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 CDataPawnListData::MyDTI CDataPawnListData::DTI("CDataPawnListData", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataPawnListData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPawnListData;
 }
 
@@ -303,6 +308,7 @@ inline CDataPawnProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 CDataPawnProfile::MyDTI CDataPawnProfile::DTI("CDataPawnProfile", &::CPacketDataBase::DTI, 112ul, 0u, 0u);
 
 MtObject* CDataPawnProfile::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPawnProfile;
 }
 
@@ -339,6 +345,7 @@ inline CDataPawnTotalScore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 CDataPawnTotalScore::MyDTI CDataPawnTotalScore::DTI("CDataPawnTotalScore", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataPawnTotalScore::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPawnTotalScore;
 }
 
@@ -359,6 +366,7 @@ inline CDataRegisterdPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 CDataRegisterdPawnList::MyDTI CDataRegisterdPawnList::DTI("CDataRegisterdPawnList", &::CPacketDataBase::DTI, 112ul, 0u, 0u);
 
 MtObject* CDataRegisterdPawnList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataRegisterdPawnList;
 }
 
@@ -379,6 +387,7 @@ inline CDataRentedPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 CDataRentedPawnList::MyDTI CDataRentedPawnList::DTI("CDataRentedPawnList", &::CPacketDataBase::DTI, 112ul, 0u, 0u);
 
 MtObject* CDataRentedPawnList::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataRentedPawnList;
 }
 

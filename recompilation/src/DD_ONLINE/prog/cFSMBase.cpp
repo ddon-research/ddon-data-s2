@@ -177,6 +177,7 @@ u32 cFSMBase::stateUpdateEvtFlagOff(MtObject* pParam, MtObject* pCaller) {
 }
 
 u32 cFSMBase::stateUpdateQuestInfo(MtObject* pParam, MtObject* pCaller) {
+    // Approximate from the ELF
     const MtDTI& t0 = pParam->getDTI();
     MT_CTSTR v0_1 = cFSMOrderParamQuestInfo::DTI.mName;
     if (v0_1 != t0.mName) {
@@ -212,6 +213,7 @@ __attribute__((weak)) u32 cFSMBase::stateUpdateCallAnnounce(MtObject* pParam, Mt
 }
 
 bool cFSMBase::isEndCameraCut(u32 cutNo) const {
+    // Approximate from the ELF
     uCameraGame* pCam = static_cast<sCameraExt*>(sCamera::getInstance())->getGameCamera();
     if (pCam != nullptr) {
         if (pCam->isInitial()) {

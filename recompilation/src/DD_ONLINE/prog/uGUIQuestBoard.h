@@ -219,6 +219,14 @@ inline void* uGUIQuestBoard::cListInfo::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIQuestBoard::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestBoard::DTI);
+}
+
+inline void* uGUIQuestBoard::operator new(size_t sz, u32 align) {
+    return uGUIQuestBoard::getAllocator()->memAlloc(sz, align, uGUIQuestBoard::DTI.getID());
+}
+
 inline void uGUIQuestBoard::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIQuestBoard::DTI)->memFree(p_addr);
 }

@@ -139,6 +139,7 @@ __attribute__((weak)) void sQuestManagerExt::deliverItem(const nQuest::SCHEDULE_
 }
 
 void sQuestManagerExt::updateDeliveredInfo(nQuest::SCHEDULE_ID scheduleId, u32 charcterId, const MtTypedArray<CDataDeliveredItem>& deliveredList) {
+    // Approximate from the ELF
     u32 v0_2 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_2;
     if (v0_2 == 0) {
@@ -169,10 +170,12 @@ __attribute__((weak)) nQuest::SCHEDULE_ID sQuestManagerExt::getEventBoardQuestAc
 }
 
 bool sQuestManagerExt::isDogmaOrb() const {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 1865)) & 1);
 }
 
 bool sQuestManagerExt::isEndTextOm(u32 stageNo, u32 groupNo, s32 setNo) const {
+    // Approximate from the ELF
     if (mpTouchOmInfo != nullptr) {
         if (mpTouchOmInfo->mLayoutId.mLayoutID == ((groupNo * 1024u) | (stageNo & 1023u))) {
             if (mpTouchOmInfo->mSetNo == static_cast<unsigned int>(setNo)) {
@@ -184,6 +187,7 @@ bool sQuestManagerExt::isEndTextOm(u32 stageNo, u32 groupNo, s32 setNo) const {
 }
 
 bool sQuestManagerExt::isEndTextOm(u32 stageNo, u32 groupNo, s32 setNo, u32 questSeq) const {
+    // Approximate from the ELF
     if (mpTouchOmInfo != nullptr) {
         if (mpTouchOmInfo->isQuestSet()) {
             if (mpTouchOmInfo->mLayoutId.mLayoutID == ((groupNo * 1024u) | (stageNo & 1023u))) {
@@ -201,6 +205,7 @@ u32 sQuestManagerExt::getTalkEndNpcId() const {
 }
 
 void sQuestManagerExt::notifyTalkEnd(u32 npcId) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -219,6 +224,7 @@ void sQuestManagerExt::notifyTalkEnd(u32 npcId) {
 }
 
 void sQuestManagerExt::notifyReloadMasterData() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -390,6 +396,7 @@ void sQuestManagerExt::notifyReloadMasterData() {
 }
 
 void sQuestManagerExt::notifyAddItem(u8 itemType) {
+    // Approximate from the ELF
     if (itemType == 29) {
         if (mThreadSafe || (cSystem::mJobSafe)) {
             if (scePthreadMutexLock(&mCS.mCSection) != 0) {
@@ -423,6 +430,7 @@ __attribute__((weak)) void sQuestManagerExt::notifySetTouchOm(u32 stageNo, u32 g
 }
 
 void sQuestManagerExt::notifyReleaseTouchOm(u32 stageNo, u32 groupNo, s32 setNo, u32 questSeq) {
+    // Approximate from the ELF
     if (mpTouchOmInfo == nullptr) {
         return;
     }
@@ -450,6 +458,7 @@ void sQuestManagerExt::notifyReleaseTouchOm(u32 stageNo, u32 groupNo, s32 setNo,
 }
 
 void sQuestManagerExt::notifyClearSetQuest(u32 areaId) {
+    // Approximate from the ELF
     unsigned int* p0_0 = &mClearSetQuestAreaId[0];
     for (unsigned int i0_1 = 0; i0_1 <= 3u; p0_0 += 1, i0_1 += 1u) {
         if ((*p0_0) == 0) {
@@ -483,6 +492,7 @@ __attribute__((weak)) void sQuestManagerExt::notifyLeaveParty() {
 }
 
 void sQuestManagerExt::notifyDogmaOrb() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -498,6 +508,7 @@ void sQuestManagerExt::notifyDogmaOrb() {
 }
 
 void sQuestManagerExt::notifyTouchEventBoard() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -513,6 +524,7 @@ void sQuestManagerExt::notifyTouchEventBoard() {
 }
 
 void sQuestManagerExt::notifyOpenJobMaster() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -528,6 +540,7 @@ void sQuestManagerExt::notifyOpenJobMaster() {
 }
 
 void sQuestManagerExt::notifyTouchRimStone() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -543,6 +556,7 @@ void sQuestManagerExt::notifyTouchRimStone() {
 }
 
 void sQuestManagerExt::notifyGetAchievement() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -558,6 +572,7 @@ void sQuestManagerExt::notifyGetAchievement() {
 }
 
 void sQuestManagerExt::notifyEndTalkSpecial() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -573,6 +588,7 @@ void sQuestManagerExt::notifyEndTalkSpecial() {
 }
 
 void sQuestManagerExt::notifyClearPartyQuest(const nQuest::SCHEDULE_ID& scheduleId) {
+    // Approximate from the ELF
     unsigned int i0_3 = 0;
     unsigned int i1_2;
     for (;;) {
@@ -607,6 +623,7 @@ void sQuestManagerExt::notifyClearPartyQuest(const nQuest::SCHEDULE_ID& schedule
 }
 
 void sQuestManagerExt::notifyEndTextOm(u32 stageNo, u32 groupNo, s32 setNo, u32 questSeq) {
+    // Approximate from the ELF
     if (mpTouchOmInfo == nullptr) {
         return;
     }
@@ -634,6 +651,7 @@ void sQuestManagerExt::notifyEndTextOm(u32 stageNo, u32 groupNo, s32 setNo, u32 
 }
 
 void sQuestManagerExt::notifySetSkill() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -649,6 +667,7 @@ void sQuestManagerExt::notifySetSkill() {
 }
 
 void sQuestManagerExt::notifyOpenAreaMaster() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -664,6 +683,7 @@ void sQuestManagerExt::notifyOpenAreaMaster() {
 }
 
 void sQuestManagerExt::notifyOpenNewspaper() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -679,6 +699,7 @@ void sQuestManagerExt::notifyOpenNewspaper() {
 }
 
 void sQuestManagerExt::notifyOpenQuestBoard() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -694,6 +715,7 @@ void sQuestManagerExt::notifyOpenQuestBoard() {
 }
 
 void sQuestManagerExt::notifyOrderLightQuest() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -709,6 +731,7 @@ void sQuestManagerExt::notifyOrderLightQuest() {
 }
 
 void sQuestManagerExt::notifyOrderWorldQuest() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -724,6 +747,7 @@ void sQuestManagerExt::notifyOrderWorldQuest() {
 }
 
 void sQuestManagerExt::notifyLostMainPawn() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -739,6 +763,7 @@ void sQuestManagerExt::notifyLostMainPawn() {
 }
 
 void sQuestManagerExt::notifyHugeble() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -754,6 +779,7 @@ void sQuestManagerExt::notifyHugeble() {
 }
 
 void sQuestManagerExt::notifyOpenAreaMasterSupplies() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -769,6 +795,7 @@ void sQuestManagerExt::notifyOpenAreaMasterSupplies() {
 }
 
 void sQuestManagerExt::notifyOpenEntryBoard() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -784,6 +811,7 @@ void sQuestManagerExt::notifyOpenEntryBoard() {
 }
 
 void sQuestManagerExt::notifyNoticeInterruptContents() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -799,6 +827,7 @@ void sQuestManagerExt::notifyNoticeInterruptContents() {
 }
 
 void sQuestManagerExt::notifyOpenRetrySelect() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -814,6 +843,7 @@ void sQuestManagerExt::notifyOpenRetrySelect() {
 }
 
 void sQuestManagerExt::notifyNoticePartyInvite() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -829,6 +859,7 @@ void sQuestManagerExt::notifyNoticePartyInvite() {
 }
 
 void sQuestManagerExt::notifyPartyReward() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -844,6 +875,7 @@ void sQuestManagerExt::notifyPartyReward() {
 }
 
 void sQuestManagerExt::notifyOpenCraftExam() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -859,6 +891,7 @@ void sQuestManagerExt::notifyOpenCraftExam() {
 }
 
 void sQuestManagerExt::notifyLevelUpCraft() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -874,6 +907,7 @@ void sQuestManagerExt::notifyLevelUpCraft() {
 }
 
 void sQuestManagerExt::notifyClearLightQuest() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -889,6 +923,7 @@ void sQuestManagerExt::notifyClearLightQuest() {
 }
 
 void sQuestManagerExt::notifyOpenJobMasterReward() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -904,6 +939,7 @@ void sQuestManagerExt::notifyOpenJobMasterReward() {
 }
 
 void sQuestManagerExt::notifyKilledAreaBoss() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -919,6 +955,7 @@ void sQuestManagerExt::notifyKilledAreaBoss() {
 }
 
 void sQuestManagerExt::notifyOpenWarehouse() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -934,6 +971,7 @@ void sQuestManagerExt::notifyOpenWarehouse() {
 }
 
 void sQuestManagerExt::notifyOpneRewardBox() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -949,6 +987,7 @@ void sQuestManagerExt::notifyOpneRewardBox() {
 }
 
 void sQuestManagerExt::notifySearchClan() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -964,6 +1003,7 @@ void sQuestManagerExt::notifySearchClan() {
 }
 
 void sQuestManagerExt::notifyOpenAreaList() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -979,6 +1019,7 @@ void sQuestManagerExt::notifyOpenAreaList() {
 }
 
 void sQuestManagerExt::notifyPresentPartnerPawn() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -994,6 +1035,7 @@ void sQuestManagerExt::notifyPresentPartnerPawn() {
 }
 
 void sQuestManagerExt::notifyReleasePortal() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1014,6 +1056,7 @@ __attribute__((weak)) void sQuestManagerExt::notifyDivideWarpPlayer(bool isSucce
 }
 
 void sQuestManagerExt::notifyOrderPawnQuest() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1029,6 +1072,7 @@ void sQuestManagerExt::notifyOrderPawnQuest() {
 }
 
 void sQuestManagerExt::notifyOpenPPShop() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1044,6 +1088,7 @@ void sQuestManagerExt::notifyOpenPPShop() {
 }
 
 void sQuestManagerExt::notifyTouchClanBoard() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1059,6 +1104,7 @@ void sQuestManagerExt::notifyTouchClanBoard() {
 }
 
 void sQuestManagerExt::notifyOneOffGather() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1084,6 +1130,7 @@ __attribute__((weak)) void sQuestManagerExt::removeCheckSayMessage(nQuest::QUEST
 }
 
 void sQuestManagerExt::checkSayMessage(MT_CTSTR message) {
+    // Approximate from the ELF
     u32 v0_8 = mSayInfoList.mLength;
     if (v0_8 != 0) {
         if ((*message) != 0) {
@@ -1115,6 +1162,7 @@ __attribute__((weak)) void sQuestManagerExt::killedEnemy(u32 stageNo, u32 enemyI
 }
 
 u32 sQuestManagerExt::getKilledEnemyNum(u32 stageNo, u32 enemyId) {
+    // Approximate from the ELF
     if (mKilledEnemy.mLength != 0) {
         unsigned int i0 = 0;
         do {
@@ -1144,6 +1192,7 @@ __attribute__((weak)) void sQuestManagerExt::callFailedQuestAnnounce(nQuest::QUE
 }
 
 void sQuestManagerExt::requestOverWriteBgm(s32 bgmType, s32 bgmId, s32 callType) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1165,6 +1214,7 @@ void sQuestManagerExt::requestOverWriteBgm(s32 bgmType, s32 bgmId, s32 callType)
 }
 
 void sQuestManagerExt::requestOverWriteBgmFix(s32 bgmType, s32 bgmId) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1186,6 +1236,7 @@ void sQuestManagerExt::requestOverWriteBgmFix(s32 bgmType, s32 bgmId) {
 }
 
 void sQuestManagerExt::requestRestoreBgm(bool IsRequestEvent) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1201,6 +1252,7 @@ void sQuestManagerExt::requestRestoreBgm(bool IsRequestEvent) {
 }
 
 void sQuestManagerExt::updateQuestAnnounce() {
+    // Approximate from the ELF
     u32 v0_10 = mCallQuestAnnounce.mLength;
     cCallQuestAnnounce* pLog;
     unsigned int i3_10;
@@ -1279,6 +1331,7 @@ __attribute__((weak)) void sQuestManagerExt::initLobby() {
 }
 
 void sQuestManagerExt::initGame() {
+    // Approximate from the ELF
     mNowSetQuestDistId = 0;
     u32 v0_0 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
@@ -1408,6 +1461,7 @@ __attribute__((weak)) bool sQuestManagerExt::isCycleContentsPlayNowResult() cons
 }
 
 bool sQuestManagerExt::isCycleContentsEndFlowNow() {
+    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -1516,6 +1570,7 @@ __attribute__((weak)) bool sQuestManagerExt::isDispCycleContentsTimer() const {
 }
 
 __attribute__((weak)) f32 sQuestManagerExt::getCycleContentsTimer() const {
+    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -1683,8 +1738,14 @@ void sQuestManagerExt::clearEntrySearchFilterSave() {
 }
 
 __attribute__((weak)) void sQuestManagerExt::saveEntrySearchFilter(const cCharacterData::stSearchFilterSetting& info) {
-    DDON_STUB("sQuestManagerExt::saveEntrySearchFilter")
-    /* stub */
+    mIsSaveEntrySearchFilterSave = true;
+    // workaround
+    memcpy(&mEntrySearchFilterSave, &info, (const char*)&info.mCharacterName - (const char*)&info);
+    mEntrySearchFilterSave.mCharacterName.clearName();
+    snprintf(mEntrySearchFilterSave.mCharacterName.mFirstName, sizeof(mEntrySearchFilterSave.mCharacterName.mFirstName), "%s", info.mCharacterName.mFirstName);
+    const char* t1 = info.mCharacterName.mLastName;
+    snprintf(mEntrySearchFilterSave.mCharacterName.mLastName, sizeof(mEntrySearchFilterSave.mCharacterName.mLastName), "%s", t1);
+    memcpy(mEntrySearchFilterSave.mPawnName, info.mPawnName, (const char*)(&info.mIgnoreName + 1) - info.mPawnName);
 }
 
 __attribute__((weak)) void sQuestManagerExt::loadEntrySearchFilter(cCharacterData::stSearchFilterSetting& info) {
@@ -1746,6 +1807,7 @@ __attribute__((weak)) nQuest::QUEST_TYPE sQuestManagerExt::getCycleContentsQuest
 }
 
 void sQuestManagerExt::setEntryCycleContentCategory(u32 NpcId) {
+    // Approximate from the ELF
     mEntryNpcId = NpcId;
     u32 v0_0 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
@@ -1815,6 +1877,7 @@ __attribute__((weak)) void sQuestManagerExt::setCycleContentEntryNpcId(nQuest::S
 }
 
 void sQuestManagerExt::setCycleContentEntryNpcId(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) {
+    // Approximate from the ELF
     u32 v0_3 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_3;
     if (v0_3 == 0) {
@@ -1886,6 +1949,7 @@ void sQuestManagerExt::setCycleContentEntryNpcId(nQuest::CYCLE_CONTENTS_CATEGORY
 }
 
 cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgr(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
+    // Approximate from the ELF
     if (category == nQuest::CYCLE_CONTENTS_CATEGORY_RAID_BOSS) {
         u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
         if (v0_0 != 0) {
@@ -1976,6 +2040,7 @@ __attribute__((weak)) bool sQuestManagerExt::isHoldingAnyCycleContents() const {
 }
 
 __attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgrDemoNow() const {
+    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -2070,6 +2135,7 @@ __attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContents
 }
 
 __attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgrPlayNow() const {
+    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -2164,6 +2230,7 @@ __attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContents
 }
 
 __attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContentsMgrPlayNowAll() const {
+    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -2258,6 +2325,7 @@ __attribute__((weak)) cCycleQuestManagerBase* sQuestManagerExt::getCycleContents
 }
 
 bool sQuestManagerExt::isActiveQuest(nQuest::SCHEDULE_ID scheduleId, u32* pIdx, s32 dispType) const {
+    // Approximate from the ELF
     u32 v0_2 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_2;
     if (v0_2 == 0) {
@@ -2304,6 +2372,7 @@ __attribute__((weak)) void sQuestManagerExt::setActiveQuest(nQuest::SCHEDULE_ID 
 }
 
 bool sQuestManagerExt::isEnableRequestActiveQuest() {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     bool v8_0;
     if (v0_1 != 0) {
@@ -2351,6 +2420,7 @@ bool sQuestManagerExt::isEnableRequestActiveQuest() {
 }
 
 bool sQuestManagerExt::isEnableRequestAutoActiveQuest() {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     bool v8_0;
     if (v0_1 != 0) {
@@ -2413,6 +2483,7 @@ __attribute__((weak)) void sQuestManagerExt::reqGetActiveQuest() {
 }
 
 void sQuestManagerExt::cancelActiveQuest(nQuest::SCHEDULE_ID scheduleId) {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -2438,6 +2509,7 @@ void sQuestManagerExt::cancelActiveQuest(nQuest::SCHEDULE_ID scheduleId) {
 }
 
 u32 sQuestManagerExt::getEndContentsPurposeNum() const {
+    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -2503,6 +2575,7 @@ __attribute__((weak)) MT_CTSTR sQuestManagerExt::getEndContentsName(nQuest::SCHE
 }
 
 bool sQuestManagerExt::isLeftCycleTimer(f32 sec) const {
+    // Approximate from the ELF
     f32 t0 = sQuestManagerExt::getInstance()->getCycleContentsTimer();
     return (sec >= t0) && (t0 > 0.0f);
 }
@@ -2533,6 +2606,7 @@ u32 sQuestManagerExt::getEndContentEntryStartPos() {
 }
 
 u32 sQuestManagerExt::getEndContentsGroupNo(u32 NpcId) const {
+    // Approximate from the ELF
     u32 v0_0 = mManagerInfo.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mManagerInfo.mpArray;
@@ -2557,6 +2631,7 @@ u32 sQuestManagerExt::getEndContentsGroupNo(u32 NpcId) const {
 }
 
 u32 sQuestManagerExt::getEndContentsGroupNo(nQuest::QUEST_ID QuestId) const {
+    // Approximate from the ELF
     u32 t0 = QuestId.toU32();
     if (static_cast<int>(t0) <= 50208999) {
         if (static_cast<int>(t0) <= 50204999) {
@@ -2590,6 +2665,7 @@ u32 sQuestManagerExt::getEndContentsGroupNo(nQuest::QUEST_ID QuestId) const {
 }
 
 u32 sQuestManagerExt::getEndContentsEntryNpcId(u32 GroupNo) const {
+    // Approximate from the ELF
     u32 v0_0 = mManagerInfo.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mManagerInfo.mpArray;
@@ -2629,6 +2705,7 @@ __attribute__((weak)) void sQuestManagerExt::registEndContents(const CEndContent
 }
 
 cQuestManagerBase* sQuestManagerExt::getQuestManager(nQuest::QUEST_TYPE type) const {
+    // Approximate from the ELF
     if (mManagerInfo.mLength != 0) {
         u32 i = 0;
         do {
@@ -2763,6 +2840,7 @@ __attribute__((weak)) bool sQuestManagerExt::isMainQuestHelper() {
 }
 
 bool sQuestManagerExt::isOrderedSoloMainQuest() {
+    // Approximate from the ELF
     unsigned int i0_8 = 0;
     MtObject* * p1_0;
     MtObject* v2_1;
@@ -2826,6 +2904,7 @@ bool sQuestManagerExt::isOrderedSoloMainQuest() {
 }
 
 void sQuestManagerExt::requestGetQuestCompleteList(nQuest::SV_QUEST_TYPE questType) {
+    // Approximate from the ELF
     if (questType == nQuest::SV_QUEST_TYPE_MAIN) {
         mIsGetQuestClearList = false;
     }
@@ -2931,6 +3010,7 @@ __attribute__((weak)) void sQuestManagerExt::completeCycleContentsRewardList() {
 }
 
 MT_CTSTR sQuestManagerExt::getQuestName(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -2957,6 +3037,7 @@ MT_CTSTR sQuestManagerExt::getQuestName(nQuest::QUEST_ID questId) const {
 }
 
 MT_CTSTR sQuestManagerExt::getRewardBoxQuestName(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -2988,6 +3069,7 @@ __attribute__((weak)) MT_CTSTR sQuestManagerExt::getQuestNameMyMainQuest() const
 }
 
 MT_CTSTR sQuestManagerExt::getQuestDetail(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3024,6 +3106,7 @@ __attribute__((weak)) MT_CTSTR sQuestManagerExt::getQuestPurposeMsg(nQuest::QUES
 }
 
 MT_CTSTR sQuestManagerExt::getQuestFindInfo(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3050,6 +3133,7 @@ MT_CTSTR sQuestManagerExt::getQuestFindInfo(nQuest::QUEST_ID questId) const {
 }
 
 MT_CTSTR sQuestManagerExt::getQuestFindInfoDetail(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3076,6 +3160,7 @@ MT_CTSTR sQuestManagerExt::getQuestFindInfoDetail(nQuest::QUEST_ID questId) cons
 }
 
 MT_CTSTR sQuestManagerExt::getQuestContentsDetail(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3107,6 +3192,7 @@ __attribute__((weak)) u32 sQuestManagerExt::getQuestBaseLevel(nQuest::SCHEDULE_I
 }
 
 bool sQuestManagerExt::isFinishedLoadingQuestResource(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3133,6 +3219,7 @@ bool sQuestManagerExt::isFinishedLoadingQuestResource(nQuest::QUEST_ID questId) 
 }
 
 bool sQuestManagerExt::isFinishedLoadingQuestResourceRewardBox(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3159,6 +3246,7 @@ bool sQuestManagerExt::isFinishedLoadingQuestResourceRewardBox(nQuest::QUEST_ID 
 }
 
 cTalkMsgData* sQuestManagerExt::getQuestMessageData(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3185,6 +3273,7 @@ cTalkMsgData* sQuestManagerExt::getQuestMessageData(nQuest::QUEST_ID questId) co
 }
 
 cTalkMsgData* sQuestManagerExt::getQuestExmineData(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3236,6 +3325,7 @@ __attribute__((weak)) void sQuestManagerExt::setReleaseContentResouce(u32 catego
 }
 
 void sQuestManagerExt::loadQuestResource(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3261,6 +3351,7 @@ void sQuestManagerExt::loadQuestResource(nQuest::QUEST_ID questId) const {
 }
 
 void sQuestManagerExt::loadQuestResourceRewardBox(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -3286,6 +3377,7 @@ void sQuestManagerExt::loadQuestResourceRewardBox(nQuest::QUEST_ID questId) cons
 }
 
 void sQuestManagerExt::releaseRewardBox() {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -3343,46 +3435,57 @@ __attribute__((weak)) bool sQuestManagerExt::isQuestLayoutFlag(u32 flagNo, nQues
 }
 
 bool sQuestManagerExt::isEnableParty_Invite() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 48)) & 2) >> 1);
 }
 
 bool sQuestManagerExt::isEnableSetQuest() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 48)) & 8) >> 3);
 }
 
 bool sQuestManagerExt::isEnableCycleQuest() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 48)) & 16) >> 4);
 }
 
 bool sQuestManagerExt::isEnableClan() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 51)) & 8) >> 3);
 }
 
 bool sQuestManagerExt::isEnableRimStone() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 49)) & 16) >> 4);
 }
 
 bool sQuestManagerExt::isEnableLightQuest() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 49)) & 32) >> 5);
 }
 
 bool sQuestManagerExt::isEnableQuickParty() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 52)) & 4) >> 2);
 }
 
 bool sQuestManagerExt::isEnableAreaMaster() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 49)) >> 7);
 }
 
 bool sQuestManagerExt::isEnableMenu_Option() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 51)) & 16) >> 4);
 }
 
 bool sQuestManagerExt::isEnableMenu_VisualEquip() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 48)) & 64) >> 6);
 }
 
 bool sQuestManagerExt::isEnableMenu_Pawn() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 48)) & 4) >> 2);
 }
 
@@ -3407,6 +3510,7 @@ __attribute__((weak)) bool sQuestManagerExt::isEnableMenu_Party() {
 }
 
 bool sQuestManagerExt::isEnableMenu_Clan() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 51)) & 8) >> 3);
 }
 
@@ -3416,14 +3520,17 @@ __attribute__((weak)) bool sQuestManagerExt::isEnableMenu_MatchingProf() {
 }
 
 bool sQuestManagerExt::isEnableMyRoom() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 54)) & 2) >> 1);
 }
 
 bool sQuestManagerExt::isChangeBgmIsland() {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 54)) & 1);
 }
 
 bool sQuestManagerExt::isEnablePlayPoint() {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 55)) & 2) >> 1);
 }
 
@@ -3438,6 +3545,7 @@ __attribute__((weak)) cQuestTask* sQuestManagerExt::getQuestTask(nQuest::QUEST_I
 }
 
 bool sQuestManagerExt::isPlayMainQuest(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3499,6 +3607,7 @@ __attribute__((weak)) nQuest::SCHEDULE_ID sQuestManagerExt::getScheduleIdMyMainQ
 }
 
 u32 sQuestManagerExt::getProgressMyMainQuest() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3635,6 +3744,7 @@ __attribute__((weak)) bool sQuestManagerExt::isUpdateIndexListForOrder() const {
 }
 
 void sQuestManagerExt::requestOrderLightQuest(const nQuest::SCHEDULE_ID& scheduleId) {
+    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -3670,6 +3780,7 @@ __attribute__((weak)) void sQuestManagerExt::requestGpCompleteLightQuest() {
 }
 
 bool sQuestManagerExt::isFinishedGpCompleteLightQuest() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3685,6 +3796,7 @@ bool sQuestManagerExt::isFinishedGpCompleteLightQuest() const {
 }
 
 u32 sQuestManagerExt::getGpCompleteLightQuestErrorCode() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3700,6 +3812,7 @@ u32 sQuestManagerExt::getGpCompleteLightQuestErrorCode() const {
 }
 
 bool sQuestManagerExt::isGpCompleteLightQuest() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3715,6 +3828,7 @@ bool sQuestManagerExt::isGpCompleteLightQuest() const {
 }
 
 u32 sQuestManagerExt::getNotCompleteLightQuestNum() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3730,6 +3844,7 @@ u32 sQuestManagerExt::getNotCompleteLightQuestNum() const {
 }
 
 u32 sQuestManagerExt::getGpCompleteLightQuestGp() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3845,6 +3960,7 @@ bool sQuestManagerExt::isOrderQuest(nQuest::QUEST_ID QuestId) const {
 }
 
 bool sQuestManagerExt::isOrderMyMainQuest() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -3899,6 +4015,7 @@ __attribute__((weak)) bool sQuestManagerExt::isMyOrderQuest(nQuest::SCHEDULE_ID 
 }
 
 bool sQuestManagerExt::isOrderPawnQuest() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -4040,6 +4157,7 @@ bool sQuestManagerExt::isUpdateWaypoint() const {
 }
 
 bool sQuestManagerExt::getSetQuestList() {
+    // Approximate from the ELF
     uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
     bool b3_3;
     if (pPl != nullptr) {
@@ -4100,6 +4218,7 @@ bool sQuestManagerExt::getSetQuestList() {
 }
 
 void sQuestManagerExt::forceGetSetQuestList() {
+    // Approximate from the ELF
     u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
     cQuestManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -4137,6 +4256,7 @@ const nQuest::GUINewspaperRecommededQuestInfoArray& sQuestManagerExt::getRecomme
 }
 
 u32 sQuestManagerExt::getQuestSeq(nQuest::QUEST_ID questId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_1 == 0) {
@@ -4596,6 +4716,7 @@ __attribute__((weak)) void sQuestManagerExt::removeWaitOrder(nQuest::SCHEDULE_ID
 }
 
 u32 sQuestManagerExt::getAreaReleaseByRankUp(u32 index) const {
+    // Approximate from the ELF
     u32 v0_3 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_3;
     if (v0_3 == 0) {
@@ -4626,6 +4747,7 @@ __attribute__((weak)) void sQuestManagerExt::setAreaReleaseByRankUp(u32 data) {
 }
 
 u32 sQuestManagerExt::getAreaReleaseNumByRankUp() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = mFunctionInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -4646,6 +4768,7 @@ __attribute__((weak)) void sQuestManagerExt::setAreaRelease(u16 id) {
 }
 
 void sQuestManagerExt::setAreaId(u32 areaId) {
+    // Approximate from the ELF
     MtObject* * p0_0 = mFunctionInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -4661,6 +4784,7 @@ void sQuestManagerExt::setAreaId(u32 areaId) {
 }
 
 u32 sQuestManagerExt::getAreaId() const {
+    // Approximate from the ELF
     MtObject* * p0_0 = mFunctionInfo.mpArray;
     MtObject* v1_1;
     for (;;) {
@@ -4730,6 +4854,7 @@ __attribute__((weak)) bool sQuestManagerExt::isEnableReleaseInfoSendMsg() {
 }
 
 void sQuestManagerExt::csLock() {
+    // Approximate from the ELF
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -4739,6 +4864,7 @@ void sQuestManagerExt::csLock() {
 }
 
 void sQuestManagerExt::csUnlock() {
+    // Approximate from the ELF
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -4748,6 +4874,7 @@ void sQuestManagerExt::csUnlock() {
 }
 
 bool sQuestManagerExt::isLeaderReturn() const {
+    // Approximate from the ELF
     bool t0 = cContextInterface::isSessionLost(sContextManager::getInstance()->getContextPartyLeader());
     return mIsLeaderLost && (mIsLeaderLost != t0);
 }
@@ -4773,6 +4900,7 @@ __attribute__((weak)) void sQuestManagerExt::recievePartyBonus(nQuest::SCHEDULE_
 }
 
 bool sQuestManagerExt::isFavoriteWarpPoint(u32 warpPointId) const {
+    // Approximate from the ELF
     const u32 num = mFavoriteWarpPointList.mLength;
     if (num != 0) {
         MtObject* * v0_4 = mFavoriteWarpPointList.mpArray;
@@ -4803,6 +4931,7 @@ __attribute__((weak)) void sQuestManagerExt::callbackRegisterFavoriteWarp(u32 sl
 }
 
 bool sQuestManagerExt::isJoinLeader() const {
+    // Approximate from the ELF
     u32 v0_6 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId;
     bool b3_0;
     if (v0_6 == static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
@@ -4860,6 +4989,7 @@ __attribute__((weak)) void sQuestManagerExt::dispHelperSystemLog() {
 }
 
 bool sQuestManagerExt::isAreaBonus(u32 areaId) const {
+    // Approximate from the ELF
     for (u32 i = 0; i <= 16u; i = i + 1u) {
         if (mAreaBonusList[i].mAreaId == areaId) {
             if (mAreaBonusList[i].mMaxRate != 100) {
@@ -4932,6 +5062,7 @@ __attribute__((weak)) u32 sQuestManagerExt::getFuncChkScheduleId(u32 FunctionId)
 }
 
 bool sQuestManagerExt::isWQUnreleasedArea(u32 areaId) const {
+    // Approximate from the ELF
     if (mWQUnreleasedAreaList.mLength != 0) {
         u32 i = 0;
         do {
@@ -4945,6 +5076,7 @@ bool sQuestManagerExt::isWQUnreleasedArea(u32 areaId) const {
 }
 
 bool sQuestManagerExt::isWaitDivide() const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -4970,6 +5102,7 @@ bool sQuestManagerExt::isWaitDivide() const {
 }
 
 bool sQuestManagerExt::isDivideSetup() const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -4999,6 +5132,7 @@ bool sQuestManagerExt::isFinishDivide() const {
 }
 
 bool sQuestManagerExt::isSucceededDevide() const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5024,6 +5158,7 @@ bool sQuestManagerExt::isSucceededDevide() const {
 }
 
 bool sQuestManagerExt::isWarpCharacter(u32 characterId) const {
+    // Approximate from the ELF
     u32 v0_0 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -5075,6 +5210,7 @@ bool sQuestManagerExt::isWarpCharacter(u32 characterId) const {
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isReturnCharacter(u32 characterId) const {
+    // Approximate from the ELF
     u32 v0_0 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v2_4;
     if (v0_0 == 0) {
@@ -5126,6 +5262,7 @@ __attribute__((weak)) bool sQuestManagerExt::isReturnCharacter(u32 characterId) 
 }
 
 void sQuestManagerExt::getWarpPlayerStageNoStartPos(u32& stageNo, u32& startPos) const {
+    // Approximate from the ELF
     stageNo = 0;
     startPos = 0;
     u32 v0_0 = mFunctionInfo.mLength;
@@ -5201,6 +5338,7 @@ void sQuestManagerExt::getWarpPlayerStageNoStartPos(u32& stageNo, u32& startPos)
 }
 
 bool sQuestManagerExt::hasRequestedWarpPlayer(u32 characterId) const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5226,6 +5364,7 @@ bool sQuestManagerExt::hasRequestedWarpPlayer(u32 characterId) const {
 }
 
 void sQuestManagerExt::requestWarpPlayer(u32 characterId) {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5252,6 +5391,7 @@ void sQuestManagerExt::requestWarpPlayer(u32 characterId) {
 }
 
 bool sQuestManagerExt::isExistDividePlayer() const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5277,6 +5417,7 @@ bool sQuestManagerExt::isExistDividePlayer() const {
 }
 
 bool sQuestManagerExt::isFinishedEnemyDivideAction() const {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5302,6 +5443,7 @@ bool sQuestManagerExt::isFinishedEnemyDivideAction() const {
 }
 
 void sQuestManagerExt::finishEnemyDivideAction() {
+    // Approximate from the ELF
     u32 v0_1 = mFunctionInfo.mLength;
     cQuestFunctionManagerBase* v3_4;
     if (v0_1 == 0) {
@@ -5464,6 +5606,7 @@ sQuestManagerExt::cSystemLogNode::cSystemLogNode(MT_CTSTR message, nQuest::QUEST
 }
 
 __attribute__((noinline)) sQuestManagerExt::cSystemLogNode::~cSystemLogNode() {
+    // Approximate from the ELF
 }
 
 inline sQuestManagerExt::cSystemLogNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5514,6 +5657,7 @@ __attribute__((weak)) void sQuestManagerExt::cTimer::addCallbackElapsedTime(u32 
 }
 
 sQuestManagerExt::cTimer::~cTimer() {
+    // Approximate from the ELF
     if (mElapsedTimeArray.mLength != 0) {
         u32 v0_0 = mElapsedTimeArray.mLength;
         unsigned int i0_3 = 0;
@@ -5567,6 +5711,7 @@ __attribute__((weak)) void sQuestManagerExt::cCallQuestAnnounce::update() {
 }
 
 sQuestManagerExt::cCallQuestAnnounce::~cCallQuestAnnounce() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void sQuestManagerExt::cCallQuestAnnounce::createProperty(MtPropertyList& s) {

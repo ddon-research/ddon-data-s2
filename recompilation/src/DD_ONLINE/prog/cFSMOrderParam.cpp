@@ -87,6 +87,7 @@ const MtDTI& cFSMOrderParamBGMRequest::getDTI() const {
 }
 
 void cFSMOrderParamBGMRequest::setRequestEditType(u32 editType) {
+    // Approximate from the ELF
     mBgmRequestEditType = editType;
     if (editType == 31) {
         mBgmRequestType = 6;
@@ -325,6 +326,7 @@ const MtDTI& cFSMOrderParamCallEvent::getDTI() const {
 }
 
 cFSMOrderParamCallEvent::~cFSMOrderParamCallEvent() {
+    // Approximate from the ELF
     if (mNpcArray.mLength != 0) {
         u32 v0_0 = mNpcArray.mLength;
         unsigned int i0_3 = 0;
@@ -373,6 +375,7 @@ inline cFSMOrderParamCallEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cFSMOrderParamCallEvent::MyDTI cFSMOrderParamCallEvent::DTI("cFSMOrderParamCallEvent", &::cFSMOrderParam::DTI, 48ul, 0u, 0u);
 
 MtObject* cFSMOrderParamCallEvent::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMOrderParamCallEvent;
 }
 
@@ -734,6 +737,7 @@ const MtDTI& cFSMOrderParamSetEnemy::getDTI() const {
 }
 
 cFSMOrderParamSetEnemy::~cFSMOrderParamSetEnemy() {
+    // Approximate from the ELF
     if (mSetEnemyInfo.mLength != 0) {
         u32 v0_0 = mSetEnemyInfo.mLength;
         unsigned int i0_3 = 0;
@@ -968,6 +972,7 @@ inline cFSMOrderParamStartQuake::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cFSMOrderParamStartQuake::MyDTI cFSMOrderParamStartQuake::DTI("cFSMOrderParamStartQuake", &::cFSMOrderParam::DTI, 128ul, 0u, 0u);
 
 MtObject* cFSMOrderParamStartQuake::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMOrderParamStartQuake;
 }
 

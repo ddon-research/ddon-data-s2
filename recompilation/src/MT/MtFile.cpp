@@ -139,6 +139,7 @@ bool MtFile::isAsyncReading() const {
 }
 
 u32 MtFile::write(const void* in, u32 bytes) {
+    // Approximate from the ELF
     if (mDLCHandle == 0xFFFFFFFFu) {
         ssize_t writebytes = sceKernelWrite(mHandle, in, bytes);
         MtFile::mLastError = static_cast<FileError>(static_cast<unsigned int>(writebytes & (writebytes >> 63)));
@@ -154,6 +155,7 @@ u32 MtFile::write(const void* in, u32 bytes) {
 }
 
 u32 MtFile::seek(s32 offset, MtFile::SEEKBASE base) {
+    // Approximate from the ELF
     if (base != SEEKBASE_END) {
         if (base == SEEKBASE_CUR) {
             u32 t0 = mSeekPt;
@@ -327,6 +329,7 @@ u32 MtFile::getAsyncTransferredSize() const {
 }
 
 bool MtFile::isReadableMode(MtFile::MODE mode) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mode - 17) <= 5) {
         return static_cast<bool>((51ul >> static_cast<unsigned long>(static_cast<unsigned char>(mode + 239) & 31)) & 1ul);
     } else {
@@ -335,6 +338,7 @@ bool MtFile::isReadableMode(MtFile::MODE mode) {
 }
 
 bool MtFile::isWritableMode(MtFile::MODE mode) {
+    // Approximate from the ELF
     return static_cast<unsigned int>(mode - 19) <= 3;
 }
 
@@ -379,8 +383,16 @@ const MtDTI& MtFile::FileInfo::getDTI() const {
 }
 
 MtFile::FileInfo::FileInfo() {
-    DDON_STUB("MtFile::FileInfo::FileInfo")
-    /* stub */
+    // Approximate from the ELF
+    mLastWrite.mTime = 0;
+    mLastAccess.mTime = 0;
+    mCreation.mTime = 0;
+    mFindHandle = -1;
+    mFindReadSize = 0;
+    mFindReadPos = 0;
+    mLastErrorCode = 0;
+    mpFindBuffer = nullptr;
+    mStatBlockSize = 0;
 }
 
 __attribute__((noinline)) MtFile::FileInfo::~FileInfo() {
@@ -409,9 +421,9 @@ inline MtFile::FileInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 MtFile::FileInfo::MyDTI MtFile::FileInfo::DTI("MtFile::FileInfo", &::MtObject::DTI, 2144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtFile::FileInfo::MyDTI::newInstance() const {
-    DDON_STUB("MtFile::FileInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtFile::FileInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) MtFile::FileInfo;
 }
 
 MtFile::RealPath::RealPath(MT_CTSTR path) {

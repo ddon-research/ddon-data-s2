@@ -350,6 +350,7 @@ rMaterial* rModel::getMaterialResource() {
 }
 
 u32 rModel::getPrimitiveIndexFromParts(u32 parts_no) {
+    // Approximate from the ELF
     if (mPrimitiveNum != 0) {
         u32 i = 0;
         PRIMITIVE_INFO* p2 = mPrimitiveInfo;
@@ -377,6 +378,7 @@ rModel::~rModel() {
 }
 
 __attribute__((weak)) void rModel::initMaterial() {
+    // Approximate from the ELF
     sResource* t0 = sResource::mpInstance;
     cResource* t1 = t0->create(rMaterial::DTI, &mPath[0], 1u);
     mpMaterial = static_cast<rMaterial*>(t1);
@@ -439,6 +441,7 @@ inline rModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 rModel::MyDTI rModel::DTI("rModel", &::cResource::DTI, 672ul, 0u, 0u);
 
 MtObject* rModel::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rModel;
 }
 

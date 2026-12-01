@@ -80,6 +80,7 @@ void uGUINpcWindow::draw(cDraw* pDraw) {
 }
 
 void uGUINpcWindow::restart() {
+    // Approximate from the ELF
     mRequestRestart = true;
     mIsMessageWait = true;
     mMode = 0;
@@ -145,6 +146,7 @@ __attribute__((weak)) void uGUINpcWindow::setNpcName(MT_CTSTR name) {
 }
 
 MtVector2 uGUINpcWindow::getChoiceWindowPos() {
+    // Approximate from the ELF
     MtVector2 vRet;
     vRet.x = 0.0f;
     vRet.y = 0.0f;
@@ -225,6 +227,7 @@ __attribute__((weak)) void uGUINpcWindow::updateDisp(bool bInit) {
 }
 
 void uGUINpcWindow::updateInit() {
+    // Approximate from the ELF
     mIsMessageWaitTemp = true;
     mIsFinish = false;
     mIsDraw = true;
@@ -370,7 +373,6 @@ inline uGUINpcWindow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uGUINpcWindow::MyDTI uGUINpcWindow::DTI("uGUINpcWindow", &::uGUISystemMsg::DTI, 13600ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUINpcWindow::MyDTI::newInstance() const {
-    DDON_STUB("uGUINpcWindow::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUINpcWindow;
 }
 

@@ -58,6 +58,7 @@ __attribute__((weak)) void cGeomConvexHull::copy(const MtGeometry& input) {
 }
 
 void cGeomConvexHull::setMatrix(const MtMatrix& mat) {
+    // Approximate from the ELF
     mMat.m[0].x = mat.m[0].x;
     mMat.m[0].y = mat.m[0].y;
     mMat.m[0].z = mat.m[0].z;

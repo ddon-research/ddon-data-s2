@@ -26,6 +26,7 @@ class MtVector4;
 struct ScePadData;
 class cBrowserPS4;
 class sPadExt;
+class sVibrationExt;
 class uGUIOption;
 
 // Declarations
@@ -48,6 +49,7 @@ using u8 = unsigned char;
 class sPad : public cSystem
 {
     friend class cBrowserPS4;
+    friend class sVibrationExt;
     friend class uGUIOption;
 public:
     enum PAD_PORT_TYPE

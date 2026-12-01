@@ -81,6 +81,7 @@ __attribute__((weak)) void cSetQuestManager::resetPartyMemberInfo() {
 }
 
 void cSetQuestManager::resetPartyMemberInfo(u32 characterId) {
+    // Approximate from the ELF
     callbackGetSetQuestList(characterId, 0u);
     cMemberInfo* v0_0 = mpMemberInfo;
     cMemberInfo* p0_1 = v0_0;
@@ -116,8 +117,7 @@ inline cSetQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cSetQuestManager::MyDTI cSetQuestManager::DTI("cSetQuestManager", &::cQuestManagerBase::DTI, 64ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cSetQuestManager::MyDTI::newInstance() const {
-    DDON_STUB("cSetQuestManager::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cSetQuestManager;
 }
 
 const MtDTI& cSetQuestManager::cMemberInfo::getDTI() const {

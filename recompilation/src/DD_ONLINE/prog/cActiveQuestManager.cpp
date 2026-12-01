@@ -80,6 +80,7 @@ __attribute__((weak)) void cActiveQuestManager::cancelActiveQuest(nQuest::SCHEDU
 }
 
 void cActiveQuestManager::deleteActiveQuest(u32 characterId) {
+    // Approximate from the ELF
     cActiveQuestData* p0_0 = mpActiveQuestList;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; p0_0 += 1, i0_1 += 1u) {
         if (p0_0->mCharacterId == characterId) {
@@ -93,6 +94,7 @@ void cActiveQuestManager::deleteActiveQuest(u32 characterId) {
 }
 
 void cActiveQuestManager::deleteActiveQuestAll() {
+    // Approximate from the ELF
     cActiveQuestData* t0 = mpActiveQuestList;
     t0->mScheduleId[1] = 0;
     t0->mScheduleId[2] = 0;
@@ -127,6 +129,7 @@ __attribute__((weak)) void cActiveQuestManager::callbackNoticeSetActiveQuest(u32
 }
 
 void cActiveQuestManager::release() {
+    // Approximate from the ELF
     cActiveQuestData* t0 = mpActiveQuestList;
     t0->mScheduleId[1] = 0;
     t0->mScheduleId[2] = 0;
@@ -234,6 +237,7 @@ inline cActiveQuestManager::cActiveQuestData::MyDTI::MyDTI(MT_CTSTR class_name, 
 cActiveQuestManager::cActiveQuestData::MyDTI cActiveQuestManager::cActiveQuestData::DTI("cActiveQuestManager::cActiveQuestData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* cActiveQuestManager::cActiveQuestData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cActiveQuestManager::cActiveQuestData;
 }
 

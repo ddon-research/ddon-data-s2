@@ -3387,6 +3387,13 @@ inline void* cPawnActInterActNo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cPawnActInterActNo::cPawnActInterActNo() {
+    this->mDoActType = 2;
+    this->mDoActNo = 0xFFFFFFFF;
+    this->mDoAutoSituation = 0;
+    this->mDoEndMinFrame = 7.5f;
+}
+
 inline u32 cPawnActInterActNo::getDoActionNoCore() const {
     return this->mDoActNo;
 }
@@ -3552,6 +3559,12 @@ inline void* cPawnActInterMove::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cPawnActInterMove::cPawnActInterMove() {
+    this->mMovePosType = 4;
+    this->mEnableRangeActNo = -1;
+    this->mNearRange = -1.0f;
+}
+
 inline void* cPawnActInterMoveAlchemyTrap::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3615,6 +3628,9 @@ inline cPawnActInterRot::cPawnActInterRot() {
 
 inline void* cPawnActInterSearchCorePoint::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline cPawnActInterSearchCorePoint::cPawnActInterSearchCorePoint() {
 }
 
 inline void* cPawnActInterSearchMaskPoint::operator new(size_t sz, void* p_addr) {
@@ -3726,6 +3742,10 @@ inline void* cPawnActInterActMedalChange::operator new(size_t sz, u32 align) {
 
 inline void cPawnActInterActMedalChange::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPawnActInterActMedalChange::DTI)->memFree(p_addr);
+}
+
+inline void* cPawnActInterActNo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cPawnActInterActNo::DTI)->memAlloc(sz, align, ::cPawnActInterActNo::DTI.::MtDTI::getID());
 }
 
 inline void cPawnActInterActNo::operator delete(void* p_addr) {
@@ -3892,6 +3912,10 @@ inline void cPawnActInterLantern::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPawnActInterLantern::DTI)->memFree(p_addr);
 }
 
+inline void* cPawnActInterMove::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cPawnActInterMove::DTI)->memAlloc(sz, align, ::cPawnActInterMove::DTI.::MtDTI::getID());
+}
+
 inline void cPawnActInterMove::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPawnActInterMove::DTI)->memFree(p_addr);
 }
@@ -3958,6 +3982,10 @@ inline void* cPawnActInterRot::operator new(size_t sz, u32 align) {
 
 inline void cPawnActInterRot::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cPawnActInterRot::DTI)->memFree(p_addr);
+}
+
+inline void* cPawnActInterSearchCorePoint::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cPawnActInterSearchCorePoint::DTI)->memAlloc(sz, align, ::cPawnActInterSearchCorePoint::DTI.::MtDTI::getID());
 }
 
 inline void cPawnActInterSearchCorePoint::operator delete(void* p_addr) {

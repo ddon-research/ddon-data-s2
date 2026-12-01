@@ -32,6 +32,7 @@ void* cMenuDialogFlow::operator new(size_t sz, u32 align) {
 }
 
 cMenuDialogFlow::cMenuDialogFlow() {
+    // Approximate from the ELF
     mpGUISystemMsg = nullptr;
     mDialogId = 0;
     mRno = 0;
@@ -162,6 +163,7 @@ inline cMenuDialogFlow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cMenuDialogFlow::MyDTI cMenuDialogFlow::DTI("cMenuDialogFlow", &::cMenuSupport::DTI, 64ul, 0u, 0u);
 
 MtObject* cMenuDialogFlow::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cMenuDialogFlow;
 }
 
@@ -191,6 +193,7 @@ cMenuSupportList::cMenuSupportList() {
 }
 
 cMenuSupportList::~cMenuSupportList() {
+    // Approximate from the ELF
     releaseList();
 }
 
@@ -205,6 +208,7 @@ __attribute__((weak)) void cMenuSupportList::moveList(u32 listNum) {
 }
 
 void cMenuSupportList::createList(u32 listNum) {
+    // Approximate from the ELF
     mSortListCount = 0;
     mListNum = listNum;
     mMenuNum = 0;
@@ -257,6 +261,7 @@ void cMenuSupportList::createList(u32 listNum) {
 }
 
 __attribute__((weak)) void cMenuSupportList::createMenuList() {
+    // Approximate from the ELF
     mMenuNum = 0;
     s32* v0_3 = mpMenuList;
     if (v0_3 != nullptr) {
@@ -432,6 +437,7 @@ __attribute__((weak)) u32 cMenuSupportList::getPageNum() {
 }
 
 void cMenuSupportList::addBelowMenu(s32 menuId) {
+    // Approximate from the ELF
     stAddMenu* v0_0 = getEmptyAddMenu();
     if (v0_0 != nullptr) {
         u32 v0_2 = mAddMenuNum;
@@ -521,6 +527,7 @@ __attribute__((weak)) void cMenuSupportMenu::initialize(u32 menuMax) {
 }
 
 void cMenuSupportMenu::updateMenu() {
+    // Approximate from the ELF
     if (mpParentMenu == nullptr) {
         return;
     }
@@ -548,6 +555,7 @@ void cMenuSupportMenu::moveMenu(s32 cursorOrderId) {
 }
 
 void cMenuSupportMenu::createMenuListSimple() {
+    // Approximate from the ELF
     mMenuNum = mMenuMax;
     if (mMenuMax != 0) {
         s32* v0_0 = mpMenuList;
@@ -575,6 +583,7 @@ void cMenuSupportMenu::addMenuList(s32 menuId) {
 }
 
 void cMenuSupportMenu::convertMenuId(s32 from, s32 to) {
+    // Approximate from the ELF
     if (mMenuNum != 0) {
         s32* v0_1 = mpMenuList;
         unsigned int i0_0 = 0;

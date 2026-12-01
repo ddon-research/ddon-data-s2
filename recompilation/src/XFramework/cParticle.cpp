@@ -15,6 +15,7 @@
 #endif
 
 u32 cClothVertex::getParamBuffSize(u32 ClothType, u32 VertexNum) {
+    // Approximate from the ELF
     if (ClothType != 2) {
         if (ClothType != 1) {
             if (ClothType == 0) {
@@ -68,6 +69,7 @@ __attribute__((weak)) void cClothVertex::updateClothZigzagVertex(rEffectList::EF
 }
 
 void cClothVertex::applyWorldOffset(const MtVector3& Offset) {
+    // Approximate from the ELF
     if (mVertexNum != 0) {
         MtVector3* v0_0 = mPos;
         for (unsigned int i0_1 = 0;;) {

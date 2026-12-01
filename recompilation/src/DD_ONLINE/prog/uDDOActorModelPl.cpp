@@ -87,6 +87,7 @@ void uDDOActorModelPl::moveAfter() {
 }
 
 void uDDOActorModelPl::draw(cDraw* pDraw) {
+    // Approximate from the ELF
     if (!mEnable) {
         return;
     }
@@ -167,6 +168,7 @@ __attribute__((weak)) s32 uDDOActorModelPl::getArmorIndex(nCharacterData::EQUIP_
 }
 
 bool uDDOActorModelPl::isOkMrlCtrl() {
+    // Approximate from the ELF
     cpCharacterEdit* pedit = static_cast<cpCharacterEdit*>(mComponentMgr.getRootComponent()->find(cpCharacterEdit::DTI, true, true));
     if (pedit != nullptr) {
         if (pedit->isLoading()) {
@@ -260,8 +262,7 @@ inline uDDOActorModelPl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 uDDOActorModelPl::MyDTI uDDOActorModelPl::DTI("uDDOActorModelPl", &::uDDOActorModel::DTI, 12144ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uDDOActorModelPl::MyDTI::newInstance() const {
-    DDON_STUB("uDDOActorModelPl::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uDDOActorModelPl;
 }
 
 const MtDTI& uDDOActorModelPl::cColorCtrl::getDTI() const {

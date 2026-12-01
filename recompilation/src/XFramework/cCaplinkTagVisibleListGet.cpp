@@ -12,6 +12,7 @@
 #endif
 
 void nCaplink::TagVisibleListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mTagVisibleInfoTbl.mAutoDelete = true;
     if (mTagVisibleInfoTbl.mLength != 0) {

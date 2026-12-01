@@ -30,6 +30,7 @@ const MtDTI& rKeyConfigTextTable::getDTI() const {
 }
 
 rKeyConfigTextTable::~rKeyConfigTextTable() {
+    // Approximate from the ELF
 }
 
 MT_CTSTR rKeyConfigTextTable::getExt() const {
@@ -72,6 +73,7 @@ const nKeyConfigTextTable::cKeyText* rKeyConfigTextTable::getSortedData(u32 inde
 }
 
 void rKeyConfigTextTable::setCustomSortNo(u32 index, u32 customSortNo) {
+    // Approximate from the ELF
     if (index < mSortedArray.mLength) {
         if (mSortedArray.getBuffer()[static_cast<int>(index)] != nullptr) {
             static_cast<nKeyConfigTextTable::cKeyText*>(mSortedArray.getBuffer()[static_cast<int>(index)])->mCustomSortNo = customSortNo;
@@ -93,11 +95,13 @@ template nKeyConfigTextTable::cKeyText* rTbl2<nKeyConfigTextTable::cKeyText>::ge
 
 template bool rTbl2<nKeyConfigTextTable::cKeyText>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<nKeyConfigTextTable::cKeyText>::loadCore(MtDataReader&);
 
 template const nKeyConfigTextTable::cKeyText* rTbl2<nKeyConfigTextTable::cKeyText>::getData(unsigned int) const;
 
 template unsigned int rTbl2<nKeyConfigTextTable::cKeyText>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<nKeyConfigTextTable::cKeyText>::~rTbl2();
 

@@ -49,6 +49,7 @@ inline nCaplink::ReportReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 nCaplink::ReportReqCtx::MyDTI nCaplink::ReportReqCtx::DTI("ReportReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
 
 MtObject* nCaplink::ReportReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ReportReqCtx;
 }
 

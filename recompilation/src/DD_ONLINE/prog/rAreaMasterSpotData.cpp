@@ -49,6 +49,7 @@ inline cAreaMasterSpotDetailData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 cAreaMasterSpotDetailData::MyDTI cAreaMasterSpotDetailData::DTI("cAreaMasterSpotDetailData", &::cUIResource::DTI, 80ul, 0u, 0u);
 
 MtObject* cAreaMasterSpotDetailData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAreaMasterSpotDetailData;
 }
 
@@ -186,8 +187,10 @@ template bool rTbl2<cAreaMasterSpotData>::load(MtStream&);
 
 template bool rTbl2<cAreaMasterSpotDetailData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cAreaMasterRankData>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cAreaMasterSpotData>::loadCore(MtDataReader&);
 
 template bool rTbl2<cAreaMasterSpotDetailData>::loadCore(MtDataReader&);
@@ -204,9 +207,12 @@ template unsigned int rTbl2<cAreaMasterSpotData>::getDataNum() const;
 
 template unsigned int rTbl2<cAreaMasterSpotDetailData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cAreaMasterRankData>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cAreaMasterSpotData>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cAreaMasterSpotDetailData>::~rTbl2();
 

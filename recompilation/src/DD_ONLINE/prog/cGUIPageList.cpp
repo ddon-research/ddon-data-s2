@@ -131,6 +131,7 @@ __attribute__((weak)) void cGUIPageList::updateMouseTouchList() {
 }
 
 bool cGUIPageList::moveEvent(u32 eventId) {
+    // Approximate from the ELF
     if ((mFlags & 1u) != 0) {
         if (static_cast<int>(eventId) <= 57) {
             if (eventId == 4) {
@@ -258,6 +259,7 @@ __attribute__((weak)) bool cGUIPageList::evMovePage() {
 }
 
 s32 cGUIPageList::setItemIndex(s32 itemIndex) {
+    // Approximate from the ELF
     const s32 item_num = getItemNum();
     if (item_num > 0) {
         mItemIndex = static_cast<s32>(((item_num - 1) < static_cast<int>((itemIndex <= -1) ? 0u : static_cast<unsigned int>(itemIndex))) ? static_cast<unsigned int>(item_num - 1) : ((itemIndex <= -1) ? 0u : static_cast<unsigned int>(itemIndex)));

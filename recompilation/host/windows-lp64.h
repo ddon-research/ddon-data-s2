@@ -16,6 +16,9 @@
 // The load/save library (library/) and its sample add <algorithm>, <chrono>,
 // <cmath>, <cstdio>, <cstdlib>, <cstring>, <filesystem>, <fstream>,
 // <iterator>, <string>, <system_error>, <type_traits> and <unordered_set>.
+// The SDK stand-ins under host/sdk add <stdint.h>, <sys/types.h>, <time.h>
+// and <x86intrin.h> (`<sce_atomic.h>`'s, which the sources include after
+// their own declarations begin).
 //
 // A library header first included after this point would be parsed with the
 // wider `long` and fails loudly (its `long` and `long long` overloads
@@ -39,14 +42,18 @@
 #include <memory>
 #include <new>
 #include <set>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <string>
+#include <sys/types.h>
 #include <system_error>
+#include <time.h>
 #include <type_traits>
 #include <unordered_set>
 #include <utility>
 #include <vector>
+#include <x86intrin.h>
 
 #define long long long

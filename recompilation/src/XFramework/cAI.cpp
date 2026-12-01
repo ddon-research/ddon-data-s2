@@ -198,6 +198,7 @@ __attribute__((weak)) void cAIGraph::setSize(u32 num) {
 }
 
 void cAIGraph::setData(MtObject* obj, u32 index) {
+    // Approximate from the ELF
     if (mDeleteNode) {
         if (mpNode[index].mpCurrent != nullptr) {
             delete mpNode[index].mpCurrent;
@@ -230,6 +231,7 @@ __attribute__((weak)) void cAIGraph::setAreaSize(u32 num) {
 }
 
 void cAIGraph::setAreaData(MtObject* obj, u32 index) {
+    // Approximate from the ELF
     if (mDeleteArea) {
         if (mpArea[index].mpCurrent != nullptr) {
             delete mpArea[index].mpCurrent;
@@ -262,6 +264,7 @@ __attribute__((weak)) void cAIGraph::setAreaLinkSize(u32 size) {
 }
 
 void cAIGraph::insert(cAIGraph::Node* pNode, cAIGraph::Link* addLink) {
+    // Approximate from the ELF
     Link* v0_0;
     if (pNode->mpLink == nullptr) {
         pNode->mpLink = addLink;
@@ -282,6 +285,7 @@ void cAIGraph::insert(cAIGraph::Node* pNode, cAIGraph::Link* addLink) {
 }
 
 void cAIGraph::remove(cAIGraph::Node* pNode, cAIGraph::Link* removeLink) {
+    // Approximate from the ELF
     if (removeLink != pNode->mpLink) {
         Link* v0_1 = pNode->mpLink;
         for (;;) {

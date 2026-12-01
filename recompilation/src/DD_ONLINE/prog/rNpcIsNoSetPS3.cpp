@@ -66,11 +66,13 @@ template cNpcIsNoSetPS3* rTbl2<cNpcIsNoSetPS3>::getData(unsigned int);
 
 template bool rTbl2<cNpcIsNoSetPS3>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cNpcIsNoSetPS3>::loadCore(MtDataReader&);
 
 template const cNpcIsNoSetPS3* rTbl2<cNpcIsNoSetPS3>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cNpcIsNoSetPS3>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cNpcIsNoSetPS3>::~rTbl2();
 

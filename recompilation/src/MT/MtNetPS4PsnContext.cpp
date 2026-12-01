@@ -39,6 +39,7 @@ __attribute__((weak)) void MtNet::PS4Psn::Context::move() {
 }
 
 void MtNet::PS4Psn::Context::getUniqueId(MtNetUniqueId* uniq_id) {
+    // Approximate from the ELF
     if (uniq_id == nullptr) {
         return;
     }

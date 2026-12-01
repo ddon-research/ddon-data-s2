@@ -42,6 +42,7 @@ void cShlParamStateSurveillance::createProperty(MtPropertyList& s) {
 }
 
 void cShlParamStateSurveillance::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     stickOption = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 352);
     if (mArrayInfo.mLength != 0) {
@@ -90,6 +91,7 @@ const MtDTI& uShlStateSurveillance::getDTI() const {
 }
 
 uShlStateSurveillance::~uShlStateSurveillance() {
+    // Approximate from the ELF
     if (mCheckArray.mLength != 0) {
         u32 v0_0 = mCheckArray.mLength;
         unsigned int i0_3 = 0;

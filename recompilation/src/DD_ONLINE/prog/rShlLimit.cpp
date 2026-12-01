@@ -96,8 +96,10 @@ template bool rTbl2<cCustomShlLimit>::load(MtStream&);
 
 template bool rTbl2<cShlLimit>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCustomShlLimit>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cShlLimit>::loadCore(MtDataReader&);
 
 template const cCustomShlLimit* rTbl2<cCustomShlLimit>::getData(unsigned int) const;
@@ -108,7 +110,9 @@ template unsigned int rTbl2<cCustomShlLimit>::getDataNum() const;
 
 template unsigned int rTbl2<cShlLimit>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCustomShlLimit>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cShlLimit>::~rTbl2();
 

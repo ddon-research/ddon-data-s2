@@ -54,11 +54,13 @@ template cEmStatusAdj* rTbl2<cEmStatusAdj>::getData(unsigned int);
 
 template bool rTbl2<cEmStatusAdj>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEmStatusAdj>::loadCore(MtDataReader&);
 
 template const cEmStatusAdj* rTbl2<cEmStatusAdj>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEmStatusAdj>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEmStatusAdj>::~rTbl2();
 

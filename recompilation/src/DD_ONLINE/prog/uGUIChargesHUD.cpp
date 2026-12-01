@@ -89,6 +89,7 @@ __attribute__((weak)) void uGUIChargesHUD::sync() {
 }
 
 void uGUIChargesHUD::addData(u32 charges, u32 disp_flag, MT_CTSTR edit) {
+    // Approximate from the ELF
     mRefCharges[1].addData(charges, disp_flag, edit);
     mRefCharges[1].mSizeWFix = mRefCharges[1].mDefaultSize;
     (&mRefCharges[1])->update();
@@ -99,6 +100,7 @@ void uGUIChargesHUD::addData(u32 charges, u32 disp_flag, MT_CTSTR edit) {
 }
 
 void uGUIChargesHUD::addAttribute(u32 attr, u32 disp_flag) {
+    // Approximate from the ELF
     mRefCharges[1].addAttribute(attr, disp_flag);
     mRefCharges[1].mSizeWFix = mRefCharges[1].mDefaultSize;
     (&mRefCharges[1])->update();
@@ -124,6 +126,7 @@ void uGUIChargesHUD::updateInit() {
 }
 
 void uGUIChargesHUD::updateWait() {
+    // Approximate from the ELF
     (&mRefCharges[0])->update();
 }
 

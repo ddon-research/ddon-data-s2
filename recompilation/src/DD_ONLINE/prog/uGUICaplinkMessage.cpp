@@ -32,6 +32,7 @@ void* uGUICaplinkMessage::operator new(size_t sz, u32 align) {
 }
 
 uGUICaplinkMessage::~uGUICaplinkMessage() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -107,6 +108,7 @@ __attribute__((weak)) void uGUICaplinkMessage::moveEvent() {
 }
 
 void uGUICaplinkMessage::updateMove() {
+    // Approximate from the ELF
     mMain.mTextBox.uGUIBase::cReferenceUITextBox::update();
     (&mMain.mButton[0])->update();
     (&mMain.mButton[1])->update();
@@ -124,6 +126,7 @@ void uGUICaplinkMessage::updateExit() {
 }
 
 void uGUICaplinkMessage::eventDecide() {
+    // Approximate from the ELF
     cVerticalList* t0 = mpUDCtrl;
     if (t0 != nullptr) {
         if (t0->mCurrentPos != 0) {
@@ -183,6 +186,7 @@ void uGUICaplinkMessage::eventDecide() {
 }
 
 u32 uGUICaplinkMessage::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mData.mIsInputMode) {
         if (mpUDCtrl != nullptr) {
             if (mpUDCtrl->mCurrentPos == 1) {

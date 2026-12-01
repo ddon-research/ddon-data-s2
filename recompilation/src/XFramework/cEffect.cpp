@@ -11,6 +11,7 @@
 #endif
 
 bool cSynchronization::isRelation() const {
+    // Approximate from the ELF
     if (mpParent != nullptr) {
         if ((mpParent->mBeFlag - 1u) > 1u) {
             return false;

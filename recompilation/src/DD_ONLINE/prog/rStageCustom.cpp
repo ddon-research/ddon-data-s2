@@ -24,6 +24,7 @@ const MtDTI& rStageCustom::getDTI() const {
 }
 
 rStageCustom::~rStageCustom() {
+    // Approximate from the ELF
     if (mprParts != nullptr) {
         mprParts->release();
         mprParts = nullptr;

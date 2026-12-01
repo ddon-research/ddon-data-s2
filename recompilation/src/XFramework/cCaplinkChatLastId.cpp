@@ -50,6 +50,7 @@ inline nCaplink::ChatLastIdReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 nCaplink::ChatLastIdReqCtx::MyDTI nCaplink::ChatLastIdReqCtx::DTI("ChatLastIdReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
 
 MtObject* nCaplink::ChatLastIdReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ChatLastIdReqCtx;
 }
 

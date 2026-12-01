@@ -30,6 +30,7 @@ cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataFromIndex(u32 index) {
 }
 
 cOcdDamageInfo::stDamageData* cOcdDamageInfo::getOcdDataEnchantTarget(nDDOGame::ELEMENT_TYPE type) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(type - 2)) {
         case 0:
         {

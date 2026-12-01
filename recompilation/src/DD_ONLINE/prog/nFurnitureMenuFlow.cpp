@@ -41,6 +41,7 @@ __attribute__((weak)) void nFurnitureMenuFlow::cFurnitureGroupListItems::init(co
 }
 
 __attribute__((weak)) void nFurnitureMenuFlow::cFurnitureGroupListItems::release() {
+    // Approximate from the ELF
     if (mFurnitureGroups != nullptr) {
         mFurnitureGroups->release();
         mFurnitureGroups = nullptr;
@@ -109,6 +110,7 @@ bool nFurnitureMenuFlow::cFurnitureGroupListItems::isItemDisable(u32 itemIndex) 
 }
 
 bool nFurnitureMenuFlow::cFurnitureGroupListItems::PredicateItem(const nFurnitureMenuFlow::cFurnitureGroupListItems::cItem* a, const nFurnitureMenuFlow::cFurnitureGroupListItems::cItem* b, u32 param) {
+    // Approximate from the ELF
     if (a != nullptr) {
         if (b != nullptr) {
             u32 t0 = a->getSortNo();
@@ -153,6 +155,7 @@ __attribute__((weak)) void nFurnitureMenuFlow::cFurnitureListItems::init(u32 fur
 }
 
 __attribute__((weak)) void nFurnitureMenuFlow::cFurnitureListItems::release() {
+    // Approximate from the ELF
     mGroupId = 0xFFFFFFFF;
     if (mFurnitureLayouts != nullptr) {
         mFurnitureLayouts->release();
@@ -224,6 +227,7 @@ __attribute__((weak)) void nFurnitureMenuFlow::cFurnitureListItems::add(const nF
 }
 
 bool nFurnitureMenuFlow::cFurnitureListItems::PredicateInfo(const nFurnitureMenuFlow::cFurnitureListItems::cInfo* a, const nFurnitureMenuFlow::cFurnitureListItems::cInfo* b, u32 param) {
+    // Approximate from the ELF
     if (a != nullptr) {
         if (b != nullptr) {
             u32 t0 = a->getSortNo();
@@ -235,6 +239,7 @@ bool nFurnitureMenuFlow::cFurnitureListItems::PredicateInfo(const nFurnitureMenu
 }
 
 bool nFurnitureMenuFlow::cFurnitureListItems::PredicateItem(const nFurnitureMenuFlow::cFurnitureListItems::cItem* a, const nFurnitureMenuFlow::cFurnitureListItems::cItem* b, u32 param) {
+    // Approximate from the ELF
     if (a != nullptr) {
         if (b != nullptr) {
             u32 t0 = a->getSortNo();
@@ -261,6 +266,7 @@ inline nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI::MyDTI(MT_CTSTR cla
 nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI nFurnitureMenuFlow::cFurnitureListItems::cItem::DTI("cFurnitureListItems::cItem", &::nFurnitureMenuFlow::cElement::DTI, 48ul, 0u, 0u);
 
 MtObject* nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nFurnitureMenuFlow::cFurnitureListItems::cItem;
 }
 

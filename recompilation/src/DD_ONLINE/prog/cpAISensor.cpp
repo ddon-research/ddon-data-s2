@@ -78,6 +78,7 @@ __attribute__((weak)) void cpAISensor::setSensorRes(rAISensor* pRes) {
 }
 
 void cpAISensor::move() {
+    // Approximate from the ELF
     if (isActive()) {
         u32 node_num = mpNodes.mLength;
         if (node_num != 0) {
@@ -102,6 +103,7 @@ __attribute__((weak)) void cpAISensor::searchSensor(MtTypedArray<uDDOModel>& dst
 }
 
 void cpAISensor::searchSensor(MtTypedArray<cGeneralPoint>& dst, const cAISensorGetParam& param) {
+    // Approximate from the ELF
     u32 node_num = mpNodes.mLength;
     if (node_num != 0) {
         for (unsigned int i0_8 = 0;;) {

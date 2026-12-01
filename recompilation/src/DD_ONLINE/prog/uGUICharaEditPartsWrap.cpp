@@ -120,6 +120,7 @@ void uGUICharaEditPartsWrap::cPartsBase::setOrgInst(cGUIInstNull* pNull) {
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::deleteInstance(uGUICharacterEdit* pUnit) {
+    // Approximate from the ELF
     if (mInst.mpUnit == nullptr) {
         return;
     }
@@ -177,10 +178,12 @@ f32 uGUICharaEditPartsWrap::cPartsBase::getSelectIdx(u32 idx, nCharacterEdit::PA
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::setEditType(s32 idx, s32 n) {
+    // Approximate from the ELF
     mEditType.elems[(static_cast<unsigned int>(idx) <= 5) ? static_cast<unsigned int>(idx) : 0u] = n;
 }
 
 s32 uGUICharaEditPartsWrap::cPartsBase::getEditType(s32 idx) const {
+    // Approximate from the ELF
     return mEditType.elems[(static_cast<unsigned int>(idx) <= 5) ? static_cast<unsigned int>(idx) : 0u];
 }
 
@@ -221,6 +224,7 @@ uGUICharaEditPartsWrap::cPartsBase* uGUICharaEditPartsWrap::cPartsBase::getChild
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
     u32 length = mChildArray.mLength;
     if (length != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -237,6 +241,7 @@ void uGUICharaEditPartsWrap::cPartsBase::callbackApplyUndoRedo(cUndoData& undoDa
 }
 
 void uGUICharaEditPartsWrap::cPartsBase::callbackEditDefault() {
+    // Approximate from the ELF
     u32 length = mChildArray.mLength;
     if (length != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -260,6 +265,7 @@ void uGUICharaEditPartsWrap::cPartsBase::moveInputPartsAlways() {
 }
 
 __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsBase::moveEventParts(u32 inputEvent) {
+    // Approximate from the ELF
     switch (inputEvent - 89u) {
         case 0:
         {
@@ -435,6 +441,7 @@ __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsSlider::update() {
 }
 
 MtVector2 uGUICharaEditPartsWrap::cPartsSlider::getPointerPos(uGUIBase* pBase) {
+    // Approximate from the ELF
     return (&mRefSlider)->getPointerPos();
 }
 
@@ -465,6 +472,7 @@ void uGUICharaEditPartsWrap::cPartsSlider::evInputPartsOpen() {
 }
 
 void uGUICharaEditPartsWrap::cPartsSlider::evInputPartsDecide() {
+    // Approximate from the ELF
     uGUICharacterEdit* t0 = mpGuiCharacterEdit;
     if (t0 != nullptr) {
         u32 t1 = t0->evParts(static_cast<cPartsBase*>(this), nCharacterEdit::PARTS_EVENT_DECIDE, false);
@@ -491,6 +499,7 @@ void uGUICharaEditPartsWrap::cPartsSlider::evInputPartsDecide() {
 }
 
 void uGUICharaEditPartsWrap::cPartsSlider::evInputPartsClose() {
+    // Approximate from the ELF
     if (mpGuiCharacterEdit != nullptr) {
         mpGuiCharacterEdit->evCloseSubChild();
         u32 hPos = mRefSlider.getSliderPos();
@@ -527,6 +536,7 @@ void uGUICharaEditPartsWrap::cPartsSlider::evChangeFocus(nCharacterEdit::DIR dir
 }
 
 void uGUICharaEditPartsWrap::cPartsSlider::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -547,6 +557,7 @@ void uGUICharaEditPartsWrap::cPartsSlider::callbackApplyUndoRedo(cUndoData& undo
 }
 
 void uGUICharaEditPartsWrap::cPartsSlider::callbackEditDefault() {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -646,6 +657,7 @@ __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsImage::setToDecidedPoin
 }
 
 s32 uGUICharaEditPartsWrap::cPartsImage::findDecidedIndex(s32 editParam) {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -709,6 +721,7 @@ void uGUICharaEditPartsWrap::cPartsImage::moveEventParts(u32 inputEvent) {
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -726,6 +739,7 @@ void uGUICharaEditPartsWrap::cPartsImage::callbackApplyUndoRedo(cUndoData& undoD
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::callbackEditDefault() {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -822,6 +836,7 @@ uGUICharaEditPartsWrap::cPartsImage::cObject::cObject() {
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::cObject::deleteInstance() {
+    // Approximate from the ELF
     if (mInst.mpUnit == nullptr) {
         return;
     }
@@ -834,6 +849,7 @@ void uGUICharaEditPartsWrap::cPartsImage::cObject::deleteInstance() {
 }
 
 void uGUICharaEditPartsWrap::cPartsImage::cObject::setFocus(bool b) {
+    // Approximate from the ELF
     mFocus = b;
     if ((mObjectFlag & 1u) != 0) {
         if (mpInstImage != nullptr) {
@@ -1001,6 +1017,7 @@ void uGUICharaEditPartsWrap::cPartsColor::moveEventParts(u32 inputEvent) {
 }
 
 void uGUICharaEditPartsWrap::cPartsColor::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1018,6 +1035,7 @@ void uGUICharaEditPartsWrap::cPartsColor::callbackApplyUndoRedo(cUndoData& undoD
 }
 
 void uGUICharaEditPartsWrap::cPartsColor::callbackEditDefault() {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1108,6 +1126,7 @@ uGUICharaEditPartsWrap::cPartsColor::cObject::cObject() {
 }
 
 void uGUICharaEditPartsWrap::cPartsColor::cObject::deleteInstance() {
+    // Approximate from the ELF
     if (mInst.mpUnit == nullptr) {
         return;
     }
@@ -1200,6 +1219,7 @@ void uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsDecide() {
 }
 
 void uGUICharaEditPartsWrap::cPartsColorEye::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1223,6 +1243,7 @@ void uGUICharaEditPartsWrap::cPartsColorEye::callbackApplyUndoRedo(cUndoData& un
 }
 
 void uGUICharaEditPartsWrap::cPartsColorEye::callbackEditDefault() {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1302,6 +1323,7 @@ void uGUICharaEditPartsWrap::cPartsColorHairAll::evInputPartsOpen() {
 }
 
 void uGUICharaEditPartsWrap::cPartsColorHairAll::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1324,6 +1346,7 @@ void uGUICharaEditPartsWrap::cPartsColorHairAll::callbackApplyUndoRedo(cUndoData
 }
 
 void uGUICharaEditPartsWrap::cPartsColorHairAll::callbackEditDefault() {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1378,6 +1401,7 @@ void uGUICharaEditPartsWrap::cPartsPulldown::setFocus(bool b) {
 }
 
 MtVector2 uGUICharaEditPartsWrap::cPartsPulldown::getPointerPos(uGUIBase* pBase) {
+    // Approximate from the ELF
     return (&mRefPulldown)->getPointerPos();
 }
 
@@ -1457,6 +1481,7 @@ u32 uGUICharaEditPartsWrap::cPartsPulldown::evCtrlPartsMouseClick(cControl::Mess
 }
 
 void uGUICharaEditPartsWrap::cPartsPulldown::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1473,6 +1498,7 @@ void uGUICharaEditPartsWrap::cPartsPulldown::callbackApplyUndoRedo(cUndoData& un
 }
 
 void uGUICharaEditPartsWrap::cPartsPulldown::callbackEditDefault() {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1549,6 +1575,7 @@ __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMask::moveEventParts(u3
 }
 
 void uGUICharaEditPartsWrap::cPartsMask::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1565,6 +1592,7 @@ void uGUICharaEditPartsWrap::cPartsMask::callbackApplyUndoRedo(cUndoData& undoDa
 }
 
 void uGUICharaEditPartsWrap::cPartsMask::callbackEditDefault() {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1603,6 +1631,7 @@ __attribute__((noinline)) uGUICharaEditPartsWrap::cPartsRadioButton::~cPartsRadi
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioButton::deleteInstance(uGUICharacterEdit* pUnit) {
+    // Approximate from the ELF
     mRefRadioButton.deleteInstance();
     if (mInst.mpUnit == nullptr) {
         return;
@@ -1616,6 +1645,7 @@ void uGUICharaEditPartsWrap::cPartsRadioButton::deleteInstance(uGUICharacterEdit
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioButton::update() {
+    // Approximate from the ELF
     mRefRadioButton.uGUIBase::cReferenceUIRadioButton::setFocus(mFocus);
     if (mFocus) {
         if (mOldFocus) {
@@ -1675,6 +1705,7 @@ void uGUICharaEditPartsWrap::cPartsRadioButton::evInputPartsDecide() {
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioButton::callbackApplyUndoRedo(cUndoData& undoData) {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1699,6 +1730,7 @@ void uGUICharaEditPartsWrap::cPartsRadioButton::callbackApplyUndoRedo(cUndoData&
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioButton::callbackEditDefault() {
+    // Approximate from the ELF
     u32 v0_8 = mChildArray.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -1755,6 +1787,7 @@ __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsRadioSlider::update() {
 }
 
 MtVector2 uGUICharaEditPartsWrap::cPartsRadioSlider::getPointerPos(uGUIBase* pBase) {
+    // Approximate from the ELF
     return (&mRefRadioButton)->getPointerPos();
 }
 
@@ -1809,6 +1842,7 @@ void uGUICharaEditPartsWrap::cPartsRadioSlider::evInputPartsClose() {
 }
 
 void uGUICharaEditPartsWrap::cPartsRadioSlider::evChangeFocus(nCharacterEdit::DIR dir, bool in) {
+    // Approximate from the ELF
     if (in) {
         return;
     }
@@ -2006,6 +2040,7 @@ u32 uGUICharaEditPartsWrap::cPartsMyName::evCtrlPartsMouseClick(cControl::Messag
 }
 
 void uGUICharaEditPartsWrap::cPartsMyName::evInputPartsOpen() {
+    // Approximate from the ELF
     mTextFirst.uGUIBase::cReferenceUITextBox::setFocus(false);
     if (static_cast<unsigned int>(strlen(mTextFirst.mMsg.ptr())) != 0) {
         mpGuiCharacterEdit->mNameInputed[0] = true;
@@ -2085,6 +2120,7 @@ const MtDTI& uGUICharaEditPartsWrap::cPartsHList::getDTI() const {
 }
 
 uGUICharaEditPartsWrap::cPartsHList::~cPartsHList() {
+    // Approximate from the ELF
 }
 
 void uGUICharaEditPartsWrap::cPartsHList::setFocus(bool b) {

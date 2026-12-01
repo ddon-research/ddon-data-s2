@@ -129,6 +129,7 @@ const MtDTI& sEnvMapManager::cManageEnvMapField::getDTI() const {
 }
 
 sEnvMapManager::cManageEnvMapField::~cManageEnvMapField() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void sEnvMapManager::cManageEnvMapField::draw(cDraw* pdraw) {

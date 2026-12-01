@@ -66,6 +66,7 @@ void cLightQuestManager::move() {
 }
 
 void cLightQuestManager::getQuestList() {
+    // Approximate from the ELF
     const u32 questNum = getQuestNum();
     if (questNum != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -106,6 +107,7 @@ __attribute__((weak)) void cLightQuestManager::callbackOrder(u32 errorCode) {
 }
 
 void cLightQuestManager::requestGpComplete() {
+    // Approximate from the ELF
     cQuestSvRequest* t0 = cQuestSvRequestManager::pushRequest(cQuestSvReqGpCompleteLightQuestList::DTI);
     if (t0 != nullptr) {
         t0->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::cLightQuestManager::callbackGpComplete));
@@ -150,6 +152,7 @@ cLightQuestManager::cLightQuestManager() : cQuestManagerBase("Board quest") {
 }
 
 cLightQuestManager::~cLightQuestManager() {
+    // Approximate from the ELF
     if (mLightQuestInfo.mLength != 0) {
         u32 v0_0 = mLightQuestInfo.mLength;
         unsigned int i0_3 = 0;
@@ -190,6 +193,7 @@ const MtDTI& cLightQuestManager::cLightQuestInfo::getDTI() const {
 }
 
 cLightQuestManager::cLightQuestInfo::~cLightQuestInfo() {
+    // Approximate from the ELF
 }
 
 inline cLightQuestManager::cLightQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

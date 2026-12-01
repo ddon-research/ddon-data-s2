@@ -63,6 +63,7 @@ void cTalkMsgData::setMsgData(rGUIMessage* pMsgData) {
 }
 
 void cTalkMsgData::setMsgSetData(rMsgSet* pMsgSetData) {
+    // Approximate from the ELF
     if (pMsgSetData == nullptr) {
         return;
     }
@@ -102,6 +103,7 @@ void cTalkMsgData::setDispGrpNo(u32 GrpNo) {
 }
 
 void cTalkMsgData::setDispGrpSerialNo(u32 SerialNo) {
+    // Approximate from the ELF
     mDispPageNo = 0;
     if (mpMsgSetData != nullptr) {
         if (mpMsgSetData->mArray.mLength != 0) {
@@ -161,6 +163,7 @@ __attribute__((weak)) u32 cTalkMsgData::getDispTime() {
 }
 
 MT_CTSTR cTalkMsgData::getMessage(u32 GrpNo, u32 PageNo) {
+    // Approximate from the ELF
     mDispGrpNo = GrpNo;
     mDispPageNo = PageNo;
     if (mpMsgSetData != nullptr) {
@@ -220,6 +223,7 @@ __attribute__((weak)) void cTalkMsgData::setDispGrpNoFromGrpType(u32 GrpType, bo
 }
 
 bool cTalkMsgData::isExistGrpType(u32 GrpType, bool IsChkHistory) {
+    // Approximate from the ELF
     bool b1_0;
     if (mpMsgSetData == nullptr) {
         b1_0 = false;

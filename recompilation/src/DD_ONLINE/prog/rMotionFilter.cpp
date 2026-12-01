@@ -52,11 +52,13 @@ template cMotionFilter* rTbl2<cMotionFilter>::getData(unsigned int);
 
 template bool rTbl2<cMotionFilter>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cMotionFilter>::loadCore(MtDataReader&);
 
 template const cMotionFilter* rTbl2<cMotionFilter>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cMotionFilter>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cMotionFilter>::~rTbl2();
 

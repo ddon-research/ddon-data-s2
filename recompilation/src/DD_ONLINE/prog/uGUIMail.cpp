@@ -172,6 +172,7 @@ __attribute__((weak)) void uGUIMail::setControlPoint(s32 point) {
 }
 
 void uGUIMail::setBtnCursor(s32 point) {
+    // Approximate from the ELF
     (&mBtn)->setFocus(false);
     mReceiveBtn.uGUIBase::cReferenceUIIconButton::setFocus(false);
     mReceiveBtn.setSelected(false);
@@ -248,8 +249,7 @@ __attribute__((weak)) u32 uGUIMail::evCtrlBtnClick(cControl::Message* msg) {
 }
 
 __attribute__((weak)) MtObject* uGUIMail::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMail::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIMail;
 }
 
 const MtDTI& uGUIMail::cTabData::getDTI() const {
@@ -262,6 +262,7 @@ uGUIMail::cTabData::cTabData() {
 }
 
 uGUIMail::cTabData::~cTabData() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIMail::cTabData::init(uGUIMail* pOwner, uGUIMail::MAIL_TAB tabType) {

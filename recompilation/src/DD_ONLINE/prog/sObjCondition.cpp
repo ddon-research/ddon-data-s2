@@ -86,6 +86,7 @@ __attribute__((weak)) bool sObjCondition::checkAnnihilation(u32 OcdUID, u32 othe
 }
 
 const cOcdPriorityParam* sObjCondition::getPriorityData(u32 OcdUID) const {
+    // Approximate from the ELF
     cOcdPriorityParam* v2_0;
     if (mpPriOrityTable == nullptr) {
         v2_0 = nullptr;
@@ -149,6 +150,7 @@ __attribute__((weak)) u32 sObjCondition::convertElementToOcd(nDDOGame::ELEMENT_T
 }
 
 void sObjCondition::createResource() {
+    // Approximate from the ELF
     rOcdPriorityParam* pRes = static_cast<rOcdPriorityParam*>(sArchiveManager::getInstance()->createRes("game_common", "RES_ID_OCD_PRIORITY", 1u, false));
     if (pRes != nullptr) {
         if (mpPriOrityTable != pRes) {
@@ -249,6 +251,7 @@ void sObjCondition::releaseResource() {
 }
 
 __attribute__((weak)) void sObjCondition::cheatCheck() {
+    // Approximate from the ELF
     f32 t0 = sWorkRate::getInstance()->calc(3u);
     mSendInterval = mSendInterval + t0;
     if (450.0f > mSendInterval) {

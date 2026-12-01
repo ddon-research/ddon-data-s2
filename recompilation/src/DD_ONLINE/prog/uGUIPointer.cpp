@@ -34,6 +34,7 @@ void* uGUIPointer::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIPointer::~uGUIPointer() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -152,6 +153,7 @@ __attribute__((weak)) void uGUIPointer::setupPosFromReq() {
 }
 
 void uGUIPointer::adjustScale() {
+    // Approximate from the ELF
     if (mpInstNullPointer == nullptr) {
         return;
     }
@@ -210,6 +212,7 @@ void uGUIPointer::adjustScale() {
 }
 
 bool uGUIPointer::isForceSamplerLinear(cGUIObject* pObj) const {
+    // Approximate from the ELF
     if (!this->uGUIBase::isForceSamplerLinear(pObj)) {
         if (mpInstNullPointer != nullptr) {
             if (mpInstNullPointer->mScale.x > 1.0f) {
@@ -236,7 +239,6 @@ inline uGUIPointer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 uGUIPointer::MyDTI uGUIPointer::DTI("uGUIPointer", &::uGUIBase::DTI, 3200ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPointer::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPointer::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPointer;
 }
 

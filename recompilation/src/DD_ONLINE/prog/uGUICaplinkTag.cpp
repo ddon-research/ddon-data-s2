@@ -39,6 +39,7 @@ void* uGUICaplinkTag::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUICaplinkTag::~uGUICaplinkTag() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -278,7 +279,20 @@ inline uGUICaplinkTag::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 uGUICaplinkTag::cListInfo::MyDTI uGUICaplinkTag::cListInfo::DTI("uGUICaplinkTag::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICaplinkTag::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkTag::cListInfo::MyDTI::newInstance")
-    return nullptr;
+    uGUICaplinkTag::cListInfo* t1 = static_cast<uGUICaplinkTag::cListInfo*>(
+        MtMemoryAllocator::getAllocator(uGUICaplinkTag::cListInfo::DTI)->memAlloc(
+            sizeof(uGUICaplinkTag::cListInfo), 16u, uGUICaplinkTag::cListInfo::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUICaplinkTag::cListInfo(*t1);
+    return t1;
 }
 

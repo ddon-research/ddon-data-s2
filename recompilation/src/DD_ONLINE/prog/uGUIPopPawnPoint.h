@@ -255,6 +255,14 @@ inline void uGUIPopPawnPoint::setPawnId(u32 id) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIPopPawnPoint::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopPawnPoint::DTI);
+}
+
+inline void* uGUIPopPawnPoint::operator new(size_t sz, u32 align) {
+    return uGUIPopPawnPoint::getAllocator()->memAlloc(sz, align, uGUIPopPawnPoint::DTI.getID());
+}
+
 inline void uGUIPopPawnPoint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopPawnPoint::DTI)->memFree(p_addr);
 }

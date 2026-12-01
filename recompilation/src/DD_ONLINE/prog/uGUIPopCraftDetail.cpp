@@ -41,6 +41,7 @@ void* uGUIPopCraftDetail::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIPopCraftDetail::~uGUIPopCraftDetail() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -141,7 +142,6 @@ inline uGUIPopCraftDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 uGUIPopCraftDetail::MyDTI uGUIPopCraftDetail::DTI("uGUIPopCraftDetail", &::uGUIBase::DTI, 5216ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopCraftDetail::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopCraftDetail::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPopCraftDetail;
 }
 

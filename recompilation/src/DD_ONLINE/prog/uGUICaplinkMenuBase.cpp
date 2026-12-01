@@ -41,6 +41,7 @@ const MtDTI& uGUICaplinkMenuBase::getDTI() const {
 }
 
 __attribute__((noinline)) uGUICaplinkMenuBase::~uGUICaplinkMenuBase() {
+    // Approximate from the ELF
 }
 
 void uGUICaplinkMenuBase::createProperty(MtPropertyList& s) {
@@ -77,6 +78,7 @@ void uGUICaplinkMenuBase::kill() {
 }
 
 void uGUICaplinkMenuBase::updatePtr() {
+    // Approximate from the ELF
     if (mpGUITextBox != nullptr) {
         if (!mpGUITextBox->isEnable()) {
             mpGUITextBox = nullptr;
@@ -313,6 +315,7 @@ __attribute__((weak)) void uGUICaplinkMenuBase::addSubMenu(MT_CTSTR pMsg, bool i
 }
 
 bool uGUICaplinkMenuBase::isEndSubMenu() {
+    // Approximate from the ELF
     unsigned int v3_3;
     if (mpGUIPopCmd != nullptr) {
         v3_3 = 0;
@@ -352,6 +355,7 @@ bool uGUICaplinkMenuBase::isEndSubMenu() {
 }
 
 u32 uGUICaplinkMenuBase::callbackCmd(MtObject* pCaller, MtObject* pVal) {
+    // Approximate from the ELF
     if (pVal != nullptr) {
         const MtDTI& t0 = pVal->getDTI();
         MT_CTSTR v0_1 = uGUICaplinkMenuBase::cCmdVal::DTI.mName;
@@ -379,6 +383,7 @@ void uGUICaplinkMenuBase::setOwnerChatInfo(s32 id_type, MT_CTSTR id) {
 }
 
 void uGUICaplinkMenuBase::callPointer() {
+    // Approximate from the ELF
     if (mpInstNullPointer != nullptr) {
         sGUI* spill80 = sGUI::getInstance();
         MtVector2 frame64(uGUIBase::getInstanceScreenPos(static_cast<cGUIInstance*>(mpInstNullPointer), mPos));

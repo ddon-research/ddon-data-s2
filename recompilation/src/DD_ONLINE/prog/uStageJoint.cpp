@@ -114,6 +114,7 @@ __attribute__((weak)) void uStageJointCtrl::kill() {
 }
 
 void uStageJointCtrl::updatePtr() {
+    // Approximate from the ELF
     u32 v0_0 = mJointMdlAry.mLength;
     if (v0_0 != 0) {
         for (unsigned int i0_1 = 0;;) {
@@ -178,6 +179,7 @@ bool uStageJointCtrl::calcJointArea(const MtVector3& pos, s32& outX, s32& outZ) 
 }
 
 bool uStageJointCtrl::isSetup() {
+    // Approximate from the ELF
     if (!mIsSetup) {
         return false;
     }
@@ -211,6 +213,7 @@ __attribute__((weak)) bool uStageJointCtrl::isSbc(s32 x, s32 z) {
 }
 
 bool uStageJointCtrl::isSbc(s32 areaNo) {
+    // Approximate from the ELF
     if (mJointMdlAry.mLength != 0) {
         u32 i = 0;
         do {
@@ -239,6 +242,7 @@ cSplitBgm* uStageJointCtrl::getSplitBgmInfo() {
 }
 
 cSplitBgm* uStageJointCtrl::getSplitBgmInfo(const MtVector3& targetPos) {
+    // Approximate from the ELF
     if (mpJointArea != nullptr) {
         MtVector3 frame56(sWorldOffset::getInstance()->getRealPos(targetPos));
         if (mpJointArea != nullptr) {
@@ -292,6 +296,7 @@ __attribute__((weak)) uSoundOcclusion* uStageJointCtrl::getSoundOcclusion() {
 }
 
 void uStageJointCtrl::stopMoveUnitLight(bool sleep) {
+    // Approximate from the ELF
     if (mJointMdlAry.mLength != 0) {
         u32 v0_0 = mJointMdlAry.mLength;
         unsigned int i0_9 = 0;
@@ -412,6 +417,7 @@ const MtDTI& uStageJointMdl::getDTI() const {
 }
 
 uStageJointMdl::~uStageJointMdl() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uStageJointMdl::setup() {
@@ -425,6 +431,7 @@ __attribute__((weak)) void uStageJointMdl::move() {
 }
 
 void uStageJointMdl::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -641,8 +648,32 @@ __attribute__((weak)) void uStageJointMdl::loadResource() {
 }
 
 __attribute__((weak)) void uStageJointMdl::setResource() {
-    DDON_STUB("uStageJointMdl::setResource")
-    /* stub */
+    if (mpMdlRsrc != nullptr) {
+        mpMdlSchdl = new (16u) uScheduler;
+        if (mpMdlSchdl != nullptr) {
+            mpMdlSchdl->setData(mpMdlRsrc);
+            sUnit::getInstance()->addBottom(LINE_1, mpMdlSchdl, u64(0));
+            mpMdlSchdl->setPause(true);
+            mpMdlSchdl->setPauseToFullStop(true);
+        }
+        if (mpMdlRsrc != nullptr) {
+            mpMdlRsrc->release();
+            mpMdlRsrc = nullptr;
+        }
+    }
+    if (mpLightSdlRsrc != nullptr) {
+        mpLightSchdl = new (16u) uScheduler;
+        if (mpLightSchdl != nullptr) {
+            mpLightSchdl->setData(mpLightSdlRsrc);
+            mpLightSchdl->setPause(true);
+            sUnit::getInstance()->addBottom(LINE_1, mpLightSchdl, u64(0));
+        }
+        if (mpLightSdlRsrc != nullptr) {
+            mpLightSdlRsrc->release();
+            mpLightSdlRsrc = nullptr;
+        }
+    }
+    mIsSetResource = true;
 }
 
 __attribute__((weak)) void uStageJointMdl::updateGrassReceiver() {
@@ -651,6 +682,7 @@ __attribute__((weak)) void uStageJointMdl::updateGrassReceiver() {
 }
 
 void uStageJointMdl::movePlantTree() {
+    // Approximate from the ELF
     if (mpPlantTree == nullptr) {
         return;
     } else {

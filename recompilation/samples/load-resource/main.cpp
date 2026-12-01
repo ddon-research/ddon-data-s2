@@ -22,15 +22,38 @@
 
 namespace {
 
+// The command line's options, each a value as given.
 struct Options {
-    ddon::LoadOptions load;
-    const char* save_path = nullptr;
+    const char* save = nullptr;
     const char* list = nullptr;
-    // The file a trap names: the one loading when it happened.
-    const char* current = nullptr;
+    const char* data = nullptr;
+    const char* game_path = nullptr;
+    const char* inner = nullptr;
 };
 
-Options g_options;
+// Each option's flag.
+struct Flag {
+    const char* name;
+    const char* Options::*value;
+};
+constexpr Flag kFlags[] = {
+    {"--save", &Options::save},           {"--list", &Options::list},   {"--data", &Options::data},
+    {"--game-path", &Options::game_path}, {"--inner", &Options::inner},
+};
+
+// `--inner`'s values.
+struct InnerMode {
+    const char* name;
+    ddon::InnerLoads mode;
+};
+constexpr InnerMode kInnerModes[] = {
+    {"in-place", ddon::InnerLoads::in_place},
+    {"placeholder", ddon::InnerLoads::placeholder},
+    {"isolate", ddon::InnerLoads::isolate},
+};
+
+// The file a trap names: the one loading when it happened.
+const char* g_current = nullptr;
 
 int usage(const char* program) {
     std::fprintf(stderr,
@@ -51,7 +74,7 @@ int usage(const char* program) {
 [[noreturn]] void on_trap(const char* name) {
     std::fflush(stdout);
     std::fprintf(stderr, "load-resource: %s: the load reached %s, which the reconstruction lacks\n",
-                 g_options.current != nullptr ? g_options.current : "(no file)", name);
+                 g_current != nullptr ? g_current : "(no file)", name);
     std::_Exit(3);
 }
 
@@ -98,9 +121,9 @@ const char* route_name(ddon::SaveRoute route) {
 // Returns 0 for a whole load (and a round trip, when saving), else 1.
 int run_one(const char* root, const char* path, const ddon::LoadOptions& load,
             const char* save_path) {
-    g_options.current = path;
+    g_current = path;
     ddon::LoadResult result = ddon::load_file(root, path, load);
-    std::printf("%s: %s, read %u of %u bytes\n", root, ddon::status_name(result.status),
+    std::printf("%s %s: %s, read %u of %u bytes\n", root, path, ddon::status_name(result.status),
                 static_cast<unsigned>(result.consumed), static_cast<unsigned>(result.size));
     for (const std::string& stub : result.stubs) {
         std::printf("  stub reached: %s\n", stub.c_str());
@@ -137,40 +160,26 @@ int run_one(const char* root, const char* path, const ddon::LoadOptions& load,
     if (left != 0) {
         std::printf("  %u inner resources left after destroy\n", left);
     }
+    std::fflush(stdout);
     return code;
 }
 
-// `--list`: each line a file, one result line each; the exit code is the
-// worst (a trap still ends the program, naming the file).
-int run_list(const char* root, const char* list, const ddon::LoadOptions& load) {
+// `--list`'s files, one per line (a CRLF line and an empty one allowed); false
+// when the list cannot be read.
+bool read_list(const char* list, std::vector<std::string>& files) {
     std::ifstream in(list);
     if (!in) {
-        std::fprintf(stderr, "load-resource: cannot read %s\n", list);
-        return 2;
+        return false;
     }
-    int worst = 0;
     for (std::string line; std::getline(in, line);) {
         if (!line.empty() && line.back() == '\r') {
             line.pop_back();
         }
-        if (line.empty()) {
-            continue;
-        }
-        g_options.current = line.c_str();
-        ddon::LoadResult result = ddon::load_file(root, line.c_str(), load);
-        std::printf("%s\t%s", ddon::status_name(result.status), line.c_str());
-        for (const std::string& stub : result.stubs) {
-            std::printf("\t%s", stub.c_str());
-        }
-        std::printf("\n");
-        std::fflush(stdout);
-        if (result.status != ddon::Status::ok) {
-            worst = 1;
-        } else {
-            ddon::destroy(std::move(result.resource));
+        if (!line.empty()) {
+            files.push_back(line);
         }
     }
-    return worst;
+    return true;
 }
 
 }  // namespace
@@ -181,40 +190,38 @@ int main(int argc, char** argv) {
     }
     ddon::set_trap_handler(on_trap);
     const char* root = argv[1];
-    const char* file = nullptr;
+    std::vector<std::string> files;
+    Options options;
+    for (int i = 2; i < argc; ++i) {
+        const char* arg = argv[i];
+        if (i == 2 && arg[0] != '-') {
+            files.push_back(arg);
+            continue;
+        }
+        const Flag* flag = nullptr;
+        for (const Flag& known : kFlags) {
+            flag = std::strcmp(known.name, arg) == 0 ? &known : flag;
+        }
+        if (flag == nullptr || i + 1 == argc) {
+            return usage(argv[0]);
+        }
+        options.*flag->value = argv[++i];
+    }
+    ddon::LoadOptions load;
+    load.data_root = options.data;
+    load.game_path = options.game_path;
     // This program's default: the library's own, `isolate`, where the host
     // can fork; `in_place` on Windows, which cannot.
 #if defined(_WIN32)
-    g_options.load.inner = ddon::InnerLoads::in_place;
+    load.inner = ddon::InnerLoads::in_place;
 #else
-    g_options.load.inner = ddon::InnerLoads::isolate;
+    load.inner = ddon::InnerLoads::isolate;
 #endif
-    for (int i = 2; i < argc; ++i) {
-        const char* arg = argv[i];
-        bool has_value = i + 1 < argc;
-        if (std::strcmp(arg, "--save") == 0 && has_value) {
-            g_options.save_path = argv[++i];
-        } else if (std::strcmp(arg, "--data") == 0 && has_value) {
-            g_options.load.data_root = argv[++i];
-        } else if (std::strcmp(arg, "--game-path") == 0 && has_value) {
-            g_options.load.game_path = argv[++i];
-        } else if (std::strcmp(arg, "--list") == 0 && has_value) {
-            g_options.list = argv[++i];
-        } else if (std::strcmp(arg, "--inner") == 0 && has_value) {
-            const char* mode = argv[++i];
-            if (std::strcmp(mode, "in-place") == 0) {
-                g_options.load.inner = ddon::InnerLoads::in_place;
-            } else if (std::strcmp(mode, "placeholder") == 0) {
-                g_options.load.inner = ddon::InnerLoads::placeholder;
-            } else if (std::strcmp(mode, "isolate") == 0) {
-                g_options.load.inner = ddon::InnerLoads::isolate;
-            } else {
-                return usage(argv[0]);
-            }
-        } else if (file == nullptr && i == 2 && arg[0] != '-') {
-            file = arg;
-        } else {
-            return usage(argv[0]);
+    bool inner_known = options.inner == nullptr;
+    for (const InnerMode& inner : kInnerModes) {
+        if (options.inner != nullptr && std::strcmp(inner.name, options.inner) == 0) {
+            load.inner = inner.mode;
+            inner_known = true;
         }
     }
     bool known = false;
@@ -225,14 +232,25 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "load-resource: no root named %s\n", root);
         return usage(argv[0]);
     }
+    // One file, or a list's files without `--save`, which names one output.
+    bool one = options.list == nullptr && files.size() == 1;
+    bool listed = options.list != nullptr && files.empty() && options.save == nullptr;
+    if (!inner_known || !(one || listed)) {
+        return usage(argv[0]);
+    }
+    if (listed && !read_list(options.list, files)) {
+        std::fprintf(stderr, "load-resource: cannot read %s\n", options.list);
+        return 2;
+    }
     for (const std::string& stub : ddon::setup_stubs()) {
         std::printf("set-up reached: %s\n", stub.c_str());
     }
-    if (g_options.list != nullptr) {
-        return file == nullptr ? run_list(root, g_options.list, g_options.load) : usage(argv[0]);
+    // The exit code is the worst; a trap still ends the program, naming the
+    // file.
+    int worst = 0;
+    for (const std::string& file : files) {
+        int code = run_one(root, file.c_str(), load, options.save);
+        worst = code > worst ? code : worst;
     }
-    if (file == nullptr) {
-        return usage(argv[0]);
-    }
-    return run_one(root, file, g_options.load, g_options.save_path);
+    return worst;
 }

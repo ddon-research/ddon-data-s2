@@ -49,6 +49,7 @@ inline nCaplink::UserIgnoreRemoveReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 nCaplink::UserIgnoreRemoveReqCtx::MyDTI nCaplink::UserIgnoreRemoveReqCtx::DTI("UserIgnoreRemoveReqCtx", &::nCaplink::HttpRequestContext::DTI, 112ul, 0u, 0u);
 
 MtObject* nCaplink::UserIgnoreRemoveReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::UserIgnoreRemoveReqCtx;
 }
 

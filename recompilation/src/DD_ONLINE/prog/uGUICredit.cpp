@@ -95,6 +95,7 @@ void uGUICredit::moveEvent() {
 }
 
 void uGUICredit::updateInit() {
+    // Approximate from the ELF
     if (mCreditType == 1) {
         sGame::getInstance()->fadeIn(30.0f, 0u);
         static_cast<sSoundExt*>(sSound::getInstance())->requestStream(mpSoundRes, 34u, reinterpret_cast<const uintptr>(this), static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));
@@ -159,8 +160,7 @@ inline uGUICredit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 uGUICredit::MyDTI uGUICredit::DTI("uGUICredit", &::uGUIBase::DTI, 6224ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICredit::MyDTI::newInstance() const {
-    DDON_STUB("uGUICredit::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICredit;
 }
 
 const MtDTI& uGUICredit::cElement::getDTI() const {
@@ -168,6 +168,7 @@ const MtDTI& uGUICredit::cElement::getDTI() const {
 }
 
 uGUICredit::cElement::~cElement() {
+    // Approximate from the ELF
 }
 
 inline uGUICredit::cElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

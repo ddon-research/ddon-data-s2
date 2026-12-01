@@ -19,6 +19,7 @@ void* cGuardInfo::operator new(size_t sz, u32 align) {
 }
 
 cGuardInfo::cGuardInfo() {
+    // Approximate from the ELF
     mIsJustGuardSuccess = false;
     mpBlowShrinkInfo = new (16u) cBlowShrinkDmInfo;
     mGuardDefenceBase = 0.0f;
@@ -57,6 +58,7 @@ inline cGuardInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cGuardInfo::MyDTI cGuardInfo::DTI("cGuardInfo", &::MtObject::DTI, 104ul, 0u, 0u);
 
 MtObject* cGuardInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cGuardInfo;
 }
 

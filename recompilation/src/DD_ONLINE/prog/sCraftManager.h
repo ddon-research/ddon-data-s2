@@ -1453,8 +1453,18 @@ inline void sCraftManager::RecordRecipe::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCraftManager::RecordRecipe::DTI)->memFree(p_addr);
 }
 
+inline void* sCraftManager::CreateItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCraftManager::CreateItem::DTI)->memAlloc(sz, align, ::sCraftManager::CreateItem::DTI.::MtDTI::getID());
+}
+
 inline void sCraftManager::CreateItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCraftManager::CreateItem::DTI)->memFree(p_addr);
+}
+
+inline sCraftManager::CreateItem::CreateItem() {
+    this->mCreateStartTime.mTime = 0;
+    this->mRecipeNo = 0;
+    this->mPawnNo = 0;
 }
 
 inline void sCraftManager::cCraftPawnCtrl::operator delete(void* p_addr) {

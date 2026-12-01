@@ -76,6 +76,7 @@ bool cAIConditionTree::getResultByBool() {
 }
 
 bool cAIConditionTree::operate(u32 id) {
+    // Approximate from the ELF
     u32 v0_1 = mTreeNum;
     bool v2_0;
     if (v0_1 != 0) {
@@ -165,6 +166,7 @@ s32 cAIConditionTree::OperationWorkNode::getState() {
 }
 
 rAIConditionTreeNode::STATE_TYPE cAIConditionTree::OperationWorkNode::compare(cAIConditionTreeNode* pNodeL, cAIConditionTreeNode* pNodeR, u32 ope) {
+    // Approximate from the ELF
     switch (ope - 1u) {
         case 0:
         {
@@ -532,6 +534,7 @@ bool cAIConditionTree::VariableWorkNode::getBool() {
 }
 
 s32 cAIConditionTree::VariableWorkNode::getS32() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpResource) + 96)) == 0) {
         return mS32;
     } else {
@@ -540,6 +543,7 @@ s32 cAIConditionTree::VariableWorkNode::getS32() {
 }
 
 s64 cAIConditionTree::VariableWorkNode::getS64() {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpResource) + 96)) == 0) {
         return mS64;
     } else {
@@ -587,6 +591,7 @@ const MtDTI& cAIConditionTreeNode::getDTI() const {
 }
 
 cAIConditionTreeNode::~cAIConditionTreeNode() {
+    // Approximate from the ELF
     if (mpChildList != nullptr) {
         if (mChildNum != 0) {
             u32 v0_0 = mChildNum;
@@ -621,6 +626,7 @@ cAIConditionTreeNode::~cAIConditionTreeNode() {
 }
 
 bool cAIConditionTreeNode::createChildList(u32 num) {
+    // Approximate from the ELF
     if (mpChildList != nullptr) {
         if (mChildNum != 0) {
             u32 v0_0 = mChildNum;

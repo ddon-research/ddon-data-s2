@@ -124,6 +124,7 @@ void uGUICharacterEditPopCard::moveInput() {
 }
 
 void uGUICharacterEditPopCard::moveEvent() {
+    // Approximate from the ELF
     if (mRefPulldown.moveEvent()) {
         return;
     }
@@ -224,6 +225,7 @@ void uGUICharacterEditPopCard::moveEvent() {
 }
 
 u32 uGUICharacterEditPopCard::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mpCtrlV != nullptr) {
         if (mpCtrlV->getCurrentPos() == 1) {
             if (mpCtrlH != nullptr) {

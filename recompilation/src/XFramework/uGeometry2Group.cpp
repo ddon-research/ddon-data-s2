@@ -87,6 +87,7 @@ __attribute__((weak)) void uGeometry2Group::draw(cDraw* pdraw) {
 }
 
 void uGeometry2Group::registOwner(uModel* pOwner) {
+    // Approximate from the ELF
     mOwnerSystem.registOwner(static_cast<MtObject*>(pOwner));
     if (mGeometryGroupArray.mLength != 0) {
         u32 v0_0 = mGeometryGroupArray.mLength;
@@ -130,6 +131,7 @@ u32 uGeometry2Group::getGeometryGroupNum() const {
 }
 
 void uGeometry2Group::setGeometryGroupDispAllON() {
+    // Approximate from the ELF
     if (mGeometryGroupArray.mLength != 0) {
         u32 v0_0 = mGeometryGroupArray.mLength;
         unsigned int i0_3 = 0;
@@ -150,6 +152,7 @@ void uGeometry2Group::setGeometryGroupDispAllON() {
 }
 
 void uGeometry2Group::setGeometryGroupDispAllOFF() {
+    // Approximate from the ELF
     if (mGeometryGroupArray.mLength != 0) {
         u32 v0_0 = mGeometryGroupArray.mLength;
         unsigned int i0_3 = 0;

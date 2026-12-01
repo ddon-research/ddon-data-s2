@@ -164,5 +164,6 @@ template const cEventParam* rTbl2<cEventParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cEventParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cEventParam>::~rTbl2();
 

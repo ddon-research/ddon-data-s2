@@ -106,6 +106,7 @@ void uGUICaplinkFriendList::beginNewTalkSearch() {
 }
 
 void uGUICaplinkFriendList::beginAddTalkFriend(MT_CTSTR unique_id, s32 id_type) {
+    // Approximate from the ELF
     mMode = 2;
     mRequestFlowId = 2;
     if (unique_id != nullptr) {
@@ -164,6 +165,7 @@ __attribute__((weak)) void uGUICaplinkFriendList::setFlowProcess(u32 flow_id) {
 }
 
 void uGUICaplinkFriendList::moveInput() {
+    // Approximate from the ELF
     if (mFlowId <= 43u) {
         if (((0x81020204004ul >> static_cast<unsigned long>(mFlowId & 63u)) & 1ul) != 0) {
             mMain.mClose.execute();
@@ -191,6 +193,7 @@ void uGUICaplinkFriendList::moveInput() {
 }
 
 void uGUICaplinkFriendList::moveEvent() {
+    // Approximate from the ELF
     if (static_cast<int>(getInputEvent()) <= 65) {
         if ((getInputEvent() - 52u) <= 1u) {
             eventAdjustPage();
@@ -386,6 +389,7 @@ __attribute__((weak)) void uGUICaplinkFriendList::updateInvitedDelete() {
 }
 
 void uGUICaplinkFriendList::initSearch() {
+    // Approximate from the ELF
     if (mMode != 0) {
         setFlowProcess(20u);
         cGUIObjMessage* t0 = mMain.mpObjMsgTitle;
@@ -515,6 +519,7 @@ __attribute__((weak)) void uGUICaplinkFriendList::eventDecide() {
 }
 
 __attribute__((weak)) void uGUICaplinkFriendList::eventAdjustPage() {
+    // Approximate from the ELF
     if (mpPageCtrl != nullptr) {
         mMain.mPage.mNum = mpPageCtrl->getCurrentPos();
     } else {

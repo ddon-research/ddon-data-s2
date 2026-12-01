@@ -62,6 +62,7 @@ cBakeModel::cBakeModel() {
 }
 
 void cBakeModel::initialize() {
+    // Approximate from the ELF
     mStat = 0;
     mpPrimitiveInfo = nullptr;
     mPrimitiveInfoNum = 0;
@@ -80,6 +81,7 @@ void cBakeModel::initialize() {
 }
 
 __attribute__((weak)) void cBakeModel::finalize() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         mpModel->release();
         mpModel = nullptr;
@@ -132,6 +134,7 @@ __attribute__((weak)) bool cBakeModel::setModel(rModel* pmod, bool material_flag
 }
 
 void cBakeModel::buildJointIndexTable(uModel* pumodel) {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (pumodel != nullptr) {
             if (pumodel->isEnable()) {
@@ -228,10 +231,12 @@ inline cBakeModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cBakeModel::MyDTI cBakeModel::DTI("cBakeModel", &::MtObject::DTI, 2992ul, 0u, 0u);
 
 MtObject* cBakeModel::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cBakeModel;
 }
 
 void cBakeModelEx::initialize() {
+    // Approximate from the ELF
     mStat = 0;
     mpPrimitiveInfo = nullptr;
     mPrimitiveInfoNum = 0;
@@ -274,6 +279,7 @@ u32 cBakeModelEx::getJointNum() {
 }
 
 bool cBakeModelEx::isPartsDisp(u32 no) {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mpCallerUnit->mPartsDisp[no >> 5]) >> static_cast<unsigned long>(no & 31u)) & 1ul) != 0;
 }
 
@@ -286,6 +292,7 @@ const MtMatrix& cBakeModelEx::getWorldNullMatrix() {
 }
 
 const uModel::Joint* cBakeModelEx::getJointFromIndex(s32 jointIndex) {
+    // Approximate from the ELF
     return &mpCallerUnit->mJoint[static_cast<unsigned int>(jointIndex)];
 }
 

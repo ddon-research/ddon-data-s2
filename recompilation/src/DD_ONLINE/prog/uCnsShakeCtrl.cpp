@@ -25,6 +25,7 @@ void* uCnsShakeCtrl::operator new(size_t sz, u32 align) {
 }
 
 uCnsShakeCtrl::uCnsShakeCtrl() {
+    // Approximate from the ELF
     mCycle = 0.0f;
     mAmpTrans = 0.0f;
     mFrame = 0.0f;
@@ -134,6 +135,7 @@ inline uCnsShakeCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uCnsShakeCtrl::MyDTI uCnsShakeCtrl::DTI("uCnsShakeCtrl", &::uConstraint::DTI, 288ul, 0u, 0u);
 
 MtObject* uCnsShakeCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uCnsShakeCtrl;
 }
 

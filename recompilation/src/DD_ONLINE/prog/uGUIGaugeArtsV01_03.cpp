@@ -46,6 +46,7 @@ __attribute__((weak)) const MtVector2 uGUIGaugeArtsV01_03::getGaugeMouseChantInf
 }
 
 uGUIGaugeArtsV01_03::~uGUIGaugeArtsV01_03() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }

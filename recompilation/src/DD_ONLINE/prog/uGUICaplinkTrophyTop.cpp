@@ -39,6 +39,7 @@ void* uGUICaplinkTrophyTop::operator new(size_t sz, u32 align) {
 }
 
 uGUICaplinkTrophyTop::~uGUICaplinkTrophyTop() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -225,8 +226,7 @@ inline uGUICaplinkTrophyTop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 uGUICaplinkTrophyTop::MyDTI uGUICaplinkTrophyTop::DTI("uGUICaplinkTrophyTop", &::uGUIBase::DTI, 4544ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICaplinkTrophyTop::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkTrophyTop::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICaplinkTrophyTop;
 }
 
 const MtDTI& uGUICaplinkTrophyTop::cListItem::getDTI() const {
@@ -234,6 +234,7 @@ const MtDTI& uGUICaplinkTrophyTop::cListItem::getDTI() const {
 }
 
 uGUICaplinkTrophyTop::cListItem::~cListItem() {
+    // Approximate from the ELF
 }
 
 inline uGUICaplinkTrophyTop::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -241,6 +242,7 @@ inline uGUICaplinkTrophyTop::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 uGUICaplinkTrophyTop::cListItem::MyDTI uGUICaplinkTrophyTop::cListItem::DTI("uGUICaplinkTrophyTop::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 160ul, 0u, 0u);
 
 MtObject* uGUICaplinkTrophyTop::cListItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUICaplinkTrophyTop::cListItem;
 }
 

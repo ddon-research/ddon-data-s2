@@ -45,6 +45,7 @@ void* uGUICaplinkTrophyReceive::operator new(size_t sz, u32 align) {
 }
 
 uGUICaplinkTrophyReceive::~uGUICaplinkTrophyReceive() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -176,6 +177,7 @@ __attribute__((weak)) void uGUICaplinkTrophyReceive::setupListItem(uGUIBase::cSc
 }
 
 void uGUICaplinkTrophyReceive::hideListItem(uGUIBase::cScrollListItemBase* pListItem) {
+    // Approximate from the ELF
     if (pListItem == nullptr) {
         return;
     }
@@ -207,6 +209,7 @@ __attribute__((weak)) void uGUICaplinkTrophyReceive::setupNotice() {
 }
 
 u32 uGUICaplinkTrophyReceive::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mpOwner != nullptr) {
         if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
             if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
@@ -248,6 +251,7 @@ u32 uGUICaplinkTrophyReceive::evCtrlClose(cControl::Message* msg) {
 }
 
 u32 uGUICaplinkTrophyReceive::evCtrlButton(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mFlowId != 3) {
         if (mFlowId == 2) {
             setFlowId(3u, false);
@@ -304,6 +308,7 @@ u32 uGUICaplinkTrophyReceive::evCtrlButton(cControl::Message* msg) {
 }
 
 bool uGUICaplinkTrophyReceive::evCtrlScrl(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->reason == nGUIExt::MOUSE_MCLICK) {
             if (mFlowId == 3) {
@@ -387,6 +392,7 @@ __attribute__((weak)) bool uGUICaplinkTrophyReceive::requestReceiveReward() {
 }
 
 void uGUICaplinkTrophyReceive::callbackReceiveReward() {
+    // Approximate from the ELF
     if (mpOwner != nullptr) {
         if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
             if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
@@ -415,8 +421,7 @@ inline uGUICaplinkTrophyReceive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 uGUICaplinkTrophyReceive::MyDTI uGUICaplinkTrophyReceive::DTI("uGUICaplinkTrophyReceive", &::uGUIBase::DTI, 16864ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICaplinkTrophyReceive::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkTrophyReceive::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICaplinkTrophyReceive;
 }
 
 const MtDTI& uGUICaplinkTrophyReceive::cListItem::getDTI() const {

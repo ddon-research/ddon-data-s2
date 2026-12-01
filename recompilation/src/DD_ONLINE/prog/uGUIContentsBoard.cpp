@@ -43,6 +43,7 @@ void* uGUIContentsBoard::operator new(size_t sz, u32 align) {
 }
 
 uGUIContentsBoard::~uGUIContentsBoard() {
+    // Approximate from the ELF
     if (mpGMDRes == nullptr) {
         return;
     }
@@ -195,6 +196,7 @@ void uGUIContentsBoard::moveInput() {
 }
 
 void uGUIContentsBoard::moveEvent() {
+    // Approximate from the ELF
     if (mList.mListCtrl.moveEvent()) {
         if (mFlowId == 2) {
             adjustListCursor();

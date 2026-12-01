@@ -99,6 +99,7 @@ void cAcquirement::cNormalSkillData::releaseResource() {
 }
 
 void cAcquirement::cNormalSkillData::loadResource() {
+    // Approximate from the ELF
     if (mpData == nullptr) {
         sArchiveManager* t0 = ::sArchiveManager::getInstance();
         ARC_TAGID t1 = mTag;
@@ -169,11 +170,37 @@ void cAcquirement::cSkillDataBase::release() {
 }
 
 __attribute__((weak)) void cAcquirement::cSkillDataBase::load(u32 job_id) {
-    DDON_STUB("cAcquirement::cSkillDataBase::load")
-    /* stub */
+    mCS.lock();
+    if (mJobId != job_id) {
+        releaseResource();
+        const TICKET t1 = mTicket;
+        const TICKET t2 = sArchiveManager::INVALID_TICKET;
+        if (t1 != t2) {
+            sArchiveManager::getInstance()->returnTicket(t1);
+            mTicket = t2;
+        }
+        mTag = 0;
+        mJobId = 0;
+        if (job_id != 0) {
+            mJobId = job_id;
+            MtString str;
+            str.format(mTagStr.ptr(), job_id);
+            mTag = rArchiveListArray::convTagId(str.ptr());
+            loadResource();
+            if (!isComplete()) {
+                mTicket = sArchiveManager::getInstance()->IssueTicket();
+                if (mTicket != t2) {
+                    sArchiveManager::getInstance()->addTagEx(mTicket, mTag);
+                    sArchiveManager::getInstance()->attestationTicket(mTicket);
+                }
+            }
+        }
+    }
+    mCS.unlock();
 }
 
 bool cAcquirement::cSkillDataBase::updateLoad() {
+    // Approximate from the ELF
     cArcLoaderBase* const t0 = ::sArchiveManager::INVALID_TICKET;
     if (mTicket != t0) {
         if (::sArchiveManager::getInstance()->isTicketLoadFinish(mTicket)) {

@@ -29,6 +29,7 @@ inline cPushRate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cPushRate::MyDTI cPushRate::DTI("cPushRate", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cPushRate::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cPushRate;
 }
 
@@ -66,11 +67,13 @@ template cPushRate* rTbl2<cPushRate>::getData(unsigned int);
 
 template bool rTbl2<cPushRate>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cPushRate>::loadCore(MtDataReader&);
 
 template const cPushRate* rTbl2<cPushRate>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cPushRate>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cPushRate>::~rTbl2();
 

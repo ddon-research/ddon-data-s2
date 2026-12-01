@@ -84,6 +84,7 @@ void cpLockOn::kill() {
 }
 
 void cpLockOn::update() {
+    // Approximate from the ELF
     if (!mActive) {
         return;
     } else {
@@ -174,6 +175,7 @@ void cpLockOn::update() {
 }
 
 void cpLockOn::after() {
+    // Approximate from the ELF
     if (!mActive) {
         return;
     }
@@ -204,6 +206,7 @@ __attribute__((weak)) void cpLockOn::loadLockOnTarget() {
 }
 
 __attribute__((weak)) void cpLockOn::releaseLockOnTarget() {
+    // Approximate from the ELF
     if (mpResource != nullptr) {
         mpResource->release();
         mpResource = nullptr;
@@ -261,6 +264,7 @@ cpLockOn::cLockOnTarget* cpLockOn::getLockOnTarget(u32 index) {
 }
 
 void cpLockOn::setGpCategory(s32 category) {
+    // Approximate from the ELF
     u32 v0_0 = mArray.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = mArray.getBuffer();
@@ -292,6 +296,7 @@ void cpLockOn::createProperty(MtPropertyList& s) {
 }
 
 void cpLockOn::callbackRegisterLockOnTarget() {
+    // Approximate from the ELF
     if (!mActive) {
         return;
     }
@@ -323,10 +328,12 @@ void cpLockOn::requestLockOnTargetAllOff() {
 }
 
 void cpLockOn::requestLockOnTargetRefAll(bool flag) {
+    // Approximate from the ELF
     mRequestLockOffAll = static_cast<nLockOnTarget::LOCKON_ALL_CTRL>(static_cast<unsigned long>(!flag) | 2);
 }
 
 void cpLockOn::setLockOnTargetState(u32 jointInfoID, nLockOnTarget::LOCKON_TARGET_STATE state) {
+    // Approximate from the ELF
     u32 length = mArray.mLength;
     if (length != 0) {
         MtObject* * v0_4 = mArray.getBuffer();
@@ -364,6 +371,7 @@ const MtDTI& cpLockOn::cLockOnTarget::getDTI() const {
 }
 
 cpLockOn::cLockOnTarget::cLockOnTarget() {
+    // Approximate from the ELF
     mBaseRadius = 0.0f;
     mBaseDir = MtVector3::AxisZ;
     mOfsPos = MtVector3::Zero;
@@ -378,6 +386,7 @@ inline cpLockOn::cLockOnTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cpLockOn::cLockOnTarget::MyDTI cpLockOn::cLockOnTarget::DTI("cpLockOn::cLockOnTarget", &::cGeneralPoint::DTI, 160ul, 0u, 0u);
 
 MtObject* cpLockOn::cLockOnTarget::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpLockOn::cLockOnTarget;
 }
 

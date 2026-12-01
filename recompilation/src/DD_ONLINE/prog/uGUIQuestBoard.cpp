@@ -43,6 +43,7 @@ const MtDTI& uGUIQuestBoard::getDTI() const {
 }
 
 uGUIQuestBoard::~uGUIQuestBoard() {
+    // Approximate from the ELF
     if (mpGUIQuestInfo == nullptr) {
         return;
     }
@@ -198,6 +199,7 @@ __attribute__((weak)) void uGUIQuestBoard::adjustListCursor() {
 }
 
 void uGUIQuestBoard::setupInfo() {
+    // Approximate from the ELF
     if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
         if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
             unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 8);
@@ -293,6 +295,7 @@ __attribute__((weak)) void uGUIQuestBoard::eventGpCompleteDecide() {
 }
 
 void uGUIQuestBoard::eventGpCompleteNotSelect() {
+    // Approximate from the ELF
     if (mFlowId != 2) {
         if (mpGUIQuestInfo != nullptr) {
             mpGUIQuestInfo->cancelInfo();
@@ -312,6 +315,7 @@ void uGUIQuestBoard::eventGpCompleteNotSelect() {
 }
 
 u32 uGUIQuestBoard::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (mFlowId == 2) {
         if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
             if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
@@ -374,6 +378,7 @@ u32 uGUIQuestBoard::evCtrlMouseClick(cControl::Message* msg) {
 }
 
 bool uGUIQuestBoard::evCtrlScrl(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         cControl* t0 = msg->pSender;
         if (t0 != nullptr) {
@@ -535,8 +540,7 @@ inline uGUIQuestBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uGUIQuestBoard::MyDTI uGUIQuestBoard::DTI("uGUIQuestBoard", &::uGUIQuestBoardBase::DTI, 8368ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIQuestBoard::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestBoard::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIQuestBoard;
 }
 
 const MtDTI& uGUIQuestBoard::cListInfo::getDTI() const {

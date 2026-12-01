@@ -80,11 +80,13 @@ template cCatchInfoParam* rTbl2<cCatchInfoParam>::getData(unsigned int);
 
 template bool rTbl2<cCatchInfoParam>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCatchInfoParam>::loadCore(MtDataReader&);
 
 template const cCatchInfoParam* rTbl2<cCatchInfoParam>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCatchInfoParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCatchInfoParam>::~rTbl2();
 

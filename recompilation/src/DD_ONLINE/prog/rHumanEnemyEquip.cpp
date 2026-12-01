@@ -60,11 +60,13 @@ template cHumanEnemyEquip* rTbl2<cHumanEnemyEquip>::getData(unsigned int);
 
 template bool rTbl2<cHumanEnemyEquip>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cHumanEnemyEquip>::loadCore(MtDataReader&);
 
 template const cHumanEnemyEquip* rTbl2<cHumanEnemyEquip>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cHumanEnemyEquip>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cHumanEnemyEquip>::~rTbl2();
 

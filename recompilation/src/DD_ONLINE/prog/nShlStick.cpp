@@ -46,6 +46,7 @@ __attribute__((weak)) bool nShlStick::cStickObjectCtrl::findStickCapsule(uDDOMod
 }
 
 void nShlStick::cStickObjectCtrl::storeStickInfo(const cHitGeom* pGeom, uDDOModel* pDDOModel) {
+    // Approximate from the ELF
     const u8 t0 = pGeom->mpSrcGeom->mShape;
     mShape = t0;
     mpStickModel = pDDOModel;
@@ -108,6 +109,7 @@ __attribute__((weak)) bool nShlStick::cStickObjectCtrl::calcHitPos(const MtCapsu
 }
 
 void nShlStick::cStickObjectCtrl::copy(const nShlStick::cStickObjectCtrl& ctrl) {
+    // Approximate from the ELF
     mTargetUID = ctrl.mTargetUID;
     mShape = ctrl.mShape;
     mJoint0 = ctrl.mJoint0;

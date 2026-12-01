@@ -238,6 +238,7 @@ u32 uGUISystemMsg::evCtrlListCancel(cControl::Message* msg) {
 }
 
 void uGUISystemMsg::setPointerPriority(u32 uPrio) {
+    // Approximate from the ELF
     if (uPrio == 11) {
         if ((mErrType - 1u) > 1u) {
             u32 t0 = getBasePointerPriority();
@@ -293,6 +294,7 @@ void uGUISystemMsg::setFocusForActiveBar(bool IsActive) {
 }
 
 bool uGUISystemMsg::evCtrlScrollList(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->reason == nGUIExt::MOUSE_LCLICK) {
             if (static_cast<unsigned int>(msg->current) < mScrollList.mInfoArray.mLength) {

@@ -45,6 +45,7 @@ void* uGUICommunityList::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUICommunityList::~uGUICommunityList() {
+    // Approximate from the ELF
     if (!mClearFlag) {
         static_cast<sGUIExt*>(sGUI::getInstance())->mpGUICommunityList = nullptr;
     }
@@ -113,9 +114,122 @@ __attribute__((weak)) void uGUICommunityList::moveInput() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICommunityList::moveEvent() {
-    DDON_STUB("uGUICommunityList::moveEvent")
-    /* stub */
+void uGUICommunityList::moveEvent() {
+    // Approximate from the ELF
+    s32 v5_0;
+    if (!static_cast<cTabData*>(mTabData.mpArray[static_cast<unsigned int>(mTabPos)])->mScrollList.moveEvent()) {
+        switch (getInputEvent() - 67u) {
+            case 0:
+            {
+                s32 v2_0 = mTabPos;
+                mOldTabPos = v2_0;
+                if (mpTabCtrl == nullptr) {
+                    if (v2_0 == v2_0) {
+                        return;
+                    } else {
+                        mRoNo = 0;
+                        mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(v2_0), true, true);
+                        return;
+                    }
+                } else {
+                    s32 v2_1 = mpTabCtrl->getCurrentPos();
+                    u32 v2_2 = mModeBit;
+                    unsigned int i2_3 = 0;
+                    unsigned int i2_4 = 0;
+                    unsigned int v3_0;
+                    for (;;) {
+                        if (((static_cast<unsigned long>(v2_2) >> static_cast<unsigned long>(i2_3 & 31u)) & 1ul) != 0) {
+                            if (v2_1 == static_cast<int>(i2_4)) {
+                                mTabPos = static_cast<s32>(i2_3);
+                                if (v2_0 != static_cast<int>(i2_3)) {
+                                    mRoNo = 0;
+                                    mTab.uGUIBase::cReferenceUITab::setFocus(i2_3, true, true);
+                                }
+                                return;
+                            } else {
+                                v3_0 = i2_4 + 1u;
+                            }
+                        } else {
+                            v3_0 = i2_4;
+                        }
+                        if ((i2_3 + 1u) <= 31u) {
+                            i2_3 += 1u;
+                            i2_4 = v3_0;
+                        } else {
+                            break;
+                        }
+                    }
+                    v5_0 = v2_0;
+                }
+                break;
+            }
+            case 1:
+            {
+                s32 v0_0 = mTabPos;
+                mOldTabPos = v0_0;
+                if (mpTabCtrl == nullptr) {
+                    if (v0_0 == v0_0) {
+                        return;
+                    } else {
+                        mRoNo = 0;
+                        mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(v0_0), true, true);
+                        return;
+                    }
+                } else {
+                    s32 v0_1 = mpTabCtrl->getCurrentPos();
+                    u32 v0_2 = mModeBit;
+                    unsigned int i0_3 = 0;
+                    unsigned int i0_4 = 0;
+                    unsigned int v1_0;
+                    for (;;) {
+                        if (((static_cast<unsigned long>(v0_2) >> static_cast<unsigned long>(i0_3 & 31u)) & 1ul) != 0) {
+                            if (v0_1 == static_cast<int>(i0_4)) {
+                                mTabPos = static_cast<s32>(i0_3);
+                                if (v0_0 != static_cast<int>(i0_3)) {
+                                    mRoNo = 0;
+                                    mTab.uGUIBase::cReferenceUITab::setFocus(i0_3, true, true);
+                                }
+                                return;
+                            } else {
+                                v1_0 = i0_4 + 1u;
+                            }
+                        } else {
+                            v1_0 = i0_4;
+                        }
+                        if ((i0_3 + 1u) <= 31u) {
+                            i0_3 += 1u;
+                            i0_4 = v1_0;
+                        } else {
+                            v5_0 = v0_0;
+                            break;
+                        }
+                    }
+                }
+                break;
+            }
+            case 3:
+            {
+                setDispMode(!mDispMode);
+                return;
+            }
+            case 6:
+            {
+                mRoNo = 1;
+                evCtrlTabCommon();
+                return;
+            }
+            default:
+            {
+                return;
+            }
+        }
+    } else {
+        return;
+    }
+    if (v5_0 != v5_0) {
+        mRoNo = 0;
+        mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(v5_0), true, true);
+    }
 }
 
 u32 uGUICommunityList::evCtrlTabLeft(cControl::Message* msg) {
@@ -158,6 +272,7 @@ u32 uGUICommunityList::evCtrlCancel(cControl::Message* msg) {
 }
 
 void uGUICommunityList::createDisplay() {
+    // Approximate from the ELF
     cGUIInstance* t0 = getInstance(221u, false);
     u32 t1 = mTabNum;
     mTab.setup(static_cast<uGUIBase*>(this), t0, t1, getTabWidth(2u, 3u), uGUIBase::cReferenceUITab::ALIGN_CENTER);
@@ -212,6 +327,7 @@ __attribute__((weak)) void uGUICommunityList::createCtrl() {
 }
 
 void uGUICommunityList::setFixedMessage() {
+    // Approximate from the ELF
     MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(getMessageRes(), 11u);
     setWindowTitle(6u, 9u, 10u, t0, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(getMessageRes(), 12u));
     if ((mModeBit & 1u) != 0) {
@@ -268,14 +384,12 @@ void uGUICommunityList::setFixedMessage() {
     }
 }
 
-__attribute__((weak)) s32 uGUICommunityList::getSMenuCursorX() {
-    DDON_STUB("uGUICommunityList::getSMenuCursorX")
-    return {};
+s32 uGUICommunityList::getSMenuCursorX() {
+    return static_cast<cTabData*>(mTabData.mpArray[static_cast<unsigned int>(mTabPos)])->getSMenuCursorX();
 }
 
-__attribute__((weak)) s32 uGUICommunityList::getSMenuCursorY() {
-    DDON_STUB("uGUICommunityList::getSMenuCursorY")
-    return {};
+s32 uGUICommunityList::getSMenuCursorY() {
+    return static_cast<cTabData*>(mTabData.mpArray[static_cast<unsigned int>(mTabPos)])->getSMenuCursorY();
 }
 
 __attribute__((weak)) void uGUICommunityList::loop() {
@@ -298,6 +412,7 @@ uGUICommunityList::cTabData::cTabData() {
 }
 
 __attribute__((noinline)) uGUICommunityList::cTabData::~cTabData() {
+    // Approximate from the ELF
     if (mDataArray.mLength != 0) {
         u32 v0_0 = mDataArray.mLength;
         unsigned int i0_3 = 0;
@@ -349,6 +464,7 @@ void uGUICommunityList::cTabData::updateScrollList() {
 }
 
 void uGUICommunityList::cTabData::copyExecuteFlag() {
+    // Approximate from the ELF
     if (mDataArray.mLength != 0) {
         unsigned int i0_3 = 0;
         MtObject* * v1_1;
@@ -441,6 +557,7 @@ const MtDTI& uGUICommunityList::cTabDataInData::getDTI() const {
 }
 
 __attribute__((weak)) void uGUICommunityList::cTabDataInData::setInstancePointer(cGUIInstNull* pInst) {
+    // Approximate from the ELF
     mpInst = pInst;
     if (pInst->mDuplicateId != 0xFFFFFFFFu) {
         mpInstMesList00 = pInst->getDuplicateInstanceFromId(11u);
@@ -483,6 +600,7 @@ void uGUICommunityList::cTabDataInData::reflectIcon() {
 }
 
 void uGUICommunityList::cTabDataInData::switchCommentUnion(bool IsComment) {
+    // Approximate from the ELF
     if (mpInstMesList00 == nullptr) {
         return;
     }
@@ -656,6 +774,7 @@ __attribute__((weak)) void uGUICommunityList::cTabDataFriendList::setInDataParam
 }
 
 void uGUICommunityList::cTabDataFriendList::setNoListMessage() {
+    // Approximate from the ELF
     u32 t0 = mScrollList.mInfoArray.mLength;
     cGUIInstance* t1 = getOwner()->getInstance(295u, false);
     if (t0 != 0) {
@@ -737,6 +856,7 @@ __attribute__((weak)) void uGUICommunityList::cTabDataActiveList::setInDataParam
 }
 
 void uGUICommunityList::cTabDataActiveList::setNoListMessage() {
+    // Approximate from the ELF
     u32 t0 = mScrollList.mInfoArray.mLength;
     cGUIInstance* t1 = getOwner()->getInstance(295u, false);
     if (t0 != 0) {
@@ -834,6 +954,7 @@ __attribute__((weak)) void uGUICommunityList::cTabDataNearPlayerList::setInDataP
 }
 
 void uGUICommunityList::cTabDataNearPlayerList::setNoListMessage() {
+    // Approximate from the ELF
     u32 t0 = mScrollList.mInfoArray.mLength;
     cGUIInstance* t1 = getOwner()->getInstance(295u, false);
     if (t0 != 0) {
@@ -916,6 +1037,7 @@ __attribute__((weak)) void uGUICommunityList::cTabDataBlackList::setInDataParam(
 }
 
 void uGUICommunityList::cTabDataBlackList::setNoListMessage() {
+    // Approximate from the ELF
     u32 t0 = mScrollList.mInfoArray.mLength;
     cGUIInstance* t1 = getOwner()->getInstance(295u, false);
     if (t0 != 0) {

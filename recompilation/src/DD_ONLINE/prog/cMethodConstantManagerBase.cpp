@@ -52,6 +52,7 @@ cMethodConstantTimeName::cMethodConstantManagerBase::cMethodConstantManagerBase(
 }
 
 void cMethodConstantTimeName::cMethodConstantManagerBase::after() {
+    // Approximate from the ELF
     u32 v0_0 = mSyncCheck;
     for (u32 i = 0;;) {
         mMethodRepeat[i].mSyncCheck = v0_0 | mMethodRepeat[i].mSyncCheck;

@@ -84,6 +84,7 @@ __attribute__((weak)) void sAIExt::resetNavigationMeshAll() {
 }
 
 cAISvNavPathFinding* sAIExt::getNavigationMeshService() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -102,6 +103,7 @@ cAISvNavPathFinding* sAIExt::getNavigationMeshService() {
 }
 
 cAISvNavPathFinding* sAIExt::getNavigationMeshService(u32 idx) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -149,6 +151,7 @@ __attribute__((weak)) cAISvNavPathFinding* sAIExt::getNavigationMeshService(void
 }
 
 bool sAIExt::isNavigationMesh() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         int t0 = scePthreadMutexLock(&mCS.mCSection);
         if (t0 != 0) {
@@ -186,6 +189,7 @@ bool sAIExt::isNavigationMesh() {
 }
 
 u32 sAIExt::getNavigationMeshUID(cAISvNavPathFinding* pSvNav) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

@@ -43,6 +43,7 @@ void* uGUICaplinkProfileEdit::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUICaplinkProfileEdit::~uGUICaplinkProfileEdit() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -67,8 +68,59 @@ __attribute__((weak)) void uGUICaplinkProfileEdit::setup() {
 }
 
 __attribute__((weak)) void uGUICaplinkProfileEdit::kill() {
-    DDON_STUB("uGUICaplinkProfileEdit::kill")
-    /* stub */
+    if (uGUIBase* t1 = mpSysMsg) {
+        t1->*(&uGUICaplinkProfileEdit::mEndType) = ENDTYPE_KILL;
+        *reinterpret_cast<decltype(&uGUIBase::forceExitFunc)*>(reinterpret_cast<u8*>(t1) + 0x6a8) = &uGUIBase::forceExitFunc;
+        u32& t2 = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(static_cast<cUnit*>(t1)) + 0x10);
+        const u32 t3 = t2;
+        const u32 t4 = t3 & (((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | 7u);
+        t2 = t3 & ~(cUnit::UATTR_DRAW << 10);
+        if (t4 == (((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | cUnit::BEFLAG_MOVE)) {
+            t1->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mpSysMsg = nullptr;
+    
+    if (uGUIBase* t1 = mpImgSlct) {
+        t1->*(&uGUICaplinkProfileEdit::mEndType) = ENDTYPE_KILL;
+        *reinterpret_cast<decltype(&uGUIBase::forceExitFunc)*>(reinterpret_cast<u8*>(t1) + 0x6a8) = &uGUIBase::forceExitFunc;
+        u32& t2 = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(static_cast<cUnit*>(t1)) + 0x10);
+        const u32 t3 = t2;
+        const u32 t4 = t3 & (((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | 7u);
+        t2 = t3 & ~(cUnit::UATTR_DRAW << 10);
+        if (t4 == (((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | cUnit::BEFLAG_MOVE)) {
+            t1->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mpImgSlct = nullptr;
+    
+    if (uGUIBase* t1 = mpTagEdit) {
+        t1->*(&uGUICaplinkProfileEdit::mEndType) = ENDTYPE_KILL;
+        *reinterpret_cast<decltype(&uGUIBase::forceExitFunc)*>(reinterpret_cast<u8*>(t1) + 0x6a8) = &uGUIBase::forceExitFunc;
+        u32& t2 = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(static_cast<cUnit*>(t1)) + 0x10);
+        const u32 t3 = t2;
+        const u32 t4 = t3 & (((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | 7u);
+        t2 = t3 & ~(cUnit::UATTR_DRAW << 10);
+        if (t4 == (((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | cUnit::BEFLAG_MOVE)) {
+            t1->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mpTagEdit = nullptr;
+    
+    if (uGUIBase* t1 = mpMailNotice) {
+        t1->*(&uGUICaplinkProfileEdit::mEndType) = ENDTYPE_KILL;
+        *reinterpret_cast<decltype(&uGUIBase::forceExitFunc)*>(reinterpret_cast<u8*>(t1) + 0x6a8) = &uGUIBase::forceExitFunc;
+        u32& t2 = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(static_cast<cUnit*>(t1)) + 0x10);
+        const u32 t3 = t2;
+        const u32 t4 = t3 & (((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | 7u);
+        t2 = t3 & ~(cUnit::UATTR_DRAW << 10);
+        if (t4 == (((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10) | cUnit::BEFLAG_MOVE)) {
+            t1->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mpMailNotice = nullptr;
+    
+    uGUIBase::kill();
 }
 
 void uGUICaplinkProfileEdit::move() {
@@ -169,8 +221,42 @@ __attribute__((weak)) void uGUICaplinkProfileEdit::init() {
 }
 
 __attribute__((weak)) void uGUICaplinkProfileEdit::createDlg(u32 type) {
-    DDON_STUB("uGUICaplinkProfileEdit::createDlg")
-    /* stub */
+    if (type != DLG_SAVE) {
+        return;
+    }
+    
+    if (mpSysMsg != nullptr) {
+        mpSysMsg->*&uGUICaplinkProfileEdit::mEndType = ENDTYPE_KILL;
+        (mpSysMsg->*&uGUICaplinkProfileEdit::end)();
+    }
+    mpSysMsg = nullptr;
+    
+    mpSysMsg = new (16u) uGUISystemMsg(uGUISystemMsg::ERRTYPE_NONE, 0u, false);
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(mpSysMsg) + 0x1d64) = uGUISystemMsg::MODE_YON;
+    
+    mpSysMsg->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                         // workaround
+                         *reinterpret_cast<rGUIMessage* const*>(reinterpret_cast<const u8*>(this) + 0x810),
+                         208u), -1);
+    
+    mpSysMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                               static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u),
+                           0u, static_cast<nHuman::JOB_ENUM>(255u), -1, true);
+    mpSysMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                               static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u),
+                           0u, static_cast<nHuman::JOB_ENUM>(255u), -1, true);
+    mpSysMsg->setDefaultChoicePos(uGUISystemMsg::INSTYON_YES, -1);
+    mpSysMsg->setCancelChoicePos(uGUISystemMsg::INSTYON_NO, -1);
+    
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(getMoveLine()), mpSysMsg, getUnitGroup());
+    
+    uGUISystemMsg* const t1 = mpSysMsg;
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t1) + 0x69c) =
+        getBasePointerPriority() -
+        // workaround
+        *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(this) + 0x6a0);
 }
 
 __attribute__((weak)) void uGUICaplinkProfileEdit::setFlowId(u32 flow_id) {
@@ -577,6 +663,7 @@ __attribute__((weak)) void uGUICaplinkProfileEdit::eventDecide() {
 }
 
 u32 uGUICaplinkProfileEdit::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     setInputEvent(0u);
     if (mpVCtrl != nullptr) {
         if (mpVCtrl->mCurrentPos == 0) {
@@ -698,8 +785,7 @@ inline uGUICaplinkProfileEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 uGUICaplinkProfileEdit::MyDTI uGUICaplinkProfileEdit::DTI("uGUICaplinkProfileEdit", &::uGUIBase::DTI, 17536ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICaplinkProfileEdit::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkProfileEdit::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICaplinkProfileEdit;
 }
 
 const MtDTI& uGUICaplinkProfileEdit::cContentItemBase::getDTI() const {

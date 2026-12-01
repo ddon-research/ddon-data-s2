@@ -6,7 +6,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
@@ -27,6 +26,7 @@ inline CDataEntryBoardItemSearchParameter::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 CDataEntryBoardItemSearchParameter::MyDTI CDataEntryBoardItemSearchParameter::DTI("CDataEntryBoardItemSearchParameter", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* CDataEntryBoardItemSearchParameter::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataEntryBoardItemSearchParameter;
 }
 
@@ -47,6 +47,7 @@ inline CDataEntryItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 CDataEntryItem::MyDTI CDataEntryItem::DTI("CDataEntryItem", &::CPacketDataBase::DTI, 128ul, 0u, 0u);
 
 MtObject* CDataEntryItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataEntryItem;
 }
 
@@ -63,6 +64,7 @@ inline CDataEntryItemParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 CDataEntryItemParam::MyDTI CDataEntryItemParam::DTI("CDataEntryItemParam", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataEntryItemParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataEntryItemParam;
 }
 
@@ -82,9 +84,9 @@ inline CDataEntryMemberData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 CDataEntryMemberData::MyDTI CDataEntryMemberData::DTI("CDataEntryMemberData", &::CPacketDataBase::DTI, 120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataEntryMemberData::MyDTI::newInstance() const {
-    DDON_STUB("CDataEntryMemberData::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataEntryMemberData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataEntryMemberData;
 }
 
 const MtDTI& CDataEntryRecruitData::getDTI() const {
@@ -104,6 +106,7 @@ inline CDataEntryRecruitData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataEntryRecruitData::MyDTI CDataEntryRecruitData::DTI("CDataEntryRecruitData", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataEntryRecruitData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataEntryRecruitData;
 }
 

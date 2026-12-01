@@ -25,6 +25,7 @@ void* uGUIHudCustomSkillPallet::operator new(size_t sz, u32 align) {
 }
 
 uGUIHudCustomSkillPallet::uGUIHudCustomSkillPallet() : mINST_msg_skillsets() {
+    // Approximate from the ELF
     mCustomSkillGroup = nHuman::CUSTOM_SKILL_GROUP_NONE;
     mCustomSkillGroupSwitchRequest = nHuman::CUSTOM_SKILL_GROUP_NONE;
     mEndType = 0;
@@ -73,6 +74,7 @@ __attribute__((weak)) void uGUIHudCustomSkillPallet::onUpdateShow() {
 }
 
 __attribute__((weak)) void uGUIHudCustomSkillPallet::setupInstances() {
+    // Approximate from the ELF
     cGUIInstance* t0 = getInstance(41u, false);
     if (t0 != nullptr) {
         t0->setVisible(false);
@@ -140,6 +142,7 @@ inline uGUIHudCustomSkillPallet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 uGUIHudCustomSkillPallet::MyDTI uGUIHudCustomSkillPallet::DTI("uGUIHudCustomSkillPallet", &::uGUIBaseExtHud::DTI, 2352ul, 0u, 0u);
 
 MtObject* uGUIHudCustomSkillPallet::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIHudCustomSkillPallet;
 }
 

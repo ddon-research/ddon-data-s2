@@ -125,6 +125,7 @@ u32 cControl::addMouseTouchListLight(cGUIInstance* pInstHit, cGUIObject* pObjHit
 }
 
 void cControl::clearMouseTouchList() {
+    // Approximate from the ELF
     if (mMouseExec.mMTI.mLength != 0) {
         u32 v0_0 = mMouseExec.mMTI.mLength;
         unsigned int i0_3 = 0;
@@ -171,6 +172,7 @@ __attribute__((weak)) void cControl::eraseMouseTouchListPosVol(s32 sPos, s32 sCl
 }
 
 void cControl::setMouseTouchListPos(u32 uIdx, s32 sPos) {
+    // Approximate from the ELF
     if (uIdx < mMouseExec.mMTI.mLength) {
         *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mMouseExec.mMTI.getBuffer()[static_cast<int>(uIdx)]) + 56) = static_cast<unsigned int>(sPos);
     }
@@ -182,6 +184,7 @@ __attribute__((weak)) void cControl::setMouseTouchListMask(u32 uIdx, cGUIObject*
 }
 
 s32 cControl::getMouseOverPos() const {
+    // Approximate from the ELF
     if (mMouseExec.mIsMouseOver) {
         if (mMouseExec.mMouseOverIndex < mMouseExec.mMTI.mLength) {
             if (mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex] != nullptr) {
@@ -193,6 +196,7 @@ s32 cControl::getMouseOverPos() const {
 }
 
 s32 cControl::getMouseOverClickVol() const {
+    // Approximate from the ELF
     if (mMouseExec.mIsMouseOver) {
         if (mMouseExec.mMouseOverIndex < mMouseExec.mMTI.mLength) {
             if (mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex] != nullptr) {
@@ -204,6 +208,7 @@ s32 cControl::getMouseOverClickVol() const {
 }
 
 void cControl::setMouseTouchListLimitedReason(u32 uIdx, u32 limitedReasonFlags) {
+    // Approximate from the ELF
     if (uIdx < mMouseExec.mMTI.mLength) {
         *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mMouseExec.mMTI.getBuffer()[static_cast<int>(uIdx)]) + 88) = limitedReasonFlags;
     }
@@ -280,6 +285,7 @@ bool cControl::isMouseMove() {
 }
 
 void cControl::setFocus(bool flag) {
+    // Approximate from the ELF
     mFocus = flag;
     cControl* t0 = mpChild;
     if (t0 != nullptr) {
@@ -327,11 +333,29 @@ __attribute__((weak)) void cControl::setCurrentPos(s32 sPos, bool bDisableLoop) 
 }
 
 __attribute__((weak)) u32 cControl::resetItemNum(s32 num, const u32* tags, s32 pos) {
-    DDON_STUB("cControl::resetItemNum")
-    return {};
+    u32* t1 = mTags;
+    u32 oldTag = mCurrentPos;
+    if (t1 != nullptr) {
+        oldTag = t1[mCurrentPos];
+    }
+    
+    if (num > 0) {
+        if (t1 != nullptr) {
+            MtMemoryAllocator::getAllocator(cUnit::DTI)->memFree(mTags);
+            mTags = nullptr;
+        }
+        mItemNum = num;
+        if (tags != nullptr) {
+            mTags = static_cast<u32*>(MtMemoryAllocator::getAllocator(cUnit::DTI)->memAlloc(sizeof(u32) * mItemNum, 16));
+            memcpy(mTags, tags, sizeof(u32) * mItemNum);
+        }
+        setCurrentPos(pos, false);
+    }
+    return oldTag;
 }
 
 void cControl::setParent(cControl* parent, s32 bind_pos) {
+    // Approximate from the ELF
     if (parent->mpChild != nullptr) {
         cControl* v0_0 = parent->mpChild;
         for (;;) {
@@ -363,6 +387,7 @@ f32 cControl::getRatio() const {
 }
 
 s32 cControl::getDetailPos() const {
+    // Approximate from the ELF
     if (mMouseExec.mIsMouseOver) {
         if (mMouseExec.mMouseOverIndex < mMouseExec.mMTI.mLength) {
             if (mMouseExec.mMTI.mpArray[mMouseExec.mMouseOverIndex] != nullptr) {
@@ -388,6 +413,7 @@ cControl::cControl(s32 num, const u32* tags, s32 visible) {
 }
 
 cControl::~cControl() {
+    // Approximate from the ELF
     if (mTags == nullptr) {
         return;
     }

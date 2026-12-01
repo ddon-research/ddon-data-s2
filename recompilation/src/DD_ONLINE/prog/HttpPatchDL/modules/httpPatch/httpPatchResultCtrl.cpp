@@ -32,6 +32,7 @@ __attribute__((weak)) void via::module::http_patch::ResultBase::setDLRetryParams
 }
 
 void via::module::http_patch::ResultBase::getDLRetryParams(HTTPDL_RETRY_PARAMS* buff) {
+    // Approximate from the ELF
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 40);
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(buff) + 8) = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 48);
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(buff) + 0) = t0;

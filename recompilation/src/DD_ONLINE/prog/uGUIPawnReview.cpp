@@ -151,6 +151,7 @@ __attribute__((weak)) void uGUIPawnReview::updateInit() {
 }
 
 void uGUIPawnReview::updateWait() {
+    // Approximate from the ELF
     if (mData.mpINST_msg_loadicon_root != nullptr) {
         if ((mData.mpINST_msg_loadicon_root->mAttr & 1u) != 0) {
             if (mpMockUp != nullptr) {
@@ -224,6 +225,7 @@ u32 uGUIPawnReview::evCtrlCancel(cControl::Message* msg) {
 }
 
 void uGUIPawnReview::initMockUp() {
+    // Approximate from the ELF
     if (!sMenu::getInstance()->mPawnManager.isMove()) {
         return;
     }
@@ -262,7 +264,6 @@ inline uGUIPawnReview::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uGUIPawnReview::MyDTI uGUIPawnReview::DTI("uGUIPawnReview", &::uGUIBase::DTI, 5104ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPawnReview::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPawnReview::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPawnReview;
 }
 

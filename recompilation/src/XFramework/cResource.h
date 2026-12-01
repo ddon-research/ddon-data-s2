@@ -64,6 +64,7 @@ class rTextureJpeg;
 class rVertices;
 class rVibration;
 class rWaypoint;
+class rWeatherEffectParam;
 class rkThinkData;
 class sArchiveManager;
 class sResource;
@@ -152,6 +153,7 @@ class cResource : public MtObject
     friend class rVertices;
     friend class rVibration;
     friend class rWaypoint;
+    friend class rWeatherEffectParam;
     friend class rkThinkData;
     friend class sArchiveManager;
     friend class sResource;

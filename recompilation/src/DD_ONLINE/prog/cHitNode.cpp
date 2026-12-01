@@ -45,6 +45,7 @@ void* cHitNode::operator new(size_t sz, u32 align) {
 }
 
 cHitNode::cHitNode() {
+    // Approximate from the ELF
     mpCollNode = nullptr;
     mpCollIndex = nullptr;
     mpAttackParamRes = nullptr;
@@ -77,6 +78,7 @@ cHitNode::cHitNode() {
 }
 
 __attribute__((noinline)) cHitNode::~cHitNode() {
+    // Approximate from the ELF
     if (mpCollNodeRes != nullptr) {
         mpCollNodeRes->release();
         mpCollNodeRes = nullptr;
@@ -207,6 +209,7 @@ void cHitNode::setCapsule(u32 index, const MtCapsule& capsule) {
 }
 
 void cHitNode::updateNode() {
+    // Approximate from the ELF
     if (mpObjCollision->getModel() != nullptr) {
         if (mpCollNode != nullptr) {
             setSCollisionNodeAttr(mpObjCollision->getModel()->replaceCollisionAttr(mpCollNode->getAttr(), mpCollNode));
@@ -250,6 +253,7 @@ inline cHitNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 cHitNode::MyDTI cHitNode::DTI("cHitNode", &::MtObject::DTI, 192ul, 0u, 0u);
 
 MtObject* cHitNode::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cHitNode;
 }
 

@@ -75,6 +75,7 @@ __attribute__((weak)) void sZoneUnitCtrl::eraseZoneUnitCtrl(ZONE_UNIT_CTRL_TYPE 
 }
 
 __attribute__((weak)) void sZoneUnitCtrl::releaseZoneUnitCtrlAll() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -120,6 +121,7 @@ __attribute__((weak)) void sZoneUnitCtrl::reqZoneCtrlDisable(ZONE_UNIT_CTRL_TYPE
 }
 
 void sZoneUnitCtrl::updateZoneContactHandle() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

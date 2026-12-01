@@ -31,6 +31,7 @@ void cShlParamShortCharge::createProperty(MtPropertyList& s) {
 }
 
 cShlParamShortCharge::~cShlParamShortCharge() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cShlParamShortCharge::copy(const cShlParamBase* pParamBase) {
@@ -43,6 +44,7 @@ inline cShlParamShortCharge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cShlParamShortCharge::MyDTI cShlParamShortCharge::DTI("cShlParamShortCharge", &::cShlParamFollowMove::DTI, 416ul, 0u, 0u);
 
 MtObject* cShlParamShortCharge::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamShortCharge;
 }
 

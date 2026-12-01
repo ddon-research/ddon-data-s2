@@ -52,6 +52,7 @@ bool cEndContentsManager::isPlayEnd() const {
 }
 
 bool cEndContentsManager::isDispPurpose() const {
+    // Approximate from the ELF
     if (mRno0 <= 8) {
         return static_cast<bool>((248ul >> static_cast<unsigned long>(mRno0 & 31)) & 1ul);
     } else {
@@ -60,6 +61,7 @@ bool cEndContentsManager::isDispPurpose() const {
 }
 
 bool cEndContentsManager::isDispTimer() const {
+    // Approximate from the ELF
     if (mRno0 <= 8) {
         return static_cast<bool>((248ul >> static_cast<unsigned long>(mRno0 & 31)) & 1ul);
     } else {
@@ -73,6 +75,7 @@ __attribute__((weak)) nQuest::QUEST_ID cEndContentsManager::getMainTaskQuestId()
 }
 
 u32 cEndContentsManager::getEndContentsGroupNo(u32 NpcId) {
+    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 3u; i0_1 = i0_1 + 1u) {
         if (mEndContentsGroupInfo[i0_1].mEntryNpcId == NpcId) {
             return mEndContentsGroupInfo[i0_1].getGroupNo();
@@ -82,6 +85,7 @@ u32 cEndContentsManager::getEndContentsGroupNo(u32 NpcId) {
 }
 
 u32 cEndContentsManager::getEndContentsEntryNpcId(u32 GroupNo) {
+    // Approximate from the ELF
     for (unsigned int i0_1 = 0; i0_1 <= 3u; i0_1 = i0_1 + 1u) {
         if (mEndContentsGroupInfo[i0_1].mEndContentsGroupNo == GroupNo) {
             return mEndContentsGroupInfo[i0_1].getEntryNpcId();
@@ -95,6 +99,7 @@ u32 cEndContentsManager::getEndContentsPurposeNum() const {
 }
 
 s32 cEndContentsManager::getEndContentsPurposeNo(u32 idx) const {
+    // Approximate from the ELF
     if (idx <= 2u) {
         u32 i = 0;
         unsigned int i0_2 = 0;
@@ -121,6 +126,7 @@ s32 cEndContentsManager::getEndContentsPurposeNo(u32 idx) const {
 }
 
 void cEndContentsManager::addEndContentsPurposeNo(u32 purposeNo) {
+    // Approximate from the ELF
     u32 i = 0;
     int* p1 = &mEndContentsPurpose[0];
     do {
@@ -134,6 +140,7 @@ void cEndContentsManager::addEndContentsPurposeNo(u32 purposeNo) {
 }
 
 void cEndContentsManager::removeEndContentsPurposeNo(u32 purposeNo) {
+    // Approximate from the ELF
     u32 i = 0;
     int* p1 = &mEndContentsPurpose[0];
     do {
@@ -174,6 +181,7 @@ void cEndContentsManager::reqPlayStartDemoAfterJump() {
 }
 
 void cEndContentsManager::reset() {
+    // Approximate from the ELF
     mEndContentsPurpose[2] = -1;
     mEndContentsPurpose[0] = -1;
     mEndContentsPurpose[1] = -1;
@@ -238,6 +246,7 @@ void cEndContentsManager::setPlayStartQuestId(nQuest::QUEST_ID questId) {
 }
 
 s32 cEndContentsManager::getEndContentsListIndex() const {
+    // Approximate from the ELF
     if (mContentsListIndex >= static_cast<int>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getEndContentsGroupPacket()->m_EndContentsGroup.m_TimeGainQuestList.mLength)) {
         return -1;
     } else {
@@ -251,6 +260,7 @@ __attribute__((weak)) void cEndContentsManager::addDistEndContents(const CTimeGa
 }
 
 void cEndContentsManager::resetDistEndContentsList() {
+    // Approximate from the ELF
     if (mDistEndContentsList.mLength != 0) {
         u32 v0_0 = mDistEndContentsList.mLength;
         unsigned int i0_3 = 0;
@@ -294,6 +304,7 @@ __attribute__((weak)) nQuest::cEndContentsGroupQuestInfo* cEndContentsManager::g
 }
 
 bool cEndContentsManager::isEndFlowNow() {
+    // Approximate from the ELF
     return static_cast<unsigned int>(mRno0 - 5) <= 4;
 }
 

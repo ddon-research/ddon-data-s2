@@ -21,6 +21,7 @@ const MtDTI& rSoundMotionSe::getDTI() const {
 }
 
 __attribute__((noinline)) rSoundMotionSe::~rSoundMotionSe() {
+    // Approximate from the ELF
     if (mpIDToIndexTbl != nullptr) {
         MtMemoryAllocator::getAllocator(rSoundMotionSe::DTI)->memFree(static_cast<void*>(mpIDToIndexTbl));
         mpIDToIndexTbl = nullptr;

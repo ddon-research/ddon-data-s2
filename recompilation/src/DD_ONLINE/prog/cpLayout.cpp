@@ -59,6 +59,7 @@ void cpLayout::updatePtr() {
 }
 
 bool cpLayout::invalidGroupKill() {
+    // Approximate from the ELF
     uDDOModel* t0 = sTalkManager::getInstance()->getTalkTarget();
     if (mpModel != t0) {
         if (mpModel != nullptr) {

@@ -89,10 +89,12 @@ inline nNetwork::nSharedMemory2::CRecord::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 nNetwork::nSharedMemory2::CRecord::MyDTI nNetwork::nSharedMemory2::CRecord::DTI("nNetwork::nSharedMemory2::CRecord", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* nNetwork::nSharedMemory2::CRecord::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nNetwork::nSharedMemory2::CRecord;
 }
 
 void nNetwork::nSharedMemory2::CSessionListener::onLeaveMember(s32 index, MtNetSession::Member* member) {
+    // Approximate from the ELF
     if (mpParent->mRecordMap.mListNum != 0) {
         unsigned int i0_3 = 0;
         nNetwork::nSharedMemory2::Object* v0_5 = mpParent;
@@ -178,8 +180,35 @@ __attribute__((weak)) void nNetwork::nSharedMemory2::Object::mirror(s32 dst_inde
 }
 
 __attribute__((weak)) void nNetwork::nSharedMemory2::Object::convert(MtMemoryStream& stream, MtString key, u32 req_seq, s32 msg_kind) {
-    DDON_STUB("nNetwork::nSharedMemory2::Object::convert")
-    /* stub */
+    Coder coder(stream);
+    coder.writeU32(req_seq);
+    
+    // workaround
+    auto* const t1 = reinterpret_cast<u8*>(&coder);
+    auto& t2 = *reinterpret_cast<MtStream* const*>(t1 + 0x8);
+    auto& t3 = *reinterpret_cast<bool*>(t1 + 0x3d);
+    
+    u8 t4[1] = {static_cast<u8>(msg_kind)};
+    if (!t3 && t2->getLength() < t2->getPosition() + 1u) {
+        t3 = true;
+    } else {
+        t2->write(t4, sizeof(t4));
+    }
+    
+    t4[0] = static_cast<u8>(key.length());
+    if (!t3 && t2->getLength() < t2->getPosition() + 1u) {
+        t3 = true;
+    } else {
+        t2->write(t4, sizeof(t4));
+    }
+    
+    const auto t5 = key.ptr();
+    const u32 t6 = key.length();
+    if (!t3 && t2->getLength() < t2->getPosition() + t6) {
+        t3 = true;
+    } else {
+        t2->write(t5, t6);
+    }
 }
 
 __attribute__((weak)) void nNetwork::nSharedMemory2::Object::receive(s32 src_index, const void* data, u32 data_size) {

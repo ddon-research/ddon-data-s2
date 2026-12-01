@@ -91,6 +91,7 @@ __attribute__((weak)) void uGUIGaugeSorcery::updateWait() {
 }
 
 void uGUIGaugeSorcery::updateDisp(cpChantCommand& chantCommand) {
+    // Approximate from the ELF
     updateBonusRate(chantCommand);
     const s32 now_word_no = chantCommand.getNowWordNo();
     s32 t0 = chantCommand.getNowWord();

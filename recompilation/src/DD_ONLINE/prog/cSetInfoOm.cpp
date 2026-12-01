@@ -92,6 +92,7 @@ MtUI* cSetInfoOm::createUI(MtProperty& prop) {
 }
 
 __attribute__((weak)) bool cSetInfoOm::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 v0_1;
     bool v1_0;
     u32 v1_1;
@@ -364,6 +365,7 @@ __attribute__((weak)) bool cSetInfoOm::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOm::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -383,11 +385,45 @@ bool cSetInfoOm::applyInfo(cUnit* pu) const {
 }
 
 __attribute__((weak)) bool cSetInfoOm::applyParam(cOmControl::InputLot& param) const {
-    DDON_STUB("cSetInfoOm::applyParam")
-    return {};
+    param.mbOffAutoEFF = mDisableEffect;
+    param.mbOffOnlyAutoEFF = mDisableOnlyEffect;
+    param.mbOpenFlag = mOpenFlag;
+    param.mbEnableSyncLight = mEnableSyncLight;
+    param.mbEnableZone = mEnableZone;
+    param.mInitMtnNo = mInitMtnNo;
+    param.mAreaMasterNo = mAreaMasterNo;
+    param.mAreaReleaseNo = mAreaReleaseNo;
+    param.mAreaReleaseON = mAreaReleaseON;
+    param.mAreaReleaseOFF = mAreaReleaseOFF;
+    param.mWarpPointId = mWarpPointId;
+    param.mKeyNo = mKeyNo;
+    param.mQuestFlag = mQuestFlag;
+    param.mbNoSbc = mIsNoSbc;
+    param.mbMyQuest = mIsMyQuest;
+    
+    u32 group_id = mBreakGroup;
+    if (param.mpGroupParam && param.mpGroupParam->mIsParts) {
+        group_id = (param.mLayoutId.mGroup / 10u) * 10u + static_cast<u16>(mBreakGroup % 10u);
+    }
+    
+    u32 uniqueId;
+    if (mIsBreakQuest) {
+        uniqueId = 0;
+    } else {
+        u32 inner_id = (mBreakID >> 5) & 31u;
+        uniqueId = nLayout::createUniqueID(static_cast<nLayout::U_KIND>(mBreakKind), static_cast<u16>(group_id),
+                                           mBreakID, inner_id, sGame::getInstance()->getStageNo());
+    }
+    if (!mIsBreakLink) {
+        param.mBreakUID = 0;
+    } else {
+        param.mBreakUID = uniqueId;
+    }
+    return true;
 }
 
 __attribute__((weak)) void cSetInfoOm::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoCoord::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOm::DTI.mName;
@@ -460,6 +496,7 @@ bool cSetInfoOmBadStatus::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmBadStatus::save(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mBadRadius);
     w.writeF32(mBadHeight);
     MtFloat3 frame56;
@@ -472,6 +509,7 @@ bool cSetInfoOmBadStatus::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBadStatus::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -519,6 +557,7 @@ bool cSetInfoOmBadStatus::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmBadStatus::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBadStatus::DTI.mName;
@@ -577,6 +616,7 @@ bool cSetInfoOmBlock::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBlock::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -621,6 +661,7 @@ bool cSetInfoOmBlock::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmBlock::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBlock::DTI.mName;
@@ -685,6 +726,7 @@ bool cSetInfoOmBoard::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBoard::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -729,6 +771,7 @@ bool cSetInfoOmBoard::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmBoard::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBoard::DTI.mName;
@@ -848,6 +891,7 @@ __attribute__((weak)) bool cSetInfoOmBowlOfLife::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmBowlOfLife::save(MtDataWriter& w) {
+    // Approximate from the ELF
     bool t0 = mbWaitBowlOfLife;
     if (w.mSeekPt >= w.mBufsiz) {
         w.flush();
@@ -1224,6 +1268,7 @@ bool cSetInfoOmBowlOfLife::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBowlOfLife::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -1267,6 +1312,7 @@ __attribute__((weak)) bool cSetInfoOmBowlOfLife::applyParam(cOmControl::InputLot
 }
 
 void cSetInfoOmBowlOfLife::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBowlOfLife::DTI.mName;
@@ -1327,6 +1373,7 @@ bool cSetInfoOmBreakTarget::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmBreakTarget::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -1371,6 +1418,7 @@ bool cSetInfoOmBreakTarget::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmBreakTarget::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmBreakTarget::DTI.mName;
@@ -1474,6 +1522,7 @@ __attribute__((weak)) bool cSetInfoOmCtrl::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmCtrl::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -1517,6 +1566,7 @@ __attribute__((weak)) bool cSetInfoOmCtrl::applyParam(cOmControl::InputLot& para
 }
 
 void cSetInfoOmCtrl::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmCtrl::DTI.mName;
@@ -1661,6 +1711,7 @@ __attribute__((weak)) bool cSetInfoOmDoor::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmDoor::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -1712,6 +1763,7 @@ bool cSetInfoOmDoor::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmDoor::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmDoor::DTI.mName;
@@ -1782,6 +1834,7 @@ bool cSetInfoOmElfSW::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmElfSW::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -1826,6 +1879,7 @@ bool cSetInfoOmElfSW::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmElfSW::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmElfSW::DTI.mName;
@@ -1882,6 +1936,7 @@ bool cSetInfoOmEx::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmEx::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -1926,6 +1981,7 @@ bool cSetInfoOmEx::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmEx::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmEx::DTI.mName;
@@ -1986,6 +2042,7 @@ bool cSetInfoOmFall::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmFall::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -2030,6 +2087,7 @@ bool cSetInfoOmFall::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmFall::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmFall::DTI.mName;
@@ -2090,6 +2148,7 @@ MtUI* cSetInfoOmGather::createUI(MtProperty& prop) {
 }
 
 bool cSetInfoOmGather::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.readU32();
     mItemListID = t0;
     u32 t2 = r.readU32();
@@ -2118,6 +2177,7 @@ bool cSetInfoOmGather::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmGather::save(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeU32(mItemListID);
     w.writeU32(mGatheringType);
     bool t0 = mIsGatherEnemy;
@@ -2130,6 +2190,7 @@ bool cSetInfoOmGather::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmGather::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -2175,6 +2236,7 @@ bool cSetInfoOmGather::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmGather::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmGather::DTI.mName;
@@ -2238,6 +2300,7 @@ bool cSetInfoOmHakuryuu::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmHakuryuu::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -2282,6 +2345,7 @@ bool cSetInfoOmHakuryuu::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmHakuryuu::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmHakuryuu::DTI.mName;
@@ -2346,6 +2410,7 @@ bool cSetInfoOmHeal::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmHeal::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -2390,6 +2455,7 @@ bool cSetInfoOmHeal::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmHeal::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmHeal::DTI.mName;
@@ -2454,6 +2520,7 @@ bool cSetInfoOmLadder::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmLadder::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -2498,6 +2565,7 @@ bool cSetInfoOmLadder::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmLadder::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmLadder::DTI.mName;
@@ -2557,6 +2625,7 @@ bool cSetInfoOmLever::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmLever::save(MtDataWriter& w) {
+    // Approximate from the ELF
     bool t0 = mbReqLever;
     if (w.mSeekPt >= w.mBufsiz) {
         w.flush();
@@ -2569,6 +2638,7 @@ bool cSetInfoOmLever::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmLever::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -2615,6 +2685,7 @@ bool cSetInfoOmLever::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmLever::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmLever::DTI.mName;
@@ -2678,6 +2749,7 @@ bool cSetInfoOmNav::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmNav::save(MtDataWriter& w) {
+    // Approximate from the ELF
     MtFloat3 frame56;
     frame56.x = mNavOBBExtent.x;
     frame56.y = mNavOBBExtent.y;
@@ -2687,6 +2759,7 @@ bool cSetInfoOmNav::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmNav::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -2731,6 +2804,7 @@ bool cSetInfoOmNav::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmNav::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmNav::DTI.mName;
@@ -2806,6 +2880,7 @@ bool cSetInfoOmOldDoor::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmOldDoor::save(MtDataWriter& w) {
+    // Approximate from the ELF
     bool t0 = mIsQuest;
     if (w.mSeekPt >= w.mBufsiz) {
         w.flush();
@@ -2826,6 +2901,7 @@ bool cSetInfoOmOldDoor::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmOldDoor::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -2869,6 +2945,7 @@ __attribute__((weak)) bool cSetInfoOmOldDoor::applyParam(cOmControl::InputLot& p
 }
 
 void cSetInfoOmOldDoor::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmOldDoor::DTI.mName;
@@ -2902,6 +2979,7 @@ inline cSetInfoOmOldDoor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cSetInfoOmOldDoor::MyDTI cSetInfoOmOldDoor::DTI("cSetInfoOmOldDoor", &::cSetInfoOm::DTI, 136ul, 0u, 0u);
 
 MtObject* cSetInfoOmOldDoor::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cSetInfoOmOldDoor;
 }
 
@@ -2939,6 +3017,7 @@ __attribute__((weak)) bool cSetInfoOmOneWay::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmOneWay::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -3003,6 +3082,7 @@ bool cSetInfoOmOneWay::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmOneWay::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmEx::DTI.mName;
@@ -3093,6 +3173,7 @@ __attribute__((weak)) bool cSetInfoOmRange::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmRange::save(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mRange);
     w.writeU32(mGrp);
     bool t0 = mIsAll;
@@ -3127,6 +3208,7 @@ bool cSetInfoOmRange::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmRange::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -3174,6 +3256,7 @@ bool cSetInfoOmRange::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmRange::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmRange::DTI.mName;
@@ -3249,6 +3332,7 @@ bool cSetInfoOmText::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmText::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -3295,6 +3379,7 @@ bool cSetInfoOmText::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmText::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmText::DTI.mName;
@@ -3345,6 +3430,7 @@ __attribute__((weak)) void cSetInfoOmTreasureBox::createToolProperty(MtPropertyL
 }
 
 bool cSetInfoOmTreasureBox::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.readU32();
     mItemListID = t0;
     u32 t2 = r.readU32();
@@ -3373,6 +3459,7 @@ bool cSetInfoOmTreasureBox::load(MtDataReader& r) {
 }
 
 bool cSetInfoOmTreasureBox::save(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeU32(mItemListID);
     w.writeU32(mGatheringType);
     bool t0 = mIsGatherEnemy;
@@ -3385,6 +3472,7 @@ bool cSetInfoOmTreasureBox::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmTreasureBox::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -3446,6 +3534,7 @@ bool cSetInfoOmTreasureBox::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmTreasureBox::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmGather::DTI.mName;
@@ -3531,6 +3620,7 @@ __attribute__((weak)) bool cSetInfoOmWall::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmWall::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -3569,6 +3659,7 @@ bool cSetInfoOmWall::applyInfo(cUnit* pu) const {
 }
 
 bool cSetInfoOmWall::applyParam(cOmControl::InputLot& param) const {
+    // Approximate from the ELF
     this->cSetInfoOm::applyParam(param);
     param.mWallType = mWallType;
     param.mNavOBB.extent.x = mNavOBB.extent.x;
@@ -3695,6 +3786,7 @@ bool cSetInfoOmWarp::save(MtDataWriter& w) {
 }
 
 bool cSetInfoOmWarp::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -3756,6 +3848,7 @@ bool cSetInfoOmWarp::applyParam(cOmControl::InputLot& param) const {
 }
 
 void cSetInfoOmWarp::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoOm::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoOmWarp::DTI.mName;

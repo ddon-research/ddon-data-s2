@@ -52,11 +52,13 @@ template cReplaceWardGmdList* rTbl2<cReplaceWardGmdList>::getData(unsigned int);
 
 template bool rTbl2<cReplaceWardGmdList>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cReplaceWardGmdList>::loadCore(MtDataReader&);
 
 template const cReplaceWardGmdList* rTbl2<cReplaceWardGmdList>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cReplaceWardGmdList>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cReplaceWardGmdList>::~rTbl2();
 

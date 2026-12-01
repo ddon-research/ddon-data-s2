@@ -2654,8 +2654,15 @@ inline void* cMenuCreateClan::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cMenuCreateClan::cMenuCreateClan() {
+}
+
 inline void* cMenuEditClan::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline cMenuEditClan::cMenuEditClan() {
+    this->mpClanParam = nullptr;
 }
 
 inline void* cMenuEditClanComment::operator new(size_t sz, void* p_addr) {
@@ -2930,8 +2937,16 @@ inline void* cMenuClanSetMemberRank::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cMenuClanSetMemberRank::DTI)->memAlloc(sz, align, ::cMenuClanSetMemberRank::DTI.::MtDTI::getID());
 }
 
+inline void* cMenuCreateClan::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMenuCreateClan::DTI)->memAlloc(sz, align, ::cMenuCreateClan::DTI.::MtDTI::getID());
+}
+
 inline void cMenuCreateClan::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cMenuCreateClan::DTI)->memFree(p_addr);
+}
+
+inline void* cMenuEditClan::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMenuEditClan::DTI)->memAlloc(sz, align, ::cMenuEditClan::DTI.::MtDTI::getID());
 }
 
 inline void cMenuEditClan::operator delete(void* p_addr) {

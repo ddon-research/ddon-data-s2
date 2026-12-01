@@ -205,6 +205,7 @@ u32 uGUIJobSelect::evCtrlMouseClick(cControl::Message* msg) {
 }
 
 void uGUIJobSelect::moveInput() {
+    // Approximate from the ELF
     this->uGUIBase::moveInput();
     if (mProc == PR_WARNING) {
         return;

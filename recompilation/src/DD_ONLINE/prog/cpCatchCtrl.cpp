@@ -62,6 +62,7 @@ inline cCatchInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cCatchInfo::MyDTI cCatchInfo::DTI("cCatchInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cCatchInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCatchInfo;
 }
 
@@ -77,6 +78,7 @@ inline cCaughtInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cCaughtInfo::MyDTI cCaughtInfo::DTI("cCaughtInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cCaughtInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCaughtInfo;
 }
 
@@ -130,6 +132,7 @@ void cpCatchCtrl::updatePtr() {
 }
 
 void cpCatchCtrl::setupContextCatchCtrl(bool recvFlag) {
+    // Approximate from the ELF
     uDDOModel* t0 = mpModel;
     u8 catchType = cContextInterface::getCatchType(t0->mContextInterface.mpContextInstance, t0->mContextInterface.mpContextCharacter);
     mCatchType = catchType & 127;
@@ -166,6 +169,7 @@ __attribute__((weak)) f32 cpCatchCtrl::getCatchLoopTimer() {
 }
 
 nCatch::BEARDOWN_EFFECTIVE cpCatchCtrl::getBeardownEffective() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (mpModel->isEnable()) {
             if ((mpModel->mUnitId & 2u) != 0) {
@@ -355,6 +359,7 @@ void cpCatchCtrl::disconnectEscape() {
 }
 
 void cpCatchCtrl::setDispCheck() {
+    // Approximate from the ELF
     if (mpModel->isMaster()) {
         return;
     }
@@ -385,6 +390,7 @@ __attribute__((weak)) void cpCatchCtrl::putOm() {
 }
 
 void cpCatchCtrl::setThrowOm() {
+    // Approximate from the ELF
     if ((mpModel->mUnitId & 256u) == 0) {
         return;
     }
@@ -420,6 +426,7 @@ void cpCatchCtrl::setThrowOm() {
 }
 
 void cpCatchCtrl::setPutOm() {
+    // Approximate from the ELF
     if ((mpModel->mUnitId & 256u) == 0) {
         return;
     }

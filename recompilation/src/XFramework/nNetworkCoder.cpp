@@ -38,8 +38,12 @@ __attribute__((weak)) void nNetwork::Coder::writeU64(u64 n) {
 }
 
 __attribute__((weak)) void nNetwork::Coder::writeF32(f32 n) {
-    DDON_STUB("nNetwork::Coder::writeF32")
-    /* stub */
+    u32 val = MtNetByteOrder::hostToNet32(*reinterpret_cast<u32*>(&n));
+    if (!mIsOverflow && mStream.getLength() < mStream.getPosition() + static_cast<u32>(sizeof(val))) {
+        mIsOverflow = true;
+        return;
+    }
+    mStream.write(&val, sizeof(val));
 }
 
 __attribute__((weak)) void nNetwork::Coder::writeF64(f64 n) {

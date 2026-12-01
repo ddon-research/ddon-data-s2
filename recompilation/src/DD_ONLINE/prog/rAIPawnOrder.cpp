@@ -45,6 +45,7 @@ __attribute__((weak)) bool rAIPawnOrder::loadCore(MtDataReader& r) {
 }
 
 bool rAIPawnOrder::loadData(MtDataReader& in, cAIPawnOrderParam* pData) {
+    // Approximate from the ELF
     pData->mID = in.readU32();
     pData->mOrderType = in.readU32();
     pData->mOrderGroup = in.readU32();
@@ -86,5 +87,6 @@ template const cAIPawnOrderParam* rTbl2<cAIPawnOrderParam>::getData(unsigned int
 
 template unsigned int rTbl2<cAIPawnOrderParam>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cAIPawnOrderParam>::~rTbl2();
 

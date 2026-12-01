@@ -73,6 +73,7 @@ __attribute__((weak)) void sNetworkExt::moveBefore() {
 }
 
 void sNetworkExt::move() {
+    // Approximate from the ELF
     moveBefore();
     getContext(static_cast<u32>(mUserIndex), 0);
     getLoginServer()->move();
@@ -128,6 +129,7 @@ void sNetworkExt::final() {
 }
 
 void sNetworkExt::requestAward(s32 id) {
+    // Approximate from the ELF
     if (mAchievementReady) {
         if (id <= 63) {
             mAchievementFlag = static_cast<u64>(static_cast<unsigned long>(mAchievementFlag) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(id) & 63)));
@@ -158,6 +160,7 @@ void sNetworkExt::clrNotifySyncAll(u32& flag) {
 }
 
 void sNetworkExt::setNotifySync(u32& flag, s32 memberIndex) {
+    // Approximate from the ELF
     if (memberIndex <= 31) {
         flag = static_cast<unsigned int>(static_cast<unsigned long>(flag) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(memberIndex) & 31)));
     }
@@ -172,6 +175,7 @@ __attribute__((weak)) void sNetworkExt::clrNotifySyncJoinMember(s32 memberIndex)
 }
 
 bool sNetworkExt::signOutCheck() {
+    // Approximate from the ELF
     if (!mIsSignOut) {
         const u32 user_index = getUserIndex();
         if (isSignInChange(user_index, 0)) {
@@ -312,14 +316,17 @@ bool sNetworkExt::isClanScoutEntry() {
 }
 
 bool sNetworkExt::isClanInterval() {
+    // Approximate from the ELF
     return static_cast<unsigned long>(mClanIntervalTime) >= static_cast<unsigned long>(mWorldServerTime.getTime() - mLastClanLeaveTime);
 }
 
 bool sNetworkExt::isClanIntervalMember(const CClanMemberInfo& info) {
+    // Approximate from the ELF
     return static_cast<unsigned long>(mClanIntervalTime) >= static_cast<unsigned long>(mWorldServerTime.getTime() - info.m_llLeaveTime);
 }
 
 u64 sNetworkExt::getClanIntervalRemainTime() {
+    // Approximate from the ELF
     if (mLastClanLeaveTime != 0) {
         if (((mLastClanLeaveTime + mClanIntervalTime) - mWorldServerTime.mTime) <= 0) {
             return 0;
@@ -353,6 +360,7 @@ MT_CTSTR sNetworkExt::getMyClanNickname() {
 }
 
 bool sNetworkExt::isClanMember(u32 characterId) {
+    // Approximate from the ELF
     u32 v0_1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanMemberList.mLength;
     if (v0_1 != 0) {
         MtObject* * v0_4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanMemberList.mpArray;
@@ -377,6 +385,7 @@ const ClanMemberInfoVec& sNetworkExt::getMyClanMemberListRef() {
 }
 
 CClanMemberInfo* sNetworkExt::getMyClanMemberInfoFromCharId(u32 characterId) {
+    // Approximate from the ELF
     u32 v0_3 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanMemberList.mLength;
     MtObject* v2_0;
     if (v0_3 == 0) {
@@ -401,6 +410,7 @@ CClanMemberInfo* sNetworkExt::getMyClanMemberInfoFromCharId(u32 characterId) {
 }
 
 bool sNetworkExt::isClanInvited() {
+    // Approximate from the ELF
     if ((static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanParam.m_ClanServerParam.m_unID == 0) && (mClanInvitedNum != 0)) {
         return true;
     }
@@ -408,6 +418,7 @@ bool sNetworkExt::isClanInvited() {
 }
 
 bool sNetworkExt::isClanApproved() {
+    // Approximate from the ELF
     if ((static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanParam.m_ClanServerParam.m_unID != 0) && (mClanApprovedNum != 0)) {
         return true;
     }
@@ -415,6 +426,7 @@ bool sNetworkExt::isClanApproved() {
 }
 
 bool sNetworkExt::isEnableCreateClan() {
+    // Approximate from the ELF
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanParam.m_ClanServerParam.m_unID == 0) {
         if (!mIsClanScoutEntry && !mIsApplyClan) {
             return static_cast<unsigned long>(mClanIntervalTime) < static_cast<unsigned long>(mWorldServerTime.getTime() - mLastClanLeaveTime);
@@ -426,6 +438,7 @@ bool sNetworkExt::isEnableCreateClan() {
 }
 
 void sNetworkExt::reqCreateClanDisableAnnounce() {
+    // Approximate from the ELF
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyClanParam.m_ClanServerParam.m_unID == 0) {
         if (mIsClanScoutEntry) {
             sGUI* t0 = sGUI::getInstance();
@@ -525,6 +538,7 @@ void sNetworkExt::setClanMemberMax(u32 num) {
 }
 
 void sNetworkExt::clearFriendInfo() {
+    // Approximate from the ELF
     mIsAppliedFriend = false;
     cNetGameServer* v0_8 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     if (v0_8->mFriendList.mLength != 0) {
@@ -600,6 +614,7 @@ void sNetworkExt::clearFriendInfo() {
 }
 
 bool sNetworkExt::isFriend(u32 characterId) {
+    // Approximate from the ELF
     u32 v0_1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mFriendList.mLength;
     if (v0_1 != 0) {
         MtObject* * v0_4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mFriendList.mpArray;
@@ -677,6 +692,7 @@ u64 sNetworkExt::getMyEntryBoardId() {
 }
 
 bool sNetworkExt::enableEntryBoardExtend() {
+    // Approximate from the ELF
     if (mIsEntryBoardItem) {
         if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
             if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader()) {
@@ -716,6 +732,7 @@ const sNetworkExt::stEntryInvitedInfo& sNetworkExt::getEntryInviteInfo(u32 index
 }
 
 const sNetworkExt::stEntryInvitedInfo* sNetworkExt::getEntryInviteInfoRecent() const {
+    // Approximate from the ELF
     int i0_1 = 5;
     const stEntryInvitedInfo* v0_2 = &mEntryInvitedList[4];
     const stEntryInvitedInfo* v1_0;
@@ -737,10 +754,12 @@ const sNetworkExt::stEntryInvitedInfo* sNetworkExt::getEntryInviteInfoRecent() c
 }
 
 u32 sNetworkExt::getEntryInviteNum() {
+    // Approximate from the ELF
     return static_cast<u32>((((((mEntryInvitedList[0].mHostInfo.m_unCharacterID != 0) - (mEntryInvitedList[1].mHostInfo.m_unCharacterID <= 0u)) - (mEntryInvitedList[2].mHostInfo.m_unCharacterID <= 0u)) - (mEntryInvitedList[3].mHostInfo.m_unCharacterID <= 0u)) - (mEntryInvitedList[4].mHostInfo.m_unCharacterID <= 0u)) + 4);
 }
 
 s32 sNetworkExt::getEntryInviteIdRecent() const {
+    // Approximate from the ELF
     int i0_1 = 5;
     for (const u32* v0_2 = &mEntryInvitedList[4].mHostInfo.m_unCharacterID;;) {
         if ((*v0_2) != 0) {

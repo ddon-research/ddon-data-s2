@@ -23,6 +23,7 @@
 #endif
 
 void cEffectCulling::init(rEffectList::EFL_PARAM_CULLING* pCullingParam, const MtMatrix& Wmat) {
+    // Approximate from the ELF
     f32 t0 = pCullingParam->CullingRot.x;
     f32 t1 = pCullingParam->CullingRot.y;
     f32 t2 = pCullingParam->CullingRot.z;
@@ -60,6 +61,7 @@ void cEffectCulling::init(rEffectList::EFL_PARAM_CULLING* pCullingParam, const M
 }
 
 void cEffectJoint::constructParam(uEffect* pOwner) {
+    // Approximate from the ELF
     mpOwner = pOwner;
     if (pOwner->mpEffectList->mUnitJointParamOffset != 0) {
         mpJointParam = reinterpret_cast<rEffectList::EFL_JOINT*>(&pOwner->mpEffectList->mpParamBuff[pOwner->mpEffectList->mUnitJointParamOffset]);
@@ -146,6 +148,7 @@ cParticleManager::cParticleManager() {
 }
 
 cParticleManager::~cParticleManager() {
+    // Approximate from the ELF
     if ((sEffect::mpInstance)->mVibrationEnable) {
         if ((mStatus & 32u) != 0) {
             (sVibration::mpInstance)->sVibration::stopVib(mVibrationId);
@@ -261,6 +264,7 @@ __attribute__((weak)) void cParticleManager::setRequest() {
 }
 
 void cParticleManager::stopRequest() {
+    // Approximate from the ELF
     if ((sEffect::mpInstance)->mVibrationEnable) {
         if ((mStatus & 32u) != 0) {
             (sVibration::mpInstance)->sVibration::stopVib(mVibrationId);

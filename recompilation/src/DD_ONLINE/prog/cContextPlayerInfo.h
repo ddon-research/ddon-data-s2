@@ -453,6 +453,14 @@ inline void* rJobBaseParam::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cContextPlayerInfo::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cContextPlayerInfo::DTI);
+}
+
+inline void* cContextPlayerInfo::operator new(size_t sz, u32 align) {
+    return cContextPlayerInfo::getAllocator()->memAlloc(sz, align, cContextPlayerInfo::DTI.getID());
+}
+
 inline void cContextPlayerInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cContextPlayerInfo::DTI)->memFree(p_addr);
 }

@@ -94,7 +94,6 @@ inline cJumpParamCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cJumpParamCtrl::MyDTI cJumpParamCtrl::DTI("cJumpParamCtrl", &::MtObject::DTI, 8ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cJumpParamCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cJumpParamCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cJumpParamCtrl::DTI)->memAlloc(sizeof(cJumpParamCtrl), 16u, cJumpParamCtrl::DTI.getID())) cJumpParamCtrl;
 }
 

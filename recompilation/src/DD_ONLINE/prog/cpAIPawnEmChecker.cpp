@@ -83,6 +83,7 @@ bool cpAIPawnEmChecker::isEnableSearchCore() const {
 }
 
 void cpAIPawnEmChecker::getActiveAIPawnEmPrmNode(MtTypedArray<cAIPawnEmNode>& dst) {
+    // Approximate from the ELF
     u32 num = mActivePrmNode.mLength;
     if (num != 0) {
         u32 v0_0 = dst.mLength;

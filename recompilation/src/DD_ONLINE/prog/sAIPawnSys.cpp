@@ -104,6 +104,7 @@ bool sAIPawnSys::isAIPawnRotateEnable(u32 no) const {
 }
 
 void sAIPawnSys::releaseAIPawnRotateNo(u32* pDst) {
+    // Approximate from the ELF
     if (pDst == nullptr) {
         return;
     }
@@ -142,6 +143,7 @@ u32 sAIPawnSys::getPawnOrderNum() const {
 }
 
 cAIPawnOrderParam* sAIPawnSys::getPawnOrderFormId(u32 id) {
+    // Approximate from the ELF
     rAIPawnOrder* p_ptr = mpAIPawnOrderRes.mpPtr;
     cAIPawnOrderParam* v1_0;
     if (p_ptr == nullptr) {
@@ -237,6 +239,7 @@ __attribute__((weak)) void sAIPawnSys::createPawnWarpEpv(uHuman* pModel, const M
 }
 
 cAIPawnSkillParamNode* sAIPawnSys::findAIPawnSkillParamNode(s32 job, s32 actNo) {
+    // Approximate from the ELF
     rAIPawnSkillParamTbl* p_aps_res = mpAIPawnSkillParamTbl.mpPtr;
     cAIPawnSkillParamNode* v2_10;
     if (p_aps_res == nullptr) {

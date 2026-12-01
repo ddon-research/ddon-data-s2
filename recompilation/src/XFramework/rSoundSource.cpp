@@ -83,6 +83,7 @@ __attribute__((weak)) bool rSoundSource::close() {
 }
 
 u32 rSoundSource::read(void* pdest, u32 size, u32* pid) {
+    // Approximate from the ELF
     if (mOpenCtr != 0) {
         if (mpBuffer != nullptr) {
             u32 t0 = *((pid == nullptr) ? (&mGlobalID) : pid);
@@ -181,6 +182,7 @@ u32 rSoundSource::getStreamingBufferSize() const {
 }
 
 bool rSoundSource::getPlayBuffer(void* * ppBuffer, u32* pSize, void* pContext) {
+    // Approximate from the ELF
     if (ppBuffer != nullptr) {
         void* t0 = mpBuffer;
         *ppBuffer = static_cast<void*>(static_cast<char*>(t0) + getSampleStartPos());
@@ -223,6 +225,7 @@ __attribute__((weak)) u16 rSoundSource::getMarkerIndexFromSamplePos(u32 samplePo
 }
 
 u32 rSoundSource::getSamplePosFromMarkerIndex(u16 markerIndex) const {
+    // Approximate from the ELF
     if (mpMarker != nullptr) {
         if (markerIndex < (*reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 156))) {
             return (((mpMarker[markerIndex].sample < mDescriptor.mLoopEnd) || (mDescriptor.mLoopEnd == mDescriptor.mLoopStart)) == false) ? 0u : mpMarker[markerIndex].sample;

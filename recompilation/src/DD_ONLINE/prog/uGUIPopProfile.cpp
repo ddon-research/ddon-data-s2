@@ -70,6 +70,7 @@ __attribute__((weak)) void uGUIPopProfile::moveInput() {
 }
 
 void uGUIPopProfile::moveEvent() {
+    // Approximate from the ELF
     if (mPulldownArray.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             if (static_cast<cPulldown*>(mPulldownArray.getBuffer()[static_cast<int>(i0_3)])->mPulldown.moveEvent()) {
@@ -280,6 +281,7 @@ u32 uGUIPopProfile::evCtrlMouseClick(cControl::Message* pMsg) {
 }
 
 bool uGUIPopProfile::msgEventFunc(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->reason == nGUIExt::TRG_CANCEL) {
             setInputEvent(5u);
@@ -325,7 +327,6 @@ inline uGUIPopProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uGUIPopProfile::MyDTI uGUIPopProfile::DTI("uGUIPopProfile", &::uGUIsMenuBase::DTI, 5456ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopProfile::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopProfile::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPopProfile;
 }
 

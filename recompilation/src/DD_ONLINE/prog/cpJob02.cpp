@@ -193,6 +193,7 @@ cpJob02::cpJob02() {
 }
 
 cpJob02::~cpJob02() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cpJob02::setup() {
@@ -211,6 +212,7 @@ void cpJob02::before() {
 }
 
 void cpJob02::update() {
+    // Approximate from the ELF
     this->cpJobBase::update();
     mKaenkoromoInfo.update(*mpHuman);
     updateLookAtPos();
@@ -327,6 +329,7 @@ __attribute__((weak)) void cpJob02::callbackDamage(cHitInfo* pHitInfo) {
 }
 
 void cpJob02::callbackAttack(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (t0 != nullptr) {
         if (t0->isMaster()) {
@@ -369,6 +372,7 @@ __attribute__((weak)) void cpJob02::callbackAttackTest(cHitInfo* pHitInfo) {
 }
 
 void cpJob02::callbackDamageTest(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (mpHuman == nullptr) {
         return;
     }
@@ -433,6 +437,7 @@ __attribute__((weak)) void cpJob02::checkReplaceInfo(cHitInfoAfter& HitInfo) {
 }
 
 bool cpJob02::checkCndEnableDelayCombo() const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(8225u, nHuman::JOB_ID_02);
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -463,6 +468,7 @@ __attribute__((weak)) void cpJob02::updateLockOnMode() {
 }
 
 bool cpJob02::isCheckLockOnModeActPal() const {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (t0->isMaster()) {
         if ((t0->uDDOModel::mUnitId & 8u) != 0) {
@@ -518,6 +524,7 @@ f32 cpJob02::getWireLockAngle(bool isWide) const {
 }
 
 bool cpJob02::checkSkillLevel(s32 ActNo, nHuman::HM_SKILL_LV skillLv) const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId((ActNo == 8203) ? 8204u : static_cast<unsigned int>(ActNo), nHuman::JOB_ID_02);
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -536,6 +543,7 @@ bool cpJob02::checkSkillLevel(s32 ActNo, nHuman::HM_SKILL_LV skillLv) const {
 }
 
 bool cpJob02::checkTransCS06(s32 ActNo) {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mpHuman->isDead()) {
             return false;
@@ -587,6 +595,7 @@ bool cpJob02::checkTransCS06(s32 ActNo) {
 }
 
 void cpJob02::setCS06WaitTimer(nHuman::HM_SKILL_LV skillLv) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(skillLv - 1)) {
         case 0:
         {
@@ -646,6 +655,7 @@ void cpJob02::setCS06WaitTimer(nHuman::HM_SKILL_LV skillLv) {
 }
 
 f32 cpJob02::getCS06WaitTimeMax() const {
+    // Approximate from the ELF
     nHuman::CUSTOM_SKILL_ENUM skillID = cHumanActId::getCustomSkillId(4110u, nHuman::JOB_ID_02);
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
     if (t0 != 0) {
@@ -711,6 +721,7 @@ f32 cpJob02::getCS06WaitTimeMax() const {
 }
 
 bool cpJob02::checkForceTransCS12() {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mpHuman->getActMgrPtr()->getActionNo() == 4131) {
             return false;

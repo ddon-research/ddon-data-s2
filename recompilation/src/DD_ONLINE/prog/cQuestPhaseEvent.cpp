@@ -35,6 +35,7 @@ void cQuestPhaseEvent::callPhaseEventCancel(cQuestPhaseState* pState, cQuestPhas
 }
 
 bool cQuestPhaseEvent::phaseEventDicideDividePlayer(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
+    // Approximate from the ELF
     u32 v0_0 = paramList.mLength;
     if (v0_0 != 0) {
         MtObject* * v0_1 = paramList.mpArray;
@@ -65,6 +66,7 @@ bool cQuestPhaseEvent::phaseEventDicideDividePlayer(cQuestPhaseState* pState, co
 }
 
 bool cQuestPhaseEvent::phaseEventDicideDividePlayerEx(cQuestPhaseState* pState, const cQuestPhaseEvent::ParamArray& paramList) {
+    // Approximate from the ELF
     u32 v0_0 = paramList.mLength;
     u32 v5_3;
     u32 v5_5;
@@ -138,6 +140,7 @@ cQuestPhaseEvent::cQuestPhaseEvent(u32 eventId) {
 }
 
 cQuestPhaseEvent::~cQuestPhaseEvent() {
+    // Approximate from the ELF
     if (mParamList.mLength != 0) {
         u32 v0_0 = mParamList.mLength;
         unsigned int i0_3 = 0;

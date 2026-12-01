@@ -1148,6 +1148,14 @@ inline u32 uDDOModel::getTouchedTargetNum() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uDDOModel::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uDDOModel::DTI);
+}
+
+inline void* uDDOModel::operator new(size_t sz, u32 align) {
+    return uDDOModel::getAllocator()->memAlloc(sz, align, uDDOModel::DTI.getID());
+}
+
 inline void uDDOModel::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uDDOModel::DTI)->memFree(p_addr);
 }

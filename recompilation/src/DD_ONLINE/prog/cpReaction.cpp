@@ -172,6 +172,7 @@ u32 cpReaction::callbackShake(cHitInfoAfter* pHitInfo) {
 }
 
 u32 cpReaction::callbackRegionBreak(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo != nullptr) {
         if (mpModel->isMaster()) {
             if ((mTriggerFlag & 0x20000ul) != 0) {

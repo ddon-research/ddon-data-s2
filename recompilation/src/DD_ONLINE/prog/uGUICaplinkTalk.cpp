@@ -128,6 +128,7 @@ void uGUICaplinkTalk::moveInput() {
 }
 
 void uGUICaplinkTalk::moveEvent() {
+    // Approximate from the ELF
     if (static_cast<int>(getInputEvent()) <= 65) {
         if ((getInputEvent() - 52u) <= 1u) {
             if ((mFlowId | 8u) == 10) {
@@ -273,6 +274,7 @@ __attribute__((weak)) void uGUICaplinkTalk::initMemberList() {
 }
 
 void uGUICaplinkTalk::setupMemberListItem(u32 list_index, u32 index) {
+    // Approximate from the ELF
     if (list_index <= 7u) {
         if (mGroupData.mIdType == 1) {
             if (index != 0) {

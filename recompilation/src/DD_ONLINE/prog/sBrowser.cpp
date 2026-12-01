@@ -45,6 +45,7 @@
 void elf_v_ZdlPv(void*) __asm__("_ZdlPv");
 
 cBrowserRequest::~cBrowserRequest() {
+    // Approximate from the ELF
 }
 
 const MtDTI& sBrowser::getDTI() const {
@@ -127,6 +128,7 @@ __attribute__((weak)) int sBrowser::setupIMECore(const void* p) {
 }
 
 __attribute__((weak)) void sBrowser::moveIMECore() {
+    // Approximate from the ELF
     if (!sKeyboardInterface::getInstance()->isBusy()) {
         memset(static_cast<void*>(&mOutputText_utf8[0]), 0, 6144ul);
         snprintf(reinterpret_cast<char*>(&mOutputText_utf8[0]), 6144ul, "%s", &sKeyboardInterface::getInstance()->mOutputText_utf8[0]);
@@ -197,6 +199,7 @@ __attribute__((weak)) bool sBrowser::loadFontData() {
 }
 
 void sBrowser::releaseFontData() {
+    // Approximate from the ELF
     if (mpBrowserFont[0] != nullptr) {
         elf_v_ZdlPv(mpBrowserFont[0]);
     }
@@ -221,6 +224,7 @@ void sBrowser::setPut1Code(SNJ_BROWSER_BITMAP* dstbmp, int dstx, int dsty, int d
 }
 
 void sBrowser::setJSCallback_jumpSetSizeByType(MtObject* pThis, sBrowser::JSCallback_jumpSetSizeByType pFunc) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -252,6 +256,7 @@ __attribute__((weak)) void sBrowser::callJSCallback_jumpSetPos(s32& PosX, s32& P
 }
 
 void sBrowser::setJSCallback_jumpSetPosSize(MtObject* pThis, sBrowser::JSCallback_jumpSetPosSize pFunc) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -268,6 +273,7 @@ void sBrowser::setJSCallback_jumpSetPosSize(MtObject* pThis, sBrowser::JSCallbac
 }
 
 void sBrowser::resetJSCallback_jumpSetPosSize() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

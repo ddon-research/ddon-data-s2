@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::FriendTagFreeListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mFreeTagInfoTbl.mAutoDelete = true;
     if (mFreeTagInfoTbl.mLength != 0) {
@@ -78,6 +79,7 @@ inline nCaplink::FriendTagFreeListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, M
 nCaplink::FriendTagFreeListGetReqCtx::MyDTI nCaplink::FriendTagFreeListGetReqCtx::DTI("FriendTagFreeListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
 MtObject* nCaplink::FriendTagFreeListGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::FriendTagFreeListGetReqCtx;
 }
 
@@ -181,6 +183,7 @@ __attribute__((weak)) void nCaplink::FriendTagFreeListGetReqCtx::JsonParser::num
 }
 
 void nCaplink::FriendTagFreeListGetReqCtx::JsonParser::number(s64 value) {
+    // Approximate from the ELF
     if (mbTotal) {
         mpParent->mTotal = static_cast<s32>(static_cast<unsigned int>(value));
     } else {

@@ -35,8 +35,7 @@ inline CDataCharacterInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataCharacterInfo::MyDTI CDataCharacterInfo::DTI("CDataCharacterInfo", &::CPacketDataBase::DTI, 712ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* CDataCharacterInfo::MyDTI::newInstance() const {
-    DDON_STUB("CDataCharacterInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) CDataCharacterInfo;
 }
 
 const MtDTI& CDataJobExpMode::getDTI() const {

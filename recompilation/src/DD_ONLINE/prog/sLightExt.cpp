@@ -182,6 +182,7 @@ void sLightExt::stageFinal() {
 }
 
 void sLightExt::requestStateTransSpritDragon() {
+    // Approximate from the ELF
     u32 v0_8 = mStateTransSpritDragonArray.mLength;
     if (v0_8 != 0) {
         for (u32 ArrayIdx = 0;;) {
@@ -196,6 +197,7 @@ void sLightExt::requestStateTransSpritDragon() {
 }
 
 void sLightExt::forceStateTransEndSpritDragon() {
+    // Approximate from the ELF
     u32 v0_8 = mStateTransSpritDragonArray.mLength;
     if (v0_8 != 0) {
         for (u32 ArrayIdx = 0;;) {
@@ -210,6 +212,7 @@ void sLightExt::forceStateTransEndSpritDragon() {
 }
 
 void sLightExt::addStateTransSpritDragon(cStateTransitionFromGameInfo* pAdd) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

@@ -41,6 +41,7 @@ uEffectEmitter::~uEffectEmitter() {
 }
 
 void uEffectEmitter::setup() {
+    // Approximate from the ELF
     this->cUnit::setup();
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
     if (mMoveLine < mEffectMoveLine) {
@@ -115,6 +116,7 @@ void uEffectEmitter::applyWorldOffset(const MtVector3& offset, const MtVector3& 
 }
 
 void uEffectEmitter::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -138,6 +140,7 @@ u32 uEffectEmitter::getEffectMoveLine() const {
 }
 
 void uEffectEmitter::setEffectMoveLine(u32 EffectMoveLine) {
+    // Approximate from the ELF
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
     if (mMoveLine < EffectMoveLine) {
         mEffectMoveLine = EffectMoveLine;
@@ -172,6 +175,7 @@ u32 uEffectEmitter::getFlagBitNum() const {
 }
 
 bool uEffectEmitter::getGroupFlagBit(u32 No) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mGroupFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
@@ -181,6 +185,7 @@ __attribute__((weak)) void uEffectEmitter::setGroupFlagBit(bool Flag, u32 No) {
 }
 
 bool uEffectEmitter::getMaterialFlagBit(u32 No) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 

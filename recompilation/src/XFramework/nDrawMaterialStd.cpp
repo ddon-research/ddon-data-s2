@@ -34,6 +34,7 @@ MtUI* nDraw::MaterialStd::createUI(MtProperty& prop) {
 }
 
 u32 nDraw::MaterialStd::setDrawState(cDraw* pdraw, nDraw::PASS_TYPE overrideDrawPass) {
+    // Approximate from the ELF
     u32 pass_num = this->::nDraw::Material::setDrawState(pdraw, overrideDrawPass);
     if (pass_num != 0) {
         u32 t0 = setDeferredLightingState(pdraw, pass_num);

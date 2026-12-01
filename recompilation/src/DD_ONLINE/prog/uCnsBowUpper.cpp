@@ -19,6 +19,7 @@ const MtDTI& uCnsBowUpper::getDTI() const {
 }
 
 uCnsBowUpper::uCnsBowUpper() {
+    // Approximate from the ELF
     mJoint = 0;
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 224) = 0;
     mScl.x = 1.0f;
@@ -63,6 +64,7 @@ void uCnsBowUpper::evSetJoints(uModel::Joint* * pJnts, u32 Num) {
 }
 
 void uCnsBowUpper::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpCnsBowUpperRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsBowUpper::getResource), reinterpret_cast<MT_MFUNC>(&::uConstraint::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "mScl", &mScl, 0u, 0u);
@@ -93,6 +95,7 @@ inline uCnsBowUpper::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 uCnsBowUpper::MyDTI uCnsBowUpper::DTI("uCnsBowUpper", &::uConstraint::DTI, 240ul, 0u, 0u);
 
 MtObject* uCnsBowUpper::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uCnsBowUpper;
 }
 

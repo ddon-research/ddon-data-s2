@@ -127,6 +127,7 @@ void uGUIAreaMaster::move() {
 }
 
 void uGUIAreaMaster::updatePtr() {
+    // Approximate from the ELF
     if (mpGUIPopTopSel != nullptr) {
         if (!mpGUIPopTopSel->cUnit::isEnable()) {
             mpGUIPopTopSel = nullptr;
@@ -388,6 +389,7 @@ __attribute__((weak)) void uGUIAreaMaster::createQuestList() {
 }
 
 __attribute__((weak)) void uGUIAreaMaster::clearInfoVisible() {
+    // Approximate from the ELF
     setInstanceVisible(static_cast<cGUIInstance*>(mQuestInfo.mpInstNullImg), false);
     setInstanceVisible(static_cast<cGUIInstance*>(mQuestInfo.mpInstNullLv), false);
     setInstanceVisible(static_cast<cGUIInstance*>(mQuestInfo.mpInstNullCondition), false);
@@ -631,6 +633,7 @@ bool uGUIAreaMaster::reqSallyInfo() {
 }
 
 bool uGUIAreaMaster::reqSally() {
+    // Approximate from the ELF
     mIsPawnExpeditionReqSuccess = false;
     if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
         if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
@@ -687,6 +690,7 @@ __attribute__((weak)) void uGUIAreaMaster::initSuppliesReceive() {
 }
 
 __attribute__((weak)) void uGUIAreaMaster::decideSuppliesReceive() {
+    // Approximate from the ELF
     if (mpGUIGiveAndTake != nullptr) {
         u32 t0 = mpGUIGiveAndTake->mItemInfoList.mLength;
         sItemManager::cItemBag* pBag = sItemManager::getInstance()->setLinkItem(static_cast<nCharacterData::ITEM_BAG_TYPE>(mpGUIGiveAndTake->mBagRefF == 1));
@@ -783,6 +787,7 @@ __attribute__((weak)) void uGUIAreaMaster::calcMapPos(bool in_force) {
 }
 
 bool uGUIAreaMaster::questListSort(const uGUIAreaMaster::cSortData* pA, const uGUIAreaMaster::cSortData* pB, u32 param) {
+    // Approximate from the ELF
     if (pA->mpData != nullptr) {
         if (pB->mpData != nullptr) {
             u32 t0 = pA->mpData->getBaseLevel();
@@ -1045,6 +1050,7 @@ void uGUIAreaMaster::eventAdjustTab() {
 }
 
 __attribute__((weak)) u32 uGUIAreaMaster::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         msg->changeSE = 0;
         switch (mFlowId - 3u) {
@@ -1277,6 +1283,7 @@ u32 uGUIAreaMaster::evCtrlAdjustTab(cControl::Message* msg) {
 }
 
 u32 uGUIAreaMaster::evCtrlMouseClick(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (static_cast<int>(mFlowId) <= 15) {
             if ((mFlowId - 9u) <= 1u) {
@@ -1414,8 +1421,7 @@ inline uGUIAreaMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uGUIAreaMaster::MyDTI uGUIAreaMaster::DTI("uGUIAreaMaster", &::uGUIBase::DTI, 38432ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIAreaMaster::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAreaMaster::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIAreaMaster;
 }
 
 uGUIAreaMaster::stList::stList() {

@@ -65,6 +65,7 @@ nNetMsg::cNetMsgBase::cNetMsgBase() {
 }
 
 nNetMsg::cNetMsgBase::~cNetMsgBase() {
+    // Approximate from the ELF
     mpStream = nullptr;
 }
 
@@ -85,6 +86,7 @@ __attribute__((weak)) bool nNetMsg::cNetMsgBase::receiveMessageCore() {
 }
 
 void nNetMsg::cNetMsgBase::pushUniqueId(u32 uniqueId) {
+    // Approximate from the ELF
     if ((uniqueId & 7u) == 1) {
         cContextInstHm* pInst = ::sContextManager::getInstance()->getContextPlayerIndex((uniqueId >> 4) & 0xFFFFFu, true);
         if (pInst != nullptr) {

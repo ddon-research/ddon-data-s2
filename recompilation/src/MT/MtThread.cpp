@@ -36,6 +36,7 @@ MtThread::~MtThread() {
 }
 
 void MtThread::resume() {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         abort();
     }
@@ -54,6 +55,7 @@ void MtThread::sleep(u32 time) {
 }
 
 void MtThread::terminate() {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         abort();
     }
@@ -97,12 +99,14 @@ MtThread::STATUS MtThread::getStatus() const {
 }
 
 void MtThread::lock() {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCS.mCSection) != 0) {
         abort();
     }
 }
 
 void MtThread::unlock() {
+    // Approximate from the ELF
     if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
         abort();
     }

@@ -93,6 +93,7 @@ inline nTalk::cSelectMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 nTalk::cSelectMember::MyDTI nTalk::cSelectMember::DTI("nTalk::cSelectMember", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* nTalk::cSelectMember::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nTalk::cSelectMember;
 }
 

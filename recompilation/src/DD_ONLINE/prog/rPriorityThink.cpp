@@ -240,6 +240,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddBreakTarget::check(cPrioThkIO& io, uDDOM
 }
 
 void cPrioThkCmdAddBreakTarget::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -278,6 +279,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddCoreNearTarget::check(cPrioThkIO& io, uD
 }
 
 void cPrioThkCmdAddCoreNearTarget::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -322,6 +324,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddEnemy::check(cPrioThkIO& io, uDDOModel& 
 }
 
 void cPrioThkCmdAddEnemy::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -451,6 +454,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddErosionRequest::check(cPrioThkIO& io, uD
 }
 
 void cPrioThkCmdAddErosionRequest::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -489,6 +493,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddEvaluation::check(cPrioThkIO& io, uDDOMo
 }
 
 void cPrioThkCmdAddEvaluation::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -545,6 +550,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddHiPrioEnemy::check(cPrioThkIO& io, uDDOM
 }
 
 void cPrioThkCmdAddHiPrioEnemy::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -598,6 +604,7 @@ u32 cPrioThkCmdAddParty::checkEx(uCharacter* pChar, cPrioThkIO& io, uDDOModel& o
 }
 
 void cPrioThkCmdAddParty::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -654,6 +661,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddPartyAction::checkEx(uCharacter* pChar, 
 }
 
 void cPrioThkCmdAddPartyAction::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -722,6 +730,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddPartyHp::checkEx(uCharacter* pChar, cPri
 }
 
 void cPrioThkCmdAddPartyHp::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -892,6 +901,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddPartyHpForShift::checkEx(uCharacter* pCh
 }
 
 void cPrioThkCmdAddPartyHpForShift::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -1098,6 +1108,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddPartyOcd::checkEx(uCharacter* pChar, cPr
 }
 
 void cPrioThkCmdAddPartyOcd::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -1333,6 +1344,7 @@ inline cPrioThkCmdAddPartyOcd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 cPrioThkCmdAddPartyOcd::MyDTI cPrioThkCmdAddPartyOcd::DTI("cPrioThkCmdAddPartyOcd", &::cPrioThkCmdAddParty::DTI, 152ul, 0u, 0u);
 
 MtObject* cPrioThkCmdAddPartyOcd::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cPrioThkCmdAddPartyOcd;
 }
 
@@ -1346,6 +1358,7 @@ __attribute__((weak)) u32 cPrioThkCmdAddPartyStamina::checkEx(uCharacter* pChar,
 }
 
 void cPrioThkCmdAddPartyStamina::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -1467,6 +1480,7 @@ u32 cPrioThkCmdAddPartyStatus::checkEx(uCharacter* pChar, cPrioThkIO& io, uDDOMo
 }
 
 void cPrioThkCmdAddPartyStatus::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -1699,6 +1713,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsAction::check(cPrioThkIO& io, uDDOModel& 
 }
 
 void cPrioThkCmdIsAction::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -1743,6 +1758,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsAutoSituation::check(cPrioThkIO& io, uDDO
 }
 
 void cPrioThkCmdIsAutoSituation::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -1819,6 +1835,7 @@ const MtDTI& cPrioThkCmdIsBattle::getDTI() const {
 }
 
 u32 cPrioThkCmdIsBattle::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    // Approximate from the ELF
     return static_cast<u32>((static_cast<unsigned long>(io.mThinkBattleStatus == 1) ^ static_cast<unsigned long>(isRet())) ^ 1ul);
 }
 
@@ -1878,6 +1895,7 @@ const MtDTI& cPrioThkCmdIsCanSetEmotion::getDTI() const {
 }
 
 u32 cPrioThkCmdIsCanSetEmotion::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    // Approximate from the ELF
     if ((owner.mUnitId & 16u) != 0) {
         return static_cast<u32>((static_cast<unsigned long>(static_cast<uHuman*>(&owner)->isCanSetEmotion()) ^ static_cast<unsigned long>(isRet())) ^ 1ul);
     } else {
@@ -1929,6 +1947,7 @@ __attribute__((weak)) bool cPrioThkCmdIsDanger::isDangerGridCheck(cPrioThkIO& io
 }
 
 void cPrioThkCmdIsDanger::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -1968,6 +1987,7 @@ const MtDTI& cPrioThkCmdIsEnableArea::getDTI() const {
 }
 
 u32 cPrioThkCmdIsEnableArea::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    // Approximate from the ELF
     bool t0 = io.mResultFollowAreaEnable.isEnableArea(owner, io.mResultFollowOfsPos, io.mResultFollowAngle);
     if (io.mThinkBattleStatus != 1) {
         if ((owner.mObjStatus & 32ul) != 0) {
@@ -1995,6 +2015,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsEvaluation::check(cPrioThkIO& io, uDDOMod
 }
 
 void cPrioThkCmdIsEvaluation::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2055,6 +2076,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsGuardBit::check(cPrioThkIO& io, uDDOModel
 }
 
 void cPrioThkCmdIsGuardBit::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2099,6 +2121,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsHp::check(cPrioThkIO& io, uDDOModel& owne
 }
 
 void cPrioThkCmdIsHp::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2217,6 +2240,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsNotice::check(cPrioThkIO& io, uDDOModel& 
 }
 
 void cPrioThkCmdIsNotice::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2261,6 +2285,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsOrder::check(cPrioThkIO& io, uDDOModel& o
 }
 
 void cPrioThkCmdIsOrder::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2312,6 +2337,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsOtherFlag::check(cPrioThkIO& io, uDDOMode
 }
 
 void cPrioThkCmdIsOtherFlag::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2362,6 +2388,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsPartyJob::check(cPrioThkIO& io, uDDOModel
 }
 
 void cPrioThkCmdIsPartyJob::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2417,6 +2444,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsReload::check(cPrioThkIO& io, uDDOModel& 
 }
 
 void cPrioThkCmdIsReload::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2467,6 +2495,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsShl::check(cPrioThkIO& io, uDDOModel& own
 }
 
 void cPrioThkCmdIsShl::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2518,6 +2547,7 @@ const MtDTI& cPrioThkCmdIsStageNo::getDTI() const {
 }
 
 u32 cPrioThkCmdIsStageNo::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    // Approximate from the ELF
     aStage* p_stage = static_cast<sAreaExt*>(sArea::getInstance())->getCurrentStage();
     if (p_stage != nullptr) {
         return static_cast<u32>((static_cast<unsigned long>(mStageNo == p_stage->mTrueStageNo) ^ static_cast<unsigned long>(isRet())) ^ 1ul);
@@ -2527,6 +2557,7 @@ u32 cPrioThkCmdIsStageNo::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& 
 }
 
 void cPrioThkCmdIsStageNo::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2566,6 +2597,7 @@ const MtDTI& cPrioThkCmdIsStageType::getDTI() const {
 }
 
 u32 cPrioThkCmdIsStageType::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    // Approximate from the ELF
     aStage* p_stage = static_cast<sAreaExt*>(sArea::getInstance())->getCurrentStage();
     if (p_stage != nullptr) {
         switch (p_stage->mStageType - 1u) {
@@ -2596,6 +2628,7 @@ u32 cPrioThkCmdIsStageType::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode
 }
 
 void cPrioThkCmdIsStageType::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2640,6 +2673,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsStamina::check(cPrioThkIO& io, uDDOModel&
 }
 
 void cPrioThkCmdIsStamina::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2685,6 +2719,7 @@ const MtDTI& cPrioThkCmdIsStandOffTime::getDTI() const {
 }
 
 u32 cPrioThkCmdIsStandOffTime::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    // Approximate from the ELF
     return static_cast<u32>(static_cast<unsigned long>(mIs) ^ static_cast<unsigned long>(0.0f >= io.mStandOffTime));
 }
 
@@ -2737,6 +2772,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsStatusCounter::check(cPrioThkIO& io, uDDO
 }
 
 void cPrioThkCmdIsStatusCounter::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2787,6 +2823,7 @@ __attribute__((weak)) u32 cPrioThkCmdIsStatusEx::check(cPrioThkIO& io, uDDOModel
 }
 
 void cPrioThkCmdIsStatusEx::load(MtDataReader& r) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -2843,6 +2880,7 @@ const MtDTI& cPrioThkCmdIsTarget::getDTI() const {
 }
 
 u32 cPrioThkCmdIsTarget::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
+    // Approximate from the ELF
     return static_cast<u32>((static_cast<unsigned long>(io.mResultTarget.mLength != 0) ^ static_cast<unsigned long>(isRet())) ^ 1ul);
 }
 
@@ -2909,8 +2947,35 @@ const MtDTI& cPrioThkCmdRetActInter::getDTI() const {
 }
 
 __attribute__((weak)) u32 cPrioThkCmdRetActInter::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
-    DDON_STUB("cPrioThkCmdRetActInter::check")
-    return {};
+    if (mReqTargetType == cPrioThkIO::RESULT_TYPE_TARGET_POINT && io.mResultTarget.length() == 0) {
+        return 0;
+    }
+    
+    const u32 t2 = mActionInterfaceID;
+    cPawnAIAction* p_act = cPawnAIAction::findActInterfaceFromID(io.mAIActions, t2);
+    if (!p_act || !owner.isCharacter() || !p_act->isEffectiveActInter(static_cast<uCharacter&>(owner))) {
+        return 0;
+    }
+    
+    io.mResultActInterID = mActionInterfaceID;
+    io.mResultTargetFrame = (mReqTargetFrameType == cPrioThkIO::DATA_ID_STANDOFFTIME ? io.mStandOffTime : mReqTargetFrame);
+    io.mResultType = mReqTargetType;
+    io.mResultTargetRealPos = mReqTargetRealPos;
+    
+    cAIPawnOrderParam* p_order = sAIPawnSys::getInstance()->getPawnOrderFormId(io.mActiveOrderId);
+    if (p_order && (p_order->mOrderAttrFlag & 0x40u) && mActionInterfaceID == p_order->mOrderAttrActID) {
+        io.mResultOrderAction = true;
+        io.mResultActEndOrderClear = (p_order->mOrderAttrFlag & 2u) != 0;
+    }
+    
+    const u32 t1 = *reinterpret_cast<const u32*>(&mRetActFlag);
+    if (t1 & 1u) {
+        io.mResultOrderAction = true;
+    }
+    if (t1 & 2u) {
+        io.mResultActEndOrderClear = true;
+    }
+    return 1;
 }
 
 void cPrioThkCmdRetActInter::load(MtDataReader& r) {
@@ -3066,6 +3131,7 @@ inline cPrioThkCmdRetFreeParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cPrioThkCmdRetFreeParam::MyDTI cPrioThkCmdRetFreeParam::DTI("cPrioThkCmdRetFreeParam", &::cPrioThkCmd::DTI, 24ul, 0u, 0u);
 
 MtObject* cPrioThkCmdRetFreeParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cPrioThkCmdRetFreeParam;
 }
 
@@ -3090,6 +3156,7 @@ inline cPrioThkCmdRetGoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cPrioThkCmdRetGoto::MyDTI cPrioThkCmdRetGoto::DTI("cPrioThkCmdRetGoto", &::cPrioThkCmd::DTI, 48ul, 0u, 0u);
 
 MtObject* cPrioThkCmdRetGoto::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cPrioThkCmdRetGoto;
 }
 
@@ -3292,6 +3359,7 @@ cPrioThkIO::cPrioThkIO() {
 }
 
 void cPrioThkIO::clearResultCode() {
+    // Approximate from the ELF
     mResultType = 0;
     if (mResultTarget.mAutoDelete) {
         u32 v3_0;
@@ -3376,9 +3444,11 @@ const MtDTI& rPriorityThink::getDTI() const {
 }
 
 rPriorityThink::~rPriorityThink() {
+    // Approximate from the ELF
 }
 
 bool rPriorityThink::loadData(MtDataReader& in, cPrioThkCode* pData) {
+    // Approximate from the ELF
     nDDOIO::readMtArrayEx(in, pData->mCommands);
     pData->mPrio = in.readS32();
     pData->mID = in.readU32();
@@ -3429,5 +3499,6 @@ template const cPrioThkCode* rTbl2<cPrioThkCode>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cPrioThkCode>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cPrioThkCode>::~rTbl2();
 

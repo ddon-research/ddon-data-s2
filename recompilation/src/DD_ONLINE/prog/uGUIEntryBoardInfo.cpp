@@ -73,6 +73,7 @@ void uGUIEntryBoardInfo::kill() {
 }
 
 bool uGUIEntryBoardInfo::setProc(uGUIEntryBoardInfo::PR proc, bool force) {
+    // Approximate from the ELF
     if (mProc == proc) {
         if (!force) {
             return false;
@@ -144,6 +145,7 @@ __attribute__((weak)) void uGUIEntryBoardInfo::updateTime(bool time_update) {
 }
 
 void uGUIEntryBoardInfo::updateItemRank() {
+    // Approximate from the ELF
     nNet::stEntryBoardItemInfo* pBoard = sMenu::getInstance()->mMenuEntryBoardItem.getBoardInfo();
     if (pBoard == nullptr) {
         return;
@@ -280,8 +282,7 @@ inline uGUIEntryBoardInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 uGUIEntryBoardInfo::MyDTI uGUIEntryBoardInfo::DTI("uGUIEntryBoardInfo", &::uGUIsMenuBase::DTI, 3424ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIEntryBoardInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIEntryBoardInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIEntryBoardInfo;
 }
 
 const MtDTI& uGUIEntryBoardInfo::cData::getDTI() const {

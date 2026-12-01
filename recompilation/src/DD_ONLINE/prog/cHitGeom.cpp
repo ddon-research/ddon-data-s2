@@ -139,6 +139,7 @@ inline cHitGeom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 cHitGeom::MyDTI cHitGeom::DTI("cHitGeom", &::MtObject::DTI, 128ul, 0u, 0u);
 
 MtObject* cHitGeom::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cHitGeom;
 }
 

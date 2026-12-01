@@ -208,6 +208,7 @@ u32 uGUIBase::evCtrlTextBoxCancel(cControl::Message* msg) {
 }
 
 u32 uGUIBase::evCtrlcReferenceUIToggleBtnSwitch(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->pSender != nullptr) {
             msg->pSender->setCurrentPos(static_cast<s32>((msg->current - (((msg->current + (static_cast<unsigned int>(msg->current + 1) >> 31)) + 1u) & 0xFFFFFFFEu)) + 1u), false);
@@ -218,6 +219,7 @@ u32 uGUIBase::evCtrlcReferenceUIToggleBtnSwitch(cControl::Message* msg) {
 }
 
 u32 uGUIBase::evCtrlcReferenceUICheckListCancel(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->pSender != nullptr) {
             if (msg->pData != nullptr) {
@@ -257,6 +259,7 @@ __attribute__((weak)) u32 uGUIBase::evCtrlcReferenceUICheckListHListClick(cContr
 }
 
 u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorRMove(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         void* t0 = pMsg->pData;
         if (t0 != nullptr) {
@@ -273,6 +276,7 @@ u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorRMove(cControl::Message* pMsg) {
 }
 
 u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorLMove(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         void* t0 = pMsg->pData;
         if (t0 != nullptr) {
@@ -289,6 +293,7 @@ u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorLMove(cControl::Message* pMsg) {
 }
 
 u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorUMove(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         void* t0 = pMsg->pData;
         if (t0 != nullptr) {
@@ -305,6 +310,7 @@ u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorUMove(cControl::Message* pMsg) {
 }
 
 u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorDMove(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         void* t0 = pMsg->pData;
         if (t0 != nullptr) {
@@ -321,6 +327,7 @@ u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorDMove(cControl::Message* pMsg) {
 }
 
 u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorDecide(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         void* t0 = pMsg->pData;
         if (t0 != nullptr) {
@@ -337,6 +344,7 @@ u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorDecide(cControl::Message* pMsg) {
 }
 
 u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorCancel(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         void* t0 = pMsg->pData;
         if (t0 != nullptr) {
@@ -353,6 +361,7 @@ u32 uGUIBase::cReferenceUINumBoxEvCtrlCursorCancel(cControl::Message* pMsg) {
 }
 
 u32 uGUIBase::cReferenceUINumBoxEvCtrlLClickOOMT(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (pMsg != nullptr) {
         void* t0 = pMsg->pData;
         if (t0 != nullptr) {
@@ -369,6 +378,7 @@ u32 uGUIBase::cReferenceUINumBoxEvCtrlLClickOOMT(cControl::Message* pMsg) {
 }
 
 u32 uGUIBase::cReferenceUINumBoxEvCtrlMouseWheel(cControl::Message* pMsg) {
+    // Approximate from the ELF
     cControl* const sender = pMsg->pSender;
     if (sender != nullptr) {
         if (!sender->mMouseExec.mIsOOMT) {
@@ -519,12 +529,14 @@ __attribute__((weak)) u32 uGUIBase::evCtrlScrollListChkout(cControl::Message* ms
 }
 
 u32 uGUIBase::cReferenceUIPullDown_evCtrlCancel(cControl::Message* msg) {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(msg->pData) + 1516) = 1;
     mInputEventId = 45;
     return 0;
 }
 
 u32 uGUIBase::cReferenceUIPullDown_evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(msg->pData) + 1516) = 1;
     mInputEventId = 46;
     return 0;
@@ -567,6 +579,7 @@ __attribute__((weak)) void uGUIBase::setup() {
 }
 
 void uGUIBase::kill() {
+    // Approximate from the ELF
     if (mpItemMgrRequest != nullptr) {
         if (!mpItemMgrRequest->isExit(static_cast<void*>(this))) {
             mpItemMgrRequest->mIsResultCancel = true;
@@ -616,6 +629,7 @@ void uGUIBase::kill() {
 }
 
 void uGUIBase::draw(cDraw* pDraw) {
+    // Approximate from the ELF
     u32 v0_0;
     MtObject* * v0_1;
     unsigned int i0_2;
@@ -720,6 +734,7 @@ void uGUIBase::setUseIItemMangerNetFunc(sItemManager::stRequest* pRequest) {
 }
 
 bool uGUIBase::isForceSamplerLinear(cGUIObject* pObj) const {
+    // Approximate from the ELF
     if (mpInstNullBase != nullptr) {
         if (mpInstNullBase->mScale.x > 1.0f) {
             return true;
@@ -744,6 +759,7 @@ __attribute__((weak)) void uGUIBase::deleteDuplicateInstance(cGUIInstance* pInst
 }
 
 void uGUIBase::deleteDuplicateInstanceAll() {
+    // Approximate from the ELF
     if (mDuplicates.mLength == 0) {
         deleteDuplicateAll();
         return;
@@ -777,6 +793,7 @@ s32 uGUIBase::getSMenuTab() {
 }
 
 u32 uGUIBase::getVariableParamU32FromId(u32 varId) {
+    // Approximate from the ELF
     cGUIVariable* pVar = getVariable(varId);
     if (pVar != nullptr) {
         return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pVar) + 24);
@@ -786,6 +803,7 @@ u32 uGUIBase::getVariableParamU32FromId(u32 varId) {
 }
 
 s32 uGUIBase::getVariableParamS32FromId(u32 varId) {
+    // Approximate from the ELF
     cGUIVariable* pVar = getVariable(varId);
     if (pVar != nullptr) {
         return static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pVar) + 24));
@@ -795,6 +813,7 @@ s32 uGUIBase::getVariableParamS32FromId(u32 varId) {
 }
 
 s32 uGUIBase::getVariableParamS32FromName(MT_CTSTR varName) {
+    // Approximate from the ELF
     cGUIVariable* pVar = getVariableFromName(varName);
     if (pVar != nullptr) {
         return static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pVar) + 24));
@@ -804,6 +823,7 @@ s32 uGUIBase::getVariableParamS32FromName(MT_CTSTR varName) {
 }
 
 u32 uGUIBase::getVariableInitParamU32FromId(u32 varId) {
+    // Approximate from the ELF
     cGUIVariable* pVar = getVariable(varId);
     if (pVar != nullptr) {
         return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pVar) + 32);
@@ -813,6 +833,7 @@ u32 uGUIBase::getVariableInitParamU32FromId(u32 varId) {
 }
 
 s32 uGUIBase::getVariableInitParamS32FromId(u32 varId) {
+    // Approximate from the ELF
     cGUIVariable* pVar = getVariable(varId);
     if (pVar != nullptr) {
         return static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pVar) + 32));
@@ -878,6 +899,7 @@ __attribute__((weak)) void uGUIBase::setPriority(u32 uIssueIdx, bool bSetScreenL
         58,
         61,
     };
+    // Approximate from the ELF
     if (mIsChatSubMenu) {
         if (uIssueIdx <= 346u) {
             static_cast<sGUIExt*>(sGUI::getInstance())->returnPriority(uIssueIdx);
@@ -950,6 +972,7 @@ __attribute__((weak)) void uGUIBase::setWindowActive(bool IsActive) {
 }
 
 void uGUIBase::setFocusForActiveBar(bool IsActive) {
+    // Approximate from the ELF
     if (mpActiveBar == nullptr) {
         return;
     }
@@ -966,6 +989,7 @@ cGUIInstance* uGUIBase::getInstance(const u32 id, bool isAssert) const {
 }
 
 void uGUIBase::setSequenceId(cGUIInstAnimation* pInstAnim, u32 uSeqId, bool bReset) {
+    // Approximate from the ELF
     if (pInstAnim != nullptr) {
         const MtDTI& t0 = pInstAnim->getDTI();
         MT_CTSTR v0_1 = cGUIInstAnimation::DTI.mName;
@@ -988,6 +1012,7 @@ void uGUIBase::setSequenceId(cGUIInstAnimation* pInstAnim, u32 uSeqId, bool bRes
 }
 
 void uGUIBase::setSequenceId(cGUIObjChildAnimationRoot* pInst, u32 uSeqId, bool bReset) {
+    // Approximate from the ELF
     if (pInst != nullptr) {
         const MtDTI& t0 = pInst->getDTI();
         MT_CTSTR v0_1 = cGUIObjChildAnimationRoot::DTI.mName;
@@ -1132,6 +1157,7 @@ __attribute__((weak)) MtVector2 uGUIBase::getInstanceScreenPos(cGUIInstance* pIn
 }
 
 void uGUIBase::setMsgAnalyzerWork(u32 uIdx, MT_CTSTR pAnalyzeMsg) {
+    // Approximate from the ELF
     if (uIdx <= 9u) {
         mMsgAnalyzerWork[uIdx].mEnable = true;
         if (pAnalyzeMsg != mMsgAnalyzerWork[uIdx].mAnalyzeMsg.ptr()) {
@@ -1167,6 +1193,7 @@ void uGUIBase::setMsgAnalyzerWork(u32 uIdx, s32 sAnalyzeNum) {
 }
 
 void uGUIBase::setMessageColor(cGUIObject* pObj, const MtColor& color) {
+    // Approximate from the ELF
     if (pObj != nullptr) {
         const MtDTI& t0 = pObj->getDTI();
         MT_CTSTR v0_1 = cGUIObjMessage::DTI.mName;
@@ -1251,6 +1278,7 @@ __attribute__((weak)) void uGUIBase::subVariableRegister(uGUIBase::cDuplicateDat
 }
 
 void uGUIBase::evChangeFlow(const nGUI::FLOW* pNewFlow, const nGUI::FLOW* pNowFlow) {
+    // Approximate from the ELF
     mIsFlowEnd = true;
     u32 v0_0 = mAryKeepInScreen.mLength;
     if (v0_0 != 0) {
@@ -1285,6 +1313,7 @@ void uGUIBase::setChangeFlowVariable(const u32 varId, bool bChange) {
 }
 
 void uGUIBase::changeFlow(u32 uVarIdSW, u32 uFlowSwitch, u32 uVarIdCF) {
+    // Approximate from the ELF
     cGUIVariable* t0 = getVariable(uVarIdSW);
     if (t0 != nullptr) {
         static_cast<cGUIVarInt*>(t0)->set(static_cast<s32>(uFlowSwitch), true);
@@ -1339,6 +1368,7 @@ u32 uGUIBase::getArcTag(u32 index) {
 }
 
 cResource* uGUIBase::uiCreateResource(u32 arcTag, u32 searchId, u32 mode, t64 update_time) {
+    // Approximate from the ELF
     cResource* pRes = sArchiveManager::getInstance()->createRes(arcTag, searchId, mode, false);
     cResource* v2_3;
     if (pRes == nullptr) {
@@ -1374,6 +1404,7 @@ cResource* uGUIBase::uiCreateResource(u32 arcTag, u32 searchId, u32 mode, t64 up
 }
 
 bool uGUIBase::loadGMD(MT_CTSTR str, u32 aryIdx) {
+    // Approximate from the ELF
     if (mpGUIMsgs.elems[(aryIdx <= 3u) ? aryIdx : 0u] == nullptr) {
         unsigned int t0 = mArcTag[0];
         sArchiveManager* t1 = sArchiveManager::getInstance();
@@ -1392,6 +1423,7 @@ bool uGUIBase::loadGMD(MT_CTSTR str, u32 aryIdx) {
 }
 
 bool uGUIBase::loadGMDarc(u32 arcTag, MT_CTSTR resTag, u32 aryIdx) {
+    // Approximate from the ELF
     if (mpGUIMsgs.elems[(aryIdx <= 3u) ? aryIdx : 0u] == nullptr) {
         sArchiveManager* t0 = sArchiveManager::getInstance();
         cResource* t1 = t0->createRes(arcTag, rArchiveListArray::convSearchId(resTag), 129u, false);
@@ -1434,6 +1466,7 @@ __attribute__((weak)) MT_CTSTR uGUIBase::getGMDMsgValNum(u32 gmdIdx, u32 aryIdx,
 }
 
 void uGUIBase::setPS4ShareNG(bool IsNG) {
+    // Approximate from the ELF
     if (IsNG) {
         if ((mBaseF & 512u) == 0) {
             static_cast<sGUIExt*>(sGUI::getInstance())->setPS4ShareNG(true);
@@ -1516,6 +1549,7 @@ void uGUIBase::setInputEvent(u32 EventId) {
 }
 
 bool uGUIBase::isMouseOver() const {
+    // Approximate from the ELF
     u32 length = mControls.mLength;
     if (length != 0) {
         MtObject* * v0_2 = mControls.mpArray;
@@ -1612,6 +1646,7 @@ cGUIObjPolygon* uGUIBase::cReferenceUIBase::getMouseOverObject() {
 }
 
 __attribute__((weak)) void uGUIBase::cReferenceUIBase::registerThis() {
+    // Approximate from the ELF
     if (mIsRegister) {
         return;
     }
@@ -1735,6 +1770,7 @@ uGUIBase::cReferenceUITextBox::cReferenceUITextBox() {
 }
 
 uGUIBase::cReferenceUITextBox::~cReferenceUITextBox() {
+    // Approximate from the ELF
     if (mpUnit == nullptr) {
         return;
     }
@@ -1789,6 +1825,7 @@ void uGUIBase::cReferenceUITextBox::update() {
 }
 
 void uGUIBase::cReferenceUITextBox::setMessage(MT_CTSTR pMsg) {
+    // Approximate from the ELF
     if (pMsg != mMsg.ptr()) {
         if (mMsg.value != nullptr) {
             if (sceAtomicAdd32Relaxed(&mMsg.value->ref, -1) == 1) {
@@ -1933,6 +1970,7 @@ void uGUIBase::cReferenceUITextBox::addMouseTouchList(cControl* pOwner, s32 pos,
 }
 
 __attribute__((weak)) bool uGUIBase::cReferenceUITextBox::tryWakeupKeyboard() {
+    // Approximate from the ELF
     if (mpUnit != nullptr) {
         if (mpUnit->mpActiveTextBox != nullptr) {
             return false;
@@ -1960,6 +1998,7 @@ __attribute__((weak)) bool uGUIBase::cReferenceUITextBox::tryWakeupKeyboard() {
 }
 
 void uGUIBase::cReferenceUITextBox::setSequence(u32 id, bool reset) {
+    // Approximate from the ELF
     this->uGUIBase::cSupportInstAnim::setSequence(id, reset);
     resetTextSize();
     if (mpObjMsgText == nullptr) {
@@ -2049,6 +2088,7 @@ const MtDTI& uGUIBase::cReferenceUIWndwDrag::getDTI() const {
 }
 
 uGUIBase::cReferenceUIWndwDrag::cReferenceUIWndwDrag() {
+    // Approximate from the ELF
     mDragOld = false;
     mDragEnable = false;
     mpObjPolygon = nullptr;
@@ -2077,6 +2117,7 @@ inline uGUIBase::cReferenceUIWndwDrag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 uGUIBase::cReferenceUIWndwDrag::MyDTI uGUIBase::cReferenceUIWndwDrag::DTI("uGUIBase::cReferenceUIWndwDrag", &::uGUIBase::cReferenceUIBase::DTI, 128ul, 0u, 0u);
 
 MtObject* uGUIBase::cReferenceUIWndwDrag::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIBase::cReferenceUIWndwDrag;
 }
 
@@ -2249,6 +2290,7 @@ __attribute__((noinline)) uGUIBase::cReferenceUIPullDown::~cReferenceUIPullDown(
 }
 
 void uGUIBase::cReferenceUIPullDown::setup(uGUIBase* pBase, u32 msg_pulldownID, u32 mask_pulldownID, u32 windowID, u32 cursorID, u32 mask_pulldownlistID, u32 msg_listID, u32 null_pull_scrollID, u32 null_scroll01ID, u32 scrbarID, f32 uiWidth, s32 visibleSize) {
+    // Approximate from the ELF
     mpUnit = pBase;
     if (pBase != nullptr) {
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pBase) + 0);
@@ -2333,6 +2375,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUIPullDown::execute() {
 }
 
 bool uGUIBase::cReferenceUIPullDown::moveEvent() {
+    // Approximate from the ELF
     if (mState == STATE_IDLE) {
         if (!mIsInputEvent && !mScrList.isInputEvent()) {
             return false;
@@ -2432,6 +2475,7 @@ void uGUIBase::cReferenceUIPullDown::reqSE(uGUIBase::cReferenceUIPullDown::SE ty
 }
 
 void uGUIBase::cReferenceUIPullDown::changeTitleText(u32 idx) {
+    // Approximate from the ELF
     if (idx < mMsgArray.mLength) {
         mCursorIdx = static_cast<s32>(idx);
         setTitleText(static_cast<const cMsg*>(mMsgArray.getBuffer()[static_cast<int>(idx)]));
@@ -2564,6 +2608,7 @@ const MtDTI& uGUIBase::cReferenceUIPullDown::cMsg::getDTI() const {
 }
 
 uGUIBase::cReferenceUIPullDown::cMsg::~cMsg() {
+    // Approximate from the ELF
 }
 
 inline uGUIBase::cReferenceUIPullDown::cMsg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2660,6 +2705,7 @@ uGUIBase::cScrollList::cScrollList() {
 }
 
 void uGUIBase::cScrollList::clearInfo() {
+    // Approximate from the ELF
     if (mInfoArray.mAutoDelete) {
         if (mInfoArray.mLength != 0) {
             u32 v0_0 = mInfoArray.mLength;
@@ -2814,6 +2860,7 @@ __attribute__((weak)) bool uGUIBase::cScrollList::isVisiblePos() {
 }
 
 bool uGUIBase::cScrollList::update(f32 delta_time) {
+    // Approximate from the ELF
     bool t0 = mIsExecuteCtrl;
     mIsExecuteCtrl = false;
     mIsInputEvent = false;
@@ -3102,6 +3149,7 @@ void uGUIBase::cScrollList::setFocus(bool flag) {
 }
 
 void uGUIBase::cScrollList::setEnableKey(bool flag) {
+    // Approximate from the ELF
     if (mpVCtrl == nullptr) {
         return;
     }
@@ -3113,6 +3161,7 @@ void uGUIBase::cScrollList::setEnableKey(bool flag) {
 }
 
 bool uGUIBase::cScrollList::moveEvent() {
+    // Approximate from the ELF
     if (mIsInputEvent) {
         if (mpOwner->getInputEvent() <= 15u) {
             if ((((48640ul >> static_cast<unsigned long>(mpOwner->getInputEvent() & 31u)) & 1ul) == 0) && (((16400ul >> static_cast<unsigned long>(mpOwner->getInputEvent() & 31u)) & 1ul) == 0)) {
@@ -3152,6 +3201,7 @@ void uGUIBase::cScrollList::setFocusCursor(bool bFocus) {
 }
 
 u32 uGUIBase::cScrollList::getDispIndex(uGUIBase::cScrollListItemBase* pItem) {
+    // Approximate from the ELF
     if (mItemArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -3423,6 +3473,7 @@ uGUIBase::cReferenceUIIconQuest::cReferenceUIIconQuest() {
 }
 
 void uGUIBase::cReferenceUIIconQuest::setup(uGUIBase* pBase, cGUIInstance* pInst) {
+    // Approximate from the ELF
     mpUnit = pBase;
     mpInstance = static_cast<cGUIInstAnimation*>(pInst);
     if (pInst != nullptr) {
@@ -3720,6 +3771,7 @@ uGUIBase::cMsgAnalyzer::~cMsgAnalyzer() {
 }
 
 void uGUIBase::cMsgAnalyzer::setMsgAnalyzerWork(u32 uIdx, MT_CTSTR pAnalyzeMsg) {
+    // Approximate from the ELF
     if (uIdx <= 9u) {
         mMAW[uIdx].mEnable = true;
         if (pAnalyzeMsg != mMAW[uIdx].mAnalyzeMsg.ptr()) {
@@ -3843,6 +3895,7 @@ __attribute__((weak)) MtFloat2 uGUIBase::cReferenceUITab::getTabSize() {
 }
 
 void uGUIBase::cReferenceUITab::setTabMessage(u32 uIdx, MT_CTSTR pMsg) {
+    // Approximate from the ELF
     if (mWork.mLength == 0) {
         return;
     }
@@ -3865,6 +3918,7 @@ void uGUIBase::cReferenceUITab::setTabMessage(u32 uIdx, MT_CTSTR pMsg) {
 }
 
 void uGUIBase::cReferenceUITab::setFocus(u32 uIdx, bool bFocus, bool bAutoFocus) {
+    // Approximate from the ELF
     if (mWork.mLength == 0) {
         return;
     }
@@ -3966,6 +4020,7 @@ void uGUIBase::cReferenceUITab::setCtrlable(bool bEnable) {
 }
 
 void uGUIBase::cReferenceUITab::setupMouseTouchList(cControl* pCtrl, s32 vol) {
+    // Approximate from the ELF
     if (pCtrl != nullptr) {
         pCtrl->clearMouseTouchList();
         if (mWork.mLength != 0) {
@@ -4009,6 +4064,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUITab::updateButtonGuide() {
 }
 
 void uGUIBase::cReferenceUITab::setShape(u32 index, uGUIBase::cReferenceUITab::SHAPE shape) {
+    // Approximate from the ELF
     if (index < mWork.mLength) {
         if (mWork.getBuffer()[static_cast<int>(index)] != nullptr) {
             static_cast<cTabWork*>(mWork.getBuffer()[static_cast<int>(index)])->mShape = shape;
@@ -4017,6 +4073,7 @@ void uGUIBase::cReferenceUITab::setShape(u32 index, uGUIBase::cReferenceUITab::S
 }
 
 void uGUIBase::cReferenceUITab::setAnalyzeTag(bool isAnalyzeTag) {
+    // Approximate from the ELF
     mIsAnalyzeTag = isAnalyzeTag;
     if (mWork.size() != 0) {
         u32 v0_0 = mWork.size();
@@ -4130,6 +4187,7 @@ void uGUIBase::cReferenceUIBtnGuide::addGuide(uGUIBase::cReferenceUIBtnGuide::GU
         {static_cast<nKeyCustom::KB_CUSTOM>(60), 55, static_cast<nGUIExt::ICONTAGKB>(0)},
         {static_cast<nKeyCustom::KB_CUSTOM>(61), 81, static_cast<nGUIExt::ICONTAGKB>(0)},
     };
+    // Approximate from the ELF
     if (static_cast<unsigned int>(type) <= 14) {
         MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), guide_type_params[static_cast<int>(type)].msgId);
         addGuide(guide_type_params[static_cast<int>(type)].kbCustom, t0, guide_type_params[static_cast<int>(type)].wayType, static_cast<MT_CTSTR>(nullptr), false);
@@ -4474,8 +4532,18 @@ const MtDTI& uGUIBase::cUnitWatcher::getDTI() const {
 }
 
 uGUIBase::cUnitWatcher::cUnitWatcher() {
-    DDON_STUB("uGUIBase::cUnitWatcher::cUnitWatcher")
-    /* stub */
+    // Approximate from the ELF
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 48) = 0;
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 40) = 0;
+    mEndFunc.mpUnit = nullptr;
+    mpUnit = nullptr;
+    mForceEnd = false;
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 48) = 0;
+    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 40) = 0;
+    mEndFunc.mpUnit = nullptr;
+    mKillReq = false;
+    mpOldUnit = nullptr;
+    mpUnit = nullptr;
 }
 
 void uGUIBase::cUnitWatcher::update() {
@@ -4495,6 +4563,7 @@ __attribute__((weak)) bool uGUIBase::cUnitWatcher::isEnd() {
 }
 
 void uGUIBase::cUnitWatcher::clear() {
+    // Approximate from the ELF
     if (mKillReq) {
         if (mpUnit != nullptr) {
             const MtDTI& t0 = mpUnit->getDTI();
@@ -4537,9 +4606,9 @@ inline uGUIBase::cUnitWatcher::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 uGUIBase::cUnitWatcher::MyDTI uGUIBase::cUnitWatcher::DTI("uGUIBase::cUnitWatcher", &::MtObject::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cUnitWatcher::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cUnitWatcher::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cUnitWatcher::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIBase::cUnitWatcher;
 }
 
 uGUIBase::cTexRefJpegDownloader::cTexRefJpegDownloader() {
@@ -4548,6 +4617,7 @@ uGUIBase::cTexRefJpegDownloader::cTexRefJpegDownloader() {
 }
 
 __attribute__((noinline)) uGUIBase::cTexRefJpegDownloader::~cTexRefJpegDownloader() {
+    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->dlTicketReturn(mDlTicket);
     if (mpTex == nullptr) {
         return;
@@ -4657,6 +4727,7 @@ inline uGUIBase::cReferenceUICursor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 uGUIBase::cReferenceUICursor::MyDTI uGUIBase::cReferenceUICursor::DTI("uGUIBase::cReferenceUICursor", &::uGUIBase::cSupportInstAnim::DTI, 224ul, 0u, 0u);
 
 MtObject* uGUIBase::cReferenceUICursor::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIBase::cReferenceUICursor;
 }
 
@@ -4757,6 +4828,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUIChargesInfo::setup(uGUIBase* pP
 }
 
 void uGUIBase::cReferenceUIChargesInfo::setAttribute(u32 uAttr, u32 uDispF) {
+    // Approximate from the ELF
     mRno = 0;
     mCurrentIdxData = 0;
     mCourseTimer = 0.0f;
@@ -4831,6 +4903,7 @@ void uGUIBase::cReferenceUIChargesInfo::resetState() {
 }
 
 void uGUIBase::cReferenceUIChargesInfo::deleteData() {
+    // Approximate from the ELF
     mRno = 0;
     mCurrentIdxData = 0;
     mCourseTimer = 0.0f;
@@ -4892,6 +4965,7 @@ const MtDTI& uGUIBase::cReferenceUIChargesInfo::cData::getDTI() const {
 }
 
 uGUIBase::cReferenceUIChargesInfo::cData::~cData() {
+    // Approximate from the ELF
 }
 
 inline uGUIBase::cReferenceUIChargesInfo::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4899,6 +4973,7 @@ inline uGUIBase::cReferenceUIChargesInfo::cData::MyDTI::MyDTI(MT_CTSTR class_nam
 uGUIBase::cReferenceUIChargesInfo::cData::MyDTI uGUIBase::cReferenceUIChargesInfo::cData::DTI("uGUIBase::cReferenceUIChargesInfo::cData", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* uGUIBase::cReferenceUIChargesInfo::cData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uGUIBase::cReferenceUIChargesInfo::cData;
 }
 
@@ -4922,11 +4997,30 @@ __attribute__((weak)) void uGUIBase::cReferenceUIIconItem::setup(uGUIBase* pPare
 }
 
 __attribute__((weak)) void uGUIBase::cReferenceUIIconItem::update() {
-    DDON_STUB("uGUIBase::cReferenceUIIconItem::update")
-    /* stub */
+    updatePointerPos();
+    if (mIsLoading && mpTex != nullptr) {
+        sGUIExt* t1 = static_cast<sGUIExt*>(sGUI::getInstance());
+        u32 t2 = mImgId;
+        u32& t3 = mTexIdx;
+        rTexture* pTexture = t1->mDivItemIcon.getItemIconTex(t2, t3);
+        if (pTexture != nullptr) {
+            mpTex->setReferenceTexture(pTexture);
+            if (mpTex != nullptr) {
+                mpTex->setVisible(true);
+            }
+            mIsLoading = false;
+        }
+    }
+    if (mIsDispName &&
+        !(static_cast<sGUIExt*>(sGUI::getInstance())->mMenuUIF & sGUIExt::MENUIF_ERRDIALOG) &&
+        !static_cast<sGUIExt*>(sGUI::getInstance())->isChatMenuUI()) {
+        static_cast<sGUIExt*>(sGUI::getInstance())->updatePointerGuide(
+            mPrioPointer < 11 ? mPrioPointer : *(mpUnit ? &mpUnit->mBasePointerPrio : &mPrioPointer));
+    }
 }
 
 __attribute__((weak)) void uGUIBase::cReferenceUIIconItem::setEmpty() {
+    // Approximate from the ELF
     if (mpInstances.elems[0] != nullptr) {
         mpInstances.elems[0]->cGUIInstance::setVisible(false);
     }
@@ -4979,6 +5073,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUIIconItem::setEmpty() {
 }
 
 void uGUIBase::cReferenceUIIconItem::setUnknown(bool isRare) {
+    // Approximate from the ELF
     setEmpty();
     mIsEmpty = false;
     setImage(0u);
@@ -4987,6 +5082,7 @@ void uGUIBase::cReferenceUIIconItem::setUnknown(bool isRare) {
 }
 
 void uGUIBase::cReferenceUIIconItem::setUnknown(rItemList::rItemParam* pParam) {
+    // Approximate from the ELF
     if (pParam != nullptr) {
         u8 t0 = pParam->mRank;
         setEmpty();
@@ -5041,6 +5137,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUIIconItem::setSize(uGUIBase::cRe
 }
 
 void uGUIBase::cReferenceUIIconItem::setScale(f32 scale) {
+    // Approximate from the ELF
     cGUIInstAnimation* pInst = mpInstances.elems[0];
     if (pInst != nullptr) {
         pInst->setScaleX(scale);
@@ -5358,6 +5455,7 @@ uGUIBase::cReferenceUIIconEquip::cReferenceUIIconEquip() {
 }
 
 uGUIBase::cReferenceUIIconEquip::~cReferenceUIIconEquip() {
+    // Approximate from the ELF
 }
 
 void uGUIBase::cReferenceUIIconEquip::setup(uGUIBase* pParentGUI, cGUIInstance* pInstItemIcon, cGUIInstance* pInstFixIconBase, cGUIInstance* pInstFixIconInfo) {
@@ -5390,6 +5488,7 @@ void uGUIBase::cReferenceUIIconEquip::setEmpty() {
         11,
         11,
     };
+    // Approximate from the ELF
     this->uGUIBase::cReferenceUIIconItem::setEmpty();
     u32 v0_1 = mSlotNo;
     unsigned int i0_0 = 0;
@@ -5460,6 +5559,7 @@ uGUIBase::cReferenceUIIconItemCharges::cReferenceUIIconItemCharges() {
 }
 
 uGUIBase::cReferenceUIIconItemCharges::~cReferenceUIIconItemCharges() {
+    // Approximate from the ELF
 }
 
 void uGUIBase::cReferenceUIIconItemCharges::setup(uGUIBase* pParentGUI, cGUIInstance* pInstItemIcon, cGUIInstance* pInstFixIconBase, cGUIInstance* pInstFixIconInfo) {
@@ -5535,6 +5635,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUIIconSkill::setImage(u32 id) {
 }
 
 void uGUIBase::cReferenceUIIconSkill::setEmpty() {
+    // Approximate from the ELF
     mId = 0xFFFF;
     if (mpObjTexIcon != nullptr) {
         mpObjTexIcon->setVisible(false);
@@ -5695,6 +5796,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUIIconCraftLv::setup(uGUIBase* pU
 }
 
 void uGUIBase::cReferenceUIIconCraftLv::setLevel(u32 level) {
+    // Approximate from the ELF
     cGUIObject* t0 = mpObjIcon;
     if (t0 == nullptr) {
         return;
@@ -5886,6 +5988,7 @@ void uGUIBase::cReferenceUIIconOnlineStatus::setOnlineStatus(u32 onlineStatus) {
         0,
         0,
     };
+    // Approximate from the ELF
     if (onlineStatus != 0) {
         if (onlineStatus <= 12u) {
             if (mpInstance != nullptr) {
@@ -6188,6 +6291,7 @@ const MtDTI& uGUIBase::cReferenceUIPullDownSkill::cMsgEx::getDTI() const {
 }
 
 uGUIBase::cReferenceUIPullDownSkill::cMsgEx::~cMsgEx() {
+    // Approximate from the ELF
 }
 
 inline uGUIBase::cReferenceUIPullDownSkill::cMsgEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6310,6 +6414,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUICheckList::setup(uGUIBase* pBas
 }
 
 void uGUIBase::cReferenceUICheckList::execute() {
+    // Approximate from the ELF
     if (mData.mpINST_Null == nullptr) {
         return;
     }
@@ -6352,6 +6457,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUICheckList::updateDisp() {
 }
 
 void uGUIBase::cReferenceUICheckList::initAllCheck() {
+    // Approximate from the ELF
     u32 i = 0;
     if (mListArray.size() != 0) {
         do {
@@ -6416,6 +6522,7 @@ void uGUIBase::cReferenceUICheckList::setVisible(bool b) {
 }
 
 bool uGUIBase::cReferenceUICheckList::isVisible() {
+    // Approximate from the ELF
     if (mData.mpINST_Null != nullptr) {
         return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mData.mpINST_Null) + 88)) & 1);
     } else {
@@ -6470,6 +6577,7 @@ uGUIBase::cReferenceUICheckListForClan::cReferenceUICheckListForClan() {
 }
 
 uGUIBase::cReferenceUICheckListForClan::~cReferenceUICheckListForClan() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIBase::cReferenceUICheckListForClan::init(s32 enableNum, s32 max) {
@@ -6590,6 +6698,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUIClanEmblem::setColor(uGUIBase::
 }
 
 void uGUIBase::cReferenceUIClanEmblem::applyParam(const nNet::stClanEmblem& emblem) {
+    // Approximate from the ELF
     setEmblemMark(emblem.mark);
     const u8 t0 = emblem.base;
     if (static_cast<unsigned int>(t0) != static_cast<unsigned int>(mBaseId)) {
@@ -6617,6 +6726,7 @@ void uGUIBase::cReferenceUIClanEmblem::applyParam(const nNet::stClanEmblem& embl
 }
 
 void uGUIBase::cReferenceUIClanEmblem::applyParam(const CClanParam& param) {
+    // Approximate from the ELF
     setEmblemMark(param.m_ClanUserParam.m_ucEmblemMarkType);
     const u8 t0 = param.m_ClanUserParam.m_ucEmblemBaseType;
     if (static_cast<unsigned int>(t0) != static_cast<unsigned int>(mBaseId)) {
@@ -6658,6 +6768,7 @@ uGUIBase::cTexRefArcLoader::cTexRefArcLoader() {
 }
 
 uGUIBase::cTexRefArcLoader::~cTexRefArcLoader() {
+    // Approximate from the ELF
 }
 
 void uGUIBase::cTexRefArcLoader::setup(cGUIObject* objTexRef) {
@@ -6669,6 +6780,7 @@ void uGUIBase::cTexRefArcLoader::setup(cGUIObject* objTexRef) {
 }
 
 void uGUIBase::cTexRefArcLoader::request(MT_CTSTR arcName, MT_CTSTR searchId, f32 waitFrame) {
+    // Approximate from the ELF
     if (searchId != nullptr) {
         if (searchId != (&mSearchId.mStr[0])) {
             size_t t0 = strlen(searchId);
@@ -6761,6 +6873,7 @@ __attribute__((weak)) void uGUIBase::cTexRefArcLoader::update(f32 deltaTime) {
 }
 
 void uGUIBase::cTexRefArcLoader::release() {
+    // Approximate from the ELF
     if ("" != (&mSearchId.mStr[0])) {
         mSearchId.mLength = 0;
         mSearchId.mStr[0] = 0;
@@ -6800,6 +6913,7 @@ cResource* uGUIBase::cArcLoader::createRes(MT_CTSTR search_id) {
 }
 
 void uGUIBase::cArcLoader::load() {
+    // Approximate from the ELF
     TICKET t0 = mTicket;
     cArcLoaderBase* const t1 = sArchiveManager::INVALID_TICKET;
     if (t0 != t1) {
@@ -6894,6 +7008,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUINumBox::setMode(uGUIBase::cRefe
 }
 
 void uGUIBase::cReferenceUINumBox::pushLArrow(s32 AddNum) {
+    // Approximate from the ELF
     s32 t0 = getCurrentNum();
     if (mMinNum == t0) {
         return;
@@ -6932,6 +7047,7 @@ void uGUIBase::cReferenceUINumBox::pushLArrow(s32 AddNum) {
 }
 
 void uGUIBase::cReferenceUINumBox::pushRArrow(s32 AddNum) {
+    // Approximate from the ELF
     s32 t0 = getCurrentNum();
     if (mMaxNum == t0) {
         return;
@@ -7257,6 +7373,7 @@ bool uGUIBase::cReferenceUIRadioButton::isFocus() {
 }
 
 void uGUIBase::cReferenceUIRadioButton::setMessage(u32 idx, MT_CTSTR msg) {
+    // Approximate from the ELF
     if (mMode == MODE_SINGLE) {
         if (mpUnit != nullptr) {
             mpUnit->setObjectMessage(static_cast<cGUIObject*>(mSingleObject.mpObjMsgTitle), msg, 0u, false);
@@ -7283,6 +7400,7 @@ __attribute__((weak)) void uGUIBase::cReferenceUIRadioButton::setSelect(s32 idx,
 }
 
 s32 uGUIBase::cReferenceUIRadioButton::getSelectIndex() {
+    // Approximate from the ELF
     if (mMode == MODE_SINGLE) {
         return static_cast<signed char>(mSingleObject.isSelect() + 255);
     } else {
@@ -7291,6 +7409,7 @@ s32 uGUIBase::cReferenceUIRadioButton::getSelectIndex() {
 }
 
 void uGUIBase::cReferenceUIRadioButton::addMouseTouchList(cControl* pCtrl, s32 startPos, s32 vol, bool autoErase) {
+    // Approximate from the ELF
     if (pCtrl != nullptr) {
         if (mMode == MODE_MULTI) {
             u32 v0_8 = mArray.size();
@@ -7422,6 +7541,7 @@ void uGUIBase::cReferenceUINumPager::addMouseTouchList(cControl* pOwner) {
 }
 
 void uGUIBase::cReferenceUINumPager::addMouseWheelTouchListInstAnimation(u32 instAnimationId) {
+    // Approximate from the ELF
     if (mpUnit == nullptr) {
         return;
     }
@@ -7443,6 +7563,7 @@ void uGUIBase::cReferenceUINumPager::addMouseWheelTouchListInstAnimation(u32 ins
 }
 
 void uGUIBase::cReferenceUINumPager::addMouseWheelTouchListInstScissorMask(u32 instScissorMaskId) {
+    // Approximate from the ELF
     if (mpUnit == nullptr) {
         return;
     }
@@ -7749,6 +7870,7 @@ __attribute__((weak)) void uGUIBase::cTextSlider::start(MT_CTSTR pMsg) {
 }
 
 bool uGUIBase::cTextSlider::update(f32 delta_time) {
+    // Approximate from the ELF
     u32 t0 = mRno;
     if (t0 == 2) {
         f32 t1 = mSpeed;
@@ -7821,6 +7943,7 @@ uGUIBase::cTexArcLoader::cTexArcLoader() {
 }
 
 uGUIBase::cTexArcLoader::~cTexArcLoader() {
+    // Approximate from the ELF
 }
 
 void uGUIBase::cTexArcLoader::setup(uGUIBase* pGUI, cGUIObject* pObjTex, u32 tex_index) {
@@ -7836,6 +7959,7 @@ __attribute__((weak)) void uGUIBase::cTexArcLoader::update(f32 delta_time) {
 }
 
 void uGUIBase::cTexArcLoader::request(MT_CTSTR arc_name, MT_CTSTR search_id, f32 wait_frame) {
+    // Approximate from the ELF
     if (search_id != nullptr) {
         if (search_id != (&mSearchId.mStr[0])) {
             size_t t0 = strlen(search_id);
@@ -7984,6 +8108,7 @@ __attribute__((weak)) void uGUIBase::cTexArcLoader::resizeTex(s32 SizeW, s32 Siz
 }
 
 void uGUIBase::cTexArcLoader::setBlendState(u32 BlendState) {
+    // Approximate from the ELF
     if (mpObjTex == nullptr) {
         return;
     }
@@ -7996,6 +8121,7 @@ uGUIBase::cQuestTexLoader::cQuestTexLoader() {
 }
 
 uGUIBase::cQuestTexLoader::~cQuestTexLoader() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIBase::cQuestTexLoader::request(u32 quest_id, bool isImmediate) {
@@ -8004,6 +8130,7 @@ __attribute__((weak)) void uGUIBase::cQuestTexLoader::request(u32 quest_id, bool
 }
 
 uGUIBase::cClanPolicyMessages::cClanPolicyMessages() : mMottoMsgObjs(), mDayMsgObjs(), mHourMsgObjs(), mFeatureMsgObjs() {
+    // Approximate from the ELF
     mpParent = nullptr;
     mHour = 0;
     mFeature = 0;
@@ -8046,9 +8173,12 @@ template MtTypedArray<uGUIBase::cReferenceUIRadioButton::cObject>::~MtTypedArray
 
 template MtTypedArray<uGUIBase::cReferenceUITab::cTabWork>::~MtTypedArray();
 
+// Approximate from the ELF
 template nDDOUtility::cNoObjectArray<cGUIInstAnimVariable>::~cNoObjectArray();
 
+// Approximate from the ELF
 template nDDOUtility::cNoObjectArray<uGUIBase::cDuplicateData>::~cNoObjectArray();
 
+// Approximate from the ELF
 template nDDOUtility::cNoObjectArray<uGUIBase::cVarData>::~cNoObjectArray();
 

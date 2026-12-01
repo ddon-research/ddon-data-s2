@@ -12,6 +12,18 @@
 #define DDON_STUB(name)
 #endif
 
+const MtDTI& CDataDebugEnemySetPresetReq::getDTI() const {
+    return CDataDebugEnemySetPresetReq::DTI;
+}
+
+inline CDataDebugEnemySetPresetReq::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataDebugEnemySetPresetReq::MyDTI CDataDebugEnemySetPresetReq::DTI("CDataDebugEnemySetPresetReq", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+MtObject* CDataDebugEnemySetPresetReq::MyDTI::newInstance() const {
+    return new (16u) CDataDebugEnemySetPresetReq;
+}
+
 const MtDTI& CDataNamedEnemyParamClient::getDTI() const {
     return CDataNamedEnemyParamClient::DTI;
 }
@@ -52,9 +64,18 @@ MtObject* CDataTraningRoomEnemyHeader::MyDTI::newInstance() const {
     return new (16u) CDataTraningRoomEnemyHeader;
 }
 
-__attribute__((weak)) nEnemy::ENEMY_ID nEnemy::findEnemyEnumID(u32 id) {
-    DDON_STUB("nEnemy::findEnemyEnumID")
-    return {};
+nEnemy::ENEMY_ID nEnemy::findEnemyEnumID(u32 id) {
+    // Approximate from the ELF
+    u32 i = 0;
+    const nEnemy::EM_BASIC_INFO* p2 = nEnemy::emBaseInfoTbl;
+    do {
+        if (p2->id == id) {
+            return static_cast<nEnemy::ENEMY_ID>(i);
+        }
+        i += 1u;
+        p2 += static_cast<int>(1);
+    } while (i <= 385u);
+    return nEnemy::EM_INVALID_ID;
 }
 
 __attribute__((weak)) bool nEnemy::isEnemyGroup(nEnemy::ENEMY_GROUP grp, nEnemy::ENEMY_ID enemyID) {

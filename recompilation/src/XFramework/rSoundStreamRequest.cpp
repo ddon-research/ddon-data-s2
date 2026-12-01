@@ -414,6 +414,7 @@ MT_CTSTR rSoundStreamRequest::getExt() const {
 }
 
 rSoundStreamRequest::Element* rSoundStreamRequest::getElement(u32 reqNo) const {
+    // Approximate from the ELF
     if (mpReqNoToIndexTbl != nullptr) {
         if (reqNo < mReqNoToIndexTblNum) {
             if (mpReqNoToIndexTbl[reqNo] != 0xFFFF) {

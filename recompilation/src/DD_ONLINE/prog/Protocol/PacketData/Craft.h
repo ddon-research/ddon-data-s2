@@ -71,6 +71,7 @@ class CDataCraftPawnList;
 class CDataCraftProduct;
 class CDataCraftProductInfo;
 class CDataCraftProgress;
+class CDataCraftRankLimitBreakRecipe;
 class CDataCraftSkillAnalyzeResult;
 class CDataCraftSkillRate;
 class CDataCraftSupportPawnID;
@@ -369,6 +370,40 @@ public:
     u32 m_unRemainTime;  // offset: 0x54
     b8 m_bExpBonus;  // offset: 0x58
     u32 m_unCreateCount;  // offset: 0x5c
+    static MyDTI DTI;
+};
+
+class CDataCraftRankLimitBreakRecipe : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataCraftRankLimitBreakRecipe();
+    explicit CDataCraftRankLimitBreakRecipe(u32, u32, u32);
+public:
+    u32 m_unRankLimit;  // offset: 0x8
+    u32 m_unNextLimit;  // offset: 0xc
+    u32 m_unRecipeID;  // offset: 0x10
     static MyDTI DTI;
 };
 
@@ -769,6 +804,16 @@ inline CDataCraftProgress::CDataCraftProgress() {
     this->m_unExp = 0;
 }
 
+inline void* CDataCraftRankLimitBreakRecipe::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataCraftRankLimitBreakRecipe::CDataCraftRankLimitBreakRecipe() {
+    this->m_unRankLimit = 0;
+    this->m_unNextLimit = 0;
+    this->m_unRecipeID = 0;
+}
+
 inline void* CDataCraftSkillAnalyzeResult::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -887,6 +932,14 @@ inline void* CDataCraftProductInfo::operator new(size_t sz, u32 align) {
 
 inline MtAllocator* CDataCraftProgress::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCraftProgress::DTI);
+}
+
+inline void* CDataCraftRankLimitBreakRecipe::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataCraftRankLimitBreakRecipe::DTI)->memAlloc(sz, align, ::CDataCraftRankLimitBreakRecipe::DTI.::MtDTI::getID());
+}
+
+inline void CDataCraftRankLimitBreakRecipe::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataCraftRankLimitBreakRecipe::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataCraftSkillAnalyzeResult::getAllocator() {

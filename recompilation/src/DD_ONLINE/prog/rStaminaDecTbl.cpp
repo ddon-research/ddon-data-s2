@@ -22,6 +22,7 @@ const MtDTI& cStaminaDecList::getDTI() const {
 }
 
 cStaminaDecList::~cStaminaDecList() {
+    // Approximate from the ELF
     if (mStaminaDecList.mLength != 0) {
         u32 v0_0 = mStaminaDecList.mLength;
         unsigned int i0_3 = 0;
@@ -111,6 +112,7 @@ MT_CTSTR rStaminaDecTbl::getExt() const {
 }
 
 rStaminaDecTbl::~rStaminaDecTbl() {
+    // Approximate from the ELF
     if (mDecTbl.mLength != 0) {
         u32 v0_0 = mDecTbl.mLength;
         unsigned int i0_3 = 0;
@@ -185,6 +187,7 @@ __attribute__((weak)) bool rStaminaDecTbl::save(MtStream& out) {
 }
 
 void rStaminaDecTbl::clear() {
+    // Approximate from the ELF
     if (mDecTbl.mLength != 0) {
         u32 v0_0 = mDecTbl.mLength;
         unsigned int i0_3 = 0;

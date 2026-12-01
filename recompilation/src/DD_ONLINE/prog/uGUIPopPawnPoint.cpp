@@ -49,6 +49,7 @@ const MtDTI& uGUIPopPawnPoint::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIPopPawnPoint::~uGUIPopPawnPoint() {
+    // Approximate from the ELF
     if (mSupportRateVec.mLength != 0) {
         u32 v0_0 = mSupportRateVec.mLength;
         unsigned int i0_3 = 0;
@@ -271,7 +272,6 @@ inline uGUIPopPawnPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 uGUIPopPawnPoint::MyDTI uGUIPopPawnPoint::DTI("uGUIPopPawnPoint", &::uGUIBase::DTI, 5968ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopPawnPoint::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopPawnPoint::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPopPawnPoint;
 }
 

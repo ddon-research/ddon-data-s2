@@ -43,6 +43,7 @@ void* uGUIShopBuy::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIShopBuy::~uGUIShopBuy() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -164,6 +165,7 @@ void uGUIShopBuy::setInfoSell(const nGUIItem::cItem* pItemInfo) {
 }
 
 bool uGUIShopBuy::isActive() {
+    // Approximate from the ELF
     if ((mBaseF & 128u) != 0) {
         if (isNoRegistSystemCallBack()) {
             return false;
@@ -193,6 +195,7 @@ void uGUIShopBuy::moveInput() {
 }
 
 void uGUIShopBuy::moveEvent() {
+    // Approximate from the ELF
     if (static_cast<int>(getInputEvent()) <= 65) {
         if (getInputEvent() != 0) {
             mNumBox0.moveEvent();
@@ -564,6 +567,7 @@ u32 uGUIShopBuy::evCtrlCursorUD(cControl::Message* pMsg) {
 }
 
 u32 uGUIShopBuy::evCtrlCursorLR(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (mMode == 2) {
         if (mpCtrl->getCurrentPos() == 1) {
             mButtonCursorPos = static_cast<u32>(mButtonCursorPos == 0);
@@ -588,6 +592,7 @@ u32 uGUIShopBuy::evCtrlCursorLR(cControl::Message* pMsg) {
 }
 
 __attribute__((weak)) u32 uGUIShopBuy::evCtrlCursorLRBuy(cControl::Message* pMsg) {
+    // Approximate from the ELF
     if (mpCtrl->getCurrentPos() != 2) {
         if (mpCtrl->getCurrentPos() == 1) {
             if (pMsg->reason == nGUIExt::TRG_RIGHT) {
@@ -646,6 +651,7 @@ __attribute__((weak)) void uGUIShopBuy::initBuy() {
 }
 
 void uGUIShopBuy::initSell() {
+    // Approximate from the ELF
     changeFlow(3u, 0u, 4u);
     cGUIObjMessage* t0 = mpMessage;
     if (t0 != nullptr) {
@@ -1003,6 +1009,7 @@ __attribute__((weak)) void uGUIShopBuy::setSell() {
 }
 
 void uGUIShopBuy::announceCallBack(void* pParam) {
+    // Approximate from the ELF
     if (pParam == nullptr) {
         return;
     }
@@ -1017,6 +1024,7 @@ void uGUIShopBuy::announceCallBack(void* pParam) {
 }
 
 void uGUIShopBuy::announceCallBack1(void* pParam) {
+    // Approximate from the ELF
     if (pParam == nullptr) {
         return;
     }
@@ -1031,10 +1039,12 @@ void uGUIShopBuy::announceCallBack1(void* pParam) {
 }
 
 void uGUIShopBuy::dummyCallBack(void*) {
+    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF = static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & 0xFFFFDFFFu;
 }
 
 void uGUIShopBuy::sellCallBack(void*) {
+    // Approximate from the ELF
     static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF = static_cast<sGUIExt*>(sGUI::getInstance())->mItemCBF & 0xFFFFEFFFu;
     if (mItemList.mLength != 0) {
         u32 v0_0 = mItemList.mLength;
@@ -1144,7 +1154,6 @@ inline uGUIShopBuy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 uGUIShopBuy::MyDTI uGUIShopBuy::DTI("uGUIShopBuy", &::uGUIBase::DTI, 0xFF0ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIShopBuy::MyDTI::newInstance() const {
-    DDON_STUB("uGUIShopBuy::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIShopBuy;
 }
 

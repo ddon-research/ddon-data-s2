@@ -65,6 +65,7 @@ __attribute__((weak)) s32 nNetwork::SessionDatabase::findRoute(const MtNetUnique
 }
 
 s32 nNetwork::SessionDatabase::findRoute(u32 key) const {
+    // Approximate from the ELF
     for (s32 route_index = 0; route_index <= 15; route_index += 1) {
         if (mRouteList[route_index].mRouteKey == key) {
             return route_index;
@@ -74,6 +75,7 @@ s32 nNetwork::SessionDatabase::findRoute(u32 key) const {
 }
 
 s32 nNetwork::SessionDatabase::findDirect(s32 peer_id) const {
+    // Approximate from the ELF
     for (s32 route_index = 0; route_index <= 15; route_index += 1) {
         if (mRouteList[route_index].mPeerId == peer_id) {
             return route_index;
@@ -103,6 +105,7 @@ void nNetwork::SessionDatabase::deleteMemberData(s32 member_index, MtNetSession:
 }
 
 void nNetwork::SessionDatabase::deleteMemberDataAll() {
+    // Approximate from the ELF
     mMemberList[0].clear();
     mMemberList[1].clear();
     mMemberList[2].clear();
@@ -207,10 +210,12 @@ __attribute__((weak)) void nNetwork::SessionDatabase::setSearchResult(MtNetSessi
 }
 
 void nNetwork::SessionDatabase::setBinary(s32 session_index, MtNetSessionInfo::Binary* binary) {
+    // Approximate from the ELF
     mSearchResultListPtr.mResult[static_cast<unsigned int>(session_index)].setBinary(binary);
 }
 
 void nNetwork::SessionDatabase::setPing(s32 session_index, MtNetSession::Ping* ping) {
+    // Approximate from the ELF
     if (ping != nullptr) {
         mSearchResultListPtr.mResult[static_cast<unsigned int>(session_index)].mPing.mRtt = ping->mRtt;
     } else {

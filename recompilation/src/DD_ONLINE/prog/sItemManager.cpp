@@ -81,6 +81,7 @@ void sItemManager::move() {
 }
 
 void sItemManager::reset() {
+    // Approximate from the ELF
     if (mpItemParamList != nullptr) {
         mpItemParamList->release();
         mpItemParamList = nullptr;
@@ -166,6 +167,7 @@ void sItemManager::loadResource() {
 }
 
 void sItemManager::releaseResource() {
+    // Approximate from the ELF
     if (mpItemParamList != nullptr) {
         mpItemParamList->release();
         mpItemParamList = nullptr;
@@ -214,6 +216,7 @@ void sItemManager::releaseResource() {
 }
 
 void sItemManager::releaseGame() {
+    // Approximate from the ELF
     mSwitchStorage.mIsSwitch = false;
     mSwitchStorage.mTargetStorage = nItem::STORAGE_TYPE_INVALID;
     mSwitchStorage.mChangeStorage = nItem::STORAGE_TYPE_INVALID;
@@ -258,6 +261,7 @@ __attribute__((weak)) void sItemManager::setItemBag(u32 TargetNo) {
 }
 
 void sItemManager::createItemSlot(u32 TargetNo) {
+    // Approximate from the ELF
     unsigned int i0_0;
     MtObject* v0_9;
     if (TargetNo >= mBag.mLength) {
@@ -536,6 +540,7 @@ void sItemManager::createItemSlot(u32 TargetNo) {
 }
 
 sItemManager::cItemBag* sItemManager::setLinkItem(nCharacterData::ITEM_BAG_TYPE no) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(no) < mBag.mLength) {
         return static_cast<cItemBag*>(mBag.mpArray[no]);
     } else {
@@ -620,6 +625,7 @@ __attribute__((weak)) nCharacterData::ITEM_BAG_TYPE sItemManager::getItemBagType
 }
 
 nItem::E_STORAGE_TYPE sItemManager::getItemBagGroupeType(nItem::E_STORAGE_TYPE type) {
+    // Approximate from the ELF
     if (static_cast<int>(type) <= 219) {
         if (static_cast<int>(type) <= 12) {
             if (static_cast<unsigned int>(type - 1) > 2) {
@@ -764,6 +770,7 @@ void sItemManager::setGoldToServerDirect(u32 totalNum, u32 type) {
 }
 
 u64 sItemManager::getGp() {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mGPControl.mCS.mCSection) != 0) {
         abort();
     }
@@ -787,6 +794,7 @@ u64 sItemManager::getGp() {
 }
 
 u32 sItemManager::reqGetGP() {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mGPControl.mCS.mCSection) != 0) {
         abort();
     }
@@ -830,6 +838,7 @@ void sItemManager::setGpUseLimit(s64 useLimit) {
 }
 
 void sItemManager::setJobEquip(nCharacterData::stEquipData& Data, u8 job) {
+    // Approximate from the ELF
     u32 jobIndex = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job));
     Data.setEquip(static_cast<u8>(1), sItemManager::equip_tbl[jobIndex].wepMain, static_cast<u8>(0));
     Data.setEquip(static_cast<u8>(2), sItemManager::equip_tbl[jobIndex].wepSub, static_cast<u8>(0));
@@ -849,6 +858,7 @@ bool sItemManager::isWeaponCategory(nCharacterData::EQUIP_CATEGORY category) {
         static_cast<const nCharacterData::EQUIP_CATEGORY>(1),
         static_cast<const nCharacterData::EQUIP_CATEGORY>(2),
     };
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_CATEGORY* p2 = mEquipCategoey;
     do {
@@ -873,6 +883,7 @@ bool sItemManager::isArmorCategory(nCharacterData::EQUIP_CATEGORY category) {
         static_cast<const nCharacterData::EQUIP_CATEGORY>(10),
         static_cast<const nCharacterData::EQUIP_CATEGORY>(11),
     };
+    // Approximate from the ELF
     u32 index = 0;
     const nCharacterData::EQUIP_CATEGORY* p2 = mEquipCategoey;
     do {
@@ -921,6 +932,7 @@ void sItemManager::reqKeyItemGetAnnounce(u32 ItemId) {
 }
 
 void sItemManager::resetWaitNotice(u8 type) {
+    // Approximate from the ELF
     u32 v0_1 = mRequest.mLength;
     if (v0_1 != 0) {
         MtObject* v0_0 = *mRequest.mpArray;
@@ -1092,6 +1104,7 @@ __attribute__((weak)) void sItemManager::getFillterStorageList(sItemManager::STO
 }
 
 bool sItemManager::isInGameLimitBagType(nCharacterData::ITEM_BAG_TYPE type, sItemManager::LIMIT_TYPE limit) {
+    // Approximate from the ELF
     if (static_cast<int>(type) <= 6) {
         if (limit == LIMIT_TYPE_IN) {
             if (static_cast<unsigned int>(type - 5) > 1) {
@@ -1145,6 +1158,7 @@ __attribute__((weak)) sItemManager::cItemBag* sItemManager::getEnableUseItemStor
 }
 
 u32 sItemManager::getWalletItemToPoint(u32 itemId, u32 num, nCharacter::E_WALLET_POINT_TYPE& walletType) {
+    // Approximate from the ELF
     walletType = nCharacter::WALLET_POINT_TYPE_INVALID;
     if (mpItemParamList != nullptr) {
         rItemList::rItemParam* pItemParam = mpItemParamList->getItemList(itemId);
@@ -1325,6 +1339,7 @@ __attribute__((weak)) MtObject* sItemManager::MyDTI::newInstance() const {
 }
 
 sItemManager::cShop::~cShop() {
+    // Approximate from the ELF
     if (mpGoodsList != nullptr) {
         mpGoodsList->release();
         mpGoodsList = nullptr;
@@ -1379,6 +1394,7 @@ void* sItemManager::stRequest::operator new(size_t sz, u32 align) {
 }
 
 sItemManager::stRequest::stRequest() {
+    // Approximate from the ELF
     mStatus = 0;
     mpParam[1] = nullptr;
     mpParam[0] = nullptr;
@@ -1401,6 +1417,7 @@ sItemManager::stRequest::stRequest() {
 }
 
 sItemManager::stRequest::~stRequest() {
+    // Approximate from the ELF
 }
 
 bool sItemManager::stRequest::isExit(void* ptr) {
@@ -1416,6 +1433,7 @@ inline sItemManager::stRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 sItemManager::stRequest::MyDTI sItemManager::stRequest::DTI("sItemManager::stRequest", &::MtObject::DTI, 152ul, 0u, 0u);
 
 MtObject* sItemManager::stRequest::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sItemManager::stRequest;
 }
 
@@ -1434,6 +1452,7 @@ __attribute__((noinline)) sItemManager::cItemBag::~cItemBag() {
 }
 
 void sItemManager::cItemBag::releaseBag() {
+    // Approximate from the ELF
     mIsEffective = false;
     u32 i = 0;
     u32 v1_0;
@@ -1556,6 +1575,7 @@ cItemParam* sItemManager::cItemBag::getItemParam(u32 no) {
 }
 
 cItemParam* sItemManager::cItemBag::getItemParamToCategory(sItemManager::cItemBag::ITEM_CATEGORY category, u32 no) {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     const unsigned int* p0_1 = sItemManager::cItemBag::ItemCategoryTbl;
     u32 cateIdx;
@@ -1581,6 +1601,7 @@ cItemParam* sItemManager::cItemBag::getItemParamToCategory(sItemManager::cItemBa
 }
 
 cItemParam* sItemManager::cItemBag::getItemParamToSort(sItemManager::cItemBag::ITEM_CATEGORY category, u32 no) {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     const unsigned int* p0_1 = sItemManager::cItemBag::ItemCategoryTbl;
     u32 cateIdx;
@@ -1606,6 +1627,7 @@ cItemParam* sItemManager::cItemBag::getItemParamToSort(sItemManager::cItemBag::I
 }
 
 u32 sItemManager::cItemBag::getItemBagSlotMaxNum(sItemManager::cItemBag::ITEM_CATEGORY category) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(category - 2)) {
         case 0:
         {
@@ -1644,6 +1666,7 @@ __attribute__((weak)) u32 sItemManager::cItemBag::getItemBagNum() {
 }
 
 u32 sItemManager::cItemBag::getSlotMaxNum(sItemManager::cItemBag::ITEM_CATEGORY category) {
+    // Approximate from the ELF
     switch (static_cast<unsigned int>(category - 1)) {
         case 0:
         {
@@ -1824,6 +1847,7 @@ __attribute__((weak)) void sItemManager::cItemBag::sortStrageItem(sItemManager::
 }
 
 u32 sItemManager::cItemBag::getStorageCategoryIndex(sItemManager::cItemBag::ITEM_CATEGORY category) {
+    // Approximate from the ELF
     u32 i = 0;
     const unsigned int* p2 = sItemManager::cItemBag::ItemCategoryTbl;
     do {
@@ -1837,6 +1861,7 @@ u32 sItemManager::cItemBag::getStorageCategoryIndex(sItemManager::cItemBag::ITEM
 }
 
 u32 sItemManager::cItemBag::getCategoryIndex(sItemManager::cItemBag::ITEM_CATEGORY category) {
+    // Approximate from the ELF
     u32 i = 0;
     const unsigned int* p2 = sItemManager::cItemBag::ItemCategoryTbl;
     do {
@@ -1879,8 +1904,28 @@ bool sItemManager::cItemBag::moveItems(sItemManager::stRequest* pReq) {
 }
 
 __attribute__((weak)) bool sItemManager::cItemBag::checkItem(sItemManager::stRequest* pReq) {
-    DDON_STUB("sItemManager::cItemBag::checkItem")
-    return {};
+    u32 index = 0;
+    MT_CTSTR UID = reinterpret_cast<MT_CTSTR>(pReq->mpParam[0]);
+    u32 ItemNum = static_cast<u32>(reinterpret_cast<u64>(pReq->mpParam[1]));
+    if (!searchItemUID(UID, &index)) {
+        return false;
+    }
+    cItemParam* pParam = getItemParam(index);
+    if (pParam == nullptr) {
+        return false;
+    }
+    rItemList::rItemParam* pResParam = sItemManager::getInstance()->getItemParam(pParam->getItemNo());
+    if (pResParam == nullptr) {
+        return false;
+    }
+    u32 stackMax = pResParam->getStackMax(static_cast<nCharacterData::ITEM_BAG_TYPE>(mTargetNo));
+    if (stackMax != 0) {
+        u32 num = pParam->getItemNum();
+        if (num >= ItemNum) {
+            return true;
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) bool sItemManager::cItemBag::useItem(sItemManager::stRequest* pReq) {
@@ -2038,6 +2083,7 @@ __attribute__((weak)) void sItemManager::cItemBag::cCraftStartData::operator del
 }
 
 sItemManager::cItemBag::cCraftStartData::~cCraftStartData() {
+    // Approximate from the ELF
 }
 
 inline sItemManager::cItemBag::cCraftStartData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2045,6 +2091,7 @@ inline sItemManager::cItemBag::cCraftStartData::MyDTI::MyDTI(MT_CTSTR class_name
 sItemManager::cItemBag::cCraftStartData::MyDTI sItemManager::cItemBag::cCraftStartData::DTI("sItemManager::cItemBag::cCraftStartData", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* sItemManager::cItemBag::cCraftStartData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sItemManager::cItemBag::cCraftStartData;
 }
 
@@ -2057,6 +2104,7 @@ __attribute__((weak)) void sItemManager::cItemBag::cCraftUpGradeData::operator d
 }
 
 sItemManager::cItemBag::cCraftUpGradeData::~cCraftUpGradeData() {
+    // Approximate from the ELF
 }
 
 inline sItemManager::cItemBag::cCraftUpGradeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2064,6 +2112,7 @@ inline sItemManager::cItemBag::cCraftUpGradeData::MyDTI::MyDTI(MT_CTSTR class_na
 sItemManager::cItemBag::cCraftUpGradeData::MyDTI sItemManager::cItemBag::cCraftUpGradeData::DTI("sItemManager::cItemBag::cCraftUpGradeData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* sItemManager::cItemBag::cCraftUpGradeData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sItemManager::cItemBag::cCraftUpGradeData;
 }
 
@@ -2076,6 +2125,7 @@ __attribute__((weak)) void sItemManager::cItemBag::cCraftColorChange::operator d
 }
 
 sItemManager::cItemBag::cCraftColorChange::~cCraftColorChange() {
+    // Approximate from the ELF
 }
 
 inline sItemManager::cItemBag::cCraftColorChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2083,6 +2133,7 @@ inline sItemManager::cItemBag::cCraftColorChange::MyDTI::MyDTI(MT_CTSTR class_na
 sItemManager::cItemBag::cCraftColorChange::MyDTI sItemManager::cItemBag::cCraftColorChange::DTI("sItemManager::cItemBag::cCraftColorChange", &::MtObject::DTI, 24ul, 0u, 0u);
 
 MtObject* sItemManager::cItemBag::cCraftColorChange::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sItemManager::cItemBag::cCraftColorChange;
 }
 
@@ -2195,6 +2246,7 @@ sItemManager::cEquipList::cEquipList() {
 }
 
 __attribute__((noinline)) sItemManager::cEquipList::~cEquipList() {
+    // Approximate from the ELF
     if (mEquipList.mLength != 0) {
         u32 v0_0 = mEquipList.mLength;
         unsigned int i0_3 = 0;

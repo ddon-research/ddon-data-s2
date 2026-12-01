@@ -96,6 +96,7 @@ s32 MtNetBuffer::deserialize(const u8* data_buf, u32 data_size) {
 }
 
 s32 MtNetBuffer::duplicate(const MtNetBuffer* obj) {
+    // Approximate from the ELF
     if (mpBuffer != nullptr) {
         if (obj != nullptr) {
             if (obj->mpBuffer != nullptr) {
@@ -169,6 +170,7 @@ __attribute__((weak)) void MtNetFriendList::clear() {
 }
 
 MtNetFriendList& MtNetFriendList::operator=(const MtNetFriendList& src_list) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -207,6 +209,7 @@ MtNetFriendList& MtNetFriendList::operator=(const MtNetFriendList& src_list) {
 }
 
 s32 MtNetFriendList::getUniqueIdList(MtNetUniqueId* uniq_id_list, s32 uniq_id_max_num) {
+    // Approximate from the ELF
     unsigned int v1_8;
     if (uniq_id_list != nullptr) {
         if (uniq_id_max_num > 0) {
@@ -263,6 +266,7 @@ s32 MtNetFriendList::getUniqueIdList(MtNetUniqueId* uniq_id_list, s32 uniq_id_ma
 }
 
 void MtNetFriendList::add(MtNetUniqueId* uniq_id) {
+    // Approximate from the ELF
     if (uniq_id == nullptr) {
         return;
     }
@@ -379,6 +383,7 @@ MtNetUniqueId::MtNetUniqueId() {
 }
 
 MtNetUniqueId::~MtNetUniqueId() {
+    // Approximate from the ELF
 }
 
 void MtNetUniqueId::createProperty(MtPropertyList& s) {
@@ -402,6 +407,7 @@ __attribute__((weak)) void MtNetUniqueId::importFrom(u8 target, const void* data
 }
 
 void MtNetUniqueId::exportTo(void* data, u32 size) const {
+    // Approximate from the ELF
     if (data == nullptr) {
         return;
     }
@@ -425,6 +431,7 @@ __attribute__((weak)) void MtNetUniqueId::exportTo(MT_STR str, u32 size) const {
 }
 
 MtNetUniqueId& MtNetUniqueId::operator=(const MtNetUniqueId& uniq_id) {
+    // Approximate from the ELF
     if (static_cast<unsigned char>(uniq_id.mData[0] + 255) <= 20) {
         if (mpBuffer != nullptr) {
             if (uniq_id.mpBuffer != nullptr) {

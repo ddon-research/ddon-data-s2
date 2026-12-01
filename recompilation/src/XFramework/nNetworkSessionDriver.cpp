@@ -89,6 +89,7 @@ void nNetwork::SessionDriver::onNtcFinalize() {
 }
 
 void nNetwork::SessionDriver::onNtcDrop(MtNetError* err) {
+    // Approximate from the ELF
     mDrop = true;
     mFinal = false;
     mFinalTime = 0;
@@ -240,6 +241,7 @@ void nNetwork::SessionDriver::onAnsLockSucceed(u32 req_seq, bool is_lock) {
 }
 
 void nNetwork::SessionDriver::onAnsLockFail(u32 req_seq, MtNetError* err) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(mState - 9) <= 1) {
         mState = 2;
     }
@@ -262,6 +264,7 @@ void nNetwork::SessionDriver::onAnsStart(u32 req_seq) {
 }
 
 void nNetwork::SessionDriver::onAnsEnd(u32 req_seq) {
+    // Approximate from the ELF
     mpParent->mpDatabase->mAttribute = mpParent->mpDatabase->mAttribute & 0xFFFFFFFBu;
     if (mState == 8) {
         mState = 2;

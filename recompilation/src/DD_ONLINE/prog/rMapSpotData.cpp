@@ -106,6 +106,7 @@ inline rMapSpotData::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 rMapSpotData::Data::MyDTI rMapSpotData::Data::DTI("rMapSpotData::Data", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* rMapSpotData::Data::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rMapSpotData::Data;
 }
 

@@ -53,6 +53,7 @@ __attribute__((weak)) void cStaminaCtrl::update(uHuman& owner) {
 }
 
 void cStaminaCtrl::requestExternalUpdate(f32 stamina, nStamina::VALUE_TYPE vType, nStamina::UPDATE_TYPE uType, nStamina::CONTINUATION_TYPE cType, u32 staminaType, cStaminaCtrl::OVERRIDE_PRIO prio) {
+    // Approximate from the ELF
     u32 i;
     nStamina::CONTINUATION_TYPE v0_1;
     u32 v0_5;
@@ -213,7 +214,66 @@ __attribute__((weak)) MtObject* cStaminaCtrl::MyDTI::newInstance() const {
 }
 
 __attribute__((weak)) bool cStaminaCtrl::stProcParam::convertFromSequence(uHuman& owner, cStaminaCtrl& stmnCtrl, const cContextPlayerInfo& context, u32 SeqIndex) {
-    DDON_STUB("cStaminaCtrl::stProcParam::convertFromSequence")
-    return {};
+        cpSequenceCtrl* pSeqCtrl = owner.getSequenceCtrlPtr();
+        if (pSeqCtrl == nullptr) {
+            return false;
+        }
+        if (SeqIndex != 14u && SeqIndex != 15u) {
+            return false;
+        }
+        const nMotion::SEQUENCE_INFO* t1 = *reinterpret_cast<nMotion::SEQUENCE_INFO* const*>(
+    // workaround
+            reinterpret_cast<const unsigned char*>(&owner) + 0x1200 + 0x120 + sizeof(nMotion::SEQUENCE_INFO*));
+        u16 work = t1 != nullptr ? reinterpret_cast<const u16*>(t1)[SeqIndex] : static_cast<u16>(0);
+        cHumanActBase* pAct = static_cast<cHumanActBase*>(owner.getActMgrPtr()->getAction());
+        u32 skillLevel = pAct != nullptr
+            ? static_cast<u32>(*reinterpret_cast<const nHuman::HM_SKILL_LV*>(
+    // workaround
+                  reinterpret_cast<const unsigned char*>(pAct) + 0x38))
+            : 1u;
+        if (!work) {
+            return false;
+        }
+        cStaminaDecList* pDecList = owner.getStaminaDecList(work / 1000,
+                                                           static_cast<u16>(work % 1000));
+        if (pDecList == nullptr) {
+            return false;
+        }
+        const MtTypedArray<cStaminaDecParam>& t2 = *reinterpret_cast<const MtTypedArray<cStaminaDecParam>*>(
+    // workaround
+            reinterpret_cast<const unsigned char*>(pDecList) + 0x8);
+        if (t2.length() <= skillLevel) {
+            return false;
+        }
+        cStaminaDecParam* pParam = t2[skillLevel];
+        if (pParam == nullptr) {
+            return false;
+        }
+    // workaround
+        mStamina = *reinterpret_cast<const f32*>(reinterpret_cast<const unsigned char*>(pParam) + 0x8);
+        mVType = pDecList->getValueType();
+        mUType = pDecList->getExecuteType();
+        mCType = *reinterpret_cast<const nStamina::CONTINUATION_TYPE*>(
+    // workaround
+            reinterpret_cast<const unsigned char*>(pDecList) + 0x30);
+        mStaminaType = pDecList->getStaminaType();
+        if (SeqIndex == 15u) {
+            if (mUType != nStamina::TYPE_DECREASE) {
+                return false;
+            }
+        } else if (SeqIndex == 14u) {
+            if (mUType != nStamina::TYPE_RECOVERY) {
+                return false;
+            }
+        }
+        if (mVType == nStamina::TYPE_RATE) {
+            f32 max = context.getFinalMaxStamina();
+            mStamina = (mStamina < 0.0f ? 0.0f : mStamina);
+            mStamina = (mStamina > 1.0f ? 1.0f : mStamina) * max;
+        }
+        if (mCType == nStamina::TYPE_ALWAYS) {
+            mStamina *= sMain::getInstance()->getDeltaTime();
+        }
+        return true;
 }
 

@@ -70,11 +70,13 @@ template cCraftSkillSpdData* rTbl2<cCraftSkillSpdData>::getData(unsigned int);
 
 template bool rTbl2<cCraftSkillSpdData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cCraftSkillSpdData>::loadCore(MtDataReader&);
 
 template const cCraftSkillSpdData* rTbl2<cCraftSkillSpdData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCraftSkillSpdData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCraftSkillSpdData>::~rTbl2();
 

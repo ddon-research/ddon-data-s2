@@ -748,6 +748,8 @@ inline nDDOUtility::cBitSet<2>::cBitSet() {
     mBit[0] = 0u;
 }
 
+inline nDDOUtility::cBitSet<2>::~cBitSet() {
+}
 inline nDDOUtility::cBitSet<33>::~cBitSet() {
 }
 

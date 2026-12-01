@@ -74,6 +74,8 @@ std::vector<Verdict> decode(const std::string& text) {
         std::uint64_t key = 0;
         std::uint64_t wall = 0;
         int used = 0;
+        // This runtime's own record; `result` is checked against the verdicts below.
+        // NOLINTNEXTLINE(bugprone-unchecked-string-to-number-conversion): so, unchecked
         if (std::sscanf(text.c_str() + at, "%u %" SCNu64 " %" SCNu64 "\n%n", &result, &key, &wall,
                         &used) != 3 ||
             used <= 0 || result > static_cast<unsigned>(DdonInnerTrial::wall)) {

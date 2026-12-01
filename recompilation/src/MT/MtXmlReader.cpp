@@ -55,6 +55,7 @@ __attribute__((weak)) void MtXmlReader::Handler::startElement(MT_CTSTR localname
 }
 
 MT_CTSTR MtXmlReader::Handler::getAttrValue(MT_CTSTR attrName, MtXmlReader::ATTRIBUTE* attr, u32 attr_num) {
+    // Approximate from the ELF
     u32 i = 0;
     ATTRIBUTE* p8 = attr;
     if (attr_num != 0) {
@@ -70,6 +71,7 @@ MT_CTSTR MtXmlReader::Handler::getAttrValue(MT_CTSTR attrName, MtXmlReader::ATTR
 }
 
 bool MtXmlReader::Handler::hasAttribute(MT_CTSTR attrName, MtXmlReader::ATTRIBUTE* attr, u32 attr_num) {
+    // Approximate from the ELF
     u32 i = 0;
     ATTRIBUTE* p8 = attr;
     if (attr_num != 0) {

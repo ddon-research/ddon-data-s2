@@ -323,6 +323,7 @@ __attribute__((weak)) void* sRender::allocDrawBuffer(u32 size) {
 }
 
 void* sRender::allocVertexBuffer(u32 size) {
+    // Approximate from the ELF
     s32 t0 = __atomic_fetch_add(&mTempVertexBufPt, static_cast<s32>(size), __ATOMIC_SEQ_CST);
     if ((size + t0) < mTempVertexBufSize) {
         return static_cast<void*>(&mpTempVertexBufTop[t0]);
@@ -332,6 +333,7 @@ void* sRender::allocVertexBuffer(u32 size) {
 }
 
 void* sRender::allocIndexBuffer(u32 size) {
+    // Approximate from the ELF
     s32 t0 = __atomic_fetch_add(&mTempIndexBufPt, static_cast<s32>(size), __ATOMIC_SEQ_CST);
     if ((size + t0) < mTempIndexBufSize) {
         return static_cast<void*>(&mpTempIndexBufTop[t0]);
@@ -374,6 +376,7 @@ __attribute__((weak)) void sRender::copyRegion(cDraw* pdraw, const MtRect& dst_r
 }
 
 void* sRender::rendering(void* pArg) {
+    // Approximate from the ELF
     for (;;) {
         sceKernelWaitSema((sRender::mpInstance)->mRenderEvent, 1, static_cast<SceKernelUseconds*>(nullptr));
         sceKernelCancelSema((sRender::mpInstance)->mRenderEvent, -1, static_cast<int*>(nullptr));
@@ -415,6 +418,7 @@ __attribute__((weak)) void sRender::endRendering() {
 }
 
 void sRender::addProtectResource(nDraw::Resource* pres) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -440,6 +444,7 @@ void sRender::addProtectResource(nDraw::Resource* pres) {
 }
 
 nDraw::Texture* sRender::addScratchTexture(MT_CTSTR pool, MT_CTSTR name, nDraw::Texture* ptex, u32* poffset) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -479,6 +484,7 @@ nDraw::Texture* sRender::addScratchTexture(MT_CTSTR pool, MT_CTSTR name, nDraw::
 }
 
 void sRender::removeScratchTexture(nDraw::Texture* ptex) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -582,6 +588,7 @@ __attribute__((weak)) void sRender::setViewports(sRender::RENDER_STATE& rs, u32 
 }
 
 bool sRender::findWaitAddr(sRender::RENDER_STATE& rs, u32 addr) {
+    // Approximate from the ELF
     u32 i = 0;
     unsigned int* p2 = &rs.wait_addr[0];
     do {
@@ -610,6 +617,7 @@ __attribute__((weak)) void sRender::drawBackBuffer(cDraw* pdraw, u32 display_no)
 }
 
 s32 sRender::getResolution() {
+    // Approximate from the ELF
     MT_CHAR ss[128];
     sprintf(ss, "%dx%d", mBackBufferSize.w, mBackBufferSize.h);
     unsigned int v1_12;
@@ -643,6 +651,7 @@ __attribute__((weak)) void sRender::setResolution(s32 v) {
 }
 
 void sRender::endProtect() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -728,6 +737,7 @@ __attribute__((weak)) u32 sRender::serializeTagsRecursive(u32 cur_index, cDraw::
 }
 
 void* sRender::renderingSub(void* pArg) {
+    // Approximate from the ELF
     const u64 wakeup_bit = 1ul << static_cast<unsigned long>(static_cast<unsigned char>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pArg) + 28)) * 2u) & 63);
     for (const u64 sleep_bit = 1ul << static_cast<unsigned long>(static_cast<unsigned char>(((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pArg) + 28)) * 2u) + 1u) & 63);;) {
         sceKernelWaitEventFlag((sRender::mpInstance)->mParallelExecuteEventFlag, wakeup_bit, 33u, static_cast<uint64_t*>(nullptr), static_cast<SceKernelUseconds*>(nullptr));
@@ -754,6 +764,7 @@ bool sRender::beginScreenShot() {
 }
 
 bool sRender::setScreenShotTrigger() {
+    // Approximate from the ELF
     const s32 trigger = __atomic_fetch_add(&(sRender::mSSTrigger), 1, __ATOMIC_SEQ_CST);
     if (trigger != 0) {
         __atomic_fetch_add(&(sRender::mSSTrigger), -1, __ATOMIC_SEQ_CST);
@@ -809,6 +820,7 @@ bool sRender::endScreenShot() {
 }
 
 void sRender::destroyPhotoExport() {
+    // Approximate from the ELF
     if (mpExportThread != nullptr) {
         for (PhotoExportThread* v0_4 = mpExportThread;;) {
             if (v0_4->getStatus() == MtThread::TERMINATED) {

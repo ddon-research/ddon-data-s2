@@ -37,6 +37,7 @@ void* uGUICaplinkFilter::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUICaplinkFilter::~uGUICaplinkFilter() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -122,6 +123,7 @@ void uGUICaplinkFilter::moveEvent() {
 }
 
 void uGUICaplinkFilter::updateMove() {
+    // Approximate from the ELF
     if (mFlowId != 1) {
         if (mFlowId == 2) {
             updateReq();
@@ -327,8 +329,7 @@ inline uGUICaplinkFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 uGUICaplinkFilter::MyDTI uGUICaplinkFilter::DTI("uGUICaplinkFilter", &::uGUIBase::DTI, 7632ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICaplinkFilter::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkFilter::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUICaplinkFilter;
 }
 
 const MtDTI& uGUICaplinkFilter::cListItem::getDTI() const {

@@ -57,11 +57,13 @@ template cHumanEnemyPreset* rTbl2<cHumanEnemyPreset>::getData(unsigned int);
 
 template bool rTbl2<cHumanEnemyPreset>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cHumanEnemyPreset>::loadCore(MtDataReader&);
 
 template const cHumanEnemyPreset* rTbl2<cHumanEnemyPreset>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cHumanEnemyPreset>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cHumanEnemyPreset>::~rTbl2();
 

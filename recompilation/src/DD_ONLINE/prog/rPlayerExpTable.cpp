@@ -63,11 +63,13 @@ template cPlayerExpTable* rTbl2<cPlayerExpTable>::getData(unsigned int);
 
 template bool rTbl2<cPlayerExpTable>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cPlayerExpTable>::loadCore(MtDataReader&);
 
 template const cPlayerExpTable* rTbl2<cPlayerExpTable>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cPlayerExpTable>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cPlayerExpTable>::~rTbl2();
 

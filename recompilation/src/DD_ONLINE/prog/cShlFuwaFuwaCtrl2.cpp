@@ -21,6 +21,7 @@ const MtDTI& cShlFuwaFuwaCtrl2::getDTI() const {
 }
 
 cShlFuwaFuwaCtrl2::cShlFuwaFuwaCtrl2() {
+    // Approximate from the ELF
     mPos = MtVector3::Zero;
     mDisplace = MtVector3::Zero;
     mPeriodTimer = MtVector3::Zero;
@@ -57,6 +58,7 @@ inline cShlFuwaFuwaCtrl2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cShlFuwaFuwaCtrl2::MyDTI cShlFuwaFuwaCtrl2::DTI("cShlFuwaFuwaCtrl2", &::MtObject::DTI, 192ul, 0u, 0u);
 
 MtObject* cShlFuwaFuwaCtrl2::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlFuwaFuwaCtrl2;
 }
 
@@ -86,6 +88,7 @@ void cShlFuwaFuwaInfo2::createProperty(MtPropertyList& s) {
 }
 
 void cShlFuwaFuwaInfo2::copy(const cShlFuwaFuwaInfo2& srcInfo) {
+    // Approximate from the ELF
     mPeriod = srcInfo.mPeriod;
     mScale = srcInfo.mScale;
     mRandom = srcInfo.mRandom;

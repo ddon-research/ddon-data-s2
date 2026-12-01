@@ -68,6 +68,7 @@ __attribute__((weak)) void cGameHttpClient::setDownloadPic(MT_CTSTR addr, void* 
 }
 
 s32 cGameHttpClient::analyzeDownloadPic() {
+    // Approximate from the ELF
     if (mStream.MtMemoryStream::getPosition() <= 1u) {
         if (mHandle <= 8u) {
             sHttpClient::getInstance()->mClientList[mHandle].mErrorCode = 268435506;
@@ -112,6 +113,7 @@ __attribute__((weak)) MtObject* cGameHttpClient::cLoginBackDoorInfo::MyDTI::newI
 }
 
 void cGameHttpClient::MyListener::onReceiveHeader(const cHttpClient::ResponseHeader* pHeader) {
+    // Approximate from the ELF
     getOwner()->mStatusCode = static_cast<u32>(pHeader->mStatusCode);
     getOwner()->mContentLength = pHeader->mContentLength;
     (&getOwner()->mStream)->seek(0, MtStream::ORG_BEGIN);
@@ -128,6 +130,7 @@ __attribute__((weak)) void cGameHttpClient::MyListener::onReceiveData(void* pDat
 }
 
 void cGameHttpClient::MyListener::onErrorEncounterd(s32 error) {
+    // Approximate from the ELF
     if (error != -1) {
         if (error != 0) {
             if (getOwner()->mHandle <= 8u) {
@@ -146,6 +149,7 @@ const MtDTI& cGameHttpClient::cServerEnvironmentInfo::getDTI() const {
 }
 
 cGameHttpClient::cServerEnvironmentInfo::~cServerEnvironmentInfo() {
+    // Approximate from the ELF
 }
 
 inline cGameHttpClient::cServerEnvironmentInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -153,6 +157,7 @@ inline cGameHttpClient::cServerEnvironmentInfo::MyDTI::MyDTI(MT_CTSTR class_name
 cGameHttpClient::cServerEnvironmentInfo::MyDTI cGameHttpClient::cServerEnvironmentInfo::DTI("cGameHttpClient::cServerEnvironmentInfo", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* cGameHttpClient::cServerEnvironmentInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cGameHttpClient::cServerEnvironmentInfo;
 }
 

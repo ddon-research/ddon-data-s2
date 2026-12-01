@@ -5,9 +5,7 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
-#include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -30,6 +28,7 @@ inline CDataPartyListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataPartyListInfo::MyDTI CDataPartyListInfo::DTI("CDataPartyListInfo", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* CDataPartyListInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPartyListInfo;
 }
 
@@ -49,9 +48,9 @@ inline CDataPartyMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 CDataPartyMember::MyDTI CDataPartyMember::DTI("CDataPartyMember", &::CPacketDataBase::DTI, 144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataPartyMember::MyDTI::newInstance() const {
-    DDON_STUB("CDataPartyMember::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataPartyMember::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataPartyMember;
 }
 
 const MtDTI& CDataPartyMemberMaxNum::getDTI() const {

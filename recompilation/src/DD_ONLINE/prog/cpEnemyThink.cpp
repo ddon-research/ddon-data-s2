@@ -63,6 +63,7 @@ void* cpEnemyThink::operator new(size_t sz, u32 align) {
 }
 
 cpEnemyThink::cpEnemyThink() {
+    // Approximate from the ELF
     mDamagePos = MtVector3::Zero;
     mIsBigEnemy = false;
     mTargetJumpPos = MtVector3::Zero;
@@ -78,6 +79,7 @@ cpEnemyThink::cpEnemyThink() {
 }
 
 cpEnemyThink::~cpEnemyThink() {
+    // Approximate from the ELF
     if (mpRageTable == nullptr) {
         return;
     }
@@ -95,6 +97,7 @@ void cpEnemyThink::before() {
 }
 
 u32 cpEnemyThink::callbackGetAction() {
+    // Approximate from the ELF
     if (mIsThinkStop) {
         mIsThinkStop = false;
     } else {
@@ -182,6 +185,7 @@ inline cpEnemyThink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cpEnemyThink::MyDTI cpEnemyThink::DTI("cpEnemyThink", &::cpThinkBase::DTI, 5104ul, 0u, 0u);
 
 MtObject* cpEnemyThink::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpEnemyThink;
 }
 
@@ -219,11 +223,13 @@ template cRage* rTbl2<cRage>::getData(unsigned int);
 
 template bool rTbl2<cRage>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cRage>::loadCore(MtDataReader&);
 
 template const cRage* rTbl2<cRage>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cRage>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cRage>::~rTbl2();
 

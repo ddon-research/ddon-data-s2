@@ -957,8 +957,14 @@ inline void* CDataContextSetInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataContextSetInfo::CDataContextSetInfo() {
+}
+
 inline void* CDataLobbyContextPlayer::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataLobbyContextPlayer::CDataLobbyContextPlayer() {
 }
 
 inline void* CDataNetPos::operator new(size_t sz, void* p_addr) {
@@ -1071,8 +1077,16 @@ inline MtAllocator* CDataContextSetInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataContextSetInfo::DTI);
 }
 
+inline void* CDataContextSetInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataContextSetInfo::DTI)->memAlloc(sz, align, ::CDataContextSetInfo::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataLobbyContextPlayer::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataLobbyContextPlayer::DTI);
+}
+
+inline void* CDataLobbyContextPlayer::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataLobbyContextPlayer::DTI)->memAlloc(sz, align, ::CDataLobbyContextPlayer::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataNetPos::getAllocator() {

@@ -161,6 +161,7 @@ void cpChantCommand::clearReqReset() {
 }
 
 void cpChantCommand::setChantData() {
+    // Approximate from the ELF
     if (mprMagicWords != nullptr) {
         mprMagicWords->release();
         mprMagicWords = nullptr;

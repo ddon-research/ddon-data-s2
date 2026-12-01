@@ -63,6 +63,7 @@ void* uGUIOption::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIOption::~uGUIOption() {
+    // Approximate from the ELF
     cNetGameServer* v0_3 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     if (v0_3 != nullptr) {
         if (sGame::getInstance() != nullptr) {
@@ -172,6 +173,7 @@ __attribute__((weak)) void uGUIOption::move() {
 }
 
 u8 uGUIOption::getOnlineStatusIndex(nCharacter::E_ONLINE_STATUS status) {
+    // Approximate from the ELF
     u32 i = 0;
     const nCharacter::E_ONLINE_STATUS* p1 = uGUIOption::onlineStatusTblId;
     do {
@@ -198,6 +200,7 @@ __attribute__((weak)) void uGUIOption::moveInput() {
 }
 
 void uGUIOption::moveEvent() {
+    // Approximate from the ELF
     for (u32 i = 0; i <= 15u; i += 1u) {
         if (mPulldown[i].mpInstNull != nullptr) {
             if ((mPulldown[i].mpInstNull->mAttr & 1u) != 0) {
@@ -500,6 +503,7 @@ u32 uGUIOption::evCtrlApplyApply(cControl::Message* msg) {
 }
 
 void* uGUIOption::getOptionParamHandle(u32 uIdx, u32 uType) {
+    // Approximate from the ELF
     u8* v0_1;
     u8* v0_2;
     if (uType == 2) {
@@ -1311,7 +1315,6 @@ alignas(4) unsigned char uGUIOption_lightHardwareModeTbl_bytes[8] __asm__("_ZN10
 alignas(4) unsigned char uGUIOption_othersEfcTypeTbl_bytes[16] __asm__("_ZN10uGUIOption16othersEfcTypeTblE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00};
 
 __attribute__((weak)) MtObject* uGUIOption::MyDTI::newInstance() const {
-    DDON_STUB("uGUIOption::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIOption;
 }
 

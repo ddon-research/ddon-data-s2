@@ -876,6 +876,14 @@ inline void cContextCharacter::setBowNetUpdateFlag(u32 flag) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cContextCharacter::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cContextCharacter::DTI);
+}
+
+inline void* cContextCharacter::operator new(size_t sz, u32 align) {
+    return cContextCharacter::getAllocator()->memAlloc(sz, align, cContextCharacter::DTI.getID());
+}
+
 inline void cContext::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cContext::DTI)->memFree(p_addr);
 }

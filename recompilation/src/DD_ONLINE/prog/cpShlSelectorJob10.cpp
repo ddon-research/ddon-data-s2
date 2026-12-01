@@ -76,6 +76,7 @@ __attribute__((weak)) void cpShlSelectorJob10Cs08::kill() {
 }
 
 void cpShlSelectorJob10Cs08::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     MtObject* v0_3 = mpOwner;
     const MtDTI& t0 = v0_3->getDTI();
     MT_CTSTR v0_1 = uShlComponentCtrl::DTI.mName;
@@ -109,6 +110,7 @@ void cpShlSelectorJob10Cs08::callbackReplaceHitInfo_Atk(cHitInfo* pHitInfo) {
 }
 
 u32 cpShlSelectorJob10Cs08::getSelectedIndex() const {
+    // Approximate from the ELF
     MtObject* v0_3 = mpOwner;
     const MtDTI& t0 = v0_3->getDTI();
     MT_CTSTR v0_1 = uShlComponentCtrl::DTI.mName;

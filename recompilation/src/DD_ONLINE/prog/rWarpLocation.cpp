@@ -59,11 +59,13 @@ template cWarpLocation* rTbl2<cWarpLocation>::getData(unsigned int);
 
 template bool rTbl2<cWarpLocation>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cWarpLocation>::loadCore(MtDataReader&);
 
 template const cWarpLocation* rTbl2<cWarpLocation>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cWarpLocation>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cWarpLocation>::~rTbl2();
 

@@ -128,6 +128,7 @@ __attribute__((weak)) bool nZone::ShapeInfoAABB::getClosest(const MtVector3& pos
 }
 
 void nZone::ShapeInfoAABB::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -220,6 +221,7 @@ void nZone::ShapeInfoAABB::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoAABB::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -627,6 +629,7 @@ __attribute__((weak)) bool nZone::ShapeInfoArea::getClosest(const MtVector3& pos
 }
 
 void nZone::ShapeInfoArea::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -839,6 +842,7 @@ void nZone::ShapeInfoArea::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoArea::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     f32 t0 = mHeight;
     if (t0 >= 0.0f) {
         w.writeF32(mDecay);
@@ -1210,6 +1214,7 @@ bool nZone::ShapeInfoBase::getClosest(const MtVector3& pos, MtContact& contact) 
 }
 
 void nZone::ShapeInfoBase::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -1233,6 +1238,7 @@ void nZone::ShapeInfoBase::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoBase::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -1407,6 +1413,7 @@ __attribute__((weak)) bool nZone::ShapeInfoCapsule::getClosest(const MtVector3& 
 }
 
 void nZone::ShapeInfoCapsule::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -1433,6 +1440,7 @@ void nZone::ShapeInfoCapsule::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoCapsule::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -1588,6 +1596,7 @@ __attribute__((weak)) bool nZone::ShapeInfoCone::getClosest(const MtVector3& pos
 }
 
 void nZone::ShapeInfoCone::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -1632,6 +1641,7 @@ void nZone::ShapeInfoCone::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoCone::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -1752,6 +1762,7 @@ __attribute__((weak)) bool nZone::ShapeInfoCylinder::copy(const nZone::ShapeInfo
 }
 
 void nZone::ShapeInfoCylinder::applyWorldOffset(const MtVector3& offset) {
+    // Approximate from the ELF
     const f32 t0 = offset.y;
     const f32 t1 = offset.z;
     mCylinder.p0.x = offset.x + mCylinder.p0.x;
@@ -1792,6 +1803,7 @@ __attribute__((weak)) bool nZone::ShapeInfoCylinder::getClosest(const MtVector3&
 }
 
 void nZone::ShapeInfoCylinder::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -1818,6 +1830,7 @@ void nZone::ShapeInfoCylinder::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoCylinder::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -1858,6 +1871,7 @@ __attribute__((weak)) void nZone::ShapeInfoCylinder::setCenterPos(const MtVector
 }
 
 void nZone::ShapeInfoCylinder::movePosition(const MtVector3& AddPos) {
+    // Approximate from the ELF
     const f32 t0 = AddPos.y;
     const f32 t1 = AddPos.z;
     mCylinder.p0.x = AddPos.x + mCylinder.p0.x;
@@ -2036,6 +2050,7 @@ __attribute__((weak)) bool nZone::ShapeInfoLine::getClosest(const MtVector3& pos
 }
 
 void nZone::ShapeInfoLine::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -2062,6 +2077,7 @@ void nZone::ShapeInfoLine::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoLine::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -2242,6 +2258,7 @@ __attribute__((weak)) bool nZone::ShapeInfoOBB::getClosest(const MtVector3& pos,
 }
 
 void nZone::ShapeInfoOBB::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -2334,6 +2351,7 @@ void nZone::ShapeInfoOBB::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoOBB::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -2502,13 +2520,19 @@ __attribute__((weak)) bool nZone::ShapeInfoPanel::isHit(const MtVector3& pos) co
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoPanel::isHitLineSegment(const MtLineSegment& ls) const {
-    DDON_STUB("nZone::ShapeInfoPanel::isHitLineSegment")
-    return {};
+    const MtTriangle triangle[2] = {
+        MtTriangle(mVertex[3], mVertex[0], mVertex[1]),
+        MtTriangle(mVertex[2], mVertex[3], mVertex[1]),
+    };
+    return MtCollision::intersect(triangle[0], ls) || MtCollision::intersect(triangle[1], ls);
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoPanel::isHitConvex(const MtGeomConvex& convex) const {
-    DDON_STUB("nZone::ShapeInfoPanel::isHitConvex")
-    return {};
+    const MtTriangle triangle[2] = {
+        MtTriangle(mVertex[3], mVertex[0], mVertex[1]),
+        MtTriangle(mVertex[2], mVertex[3], mVertex[1]),
+        };
+    return convex.isIntersect(triangle[0]) || convex.isIntersect(triangle[1]);
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoPanel::isIntersectAABB(const MtAABB& aabb) const {
@@ -2522,6 +2546,7 @@ __attribute__((weak)) bool nZone::ShapeInfoPanel::getClosest(const MtVector3& po
 }
 
 void nZone::ShapeInfoPanel::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -2548,6 +2573,7 @@ void nZone::ShapeInfoPanel::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoPanel::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -2591,6 +2617,7 @@ __attribute__((weak)) void nZone::ShapeInfoPanel::setCenterPos(const MtVector3& 
 }
 
 void nZone::ShapeInfoPanel::movePosition(const MtVector3& AddPos) {
+    // Approximate from the ELF
     const f32 t0 = AddPos.y;
     const f32 t1 = AddPos.z;
     mVertex[0].x = mVertex[0].x + AddPos.x;
@@ -2748,6 +2775,7 @@ __attribute__((weak)) bool nZone::ShapeInfoPoint::getClosest(const MtVector3& po
 }
 
 void nZone::ShapeInfoPoint::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -2774,6 +2802,7 @@ void nZone::ShapeInfoPoint::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoPoint::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -2897,6 +2926,7 @@ __attribute__((weak)) bool nZone::ShapeInfoSphere::getClosest(const MtVector3& p
 }
 
 void nZone::ShapeInfoSphere::loadBinary(MtDataReader& r) {
+    // Approximate from the ELF
     f32 t0 = r.readF32();
     mDecay = t0;
     u32 t1 = r.mSeekPt;
@@ -2923,6 +2953,7 @@ void nZone::ShapeInfoSphere::loadBinary(MtDataReader& r) {
 }
 
 void nZone::ShapeInfoSphere::saveBinary(MtDataWriter& w) {
+    // Approximate from the ELF
     w.writeF32(mDecay);
     bool t0 = mIsNativeData;
     if (w.mSeekPt >= w.mBufsiz) {
@@ -3070,6 +3101,7 @@ bool nZone::cContentsPool::save(MtDataWriter& w) {
 }
 
 void nZone::cContentsPool::clearContents() {
+    // Approximate from the ELF
     u32 v0_8 = mContentsListArray.mLength;
     if (mFlgNativeData) {
         if (v0_8 != 0) {
@@ -3409,9 +3441,16 @@ __attribute__((weak)) u32 nZone::cLayoutElement::getContentsIndex(const MtDTI& c
     return {};
 }
 
-__attribute__((weak)) u32 nZone::cLayoutElement::getContentsNum() const {
-    DDON_STUB("nZone::cLayoutElement::getContentsNum")
-    return {};
+u32 nZone::cLayoutElement::getContentsNum() const {
+    // Approximate from the ELF
+    if (mContentsPoolID > -1) {
+        if (mpContentsPool != nullptr) {
+            if (mpContentsPool->mContentsListArray.mpArray[static_cast<unsigned int>(mContentsPoolID)] != nullptr) {
+                return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpContentsPool->mContentsListArray.mpArray[static_cast<unsigned int>(mContentsPoolID)]) + 16);
+            }
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) void nZone::cLayoutElement::setEnable(bool flag) {
@@ -3521,8 +3560,12 @@ void nZone::cLayoutElement::repairShapeByResource() {
     }
 }
 
-__attribute__((weak)) nZone::cContentsPool::cContentsList* nZone::cLayoutElement::getContentsList() const {
-    DDON_STUB("nZone::cLayoutElement::getContentsList")
+nZone::cContentsPool::cContentsList* nZone::cLayoutElement::getContentsList() const {
+    if (mContentsPoolID > -1) {
+        if (mpContentsPool != nullptr) {
+            return static_cast<nZone::cContentsPool::cContentsList*>(mpContentsPool->mContentsListArray.mpArray[static_cast<unsigned int>(mContentsPoolID)]);
+        }
+    }
     return nullptr;
 }
 

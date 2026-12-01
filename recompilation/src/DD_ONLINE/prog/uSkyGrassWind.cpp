@@ -20,6 +20,7 @@ void* uSkyGrassWind::operator new(size_t sz, u32 align) {
 }
 
 uSkyGrassWind::~uSkyGrassWind() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uSkyGrassWind::move() {

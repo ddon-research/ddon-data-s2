@@ -47,6 +47,7 @@ f32 cBlowShrinkDmInfo::calcBaseBlowAttack(const cAttackParam* pAttackParam) {
 }
 
 f32 cBlowShrinkDmInfo::calcSaveShrinkBlowAttack(const cDmJobAdjParam* pJobAdjParam, uDDOModel* pDefender) {
+    // Approximate from the ELF
     if (pJobAdjParam != nullptr) {
         if (pDefender != nullptr) {
             if ((pDefender->mUnitId & 2u) != 0) {

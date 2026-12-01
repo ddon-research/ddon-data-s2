@@ -124,6 +124,7 @@ void uGUIBazaarItem::move() {
 }
 
 u32 uGUIBazaarItem::evCtrlCatch(cControl::Message* msg) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(msg->reason) <= 42) {
         if (((0x54000000000ul >> (static_cast<unsigned long>(msg->reason) & 63)) & 1ul) != 0) {
             mCtrlFocus = 0;
@@ -179,11 +180,34 @@ sItemManager::cItemBag::ITEM_CATEGORY uGUIBazaarItem::getTab2Category() {
 }
 
 __attribute__((weak)) void uGUIBazaarItem::loadItem() {
-    DDON_STUB("uGUIBazaarItem::loadItem")
-    /* stub */
+    alignas(u64) nDDOUtility::cArray<bool, 7> t1 = {};
+    // workaround
+    nGUIItem::cLoadCategory& cat = reinterpret_cast<nGUIItem::cLoadCategory&>(t1);
+    if (mStorageType == nCharacterData::ITEM_BAG_TYPE_PL) {
+        cat.setEnableCategory(sItemManager::cItemBag::ITEM_CATEGORY_MATERIAL_ITEM, true);
+    } else {
+        cat.setEnableCategory(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, true);
+    }
+    alignas(u64) volatile bool t2[sizeof(nGUIItem::cLoadOption)];
+    u64 t3;
+    // workaround
+    mItemList.loadList(mStorageType, cat,
+                       (t2[0] = true, t2[1] = true, t2[2] = true, t2[3] = false,
+                        *reinterpret_cast<const nGUIItem::cLoadOption*>(const_cast<const bool*>(t2))),
+                       (t3 = nItem::STORAGE_TYPE_INVALID,
+                        *reinterpret_cast<const nGUIItem::cSwitchStorage*>(&t3)));
+    if (mIsResetTab) {
+        s32 tabNum = getItemDrawNum() / 40u;
+        mTab.setVisibleTabMax(tabNum);
+        mpCtrlTab->resetItemNum(mTab.getVisibleNum(), nullptr, 0);
+        mTab.setupMouseTouchList(mpCtrlTab, -1);
+        mIsResetTab = false;
+        mPageTabNo = 0;
+    }
 }
 
 void uGUIBazaarItem::setTitle() {
+    // Approximate from the ELF
     if (mStorageType == nCharacterData::ITEM_BAG_TYPE_PL) {
         MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 19u);
         MT_CTSTR t2 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 20u);
@@ -241,6 +265,7 @@ uGUIItem01::~uGUIItem01() {
 }
 
 void uGUIItem01::setup() {
+    // Approximate from the ELF
     this->uGUIItemBase01::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -297,6 +322,7 @@ __attribute__((weak)) void uGUIItem01::loadItem() {
 }
 
 void uGUIItem01::setTitle() {
+    // Approximate from the ELF
     MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 19u);
     MT_CTSTR t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 20u);
     setObjectMessage(static_cast<cGUIObject*>(mData.mpOBJ_msg_top_m_top00), t0, 0u, false);
@@ -333,6 +359,7 @@ __attribute__((weak)) void uGUIItem01::setGuideBtn() {
 }
 
 void uGUIItem01::setWindowMouseOver() {
+    // Approximate from the ELF
     if (mpShareUnit != nullptr) {
         const MtDTI& t0 = mpShareUnit->getDTI();
         MT_CTSTR v0_1 = uGUIStorage::DTI.mName;
@@ -381,6 +408,7 @@ const MtDTI& uGUIItemBase01::getDTI() const {
 }
 
 uGUIItemBase01::uGUIItemBase01(u32 initFlags) : uGUIUseItemBase(initFlags), mData() {
+    // Approximate from the ELF
     mpGUIRes = nullptr;
     mpUnitIcon = nullptr;
     mIsCatchMode = false;
@@ -472,6 +500,7 @@ __attribute__((weak)) void uGUIItemBase01::setStopAllContol(bool b) {
 }
 
 void uGUIItemBase01::setTabIdx(s32 idx) {
+    // Approximate from the ELF
     if (mpCtrlTab != nullptr) {
         mpCtrlTab->setCurrentPos(idx, false);
         mServerStorageTypeOld = mServerStorageType;
@@ -566,6 +595,7 @@ void uGUIItemBase01::checkAddStackNum(nItem::E_STORAGE_TYPE serverStorage, nGUII
 }
 
 void uGUIItemBase01::checkAddMaxNum(nCharacterData::ITEM_BAG_TYPE type, nGUIItem::cItem* pItem, u32* pAddNum, s32* pMsg) {
+    // Approximate from the ELF
     sItemManager* t0 = sItemManager::getInstance();
     sItemManager::cItemBag* pBag = t0->setLinkItem(type);
     *pMsg = -1;
@@ -591,6 +621,7 @@ void uGUIItemBase01::checkAddMaxNum(nCharacterData::ITEM_BAG_TYPE type, nGUIItem
 }
 
 void uGUIItemBase01::checkAddMaxNum(nItem::E_STORAGE_TYPE type, nGUIItem::cItem* pItem, u32* pAddNum, s32* pMsg) {
+    // Approximate from the ELF
     sItemManager* t0 = sItemManager::getInstance();
     sItemManager::cItemBag* pBag = t0->setLinkItem(type);
     *pMsg = -1;
@@ -786,6 +817,7 @@ u32 uGUIItemBase01::evUse(MtObject* pCaller, MtObject* pData) {
 }
 
 __attribute__((weak)) u32 uGUIItemBase01::evDiscard(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     const MtDTI& t0 = pData->getDTI();
     MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
     const MtDTI* v0_0 = &t0;
@@ -861,6 +893,7 @@ __attribute__((weak)) u32 uGUIItemBase01::evCatch(MtObject* pCaller, MtObject* p
 }
 
 u32 uGUIItemBase01::evThrow(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if (!static_cast<sAreaExt*>(sArea::getInstance())->isLobby()) {
         if (sArea::getInstance()->mpArea[2] != nullptr) {
             if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(sArea::getInstance()->mpArea[2]) + 350)) == 0) {
@@ -884,6 +917,7 @@ __attribute__((weak)) u32 uGUIItemBase01::evSendBag(MtObject* pCaller, MtObject*
 }
 
 u32 uGUIItemBase01::evSendsBag(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
         _evSend(pCaller, pData, false, true);
         return 0;
@@ -892,6 +926,7 @@ u32 uGUIItemBase01::evSendsBag(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendsBagFromBox(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_STORAGE;
     mToBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
@@ -902,6 +937,7 @@ u32 uGUIItemBase01::evSendsBagFromBox(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendsBagFromExBox(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
     mToBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
@@ -912,6 +948,7 @@ u32 uGUIItemBase01::evSendsBagFromExBox(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendNumBag(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
         nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
         p->mToBagType = sItemManager::getInstance()->getItemNetStorageType(nItem::STORAGE_TYPE_GROUP_BAG, p->getResourceParam());
@@ -922,6 +959,7 @@ u32 uGUIItemBase01::evSendNumBag(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendBox(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
         nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
         p->mToBagType = nItem::STORAGE_TYPE_STORAGE_ALL;
@@ -932,6 +970,7 @@ u32 uGUIItemBase01::evSendBox(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendsBox(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
         _evSend(pCaller, pData, false, true);
         return 0;
@@ -940,6 +979,7 @@ u32 uGUIItemBase01::evSendsBox(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendsBoxFromBag(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     mToBagGroup = nItem::STORAGE_TYPE_GROUP_STORAGE;
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
@@ -950,6 +990,7 @@ u32 uGUIItemBase01::evSendsBoxFromBag(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendsBoxFromExBox(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
     mToBagGroup = nItem::STORAGE_TYPE_GROUP_STORAGE;
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
@@ -960,6 +1001,7 @@ u32 uGUIItemBase01::evSendsBoxFromExBox(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendNumBox(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
         nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
         p->mToBagType = nItem::STORAGE_TYPE_STORAGE_ALL;
@@ -970,6 +1012,7 @@ u32 uGUIItemBase01::evSendNumBox(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendEx(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
         nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
         p->mToBagType = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
@@ -980,6 +1023,7 @@ u32 uGUIItemBase01::evSendEx(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendsExFromBag(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     mToBagGroup = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
@@ -990,6 +1034,7 @@ u32 uGUIItemBase01::evSendsExFromBag(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendsExFromBox(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_STORAGE;
     mToBagGroup = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
@@ -1000,6 +1045,7 @@ u32 uGUIItemBase01::evSendsExFromBox(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendNumEx(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
         nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
         p->mToBagType = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
@@ -1010,6 +1056,7 @@ u32 uGUIItemBase01::evSendNumEx(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendBaggage(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if (pData != nullptr) {
         if (pData->isKindOf(nGUIItem::cItem::DTI)) {
             if (mpShareUnit != nullptr) {
@@ -1031,6 +1078,7 @@ u32 uGUIItemBase01::evSendBaggage(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendsBaggageFreeFromBag(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     mToBagGroup = nItem::STORAGE_TYPE_BAGGAGE_FREE;
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
@@ -1041,6 +1089,7 @@ u32 uGUIItemBase01::evSendsBaggageFreeFromBag(MtObject* pCaller, MtObject* pData
 }
 
 u32 uGUIItemBase01::evSendsBaggageRental00FromBag(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     mToBagGroup = nItem::STORAGE_TYPE_BAGGAGE_RENTAL01;
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
@@ -1051,6 +1100,7 @@ u32 uGUIItemBase01::evSendsBaggageRental00FromBag(MtObject* pCaller, MtObject* p
 }
 
 u32 uGUIItemBase01::evSendNumBaggageFree(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
         nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
         p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_FREE;
@@ -1061,6 +1111,7 @@ u32 uGUIItemBase01::evSendNumBaggageFree(MtObject* pCaller, MtObject* pData) {
 }
 
 u32 uGUIItemBase01::evSendNumBaggageRental00(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
     if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
         nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
         p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_RENTAL01;
@@ -1115,6 +1166,7 @@ void uGUIItemBase01::setMouseTouchCtrl(bool b) {
 }
 
 u32 uGUIItemBase01::evCheckModeClear(cControl::Message* msg) {
+    // Approximate from the ELF
     mCheckMode = false;
     u32 v0_0 = mItemList.mCheckList.mLength;
     if (v0_0 != 0) {
@@ -1171,6 +1223,7 @@ __attribute__((weak)) void uGUIItemBase01::execCatchFunc() {
 }
 
 bool uGUIItemBase01::exchangeStorageCatchItem() {
+    // Approximate from the ELF
     const MtDTI& t0 = getDTI();
     if (t0.getID() == uGUIItem01::DTI.mID) {
         sGUI* t1 = sGUI::getInstance();
@@ -1215,6 +1268,7 @@ bool uGUIItemBase01::exchangeStorageCatchItem() {
 }
 
 bool uGUIItemBase01::exchangeCatchItem(nItem::E_STORAGE_TYPE* pTargetType, nItem::E_STORAGE_TYPE* pBaseType) {
+    // Approximate from the ELF
     if (pTargetType != nullptr) {
         if (pBaseType != nullptr) {
             const MtDTI& t0 = getDTI();
@@ -1430,6 +1484,7 @@ __attribute__((weak)) bool uGUIItemBase01::subMenuItemsSetting(MtObject* p) {
 }
 
 bool uGUIItemBase01::subMenuItemSpaceSetting(MtObject* p) {
+    // Approximate from the ELF
     if ((p != nullptr) && p->isKindOf(uGUIPopCmd01::DTI)) {
         if (mpShareUnit != nullptr) {
             setExchangeCtrl(false);
@@ -1496,6 +1551,7 @@ __attribute__((weak)) s32 uGUIItemBase01::getSelectIdx() {
 }
 
 u32 uGUIItemBase01::getItemDrawNum() {
+    // Approximate from the ELF
     if (mItemList.getBagType(getTab2Category()) != nItem::STORAGE_TYPE_INVALID) {
         sItemManager* t0 = sItemManager::getInstance();
         sItemManager::cItemBag* pItemBag = t0->setLinkItem(t0->getItemBagType(mItemList.getBagType(getTab2Category())));
@@ -1548,6 +1604,7 @@ bool uGUIItemBase01::getVListChange() {
 }
 
 u32 uGUIItemBase01::evCtrlMove(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (mpCtrlMatrix != nullptr) {
             static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
@@ -1579,6 +1636,7 @@ u32 uGUIItemBase01::evCtrlMouseOut(cControl::Message* msg) {
 }
 
 u32 uGUIItemBase01::evCtrlLBRB(cControl::Message* msg) {
+    // Approximate from the ELF
     s32 j0;
     if (msg != nullptr) {
         if (mpCtrlH != nullptr) {
@@ -1628,6 +1686,7 @@ __attribute__((weak)) u32 uGUIItemBase01::evCtrlCheckMode(cControl::Message* msg
 }
 
 u32 uGUIItemBase01::evCtrlCatch(cControl::Message* msg) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(msg->reason) <= 42) {
         if (((0x54000000000ul >> (static_cast<unsigned long>(msg->reason) & 63)) & 1ul) != 0) {
             mCtrlFocus = 0;
@@ -1724,6 +1783,7 @@ __attribute__((weak)) u32 uGUIItemBase01::evCheckModeAll(cControl::Message* msg)
 }
 
 u32 uGUIItemBase01::evCtrlDrag(cControl::Message* msg) {
+    // Approximate from the ELF
     bool t0 = isCatchMode();
     if (msg != nullptr) {
         if (!t0) {
@@ -1745,6 +1805,7 @@ u32 uGUIItemBase01::evCtrlDrag(cControl::Message* msg) {
 }
 
 u32 uGUIItemBase01::evCtrlDrop(cControl::Message* msg) {
+    // Approximate from the ELF
     if (isCatchMode()) {
         if (msg != nullptr) {
             s32 t0 = msg->mouse_hit_id;

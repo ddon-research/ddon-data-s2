@@ -230,9 +230,9 @@ inline CDataContextSetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 CDataContextSetInfo::MyDTI CDataContextSetInfo::DTI("CDataContextSetInfo", &::CPacketDataBase::DTI, 792ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataContextSetInfo::MyDTI::newInstance() const {
-    DDON_STUB("CDataContextSetInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataContextSetInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataContextSetInfo;
 }
 
 const MtDTI& CDataLobbyContextPlayer::getDTI() const {
@@ -247,9 +247,9 @@ inline CDataLobbyContextPlayer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 CDataLobbyContextPlayer::MyDTI CDataLobbyContextPlayer::DTI("CDataLobbyContextPlayer", &::CPacketDataBase::DTI, 800ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataLobbyContextPlayer::MyDTI::newInstance() const {
-    DDON_STUB("CDataLobbyContextPlayer::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataLobbyContextPlayer::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataLobbyContextPlayer;
 }
 
 const MtDTI& CDataNetPos::getDTI() const {

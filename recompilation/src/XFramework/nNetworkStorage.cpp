@@ -65,6 +65,7 @@ void nNetwork::Storage::abort() {
 }
 
 bool nNetwork::Storage::autoFinal(MtNetContext* pcon) {
+    // Approximate from the ELF
     u32 i;
     if (pcon == mpContext) {
         mClose = true;

@@ -45,6 +45,7 @@ void* uGUIBazaarItemSearch::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIBazaarItemSearch::~uGUIBazaarItemSearch() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -175,6 +176,7 @@ __attribute__((weak)) void uGUIBazaarItemSearch::setFreeword(MtString& str) {
 }
 
 bool uGUIBazaarItemSearch::sortByID(const uGUIBazaarItemSearch::cSearchItemData* src, const uGUIBazaarItemSearch::cSearchItemData* dst, u32 param) {
+    // Approximate from the ELF
     if (param == 1) {
         if (dst->mSortNo < src->mSortNo) {
             return true;
@@ -196,6 +198,7 @@ __attribute__((weak)) void uGUIBazaarItemSearch::moveInput() {
 }
 
 void uGUIBazaarItemSearch::moveEvent() {
+    // Approximate from the ELF
     if (!mCateBigPullDown.moveEvent()) {
         if (!mCateSmallPullDown.moveEvent()) {
             switch (getInputEvent() - 52u) {
@@ -680,6 +683,7 @@ __attribute__((weak)) void uGUIBazaarItemSearch::initialize() {
 }
 
 u32 uGUIBazaarItemSearch::evCtrlSelectCategory(cControl::Message* msg) {
+    // Approximate from the ELF
     setInputEvent(68u);
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) != 0) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(msg->pSender) + 3120)) + (static_cast<long>(static_cast<int>(msg->pSender->getCurrentTag())) * 4)) + 0)) == 1) {
@@ -706,6 +710,7 @@ u32 uGUIBazaarItemSearch::evCtrlSelectCategory(cControl::Message* msg) {
 }
 
 u32 uGUIBazaarItemSearch::evCtrlDecideCategory(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg->reason == nGUIExt::MOUSE_LCLICK) {
         if (msg->mouse_hit_id > -1) {
             if (mpItemListCtrl->getFocus()) {
@@ -954,6 +959,7 @@ __attribute__((weak)) u32 uGUIBazaarItemSearch::evCtrlLRSelectMenu(cControl::Mes
 }
 
 u32 uGUIBazaarItemSearch::evCtrlDecideMenu(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg->reason == nGUIExt::MOUSE_LCLICK) {
         if (msg->mouse_hit_id > -1) {
             if (mpItemListCtrl->getFocus()) {
@@ -1401,6 +1407,7 @@ u32 uGUIBazaarItemSearch::evCtrlSelectPage(cControl::Message* msg) {
 }
 
 u32 uGUIBazaarItemSearch::evCtrlStartMenu(cControl::Message* msg) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpMenuCtrl) + 3120)) != 0) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpMenuCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpMenuCtrl->getCurrentTag())) * 4)) + 0)) == 1) {
             setInputEvent(75u);
@@ -1414,6 +1421,7 @@ u32 uGUIBazaarItemSearch::evCtrlStartMenu(cControl::Message* msg) {
 }
 
 __attribute__((weak)) void uGUIBazaarItemSearch::evSelectPage() {
+    // Approximate from the ELF
     s32 listNum = sBazaarManager::getInstance()->mItemListCtrl.mItemList.mLength;
     unsigned int v0_0;
     if (mpPageCtrl == nullptr) {
@@ -1482,8 +1490,37 @@ __attribute__((weak)) void uGUIBazaarItemSearch::setItem(u32 index, sBazaarManag
 }
 
 __attribute__((weak)) void uGUIBazaarItemSearch::createItemDetail() {
-    DDON_STUB("uGUIBazaarItemSearch::createItemDetail")
-    /* stub */
+    if (mpItemDetail != nullptr) {
+        mpItemDetail->kill();
+        mpItemDetail = nullptr;
+    }
+    
+    mpItemDetail = new (16u) uGUIPopDetail01(this, false);
+    if (mpItemDetail == nullptr) {
+        return;
+    }
+    
+    mpItemDetail->mPos = mDetailPos;
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(mpItemDetail) + 0x958) = 11u;
+    
+    sUnit* t1 = sUnit::getInstance();
+    t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(getMoveLine())), mpItemDetail, getUnitGroup());
+    
+    if (mpItemDetail == nullptr || mpItemListCtrl == nullptr || mpPageCtrl == nullptr) {
+        return;
+    }
+    
+    sBazaarManager* t2 = sBazaarManager::getInstance();
+    u32 t3 = mpPageCtrl->getCurrentPos() * ITEM_LIST_NUM;
+    t3 += mpItemListCtrl->getDetailPos();
+    if (t2->mItemListCtrl.getListNum() <= t3) {
+        return;
+    }
+    auto* t4 = t2->mItemListCtrl.mItemList[t3];
+    // workaround
+    mpItemDetail->setItemParam(nullptr, *reinterpret_cast<rItemList::rItemParam**>(reinterpret_cast<u8*>(t4) + 0x10),
+                               nCharacterData::EQUIP_SLOT_TYPE());
 }
 
 __attribute__((weak)) bool uGUIBazaarItemSearch::createSearchItemList() {
@@ -1592,8 +1629,7 @@ alignas(1) unsigned char uGUIBazaarItemSearch_mMenuTagSpecialArmor_bytes[1] __as
 alignas(4) unsigned char uGUIBazaarItemSearch_mBigCategoryMenuList_bytes[32] __asm__("_ZN20uGUIBazaarItemSearch20mBigCategoryMenuListE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00};
 
 __attribute__((weak)) MtObject* uGUIBazaarItemSearch::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBazaarItemSearch::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIBazaarItemSearch;
 }
 
 const MtDTI& uGUIBazaarItemSearch::cItemData::getDTI() const {
@@ -1634,8 +1670,7 @@ inline uGUIBazaarItemSearch::cCategoryData::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 uGUIBazaarItemSearch::cCategoryData::MyDTI uGUIBazaarItemSearch::cCategoryData::DTI("uGUIBazaarItemSearch::cCategoryData", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIBazaarItemSearch::cCategoryData::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBazaarItemSearch::cCategoryData::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(uGUIBazaarItemSearch::cCategoryData::DTI)->memAlloc(sizeof(uGUIBazaarItemSearch::cCategoryData), 16u, uGUIBazaarItemSearch::cCategoryData::DTI.getID())) uGUIBazaarItemSearch::cCategoryData;
 }
 
 const MtDTI& uGUIBazaarItemSearch::cSearchItemData::getDTI() const {

@@ -42,6 +42,7 @@ inline CDataEditParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 CDataEditParam::MyDTI CDataEditParam::DTI("CDataEditParam", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataEditParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataEditParam;
 }
 

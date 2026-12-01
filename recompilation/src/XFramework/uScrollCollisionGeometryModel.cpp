@@ -67,6 +67,7 @@ void uScrollCollisionGeometryModel::setup() {
 }
 
 void uScrollCollisionGeometryModel::move() {
+    // Approximate from the ELF
     if (mpGeometryUnit_Inside != nullptr) {
         mpGeometryUnit_Inside->move();
         if (mpOwnerModel != nullptr) {
@@ -127,6 +128,7 @@ rGeometry2* uScrollCollisionGeometryModel::getRegistResource() {
 }
 
 void uScrollCollisionGeometryModel::registOwner(uModel* pOwner) {
+    // Approximate from the ELF
     if (pOwner == nullptr) {
         return;
     }
@@ -185,6 +187,7 @@ __attribute__((weak)) void uScrollCollisionGeometryModel::setDummyU32(u32) {
 }
 
 void uScrollCollisionGeometryModel::setGroupGeometry(uModel* pOwnerModel, uScrollCollisionGeometryGroupModel* pParentUnit, uGeometry2* pGroupGeometry) {
+    // Approximate from the ELF
     mFlgGroupMode = true;
     mpParentGeometryGroup = pParentUnit;
     mpGeometryUnit_Inside = pGroupGeometry;

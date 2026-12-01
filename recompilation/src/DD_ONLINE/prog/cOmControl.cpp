@@ -99,6 +99,7 @@ void cOmControl::reqKillCtrl() {
 }
 
 void cOmControl::initLot() {
+    // Approximate from the ELF
     mOmID = mLot.mOmID;
     if (static_cast<unsigned int>(mLot.mOmID - 603000) > 1) {
         if (mLot.mOmID == 522350) {
@@ -204,8 +205,27 @@ __attribute__((weak)) void cOmControl::createInsUnit() {
 }
 
 __attribute__((weak)) void cOmControl::killInsUnit() {
-    DDON_STUB("cOmControl::killInsUnit")
-    /* stub */
+    if (!mbOmInsAdd) {
+        return;
+    }
+    
+    mCS.lock();
+    uOmSwingInstancing* puins = mbTree
+        ? sOmManager::getInstance()->getTreeInsUnit(mOmID)
+        : sOmManager::getInstance()->getOmInsUnit(mOmID);
+    if (puins != nullptr) {
+        bool remain = puins->delInstance(mLot.mUniqueId);
+        if (!remain) {
+            if (mbTree) {
+                sOmManager::getInstance()->deleteTreeInsUnit(puins);
+            } else {
+                sOmManager::getInstance()->deleteOmInsUnit(puins);
+            }
+        }
+    }
+    mCS.unlock();
+    eraseSbc();
+    mbOmInsAdd = false;
 }
 
 __attribute__((weak)) void cOmControl::initSbc() {
@@ -224,6 +244,7 @@ __attribute__((weak)) void cOmControl::moveSbc() {
 }
 
 bool cOmControl::hasSBC() {
+    // Approximate from the ELF
     if (mpOmParam == nullptr) {
         return false;
     }
@@ -276,6 +297,7 @@ void cOmControl::setActiveEfcSbc(bool act) {
 }
 
 void cOmControl::setActiveAllSbcParts(bool act) {
+    // Approximate from the ELF
     unsigned int v0_10 = mhSbc[0][0];
     if (v0_10 != 0xFFFFFFFFu) {
         sCollision* t0 = sCollision::getInstance();
@@ -397,6 +419,7 @@ __attribute__((weak)) void cOmControl::exchangePacket(InsValue packet) {
 }
 
 cGatherItemList* cOmControl::getGatherItemList() {
+    // Approximate from the ELF
     if (mpuModel != nullptr) {
         const MtDTI& t0 = mpuModel->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -416,6 +439,7 @@ cGatherItemList* cOmControl::getGatherItemList() {
 }
 
 u32 cOmControl::getItemGetInfoNum() {
+    // Approximate from the ELF
     if (mpuModel != nullptr) {
         const MtDTI& t0 = mpuModel->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -435,6 +459,7 @@ u32 cOmControl::getItemGetInfoNum() {
 }
 
 ItemGetInfo* cOmControl::getItemGetInfo(u32 idx) {
+    // Approximate from the ELF
     if (mpuModel != nullptr) {
         const MtDTI& t0 = mpuModel->getDTI();
         MT_CTSTR v0_1 = uOmModel::DTI.mName;
@@ -569,8 +594,22 @@ __attribute__((weak)) void cOmTreeControl::moveSbc() {
 }
 
 __attribute__((weak)) void cOmTreeControl::updateSbc(MtMatrix& mtx) {
-    DDON_STUB("cOmTreeControl::updateSbc")
-    /* stub */
+    if (!mbEnableSBC) {
+        return;
+    }
+    
+    sCollision::getInstance()->lockSystem();
+    for (u32 type = 0; type < 2; ++type) {
+        const u32 ctype = type == 0 ? sCollision::TYPE_00 : sCollision::TYPE_01;
+        for (u32 index = 0; index < 2; ++index) {
+            const sCollision::SBC_HANDLE handle = mhSbc[type][index];
+            if (handle != sCollision::INVALID_HANDLE) {
+                sCollision::getInstance()->setMatrixAll(handle, &mtx, true);
+                sCollision::getInstance()->setType(handle, ctype);
+            }
+        }
+    }
+    sCollision::getInstance()->unlockSystem();
 }
 
 inline cOmTreeControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

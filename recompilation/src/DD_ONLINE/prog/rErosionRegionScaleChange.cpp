@@ -20,6 +20,7 @@ inline cErosionRegionScaleChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 cErosionRegionScaleChange::MyDTI cErosionRegionScaleChange::DTI("cErosionRegionScaleChange", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cErosionRegionScaleChange::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cErosionRegionScaleChange;
 }
 
@@ -53,11 +54,13 @@ template cErosionRegionScaleChange* rTbl2<cErosionRegionScaleChange>::getData(un
 
 template bool rTbl2<cErosionRegionScaleChange>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cErosionRegionScaleChange>::loadCore(MtDataReader&);
 
 template const cErosionRegionScaleChange* rTbl2<cErosionRegionScaleChange>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cErosionRegionScaleChange>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cErosionRegionScaleChange>::~rTbl2();
 

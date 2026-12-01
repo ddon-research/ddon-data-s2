@@ -31,6 +31,7 @@ MtDTI& cShlParamFriendSupport::getShlDTI() const {
 }
 
 cShlParamFriendSupport::~cShlParamFriendSupport() {
+    // Approximate from the ELF
 }
 
 void cShlParamFriendSupport::createProperty(MtPropertyList& s) {

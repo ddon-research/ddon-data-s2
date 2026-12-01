@@ -25,6 +25,7 @@ MT_CTSTR rTutorialDialogMessage::getExt() const {
 }
 
 rTutorialDialogMessage::~rTutorialDialogMessage() {
+    // Approximate from the ELF
     if (mPageInfo.mLength != 0) {
         u32 v0_0 = mPageInfo.mLength;
         unsigned int i0_3 = 0;
@@ -59,6 +60,7 @@ void rTutorialDialogMessage::createProperty(MtPropertyList& s) {
 }
 
 bool rTutorialDialogMessage::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     (&w)->writeU32(0x4D4454u);
     (&w)->writeU32(2u);
@@ -98,6 +100,7 @@ inline rTutorialDialogMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 rTutorialDialogMessage::MyDTI rTutorialDialogMessage::DTI("rTutorialDialogMessage", &::cResource::DTI, 152ul, 0u, 0u);
 
 MtObject* rTutorialDialogMessage::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rTutorialDialogMessage;
 }
 

@@ -95,6 +95,7 @@ rSoundReverb::cSoundReverbData* rSoundReverb::getReverbData(s32 index) {
 }
 
 rSoundReverb::cSoundReverbData* rSoundReverb::getReverbDataFromId(s32 id) {
+    // Approximate from the ELF
     if (mpIdToIndexTbl != nullptr) {
         if (id < static_cast<int>(mIdToIndexTblNum)) {
             if (mpIdToIndexTbl[id] != 0xFFFF) {

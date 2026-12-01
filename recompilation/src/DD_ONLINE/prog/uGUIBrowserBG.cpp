@@ -140,6 +140,7 @@ void uGUIBrowserBG::setBGDispOffMode(bool IsOn) {
 }
 
 uGUIBrowserBG::~uGUIBrowserBG() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -206,6 +207,7 @@ __attribute__((weak)) void uGUIBrowserBG::updatePtr() {
 }
 
 void uGUIBrowserBG::moveInput() {
+    // Approximate from the ELF
     if (sBrowser::getInstance()->isBusy()) {
         if (!static_cast<sGUIExt*>(sGUI::getInstance())->mIsStopBrowserOperate) {
             if (!mIsKeyOff) {

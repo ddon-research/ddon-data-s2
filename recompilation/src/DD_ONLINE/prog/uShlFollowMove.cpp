@@ -40,6 +40,7 @@ void cShlParamFollowMove::createProperty(MtPropertyList& s) {
 }
 
 cShlParamFollowMove::~cShlParamFollowMove() {
+    // Approximate from the ELF
 }
 
 void cShlParamFollowMove::copy(const cShlParamBase* pParamBase) {
@@ -57,6 +58,7 @@ inline cShlParamFollowMove::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cShlParamFollowMove::MyDTI cShlParamFollowMove::DTI("cShlParamFollowMove", &::cShlParamBase::DTI, 400ul, 0u, 0u);
 
 MtObject* cShlParamFollowMove::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamFollowMove;
 }
 
@@ -115,6 +117,7 @@ void uShlFollowMove::updatePtr() {
 }
 
 uDDOModel* uShlFollowMove::getConstOwner() const {
+    // Approximate from the ELF
     if (mpConstOwner == nullptr) {
         if ((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(getShlParamBase()) + 384)) == 0) {
             return mpOwner;

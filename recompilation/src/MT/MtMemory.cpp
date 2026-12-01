@@ -8,6 +8,7 @@
 #endif
 
 void MtMemory::terminateAllocator() {
+    // Approximate from the ELF
     memset(static_cast<void*>(&MtMemory::mpAllocatorType[1]), 0, 504ul);
     if ((MtMemory::mAllocatorNum) > 1u) {
         u32 v0_0 = MtMemory::mAllocatorNum;

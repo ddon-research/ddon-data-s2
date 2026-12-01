@@ -60,6 +60,7 @@ s32 sAIPawnNotice::getRefNodeNum() const {
 }
 
 const cHitNode* sAIPawnNotice::getRefNode(s32 idx) const {
+    // Approximate from the ELF
     if (idx > -1) {
         if (idx < mRefNodeNum) {
             return mRefNodeStack.elems[(static_cast<unsigned int>(idx) <= 255) ? static_cast<unsigned int>(idx) : 0u];
@@ -69,6 +70,7 @@ const cHitNode* sAIPawnNotice::getRefNode(s32 idx) const {
 }
 
 void sAIPawnNotice::reqAddHitNodeNotice(cHitNode* pNotice) {
+    // Approximate from the ELF
     const cCollNode* p_col_node = pNotice->getCollNode();
     if (p_col_node == nullptr) {
         return;
@@ -88,6 +90,7 @@ __attribute__((weak)) void sAIPawnNotice::reqDelHitNodeNotice(cHitNode* pNotice)
 }
 
 void sAIPawnNotice::updateCheckNodeNotice() {
+    // Approximate from the ELF
     if (((mRefNodeStackIdx <= 256) ? mRefNodeStackIdx : 256) > 0) {
         s32 i = 0;
         for (s32 stack_num = (mRefNodeStackIdx <= 256) ? mRefNodeStackIdx : 256;;) {

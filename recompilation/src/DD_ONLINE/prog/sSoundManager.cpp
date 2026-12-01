@@ -90,6 +90,7 @@ __attribute__((weak)) void sSoundManager::clear_222() {
 }
 
 __attribute__((weak)) void sSoundManager::move_222() {
+    // Approximate from the ELF
     if (mIsEm_222) {
         if (sPlayerManager::getInstance()->getMyPlayer() != nullptr) {
             if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isSplitSbc(sPlayerManager::getInstance()->getMyPlayer()->mPos)) {
@@ -168,6 +169,7 @@ __attribute__((weak)) void sSoundManager::updateBtlBGMTemp() {
 }
 
 void sSoundManager::resumeBtl(rSoundStreamRequest* prBtl, u32 reqNo) {
+    // Approximate from the ELF
     if (prBtl != nullptr) {
         if (reqNo != 0xFFFFFFFFu) {
             if (mprBtlPause != nullptr) {
@@ -329,6 +331,7 @@ __attribute__((weak)) bool sSoundManager::isExistBattleStateEnemyId(u32 emID) {
 }
 
 u32 sSoundManager::getBattleStateAreaBossType() const {
+    // Approximate from the ELF
     if (mEmSetStateBtl.mLength != 0) {
         u32 cnt = 0;
         do {
@@ -355,6 +358,7 @@ __attribute__((weak)) void sSoundManager::updateBtlState() {
 }
 
 u32 sSoundManager::getStgState() {
+    // Approximate from the ELF
     if (mBtlStateSnd[0] == 0) {
         if (!mIsEvent_222) {
             if (mIsBar_222) {
@@ -414,6 +418,7 @@ void sSoundManager::reqAreaChg() {
 }
 
 void sSoundManager::resumeStg(rSoundStreamRequest* prStg, u32 reqNo) {
+    // Approximate from the ELF
     if (prStg != nullptr) {
         if (reqNo != 0xFFFFFFFFu) {
             if (mbStgPauseNoBgm) {
@@ -492,6 +497,7 @@ void sSoundManager::resumeStg(rSoundStreamRequest* prStg, u32 reqNo) {
 }
 
 void sSoundManager::resumeCycle(rSoundStreamRequest* prStg, u32 reqNo) {
+    // Approximate from the ELF
     if (prStg != nullptr) {
         if (reqNo != 0xFFFFFFFFu) {
             if (mbCyclePauseNoBgm) {
@@ -575,6 +581,7 @@ __attribute__((weak)) void sSoundManager::updateFsm() {
 }
 
 void sSoundManager::startFsmReq(u32 bgmType, u32 reqNo) {
+    // Approximate from the ELF
     if (bgmType <= 4u) {
         if (((21ul >> static_cast<unsigned long>(bgmType & 31u)) & 1ul) != 0) {
             if (mIsFsm_222) {
@@ -603,6 +610,7 @@ __attribute__((weak)) void sSoundManager::endFsmReq(bool isNotNormal) {
 }
 
 void sSoundManager::startFsmReq(rSoundStreamRequest* pr, u32 reqNo) {
+    // Approximate from the ELF
     if (pr == nullptr) {
         return;
     }
@@ -632,6 +640,7 @@ __attribute__((weak)) void sSoundManager::updateQuest() {
 }
 
 void sSoundManager::startQuestReq(s32 reqNo, u32 resourceType, u32 bgmType) {
+    // Approximate from the ELF
     if (resourceType <= 3u) {
         if (resourceType == 2) {
             if (mIsQuest_222) {
@@ -695,6 +704,7 @@ inline void sSoundManager::updateEvent() {
 }
 
 void sSoundManager::startEventReq(bool on_stg, bool on_btl) {
+    // Approximate from the ELF
     mIsEvent_222 = true;
     if (!on_stg) {
         if (mIsStage_222) {
@@ -784,6 +794,7 @@ void sSoundManager::endJukeBox() {
 }
 
 void sSoundManager::setCycleZone(bool v) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

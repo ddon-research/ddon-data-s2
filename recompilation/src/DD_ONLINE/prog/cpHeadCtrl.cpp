@@ -27,6 +27,7 @@ void* cpHeadCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpHeadCtrl::cpHeadCtrl() {
+    // Approximate from the ELF
     mTargetPos.pad_ = 0.0f;
     mTargetPos.x = MtVector3::Zero.x;
     mTargetPos.y = MtVector3::Zero.y;
@@ -53,6 +54,7 @@ cpHeadCtrl::cpHeadCtrl() {
 }
 
 __attribute__((noinline)) cpHeadCtrl::~cpHeadCtrl() {
+    // Approximate from the ELF
     if (mCnsHeadCtrlArray.mLength != 0) {
         u32 v0_0 = mCnsHeadCtrlArray.mLength;
         unsigned int i0_3 = 0;
@@ -162,6 +164,7 @@ inline cpHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 cpHeadCtrl::MyDTI cpHeadCtrl::DTI("cpHeadCtrl", &::cpComponent::DTI, 208ul, 0u, 0u);
 
 MtObject* cpHeadCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpHeadCtrl;
 }
 

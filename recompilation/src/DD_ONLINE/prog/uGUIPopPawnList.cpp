@@ -117,6 +117,7 @@ __attribute__((weak)) void uGUIPopPawnList::updateWait() {
 }
 
 void uGUIPopPawnList::moveInput() {
+    // Approximate from the ELF
     if (!isWindowActive()) {
         return;
     }
@@ -139,6 +140,7 @@ void uGUIPopPawnList::moveInput() {
 }
 
 void uGUIPopPawnList::moveEvent() {
+    // Approximate from the ELF
     mPulldowns.elems[0].mPulldown.moveEvent();
     mPulldowns.elems[1].mPulldown.moveEvent();
     mPulldowns.elems[2].mPulldown.moveEvent();
@@ -221,8 +223,7 @@ inline uGUIPopPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUIPopPawnList::MyDTI uGUIPopPawnList::DTI("uGUIPopPawnList", &::uGUIBase::DTI, 23376ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopPawnList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopPawnList::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPopPawnList;
 }
 
 __attribute__((weak)) void uGUIPopPawnList::Pulldown::setup(f32 yOffset, uGUIBase* guiBase, cGUIInstNull* pINST_Null, cGUIInstNull* pINST_duplicated) {

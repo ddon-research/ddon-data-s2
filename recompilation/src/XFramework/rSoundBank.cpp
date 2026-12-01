@@ -133,6 +133,7 @@ __attribute__((weak)) bool rSoundBank::save(MtStream& out) {
 }
 
 const rSoundBank::Program* rSoundBank::findProgram(u32 no) const {
+    // Approximate from the ELF
     if (mProgramNum != 0) {
         u32 i = 0;
         Program* p2 = mpProgramArray;

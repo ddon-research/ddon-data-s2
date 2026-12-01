@@ -66,3 +66,48 @@ void ddon_dump_field(std::string& out, const char* name, const void* record, con
     }
     out += "}";
 }
+
+// A record class's dumped fields, specialized per record by the generated
+// unit: its `name`, and `each(p, field)`, which calls `field(name, p->member)`
+// for each named, non-bitfield member in DWARF member order.
+template <class Record>
+struct ddon_fields;
+
+// A table root's field dump: the loaded table's records through its own
+// accessors, each field with its host offset. `Records` are the candidate
+// record classes; one is dumped only when it is the type `getData` returns,
+// and a table of any other record writes `{"record":null}`.
+template <class Root, class... Records>
+void ddon_dump_table(void* root) {
+    Root& table = *static_cast<Root*>(root);
+    if constexpr (ddon_is_table<Root>::value) {
+        using Record = std::remove_cv_t<std::remove_pointer_t<decltype(table.getData(0u))>>;
+        if constexpr ((std::is_same_v<Record, Records> || ...)) {
+            using Fields = ddon_fields<Record>;
+            std::string out = "{\"record\":\"" + std::string(Fields::name) +
+                              "\",\"size\":" + std::to_string(sizeof(Record));
+            auto count = table.getDataNum();
+            out += ",\"count\":" + std::to_string(count) + ",\"records\":[";
+            for (decltype(count) i = 0; i < count; ++i) {
+                const Record* p = table.getData(i);
+                out += i ? ",[" : "[";
+                if (p) {
+                    bool first = true;
+                    Fields::each(p, [&](const char* name, const auto& value) {
+                        if (!first) {
+                            out += ',';
+                        }
+                        first = false;
+                        ddon_dump_field(out, name, p, value);
+                    });
+                }
+                out += ']';
+            }
+            out += "]}";
+            ddon_dump_append(out.data(), out.size());
+        } else {
+            const char none[] = "{\"record\":null}";
+            ddon_dump_append(none, sizeof none - 1);
+        }
+    }
+}

@@ -53,6 +53,7 @@ __attribute__((weak)) bool nNetwork::Callback::receive(u32 callback_index, s32 r
 }
 
 void nNetwork::Callback::set(s32 index, nNetwork::ReceiverBase* r, bool buffering, bool route) {
+    // Approximate from the ELF
     if (r != nullptr) {
         ::__atomic_fetch_add(&r->mRefCount, 1, __ATOMIC_SEQ_CST);
     }
@@ -62,6 +63,7 @@ void nNetwork::Callback::set(s32 index, nNetwork::ReceiverBase* r, bool bufferin
 }
 
 void nNetwork::Callback::clear(s32 index) {
+    // Approximate from the ELF
     if (mEntry[index].mpReceiver != nullptr) {
         ::__atomic_fetch_add(&mEntry[index].mpReceiver->mRefCount, -1, __ATOMIC_SEQ_CST);
     }

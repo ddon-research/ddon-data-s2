@@ -61,6 +61,7 @@ cNetLoginServer::cNetLoginServer() {
 }
 
 cNetLoginServer::~cNetLoginServer() {
+    // Approximate from the ELF
     if (mpConnection == nullptr) {
         return;
     }
@@ -100,6 +101,7 @@ void cNetLoginServer::reqErrorDialog(u32 comId, s32 errNo) {
 }
 
 bool cNetLoginServer::isDispErrorDialog() {
+    // Approximate from the ELF
     if (sDialogBase::getInstance() != nullptr) {
         nDialog::stInfo* t0 = sDialogBase::getInstance()->getInfo(mErrorDialogHandle);
         if (t0 != nullptr) {
@@ -309,6 +311,7 @@ __attribute__((weak)) bool cNetLoginServer::createCharacter(cCharacterData* pCha
 }
 
 bool cNetLoginServer::isPrologueCharacter(u32 characterId) {
+    // Approximate from the ELF
     u32 num = getGetCharacterListPacket()->m_CharacterList.mLength;
     bool b3_0;
     if (num == 0) {
@@ -457,9 +460,14 @@ const MtDTI& cSeedLoginSvConnection::getDTI() const {
     return cSeedLoginSvConnection::DTI;
 }
 
-__attribute__((weak)) void cSeedLoginSvConnection::init() {
-    DDON_STUB("cSeedLoginSvConnection::init")
-    /* stub */
+void cSeedLoginSvConnection::init() {
+    // Approximate from the ELF
+    this->cSeedServerConnection::mGuardData.mIsEnableCipher = true;
+    mpGetGameServerListPacket = new (16u) nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES;
+    mpGetGameSettingPacket = new (16u) nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES;
+    mpGetErrorMessageListPacket = new (16u) nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC;
+    mpGetCharacterListPacket = new (16u) nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES;
+    mpNextConnectServerPacket = new (16u) nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC;
 }
 
 cSeedLoginSvConnection::~cSeedLoginSvConnection() {
@@ -491,6 +499,7 @@ void cSeedLoginSvConnection::initialize() {
 }
 
 void cSeedLoginSvConnection::disconnect(cSeedServerConnection::eConnStatus aNextStatus) {
+    // Approximate from the ELF
     mGuardData.mIsLoginSuccess = false;
     mGuardData.mSessionKey[0] = 100;
     mGuardData.mSessionKey[1] = 117;
@@ -679,6 +688,7 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_LOGIN_SETTIN
 }
 
 BOOL cSeedLoginSvConnection::OnPacket_L2C_GP_COURSE_GET_INFO_RES(CPacket* pPacket) {
+    // Approximate from the ELF
     sGame* t0 = sGame::getInstance();
     t0->clearChargeCourse();
     if (t0->mPacketGPCourseInfo.ReadPacket(pPacket) != 0) {
@@ -717,8 +727,31 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CHARACTER
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CANCEL_CHARACTER_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CANCEL_CHARACTER_RES")
-    return {};
+    nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES packet;
+    u16& t1 = reinterpret_cast<u16&>(reinterpret_cast<char*>(&packet)[0x8]);
+    s32& t2 = reinterpret_cast<s32&>(reinterpret_cast<char*>(&packet)[0xc]);
+    bool& t3 = reinterpret_cast<bool&>(reinterpret_cast<char*>(&packet)[0x10]);
+    
+    if (!nPacket::Read(*pPacket, t1)) {
+        return 0;
+    }
+    if (nPacket::Read(*pPacket, t2)) {
+        t3 = true;
+    } else if (!t1) {
+        return 0;
+    }
+    
+    s32 tmpErr = t1 ? t1 : t2;
+    getManager()->mErrorCode[cNetLoginServer::COM_DECIDE_CANCEL_CHAR] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        getManager()->mStatus[cNetLoginServer::COM_DECIDE_CANCEL_CHAR] = sNetworkExt::NET_STAT_ERROR;
+        if (!getManager()->mIsNgErrorDialog[cNetLoginServer::COM_DECIDE_CANCEL_CHAR]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        getManager()->mStatus[cNetLoginServer::COM_DECIDE_CANCEL_CHAR] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_WAIT_NUM_NTC(CPacket* pPacket) {
@@ -761,6 +794,7 @@ u32 cSeedLoginSvConnection::getOnPacketFuncNum() {
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_PING_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(1)) != 0) {
@@ -775,6 +809,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_PING_REQ() {
 }
 
 s32 cSeedLoginSvConnection::Send_C2L_LOGIN_REQ(const char* in_strOnetimeToken, u8 in_Platform) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(2)) != 0) {
@@ -793,6 +828,7 @@ s32 cSeedLoginSvConnection::Send_C2L_LOGIN_REQ(const char* in_strOnetimeToken, u
 }
 
 s32 cSeedLoginSvConnection::Send_C2L_LOGOUT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(3)) != 0) {
@@ -807,6 +843,7 @@ s32 cSeedLoginSvConnection::Send_C2L_LOGOUT_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_GAME_SESSION_KEY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(5)) != 0) {
@@ -821,6 +858,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_GAME_SESSION_KEY_
 }
 
 s32 cSeedLoginSvConnection::Send_C2L_GET_ERROR_MESSAGE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(7)) != 0) {
@@ -835,6 +873,7 @@ s32 cSeedLoginSvConnection::Send_C2L_GET_ERROR_MESSAGE_LIST_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_LOGIN_SETTING_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(8)) != 0) {
@@ -849,6 +888,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_LOGIN_SETTING_REQ
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GP_COURSE_GET_INFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(9)) != 0) {
@@ -863,6 +903,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GP_COURSE_GET_INFO_RE
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_CHARACTER_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(10)) != 0) {
@@ -877,6 +918,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_CHARACTER_LIST_RE
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_DECIDE_CANCEL_CHARACTER_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(12)) != 0) {
@@ -896,6 +938,7 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_CREATE_CHARACTER_DATA
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_DELETE_CHARACTER_INFO_REQ(u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(14)) != 0) {

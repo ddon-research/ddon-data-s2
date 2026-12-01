@@ -40,6 +40,7 @@ __attribute__((noinline)) cShlParamDividedCalled::~cShlParamDividedCalled() {
 }
 
 void cShlParamDividedCalled::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     if (shlList.mLength != 0) {
         u32 v0_0 = shlList.mLength;

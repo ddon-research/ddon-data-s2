@@ -61,6 +61,7 @@ const MtDTI& cZoneUnitCtrl::getDTI() const {
 }
 
 cZoneUnitCtrl::cZoneUnitCtrl() {
+    // Approximate from the ELF
     clearZoneUnitCtrl();
 }
 
@@ -78,6 +79,7 @@ __attribute__((weak)) void cZoneUnitCtrl::initZoneUnitCtrlStg(u32 zoneHandle, u3
 }
 
 void cZoneUnitCtrl::clearZoneUnitCtrl() {
+    // Approximate from the ELF
     mLocalGroupNum = 0;
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 16) = 0xFFFFFFFFFFFFFFFFul;
     *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 8) = 0xFFFFFFFFFFFFFFFFul;
@@ -113,6 +115,7 @@ __attribute__((weak)) bool cZoneUnitCtrl::isOmContentsArrayCheck(const cZoneUnit
 }
 
 void cZoneUnitCtrl::createPropertyForScrlModel(MtPropertyList& s) {
+    // Approximate from the ELF
     s << MtProperty(static_cast<MtObject*>(this), "mZoneLocalGp[0]", reinterpret_cast<s8*>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 9))), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mZoneLocalGp[1]", reinterpret_cast<s8*>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 11))), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mZoneLocalGp[2]", reinterpret_cast<s8*>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 13))), 0u, 0u);
@@ -128,6 +131,7 @@ inline cZoneUnitCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cZoneUnitCtrl::MyDTI cZoneUnitCtrl::DTI("cZoneUnitCtrl", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cZoneUnitCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cZoneUnitCtrl;
 }
 

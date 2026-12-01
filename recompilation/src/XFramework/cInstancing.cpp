@@ -25,7 +25,6 @@
 #include "uBaseModel.h"
 #include "uCoord.h"
 #include "../DD_ONLINE/prog/uOmSwingModel.h"
-#include "uSwingModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -102,6 +101,7 @@ const MtMatrix& cInstancingCulling::getWorldMatrix() const {
 }
 
 s32 cInstancingCulling::compare(const void* p_src1, const void* p_src2) {
+    // Approximate from the ELF
     if ((*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(p_src2) + 0)) >= (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(p_src1) + 0))) {
         return -1;
     } else {
@@ -246,6 +246,7 @@ __attribute__((weak)) void cInstancingFromMatrices::move() {
 }
 
 s32 cInstancingFromMatrices::getId() {
+    // Approximate from the ELF
     s32 i = 0;
     Area* p2 = &mArea[0];
     do {

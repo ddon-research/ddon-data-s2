@@ -33,6 +33,7 @@ const MtDTI& rLegCtrl::getDTI() const {
 }
 
 rLegCtrl::~rLegCtrl() {
+    // Approximate from the ELF
 }
 
 bool rLegCtrl::loadData(MtDataReader& r, cLegCtrl* pData) {
@@ -124,5 +125,6 @@ template const cLegCtrl* rTbl2<cLegCtrl>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cLegCtrl>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cLegCtrl>::~rTbl2();
 

@@ -117,6 +117,7 @@ inline rCollNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 rCollNode::MyDTI rCollNode::DTI("rCollNode", &::rTbl2Base::DTI, 160ul, 0u, 0u);
 
 MtObject* rCollNode::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rCollNode;
 }
 
@@ -130,5 +131,6 @@ template const cCollNode* rTbl2<cCollNode>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cCollNode>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cCollNode>::~rTbl2();
 

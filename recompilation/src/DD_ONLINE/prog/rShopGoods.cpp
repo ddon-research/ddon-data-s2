@@ -67,6 +67,7 @@ bool cShopGoods::rDate::load(MtDataReader& in) {
 }
 
 bool cShopGoods::rDate::save(MtDataWriter& out) {
+    // Approximate from the ELF
     out.writeU16(mYear);
     u8 t0 = mMonth;
     if (out.mSeekPt >= out.mBufsiz) {

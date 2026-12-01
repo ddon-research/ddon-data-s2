@@ -71,6 +71,7 @@ __attribute__((weak)) void cDraw::scatterCommand(cDraw* subdraw, u32 num) {
 }
 
 void cDraw::gatherCommand(cDraw* subdraw, u32 num) {
+    // Approximate from the ELF
     if (num != 0) {
         u32 i = 0;
         cDraw* p0_3 = subdraw;
@@ -132,6 +133,7 @@ __attribute__((weak)) void cDraw::endBranch() {
 }
 
 void cDraw::beginMaterial(nDraw::Material* pm) {
+    // Approximate from the ELF
     u32 count = pm->setDrawState(this, static_cast<nDraw::PASS_TYPE>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 580)) & 31u));
     if (count != 0) {
         if (count > 1u) {
@@ -435,6 +437,7 @@ __attribute__((weak)) cDraw::TAG* cDraw::sortCommand(cDraw::TAG* tag, s32 n, cDr
 }
 
 void cDraw::nextBuffer(size_t size) {
+    // Approximate from the ELF
     void* t0 = (sRender::mpInstance)->sRender::allocDrawBuffer(static_cast<u32>((size + 4095ul) & 0xFFFFF000ul));
     if ((mpBuffer = static_cast<u8*>(t0)) != nullptr) {
         mpBufferEnd = &mpBuffer[(size + 4095ul) & 0xFFFFFFFFFFFFF000ul];

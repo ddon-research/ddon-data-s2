@@ -1,3 +1,4 @@
+Middleware/Camellia/cCamellia.cpp
 XFramework/cAIConditionTree.cpp
 XFramework/cAIFSM.cpp
 XFramework/cAISvFSM.cpp
@@ -779,6 +780,7 @@ DD_ONLINE/prog/cpEffectProvider.cpp
 DD_ONLINE/prog/cpEffectStatusManager.cpp
 DD_ONLINE/prog/cpEmLvUpCtrl.cpp
 DD_ONLINE/prog/cpEmParamCtrl.cpp
+DD_ONLINE/prog/cpEnemyBloodStain.cpp
 DD_ONLINE/prog/cpEnemyEffect.cpp
 DD_ONLINE/prog/cpEnemyLocalEst.cpp
 DD_ONLINE/prog/cpEnemyLocalShel.cpp

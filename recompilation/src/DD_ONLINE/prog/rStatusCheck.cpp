@@ -73,11 +73,13 @@ template cStatusCheck* rTbl2<cStatusCheck>::getData(unsigned int);
 
 template bool rTbl2<cStatusCheck>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cStatusCheck>::loadCore(MtDataReader&);
 
 template const cStatusCheck* rTbl2<cStatusCheck>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cStatusCheck>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cStatusCheck>::~rTbl2();
 

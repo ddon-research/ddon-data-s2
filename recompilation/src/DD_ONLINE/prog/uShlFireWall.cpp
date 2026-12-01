@@ -61,6 +61,7 @@ void cShlParamFireWallCtrl::createPropertySE(MtPropertyList& s) {
 }
 
 cShlParamFireWallCtrl::~cShlParamFireWallCtrl() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cShlParamFireWallCtrl::copy(const cShlParamBase* pParamBase) {
@@ -94,6 +95,7 @@ __attribute__((weak)) void uShlFireWallCtrl::updateSub() {
 }
 
 void uShlFireWallCtrl::kill() {
+    // Approximate from the ELF
     requestSE(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 408)), mPos);
     requestSE(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 412)), mPos);
     requestSE(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 416)), mPos);

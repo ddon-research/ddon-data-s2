@@ -68,6 +68,7 @@ __attribute__((weak)) bool cLayoutSetNpc::deleteAllUnit() {
 }
 
 MtObject* cLayoutSetNpc::getUnit(u32 id) {
+    // Approximate from the ELF
     if (mUnitArray.mLength != 0) {
         u32 i = 0;
         do {

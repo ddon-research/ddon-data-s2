@@ -27,6 +27,7 @@ cWeatherScript::cWeatherScript() {
 }
 
 cWeatherScript::~cWeatherScript() {
+    // Approximate from the ELF
 }
 
 void cWeatherScript::initScript() {
@@ -61,6 +62,7 @@ void cWeatherScript::endScript() {
 }
 
 void cWeatherScript::releaseScript() {
+    // Approximate from the ELF
     if (mScripts.elems[0].mAutoDelete) {
         u32 v3_0;
         if (mScripts.elems[0].mLength != 0) {

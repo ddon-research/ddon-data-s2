@@ -76,6 +76,7 @@ __attribute__((weak)) void nNetwork::ProtocolStandard::move() {
 }
 
 void nNetwork::ProtocolStandard::create(s32 index) {
+    // Approximate from the ELF
     nNetwork::Session* j0;
     nNetwork::Session* t0 = mpSession;
     if (t0 == nullptr) {
@@ -92,6 +93,7 @@ void nNetwork::ProtocolStandard::create(s32 index) {
 }
 
 void nNetwork::ProtocolStandard::remove(s32 index) {
+    // Approximate from the ELF
     mQueue[index].::nNetwork::BlockQueue::clear();
     mQueue[index].mHeadSequence = 1;
     mQueue[index].mTailSequence = 1;
@@ -176,10 +178,12 @@ inline nNetwork::ProtocolStandard::Queue::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 nNetwork::ProtocolStandard::Queue::MyDTI nNetwork::ProtocolStandard::Queue::DTI("nNetwork::ProtocolStandard::Queue", &::nNetwork::BlockQueue::DTI, 1184ul, 0u, 0u);
 
 MtObject* nNetwork::ProtocolStandard::Queue::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nNetwork::ProtocolStandard::Queue;
 }
 
 void nNetwork::ProtocolStandard::Buffer::write(nNetwork::Decoder* pdec, u32 data_size, u16 seq) {
+    // Approximate from the ELF
     if (mFatal) {
         return;
     }

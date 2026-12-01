@@ -150,10 +150,12 @@ __attribute__((weak)) void sGUI::setUseSystemFont(bool v) {
 }
 
 bool sGUI::isUseSystemFont() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 32)) & 2) >> 1);
 }
 
 void sGUI::createAlphaMap() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -178,6 +180,7 @@ void sGUI::createAlphaMap() {
 }
 
 void sGUI::releaseAlphaMap() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -303,6 +306,7 @@ __attribute__((weak)) nGUI::MTAG* sGUI::allocTempMTagArray(u32 count) {
 }
 
 __attribute__((weak)) void sGUI::freeTempMTag(nGUI::MTAG* pMTag) {
+    // Approximate from the ELF
     if (pMTag == nullptr) {
         return;
     }
@@ -339,6 +343,7 @@ void sGUI::freeMTagExtendData(void* pt) {
 }
 
 void sGUI::freeMTAGList(nGUI::MTAG* & pMTag) {
+    // Approximate from the ELF
     if ((pMTag) != nullptr) {
         for (nGUI::MTAG* v0_4 = pMTag;;) {
             nGUI::MTAG* t0 = v0_4->pNext;
@@ -379,6 +384,7 @@ __attribute__((weak)) void sGUI::analyzeTagExtend(cGUIMessageAnalyzer* pAnalyzer
 }
 
 u32 sGUI::analyzeTagIcon(MT_CTSTR pParam, nGUI::ICON_INFO* pIconInfo) {
+    // Approximate from the ELF
     u32 v1_8;
     if (pIconInfo == nullptr) {
         v1_8 = 0xFFFFFFFF;
@@ -405,6 +411,7 @@ u32 sGUI::analyzeTagIcon(MT_CTSTR pParam, nGUI::ICON_INFO* pIconInfo) {
 static auto ddon_emit_0x01b9fd20 __attribute__((used)) = &sGUI::setUseIconFontFilter;
 
 bool sGUI::isUseIconFontFilter() const {
+    // Approximate from the ELF
     return static_cast<bool>(mAttr & 1u);
 }
 
@@ -438,6 +445,7 @@ __attribute__((weak)) bool sGUI::allocVertexBuffer(nGUI::BufferObject& bufferObj
 }
 
 void sGUI::freeVertexBuffer(nGUI::BufferObject& bufferObject) {
+    // Approximate from the ELF
     if ((bufferObject.valid & 1u) == 0) {
         return;
     }
@@ -467,6 +475,7 @@ __attribute__((weak)) bool sGUI::allocIndexBuffer(nGUI::BufferObject& bufferObje
 }
 
 void sGUI::freeIndexBuffer(nGUI::BufferObject& bufferObject) {
+    // Approximate from the ELF
     if ((bufferObject.valid & 1u) == 0) {
         return;
     }
@@ -499,6 +508,7 @@ void sGUI::memFree(void* p_addr) {
 }
 
 void sGUI::buildClassInfo(const MtDTI* pDti, nGUI::CLASS_INFO* pInfo, u32& index) {
+    // Approximate from the ELF
     for (MtDTI* v0_3 = pDti->mpChild;;) {
         if (v0_3 == nullptr) {
             break;

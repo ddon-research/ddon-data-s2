@@ -117,6 +117,7 @@ __attribute__((weak)) void uDDOActorModel::setEquipMontage(rDDOModelMontage* pRe
 static auto ddon_emit_0x01ad44d0 __attribute__((used)) = &uDDOActorModel::getEquipMontage;
 
 void uDDOActorModel::setEquipMontageId(s32 id) {
+    // Approximate from the ELF
     if (mpEquipMontage == nullptr) {
         return;
     }

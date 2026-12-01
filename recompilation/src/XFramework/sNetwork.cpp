@@ -109,6 +109,7 @@ __attribute__((weak)) bool sNetwork::isServiceStart() const {
 }
 
 s32 sNetwork::getServiceState(u32 user_index, s32 service) const {
+    // Approximate from the ELF
     s32 v5_3;
     if (mpCore == nullptr) {
         v5_3 = 7;
@@ -175,6 +176,7 @@ void sNetwork::procError(const MtNetError* err) {
 }
 
 void sNetwork::bootupContext(u32 user_index, s32 sign_in_level, s32 service, s32 option) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -312,6 +314,7 @@ __attribute__((weak)) MtNetContext* sNetwork::getContext() {
 }
 
 MtNetFriendList* sNetwork::getFriendList() {
+    // Approximate from the ELF
     unsigned int i0_1 = 0;
     unsigned int v1_0;
     unsigned int v1_2;
@@ -346,6 +349,7 @@ __attribute__((weak)) MtNetContext* sNetwork::getContext(u32 user_index, s32 ser
 }
 
 s32 sNetwork::getSignInLevel(u32 user_index, s32 service) const {
+    // Approximate from the ELF
     unsigned int v3_0;
     if (service == 0) {
         for (unsigned int i2_0 = 0;;) {
@@ -386,6 +390,7 @@ s32 sNetwork::getSignInLevel(u32 user_index, s32 service) const {
 }
 
 bool sNetwork::isSignInChange(u32 user_index, s32 service) const {
+    // Approximate from the ELF
     unsigned int v6_2;
     if (service == 0) {
         for (unsigned int i3_0 = 0; i3_0 <= 3u; i3_0 = i3_0 + 1u) {
@@ -616,6 +621,7 @@ void sNetwork::setLogLevel(s32 level) {
 }
 
 __attribute__((weak)) void sNetwork::forceSingleService(s32 service, s32 option) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

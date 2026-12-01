@@ -31,6 +31,7 @@ __attribute__((weak)) bool cPawnEnableArea::isEnableArea(const MtVector3& ownerP
 }
 
 bool cPawnEnableArea::isEnableAreaY(const MtVector3& ownerPos, const f32 targetY) const {
+    // Approximate from the ELF
     if ((mMaxY - mMinY) > 1.1920929e-7f) {
         if (mMinY > (ownerPos.y - targetY)) {
             return false;

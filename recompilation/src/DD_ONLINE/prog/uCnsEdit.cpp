@@ -30,6 +30,7 @@ uCnsEdit::uCnsEdit() {
 }
 
 uCnsEdit::~uCnsEdit() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uCnsEdit::setResource(cResource* pRes) {

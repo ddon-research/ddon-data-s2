@@ -62,6 +62,7 @@ __attribute__((weak)) void uScheduler::move() {
 }
 
 void uScheduler::kill() {
+    // Approximate from the ELF
     unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
     if (((t0 >> 8) & 32u) != 0) {
         return;
@@ -131,6 +132,7 @@ __attribute__((weak)) void uScheduler::setMarkerFrame(f32 frame) {
 }
 
 u32 uScheduler::getMarker() const {
+    // Approximate from the ELF
     rScheduler* t0 = mpScheduler;
     unsigned int v2_3;
     if (t0 == nullptr) {
@@ -184,6 +186,7 @@ u32 uScheduler::getFrameMax() const {
 }
 
 s32 uScheduler::getUnitIndex(const MtDTI& dti, MT_CTSTR track_name) const {
+    // Approximate from the ELF
     u32 v0_9 = mUnitTrackNum;
     unsigned int v4_0;
     if (v0_9 == 0) {

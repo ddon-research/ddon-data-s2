@@ -198,6 +198,7 @@ __attribute__((weak)) void uConstraint::move() {
 }
 
 void uConstraint::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) == 0) {
         if ((mBeFlag - 1u) <= 1u) {
             *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFFFFFFF8u) | 3u;
@@ -207,6 +208,7 @@ void uConstraint::kill() {
 }
 
 void uConstraint::setResource(cResource* pRes) {
+    // Approximate from the ELF
     if (pRes != nullptr) {
         const MtDTI& t0 = pRes->getDTI();
         MT_CTSTR v0_1 = rConstraint::DTI.mName;
@@ -290,6 +292,7 @@ const MtDTI& uConstraint::cConstraint::getDTI() const {
 }
 
 void uConstraint::cConstraint::adjust(uModel::Joint* pjnt, uModel* pmod) {
+    // Approximate from the ELF
     for (uConstraint* v0_3 = mpParent;;) {
         if (v0_3 == nullptr) {
             break;
@@ -345,7 +348,6 @@ inline uConstraint::cConstraint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 uConstraint::cConstraint::MyDTI uConstraint::cConstraint::DTI("uConstraint::cConstraint", &::uModel::Constraint::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uConstraint::cConstraint::MyDTI::newInstance() const {
-    DDON_STUB("uConstraint::cConstraint::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cConstraint::DTI)->memAlloc(sizeof(cConstraint), 16u, cConstraint::DTI.getID())) cConstraint;
 }
 

@@ -22,6 +22,7 @@ const MtDTI& uMotionCamera::getDTI() const {
 }
 
 uMotionCamera::uMotionCamera() {
+    // Approximate from the ELF
     mpCameraList = nullptr;
     mCut = 0;
     mFrame = 0.0f;
@@ -128,6 +129,7 @@ inline uMotionCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uMotionCamera::MyDTI uMotionCamera::DTI("uMotionCamera", &::uCamera::DTI, 416ul, 0u, 0u);
 
 MtObject* uMotionCamera::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uMotionCamera;
 }
 

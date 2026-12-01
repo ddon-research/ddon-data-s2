@@ -138,6 +138,7 @@ __attribute__((weak)) void cpPawnThink::compMoveAfter() {
 }
 
 void cpPawnThink::updatePtr() {
+    // Approximate from the ELF
     this->cpComponent::updatePtr();
     mPartyList.updatePtr();
     mEnemyList.updatePtr();
@@ -314,6 +315,7 @@ const cGeneralPoint* cpPawnThink::getTargetGeneralPoint(u32 index) {
 }
 
 void cpPawnThink::addResActInterTable(rPawnAIAction* pRes) {
+    // Approximate from the ELF
     if (pRes == nullptr) {
         return;
     }
@@ -439,6 +441,7 @@ bool cpPawnThink::sortFuncCharacterHp(const uCharacter* pA, const uCharacter* pB
 }
 
 void cpPawnThink::addAIPawnActNoSwitchRes(rAIPawnActNoSwitch* pRes) {
+    // Approximate from the ELF
     if (pRes == nullptr) {
         return;
     }
@@ -604,6 +607,7 @@ void cpPawnThink::callbackGuardPawnThink(cHitInfo* pHitInfo) {
 }
 
 void cpPawnThink::callbackGuardPawnThink_calc(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (!isActive()) {
         return;
     }

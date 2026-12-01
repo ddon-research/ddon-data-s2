@@ -39,6 +39,7 @@ inline cSoundOptData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cSoundOptData::MyDTI cSoundOptData::DTI("cSoundOptData", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* cSoundOptData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cSoundOptData;
 }
 
@@ -78,11 +79,13 @@ template cSoundOptData* rTbl2<cSoundOptData>::getData(unsigned int);
 
 template bool rTbl2<cSoundOptData>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cSoundOptData>::loadCore(MtDataReader&);
 
 template const cSoundOptData* rTbl2<cSoundOptData>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cSoundOptData>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cSoundOptData>::~rTbl2();
 

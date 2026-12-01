@@ -49,8 +49,19 @@ void cCommonSkyFogData::initFromData(cIndoorSkyFogParam* pData, MtVector3& color
 }
 
 __attribute__((weak)) void cCommonSkyFogData::initFromData(cWeatherFogInfo* pData, f32 density, f32 frame, u32 kind) {
-    DDON_STUB("cCommonSkyFogData::initFromData")
-    /* stub */
+    mIsEnable = true;
+    mSupplementFrame = frame;
+    
+    const MT_CHAR* t1 = reinterpret_cast<const MT_CHAR*>(pData);
+    // workaround
+    mColor = *reinterpret_cast<const MtVector3*>(t1 + 0x20);
+    mIntensity = 1.0f;
+    mDensity = density;
+    mExponentDensity = *reinterpret_cast<const f32*>(t1 + 0x14);
+    mStart = *reinterpret_cast<const f32*>(t1 + 0xc);
+    mEnd = *reinterpret_cast<const f32*>(t1 + 0x10);
+    mKind = kind;
+    mId = static_cast<u32>(reinterpret_cast<size_t>(pData));
 }
 
 __attribute__((weak)) void cCommonSkyFogData::updateDataFromLerp(cCommonSkyFogData* pStart, cCommonSkyFogData* pEnd, f32 rate) {
@@ -63,6 +74,7 @@ inline cCommonSkyFogData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cCommonSkyFogData::MyDTI cCommonSkyFogData::DTI("cCommonSkyFogData", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cCommonSkyFogData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCommonSkyFogData;
 }
 
@@ -71,6 +83,7 @@ const MtDTI& cDayNightColorFogParam::getDTI() const {
 }
 
 cDayNightColorFogParam::cDayNightColorFogParam() {
+    // Approximate from the ELF
     mHeightStart = 100.0f;
     mHeightEnd = 0.0f;
     mHeightDensity = 1.0f;
@@ -111,6 +124,7 @@ inline cDayNightColorFogParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 cDayNightColorFogParam::MyDTI cDayNightColorFogParam::DTI("cDayNightColorFogParam", &::cWeatherObjectRes::DTI, 112ul, 0u, 0u);
 
 MtObject* cDayNightColorFogParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cDayNightColorFogParam;
 }
 

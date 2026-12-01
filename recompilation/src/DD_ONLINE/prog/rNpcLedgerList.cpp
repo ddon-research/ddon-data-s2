@@ -29,6 +29,7 @@ const rNpcLedgerList::cItem* rNpcLedgerList::getNpcInfo(u32 index) const {
 }
 
 const rNpcLedgerList::cItem* rNpcLedgerList::searchNpcInfo(u32 npcId) const {
+    // Approximate from the ELF
     if (mArray.mLength != 0) {
         u32 i = 0;
         do {
@@ -64,6 +65,7 @@ void rNpcLedgerList::createProperty(MtPropertyList& s) {
 }
 
 bool rNpcLedgerList::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     (&w)->writeU32(0x6C6C6Eu);
     (&w)->writeU32(6u);
@@ -166,6 +168,7 @@ const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& rNpcLedgerList::cItem::
 }
 
 rNpcLedgerList::cItem::~cItem() {
+    // Approximate from the ELF
     if (mInstitutionList.mLength != 0) {
         u32 v0_0 = mInstitutionList.mLength;
         unsigned int i0_3 = 0;
@@ -247,6 +250,7 @@ const MtDTI& rNpcLedgerList::cItem::cInstitution::getDTI() const {
 }
 
 rNpcLedgerList::cItem::cInstitution::~cInstitution() {
+    // Approximate from the ELF
     if (mInstitutionOpenList.mLength != 0) {
         u32 v0_0 = mInstitutionOpenList.mLength;
         unsigned int i0_3 = 0;

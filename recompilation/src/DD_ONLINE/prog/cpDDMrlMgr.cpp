@@ -43,6 +43,7 @@ cpDDMrlMgr::cpDDMrlMgr() {
 }
 
 __attribute__((noinline)) cpDDMrlMgr::~cpDDMrlMgr() {
+    // Approximate from the ELF
     if (mNowMARD.mLength != 0) {
         u32 v0_0 = mNowMARD.mLength;
         unsigned int i0_3 = 0;
@@ -109,6 +110,7 @@ void cpDDMrlMgr::updatePtr() {
 }
 
 void cpDDMrlMgr::setOwner(MtObject* pOwner) {
+    // Approximate from the ELF
     mOwnerModelKind = 0;
     mpOwner = pOwner;
     const MtDTI& t0 = pOwner->getDTI();
@@ -236,6 +238,7 @@ void cpDDMrlMgr::setOwner(MtObject* pOwner) {
 static auto ddon_emit_0x01a58930 __attribute__((used)) = &cpDDMrlMgr::getDDMrlCtrl;
 
 void cpDDMrlMgr::setDDMrlCtrlEquip(cDDMaterialCtrl* set) {
+    // Approximate from the ELF
     u32 i = 0;
     cDDMaterialCtrl* * p1 = &mpDDMrlCtrlEquip[0];
     do {
@@ -249,6 +252,7 @@ void cpDDMrlMgr::setDDMrlCtrlEquip(cDDMaterialCtrl* set) {
 }
 
 void cpDDMrlMgr::releaseDDMrlCtrlEquip(cDDMaterialCtrl* set) {
+    // Approximate from the ELF
     u32 i = 0;
     cDDMaterialCtrl* * p1 = &mpDDMrlCtrlEquip[0];
     do {
@@ -262,6 +266,7 @@ void cpDDMrlMgr::releaseDDMrlCtrlEquip(cDDMaterialCtrl* set) {
 }
 
 void cpDDMrlMgr::setCommonStateMrlCtrl() {
+    // Approximate from the ELF
     if (mbDirty) {
         if (mpOwner != nullptr) {
             mpDDMrlCtrl.setCommonState();
@@ -290,6 +295,7 @@ __attribute__((weak)) void cpDDMrlMgr::requestOutline(sEffectExt::OUTLINE type) 
 }
 
 void cpDDMrlMgr::requestOutlineMode(u32 mode) {
+    // Approximate from the ELF
     mpDDMrlCtrl.setOutlineMode(mode);
     for (u32 i = 0; i != 16; i = i + 1u) {
         if (mpDDMrlCtrlEquip[i] != nullptr) {
@@ -318,6 +324,7 @@ void cpDDMrlMgr::setOutlineTypeSdl(u32 type) {
 static auto ddon_emit_0x01a58970 __attribute__((used)) = &cpDDMrlMgr::getOutlineTypeSdl;
 
 void cpDDMrlMgr::requestDeadShader() {
+    // Approximate from the ELF
     mbDirtyMrlMode = true;
     mbDirtyBaseShaderMode = true;
     MtObject* v0_9 = getOwner();
@@ -378,6 +385,7 @@ __attribute__((weak)) void cpDDMrlMgr::requestAilmentShader(u32 type, u32 prio) 
 }
 
 void cpDDMrlMgr::requestMaterialMode(u32 set) {
+    // Approximate from the ELF
     mbDirtyMrlMode = true;
     mpDDMrlCtrl.setMaterialMode(set);
     for (u32 i = 0; i != 16; i = i + 1u) {
@@ -388,6 +396,7 @@ void cpDDMrlMgr::requestMaterialMode(u32 set) {
 }
 
 void cpDDMrlMgr::resetMaterialMode() {
+    // Approximate from the ELF
     mbDirtyMrlMode = true;
     mpDDMrlCtrl.setMaterialMode(0u);
     for (u32 i = 0; i != 16; i = i + 1u) {
@@ -398,6 +407,7 @@ void cpDDMrlMgr::resetMaterialMode() {
 }
 
 void cpDDMrlMgr::requestBlackModel() {
+    // Approximate from the ELF
     mbDirtyMrlMode = true;
     mpDDMrlCtrl.setMaterialMode(1u);
     mpDDMrlCtrl.setDataMaterialDiffuseColor(MtVector4::Zero);
@@ -422,6 +432,7 @@ __attribute__((weak)) void cpDDMrlMgr::requestHakuryuStonePhase(u32 phase) {
 }
 
 void cpDDMrlMgr::requestEnchantMaterialAnimation(u32 elemType) {
+    // Approximate from the ELF
     if (elemType <= 1u) {
         mbDirtyMrlMode = true;
         mpDDMrlCtrl.setMaterialMode(0u);
@@ -442,6 +453,7 @@ void cpDDMrlMgr::requestEnchantMaterialAnimation(u32 elemType) {
 }
 
 void cpDDMrlMgr::resetEnchantMaterialAnimation() {
+    // Approximate from the ELF
     mbDirtyMrlMode = true;
     mpDDMrlCtrl.setMaterialMode(0u);
     for (u32 i = 0; i != 16; i = i + 1u) {
@@ -481,6 +493,7 @@ __attribute__((weak)) void cpDDMrlMgr::setToDefaultFrame(u32 set) {
 }
 
 void cpDDMrlMgr::requestElementEmMode(u32 Element) {
+    // Approximate from the ELF
     unsigned int i0_3;
     if (Element != 1) {
         mpDDMrlCtrl.setMaterialMode(Element + 17u);
@@ -599,6 +612,7 @@ const MtDTI& cpDDMrlMgr::cMaterialAnimationRequestData::getDTI() const {
 }
 
 cpDDMrlMgr::cMaterialAnimationRequestData::~cMaterialAnimationRequestData() {
+    // Approximate from the ELF
 }
 
 inline cpDDMrlMgr::cMaterialAnimationRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

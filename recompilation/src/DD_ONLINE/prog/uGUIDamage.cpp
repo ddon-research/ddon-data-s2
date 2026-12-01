@@ -78,6 +78,7 @@ void uGUIDamage::kill() {
 }
 
 void uGUIDamage::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    // Approximate from the ELF
     for (unsigned int i0_0 = 0;;) {
         if (mInstInfos[i0_0].mEnable) {
             mInstInfos[i0_0].mPos.x = offset.x + mInstInfos[i0_0].mPos.x;
@@ -181,8 +182,7 @@ inline uGUIDamage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 uGUIDamage::MyDTI uGUIDamage::DTI("uGUIDamage", &::uGUIBase::DTI, 12560ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIDamage::MyDTI::newInstance() const {
-    DDON_STUB("uGUIDamage::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIDamage;
 }
 
 __attribute__((weak)) void uGUIDamage::stInstInfo::updatePos() {

@@ -149,7 +149,20 @@ inline CDataCraftProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataCraftProgress::MyDTI CDataCraftProgress::DTI("CDataCraftProgress", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataCraftProgress::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataCraftProgress;
+}
+
+const MtDTI& CDataCraftRankLimitBreakRecipe::getDTI() const {
+    return CDataCraftRankLimitBreakRecipe::DTI;
+}
+
+inline CDataCraftRankLimitBreakRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataCraftRankLimitBreakRecipe::MyDTI CDataCraftRankLimitBreakRecipe::DTI("CDataCraftRankLimitBreakRecipe", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+MtObject* CDataCraftRankLimitBreakRecipe::MyDTI::newInstance() const {
+    return new (16u) CDataCraftRankLimitBreakRecipe;
 }
 
 const MtDTI& CDataCraftSkillAnalyzeResult::getDTI() const {

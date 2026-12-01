@@ -63,6 +63,7 @@ __attribute__((weak)) void uGUIMissionResult::setup() {
 }
 
 void uGUIMissionResult::kill() {
+    // Approximate from the ELF
     this->uGUIBase::kill();
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
@@ -403,6 +404,7 @@ __attribute__((weak)) void uGUIMissionResult::initResultController() {
 }
 
 void uGUIMissionResult::setRewardTab() {
+    // Approximate from the ELF
     mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
     setPlayingFlow(getFlow(3u), true);
     setCommon();
@@ -543,8 +545,7 @@ uGUIMissionResult::MyDTI uGUIMissionResult::DTI("uGUIMissionResult", &::uGUIBase
 alignas(4) unsigned char uGUIMissionResult_mChargeEffectTable_bytes[12] __asm__("_ZN17uGUIMissionResult18mChargeEffectTableE") = {0x18, 0x00, 0x00, 0x00, 0x27, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00};
 
 __attribute__((weak)) MtObject* uGUIMissionResult::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMissionResult::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIMissionResult;
 }
 
 const MtDTI& uGUIMissionResult::cChargeEffectInfo::getDTI() const {

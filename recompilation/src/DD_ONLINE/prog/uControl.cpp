@@ -90,6 +90,7 @@ __attribute__((weak)) uControl* uControl::createControl(u8 ctrlType, u32 gitk, u
 }
 
 void uControl::sendMasterParam() {
+    // Approximate from the ELF
     if (!mIsCommunicate) {
         return;
     }
@@ -116,8 +117,28 @@ void uControl::sendMasterParam() {
 }
 
 __attribute__((weak)) bool uControl::initialize(u32 gitk, u32 uniqId) {
-    DDON_STUB("uControl::initialize")
-    return {};
+    mpNetRpc = nNetBase::cNetBase::createNetRpc(0x30u);
+    if (mpNetRpc == nullptr) {
+        return false;
+    }
+    mpNetRpc->setOwner(this);
+    
+    cContextInterface& context = mContextInterface;
+    u32 rpcID = cContextInterface::getRPCID(context.mpContextInstance);
+    rpcID = rpcID != 0u ? rpcID : uniqId + 0xbb8u;
+    if (sRemoteProcedure::getInstance()->getObject(rpcID) != nullptr) {
+        return false;
+    }
+    
+    *reinterpret_cast<RPC_ID*>(reinterpret_cast<char*>(mpNetRpc) + 0x64) = rpcID;
+    mpNetRpc->cRemoteProcedure::setup(rpcID, MtString());
+    
+    mpContext = static_cast<cContextCharacter*>(sContextManager::getInstance()->createContext(0u));
+    if (mpContext == nullptr) {
+        return false;
+    }
+    context.mpContextCharacter = mpContext;
+    return true;
 }
 
 __attribute__((weak)) void uControl::setup() {
@@ -126,6 +147,7 @@ __attribute__((weak)) void uControl::setup() {
 }
 
 void uControl::move() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (mpModel->isEnable()) {
             if (cContextInterface::getMasterChangeFlag(mContextInterface.mpContextInstance)) {
@@ -246,6 +268,7 @@ void uControl::updatePtr() {
 }
 
 void uControl::connectModel(uDDOModel* pModel) {
+    // Approximate from the ELF
     if (pModel != nullptr) {
         for (;;) {
             if (!pModel->isEnable()) {
@@ -302,6 +325,7 @@ void uControl::disconnectModel(bool IsKillModel) {
 }
 
 bool uControl::isMaster() {
+    // Approximate from the ELF
     if (cContextInterface::getMasterChangeFlag(mContextInterface.mpContextInstance)) {
         sGame* t0 = sGame::getInstance();
         if (!t0->isMySelfPartyMemberIndex(cContextInterface::getMasterIndex(mContextInterface.mpContextInstance))) {
@@ -373,6 +397,7 @@ __attribute__((weak)) void uControl::setSetPos(const MtVector3& pos) {
 }
 
 bool uControl::fadeUnit() {
+    // Approximate from the ELF
     if (mpModel != nullptr) {
         if (1.1920929e-7f > mpModel->mTransparency) {
             mIsFadeOut = false;

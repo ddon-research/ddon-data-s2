@@ -115,6 +115,7 @@ __attribute__((weak)) sSavedata::RESULT sSavedata::beginExistCheck() {
 }
 
 void sSavedata::initUserId() {
+    // Approximate from the ELF
     if (mUserId != 0) {
         if ((sUserManager::mpInstance)->mUserNum != 0) {
             if ((sUserManager::mpInstance)->mUserNum == 1) {
@@ -236,6 +237,7 @@ sSavedata::cStorageThread::~cStorageThread() {
 }
 
 void sSavedata::cStorageThread::execute(void* pcontext) {
+    // Approximate from the ELF
     for (;;) {
         sceKernelWaitSema(mEvent, 1, static_cast<SceKernelUseconds*>(nullptr));
         switch (mTask - 1u) {

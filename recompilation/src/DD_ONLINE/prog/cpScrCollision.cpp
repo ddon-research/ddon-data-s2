@@ -93,6 +93,7 @@ __attribute__((weak)) u32 cpScrCollision::scrAdjust(MtVector3& NewPos, MtVector3
 }
 
 u32 cpScrCollision::callbackAdjustPosition(const sCollision::ScrCollisionInfo& NowScrCollisionInfo, const sCollision::SbcInfo& info, u32 param) {
+    // Approximate from the ELF
     const sCollision::SBC_HANDLE_HF t0 = info.HitHeightFieldHandle;
     if (t0 != 0xFFFFFFFFu) {
         sCollision* t1 = sCollision::getInstance();

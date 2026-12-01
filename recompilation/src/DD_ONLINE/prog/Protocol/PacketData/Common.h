@@ -17,6 +17,7 @@ class MtString;
 // Declarations
 class CDataCommonString;
 class CDataCommonU32;
+class CDataCommonU64;
 class CDataCommonU8;
 class CDataQuestId;
 
@@ -24,8 +25,10 @@ class CDataQuestId;
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
+using __uint64_t = long unsigned int;
 using size_t = _Sizet;
 using u32 = unsigned int;
+using u64 = __uint64_t;
 using u8 = unsigned char;
 
 class CDataCommonString : public CPacketDataBase
@@ -89,6 +92,38 @@ public:
     explicit CDataCommonU32(u32 in_value);
 public:
     u32 m_unvalue;  // offset: 0x8
+    static MyDTI DTI;
+};
+
+class CDataCommonU64 : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataCommonU64();
+    explicit CDataCommonU64(u64);
+public:
+    u64 m_ullvalue;  // offset: 0x8
     static MyDTI DTI;
 };
 
@@ -171,6 +206,14 @@ inline CDataCommonU32::CDataCommonU32() {
     this->m_unvalue = 0;
 }
 
+inline void* CDataCommonU64::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataCommonU64::CDataCommonU64() {
+    this->m_ullvalue = 0;
+}
+
 inline void* CDataCommonU8::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -188,6 +231,7 @@ inline CDataQuestId::CDataQuestId() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
 inline MtAllocator* CDataCommonString::getAllocator() {
@@ -196,6 +240,14 @@ inline MtAllocator* CDataCommonString::getAllocator() {
 
 inline MtAllocator* CDataCommonU32::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCommonU32::DTI);
+}
+
+inline void* CDataCommonU64::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataCommonU64::DTI)->memAlloc(sz, align, ::CDataCommonU64::DTI.::MtDTI::getID());
+}
+
+inline void CDataCommonU64::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataCommonU64::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataCommonU8::getAllocator() {

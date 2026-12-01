@@ -124,6 +124,7 @@ inline rLocationData::Data::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 rLocationData::Data::MyDTI rLocationData::Data::DTI("rLocationData::Data", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* rLocationData::Data::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rLocationData::Data;
 }
 

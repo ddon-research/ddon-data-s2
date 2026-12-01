@@ -59,6 +59,7 @@ __attribute__((weak)) void cpEnemyLocalShel::setResource(rEnemyLocalShelTable* p
 }
 
 void cpEnemyLocalShel::playResTableIdx(u32 idx) {
+    // Approximate from the ELF
     if (mpEnemyLocalShelTableRes != nullptr) {
         if (mpEnemyLocalShelTableRes->getDataNum() != 0) {
             for (unsigned int i0_3 = 0;;) {

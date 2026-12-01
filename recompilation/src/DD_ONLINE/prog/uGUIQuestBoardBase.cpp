@@ -32,6 +32,7 @@ const MtDTI& uGUIQuestBoardBase::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIQuestBoardBase::~uGUIQuestBoardBase() {
+    // Approximate from the ELF
     if (mpGMDQuest != nullptr) {
         mpGMDQuest->release();
         mpGMDQuest = nullptr;

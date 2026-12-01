@@ -23,6 +23,7 @@ void cOcdPriorityParam::operator delete[](void* p_addr) {
 }
 
 cOcdPriorityParam::cOcdPriorityParam() {
+    // Approximate from the ELF
     mOcdUID = 0;
     mIsMultiApply = true;
     mIsMultiNumLimit = false;
@@ -149,6 +150,7 @@ inline cOcdPriorityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cOcdPriorityParam::MyDTI cOcdPriorityParam::DTI("cOcdPriorityParam", &::MtObject::DTI, 104ul, 0u, 0u);
 
 MtObject* cOcdPriorityParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cOcdPriorityParam;
 }
 

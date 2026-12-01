@@ -30,6 +30,7 @@ rWaypoint::rWaypoint() {
 }
 
 __attribute__((noinline)) rWaypoint::~rWaypoint() {
+    // Approximate from the ELF
     if (mPointList.mLength != 0) {
         u32 v0_0 = mPointList.mLength;
         unsigned int i0_3 = 0;
@@ -152,6 +153,7 @@ MtUI* rWaypoint::cPoint::createUI(MtProperty& prop) {
 }
 
 bool rWaypoint::cPoint::save(MtDataWriter& w) {
+    // Approximate from the ELF
     MtFloat3 frame56;
     frame56.x = mPos.x;
     frame56.y = mPos.y;
@@ -166,6 +168,7 @@ inline rWaypoint::cPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 rWaypoint::cPoint::MyDTI rWaypoint::cPoint::DTI("rWaypoint::cPoint", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* rWaypoint::cPoint::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rWaypoint::cPoint;
 }
 

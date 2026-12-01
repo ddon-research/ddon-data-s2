@@ -53,6 +53,7 @@ uSimpleEffect::uSimpleEffect() {
 }
 
 uSimpleEffect::~uSimpleEffect() {
+    // Approximate from the ELF
     if (mpParticle != nullptr) {
         for (Particle* v0_5 = mpParticle;;) {
             Particle* t0 = v0_5->mpNext;
@@ -115,6 +116,7 @@ MtUI* uSimpleEffect::createUI(MtProperty& prop) {
 }
 
 void uSimpleEffect::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    // Approximate from the ELF
     this->uBaseEffect::applyWorldOffset(offset, MtVector3::Zero);
     for (Particle* pParticle = mpParticle;;) {
         if (pParticle == nullptr) {

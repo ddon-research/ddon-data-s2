@@ -38,6 +38,7 @@ inline cEmEffectTable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cEmEffectTable::MyDTI cEmEffectTable::DTI("cEmEffectTable", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* cEmEffectTable::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cEmEffectTable;
 }
 
@@ -101,6 +102,7 @@ bool rEmEffectTable::loadData(MtDataReader& in, cEmEffectTable* pData) {
 }
 
 bool rEmEffectTable::saveData(MtDataWriter& out, cEmEffectTable* pData) {
+    // Approximate from the ELF
     out.writeU32(pData->mIdx);
     out.writeU32(pData->mEffectSyncBitNo);
     out.writeU32(pData->mEffectResNo);

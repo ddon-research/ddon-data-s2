@@ -47,6 +47,7 @@ __attribute__((weak)) void cpSequenceCtrl::setup() {
 }
 
 void cpSequenceCtrl::move() {
+    // Approximate from the ELF
     if (mActive) {
         if (mpModel != nullptr) {
             unsigned int i0_1 = 0;

@@ -118,6 +118,7 @@ __attribute__((weak)) MtQuaternion cpKeyCommand::callbackGetQuat(u32 actNo) {
 }
 
 void cpKeyCommand::callbackUpdate() {
+    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }

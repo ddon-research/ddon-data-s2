@@ -20,6 +20,7 @@
 #endif
 
 void nCaplink::ContentInviteAvailableListGetAns::init() {
+    // Approximate from the ELF
     this->::nCaplink::ContextListener::init();
     mContentInviteInfoTbl.mAutoDelete = true;
     if (mContentInviteInfoTbl.mLength != 0) {
@@ -77,6 +78,7 @@ inline nCaplink::ContentInviteAvailableListGetReqCtx::MyDTI::MyDTI(MT_CTSTR clas
 nCaplink::ContentInviteAvailableListGetReqCtx::MyDTI nCaplink::ContentInviteAvailableListGetReqCtx::DTI("ContentInviteAvailableListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
 MtObject* nCaplink::ContentInviteAvailableListGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentInviteAvailableListGetReqCtx;
 }
 

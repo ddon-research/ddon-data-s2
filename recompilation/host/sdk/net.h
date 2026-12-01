@@ -3,9 +3,10 @@
 // linkage), with `SceNetId` written out as the `int` it names
 // (`libnet/nettypes.h`). The definitions are the runtime's (`runtime.cpp`).
 // The address types and the send calls are the SDK's `libnet/nettypes.h`,
-// `in.h`, `socket.h` and `errno.h`, as MtNet::PS4Psn::Socket::send names
-// them; the host sends nothing, so they have no definition and the second
-// link traps each by name.
+// `in.h`, `socket.h` and `errno.h`, as MtNet::PS4Psn::Socket::send and
+// ::pollConnect name them (`sceNetConnect`: 12.000 `libnet/socket.h:151`,
+// 2.500 `:139`); the host sends and connects nothing, so they have no
+// definition and the second link traps each by name.
 #pragma once
 
 #include <cstddef>
@@ -37,6 +38,7 @@ typedef struct SceNetSockaddr {
 } SceNetSockaddr;
 
 int sceNetSocketClose(int s);
+int sceNetConnect(int s, const SceNetSockaddr* name, SceNetSocklen_t namelen);
 int sceNetSend(int s, const void* msg, size_t len, int flags);
 int sceNetSendto(int s, const void* msg, size_t len, int flags, const SceNetSockaddr* to,
                  SceNetSocklen_t to_len);

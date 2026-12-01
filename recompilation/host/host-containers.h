@@ -181,3 +181,4 @@ public:
 };
 
 }  // namespace std
+// NOLINTEND(bugprone-std-namespace-modification)

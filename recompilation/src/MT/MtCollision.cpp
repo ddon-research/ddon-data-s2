@@ -36,6 +36,7 @@ bool MtCollision::intersect(const MtLine& line, const MtPlane& plane) {
 }
 
 __attribute__((weak)) bool MtCollision::intersect(const MtLine& line, const MtPlane& plane, f32& t) {
+    // Approximate from the ELF
     const f32 t0 = plane.normal.x;
     const f32 t1 = plane.normal.y;
     const f32 t2 = plane.normal.z;
@@ -84,6 +85,7 @@ __attribute__((weak)) bool MtCollision::intersect(const MtRay& ray, const MtPlan
 }
 
 bool MtCollision::intersect(const MtRayY& rayY, const MtPlane& plane) {
+    // Approximate from the ELF
     if (1e-5f > __builtin_fabsf(plane.normal.y * rayY.dir)) {
         return false;
     } else {
@@ -294,6 +296,7 @@ __attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const M
 }
 
 bool MtCollision::intersect(const MtTriangle& tri, const MtLine& line) {
+    // Approximate from the ELF
     MtVector3 pos;
     f32 t;
     return MtCollision::intersect(tri, line, pos, t);
@@ -305,6 +308,7 @@ __attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const M
 }
 
 bool MtCollision::intersect(const MtTriangle& tri, const MtRay& ray) {
+    // Approximate from the ELF
     MtVector3 pos;
     f32 t;
     return MtCollision::intersect(tri, ray, pos, t);
@@ -316,12 +320,14 @@ __attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const M
 }
 
 bool MtCollision::intersect(const MtTriangle& tri, const MtLineSegment& ls) {
+    // Approximate from the ELF
     MtVector3 pos;
     f32 frame28;
     return MtCollision::intersect(tri, ls, pos, frame28);
 }
 
 bool MtCollision::intersect(const MtTriangle& tri, const MtSphere& s) {
+    // Approximate from the ELF
     const f32 t0 = s.pos.x;
     const f32 t1 = s.pos.y;
     const f32 t2 = s.pos.z;
@@ -1395,6 +1401,7 @@ __attribute__((weak)) u32 MtCollision::getCoGId(const MtTriangle& tri, const MtV
 }
 
 void MtCollision::getCoGId2(MtCollisionUtil::MtVectorU4& ret, const MtTriangle& tri, const MtVector3& pos0, const MtVector3& pos1) {
+    // Approximate from the ELF
     if (((((((tri.p2.x - tri.p0.x) * (tri.p2.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (tri.p2.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (tri.p2.z - tri.p0.z))) * ((((tri.p1.x - tri.p0.x) * (tri.p1.x - tri.p0.x)) + ((tri.p1.y - tri.p0.y) * (tri.p1.y - tri.p0.y))) + ((tri.p1.z - tri.p0.z) * (tri.p1.z - tri.p0.z)))) - (((((tri.p2.x - tri.p0.x) * (tri.p1.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (tri.p1.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (tri.p1.z - tri.p0.z))) * ((((tri.p2.x - tri.p0.x) * (tri.p1.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (tri.p1.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (tri.p1.z - tri.p0.z))))) >= (((((((tri.p2.x - tri.p0.x) * (tri.p2.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (tri.p2.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (tri.p2.z - tri.p0.z))) * ((((tri.p1.x - tri.p0.x) * (pos0.x - tri.p0.x)) + ((tri.p1.y - tri.p0.y) * (pos0.y - tri.p0.y))) + ((tri.p1.z - tri.p0.z) * (pos0.z - tri.p0.z)))) - (((((tri.p2.x - tri.p0.x) * (tri.p1.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (tri.p1.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (tri.p1.z - tri.p0.z))) * ((((tri.p2.x - tri.p0.x) * (pos0.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (pos0.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (pos0.z - tri.p0.z))))) + ((((((tri.p2.x - tri.p0.x) * (pos0.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (pos0.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (pos0.z - tri.p0.z))) * ((((tri.p1.x - tri.p0.x) * (tri.p1.x - tri.p0.x)) + ((tri.p1.y - tri.p0.y) * (tri.p1.y - tri.p0.y))) + ((tri.p1.z - tri.p0.z) * (tri.p1.z - tri.p0.z)))) - (((((tri.p2.x - tri.p0.x) * (tri.p1.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (tri.p1.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (tri.p1.z - tri.p0.z))) * ((((tri.p1.x - tri.p0.x) * (pos0.x - tri.p0.x)) + ((tri.p1.y - tri.p0.y) * (pos0.y - tri.p0.y))) + ((tri.p1.z - tri.p0.z) * (pos0.z - tri.p0.z))))))) {
         if (0.0f > ((((((tri.p2.x - tri.p0.x) * (tri.p2.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (tri.p2.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (tri.p2.z - tri.p0.z))) * ((((tri.p1.x - tri.p0.x) * (pos0.x - tri.p0.x)) + ((tri.p1.y - tri.p0.y) * (pos0.y - tri.p0.y))) + ((tri.p1.z - tri.p0.z) * (pos0.z - tri.p0.z)))) - (((((tri.p2.x - tri.p0.x) * (tri.p1.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (tri.p1.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (tri.p1.z - tri.p0.z))) * ((((tri.p2.x - tri.p0.x) * (pos0.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (pos0.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (pos0.z - tri.p0.z)))))) {
             ret.u4[0] = static_cast<unsigned int>(static_cast<unsigned long>(0.0f > ((((((tri.p2.x - tri.p0.x) * (pos0.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (pos0.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (pos0.z - tri.p0.z))) * ((((tri.p1.x - tri.p0.x) * (tri.p1.x - tri.p0.x)) + ((tri.p1.y - tri.p0.y) * (tri.p1.y - tri.p0.y))) + ((tri.p1.z - tri.p0.z) * (tri.p1.z - tri.p0.z)))) - (((((tri.p2.x - tri.p0.x) * (tri.p1.x - tri.p0.x)) + ((tri.p2.y - tri.p0.y) * (tri.p1.y - tri.p0.y))) + ((tri.p2.z - tri.p0.z) * (tri.p1.z - tri.p0.z))) * ((((tri.p1.x - tri.p0.x) * (pos0.x - tri.p0.x)) + ((tri.p1.y - tri.p0.y) * (pos0.y - tri.p0.y))) + ((tri.p1.z - tri.p0.z) * (pos0.z - tri.p0.z)))))) | 2);
@@ -1685,6 +1692,7 @@ __attribute__((weak)) u32 MtCollision::getAABBEdgeList(MtLineSegment* edge, cons
 }
 
 bool MtCollision::getAABBVertex(MtVector3& pos, const MtAABB& aabb, u32 VoronoiID) {
+    // Approximate from the ELF
     if (static_cast<int>(VoronoiID) <= 36) {
         switch (VoronoiID - 21u) {
             case 0:

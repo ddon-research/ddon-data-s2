@@ -73,6 +73,7 @@ u32 cCycleQuestManagerBase::getCyclePurposeNum() const {
 }
 
 s32 cCycleQuestManagerBase::getCyclePurposeNo(u32 idx) const {
+    // Approximate from the ELF
     if (idx <= 2u) {
         u32 i = 0;
         unsigned int i0_2 = 0;
@@ -99,6 +100,7 @@ s32 cCycleQuestManagerBase::getCyclePurposeNo(u32 idx) const {
 }
 
 void cCycleQuestManagerBase::addCyclePurposeNo(u32 purposeNo) {
+    // Approximate from the ELF
     u32 i = 0;
     int* p1 = &mCyclePurpose[0];
     do {
@@ -112,6 +114,7 @@ void cCycleQuestManagerBase::addCyclePurposeNo(u32 purposeNo) {
 }
 
 void cCycleQuestManagerBase::removeCyclePurposeNo(u32 purposeNo) {
+    // Approximate from the ELF
     u32 i = 0;
     int* p1 = &mCyclePurpose[0];
     do {
@@ -275,6 +278,7 @@ __attribute__((weak)) void cCycleQuestManagerBase::setCycleContentsScheduleId(nQ
 }
 
 nQuest::CYCLE_CONTENTS_PERIOD cCycleQuestManagerBase::getCycleContentsPeriodFromSubCategory(nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
+    // Approximate from the ELF
     u32 v0_8 = mSubCategory.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -305,6 +309,7 @@ __attribute__((weak)) nQuest::CYCLE_CONTENTS_PERIOD cCycleQuestManagerBase::getC
 }
 
 void cCycleQuestManagerBase::setCycleContentsPeriod(nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory, nQuest::CYCLE_CONTENTS_PERIOD period) {
+    // Approximate from the ELF
     u32 v0_8 = mSubCategory.mLength;
     if (v0_8 != 0) {
         for (unsigned int i0_9 = 0;;) {
@@ -366,6 +371,7 @@ MT_CTSTR cCycleQuestManagerBase::getPlaySituationName() const {
 }
 
 cCycleQuestSubCategoryManager* cCycleQuestManagerBase::getSubCategoryMgr(nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
+    // Approximate from the ELF
     const u32 num = mSubCategory.mLength;
     u32 i = 0;
     if (num != 0) {
@@ -434,6 +440,7 @@ __attribute__((weak)) void cCycleQuestManagerBase::callbackCycleContentsEnable(n
 }
 
 void cCycleQuestManagerBase::deleteTaskWithoutMainTaskAll() {
+    // Approximate from the ELF
     const u32 taskNum = mQuestTask.mLength;
     if (taskNum != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -472,6 +479,7 @@ void cCycleQuestManagerBase::deleteQuestTask(cQuestTask* pTask) {
 }
 
 bool cCycleQuestManagerBase::isEndFlowNow() {
+    // Approximate from the ELF
     return static_cast<unsigned int>(mR0 - 5) <= 5;
 }
 
@@ -523,6 +531,7 @@ __attribute__((weak)) bool cCycleQuestManagerBase::isDistributeSubCategory(nQues
 }
 
 bool cCycleQuestManagerBase::isThereInPeriod(nQuest::CYCLE_CONTENTS_PERIOD period) const {
+    // Approximate from the ELF
     const u32 num = mSubCategory.mLength;
     if (num != 0) {
         for (u32 i = 0;;) {

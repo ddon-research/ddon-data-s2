@@ -158,6 +158,7 @@ inline rFullbodyIKHuman2::JointAssign::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 rFullbodyIKHuman2::JointAssign::MyDTI rFullbodyIKHuman2::JointAssign::DTI("rFullbodyIKHuman2::JointAssign", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* rFullbodyIKHuman2::JointAssign::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rFullbodyIKHuman2::JointAssign;
 }
 

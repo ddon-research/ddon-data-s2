@@ -107,6 +107,7 @@ inline cCalcDamageLvAdj::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 cCalcDamageLvAdj::MyDTI cCalcDamageLvAdj::DTI("cCalcDamageLvAdj", &::MtObject::DTI, 40ul, 0u, 0u);
 
 MtObject* cCalcDamageLvAdj::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cCalcDamageLvAdj;
 }
 
@@ -838,28 +839,39 @@ template bool rTbl2<cErosionShakeConvert>::load(MtStream&);
 
 template bool rTbl2<cShrinkBlowValue>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cAdjLimitParam>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cBlowSaveEmLvParam>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cCalcDamageAtdmAdj>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cCalcDamageAtdmAdjRate>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cCalcDamageLvAdj>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cDamageSaveEmLvParam>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cDamageSpecialAdj>::loadCore(MtDataReader&);
 
 template bool rTbl2<cDmJobAdjParam>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cDmJobPawnAdjParam>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cDmLvPawnAdjParam>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cErosionShakeConvert>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cShrinkBlowValue>::loadCore(MtDataReader&);
 
 template const cAdjLimitParam* rTbl2<cAdjLimitParam>::getData(unsigned int) const;
@@ -910,27 +922,39 @@ template unsigned int rTbl2<cErosionShakeConvert>::getDataNum() const;
 
 template unsigned int rTbl2<cShrinkBlowValue>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cAdjLimitParam>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cBlowSaveEmLvParam>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cCalcDamageAtdmAdj>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cCalcDamageAtdmAdjRate>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cCalcDamageLvAdj>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cDamageSaveEmLvParam>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cDamageSpecialAdj>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cDmJobAdjParam>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cDmJobPawnAdjParam>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cDmLvPawnAdjParam>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cErosionShakeConvert>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cShrinkBlowValue>::~rTbl2();
 

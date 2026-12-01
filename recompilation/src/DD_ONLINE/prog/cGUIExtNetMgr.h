@@ -364,6 +364,14 @@ inline void* cGUIExtNetMgr::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* cGUIExtNetMgr::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cGUIExtNetMgr::DTI);
+}
+
+inline void* cGUIExtNetMgr::operator new(size_t sz, u32 align) {
+    return cGUIExtNetMgr::getAllocator()->memAlloc(sz, align, cGUIExtNetMgr::DTI.getID());
+}
+
 inline void cGUIExtNetMgr::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIExtNetMgr::DTI)->memFree(p_addr);
 }

@@ -54,6 +54,7 @@ bool uGUIClanEditBase::loadResource() {
 }
 
 void uGUIClanEditBase::setup() {
+    // Approximate from the ELF
     this->uGUIBase::setup();
     if (!mIsEndLoadResource) {
         return;
@@ -295,6 +296,7 @@ const MtDTI& uGUIClanEditInputName::getDTI() const {
 }
 
 uGUIClanEditInputName::~uGUIClanEditInputName() {
+    // Approximate from the ELF
 }
 
 s32 uGUIClanEditInputName::getSMenuCursorY() {
@@ -342,6 +344,7 @@ void uGUIClanEditInputName::setMessage() {
 }
 
 void uGUIClanEditInputName::setButtonEnable(s32 buttonId) {
+    // Approximate from the ELF
     if (buttonId == 0) {
         mButtons.elems[(static_cast<unsigned int>(buttonId) <= 1) ? static_cast<unsigned int>(buttonId) : 0u].setEnable(sMenu::getInstance()->mMenuSetClanName.isEnableMenu(1));
     } else {
@@ -363,6 +366,7 @@ const MtDTI& uGUIClanEditInputNameBase::getDTI() const {
 }
 
 uGUIClanEditInputNameBase::~uGUIClanEditInputNameBase() {
+    // Approximate from the ELF
 }
 
 void uGUIClanEditInputNameBase::initFlow() {
@@ -388,6 +392,7 @@ __attribute__((weak)) void uGUIClanEditInputNameBase::moveInput() {
 }
 
 void uGUIClanEditInputNameBase::moveEvent() {
+    // Approximate from the ELF
     if (getInputEvent() != 4) {
         if (getInputEvent() == 67) {
             s32 t0 = mControlMgr.getCurrentPos(0u);
@@ -443,6 +448,7 @@ void uGUIClanEditInputNameBase::onUpdateInit() {
 }
 
 void uGUIClanEditInputNameBase::onUpdateWait() {
+    // Approximate from the ELF
     if (mRefrenceUIArray.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i0_3)])->setFocus(false);
@@ -494,6 +500,7 @@ const MtDTI& uGUIClanEditInputNickname::getDTI() const {
 }
 
 uGUIClanEditInputNickname::~uGUIClanEditInputNickname() {
+    // Approximate from the ELF
 }
 
 s32 uGUIClanEditInputNickname::getSMenuCursorY() {
@@ -528,8 +535,13 @@ void uGUIClanEditInputNickname::setupObjects() {
 }
 
 __attribute__((weak)) void uGUIClanEditInputNickname::setupTextBox() {
-    DDON_STUB("uGUIClanEditInputNickname::setupTextBox")
-    /* stub */
+    const f32 t1 = static_cast<f32>(getVariableInitParamS32FromId(7u));
+    const f32 t2 = static_cast<f32>(getVariableInitParamS32FromId(10u));
+    MtFloat2 textbox_size;
+    textbox_size.x = t1;
+    textbox_size.y = t2;
+    mTextBox.setup(this, getInstance(11u, false), textbox_size,
+                   sMenu::mpInstance->mMenuSetClanNickName.mClanNickName, 3u, true);
 }
 
 void uGUIClanEditInputNickname::onDecide() {
@@ -541,6 +553,7 @@ void uGUIClanEditInputNickname::setMessage() {
 }
 
 void uGUIClanEditInputNickname::setButtonEnable(s32 buttonId) {
+    // Approximate from the ELF
     if (buttonId == 0) {
         mButtons.elems[(static_cast<unsigned int>(buttonId) <= 1) ? static_cast<unsigned int>(buttonId) : 0u].setEnable(sMenu::getInstance()->mMenuSetClanNickName.isEnableMenu(1));
     } else {

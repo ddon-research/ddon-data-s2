@@ -46,6 +46,7 @@ void* uGUILoginBonus::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUILoginBonus::~uGUILoginBonus() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -106,8 +107,25 @@ void uGUILoginBonus::updatePtr() {
 }
 
 __attribute__((weak)) void uGUILoginBonus::adjustScale() {
-    DDON_STUB("uGUILoginBonus::adjustScale")
-    /* stub */
+    const f32 fScaleRate = getScaleForDefaultResolution(1.0f);
+    
+    cGUIInstNull* const t1 = mpInstNullBase;
+    if (t1 != nullptr) {
+        t1->setScaleX(fScaleRate);
+        t1->setScaleY(fScaleRate);
+        t1->setScaleZ(fScaleRate);
+    }
+    
+    if (mpPopDetail != nullptr) {
+        cGUIInstNull* const t2 = mInst.null_detail;
+        if (t2 != nullptr) {
+            t2->setScaleX(fScaleRate);
+            t2->setScaleY(fScaleRate);
+            t2->setScaleZ(fScaleRate);
+        }
+        MtVector2 pos = getInstanceScreenPos(mInst.null_detail, mPos);
+        mpPopDetail->mPos = MtVector3(pos.x, pos.y, 0.0f);
+    }
 }
 
 void uGUILoginBonus::setStampEffect(u32 idx) {
@@ -290,6 +308,7 @@ __attribute__((weak)) void uGUILoginBonus::updateInit() {
 }
 
 void uGUILoginBonus::updateWait() {
+    // Approximate from the ELF
     switch (mStat) {
         case 0:
         {
@@ -533,6 +552,7 @@ void uGUILoginBonus::moveInput() {
 }
 
 void uGUILoginBonus::moveEvent() {
+    // Approximate from the ELF
     switch (getInputEvent() - 66u) {
         case 0:
         {
@@ -591,6 +611,7 @@ u32 uGUILoginBonus::evCtrlAdjTab(cControl::Message* msg) {
 }
 
 u32 uGUILoginBonus::evCtrlAdjCursor(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         cMatrix* t0 = mpMatCtrl;
         if (t0 != nullptr) {
@@ -660,6 +681,7 @@ u32 uGUILoginBonus::evCtrlAdjCursor(cControl::Message* msg) {
 }
 
 u32 uGUILoginBonus::evCtrlLClick(cControl::Message* msg) {
+    // Approximate from the ELF
     s32 t0 = msg->click_vol;
     if (t0 != -1) {
         mCtrlStat = 0;
@@ -749,7 +771,6 @@ u32 uGUILoginBonus::evCtrlLClick(cControl::Message* msg) {
 }
 
 __attribute__((weak)) MtObject* uGUILoginBonus::MyDTI::newInstance() const {
-    DDON_STUB("uGUILoginBonus::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUILoginBonus;
 }
 

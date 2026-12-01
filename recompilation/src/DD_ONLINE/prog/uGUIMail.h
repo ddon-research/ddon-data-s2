@@ -436,6 +436,14 @@ inline void* uGUIMail::cScrollItemList::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline MtAllocator* uGUIMail::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMail::DTI);
+}
+
+inline void* uGUIMail::operator new(size_t sz, u32 align) {
+    return uGUIMail::getAllocator()->memAlloc(sz, align, uGUIMail::DTI.getID());
+}
+
 inline void uGUIMail::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMail::DTI)->memFree(p_addr);
 }

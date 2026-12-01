@@ -73,6 +73,7 @@ void uGUIPlace::kill() {
 }
 
 void uGUIPlace::setStageName(s32 stageNo) {
+    // Approximate from the ELF
     MT_CTSTR t0 = cGUIUtility::GetStageName(stageNo);
     if (t0 != nullptr) {
         if (t0 != (&mStr.mStr[0])) {
@@ -92,6 +93,7 @@ void uGUIPlace::setStageName(s32 stageNo) {
 }
 
 void uGUIPlace::setSpotName(u32 spotId) {
+    // Approximate from the ELF
     MT_CTSTR t0 = cGUIUtility::GetSpotName(static_cast<s32>(spotId));
     if (t0 != nullptr) {
         if (t0 != (&mStr.mStr[0])) {
@@ -111,6 +113,7 @@ void uGUIPlace::setSpotName(u32 spotId) {
 }
 
 bool uGUIPlace::isDisp() const {
+    // Approximate from the ELF
     if (mpINST_msg_place != nullptr) {
         return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpINST_msg_place) + 88)) & 1);
     } else {
@@ -127,6 +130,7 @@ void uGUIPlace::updateInit() {
 }
 
 void uGUIPlace::updateWait() {
+    // Approximate from the ELF
     switch (mStep) {
         case STEP_IDLE:
         {
@@ -224,6 +228,7 @@ void uGUIPlace::updateWait() {
 }
 
 __attribute__((weak)) bool uGUIPlace::updateStepDelay() {
+    // Approximate from the ELF
     mTimer = getDeltaTime() + mTimer;
     if (mTimer > mDelay) {
         if (mpOBJ_test_message_Message != nullptr) {

@@ -33,6 +33,7 @@ cAIRouteInfo::~cAIRouteInfo() {
 }
 
 void cAIRouteInfo::clearRouteInfo() {
+    // Approximate from the ELF
     if (mPartsInfo.mAutoDelete) {
         u32 v3_0;
         if (mPartsInfo.mLength != 0) {
@@ -78,6 +79,7 @@ __attribute__((weak)) u32 cAIRouteInfo::getRouteInfoTiming(MtVector3* pDstOfsPos
 }
 
 const cAIRouteInfoParts* cAIRouteInfo::searchTargetRoteInfo(u32 routeInfoID, u32 startNodeIdx) {
+    // Approximate from the ELF
     if (mPartsInfo.mLength != 0) {
         u32 i = 0;
         do {

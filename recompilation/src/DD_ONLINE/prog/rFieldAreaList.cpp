@@ -26,6 +26,7 @@ __attribute__((weak)) u32 rFieldAreaList::getDispFieldAreaNum(u32 landId, u32 ar
 }
 
 u32 rFieldAreaList::getDispFieldAreaId(u32 landId, u32 areaId, u32 idx) const {
+    // Approximate from the ELF
     u32 v0_1 = mArrayNum;
     if (v0_1 != 0) {
         cFieldAreaInfo* v0_2 = mpArray;
@@ -68,6 +69,7 @@ u32 rFieldAreaList::getDispFieldAreaId(u32 landId, u32 areaId, u32 idx) const {
 }
 
 const rFieldAreaList::cFieldAreaInfo* rFieldAreaList::getFieldAreaInfo(u32 fieldAreaId) const {
+    // Approximate from the ELF
     u32 v0_0 = mArrayNum;
     cFieldAreaInfo* v2_0;
     if (v0_0 == 0) {
@@ -94,6 +96,7 @@ const rFieldAreaList::cFieldAreaInfo* rFieldAreaList::getFieldAreaInfo(u32 field
 }
 
 const rFieldAreaList::cFieldAreaInfo* rFieldAreaList::getFieldAreaInfoFromStageNo(s32 stageNo) const {
+    // Approximate from the ELF
     u32 v0_3 = mArrayNum;
     cFieldAreaInfo* v5_0;
     if (v0_3 == 0) {
@@ -133,6 +136,7 @@ const rFieldAreaList::cFieldAreaInfo* rFieldAreaList::getFieldAreaInfoFromStageN
 }
 
 const rFieldAreaList::cFieldAreaInfo* rFieldAreaList::getFieldAreaInfoFromLandArea(u32 landId, u32 areaId, u32 idx) const {
+    // Approximate from the ELF
     u32 v0_1 = mArrayNum;
     cFieldAreaInfo* v3_0;
     if (v0_1 == 0) {
@@ -181,6 +185,7 @@ const rFieldAreaList::cFieldAreaInfo* rFieldAreaList::getFieldAreaInfoFromLandAr
 }
 
 u32 rFieldAreaList::getFieldAreaIdFromBelongStage(s32 stageNo) const {
+    // Approximate from the ELF
     u32 v0_3 = mArrayNum;
     if (v0_3 != 0) {
         cFieldAreaInfo* v0_4 = mpArray;
@@ -231,6 +236,7 @@ u32 rFieldAreaList::getFieldAreaIdFromBelongStage(s32 stageNo) const {
 }
 
 u32 rFieldAreaList::getFieldAreaIdFromStageList(s32 stageNo) const {
+    // Approximate from the ELF
     u32 v0_3 = mArrayNum;
     if (v0_3 != 0) {
         cFieldAreaInfo* v0_4 = mpArray;
@@ -273,6 +279,7 @@ MT_CTSTR rFieldAreaList::getExt() const {
 }
 
 rFieldAreaList::~rFieldAreaList() {
+    // Approximate from the ELF
     if (mpArray == nullptr) {
         return;
     }
@@ -363,6 +370,7 @@ u32 rFieldAreaList::cFieldAreaInfo::getGMDIndex() const {
 }
 
 __attribute__((noinline)) rFieldAreaList::cFieldAreaInfo::~cFieldAreaInfo() {
+    // Approximate from the ELF
     if (mStageNoList.mLength != 0) {
         u32 v0_0 = mStageNoList.mLength;
         unsigned int i0_3 = 0;

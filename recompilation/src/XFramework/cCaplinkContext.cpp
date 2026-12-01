@@ -45,6 +45,7 @@ __attribute__((weak)) void nCaplink::ContextListener::operator delete(void* p_ad
 }
 
 nCaplink::ContextListener::ContextListener() {
+    // Approximate from the ELF
     mStatus = 0;
 }
 
@@ -54,6 +55,7 @@ nCaplink::ContextListener::~ContextListener() {
 }
 
 void nCaplink::ContextListener::init() {
+    // Approximate from the ELF
     mStatus = 0;
     mErrorType = 0;
     mErrorCode = 0;
@@ -74,6 +76,7 @@ inline nCaplink::ContextListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 nCaplink::ContextListener::MyDTI nCaplink::ContextListener::DTI("ContextListener", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* nCaplink::ContextListener::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ContextListener;
 }
 
@@ -129,6 +132,7 @@ __attribute__((weak)) void nCaplink::HttpRequestContext::request() {
 }
 
 void nCaplink::HttpRequestContext::initHttpClient() {
+    // Approximate from the ELF
     if (mpHttpClient == nullptr) {
         mpHttpClient = new (16u) ::cHttpClient;
         u32 t1 = mHttpClientListener.mpStream->getPosition();

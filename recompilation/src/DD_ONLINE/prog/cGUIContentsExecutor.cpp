@@ -78,6 +78,7 @@ void cGUIContentsExecutor::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void cGUIContentsExecutor::release() {
+    // Approximate from the ELF
     if ((sUnit::mpInstance) != nullptr) {
         if (mpUnitTopSel != nullptr) {
             mpUnitTopSel->kill();
@@ -127,6 +128,7 @@ __attribute__((weak)) void cGUIContentsExecutor::update() {
 }
 
 void cGUIContentsExecutor::updateUnitPtr() {
+    // Approximate from the ELF
     if (mpUnitTopSel != nullptr) {
         if (!mpUnitTopSel->cUnit::isEnable()) {
             mpUnitTopSel = nullptr;

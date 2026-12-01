@@ -46,6 +46,7 @@ void* uGUIPhotoAlbum::operator new(size_t sz, u32 align) {
 }
 
 uGUIPhotoAlbum::~uGUIPhotoAlbum() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -326,6 +327,7 @@ u32 uGUIPhotoAlbum::evCtrlMouse(cControl::Message* msg) {
 }
 
 void uGUIPhotoAlbum::adjustScale() {
+    // Approximate from the ELF
     if (mpInstNullAlbum == nullptr) {
         return;
     }
@@ -384,6 +386,7 @@ void uGUIPhotoAlbum::adjustScale() {
 }
 
 bool uGUIPhotoAlbum::isForceSamplerLinear(cGUIObject* pObj) const {
+    // Approximate from the ELF
     if (!this->uGUIBase::isForceSamplerLinear(pObj)) {
         if (mpInstNullAlbum != nullptr) {
             if (mpInstNullAlbum->mScale.x > 1.0f) {
@@ -397,8 +400,7 @@ bool uGUIPhotoAlbum::isForceSamplerLinear(cGUIObject* pObj) const {
 }
 
 __attribute__((weak)) MtObject* uGUIPhotoAlbum::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPhotoAlbum::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPhotoAlbum;
 }
 
 template MtTypedArray<uGUIPhotoAlbum::cItem>::~MtTypedArray();

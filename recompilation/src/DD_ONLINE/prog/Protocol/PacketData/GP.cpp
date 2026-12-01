@@ -30,6 +30,7 @@ inline CDataCAPtoGPChangeElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 CDataCAPtoGPChangeElement::MyDTI CDataCAPtoGPChangeElement::DTI("CDataCAPtoGPChangeElement", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataCAPtoGPChangeElement::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataCAPtoGPChangeElement;
 }
 
@@ -50,6 +51,7 @@ inline CDataGPCourseAvailable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 CDataGPCourseAvailable::MyDTI CDataGPCourseAvailable::DTI("CDataGPCourseAvailable", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataGPCourseAvailable::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataGPCourseAvailable;
 }
 
@@ -90,6 +92,7 @@ inline CDataGPCourseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 CDataGPCourseInfo::MyDTI CDataGPCourseInfo::DTI("CDataGPCourseInfo", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* CDataGPCourseInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataGPCourseInfo;
 }
 
@@ -110,6 +113,7 @@ inline CDataGPCourseValid::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataGPCourseValid::MyDTI CDataGPCourseValid::DTI("CDataGPCourseValid", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataGPCourseValid::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataGPCourseValid;
 }
 
@@ -159,6 +163,7 @@ inline CDataGPEditVoiceBuyHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 CDataGPEditVoiceBuyHistory::MyDTI CDataGPEditVoiceBuyHistory::DTI("CDataGPEditVoiceBuyHistory", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataGPEditVoiceBuyHistory::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataGPEditVoiceBuyHistory;
 }
 
@@ -322,5 +327,30 @@ CDataGPShopLineupElementPawn::MyDTI CDataGPShopLineupElementPawn::DTI("CDataGPSh
 
 MtObject* CDataGPShopLineupElementPawn::MyDTI::newInstance() const {
     return new (16u) CDataGPShopLineupElementPawn;
+}
+
+const MtDTI& CDataGPShopLineupElementPawnVoice::getDTI() const {
+    return CDataGPShopLineupElementPawnVoice::DTI;
+}
+
+inline CDataGPShopLineupElementPawnVoice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopLineupElementPawnVoice::MyDTI CDataGPShopLineupElementPawnVoice::DTI("CDataGPShopLineupElementPawnVoice", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
+
+MtObject* CDataGPShopLineupElementPawnVoice::MyDTI::newInstance() const {
+    return new (16u) CDataGPShopLineupElementPawnVoice;
+}
+
+const MtDTI& CDataGPShopPickupElement::getDTI() const {
+    return CDataGPShopPickupElement::DTI;
+}
+
+inline CDataGPShopPickupElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataGPShopPickupElement::MyDTI CDataGPShopPickupElement::DTI("CDataGPShopPickupElement", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
+
+MtObject* CDataGPShopPickupElement::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataGPShopPickupElement;
 }
 

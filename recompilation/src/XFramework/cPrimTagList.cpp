@@ -44,6 +44,7 @@ void cPrimTagList::createProperty(MtPropertyList& prop_list) {
 }
 
 s32 cPrimTagList::push() {
+    // Approximate from the ELF
     u32 t0 = mCurrentStack;
     if (t0 <= 5u) {
         mStack[t0].tag_ptr = mpCurrentTagPtr;
@@ -58,6 +59,7 @@ s32 cPrimTagList::push() {
 }
 
 s32 cPrimTagList::pop() {
+    // Approximate from the ELF
     u32 t0 = mCurrentStack;
     if (t0 != 0) {
         mCurrentStack = t0 - 1u;

@@ -44,6 +44,7 @@ const MtDTI& uGUIMailDetail::getDTI() const {
 }
 
 __attribute__((noinline)) uGUIMailDetail::~uGUIMailDetail() {
+    // Approximate from the ELF
     if (mpDetail != nullptr) {
         mpDetail->kill();
         mpDetail = nullptr;
@@ -123,8 +124,35 @@ __attribute__((weak)) void uGUIMailDetail::setMailData() {
 }
 
 __attribute__((weak)) void uGUIMailDetail::moveInput() {
-    DDON_STUB("uGUIMailDetail::moveInput")
-    /* stub */
+    if (mReqDispUpdate) {
+        f32 mailIconFrame = uGUIMail::getMailIconFrame(mpMailInfo);
+        if (mInst.fix_icon != nullptr) {
+            mInst.fix_icon->setCurrentFrame(mailIconFrame, true);
+        }
+        setMailData();
+        mReqDispUpdate = false;
+    }
+    
+    if (sMenu::getInstance()->mMenuMailDetail.mMenuRno[0] != 4) {
+        return;
+    }
+    
+    mCloseBtn.execute();
+    if (mpCtrl != nullptr) {
+        mpCtrl->execute();
+    }
+    if (mpVCtrl != nullptr) {
+        mpVCtrl->execute();
+        if (mpVCtrl != nullptr && mpVCtrl->getCurrentPos() != mpVCtrl->getOldPos()) {
+            return;
+        }
+    }
+    if (mpItemCtrl != nullptr) {
+        mpItemCtrl->execute();
+    }
+    if (mpBtnCtrl != nullptr) {
+        mpBtnCtrl->execute();
+    }
 }
 
 __attribute__((weak)) void uGUIMailDetail::moveEvent() {
@@ -133,8 +161,41 @@ __attribute__((weak)) void uGUIMailDetail::moveEvent() {
 }
 
 __attribute__((weak)) void uGUIMailDetail::evAdjCursor() {
-    DDON_STUB("uGUIMailDetail::evAdjCursor")
-    /* stub */
+    static_cast<sGUIExt*>(sGUI::getInstance())->clearPointerGuideMsg();
+    // workaround
+    if (mpDetail != nullptr) {
+        *(reinterpret_cast<u8*>(mpDetail) + 0x14b0) = 0;
+    }
+    mItemIcon[0].setFocus(false);
+    mItemIcon[1].setFocus(false);
+    mItemIcon[2].setFocus(false);
+    mBtnAllGet.setFocus(false);
+    mBtnReply.setFocus(false);
+    mBtnDelete.setFocus(false);
+    if (mpItemCtrl != nullptr) {
+        mpItemCtrl->mCtrlF |= cControl::CTRLF_DISABLEKEY;
+    }
+    if (mpBtnCtrl != nullptr) {
+        mpBtnCtrl->mCtrlF |= cControl::CTRLF_DISABLEKEY;
+    }
+    switch (mpVCtrl != nullptr ? mpVCtrl->getCurrentPos() : 0) {
+    case 0:
+        setItemCursor(mpItemCtrl != nullptr ? mpItemCtrl->getCurrentPos() : 0);
+        if (mpItemCtrl != nullptr) {
+            mpItemCtrl->mCtrlF &= ~static_cast<u32>(cControl::CTRLF_DISABLEKEY);
+        }
+        break;
+    case 1:
+        setBtnCursor(mpBtnCtrl != nullptr ? mpBtnCtrl->getCurrentPos() : 0);
+        if (mpBtnCtrl != nullptr) {
+            mpBtnCtrl->mCtrlF &= ~static_cast<u32>(cControl::CTRLF_DISABLEKEY);
+        }
+    default:
+        if (mpDetail != nullptr) {
+            *(reinterpret_cast<u8*>(mpDetail) + 0x14b0) = 0;
+        }
+        break;
+    }
 }
 
 __attribute__((weak)) void uGUIMailDetail::setItemCursor(s32 point) {
@@ -232,7 +293,6 @@ inline uGUIMailDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uGUIMailDetail::MyDTI uGUIMailDetail::DTI("uGUIMailDetail", &::uGUIBase::DTI, 5104ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIMailDetail::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMailDetail::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIMailDetail;
 }
 

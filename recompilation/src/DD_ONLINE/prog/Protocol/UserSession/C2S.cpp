@@ -1,21 +1,33 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "C2S.h"
+#include "../PacketData/Achievement.h"
+#include "../PacketData/AreaMaster.h"
 #include "../PacketData/Character.h"
 #include "../PacketData/CharacterCommon.h"
 #include "../PacketData/CharacterEdit.h"
+#include "../PacketData/CharacterParam.h"
+#include "../PacketData/Cheat.h"
+#include "../PacketData/Clan.h"
 #include "../PacketData/Common.h"
+#include "../PacketData/Community.h"
 #include "../PacketData/Context.h"
 #include "../PacketData/Craft.h"
+#include "../PacketData/DispelItem.h"
+#include "../PacketData/Enemy.h"
 #include "../PacketData/EntryBoard.h"
 #include "../PacketData/Item.h"
+#include "../PacketData/ItemSort.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtObject.h"
+#include "../../../../MT/MtStream.h"
 #include "../../../../MT/MtString.h"
 #include "../PacketData/Pawn.h"
 #include "../PacketData/Quest.h"
 #include "../PacketData/QuickParty.h"
+#include "../PacketData/RaidBoss.h"
 #include "../PacketData/Search.h"
+#include "../PacketData/Server.h"
 #include "../PacketData/Stage.h"
 #include "../PacketData/SupportPoint.h"
 #include "../../cPacket.h"
@@ -30,6 +42,11 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_ACTIVATE_JOB_ORDER_REQ::Writ
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_AREA_WARP_REQ::WritePacket(CPacket* pPacket, u32 in_CurrentAreaID, u32 in_WarpPointID, u32 in_Price) {
     DDON_STUB("nUserSession::CPacket_C2S_AREA_WARP_REQ::WritePacket")
+    return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_BAZAAR_EXHIBIT_REQ::WritePacket(CPacket* pPacket, u8 in_StorageType, const char* in_strItemUID, u32 in_Num, u32 in_Price, u8 in_Flag) {
+    DDON_STUB("nUserSession::CPacket_C2S_BAZAAR_EXHIBIT_REQ::WritePacket")
     return {};
 }
 
@@ -60,6 +77,11 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_R
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID, u32 in_Rank, u32 in_Permission) {
     DDON_STUB("nUserSession::CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ::WritePacket")
+    return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_CLIENT_CHALLENGE_REQ::WritePacket(CPacket* pPacket, u8 in_CommonKeySrcSize, const u8(&in_CommonKeyEnc)[259], u8 in_PasswordSrcSize, u8 in_PasswordEncSize, const u8(&in_PasswordEnc)[62]) {
+    DDON_STUB("nUserSession::CPacket_C2S_CLIENT_CHALLENGE_REQ::WritePacket")
     return {};
 }
 
@@ -130,6 +152,16 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LIST_REQ::W
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ::WritePacket(CPacket* pPacket, u64 in_BoardID, const char* in_strPassword, const CEntryItemParam& in_Param) {
     DDON_STUB("nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_RECREATE_REQ::WritePacket")
+    return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_GACHA_BUY_REQ::WritePacket(CPacket* pPacket, u32 in_Id, u32 in_DrawGroupId, u32 in_SettlementId, u32 in_Price) {
+    DDON_STUB("nUserSession::CPacket_C2S_GACHA_BUY_REQ::WritePacket")
+    return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_AREA_SUPPLY_REQ::WritePacket(CPacket* pPacket, u32 in_AreaID, u8 in_StorageType, const MtTypedArray<CDataSelectItemInfo>& in_SelectItemInfoList) {
+    DDON_STUB("nUserSession::CPacket_C2S_GET_AREA_SUPPLY_REQ::WritePacket")
     return {};
 }
 
@@ -208,6 +240,11 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_PARTY_PAWN_DATA_REQ::Wri
     return {};
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIdList) {
+    DDON_STUB("nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ::WritePacket")
+    return {};
+}
+
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_GET_REWARD_BOX_ITEM_REQ::WritePacket(CPacket* pPacket, u32 in_ListNo, const MtTypedArray<CDataGetRewardBoxItem>& in_GetRewardBoxItemList) {
     DDON_STUB("nUserSession::CPacket_C2S_GET_REWARD_BOX_ITEM_REQ::WritePacket")
     return {};
@@ -258,6 +295,11 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_LOBBY_CHAT_MSG_REQ::WritePac
     return {};
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_LOBBY_DATA_MSG_REQ::WritePacket(CPacket* pPacket, u8 in_Type, u32 in_CharacterID, const MtMemoryStream& in_Data) {
+    DDON_STUB("nUserSession::CPacket_C2S_LOBBY_DATA_MSG_REQ::WritePacket")
+    return {};
+}
+
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_LOGIN_REQ::WritePacket(CPacket* pPacket, const char* in_strSessionKey, u8 in_Platform, u32 in_ClientVersion) {
     DDON_STUB("nUserSession::CPacket_C2S_LOGIN_REQ::WritePacket")
     return {};
@@ -280,6 +322,11 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_MOVE_IN_SERVER_REQ::WritePac
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_MOVE_ITEM_REQ::WritePacket(CPacket* pPacket, u8 in_SourceGameStorageType, const MtTypedArray<CDataMoveItemUIDFromTo>& in_ItemUIDList) {
     DDON_STUB("nUserSession::CPacket_C2S_MOVE_ITEM_REQ::WritePacket")
+    return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_PARTY_INVITE_REQ::WritePacket(CPacket* pPacket, u16 in_ServerId, u32 in_PartyId, u32 in_Sequence, u8 in_PartyJoinNum) {
+    DDON_STUB("nUserSession::CPacket_C2S_PARTY_INVITE_REQ::WritePacket")
     return {};
 }
 
@@ -333,8 +380,23 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_RESERVE_SERVER_REQ::WritePac
     return {};
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE::WritePacket(CPacket* pPacket, const MtMemoryStream& in_Data) {
+    DDON_STUB("nUserSession::CPacket_C2S_SEND_BINARY_MSG_ALL_NOTICE::WritePacket")
+    return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_SEND_BINARY_MSG_NOTICE::WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_CharacterIDList, const MtMemoryStream& in_Data) {
+    DDON_STUB("nUserSession::CPacket_C2S_SEND_BINARY_MSG_NOTICE::WritePacket")
+    return {};
+}
+
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataCommonU32>& in_QuestScheduleIdList) {
     DDON_STUB("nUserSession::CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ::WritePacket")
+    return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_SEND_TELL_MSG_REQ::WritePacket(CPacket* pPacket, const CCommunityCharacterBaseInfo& in_CharacterInfo, const char* in_strMessage) {
+    DDON_STUB("nUserSession::CPacket_C2S_SEND_TELL_MSG_REQ::WritePacket")
     return {};
 }
 
@@ -355,6 +417,11 @@ __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_COMMUNICATION_SHORTCUT_L
 
 __attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_CONTEXT_NOTICE::WritePacket(CPacket* pPacket, const CContextSetInfo& in_Context) {
     DDON_STUB("nUserSession::CPacket_C2S_SET_CONTEXT_NOTICE::WritePacket")
+    return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ::WritePacket(CPacket* pPacket, const CDataItemSort& in_SortData) {
+    DDON_STUB("nUserSession::CPacket_C2S_SET_ITEM_SORTDATA_BIN_REQ::WritePacket")
     return {};
 }
 

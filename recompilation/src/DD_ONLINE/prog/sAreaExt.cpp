@@ -97,6 +97,7 @@ __attribute__((weak)) void sAreaExt::reloadViaMenu() {
 }
 
 void sAreaExt::jump(const MtDTI& dti) {
+    // Approximate from the ELF
     sArchiveManager::getInstance()->setArcLoadMode(0u);
     MT_CTSTR v0_0 = aCharacterEditGame::DTI.mName;
     if (v0_0 != dti.mName) {
@@ -130,6 +131,7 @@ __attribute__((weak)) void sAreaExt::jumpStage(s32 stageNo, s32 posNo) {
 }
 
 void sAreaExt::jumpStage(const MtDTI& dti, s32 stageNo, s32 posNo) {
+    // Approximate from the ELF
     rStageList* v0_3 = getStageList();
     if (v0_3 != nullptr) {
         if (v0_3->getNum() != 0) {
@@ -159,6 +161,7 @@ __attribute__((weak)) s32 sAreaExt::getLobbyJumpPosNo() {
 }
 
 bool sAreaExt::isAreaLoading() const {
+    // Approximate from the ELF
     return static_cast<bool>(mLoadingInfo.data & 1u);
 }
 
@@ -194,6 +197,7 @@ __attribute__((weak)) bool sAreaExt::isLestaniaStage() const {
 }
 
 bool sAreaExt::isLestaniaStage(s32 stageNo) const {
+    // Approximate from the ELF
     return static_cast<unsigned int>(stageNo - 100) <= 2;
 }
 
@@ -208,6 +212,7 @@ __attribute__((weak)) bool sAreaExt::isJobActArea() const {
 }
 
 bool sAreaExt::isJobActArea(s32 stgNo) const {
+    // Approximate from the ELF
     if (getStageList() != nullptr) {
         if ((getStageList()->getStageType(stgNo) | 2u) == 3) {
             return false;
@@ -261,6 +266,7 @@ s32 sAreaExt::convertStageId(s32 stgNo) const {
 }
 
 s32 sAreaExt::convertStageIndex(s32 stgNo) const {
+    // Approximate from the ELF
     unsigned int v2_9;
     if (stgNo <= 99) {
         v2_9 = 0xFFFFFFFF;
@@ -292,6 +298,7 @@ s32 sAreaExt::convertStageIndex(s32 stgNo) const {
 }
 
 bool sAreaExt::isExistStage(s32 stgNo) const {
+    // Approximate from the ELF
     rStageList* list = getStageList();
     bool b2_0;
     if (list == nullptr) {
@@ -372,6 +379,7 @@ __attribute__((weak)) u8 sAreaExt::getRecommendLevel(s32 stgNo) const {
 }
 
 bool sAreaExt::isDisableCreateCharacter(s32 stgNo) const {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(stgNo - 150) <= 10) {
         return static_cast<bool>((1027ul >> static_cast<unsigned long>(static_cast<unsigned char>(stgNo + 106) & 31)) & 1ul);
     } else {

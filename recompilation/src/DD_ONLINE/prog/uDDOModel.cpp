@@ -142,6 +142,7 @@ __attribute__((weak)) void uDDOModel::move() {
 }
 
 void uDDOModel::sync() {
+    // Approximate from the ELF
     if (mIsMaster) {
         cContextInterface::setShlDelte(mContextInterface.mpContextInstance, mContextInterface.mpContextCharacter, mShlDeleteBit);
     }
@@ -203,6 +204,7 @@ __attribute__((weak)) void uDDOModel::draw(cDraw* pDraw) {
 }
 
 void uDDOModel::kill() {
+    // Approximate from the ELF
     if (mpCtrl != nullptr) {
         if (mpCtrl->isEnable()) {
             mpCtrl->sendMasterParam();
@@ -349,6 +351,7 @@ __attribute__((weak)) void uDDOModel::setupContextPos(bool recvFlag) {
 }
 
 void uDDOModel::setupContextTarget(bool recvFlag) {
+    // Approximate from the ELF
     cContextInstance* t0 = mContextInterface.mpContextInstance;
     cContextCharacter* t1 = mContextInterface.mpContextCharacter;
     u32 uid = cContextInterface::getTargetUid(t0, t1);
@@ -459,6 +462,7 @@ __attribute__((weak)) void uDDOModel::changeDrawModelFlag(u32 flag, bool isOn) {
 }
 
 void uDDOModel::updatePtr() {
+    // Approximate from the ELF
     mComponentMgr.updatePtr();
     if (mpTarget != nullptr) {
         if (!mpTarget->isEnable()) {
@@ -615,6 +619,7 @@ __attribute__((weak)) void uDDOModel::applyWorldOffset(const MtVector3& offset, 
 }
 
 bool uDDOModel::invalidGroupKill() {
+    // Approximate from the ELF
     cpLayout* pCpLayout = getLayoutPtr();
     if (pCpLayout != nullptr) {
         if (pCpLayout->invalidGroupKill()) {
@@ -671,6 +676,7 @@ void uDDOModel::setMaster(bool is_master) {
 }
 
 void uDDOModel::throwMaster(s32 index) {
+    // Approximate from the ELF
     if (!mIsMaster) {
         return;
     }
@@ -921,6 +927,7 @@ void uDDOModel::callbackGuard_make(cHitInfo* pHitInfo) {
 }
 
 void uDDOModel::callbackGuard_calc(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo != nullptr) {
         if (pHitInfo->mpAtkModel != nullptr) {
             if (pHitInfo->mpDfdModel != nullptr) {
@@ -1091,6 +1098,7 @@ __attribute__((weak)) void uDDOModel::callbackHealedTest(cHitInfo* pHitInfo) {
 }
 
 void uDDOModel::callbackPush(uDDOModel* pModel, const MtVector3& push) {
+    // Approximate from the ELF
     if (pModel == nullptr) {
         return;
     }
@@ -1409,6 +1417,7 @@ void uDDOModel::makeGuardAttackInfo(cHitInfo* pHitInfo) {
 }
 
 void uDDOModel::makeGuardDefenceInfo(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo == nullptr) {
         return;
     }
@@ -1477,6 +1486,7 @@ __attribute__((weak)) void uDDOModel::releaseTouchTarget(uDDOModel* pRelease, nD
 }
 
 void uDDOModel::setTouch(uDDOModel* pReqOwner, bool isTouchSave) {
+    // Approximate from the ELF
     if (pReqOwner == nullptr) {
         return;
     }
@@ -1664,6 +1674,7 @@ const MtQuaternion& uDDOModel::getFinalQuat() {
 }
 
 f32 uDDOModel::getFinalAngleY() {
+    // Approximate from the ELF
     if (mpRotateCtrl != nullptr) {
         return mpRotateCtrl->getFinalAngleY();
     } else {
@@ -1751,6 +1762,7 @@ void uDDOModel::requestOutline(u32 outlineType) {
 }
 
 void uDDOModel::requestCommandCacheReset() {
+    // Approximate from the ELF
     mCommandCacheOffNow = true;
     if (mpEquip != nullptr) {
         uArmor* t0 = mpEquip->getArmor(0u);
@@ -1963,6 +1975,7 @@ void uDDOModel::setNowAtkAdjustUniqueId(u16 uniqueId) {
 }
 
 nCatch::CATCH_TYPE uDDOModel::getCatchType() {
+    // Approximate from the ELF
     if (getCatchCtrlPtr() != nullptr) {
         return static_cast<nCatch::CATCH_TYPE>(getCatchCtrlPtr()->mCatchType);
     } else {
@@ -2158,6 +2171,7 @@ __attribute__((weak)) cGeneralPoint* uDDOModel::getGeneralPointFast() {
 }
 
 void uDDOModel::releaseAsyncArc() {
+    // Approximate from the ELF
     if (mAsyncArc.mLength == 0) {
         if (mAsyncArc.mpArray != nullptr) {
             MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAsyncArc.mpArray));
@@ -2231,8 +2245,7 @@ inline uDDOModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 uDDOModel::MyDTI uDDOModel::DTI("uDDOModel", &::uModel::DTI, 9328ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uDDOModel::MyDTI::newInstance() const {
-    DDON_STUB("uDDOModel::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uDDOModel;
 }
 
 void uDDOModel::cOutLineController::setup(uDDOModel* pParent, u32 outlineNo, f32 Timer) {

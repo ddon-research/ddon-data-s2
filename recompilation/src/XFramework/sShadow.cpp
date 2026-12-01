@@ -93,6 +93,7 @@ void* sShadow::operator new(size_t sz, u32 align) {
 }
 
 void sShadow::reset() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -210,6 +211,7 @@ __attribute__((weak)) void sShadow::setupManagedShadow(cDraw* pdraw) {
 }
 
 void sShadow::setResourceNumber(u32 num) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -272,6 +274,7 @@ u32 sShadow::getResourceNumber() const {
 }
 
 void sShadow::setCacheEnabledViewNumber(u32 num) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -366,6 +369,7 @@ __attribute__((weak)) void sShadow::invalidateAllShadowMapCache() {
 }
 
 void sShadow::setShadowMapCacheEnable(bool enable) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -436,6 +440,7 @@ __attribute__((weak)) uintptr sShadow::allocShadowCacheID(const uintptr req_cach
 }
 
 void sShadow::freeShadowCacheID(const uintptr cache_id) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -528,6 +533,7 @@ u32 sShadow::getNodeNum() {
 }
 
 void sShadow::setNodeNum(u32 num) {
+    // Approximate from the ELF
     if (num < mNodes.mLength) {
         u32 v0_0 = mNodes.mLength;
         u32 v0_3 = num;

@@ -156,6 +156,7 @@ __attribute__((weak)) void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::numb
 }
 
 void nCaplink::NotifyDeviceSettingReqCtx::JsonParser::number(s64 value) {
+    // Approximate from the ELF
     if (mbAll) {
         mpParent->mAll = static_cast<s8>(static_cast<unsigned char>(value));
     } else {

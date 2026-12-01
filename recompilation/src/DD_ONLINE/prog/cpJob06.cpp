@@ -138,6 +138,7 @@ void* cpJob06::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) cpJob06::~cpJob06() {
+    // Approximate from the ELF
     if (mpAimEfcUnit != nullptr) {
         sUnit::getInstance()->remove(static_cast<cUnit*>(mpAimEfcUnit));
         if (mpAimEfcUnit != nullptr) {
@@ -328,6 +329,7 @@ void cpJob06::callbackHitLand() {
 }
 
 void cpJob06::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
     if (pAttacker == nullptr) {
         return;
@@ -340,6 +342,7 @@ void cpJob06::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 void cpJob06::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     uDDOModel* pAttacker = pHitInfo->mCommonInfo.getAttckerPtr();
     if (pAttacker == nullptr) {
         return;
@@ -372,8 +375,17 @@ void cpJob06::killAimEffect() {
 }
 
 __attribute__((weak)) void cpJob06::setDir(const MtVector3& dir) {
-    DDON_STUB("cpJob06::setDir")
-    /* stub */
+    if (mpAimEfcUnit != nullptr && mpEfcHandle != nullptr) {
+        MtMatrix tmat = MtMatrix::Identity;
+        bool isCalc = nDDOMath::calcRotateVectorYZ(tmat, dir, MtVector3::AxisX, MtVector3::AxisZ, MtVector3::Zero);
+        if (!isCalc) {
+            tmat = MtMatrix::Identity;
+        }
+    
+        MtQuaternion tquat = mpAimEfcUnit->mQuat;
+        tquat.setRotationMatrix(tmat);
+        mpAimEfcUnit->mQuat = tquat;
+    }
 }
 
 __attribute__((weak)) bool cpJob06::isCanShotMagicShot(bool level) {
@@ -387,6 +399,7 @@ __attribute__((weak)) bool cpJob06::isCanChantBackStep() {
 }
 
 bool cpJob06::isCanChantCancel() {
+    // Approximate from the ELF
     if (mpHuman->getActMgrPtr() != nullptr) {
         if (mpHuman->getActMgrPtr()->getActionNo() == 4144) {
             return false;
@@ -396,6 +409,7 @@ bool cpJob06::isCanChantCancel() {
 }
 
 bool cpJob06::isCanFloating() {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) != 0) {
         nHuman::GROW_NORMAL_SKILL_ENUM t1 = cHumanActId::getNormalSkillId(8206u, static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 13376)) + 40)));
@@ -437,6 +451,7 @@ bool cpJob06::isCanFloating() {
 }
 
 void cpJob06::shlHitCountTutorialFlg(s32 id) {
+    // Approximate from the ELF
     uHuman* t0 = mpHuman;
     if (!t0->isMaster()) {
         return;
@@ -466,6 +481,7 @@ void cpJob06::shlHitCountTutorialFlg(s32 id) {
 }
 
 bool cpJob06::checkSkillLevel(s32 ActNo, nHuman::HM_SKILL_LV skillLv) const {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         nHuman::GROW_NORMAL_SKILL_ENUM skillID = cHumanActId::getNormalSkillId(static_cast<u32>(ActNo), nHuman::JOB_ID_06);
         unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376);
@@ -794,6 +810,7 @@ __attribute__((weak)) bool cpJob06::getIsCanShotIceShot() {
 }
 
 bool cpJob06::isCanDispTargetMark() {
+    // Approximate from the ELF
     if (mpHuman != nullptr) {
         if (mpHuman->getActMgrPtr() != nullptr) {
             u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();

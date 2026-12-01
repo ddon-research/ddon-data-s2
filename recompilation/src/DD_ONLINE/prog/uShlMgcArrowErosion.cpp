@@ -199,6 +199,7 @@ const MtDTI& uShlConstErosion::getDTI() const {
 }
 
 void uShlConstErosion::setup() {
+    // Approximate from the ELF
     this->uShlBase::setup();
     const cShlParamBase* t0 = getShlParamBase();
     if (t0 == nullptr) {
@@ -283,6 +284,7 @@ void uShlMgcArrowErosion::updatePtr() {
 }
 
 void uShlMgcArrowErosion::updateSub() {
+    // Approximate from the ELF
     this->uShlSpeed::updateSub();
     const cShlParamBase* t0 = getShlParamBase();
     if (t0 != nullptr) {
@@ -350,6 +352,7 @@ inline uShlMgcArrowErosion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 uShlMgcArrowErosion::MyDTI uShlMgcArrowErosion::DTI("uShlMgcArrowErosion", &::uShlHoming::DTI, 11280ul, 0u, 0u);
 
 MtObject* uShlMgcArrowErosion::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uShlMgcArrowErosion;
 }
 
@@ -379,6 +382,7 @@ void uShlMgcArrowErosionCtrl::updatePtr() {
 }
 
 void uShlMgcArrowErosionCtrl::moveAfter() {
+    // Approximate from the ELF
     this->uShlBase::moveAfter();
     if (!isMaster()) {
         return;
@@ -432,6 +436,7 @@ inline uShlMgcArrowErosionCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 uShlMgcArrowErosionCtrl::MyDTI uShlMgcArrowErosionCtrl::DTI("uShlMgcArrowErosionCtrl", &::uShlBase::DTI, 11648ul, 0u, 0u);
 
 MtObject* uShlMgcArrowErosionCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uShlMgcArrowErosionCtrl;
 }
 

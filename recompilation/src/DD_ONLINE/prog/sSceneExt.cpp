@@ -131,26 +131,27 @@ void sSceneExt::loadTxd() {
 }
 
 __attribute__((weak)) void sSceneExt::loadTxd(rTexDetailEdit* pRes, sSceneExt::TEX_DETAIL_TYPE mode) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
             return;
         }
     }
-    if (mDetail[mode].mTable != nullptr) {
-        MtMemoryAllocator::getAllocator(sSceneExt::DTI)->memFree(static_cast<void*>(mDetail[mode].mTable));
-        mDetail[mode].mTable = nullptr;
+    if (mDetail[static_cast<unsigned int>(mode)].mTable != nullptr) {
+        MtMemoryAllocator::getAllocator(sSceneExt::DTI)->memFree(static_cast<void*>(mDetail[static_cast<unsigned int>(mode)].mTable));
+        mDetail[static_cast<unsigned int>(mode)].mTable = nullptr;
     }
     if (pRes != nullptr) {
-        mDetail[mode].num = pRes->mEditList.size();
-        void* t0 = MtMemoryAllocator::getAllocator(sSceneExt::DTI)->memAlloc(static_cast<size_t>(mDetail[mode].num) * 76, 16u);
-        mDetail[mode].mTable = static_cast<TexDetail*>(t0);
-        memset(t0, 0, static_cast<size_t>(mDetail[mode].num) * 76);
-        if (mDetail[mode].num != 0) {
+        mDetail[static_cast<unsigned int>(mode)].num = pRes->mEditList.size();
+        void* t0 = MtMemoryAllocator::getAllocator(sSceneExt::DTI)->memAlloc(static_cast<size_t>(mDetail[static_cast<unsigned int>(mode)].num) * 76, 16u);
+        mDetail[static_cast<unsigned int>(mode)].mTable = static_cast<TexDetail*>(t0);
+        memset(t0, 0, static_cast<size_t>(mDetail[static_cast<unsigned int>(mode)].num) * 76);
+        if (mDetail[static_cast<unsigned int>(mode)].num != 0) {
             for (unsigned int i0_2 = 0;;) {
                 rTexDetailEdit::DetailParam* t1 = pRes->getEditWork(i0_2);
                 if (t1 != nullptr) {
-                    TexDetail* t2 = mDetail[mode].mTable;
+                    TexDetail* t2 = mDetail[static_cast<unsigned int>(mode)].mTable;
                     MtString::STRING* t3 = t1->mPath.value;
                     u32 t4 = t1->mForm;
                     u32 t5 = t1->mType;
@@ -231,7 +232,7 @@ __attribute__((weak)) void sSceneExt::loadTxd(rTexDetailEdit* pRes, sSceneExt::T
                     t2[i0_2].mType = static_cast<signed char>(t5);
                     t2[i0_2].mIgnoreLimit = t6 != 0;
                 }
-                if ((i0_2 + 1u) < mDetail[mode].num) {
+                if ((i0_2 + 1u) < mDetail[static_cast<unsigned int>(mode)].num) {
                     i0_2 += 1u;
                 } else {
                     break;
@@ -248,14 +249,15 @@ __attribute__((weak)) void sSceneExt::loadTxd(rTexDetailEdit* pRes, sSceneExt::T
 }
 
 void sSceneExt::releaseTxd(sSceneExt::TEX_DETAIL_TYPE mode) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
         }
     }
-    if (mDetail[mode].mTable != nullptr) {
-        MtMemoryAllocator::getAllocator(sSceneExt::DTI)->memFree(static_cast<void*>(mDetail[mode].mTable));
-        mDetail[mode].mTable = nullptr;
+    if (mDetail[static_cast<unsigned int>(mode)].mTable != nullptr) {
+        MtMemoryAllocator::getAllocator(sSceneExt::DTI)->memFree(static_cast<void*>(mDetail[static_cast<unsigned int>(mode)].mTable));
+        mDetail[static_cast<unsigned int>(mode)].mTable = nullptr;
     }
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         return;

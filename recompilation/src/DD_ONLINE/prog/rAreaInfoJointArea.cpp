@@ -25,6 +25,7 @@ MT_CTSTR rAreaInfoJointArea::getExt() const {
 }
 
 rAreaInfoJointArea::~rAreaInfoJointArea() {
+    // Approximate from the ELF
     if (mAreaInfoJointArea.mLength != 0) {
         u32 v0_0 = mAreaInfoJointArea.mLength;
         unsigned int i0_3 = 0;
@@ -57,6 +58,7 @@ void rAreaInfoJointArea::createProperty(MtPropertyList& s) {
 }
 
 bool rAreaInfoJointArea::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     (&w)->writeU32(0x4A5241u);
     (&w)->writeU32(2u);

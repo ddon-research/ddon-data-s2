@@ -172,6 +172,7 @@ __attribute__((weak)) void uEffect::setEffectList(rEffectList* pEffectList) {
 }
 
 void uEffect::doFinish() {
+    // Approximate from the ELF
     if ((mSerialEffectType & 15u) == 1) {
         setSerialEffect(1u);
     }
@@ -200,6 +201,7 @@ void uEffect::doClear() {
 }
 
 void uEffect::doKeepHoldOff() {
+    // Approximate from the ELF
     if ((mSerialEffectType & 15u) == 2) {
         setSerialEffect(1u);
     }
@@ -215,12 +217,14 @@ void uEffect::doKeepHoldOff() {
 }
 
 bool uEffect::getUGInvalidMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 2) >> 1);
 }
 
 static auto ddon_emit_0x01b65a70 __attribute__((used)) = &uEffect::setUGInvalidMode;
 
 bool uEffect::getConstUpdateMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 4) >> 2);
 }
 
@@ -230,30 +234,35 @@ __attribute__((weak)) void uEffect::setConstUpdateMode(bool Mode) {
 }
 
 bool uEffect::getSeStopMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 64) >> 6);
 }
 
 static auto ddon_emit_0x01b65ab0 __attribute__((used)) = &uEffect::setSeStopMode;
 
 bool uEffect::getParentSymmetryMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) >> 7);
 }
 
 static auto ddon_emit_0x01b65b70 __attribute__((used)) = &uEffect::setParentSymmetryMode;
 
 bool uEffect::getJointFixMode() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) & 64) >> 6);
 }
 
 static auto ddon_emit_0x01b65ba0 __attribute__((used)) = &uEffect::setJointFixMode;
 
 bool uEffect::getChainResetFlag() const {
+    // Approximate from the ELF
     return static_cast<bool>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 274)) & 1);
 }
 
 static auto ddon_emit_0x01b65bd0 __attribute__((used)) = &uEffect::setChainResetFlag;
 
 bool uEffect::getJointUpdateFlag() const {
+    // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 273)) >> 7);
 }
 
@@ -275,6 +284,7 @@ void uEffect::setParticle3DScale(const MtVector3& Particle3DScale) {
 static auto ddon_emit_0x01b65d80 __attribute__((used)) = &uEffect::getLifeFrame;
 
 void uEffect::setLifeFrame(u32 LifeFrame) {
+    // Approximate from the ELF
     if ((static_cast<unsigned int>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 484)) >> 16) == LifeFrame) {
         return;
     }
@@ -309,6 +319,7 @@ static auto ddon_emit_0x01b66060 __attribute__((used)) = &uEffect::setWaitFrameC
 static auto ddon_emit_0x01b66140 __attribute__((used)) = &uEffect::getFlagBitNum;
 
 bool uEffect::getGroupFlagBit(u32 No) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mGroupFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
@@ -318,6 +329,7 @@ __attribute__((weak)) void uEffect::setGroupFlagBit(bool Flag, u32 No) {
 }
 
 bool uEffect::getMaterialFlagBit(u32 No) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
@@ -409,6 +421,7 @@ void uEffect::setParam(rEffectList* pEffectList, u32 GroupFlag, u32 MaterialFlag
 }
 
 void uEffect::setChildUnitLevel(uEffect* pEffect) {
+    // Approximate from the ELF
     mChildUnitLevel = ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(pEffect) + 484)) + 0x100000000000000ul) >> 56;
 }
 
@@ -498,6 +511,7 @@ __attribute__((weak)) uEffect* uEffect::openEffect() {
 }
 
 void uEffect::restart() {
+    // Approximate from the ELF
     this->uBaseEffect::restart();
     mStatus = mStatus | 0x100000u;
     mLifeTimer = (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 484)) >> 16;
@@ -509,6 +523,7 @@ __attribute__((weak)) bool uEffect::createGenerator() {
 }
 
 __attribute__((weak)) void uEffect::releaseGenerator() {
+    // Approximate from the ELF
     if (mpManager != nullptr) {
         for (cParticleManager* v0_5 = mpManager;;) {
             cParticleManager* t0 = v0_5->mpNext;
@@ -598,6 +613,7 @@ void uEffect::setupUnitGenerator() {
 }
 
 void uEffect::setupUnit() {
+    // Approximate from the ELF
     if (mJointNum != 0) {
         cEffectJoint* v0_0 = mJoint;
         for (unsigned int i0_1 = 0;;) {
@@ -734,8 +750,17 @@ __attribute__((weak)) void uEffect::requestSoundSe(cParticleManager* pManager) {
 }
 
 __attribute__((weak)) void uEffect::stopSoundSe(cParticleManager* pManager) {
-    DDON_STUB("uEffect::stopSoundSe")
-    /* stub */
+    rSoundRequest* pSoundRequest = pManager->getSoundRequest();
+    if (pSoundRequest != nullptr) {
+        if ((mStatus & 0x400000u) != 0) {
+            sSound::getInstance()->stopSe(pSoundRequest, pManager->mSeReqNo,
+                                         reinterpret_cast<uintptr>(pManager), false);
+        } else if ((pManager->mSeOptionFlag & rEffectList::SE_OPTION_FLAG_SYNCHRO_KEY_OFF) != 0 ||
+                   sSound::getInstance()->getSeIsLoop(pSoundRequest, pManager->mSeReqNo)) {
+            sSound::getInstance()->keyOffSe(pSoundRequest, pManager->mSeReqNo,
+                                           reinterpret_cast<uintptr>(pManager), false);
+        }
+    }
 }
 
 __attribute__((weak)) bool uEffect::createParticleManager() {

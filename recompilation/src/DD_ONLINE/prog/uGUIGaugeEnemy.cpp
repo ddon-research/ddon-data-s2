@@ -172,8 +172,25 @@ __attribute__((weak)) bool uGUIGaugeEnemy::updateScaling() {
 }
 
 __attribute__((weak)) void uGUIGaugeEnemy::updateName() {
-    DDON_STUB("uGUIGaugeEnemy::updateName")
-    /* stub */
+    if (mpCharacter == nullptr || !mpCharacter->isEnable()) {
+        return;
+    }
+    
+    nGUIExt::StringEnemyName name;
+    static_cast<sGUIExt*>(sGUI::getInstance())->getEnemyName(name, mpCharacter);
+    
+    if (&mNameEnemy != &name) {
+        // workaround
+        const char* t1 = reinterpret_cast<const char*>(&name) + sizeof(u32);
+        const char* t2 = reinterpret_cast<const char*>(&mNameEnemy) + sizeof(u32);
+        if (strcmp(t2, t1) != 0) {
+            memcpy(&mNameEnemy, &name, sizeof(name));
+            setObjectMessage(mData.mpOBJ_msg_name_m_name, t2, 0u, false);
+        }
+    }
+    
+    CenteringName(mData.mpOBJ_msg_name_m_lang, mData.mpOBJ_msg_name_m_lv,
+                  mData.mpOBJ_msg_name_m_name, mSpacingLvAndLvNum, mSpacingLvNumAndName);
 }
 
 void uGUIGaugeEnemy::updateExit() {
@@ -205,8 +222,7 @@ inline uGUIGaugeEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uGUIGaugeEnemy::MyDTI uGUIGaugeEnemy::DTI("uGUIGaugeEnemy", &::uGUIBase::DTI, 3488ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIGaugeEnemy::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGaugeEnemy::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIGaugeEnemy;
 }
 
 void uGUIGaugeEnemy::TargetIcon::setup(uGUIBase* base, u32 instId, u32 pawnIconSeqId) {
@@ -290,6 +306,7 @@ uGUIGaugeEnemy::RageShrinkIcon::RageShrinkIcon() {
 }
 
 void uGUIGaugeEnemy::RageShrinkIcon::setup(uGUIBase* base, u32 instId_null_angericon, u32 instId_angericon) {
+    // Approximate from the ELF
     if (base != nullptr) {
         mpINST_Null_angericon = static_cast<cGUIInstNull*>(base->getInstance(instId_null_angericon, false));
         cGUIInstance* t0 = base->getInstance(instId_angericon, false);
@@ -319,6 +336,7 @@ __attribute__((weak)) bool uGUIGaugeEnemy::RageShrinkIcon::update(const uCharact
 }
 
 uGUIGaugeEnemy::RageShrinkIcon::STATE uGUIGaugeEnemy::RageShrinkIcon::checkState(const uCharacter* character, bool isAngerDamage) const {
+    // Approximate from the ELF
     if (character != nullptr) {
         if ((character->uDDOModel::mUnitId & 2u) != 0) {
             if (static_cast<const uEnemy*>(character)->isActiveRageShrink()) {
@@ -363,6 +381,7 @@ bool uGUIGaugeEnemy::IOcdIcon::isOcdActive(u32 ocdId) const {
 }
 
 bool uGUIGaugeEnemy::IOcdIcon::isOcdAccumulating(u32 ocdId) const {
+    // Approximate from the ELF
     if (mCharacter.getOcdCtrlPtr() != nullptr) {
         if (mCharacter.getOcdCtrlPtr()->getOcdAccumulation(ocdId) > 0.0f) {
             return true;

@@ -52,6 +52,7 @@ const MtDTI& rLayout::getDTI() const {
 }
 
 rLayout::~rLayout() {
+    // Approximate from the ELF
     destruct();
 }
 
@@ -681,6 +682,7 @@ __attribute__((weak)) void rLayout::destruct() {
 }
 
 void rLayout::clear() {
+    // Approximate from the ELF
     mpArray = nullptr;
     mArrayNum = 0;
     mLotType = TYPE_SCR;
@@ -770,6 +772,7 @@ MT_CTSTR rLayout::typeKeyWord[5] = {
 };
 
 MtObject* rLayout::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) rLayout;
 }
 
@@ -951,10 +954,12 @@ void rLayout::SetInfo::setGroup(u32 group) {
 }
 
 s32 rLayout::SetInfo::getSplitX() const {
+    // Approximate from the ELF
     return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 28);
 }
 
 s32 rLayout::SetInfo::getSplitZ() const {
+    // Approximate from the ELF
     return *reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(this) + 30);
 }
 

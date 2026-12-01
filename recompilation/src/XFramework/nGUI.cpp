@@ -68,6 +68,7 @@ const MtDTI& nGUI::Language::getDTI() const {
 }
 
 MT_CTSTR nGUI::Language::getLanguageShortName(nGUI::LANGUAGE language) {
+    // Approximate from the ELF
     if (static_cast<unsigned int>(language) <= 21) {
         return ::nGUI::Language::LANGUAGE_SHORT_NAME[static_cast<int>(language)];
     } else {
@@ -105,8 +106,7 @@ MT_CTSTR nGUI::Language::LANGUAGE_SHORT_NAME[22] = {
 };
 
 __attribute__((weak)) MtObject* nGUI::Language::MyDTI::newInstance() const {
-    DDON_STUB("nGUI::Language::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(Language::DTI)->memAlloc(sizeof(Language), 16u, Language::DTI.getID())) Language;
 }
 
 const MtDTI& nGUI::BlendState::getDTI() const {
@@ -118,8 +118,7 @@ inline nGUI::BlendState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 nGUI::BlendState::MyDTI nGUI::BlendState::DTI("nGUI::BlendState", &::MtObject::DTI, 8ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nGUI::BlendState::MyDTI::newInstance() const {
-    DDON_STUB("nGUI::BlendState::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(BlendState::DTI)->memAlloc(sizeof(BlendState), 16u, BlendState::DTI.getID())) BlendState;
 }
 
 __attribute__((weak)) nGUI::MTAG* nGUI::MessageDrawState::searchDrawMTag(nGUI::MTAG* pMTag, nDraw::Texture* pTexture) const {
@@ -128,6 +127,7 @@ __attribute__((weak)) nGUI::MTAG* nGUI::MessageDrawState::searchDrawMTag(nGUI::M
 }
 
 nGUI::MTAG* nGUI::MessageDrawState::searchDrawExtendMTag(nGUI::MTAG* pMTag, nGUI::MTAG* pExtendMTag) const {
+    // Approximate from the ELF
     if (pMTag != nullptr) {
         for (nGUI::MTAG* pTempMTag = pMTag;;) {
             if (pTempMTag->type == 22) {
@@ -146,6 +146,7 @@ nGUI::MTAG* nGUI::MessageDrawState::searchDrawExtendMTag(nGUI::MTAG* pMTag, nGUI
 }
 
 nGUI::MTAG* nGUI::MessageDrawState::searchDrawLineMTag(nGUI::MTAG* pMTag, nGUI::MTAG* pLineMTag) const {
+    // Approximate from the ELF
     if (pMTag != nullptr) {
         for (nGUI::MTAG* pTempMTag = pMTag;;) {
             if (pTempMTag->type == 24) {
@@ -172,7 +173,6 @@ inline nGUI::SamplerState::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 nGUI::SamplerState::MyDTI nGUI::SamplerState::DTI("nGUI::SamplerState", &::MtObject::DTI, 8ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nGUI::SamplerState::MyDTI::newInstance() const {
-    DDON_STUB("nGUI::SamplerState::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(SamplerState::DTI)->memAlloc(sizeof(SamplerState), 16u, SamplerState::DTI.getID())) SamplerState;
 }
 

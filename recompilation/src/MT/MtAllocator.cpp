@@ -117,6 +117,7 @@ __attribute__((weak)) void MtDefaultAllocator::memFree(void* padr) {
 }
 
 size_t MtDefaultAllocator::memSize(void* padr) {
+    // Approximate from the ELF
     if (padr != nullptr) {
         return static_cast<size_t>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(padr) + -8));
     } else {

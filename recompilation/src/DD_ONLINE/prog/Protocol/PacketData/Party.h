@@ -207,6 +207,25 @@ inline void* CDataPartyMember::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataPartyMember::CDataPartyMember() {
+    this->m_ucMemberType = 0;
+    this->m_ucSessionStatus = 0;
+    this->m_ucAnyValueList[4] = 0;
+    this->m_ucAnyValueList[5] = 0;
+    this->m_ucAnyValueList[6] = 0;
+    this->m_ucAnyValueList[7] = 0;
+    this->m_bIsLeader = false;
+    this->m_bIsPawn = false;
+    this->m_bIsPlayEntry = false;
+    this->m_ucJoinState = 0;
+    this->m_ucAnyValueList[0] = 0;
+    this->m_ucAnyValueList[1] = 0;
+    this->m_ucAnyValueList[2] = 0;
+    this->m_ucAnyValueList[3] = 0;
+    this->m_nMemberIndex = 0;
+    this->m_unPawnId = 0;
+}
+
 inline void* CDataPartyMemberMaxNum::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

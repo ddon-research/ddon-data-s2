@@ -27,6 +27,7 @@ inline CDataDLCLineupBought::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataDLCLineupBought::MyDTI CDataDLCLineupBought::DTI("CDataDLCLineupBought", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
 
 MtObject* CDataDLCLineupBought::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataDLCLineupBought;
 }
 
@@ -47,6 +48,7 @@ inline CDataDLCLineupHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataDLCLineupHistory::MyDTI CDataDLCLineupHistory::DTI("CDataDLCLineupHistory", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataDLCLineupHistory::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataDLCLineupHistory;
 }
 

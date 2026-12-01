@@ -30,6 +30,7 @@ void* cAreaReleaseManager::operator new(size_t sz, u32 align) {
 }
 
 bool cAreaReleaseManager::isAreaRelease(u16 id) const {
+    // Approximate from the ELF
     if (mAreaReleaseInfo.mLength != 0) {
         u32 i = 0;
         do {
@@ -67,6 +68,7 @@ __attribute__((weak)) bool cAreaReleaseManager::getAreaReleaseInfo() {
 }
 
 void cAreaReleaseManager::resetAreaRelease() {
+    // Approximate from the ELF
     if (mAreaReleaseInfo.mLength != 0) {
         u32 v0_0 = mAreaReleaseInfo.mLength;
         unsigned int i0_3 = 0;
@@ -95,6 +97,7 @@ void cAreaReleaseManager::resetAreaRelease() {
 }
 
 void cAreaReleaseManager::resetAreaReleaseByRankUp() {
+    // Approximate from the ELF
     if (mAreaReleaseInfoByRankUp.mLength != 0) {
         u32 v0_0 = mAreaReleaseInfoByRankUp.mLength;
         unsigned int i0_3 = 0;
@@ -144,6 +147,7 @@ __attribute__((weak)) void cAreaReleaseManager::callbackInstanceAreaReset() {
 }
 
 bool cAreaReleaseManager::isEnableSendMsg() {
+    // Approximate from the ELF
     u32 i = 0;
     do {
         sContextManager* t0 = sContextManager::getInstance();
@@ -166,6 +170,7 @@ cAreaReleaseManager::cAreaReleaseManager() {
 }
 
 __attribute__((noinline)) cAreaReleaseManager::~cAreaReleaseManager() {
+    // Approximate from the ELF
     if (mAreaReleaseInfo.mLength != 0) {
         u32 v0_0 = mAreaReleaseInfo.mLength;
         unsigned int i0_3 = 0;

@@ -101,5 +101,6 @@ template const MtDTI& uShlIntervalHit<uShlStick>::getDTI() const;
 
 template uShlIntervalHit<uShlBase>::~uShlIntervalHit();
 
+// Approximate from the ELF
 template uShlIntervalHit<uShlStick>::~uShlIntervalHit();
 

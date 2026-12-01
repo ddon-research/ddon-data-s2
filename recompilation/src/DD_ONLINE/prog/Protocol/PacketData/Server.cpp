@@ -27,6 +27,7 @@ inline CDataGameServerListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 CDataGameServerListInfo::MyDTI CDataGameServerListInfo::DTI("CDataGameServerListInfo", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataGameServerListInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataGameServerListInfo;
 }
 
@@ -99,6 +100,7 @@ inline CDataWorldInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 CDataWorldInfo::MyDTI CDataWorldInfo::DTI("CDataWorldInfo", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataWorldInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataWorldInfo;
 }
 

@@ -52,6 +52,7 @@ void cShlParamAlchemyTrap::createProperty(MtPropertyList& s) {
 }
 
 void cShlParamAlchemyTrap::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     mHp = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 356);
     mPushCollisionNo = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 360);
@@ -133,6 +134,7 @@ cShlParamAlchemyTrapAttack::cShlParamAlchemyTrapAttack() {
 }
 
 cShlParamAlchemyTrapAttack::~cShlParamAlchemyTrapAttack() {
+    // Approximate from the ELF
 }
 
 void cShlParamAlchemyTrapAttack::createProperty(MtPropertyList& s) {
@@ -200,6 +202,7 @@ const MtDTI& uShlAlchemyTrapAttack::getDTI() const {
 }
 
 uShlAlchemyTrapAttack::uShlAlchemyTrapAttack() {
+    // Approximate from the ELF
     mKnockBackPos = MtVector3::Zero;
     mFlgNextTrap = false;
 }
@@ -224,6 +227,7 @@ inline uShlAlchemyTrapAttack::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 uShlAlchemyTrapAttack::MyDTI uShlAlchemyTrapAttack::DTI("uShlAlchemyTrapAttack", &::uShlBase::DTI, 10960ul, 0u, 0u);
 
 MtObject* uShlAlchemyTrapAttack::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uShlAlchemyTrapAttack;
 }
 

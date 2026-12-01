@@ -107,6 +107,7 @@ inline uShlLaser::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 uShlLaser::MyDTI uShlLaser::DTI("uShlLaser", &::uShlBase::DTI, 10976ul, 0u, 0u);
 
 MtObject* uShlLaser::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uShlLaser;
 }
 

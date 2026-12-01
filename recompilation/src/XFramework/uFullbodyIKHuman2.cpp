@@ -145,6 +145,7 @@ MtUI* uFullbodyIKHuman2::createUI(MtProperty& prop) {
 }
 
 __attribute__((weak)) void uFullbodyIKHuman2::updateFullbodyIK() {
+    // Approximate from the ELF
     if (mpTargetModel == nullptr) {
         return;
     }
@@ -347,6 +348,7 @@ __attribute__((weak)) uFullbodyIKHuman2::FBIK_JOINT uFullbodyIKHuman2::getFBIKJo
 }
 
 uFullbodyIKHuman2::Node* uFullbodyIKHuman2::getNode(uFullbodyIKHuman2::FBIK_JOINT JointNo) {
+    // Approximate from the ELF
     if (static_cast<int>(JointNo) <= 254) {
         if (static_cast<int>(JointNo) <= 9) {
             switch (JointNo) {
@@ -643,6 +645,7 @@ inline uFullbodyIKHuman2::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 uFullbodyIKHuman2::Node::MyDTI uFullbodyIKHuman2::Node::DTI("uFullbodyIKHuman2::Node", &::MtObject::DTI, 272ul, 0u, 0u);
 
 MtObject* uFullbodyIKHuman2::Node::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uFullbodyIKHuman2::Node;
 }
 

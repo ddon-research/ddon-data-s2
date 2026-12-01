@@ -82,6 +82,7 @@ void uGUIPopCnvWnd::adjustScale() {
 }
 
 void uGUIPopCnvWnd::applyCandidateList(const nInputText::CandidateList& candidateList, const MtRectF& compositionRect, bool isDispCompositionRectSide) {
+    // Approximate from the ELF
     if (candidateList.getCandidateListCount() == 0) {
         return;
     }
@@ -119,7 +120,6 @@ inline uGUIPopCnvWnd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uGUIPopCnvWnd::MyDTI uGUIPopCnvWnd::DTI("uGUIPopCnvWnd", &::uGUIBase::DTI, 27136ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopCnvWnd::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopCnvWnd::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIPopCnvWnd;
 }
 

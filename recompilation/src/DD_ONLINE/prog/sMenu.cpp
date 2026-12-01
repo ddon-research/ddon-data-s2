@@ -64,6 +64,7 @@ __attribute__((weak)) void sMenu::reset() {
 }
 
 bool sMenu::isMaskMenu(const nMenu::MENU_PARTS* pParts, u32 index) {
+    // Approximate from the ELF
     if (pParts != nullptr) {
         const u32 t0 = pParts[index].attr;
         bool t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader();
@@ -89,6 +90,7 @@ bool sMenu::isMaskMenu(const nMenu::MENU_PARTS* pParts, u32 index) {
 }
 
 bool sMenu::isMaskMenu(const nMenu::MENU_PARTS& Parts) {
+    // Approximate from the ELF
     const u32 t0 = Parts.attr;
     bool t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader();
     bool t2 = sContextManager::getInstance()->isExistPartyPawn(static_cast<u8>(1), 0u, false);
@@ -110,6 +112,7 @@ bool sMenu::isMaskMenu(const nMenu::MENU_PARTS& Parts) {
 }
 
 bool sMenu::checkMask(u32 attr) {
+    // Approximate from the ELF
     bool isLeader = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader();
     bool t0 = sContextManager::getInstance()->isExistPartyPawn(static_cast<u8>(1), 0u, false);
     if (((attr >> 8) & 1u) != 0) {
@@ -155,6 +158,7 @@ void sMenu::updateMenu(cMenuBase* pMenu) {
 }
 
 bool sMenu::checkMoveMenu(cMenuBase* pMenu, bool checkNowMove) {
+    // Approximate from the ELF
     if (mMenuArray.mLength != 0) {
         unsigned int i1 = 0;
         do {

@@ -73,6 +73,7 @@ void cQuestPhaseState001::resetReturnPlayerId() {
 }
 
 bool cQuestPhaseState001::isReturnPlayer(u32 characterId) const {
+    // Approximate from the ELF
     u32 i = 0;
     const unsigned int* p2 = &mReturnPlayerId[0];
     do {
@@ -151,6 +152,7 @@ inline cQuestPhaseState001::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cQuestPhaseState001::MyDTI cQuestPhaseState001::DTI("cQuestPhaseState001", &::cQuestPhaseState::DTI, 48ul, 0u, 0u);
 
 MtObject* cQuestPhaseState001::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cQuestPhaseState001;
 }
 

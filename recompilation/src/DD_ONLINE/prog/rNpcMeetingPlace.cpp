@@ -64,11 +64,13 @@ template cNpcMeetingPlace* rTbl2<cNpcMeetingPlace>::getData(unsigned int);
 
 template bool rTbl2<cNpcMeetingPlace>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cNpcMeetingPlace>::loadCore(MtDataReader&);
 
 template const cNpcMeetingPlace* rTbl2<cNpcMeetingPlace>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cNpcMeetingPlace>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cNpcMeetingPlace>::~rTbl2();
 

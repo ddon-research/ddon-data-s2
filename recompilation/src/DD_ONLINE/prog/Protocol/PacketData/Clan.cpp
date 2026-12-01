@@ -43,6 +43,7 @@ inline CDataClanConciergeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 CDataClanConciergeInfo::MyDTI CDataClanConciergeInfo::DTI("CDataClanConciergeInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataClanConciergeInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClanConciergeInfo;
 }
 
@@ -154,8 +155,21 @@ inline CDataClanMemberInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 CDataClanMemberInfo::MyDTI CDataClanMemberInfo::DTI("CDataClanMemberInfo", &::CPacketDataBase::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataClanMemberInfo::MyDTI::newInstance() const {
-    DDON_STUB("CDataClanMemberInfo::MyDTI::newInstance")
+MtObject* CDataClanMemberInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataClanMemberInfo;
+}
+
+const MtDTI& CDataClanNoticePackage::getDTI() const {
+    return CDataClanNoticePackage::DTI;
+}
+
+inline CDataClanNoticePackage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataClanNoticePackage::MyDTI CDataClanNoticePackage::DTI("CDataClanNoticePackage", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* CDataClanNoticePackage::MyDTI::newInstance() const {
+    DDON_STUB("CDataClanNoticePackage::MyDTI::newInstance")
     return nullptr;
 }
 
@@ -171,9 +185,9 @@ inline CDataClanParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 CDataClanParam::MyDTI CDataClanParam::DTI("CDataClanParam", &::CPacketDataBase::DTI, 264ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataClanParam::MyDTI::newInstance() const {
-    DDON_STUB("CDataClanParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataClanParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataClanParam;
 }
 
 const MtDTI& CDataClanPartnerPawnInfo::getDTI() const {
@@ -209,6 +223,7 @@ inline CDataClanScoutEntryInviteInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 CDataClanScoutEntryInviteInfo::MyDTI CDataClanScoutEntryInviteInfo::DTI("CDataClanScoutEntryInviteInfo", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* CDataClanScoutEntryInviteInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClanScoutEntryInviteInfo;
 }
 
@@ -261,6 +276,7 @@ inline CDataClanSearchParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataClanSearchParam::MyDTI CDataClanSearchParam::DTI("CDataClanSearchParam", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataClanSearchParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClanSearchParam;
 }
 
@@ -281,6 +297,7 @@ inline CDataClanSearchResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataClanSearchResult::MyDTI CDataClanSearchResult::DTI("CDataClanSearchResult", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataClanSearchResult::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClanSearchResult;
 }
 
@@ -338,6 +355,7 @@ inline CDataClanShopBuffItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataClanShopBuffItem::MyDTI CDataClanShopBuffItem::DTI("CDataClanShopBuffItem", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataClanShopBuffItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClanShopBuffItem;
 }
 
@@ -398,6 +416,7 @@ inline CDataClanShopFunctionItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 CDataClanShopFunctionItem::MyDTI CDataClanShopFunctionItem::DTI("CDataClanShopFunctionItem", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataClanShopFunctionItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClanShopFunctionItem;
 }
 
@@ -450,6 +469,7 @@ inline CDataClanUserParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataClanUserParam::MyDTI CDataClanUserParam::DTI("CDataClanUserParam", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataClanUserParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClanUserParam;
 }
 

@@ -39,6 +39,7 @@ cParticleGeneratorAdhesion::cParticleGeneratorAdhesion() {
 }
 
 cParticleGeneratorAdhesion::~cParticleGeneratorAdhesion() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cParticleGeneratorAdhesion::initParam() {
@@ -93,6 +94,7 @@ cParticleGeneratorPolygon::~cParticleGeneratorPolygon() {
 }
 
 bool cParticleGeneratorPolygon::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
+    // Approximate from the ELF
     if (this->cParticleGenerator::constructParam(pOwner, ListNo, ManagerNo)) {
         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpParticleParam) + 424)) != 0) {
             return constructParticleMapping(288u, 32u);

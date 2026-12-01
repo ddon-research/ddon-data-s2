@@ -145,6 +145,7 @@ __attribute__((weak)) bool cpSoftBody::setSoftBody(uModel* pOwner, rDeformWeight
 }
 
 bool cpSoftBody::isSoftBodyDraw() {
+    // Approximate from the ELF
     if (mprDeformWeightMap != nullptr) {
         if (mpSimSoftBody != nullptr) {
             if (mIsActive) {
@@ -223,6 +224,7 @@ void cpSoftBody::setActive(bool isFlag) {
 }
 
 void cpSoftBody::setOwner(MtObject* pOwner) {
+    // Approximate from the ELF
     mpOwner = pOwner;
     const MtDTI& t0 = pOwner->getDTI();
     MT_CTSTR v0_1 = uModel::DTI.mName;

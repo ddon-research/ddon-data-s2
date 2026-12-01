@@ -114,6 +114,7 @@ u32 uGeometry3::getUseGroupID() const {
 }
 
 void uGeometry3::setUseGroupID(u32 NewTargetGroupID) {
+    // Approximate from the ELF
     if (mUseGroupID == NewTargetGroupID) {
         return;
     }
@@ -144,6 +145,7 @@ u32 uGeometry3::getUseGroupIndex() const {
 }
 
 void uGeometry3::setUseGroupIndex(u32 NewGroupIndex) {
+    // Approximate from the ELF
     if (mUseGroupIndex == NewGroupIndex) {
         return;
     }
@@ -170,6 +172,7 @@ void uGeometry3::setUseGroupIndex(u32 NewGroupIndex) {
 }
 
 __attribute__((weak)) void uGeometry3::setGeometryToColliderNode(sCollision::Node* pTargetNode) {
+    // Approximate from the ELF
     if (pTargetNode == nullptr) {
         return;
     } else {

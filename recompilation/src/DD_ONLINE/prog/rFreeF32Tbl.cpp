@@ -51,18 +51,21 @@ f32 rFreeF32Tbl::getTagF32(u32 tag, f32 def) {
 }
 
 MtVector3 rFreeF32Tbl::getTagVec3(u32 tag, const MtVector3& def) {
+    // Approximate from the ELF
     u32 idx = getTagIndex(tag);
     unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 0);
     return getIndexVec3(idx, def);
 }
 
 MtVector4 rFreeF32Tbl::getTagVec4(u32 tag, const MtVector4& def) {
+    // Approximate from the ELF
     u32 idx = getTagIndex(tag);
     unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 0);
     return getIndexVec4(idx, def);
 }
 
 u32 rFreeF32Tbl::getTagIndex(u32 tag) {
+    // Approximate from the ELF
     u32 v2_0;
     if (mpHeader == nullptr) {
         v2_0 = 0;

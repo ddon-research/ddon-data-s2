@@ -41,6 +41,7 @@ void MtNetCore::createProperty(MtPropertyList& s) {
 }
 
 void MtNetCore::addDependency(MtNetObject* obj) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -65,6 +66,7 @@ void MtNetCore::addDependency(MtNetObject* obj) {
 }
 
 void MtNetCore::removeDependency(MtNetObject* obj) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -89,6 +91,7 @@ void MtNetCore::removeDependency(MtNetObject* obj) {
 }
 
 void MtNetCore::addContext(MtNetContext* context) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -113,6 +116,7 @@ void MtNetCore::addContext(MtNetContext* context) {
 }
 
 void MtNetCore::removeContext(MtNetContext* context) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -142,6 +146,7 @@ __attribute__((weak)) void MtNetCore::move() {
 }
 
 void MtNetCore::reset() {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

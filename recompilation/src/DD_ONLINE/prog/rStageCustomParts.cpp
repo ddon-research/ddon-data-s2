@@ -41,6 +41,7 @@ MT_CTSTR rStageCustomParts::getExt() const {
 }
 
 __attribute__((weak)) void rStageCustomParts::destruct() {
+    // Approximate from the ELF
     if (mArrayInfoNum != 0) {
         for (unsigned int i0_3 = 0;;) {
             mpArrayInfo[i0_3].~Info();
@@ -105,6 +106,7 @@ __attribute__((weak)) bool rStageCustomParts::load(MtStream& in) {
 }
 
 bool rStageCustomParts::save(MtStream& out) {
+    // Approximate from the ELF
     MtDataWriter w(out, 4096u, 4096u);
     w.MtDataWriter::writeU32(0x706373u);
     w.MtDataWriter::writeU32(17u);
@@ -177,6 +179,7 @@ MT_CTSTR rStageCustomParts::getFilterName(u32 index) {
 }
 
 rStageCustomParts::Info* rStageCustomParts::searchInfo(u32 areaNo) const {
+    // Approximate from the ELF
     if (getInfoNum() != 0) {
         for (unsigned int i0_3 = 0;;) {
             if (getInfo(i0_3)->mAreaNo == areaNo) {
@@ -239,6 +242,7 @@ __attribute__((noinline)) rStageCustomParts::Info::Info() {
 }
 
 rStageCustomParts::Info::~Info() {
+    // Approximate from the ELF
 }
 
 void rStageCustomParts::Info::createProperty(MtPropertyList& s) {

@@ -115,6 +115,7 @@ __attribute__((weak)) u32 cGUIFloorManager::getHouseTopNum(u32 idx) {
 }
 
 s32 cGUIFloorManager::getFloorGroupNo(u32 idx) {
+    // Approximate from the ELF
     if (idx != 0xFFFFFFFFu) {
         if (idx < mParamArray.mLength) {
             return static_cast<cGUIFloorManager::cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->getFloorGroupNo();
@@ -144,6 +145,7 @@ __attribute__((weak)) s32 cGUIFloorManager::getFloorIdFromPos(const MtVector3& v
 }
 
 void cGUIFloorManager::setFloorBaseIdOfs(u32 idx, s32 sFloorBaseIdOfs) {
+    // Approximate from the ELF
     if (idx == 0xFFFFFFFFu) {
         return;
     }

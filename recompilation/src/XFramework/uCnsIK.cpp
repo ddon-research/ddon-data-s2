@@ -77,6 +77,7 @@ MtUI* uCnsIK::createUI(MtProperty& prop) {
 }
 
 void uCnsIK::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
     this->uConstraint::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mpCnsIKRes", "resource", reinterpret_cast<MT_MFUNC>(&::uCnsIK::getResource), reinterpret_cast<MT_MFUNC>(&::uCnsIK::setResource), 0u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), "Dir", reinterpret_cast<s32*>(&(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 484))), 0u, 0u);
@@ -227,6 +228,7 @@ __attribute__((weak)) void uCnsIK::setJointInfoNum(s32 Num) {
 static auto ddon_emit_0x01b67300 __attribute__((used)) = &uCnsIK::getJointInfoNum;
 
 u32 uCnsIK::getDependentJointNum() {
+    // Approximate from the ELF
     if (mEffectorTargetModelEnable) {
         if (mpEffectorTargetModel != nullptr) {
             if (mpEffectorTargetModel->mJointTable[*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 3832)] != 0xFF) {
@@ -252,6 +254,7 @@ u32 uCnsIK::getDependentJointNum() {
 }
 
 uModel::Joint* uCnsIK::getDependentJoint(u32 Idx) {
+    // Approximate from the ELF
     if (mEffectorTargetModelEnable) {
         if (!mUpVectorTargetModelEnable) {
             if (mpEffectorTargetModel != nullptr) {
@@ -297,6 +300,7 @@ __attribute__((weak)) void uCnsIK::draw(cDraw* pDraw) {
 }
 
 void uCnsIK::setPri(u32 Pri) {
+    // Approximate from the ELF
     this->uConstraint::setPri(Pri);
     for (s32 i = 0; i <= 3; i += 1) {
         if (mJointInfo[i].mJntNo == -1) {
@@ -326,6 +330,7 @@ void uCnsIK::setEffectorPos(const MtVector3& Pos) {
 }
 
 void uCnsIK::setEffectorRot(const MtMatrix& mat) {
+    // Approximate from the ELF
     mEffectorMat.m[0].x = mat.m[0].x;
     mEffectorMat.m[0].y = mat.m[0].y;
     mEffectorMat.m[0].z = mat.m[0].z;

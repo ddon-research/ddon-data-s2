@@ -5,12 +5,32 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../cPacket.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+const MtDTI& CDataActiveJobOrder::getDTI() const {
+    return CDataActiveJobOrder::DTI;
+}
+
+void* CDataActiveJobOrder::operator new(size_t sz, u32 align) {
+    return CDataActiveJobOrder::getAllocator()->memAlloc(sz, align, CDataActiveJobOrder::DTI.getID());
+}
+
+__attribute__((weak)) void CDataActiveJobOrder::operator delete(void* p_addr) {
+    CDataActiveJobOrder::getAllocator()->memFree(p_addr);
+}
+
+inline CDataActiveJobOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataActiveJobOrder::MyDTI CDataActiveJobOrder::DTI("CDataActiveJobOrder", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
+
+MtObject* CDataActiveJobOrder::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataActiveJobOrder;
+}
 
 const MtDTI& CDataJobChangeInfo::getDTI() const {
     return CDataJobChangeInfo::DTI;
@@ -32,6 +52,26 @@ MtObject* CDataJobChangeInfo::MyDTI::newInstance() const {
     return new (16u) CDataJobChangeInfo;
 }
 
+const MtDTI& CDataJobOrderProgress::getDTI() const {
+    return CDataJobOrderProgress::DTI;
+}
+
+void* CDataJobOrderProgress::operator new(size_t sz, u32 align) {
+    return CDataJobOrderProgress::getAllocator()->memAlloc(sz, align, CDataJobOrderProgress::DTI.getID());
+}
+
+__attribute__((weak)) void CDataJobOrderProgress::operator delete(void* p_addr) {
+    CDataJobOrderProgress::getAllocator()->memFree(p_addr);
+}
+
+inline CDataJobOrderProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataJobOrderProgress::MyDTI CDataJobOrderProgress::DTI("CDataJobOrderProgress", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
+
+MtObject* CDataJobOrderProgress::MyDTI::newInstance() const {
+    return new (16u) CDataJobOrderProgress;
+}
+
 const MtDTI& CDataPawnJobChangeInfo::getDTI() const {
     return CDataPawnJobChangeInfo::DTI;
 }
@@ -48,9 +88,9 @@ inline CDataPawnJobChangeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 CDataPawnJobChangeInfo::MyDTI CDataPawnJobChangeInfo::DTI("CDataPawnJobChangeInfo", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataPawnJobChangeInfo::MyDTI::newInstance() const {
-    DDON_STUB("CDataPawnJobChangeInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataPawnJobChangeInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataPawnJobChangeInfo;
 }
 
 const MtDTI& CDataReleaseElement::getDTI() const {

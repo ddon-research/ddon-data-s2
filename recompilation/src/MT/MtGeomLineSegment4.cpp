@@ -49,6 +49,7 @@ void MtGeomLineSegment4::load(MtDataReader& fin) {
 }
 
 void MtGeomLineSegment4::save(MtDataWriter& fout) {
+    // Approximate from the ELF
     unsigned int i7 = 3;
     do {
         fout.writeF32(mLineSegment4.p0_4.x.v.x);

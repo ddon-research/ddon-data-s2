@@ -62,6 +62,7 @@ void uGUIQueueAnnounceLvUp::kill() {
 }
 
 void uGUIQueueAnnounceLvUp::updateInit() {
+    // Approximate from the ELF
     if (mpINST_msg_joblv != nullptr) {
         setSequenceId(mpINST_msg_joblv, 2u, true);
         STATE t0 = mState;
@@ -85,6 +86,7 @@ void uGUIQueueAnnounceLvUp::updateInit() {
 }
 
 void uGUIQueueAnnounceLvUp::updateIn() {
+    // Approximate from the ELF
     if (!mIsFlowEnd) {
         return;
     }
@@ -111,6 +113,7 @@ void uGUIQueueAnnounceLvUp::updateIn() {
 }
 
 void uGUIQueueAnnounceLvUp::updateWait() {
+    // Approximate from the ELF
     mFadeCount = mFadeCount + (sMain::getInstance()->mDeltaTime / sMain::getInstance()->mFps);
     if (mFadeCountChk > mFadeCount) {
     } else {

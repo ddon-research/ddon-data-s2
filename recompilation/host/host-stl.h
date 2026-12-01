@@ -24,6 +24,8 @@
 #include <bits/alloc_traits.h>
 
 #if __cplusplus <= 201703L
+// NOLINTBEGIN(bugprone-std-namespace-modification): this header exists to adjust the host
+// library on purpose: the rebind above and the SDK's container layouts below.
 namespace std {
 
 // Whether `_Alloc::rebind<_Up>` is `std::allocator<value_type>`'s own member,
@@ -237,3 +239,4 @@ public:
 };
 
 }  // namespace std
+// NOLINTEND(bugprone-std-namespace-modification)

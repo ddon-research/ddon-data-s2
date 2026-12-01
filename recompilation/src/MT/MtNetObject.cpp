@@ -49,6 +49,7 @@ bool MtNetObject::isFatal() const {
 }
 
 void MtNetObject::getFatal(MtNetError* err) {
+    // Approximate from the ELF
     if (err == nullptr) {
         return;
     }
@@ -69,6 +70,7 @@ void MtNetObject::getFatal(MtNetError* err) {
 }
 
 void MtNetObject::clearFatal() {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -97,6 +99,7 @@ __attribute__((weak)) void MtNetObject::setFatal(const MtNetError* err) {
 }
 
 void MtNetObject::setFatal(s32 no, s32 cause, s32 native) {
+    // Approximate from the ELF
     if (mIsThreadSafe) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

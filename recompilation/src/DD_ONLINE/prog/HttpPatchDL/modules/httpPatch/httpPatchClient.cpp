@@ -20,6 +20,7 @@ via::module::http_patch::ClientManager::~ClientManager() {
 }
 
 void via::module::http_patch::ClientManager::setParam(const via::module::http_patch::RequestParamCore& param) {
+    // Approximate from the ELF
     MtString::STRING* t0 = param.mAuthorityURL.value;
     if ((&mAuthorityURL.mStr[0]) != param.mAuthorityURL.ptr()) {
         size_t t1 = ::strlen(param.mAuthorityURL.ptr());
@@ -115,6 +116,7 @@ void via::module::http_patch::ClientManager::setParam(const via::module::http_pa
 }
 
 via::module::http_patch::Result via::module::http_patch::ClientManager::request(via::module::http_patch::ParallelsListenerManager* listener_ptr, MT_CTSTR uri_path_str_ptr) {
+    // Approximate from the ELF
     if (listener_ptr != nullptr) {
         setupCommon();
         listener_ptr->mPhase = ::via::module::http_patch::FileListener::Phase_Request;

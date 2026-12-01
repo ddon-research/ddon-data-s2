@@ -60,6 +60,7 @@ uGUIBazaarHistory::uGUIBazaarHistory() : uGUIBase(0u, false) {
 }
 
 uGUIBazaarHistory::~uGUIBazaarHistory() {
+    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -120,6 +121,7 @@ __attribute__((weak)) void uGUIBazaarHistory::updatePtr() {
 }
 
 void uGUIBazaarHistory::begin() {
+    // Approximate from the ELF
     replacePriority(11u);
     mFocus = true;
     mpCtrl->setFocus(true);
@@ -162,6 +164,7 @@ __attribute__((weak)) void uGUIBazaarHistory::updateWait() {
 }
 
 void uGUIBazaarHistory::updateChange() {
+    // Approximate from the ELF
     if (mListType == 1) {
         if ((sBazaarManager::getInstance()->getGetAnExhibitItemHistoryReqResult() - 2u) <= 1u) {
             mListNum = -1;
@@ -228,6 +231,7 @@ void uGUIBazaarHistory::initialize() {
 }
 
 u32 uGUIBazaarHistory::evCtrlTopBtn(cControl::Message* msg) {
+    // Approximate from the ELF
     mpCtrl->setFocus(false);
     mListType = static_cast<u32>(mListType == 0);
     static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSNDRes, 12u, reinterpret_cast<uintptr>(this), 0u, static_cast<sSound::CALLBACK_FUNC>(nullptr), static_cast<void*>(nullptr));

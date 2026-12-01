@@ -83,6 +83,7 @@ __attribute__((weak)) void sObjCollision::reset() {
 }
 
 __attribute__((weak)) void sObjCollision::cheatCheck() {
+    // Approximate from the ELF
     mSendInterval = sMain::getInstance()->mDeltaTime + mSendInterval;
     if (450.0f > mSendInterval) {
     } else {
@@ -131,6 +132,7 @@ __attribute__((weak)) void sObjCollision::cheatCheck() {
 }
 
 u16 sObjCollision::createUID() {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -196,10 +198,12 @@ __attribute__((weak)) const cCollNode* sObjCollision::findCollNode(u64 uID, s32 
 }
 
 u64 sObjCollision::makeParamUID(u32 tableUID, u32 index) const {
+    // Approximate from the ELF
     return static_cast<u64>((tableUID * 0u) | index);
 }
 
 u32 sObjCollision::extractTableUID(u64 paramUID) const {
+    // Approximate from the ELF
     return static_cast<u32>(paramUID >> 32);
 }
 
@@ -208,6 +212,7 @@ u32 sObjCollision::extractParamIndex(u64 paramUID) const {
 }
 
 bool sObjCollision::isDamageApply(uDDOModel* pAttacker, uDDOModel* pDefender, cHitInfoAfter* pHitInfo) const {
+    // Approximate from the ELF
     if ((pDefender != nullptr) && pDefender->isMaster()) {
         if (!pHitInfo->mIsReceiveInfo) {
             if (sObjCollision::getInstance()->getCalcMode(pAttacker, pDefender, nObjCollision::KIND_CALC_DMAGE) != nObjCollision::MODE_LOCAL_ACT) {
@@ -234,6 +239,7 @@ __attribute__((weak)) const cCalcDamageLvAdj* sObjCollision::getLvAdjData(uDDOMo
 }
 
 const cDmJobAdjParam* sObjCollision::getDmJobAdjParam(nHuman::JOB_ENUM jobID) {
+    // Approximate from the ELF
     cDmJobAdjParam* v2_0;
     if (mpJobAdjRes == nullptr) {
         v2_0 = nullptr;
@@ -263,6 +269,7 @@ const cDmJobAdjParam* sObjCollision::getDmJobAdjParam(nHuman::JOB_ENUM jobID) {
 }
 
 const cDmJobPawnAdjParam* sObjCollision::getDmJobPawnAdjParam(nHuman::JOB_ENUM jobID) {
+    // Approximate from the ELF
     cDmJobPawnAdjParam* v2_0;
     if (mpJobPawnAdjParamRes == nullptr) {
         v2_0 = nullptr;
@@ -292,6 +299,7 @@ const cDmJobPawnAdjParam* sObjCollision::getDmJobPawnAdjParam(nHuman::JOB_ENUM j
 }
 
 const cDmLvPawnAdjParam* sObjCollision::getDmLvPawnAdjParam(u32 keyLv) {
+    // Approximate from the ELF
     cDmLvPawnAdjParam* v2_0;
     if (mpLvPawnAdjParamRes == nullptr) {
         v2_0 = nullptr;
@@ -321,6 +329,7 @@ const cDmLvPawnAdjParam* sObjCollision::getDmLvPawnAdjParam(u32 keyLv) {
 }
 
 const cDamageSaveEmLvParam* sObjCollision::getDamageSaveEmLvParam(u32 keyLv) {
+    // Approximate from the ELF
     cDamageSaveEmLvParam* v2_0;
     if (mpDamageSaveEmLvParam == nullptr) {
         v2_0 = nullptr;
@@ -359,6 +368,7 @@ const cDamageSaveEmLvParam* sObjCollision::getDamageSaveEmLvParam(u32 keyLv) {
 }
 
 const cBlowSaveEmLvParam* sObjCollision::getBlowSaveEmLvParam(u32 keyLv) {
+    // Approximate from the ELF
     cBlowSaveEmLvParam* v2_0;
     if (mpBlowSaveEmLvParam == nullptr) {
         v2_0 = nullptr;
@@ -397,6 +407,7 @@ const cBlowSaveEmLvParam* sObjCollision::getBlowSaveEmLvParam(u32 keyLv) {
 }
 
 const cDamageSpecialAdj* sObjCollision::getDamageSpecialAdj(nObjCollision::DAMAGE_SPECIAL_ADJ adjType) {
+    // Approximate from the ELF
     if (mpDamageSpecialAdj != nullptr) {
         if (static_cast<unsigned int>(adjType) < mpDamageSpecialAdj->getDataNum()) {
             return mpDamageSpecialAdj->getData(static_cast<u32>(adjType));
@@ -406,6 +417,7 @@ const cDamageSpecialAdj* sObjCollision::getDamageSpecialAdj(nObjCollision::DAMAG
 }
 
 const cShrinkBlowValue* sObjCollision::getShBlValue(nObjCollision::SHRINK_BLOW_TYPE type, u32 Lv) {
+    // Approximate from the ELF
     cShrinkBlowValue* v2_0;
     if (mpShBlValue == nullptr) {
         v2_0 = nullptr;
@@ -452,6 +464,7 @@ __attribute__((weak)) const cEmDamageDirInfo* sObjCollision::getEmDamageDirStorm
 }
 
 const cDmVecWeightParam* sObjCollision::getDmVecWeightParam(f32 weight) {
+    // Approximate from the ELF
     cDmVecWeightParam* v2_8;
     if (mpDmVecWeightParam == nullptr) {
         v2_8 = nullptr;
@@ -535,6 +548,7 @@ __attribute__((weak)) f32 sObjCollision::getCaughtDamageRate(nCatch::CATCH_TYPE 
 }
 
 void sObjCollision::createResource() {
+    // Approximate from the ELF
     rCalcDamageLvAdj* pLvRes = static_cast<rCalcDamageLvAdj*>(sArchiveManager::getInstance()->createRes("game_common", "RES_ID_DM_LV_ADJ", 1u, false));
     if (pLvRes != nullptr) {
         if (mpDmLvAdjRes != pLvRes) {
@@ -800,6 +814,7 @@ void sObjCollision::createResource() {
 }
 
 __attribute__((weak)) void sObjCollision::releaseResource() {
+    // Approximate from the ELF
     if (mpDmLvAdjRes != nullptr) {
         mpDmLvAdjRes->release();
         mpDmLvAdjRes = nullptr;
@@ -1203,6 +1218,7 @@ f32 sObjCollision::getHolyAbsorpMax() const {
 }
 
 f32 sObjCollision::getHolyAbsorpMin() const {
+    // Approximate from the ELF
     if (mpAdjLimitParamData != nullptr) {
         if (1.1920929e-7f > static_cast<float>(mpAdjLimitParamData->mHolyAbsorpMin)) {
             return 0.0f;
@@ -1231,6 +1247,7 @@ f32 sObjCollision::getHpDamageMin() const {
 }
 
 f32 sObjCollision::findErosionCoreAddTime(f32 shakesRate) const {
+    // Approximate from the ELF
     f32 v3_9;
     if (mpErosionShakeConvert == nullptr) {
         v3_9 = 0.0f;
@@ -1267,6 +1284,7 @@ f32 sObjCollision::findErosionCoreAddTime(f32 shakesRate) const {
 }
 
 void sObjCollision::addModelList(cModelList& ModelList, uDDOModel* pModel) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1282,6 +1300,7 @@ void sObjCollision::addModelList(cModelList& ModelList, uDDOModel* pModel) {
 }
 
 void sObjCollision::removeModelList(cModelList& ModelList, uDDOModel* pModel) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1297,6 +1316,7 @@ void sObjCollision::removeModelList(cModelList& ModelList, uDDOModel* pModel) {
 }
 
 bool sObjCollision::findModelList(cModelList& ModelList, uDDOModel* pModel) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1326,6 +1346,7 @@ bool sObjCollision::findModelList(cModelList& ModelList, uDDOModel* pModel) {
 }
 
 bool sObjCollision::isEmptyModelList(cModelList& ModelList) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -1355,6 +1376,7 @@ bool sObjCollision::isEmptyModelList(cModelList& ModelList) {
 }
 
 void sObjCollision::clearModelList(cModelList& ModelList) {
+    // Approximate from the ELF
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();

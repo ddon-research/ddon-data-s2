@@ -37,6 +37,7 @@ void rGeometry2Group::createProperty(MtPropertyList& s) {
 }
 
 void rGeometry2Group::clear() {
+    // Approximate from the ELF
     if (mGeometryResourceArray.mLength != 0) {
         u32 v0_0 = mGeometryResourceArray.mLength;
         unsigned int i0_3 = 0;

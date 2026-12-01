@@ -36,6 +36,7 @@ MtDTI& cShlParamStick::getShlDTI() const {
 }
 
 cShlParamStick::~cShlParamStick() {
+    // Approximate from the ELF
 }
 
 void cShlParamStick::createProperty(MtPropertyList& s) {
@@ -70,6 +71,7 @@ MtDTI& cShlParamStickCtrl::getShlDTI() const {
 }
 
 cShlParamStickCtrl::~cShlParamStickCtrl() {
+    // Approximate from the ELF
 }
 
 void cShlParamStickCtrl::createProperty(MtPropertyList& s) {
@@ -151,6 +153,7 @@ __attribute__((weak)) void uShlStickCtrl::sync() {
 }
 
 void uShlStickCtrl::setup() {
+    // Approximate from the ELF
     this->uShlBase::setup();
     if (static_cast<int>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 356)) > -1) {
         if (mShotReqInfo.mLockOnIndex == -1) {

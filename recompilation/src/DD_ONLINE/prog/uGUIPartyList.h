@@ -661,6 +661,14 @@ inline uGUIPartyList::cGUIPageListPlayerSearch::cGUIPageListPlayerSearch() {
 #include "cMenuSupport.h"
 #include "sMenu.h"
 
+inline MtAllocator* uGUIPartyList::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPartyList::DTI);
+}
+
+inline void* uGUIPartyList::operator new(size_t sz, u32 align) {
+    return uGUIPartyList::getAllocator()->memAlloc(sz, align, uGUIPartyList::DTI.getID());
+}
+
 inline void uGUIPartyList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPartyList::DTI)->memFree(p_addr);
 }

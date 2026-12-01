@@ -7,22 +7,27 @@
 #endif
 
 u32 nHuman::getJobArrayIndex(nHuman::JOB_ENUM jobId) {
+    // Approximate from the ELF
     return (((jobId == nHuman::JOB_ID_ERROR) || (static_cast<int>(jobId) > 10)) == false) ? static_cast<unsigned int>(jobId - 1) : 0u;
 }
 
 u32 nHuman::getRoleArrayIndex(nHuman::ROLE_ENUM roleId) {
+    // Approximate from the ELF
     return (static_cast<unsigned int>(roleId - 1) <= 2) ? static_cast<unsigned int>(roleId - 1) : 0u;
 }
 
 u32 nHuman::getCustomSkillIdArrayIndex(nHuman::CUSTOM_SKILL_ENUM id) {
+    // Approximate from the ELF
     return (((id == nHuman::CUSTOM_SKILL_ID_ERROR) || (static_cast<int>(id) > 20)) == false) ? static_cast<unsigned int>(id - 1) : 0u;
 }
 
 bool nHuman::isEnableCustomSkillId(nHuman::CUSTOM_SKILL_ENUM id) {
+    // Approximate from the ELF
     return static_cast<unsigned int>(id - 1) <= 19;
 }
 
 bool nHuman::CSGroupConvertCSMsg2Info(const u8 csSlotMsg, nHuman::CUSTOM_SKILL_GROUP& group, u8& slot) {
+    // Approximate from the ELF
     slot = csSlotMsg & 15;
     if (csSlotMsg > 31) {
         return false;
@@ -38,6 +43,7 @@ __attribute__((weak)) bool nHuman::CSGroupConvertInfo2CSMsg(const u8 group, cons
 }
 
 u32 nHuman::getNormalSkillIdArrayIndex(nHuman::GROW_NORMAL_SKILL_ENUM id) {
+    // Approximate from the ELF
     return (static_cast<int>(id) <= 10) ? static_cast<unsigned int>(id - 1) : 0u;
 }
 

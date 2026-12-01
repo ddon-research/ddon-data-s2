@@ -17,6 +17,7 @@ const MtDTI& uCamera::getDTI() const {
 }
 
 uCamera::uCamera() {
+    // Approximate from the ELF
     mCameraPos.x = 0.0f;
     mCameraPos.y = 200.0f;
     mCameraPos.z = -700.0f;

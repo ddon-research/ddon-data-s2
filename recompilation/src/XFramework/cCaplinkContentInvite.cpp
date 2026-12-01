@@ -49,6 +49,7 @@ inline nCaplink::ContentInviteReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 nCaplink::ContentInviteReqCtx::MyDTI nCaplink::ContentInviteReqCtx::DTI("ContentInviteReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
 
 MtObject* nCaplink::ContentInviteReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ContentInviteReqCtx;
 }
 

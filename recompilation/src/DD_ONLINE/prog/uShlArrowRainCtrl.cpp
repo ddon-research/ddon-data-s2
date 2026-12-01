@@ -33,6 +33,7 @@ void cShlParamArrowRainCtrl::createProperty(MtPropertyList& s) {
 }
 
 void cShlParamArrowRainCtrl::copy(const cShlParamBase* pParamBase) {
+    // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
     isOwnerScaleOffset = static_cast<bool>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pParamBase) + 352));
     generatorOption = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 392);
@@ -74,6 +75,7 @@ inline cShlParamArrowRainCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 cShlParamArrowRainCtrl::MyDTI cShlParamArrowRainCtrl::DTI("cShlParamArrowRainCtrl", &::cShlParamGenerator::DTI, 400ul, 0u, 0u);
 
 MtObject* cShlParamArrowRainCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cShlParamArrowRainCtrl;
 }
 
@@ -104,6 +106,7 @@ uShlArrowRainCtrl::~uShlArrowRainCtrl() {
 }
 
 void uShlArrowRainCtrl::setup() {
+    // Approximate from the ELF
     this->uShlGenerator::setup();
     uDDOModel* t0 = mpOwner;
     if (t0 == nullptr) {

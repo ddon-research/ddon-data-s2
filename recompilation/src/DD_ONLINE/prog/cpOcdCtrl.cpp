@@ -127,6 +127,7 @@ __attribute__((weak)) void cpOcdCtrl::callbackDie(cUnitDieInfo& dieInfo) {
 }
 
 void cpOcdCtrl::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (isInvalid()) {
         return;
     }
@@ -163,6 +164,7 @@ void cpOcdCtrl::callbackDamageAfter_calc(cHitInfoAfter* pHitInfo) {
 }
 
 void cpOcdCtrl::callbackDamageAfter_apply(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (!isInvalid()) {
         if (pHitInfo != nullptr) {
             if (pHitInfo->isCalcOcd()) {
@@ -236,6 +238,7 @@ __attribute__((weak)) void cpOcdCtrl::addOcdDamage(u32 OcdUID, f32 damage, nObjC
 }
 
 void cpOcdCtrl::callbackApplyDamageVisual(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
     if (isInvalid()) {
         return;
     }
@@ -341,6 +344,7 @@ __attribute__((weak)) void cpOcdCtrl::calcOcdDamage(cHitInfoAfter* pHitInfo) {
 }
 
 f32 cpOcdCtrl::calcOcdIrAdj(cHitInfoAfter* pHitInfo) const {
+    // Approximate from the ELF
     if (pHitInfo != nullptr) {
         uDDOModel* pAtkModel = pHitInfo->mCommonInfo.getAttckerPtr();
         if (pAtkModel != nullptr) {
@@ -404,6 +408,7 @@ __attribute__((weak)) void cpOcdCtrl::applyReqResult(cOcdInfo* pOcdInfo, bool is
 }
 
 void cpOcdCtrl::checkOcdRequest(bool isCallFunction) {
+    // Approximate from the ELF
     unsigned int i0_8 = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -587,6 +592,7 @@ __attribute__((weak)) void cpOcdCtrl::reqOcdApplyCustom(u32 OcdUID, const cOcdCu
 }
 
 __attribute__((weak)) void cpOcdCtrl::reqOcdCure(u32 OcdUID) {
+    // Approximate from the ELF
     if (mIsInvalid) {
         return;
     }
@@ -629,6 +635,7 @@ __attribute__((weak)) void cpOcdCtrl::reqOcdChargeClear(u32 OcdUID) {
 }
 
 bool cpOcdCtrl::isOcdActive(u32 OcdUID) const {
+    // Approximate from the ELF
     if (!mIsInvalid) {
         if (((OcdUID >> 12) & 15u) <= 6u) {
             if (mOcdList[(OcdUID >> 12) & 15u].mLength != 0) {
@@ -646,6 +653,7 @@ bool cpOcdCtrl::isOcdActive(u32 OcdUID) const {
 }
 
 bool cpOcdCtrl::isOcdActiveOld(u32 OcdUID) const {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(mOcdActiveBitOld[(OcdUID >> 12) & 15u]) >> static_cast<unsigned long>((OcdUID - 1u) & 31u)) & 1ul) != 0;
 }
 
@@ -655,6 +663,7 @@ __attribute__((weak)) bool cpOcdCtrl::isOcdApplyAble(u32 OcdUID) {
 }
 
 bool cpOcdCtrl::isOcdAlreadyRequest(u32 OcdUID) {
+    // Approximate from the ELF
     if (!mIsInvalid) {
         if (((OcdUID >> 12) & 15u) <= 6u) {
             if (mOcdList[(OcdUID >> 12) & 15u].mLength != 0) {
@@ -703,6 +712,7 @@ bool cpOcdCtrl::isOcdSystemFlagActive(nObjCondition::OCD_SYSTEM_FLAG flag) const
 }
 
 void cpOcdCtrl::cancelOcdReqest() {
+    // Approximate from the ELF
     if (!mIsInvalid) {
         u32 bank = 0;
         u32 v1_0;
@@ -737,6 +747,7 @@ void cpOcdCtrl::cancelOcdReqest() {
 }
 
 void cpOcdCtrl::cancelOcdReqest(u32 OcdUID) {
+    // Approximate from the ELF
     if (mIsInvalid) {
         return;
     }
@@ -786,8 +797,49 @@ __attribute__((weak)) void cpOcdCtrl::callMulti(u32 OcdUID, bool initFlag) {
 }
 
 __attribute__((weak)) void cpOcdCtrl::callbackReceiveActive(u32 OcdUID, bool initFlag, bool isAction) {
-    DDON_STUB("cpOcdCtrl::callbackReceiveActive")
-    /* stub */
+    if (mIsInvalid) {
+        return;
+    }
+    
+    u32 bank = (OcdUID >> 12) & 15u;
+    u32 index = (OcdUID & 0xFFFF0FFFu) - 1u;
+    if (mOcdList[bank].mLength == 0) {
+        return;
+    }
+    cOcdInfo* pOcdInfo = static_cast<cOcdInfo*>(mOcdList[bank].getBuffer()[static_cast<s32>(index)]);
+    if (pOcdInfo == nullptr) {
+        return;
+    }
+    
+    if (mpModel != nullptr && mpModel->isEnable() && mpModel->isMaster() && isAction) {
+        if (mpModel != nullptr && mpModel->mGuardComponent.mpActMgr != nullptr &&
+            mpModel->mGuardComponent.mpActionRequest != nullptr) {
+            if (mpModel->mGuardComponent.mpStateLive == nullptr ||
+                (cContextInterface::getStateLive(mpModel->mContextInterface.mpContextInstance,
+                                                mpModel->mContextInterface.mpContextCharacter) | 4u) == 516u) {
+                // workaround
+                (*static_cast<uDDOModel* volatile*>(&mpModel))->callbackReqOcdAction(*pOcdInfo, initFlag);
+            }
+        }
+    }
+    
+    if (!mIsInvalid) {
+        cOcdBase* t1 = pOcdInfo->mpObjCondition;
+        if (t1 != nullptr) {
+            pOcdInfo->setOcdMode(nObjCondition::OCD_MODE_ACTIVE);
+            t1->init(initFlag);
+            mMainActionNo = pOcdInfo->mOcdActParam.mMainActionNo;
+            mMainActPriority = pOcdInfo->mOcdActParam.mMainActPriority;
+            mReactionStartTiming = pOcdInfo->mOcdActParam.mReactionStartTiming;
+            mTimerStartTiming = pOcdInfo->mOcdActParam.mTimerStartTiming;
+        }
+    }
+    
+    if (mpModel != nullptr && mpModel->isEnable() && mpModel->isMaster() && isAction) {
+        cpActionRequest* t2 = mpModel->mGuardComponent.mpActionRequest;
+        // workaround
+        *reinterpret_cast<u32*>(reinterpret_cast<char*>(t2) + 0x84) = t2->getDamageAction();
+    }
 }
 
 __attribute__((weak)) u32 cpOcdCtrl::checkResetActOcd(const cOcdActiveReqArray& activeArray) const {
@@ -826,6 +878,7 @@ bool cpOcdCtrl::checkOcdDamageCache(const cOcdCache& newChach) {
 }
 
 void cpOcdCtrl::setupOcdCycleEffect() {
+    // Approximate from the ELF
     mCycleEffectReqInfo.elems[1].mEffLoopTime = 30.0f;
     mCycleEffectReqInfo.elems[1].mPartType = nEffectCycle::PART_TYPE_REST;
     mCycleEffectReqInfo.elems[2].mEffLoopTime = 30.0f;

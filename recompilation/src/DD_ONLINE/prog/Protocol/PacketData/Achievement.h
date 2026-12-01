@@ -4,24 +4,32 @@
 #include <cstddef>
 
 // Dependencies
+#include "Mail.h"
 #include "../../../../MT/MtDTI.h"
+#include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
 
 // Forward declarations
+class CDataMailAttachmentList;
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class MtString;
 
 // Declarations
 class CDataAchieveCategoryStatus;
 class CDataAchieveRewardCommon;
+class CDataAchievementCategory;
 class CDataAchievementFurnitureReward;
 class CDataAchievementIdentifier;
 class CDataAchievementProgress;
 class CDataAchievementRewardProgress;
+class CDataEventAchievementData;
 
 // Type aliases from DWARF
 using CAchievementIdentifier = CDataAchievementIdentifier;
+using CAchievementProgress = CDataAchievementProgress;
+using CMailAttachmentList = CDataMailAttachmentList;
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
@@ -97,6 +105,39 @@ public:
 public:
     u8 m_ucType;  // offset: 0x8
     u32 m_unRewardId;  // offset: 0xc
+    static MyDTI DTI;
+};
+
+class CDataAchievementCategory : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataAchievementCategory();
+    explicit CDataAchievementCategory(u8, const char*);
+public:
+    u8 m_ucId;  // offset: 0x8
+    MtString m_wstrName;  // offset: 0x10
     static MyDTI DTI;
 };
 
@@ -203,6 +244,44 @@ public:
     static MyDTI DTI;
 };
 
+class CDataEventAchievementData : public CPacketDataBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    explicit CDataEventAchievementData();
+    explicit CDataEventAchievementData(const char*, s64, s64, s64, s64, const CAchievementProgress&, const CMailAttachmentList&);
+public:
+    MtString m_wstrName;  // offset: 0x8
+    s64 m_llPeriodBegin;  // offset: 0x10
+    s64 m_llPeriodEnd;  // offset: 0x18
+    s64 m_llDispBegin;  // offset: 0x20
+    s64 m_llDispEnd;  // offset: 0x28
+    CAchievementProgress m_Data;  // offset: 0x30
+    CMailAttachmentList m_Reward;  // offset: 0x58
+    static MyDTI DTI;
+};
+
 class CDataAchievementFurnitureReward : public CPacketDataBase
 {
 public:
@@ -258,6 +337,14 @@ inline CDataAchieveRewardCommon::CDataAchieveRewardCommon() {
     this->m_unRewardId = 0;
 }
 
+inline void* CDataAchievementCategory::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataAchievementCategory::CDataAchievementCategory() {
+    this->m_ucId = 0;
+}
+
 inline void* CDataAchievementFurnitureReward::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -299,6 +386,17 @@ inline CDataAchievementRewardProgress::CDataAchievementRewardProgress() {
     this->m_unCurrentNum = 0;
 }
 
+inline void* CDataEventAchievementData::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline CDataEventAchievementData::CDataEventAchievementData() {
+    this->m_llDispEnd = 0;
+    this->m_llDispBegin = 0;
+    this->m_llPeriodEnd = 0;
+    this->m_llPeriodBegin = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
@@ -309,6 +407,10 @@ inline MtAllocator* CDataAchieveCategoryStatus::getAllocator() {
 
 inline MtAllocator* CDataAchieveRewardCommon::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAchieveRewardCommon::DTI);
+}
+
+inline void* CDataAchievementCategory::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataAchievementCategory::DTI)->memAlloc(sz, align, ::CDataAchievementCategory::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataAchievementFurnitureReward::getAllocator() {
@@ -329,4 +431,8 @@ inline MtAllocator* CDataAchievementProgress::getAllocator() {
 
 inline MtAllocator* CDataAchievementRewardProgress::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAchievementRewardProgress::DTI);
+}
+
+inline void* CDataEventAchievementData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataEventAchievementData::DTI)->memAlloc(sz, align, ::CDataEventAchievementData::DTI.::MtDTI::getID());
 }

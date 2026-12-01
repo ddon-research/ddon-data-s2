@@ -60,6 +60,7 @@ void uGUITutorialPop::createProperty(MtPropertyList& s) {
 }
 
 bool uGUITutorialPop::loadResource() {
+    // Approximate from the ELF
     if (sTutorialGuide::getInstance()->isFinishLoadGuideData(mGuideNo)) {
         if (mImgArcTicket == (sArchiveManager::INVALID_TICKET)) {
             sTutorialGuide::cOpenGuideNo* pOpenGude = sTutorialGuide::getInstance()->getOpenGuideData(mGuideNo);
@@ -184,6 +185,7 @@ __attribute__((weak)) void uGUITutorialPop::setup() {
 }
 
 void uGUITutorialPop::kill() {
+    // Approximate from the ELF
     this->uGUIBase::kill();
     sTutorialGuide* t0 = sTutorialGuide::getInstance();
     if (t0->mpTutorialDetail != nullptr) {
@@ -237,6 +239,7 @@ void uGUITutorialPop::updateInit() {
 }
 
 void uGUITutorialPop::updateWait() {
+    // Approximate from the ELF
     (&mButton)->update();
     mCloseBtn.uGUIBase::cReferenceUICloseBtn::update();
     mPager.uGUIBase::cReferenceUINumPager::update();
@@ -256,6 +259,7 @@ void uGUITutorialPop::moveInput() {
 }
 
 void uGUITutorialPop::moveEvent() {
+    // Approximate from the ELF
     if ((getInputEvent() - 52u) > 1u) {
         if (getInputEvent() == 67) {
             evPageMove();
@@ -289,7 +293,6 @@ inline uGUITutorialPop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 uGUITutorialPop::MyDTI uGUITutorialPop::DTI("uGUITutorialPop", &::uGUIBase::DTI, 3152ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUITutorialPop::MyDTI::newInstance() const {
-    DDON_STUB("uGUITutorialPop::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUITutorialPop;
 }
 

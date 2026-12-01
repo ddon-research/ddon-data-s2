@@ -1,9 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "Achievement.h"
+#include "Mail.h"
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtDTI.h"
 #include "../../../../MT/MtObject.h"
+#include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -49,6 +51,18 @@ MtObject* CDataAchieveRewardCommon::MyDTI::newInstance() const {
     return new (16u) CDataAchieveRewardCommon;
 }
 
+const MtDTI& CDataAchievementCategory::getDTI() const {
+    return CDataAchievementCategory::DTI;
+}
+
+inline CDataAchievementCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataAchievementCategory::MyDTI CDataAchievementCategory::DTI("CDataAchievementCategory", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
+
+MtObject* CDataAchievementCategory::MyDTI::newInstance() const {
+    return new (16u) CDataAchievementCategory;
+}
+
 const MtDTI& CDataAchievementFurnitureReward::getDTI() const {
     return CDataAchievementFurnitureReward::DTI;
 }
@@ -66,6 +80,7 @@ inline CDataAchievementFurnitureReward::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 CDataAchievementFurnitureReward::MyDTI CDataAchievementFurnitureReward::DTI("CDataAchievementFurnitureReward", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataAchievementFurnitureReward::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataAchievementFurnitureReward;
 }
 
@@ -102,6 +117,7 @@ inline CDataAchievementProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 CDataAchievementProgress::MyDTI CDataAchievementProgress::DTI("CDataAchievementProgress", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataAchievementProgress::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataAchievementProgress;
 }
 
@@ -123,5 +139,18 @@ CDataAchievementRewardProgress::MyDTI CDataAchievementRewardProgress::DTI("CData
 
 MtObject* CDataAchievementRewardProgress::MyDTI::newInstance() const {
     return new (16u) CDataAchievementRewardProgress;
+}
+
+const MtDTI& CDataEventAchievementData::getDTI() const {
+    return CDataEventAchievementData::DTI;
+}
+
+inline CDataEventAchievementData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+CDataEventAchievementData::MyDTI CDataEventAchievementData::DTI("CDataEventAchievementData", &::CPacketDataBase::DTI, 224ul, 0u, 0u);
+
+MtObject* CDataEventAchievementData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataEventAchievementData;
 }
 

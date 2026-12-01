@@ -37,6 +37,7 @@ void* cpEffectStatusManager::operator new(size_t sz, u32 align) {
 }
 
 cpEffectStatusManager::~cpEffectStatusManager() {
+    // Approximate from the ELF
     allKill(sEffectExt::EFC_END_TYPE_KILL);
 }
 
@@ -88,6 +89,7 @@ inline cpEffectStatusManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 cpEffectStatusManager::MyDTI cpEffectStatusManager::DTI("cpEffectStatusManager", &::cpComponent::DTI, 128ul, 0u, 0u);
 
 MtObject* cpEffectStatusManager::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cpEffectStatusManager;
 }
 

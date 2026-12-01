@@ -57,6 +57,7 @@ cCharacterData::cCharacterData() {
 }
 
 cCharacterData::~cCharacterData() {
+    // Approximate from the ELF
     if (mCharData.mpEquipData == nullptr) {
         return;
     }
@@ -129,8 +130,7 @@ inline cCharacterData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cCharacterData::MyDTI cCharacterData::DTI("cCharacterData", &::MtObject::DTI, 13128ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cCharacterData::MyDTI::newInstance() const {
-    DDON_STUB("cCharacterData::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cCharacterData;
 }
 
 __attribute__((weak)) bool cCharacterData::stOptionData::serialize(BitWriter& w) const {
@@ -201,8 +201,21 @@ __attribute__((weak)) void cCharacterData::stSearchFilterSetting::addSearchType(
 }
 
 __attribute__((weak)) void cCharacterData::stMatchProfile::setServer() {
-    DDON_STUB("cCharacterData::stMatchProfile::setServer")
-    /* stub */
+    CMatchingProfile profile;
+    // workaround
+    new (&profile.m_wstrComment) MtString;
+    profile.m_unObjectiveType2 = 0;
+    profile.m_unPlayStyle = 0;
+    profile.m_unCurrentJobLevel = 0;
+    profile.m_unObjectiveType1 = 0;
+    profile.m_bIsJoinParty = true;
+    profile.m_unObjectiveType1 = mPlayPurposeMain;
+    profile.m_unObjectiveType2 = mPlayPurposeSub;
+    profile.m_unPlayStyle = mPlayStyle;
+    profile.m_wstrComment = mComment;
+    profile.m_bIsJoinParty = mInviteWait;
+    profile.m_ucEntryJob = static_cast<u8>(mEntryJob);
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setMatchingProfile(profile);
 }
 
 bool cCharacterData::stTutorialGuide::writeData(BitWriter& w, u32 SaveVersion) const {

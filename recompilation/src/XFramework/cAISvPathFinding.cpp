@@ -105,6 +105,7 @@ void cAISvNavPathFinding::setNumberOfVertex(u32 num) {
 }
 
 void cAISvNavPathFinding::setNavCell(rNavigationMesh::nodeData* pNode, u32 index, u32& vn, u32& pn) {
+    // Approximate from the ELF
     if (index < mNumberOfCell) {
         navCell* t0 = mpNavCell;
         t0[index].mIndex = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pNode) + 8);
@@ -338,6 +339,7 @@ const MtDTI& cAISvPathFinding::Node::getDTI() const {
 }
 
 cAISvPathFinding::Node::Node() {
+    // Approximate from the ELF
     mNodeIndex = 0;
     mNumberOfAttr = 0;
     mNumberOfLink = 0;
@@ -375,6 +377,7 @@ inline cAISvPathFinding::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 cAISvPathFinding::Node::MyDTI cAISvPathFinding::Node::DTI("cAISvPathFinding::Node", &::MtObject::DTI, 96ul, 0u, 0u);
 
 MtObject* cAISvPathFinding::Node::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cAISvPathFinding::Node;
 }
 

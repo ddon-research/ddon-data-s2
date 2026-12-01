@@ -45,6 +45,7 @@ MtUI* uActorModel::createUI(MtProperty& prop) {
 }
 
 void uActorModel::kill() {
+    // Approximate from the ELF
     if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) >> 8) & 32u) != 0) {
         return;
     }

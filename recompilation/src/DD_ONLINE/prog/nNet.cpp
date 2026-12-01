@@ -37,6 +37,7 @@ inline CDataClientPartyListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 CDataClientPartyListInfo::MyDTI CDataClientPartyListInfo::DTI("CDataClientPartyListInfo", &::CDataPartyListInfo::DTI, 112ul, 0u, 0u);
 
 MtObject* CDataClientPartyListInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClientPartyListInfo;
 }
 
@@ -46,6 +47,7 @@ __attribute__((weak)) void nNet::clearBaseInfo(CCommunityCharacterBaseInfo& info
 }
 
 bool nNet::isOnline(u8 onlineStatus) {
+    // Approximate from the ELF
     if (onlineStatus <= 12) {
         return static_cast<bool>((2042ul >> static_cast<unsigned long>(onlineStatus & 31)) & 1ul);
     } else {
@@ -124,6 +126,7 @@ __attribute__((weak)) void nNet::convBoardItemInfoToParam(CEntryItemParam& param
 }
 
 const CEntryMemberData* nNet::getMemberInfo(nNet::stEntryBoardItemInfo& info, u32 characterId) {
+    // Approximate from the ELF
     if (info.MemberList.mLength != 0) {
         u32 i = 0;
         do {
@@ -162,6 +165,7 @@ __attribute__((weak)) void nNet::clearRollBit(u32& itemRankCheckRoleType, nJob::
 }
 
 bool nNet::checkRollBit(u32 itemRankCheckRoleType, nJob::E_ROLE_TYPE rollType) {
+    // Approximate from the ELF
     return ((static_cast<unsigned long>(itemRankCheckRoleType) >> (static_cast<unsigned long>(rollType) & 31)) & 1ul) != 0;
 }
 
@@ -171,6 +175,7 @@ __attribute__((weak)) void nNet::resetPawnFeedback(nNet::stPawnFeedback& feedbac
 }
 
 u32 nNet::getClientVersion() {
+    // Approximate from the ELF
     return static_cast<u32>(static_cast<unsigned long>(static_cast<unsigned short>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getSessionChannel() * 256u)) | 0x20200012);
 }
 

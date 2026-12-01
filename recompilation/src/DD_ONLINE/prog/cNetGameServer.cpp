@@ -217,6 +217,7 @@ __attribute__((weak)) void cNetGameServer::clearAll() {
 }
 
 void cNetGameServer::move() {
+    // Approximate from the ELF
     if (mpConnection != nullptr) {
         mpConnection->move();
     }
@@ -263,6 +264,7 @@ void cNetGameServer::reqErrorDialog(u32 comId, s32 errNo) {
 }
 
 bool cNetGameServer::isDispErrorDialog() {
+    // Approximate from the ELF
     if (sDialogBase::getInstance() != nullptr) {
         nDialog::stInfo* t0 = sDialogBase::getInstance()->getInfo(mErrorDialogHandle);
         if (t0 != nullptr) {
@@ -303,6 +305,7 @@ bool cNetGameServer::reqFinalParty(bool isCallback) {
 }
 
 bool cNetGameServer::finalPartyFlow() {
+    // Approximate from the ELF
     switch (mFlow[1].mRno0) {
         case 0:
         {
@@ -452,6 +455,7 @@ bool cNetGameServer::reqCreateParty(bool isInviteAccept) {
 }
 
 bool cNetGameServer::createPartyFlow() {
+    // Approximate from the ELF
     switch (mFlow[2].mRno0) {
         case 0:
         {
@@ -819,6 +823,7 @@ __attribute__((weak)) bool cNetGameServer::setMessageSetList(CharacterMsgSetVec&
 }
 
 u8 cNetGameServer::convSexForGame(nCharacter::E_EDIT_BODY_TYPE src) const {
+    // Approximate from the ELF
     return static_cast<u8>(src == nCharacter::EDIT_BODY_TYPE_FEMALE);
 }
 
@@ -1081,6 +1086,7 @@ bool cNetGameServer::sendGetActiveQuest() {
 }
 
 __attribute__((weak)) bool cNetGameServer::createParty() {
+    // Approximate from the ELF
     nSessionManager::cNetSessionManager* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager();
     t0->clearPartyReqInfo(0);
     t0->clearPartyReqInfo(1);
@@ -1179,6 +1185,7 @@ bool cNetGameServer::searchCharacter() {
 }
 
 bool cNetGameServer::reqPartyMemberSetValue(s32 index, bool flag) {
+    // Approximate from the ELF
     mStatus[30] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(30);
     mErrorCode[30] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -1230,6 +1237,7 @@ bool cNetGameServer::inviteParty(u32 characterId) {
 }
 
 bool cNetGameServer::cancelInviteParty(u32 inviteServerNo, u32 invitePartyId) {
+    // Approximate from the ELF
     mInviteServerNo = inviteServerNo;
     mInvitePartyId = invitePartyId;
     mStatus[33] = sNetworkExt::NET_STAT_ERROR;
@@ -1289,6 +1297,7 @@ bool cNetGameServer::prepareAcceptInviteParty() {
 }
 
 bool cNetGameServer::kickParty(s32 memberIndex) {
+    // Approximate from the ELF
     mKickMemberIndex = memberIndex;
     mStatus[41] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(41);
@@ -1541,6 +1550,7 @@ __attribute__((weak)) void cNetGameServer::setPartyMemberSessionStatus(cPartyMem
 }
 
 void cNetGameServer::setLostAction(cContextInstHm* pInst) {
+    // Approximate from the ELF
     if (pInst == nullptr) {
         return;
     }
@@ -1644,6 +1654,7 @@ bool cNetGameServer::createMyPawn(s32 slotNo, cCharacterData::stPawnData* pPawnD
 }
 
 bool cNetGameServer::deleteMyPawn(s32 slotNo, bool isKeepEquip) {
+    // Approximate from the ELF
     mMyPawnSlotNo = slotNo;
     mIsKeepEquip = isKeepEquip;
     mStatus[60] = sNetworkExt::NET_STAT_ERROR;
@@ -1833,6 +1844,7 @@ __attribute__((weak)) bool cNetGameServer::returnRentedPawn(s32 slotNo, const nN
 }
 
 bool cNetGameServer::joinPartyMyPawn(s32 slotNo) {
+    // Approximate from the ELF
     mStatus[73] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(73);
     mErrorCode[73] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -1882,6 +1894,7 @@ bool cNetGameServer::joinPartyMyPawn(s32 slotNo) {
 }
 
 bool cNetGameServer::joinPartyRentedPawn(s32 slotNo) {
+    // Approximate from the ELF
     mStatus[74] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(74);
     mErrorCode[74] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -2257,6 +2270,7 @@ __attribute__((weak)) void cNetGameServer::updateCharListElement(CCharacterListE
 }
 
 void cNetGameServer::copySendEditData(CEditInfo* pDstEditData, const cCharacterData::stCharacterEdit& srcEditData) {
+    // Approximate from the ELF
     if (pDstEditData == nullptr) {
         return;
     }
@@ -3941,6 +3955,7 @@ bool cNetGameServer::getStageList() {
 }
 
 __attribute__((weak)) bool cNetGameServer::areaChange() {
+    // Approximate from the ELF
     mStatus[175] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(175);
     mErrorCode[175] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -4087,6 +4102,7 @@ __attribute__((weak)) void cNetGameServer::setStageList(const StageInfoVec& list
 }
 
 u32 cNetGameServer::convertIdToStageNo(u32 id) {
+    // Approximate from the ELF
     if (mStageList.mLength != 0) {
         u32 i = 0;
         do {
@@ -4100,6 +4116,7 @@ u32 cNetGameServer::convertIdToStageNo(u32 id) {
 }
 
 u32 cNetGameServer::convertStageNoToId(u32 stageNo) {
+    // Approximate from the ELF
     if (mStageList.mLength != 0) {
         u32 i = 0;
         do {
@@ -5008,6 +5025,7 @@ __attribute__((weak)) bool cNetGameServer::warp(u32 pointId, u32 destPointId, u3
 }
 
 bool cNetGameServer::getFavoriteWarpPointList(u32 areaId) {
+    // Approximate from the ELF
     mStatus[264] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(264);
     mErrorCode[264] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -6970,6 +6988,7 @@ __attribute__((weak)) void cNetGameServer::removeClanDirectInvitedInfo(u32 clanI
 }
 
 void cNetGameServer::clearClanDirectInvitedInfo() {
+    // Approximate from the ELF
     if (mClanDirectInvitedList.mLength != 0) {
         u32 v0_0 = mClanDirectInvitedList.mLength;
         unsigned int i0_3 = 0;
@@ -7034,6 +7053,7 @@ bool cNetGameServer::eventEndNotice() {
 }
 
 bool cNetGameServer::getFriendList() {
+    // Approximate from the ELF
     cNetGameServer* v0_8 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
     if (v0_8->mFriendList.mLength != 0) {
         u32 v0_0 = v0_8->mFriendList.mLength;
@@ -7164,6 +7184,7 @@ bool cNetGameServer::cancelFriend(u32 charId) {
 }
 
 bool cNetGameServer::approveFriend(u32 charId, bool isApprove) {
+    // Approximate from the ELF
     mStatus[314] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(314);
     mErrorCode[314] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -7238,6 +7259,7 @@ __attribute__((weak)) void cNetGameServer::setApprovingFriendList(const Communit
 }
 
 CFriendInfo* cNetGameServer::getFriendInfo(u32 friendNo) {
+    // Approximate from the ELF
     u32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mFriendList.mLength;
     MtObject* v2_0;
     if (v0_0 == 0) {
@@ -7263,6 +7285,7 @@ CFriendInfo* cNetGameServer::getFriendInfo(u32 friendNo) {
 }
 
 CFriendInfo* cNetGameServer::getFriendInfoCharId(u32 characterId) {
+    // Approximate from the ELF
     u32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mFriendList.mLength;
     MtObject* v2_0;
     if (v0_0 == 0) {
@@ -7511,6 +7534,7 @@ bool cNetGameServer::reqGetJobchangeList() {
 }
 
 bool cNetGameServer::reqChangeJob(u8 job) {
+    // Approximate from the ELF
     mChangeJob = static_cast<u32>(job);
     mStatus[392] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(392);
@@ -7531,6 +7555,7 @@ bool cNetGameServer::reqChangeJob(u8 job) {
 }
 
 bool cNetGameServer::reqChangePawnJob(u32 pawnID, u8 job) {
+    // Approximate from the ELF
     mChangeJobPawnId = pawnID;
     mChangeJob = static_cast<u32>(job);
     mStatus[393] = sNetworkExt::NET_STAT_ERROR;
@@ -7822,6 +7847,7 @@ __attribute__((weak)) u32 cNetGameServer::getUnreadMailNum() {
 }
 
 bool cNetGameServer::isUnreadMail(CMailInfo* pInfo) {
+    // Approximate from the ELF
     if (pInfo != nullptr) {
         if (pInfo->m_ucState != 2) {
             return static_cast<bool>((static_cast<unsigned long>(pInfo->m_ucItemState) & static_cast<unsigned long>((pInfo->m_ucItemState & 254) != 0)) & 1ul);
@@ -7885,6 +7911,7 @@ nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES* cNetGameServer::getSystemMai
 }
 
 void cNetGameServer::clearGetAttachmentList() {
+    // Approximate from the ELF
     mGetAttachmentList.m_ItemList.mAutoDelete = true;
     mGetAttachmentList.m_GPList.mAutoDelete = true;
     mGetAttachmentList.m_OptionCourseList.mAutoDelete = true;
@@ -8755,6 +8782,7 @@ bool cNetGameServer::sendCharacterDeadNotice() {
 }
 
 bool cNetGameServer::reqCharacterPointRevive(u32 maxHp) {
+    // Approximate from the ELF
     cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(sContextManager::getInstance()->getContextMyPlayer());
     if (pPlInfo != nullptr) {
         f32 t0 = pPlInfo->mBaseInfo.getFinalMaxHP();
@@ -8795,6 +8823,7 @@ bool cNetGameServer::reqCharacterPointRevive(u32 maxHp) {
 }
 
 bool cNetGameServer::reqCharacterGoldenRevive(u32 maxHp) {
+    // Approximate from the ELF
     cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(sContextManager::getInstance()->getContextMyPlayer());
     if (pPlInfo != nullptr) {
         f32 t0 = pPlInfo->mNoBadHpMax_pri;
@@ -8835,6 +8864,7 @@ bool cNetGameServer::reqCharacterGoldenRevive(u32 maxHp) {
 }
 
 bool cNetGameServer::reqCharacterPenaltyRevive(u32 maxHp) {
+    // Approximate from the ELF
     cContextPlayerInfo* pPlInfo = cContextInterface::getContextPlayerInfo(sContextManager::getInstance()->getContextMyPlayer());
     if (pPlInfo != nullptr) {
         f32 t0 = pPlInfo->mWeakHpMax_pri;
@@ -8908,6 +8938,7 @@ bool cNetGameServer::sendPawnDeadNotice(unsigned int pawnId) {
 }
 
 bool cNetGameServer::reqPawnPointRevive(unsigned int pawnId, u32 maxHp) {
+    // Approximate from the ELF
     mStatus[455] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(455);
     mErrorCode[455] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -8947,6 +8978,7 @@ bool cNetGameServer::reqPawnPointRevive(unsigned int pawnId, u32 maxHp) {
 }
 
 bool cNetGameServer::reqPawnGoldenRevive(unsigned int pawnId, u32 maxHp) {
+    // Approximate from the ELF
     mStatus[456] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(456);
     mErrorCode[456] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -9356,6 +9388,7 @@ bool cNetGameServer::reqDLCLineupBoughts() {
 }
 
 void cNetGameServer::clearDLCLineupBoughts() {
+    // Approximate from the ELF
     if (mpConnection != nullptr) {
         DLCLineupBoughtVec* p_boughts = mpConnection->mpDLCLineupBoughts;
         if (p_boughts != nullptr) {
@@ -9429,6 +9462,7 @@ bool cNetGameServer::reqDLCLineupHistorys() {
 }
 
 void cNetGameServer::clearDLCLineupHistorys() {
+    // Approximate from the ELF
     if (mpConnection != nullptr) {
         DLCLineupHistoryVec* p_history = mpConnection->mpDLCLineupHistorys;
         if (p_history != nullptr) {
@@ -9528,6 +9562,7 @@ bool cNetGameServer::reqScreenShotCategory() {
 }
 
 void cNetGameServer::clearScreenShotCategory() {
+    // Approximate from the ELF
     mStatus[499] = sNetworkExt::NET_STAT_NONE;
     mErrorCode[499] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
     if (mpConnection != nullptr) {
@@ -9680,6 +9715,7 @@ __attribute__((weak)) void cNetGameServer::getReportCheatQueueAll(MtTypedArray<C
 }
 
 bool cNetGameServer::getReportCheatQueue(CCheatInfo& info, u32 index) {
+    // Approximate from the ELF
     if (scePthreadMutexLock(&mCSCheat.mCSection) != 0) {
         abort();
     }
@@ -10198,6 +10234,7 @@ bool cNetGameServer::getPawnExpeditionGetMySallyInfo() {
 }
 
 bool cNetGameServer::reqPawnExpeditionChargeSallyCount() {
+    // Approximate from the ELF
     mStatus[557] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(557);
     mErrorCode[557] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -10244,6 +10281,7 @@ bool cNetGameServer::reqPawnExpeditionSally(u32 area_id, u32 spot_id) {
 }
 
 bool cNetGameServer::reqPawnExpeditionChargeGoldenSally() {
+    // Approximate from the ELF
     mStatus[559] = sNetworkExt::NET_STAT_ERROR;
     static_cast<sNetworkExt*>(sNetwork::getInstance())->reserveNetworkErrorDialog(559);
     mErrorCode[559] = nError::ERROR_CODE_CLIENT_REQ_ERROR;
@@ -10334,6 +10372,7 @@ __attribute__((weak)) void cNetGameServer::OnPacket_S2C_LOBBY_JOIN_RES(nUserSess
 }
 
 void cNetGameServer::OnPacket_S2C_LOBBY_LEAVE_RES(nUserSession::CPacket_S2C_LOBBY_LEAVE_RES& packet) {
+    // Approximate from the ELF
     if (mLobbyMembers.mLength != 0) {
         u32 v0_0 = mLobbyMembers.mLength;
         unsigned int i0_3 = 0;
@@ -10438,6 +10477,7 @@ __attribute__((weak)) void cNetGameServer::OnPacket_S2C_PARTY_CHANGE_LEADER_NTC(
 }
 
 void cNetGameServer::OnPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE(nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE& packet) {
+    // Approximate from the ELF
     sGame::getInstance()->startEndContents(packet.m_TimeGainQuestPlayStartData.m_Common.m_unQuestId);
     static_cast<sNetworkExt*>(sNetwork::getInstance())->mIsCycleContentsPlayStart = true;
     cContextPlayerInfo* t0 = cContextInterface::getContextPlayerInfo(sContextManager::getInstance()->getContextMyPlayer());
@@ -10481,6 +10521,7 @@ __attribute__((weak)) void cNetGameServer::OnPacket_S2C_PAWN_LOST_RES(nUserSessi
 }
 
 void cNetGameServer::OnPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES(nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES& packet) {
+    // Approximate from the ELF
     if (packet.m_unResult == 0) {
         if (static_cast<int>(packet.m_CharacterEquipList.mLength) > 0) {
             setEquipList(packet.m_CharacterEquipList, mRecvEquipList);
@@ -10517,6 +10558,7 @@ void cNetGameServer::OnPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES(nUserSession::CPa
 }
 
 void cNetGameServer::OnPacket_S2C_GET_PAWN_EQUIP_LIST_RES(nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES& packet) {
+    // Approximate from the ELF
     if (packet.m_unResult == 0) {
         if (static_cast<int>(packet.m_CharacterEquipList.mLength) > 0) {
             setEquipList(packet.m_CharacterEquipList, mRecvEquipList);
@@ -10553,6 +10595,7 @@ void cNetGameServer::OnPacket_S2C_GET_PAWN_EQUIP_LIST_RES(nUserSession::CPacket_
 }
 
 void cNetGameServer::OnPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES(nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES& packet) {
+    // Approximate from the ELF
     if (packet.m_unResult == 0) {
         s32 num = packet.m_EquipJobItemList.mLength;
         cEquipData& eq_data = cContextInterface::getContextEquip(sContextManager::getInstance()->getContextMyPlayer());
@@ -10609,6 +10652,7 @@ void cNetGameServer::OnPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES(nUserSessi
 }
 
 void cNetGameServer::OnPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES(nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES& packet) {
+    // Approximate from the ELF
     if (packet.m_unResult == 0) {
         s32 num = packet.m_EquipJobItemList.mLength;
         cContextInstHm* t0 = sContextManager::getInstance()->getMyPawnContext(packet.PawnID(), 0u);
@@ -10678,6 +10722,7 @@ __attribute__((weak)) void cNetGameServer::OnPacket_S2C_CLAN_GET_INFO_RES(nUserS
 }
 
 void cNetGameServer::OnPacket_S2C_GET_FRIEND_LIST_RES(nUserSession::CPacket_S2C_GET_FRIEND_LIST_RES& packet) {
+    // Approximate from the ELF
     if (packet.m_nResult == 0) {
         if (static_cast<int>(packet.m_FriendInfoList.mLength) > 0) {
             setFriendList(packet.m_FriendInfoList);
@@ -10792,6 +10837,7 @@ __attribute__((weak)) void cNetGameServer::OnPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_
 }
 
 void cNetGameServer::OnPacket_S2C_MAIL_GET_LIST_DATA_RES(nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES& packet) {
+    // Approximate from the ELF
     if (packet.m_nResult == 0) {
         if (static_cast<int>(packet.m_MailInfo.mLength) > 0) {
             copyMailList(mMailList, packet.m_MailInfo);
@@ -10856,6 +10902,7 @@ __attribute__((weak)) void cNetGameServer::OnPacket_S2C_MAIL_GET_TEXT_RES(nUserS
 }
 
 void cNetGameServer::OnPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES(nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES& packet) {
+    // Approximate from the ELF
     if (packet.m_nResult == 0) {
         if (static_cast<int>(packet.m_MailInfo.mLength) > 0) {
             copyMailList(mSysMailList, packet.m_MailInfo);
@@ -11006,6 +11053,7 @@ inline cNetGameServer::cChatLog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cNetGameServer::cChatLog::MyDTI cNetGameServer::cChatLog::DTI("cNetGameServer::cChatLog", &::MtObject::DTI, 32ul, 0u, 0u);
 
 MtObject* cNetGameServer::cChatLog::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cNetGameServer::cChatLog;
 }
 
@@ -11027,6 +11075,7 @@ const MtDTI& cPawnListParam::getDTI() const {
 }
 
 cPawnListParam::~cPawnListParam() {
+    // Approximate from the ELF
     if (mpMyCacheData != nullptr) {
         delete mpMyCacheData;
         mpMyCacheData = nullptr;
@@ -11060,6 +11109,7 @@ inline cPawnListParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cPawnListParam::MyDTI cPawnListParam::DTI("cPawnListParam", &::MtObject::DTI, 144ul, 0u, 0u);
 
 MtObject* cPawnListParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cPawnListParam;
 }
 
@@ -11094,6 +11144,7 @@ void cSeedGameSvConnection::initialize() {
 }
 
 void cSeedGameSvConnection::disconnect(cSeedServerConnection::eConnStatus aNextStatus) {
+    // Approximate from the ELF
     mGuardData.mIsLoginSuccess = false;
     mGuardData.mSessionKey[0] = 100;
     mGuardData.mSessionKey[1] = 117;
@@ -11245,8 +11296,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CRITICAL_ERROR_NO
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_SERVER_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_SERVER_LIST_RES")
-    return {};
+    if (mpGetServerListPacket != nullptr) {
+        delete mpGetServerListPacket;
+        mpGetServerListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_SERVER_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_SERVER_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataGameServerListInfo>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataGameServerListInfo>;
+    t6 = false;
+    mpGetServerListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetServerListPacket != nullptr) {
+                        delete mpGetServerListPacket;
+                        mpGetServerListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_SERVER_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_SERVER_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_SERVER_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_SERVER_LIST]) {
+                if (t11[cNetGameServer::COM_GET_SERVER_LIST]) {
+                    t11[cNetGameServer::COM_GET_SERVER_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_SERVER_LIST] = false;
+        return 1;
+    }
+    if (mpGetServerListPacket != nullptr) {
+        delete mpGetServerListPacket;
+        mpGetServerListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_GAME_SETTING_RES(CPacket* pPacket) {
@@ -11748,8 +11862,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_NORA_PAWN_LIS
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES")
-    return {};
+    if (mpGetFreeRentalPawnListPacket != nullptr) {
+        delete mpGetFreeRentalPawnListPacket;
+        mpGetFreeRentalPawnListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataFreeRentalPawnList>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataFreeRentalPawnList>;
+    t6 = false;
+    mpGetFreeRentalPawnListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetFreeRentalPawnListPacket != nullptr) {
+                        delete mpGetFreeRentalPawnListPacket;
+                        mpGetFreeRentalPawnListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_FREE_RENTAL_PAWN_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_FREE_RENTAL_PAWN_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_FREE_RENTAL_PAWN_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_FREE_RENTAL_PAWN_LIST]) {
+                if (t11[cNetGameServer::COM_GET_FREE_RENTAL_PAWN_LIST]) {
+                    t11[cNetGameServer::COM_GET_FREE_RENTAL_PAWN_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_FREE_RENTAL_PAWN_LIST] = false;
+        return 1;
+    }
+    if (mpGetFreeRentalPawnListPacket != nullptr) {
+        delete mpGetFreeRentalPawnListPacket;
+        mpGetFreeRentalPawnListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES(CPacket* pPacket) {
@@ -11883,13 +12060,139 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_LOT_QUEST_LIS
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES")
-    return {};
+    if (mpGetTimeLimitedQuestListPacket != nullptr) {
+        delete mpGetTimeLimitedQuestListPacket;
+        mpGetTimeLimitedQuestListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataTimeLimitedQuestList>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataTimeLimitedQuestList>;
+    t6 = false;
+    mpGetTimeLimitedQuestListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetTimeLimitedQuestListPacket != nullptr) {
+                        delete mpGetTimeLimitedQuestListPacket;
+                        mpGetTimeLimitedQuestListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_TIME_LIMITED_QUEST_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_TIME_LIMITED_QUEST_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_TIME_LIMITED_QUEST_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_TIME_LIMITED_QUEST_LIST]) {
+                if (t11[cNetGameServer::COM_GET_TIME_LIMITED_QUEST_LIST]) {
+                    t11[cNetGameServer::COM_GET_TIME_LIMITED_QUEST_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_TIME_LIMITED_QUEST_LIST] = false;
+        return 1;
+    }
+    if (mpGetTimeLimitedQuestListPacket != nullptr) {
+        delete mpGetTimeLimitedQuestListPacket;
+        mpGetTimeLimitedQuestListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES")
-    return {};
+    if (mpGetWorldManageQuestListPacket != nullptr) {
+        delete mpGetWorldManageQuestListPacket;
+        mpGetWorldManageQuestListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataWorldManageQuestList>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataWorldManageQuestList>;
+    t6 = false;
+    mpGetWorldManageQuestListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetWorldManageQuestListPacket != nullptr) {
+                        delete mpGetWorldManageQuestListPacket;
+                        mpGetWorldManageQuestListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_WORLD_MANAGE_QUEST_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_WORLD_MANAGE_QUEST_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_WORLD_MANAGE_QUEST_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_WORLD_MANAGE_QUEST_LIST]) {
+                if (t11[cNetGameServer::COM_GET_WORLD_MANAGE_QUEST_LIST]) {
+                    t11[cNetGameServer::COM_GET_WORLD_MANAGE_QUEST_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_WORLD_MANAGE_QUEST_LIST] = false;
+        return 1;
+    }
+    if (mpGetWorldManageQuestListPacket != nullptr) {
+        delete mpGetWorldManageQuestListPacket;
+        mpGetWorldManageQuestListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE(CPacket* pPacket) {
@@ -11918,8 +12221,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_MAIN_QUEST_CO
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES")
-    return {};
+    if (mpGetRecommendedQuestInfoListPacket != nullptr) {
+        delete mpGetRecommendedQuestInfoListPacket;
+        mpGetRecommendedQuestInfoListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataRecommendedQuestInfoList>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataRecommendedQuestInfoList>;
+    t6 = false;
+    mpGetRecommendedQuestInfoListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetRecommendedQuestInfoListPacket != nullptr) {
+                        delete mpGetRecommendedQuestInfoListPacket;
+                        mpGetRecommendedQuestInfoListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_RECOMMENDED_QUEST_INFO_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_RECOMMENDED_QUEST_INFO_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_RECOMMENDED_QUEST_INFO_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_RECOMMENDED_QUEST_INFO_LIST]) {
+                if (t11[cNetGameServer::COM_GET_RECOMMENDED_QUEST_INFO_LIST]) {
+                    t11[cNetGameServer::COM_GET_RECOMMENDED_QUEST_INFO_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_RECOMMENDED_QUEST_INFO_LIST] = false;
+        return 1;
+    }
+    if (mpGetRecommendedQuestInfoListPacket != nullptr) {
+        delete mpGetRecommendedQuestInfoListPacket;
+        mpGetRecommendedQuestInfoListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_SET_QUEST_INFO_LIST_RES(CPacket* pPacket) {
@@ -11928,13 +12294,139 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_SET_QUEST_INF
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES")
-    return {};
+    if (mpGetCycleContentsNewsListPacket != nullptr) {
+        delete mpGetCycleContentsNewsListPacket;
+        mpGetCycleContentsNewsListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataCycleContentsNews>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataCycleContentsNews>;
+    t6 = false;
+    mpGetCycleContentsNewsListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetCycleContentsNewsListPacket != nullptr) {
+                        delete mpGetCycleContentsNewsListPacket;
+                        mpGetCycleContentsNewsListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_CYCLE_CONTENTS_NEWS_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_CYCLE_CONTENTS_NEWS_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_CYCLE_CONTENTS_NEWS_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_CYCLE_CONTENTS_NEWS_LIST]) {
+                if (t11[cNetGameServer::COM_GET_CYCLE_CONTENTS_NEWS_LIST]) {
+                    t11[cNetGameServer::COM_GET_CYCLE_CONTENTS_NEWS_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_CYCLE_CONTENTS_NEWS_LIST] = false;
+        return 1;
+    }
+    if (mpGetCycleContentsNewsListPacket != nullptr) {
+        delete mpGetCycleContentsNewsListPacket;
+        mpGetCycleContentsNewsListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_AREA_BONUS_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_AREA_BONUS_LIST_RES")
-    return {};
+    if (mpGetAreaBonusListPacket != nullptr) {
+        delete mpGetAreaBonusListPacket;
+        mpGetAreaBonusListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataAreaBonus>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataAreaBonus>;
+    t6 = false;
+    mpGetAreaBonusListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetAreaBonusListPacket != nullptr) {
+                        delete mpGetAreaBonusListPacket;
+                        mpGetAreaBonusListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_AREA_BONUS_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_AREA_BONUS_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_AREA_BONUS_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_AREA_BONUS_LIST]) {
+                if (t11[cNetGameServer::COM_GET_AREA_BONUS_LIST]) {
+                    t11[cNetGameServer::COM_GET_AREA_BONUS_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_AREA_BONUS_LIST] = false;
+        return 1;
+    }
+    if (mpGetAreaBonusListPacket != nullptr) {
+        delete mpGetAreaBonusListPacket;
+        mpGetAreaBonusListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_QUEST_ORDER_RES(CPacket* pPacket) {
@@ -11998,8 +12490,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_QUEST_COMPLETE_FL
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES")
-    return {};
+    if (mpEndDistributionQuestCancelPacket != nullptr) {
+        delete mpEndDistributionQuestCancelPacket;
+        mpEndDistributionQuestCancelPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES& packet = *new (16u) nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataExpiredQuestList>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataExpiredQuestList>;
+    t6 = false;
+    mpEndDistributionQuestCancelPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpEndDistributionQuestCancelPacket != nullptr) {
+                        delete mpEndDistributionQuestCancelPacket;
+                        mpEndDistributionQuestCancelPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_END_DISTRIBUTION_QUEST_CANCEL] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_END_DISTRIBUTION_QUEST_CANCEL] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_END_DISTRIBUTION_QUEST_CANCEL] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_END_DISTRIBUTION_QUEST_CANCEL]) {
+                if (t11[cNetGameServer::COM_END_DISTRIBUTION_QUEST_CANCEL]) {
+                    t11[cNetGameServer::COM_END_DISTRIBUTION_QUEST_CANCEL] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_END_DISTRIBUTION_QUEST_CANCEL] = false;
+        return 1;
+    }
+    if (mpEndDistributionQuestCancelPacket != nullptr) {
+        delete mpEndDistributionQuestCancelPacket;
+        mpEndDistributionQuestCancelPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_QUEST_COMPLETE_NOTICE(CPacket* pPacket) {
@@ -12033,13 +12588,139 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SET_PRIORITY_QUES
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_PRIORITY_QUEST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_PRIORITY_QUEST_RES")
-    return {};
+    if (mpGetPriorityQuestPacket != nullptr) {
+        delete mpGetPriorityQuestPacket;
+        mpGetPriorityQuestPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataPriorityQuestSetting>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataPriorityQuestSetting>;
+    t6 = false;
+    mpGetPriorityQuestPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetPriorityQuestPacket != nullptr) {
+                        delete mpGetPriorityQuestPacket;
+                        mpGetPriorityQuestPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_PRIORITY_QUEST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_PRIORITY_QUEST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_PRIORITY_QUEST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_PRIORITY_QUEST]) {
+                if (t11[cNetGameServer::COM_GET_PRIORITY_QUEST]) {
+                    t11[cNetGameServer::COM_GET_PRIORITY_QUEST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_PRIORITY_QUEST] = false;
+        return 1;
+    }
+    if (mpGetPriorityQuestPacket != nullptr) {
+        delete mpGetPriorityQuestPacket;
+        mpGetPriorityQuestPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES")
-    return {};
+    if (mpGetSetQuestOpenDateListPacket != nullptr) {
+        delete mpGetSetQuestOpenDateListPacket;
+        mpGetSetQuestOpenDateListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataSetQuestOpenDate>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataSetQuestOpenDate>;
+    t6 = false;
+    mpGetSetQuestOpenDateListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetSetQuestOpenDateListPacket != nullptr) {
+                        delete mpGetSetQuestOpenDateListPacket;
+                        mpGetSetQuestOpenDateListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_SET_QUEST_OPEN_DATE_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_SET_QUEST_OPEN_DATE_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_SET_QUEST_OPEN_DATE_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_SET_QUEST_OPEN_DATE_LIST]) {
+                if (t11[cNetGameServer::COM_GET_SET_QUEST_OPEN_DATE_LIST]) {
+                    t11[cNetGameServer::COM_GET_SET_QUEST_OPEN_DATE_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_SET_QUEST_OPEN_DATE_LIST] = false;
+        return 1;
+    }
+    if (mpGetSetQuestOpenDateListPacket != nullptr) {
+        delete mpGetSetQuestOpenDateListPacket;
+        mpGetSetQuestOpenDateListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_FORT_DEFENSE_NOTICE(CPacket* pPacket) {
@@ -12262,8 +12943,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_QUEST_LAYOUT_
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_AREA_INFO_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_AREA_INFO_LIST_RES")
-    return {};
+    if (mpGetAreaInfoListPacket != nullptr) {
+        delete mpGetAreaInfoListPacket;
+        mpGetAreaInfoListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataAreaInfoList>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataAreaInfoList>;
+    t6 = false;
+    mpGetAreaInfoListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetAreaInfoListPacket != nullptr) {
+                        delete mpGetAreaInfoListPacket;
+                        mpGetAreaInfoListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_AREA_INFO_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_AREA_INFO_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_AREA_INFO_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_AREA_INFO_LIST]) {
+                if (t11[cNetGameServer::COM_GET_AREA_INFO_LIST]) {
+                    t11[cNetGameServer::COM_GET_AREA_INFO_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_AREA_INFO_LIST] = false;
+        return 1;
+    }
+    if (mpGetAreaInfoListPacket != nullptr) {
+        delete mpGetAreaInfoListPacket;
+        mpGetAreaInfoListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE(CPacket* pPacket) {
@@ -12420,6 +13164,7 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_ENEMY_REPOP_NOTIC
 }
 
 BOOL cSeedGameSvConnection::OnPacket_S2C_ENCOUNTER_PAWN_NOTICE(CPacket* pPacket) {
+    // Approximate from the ELF
     nUserSession::CPacket_S2C_ENCOUNTER_PAWN_NOTICE packet;
     return packet.ReadPacket(pPacket) != 0;
 }
@@ -12465,8 +13210,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_RELEASE_WARP_POIN
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_WARP_POINT_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_WARP_POINT_LIST_RES")
-    return {};
+    if (mpGetWarpPointListPacket != nullptr) {
+        delete mpGetWarpPointListPacket;
+        mpGetWarpPointListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataWarpPoint>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataWarpPoint>;
+    t6 = false;
+    mpGetWarpPointListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetWarpPointListPacket != nullptr) {
+                        delete mpGetWarpPointListPacket;
+                        mpGetWarpPointListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_WARP_POINT_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_WARP_POINT_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_WARP_POINT_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_WARP_POINT_LIST]) {
+                if (t11[cNetGameServer::COM_GET_WARP_POINT_LIST]) {
+                    t11[cNetGameServer::COM_GET_WARP_POINT_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_WARP_POINT_LIST] = false;
+        return 1;
+    }
+    if (mpGetWarpPointListPacket != nullptr) {
+        delete mpGetWarpPointListPacket;
+        mpGetWarpPointListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES(CPacket* pPacket) {
@@ -12505,8 +13313,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_PARTY_WARP_RES(CP
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_AREA_WARP_POINT_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_AREA_WARP_POINT_LIST_RES")
-    return {};
+    if (mpGetAreaWarpPointListPacket != nullptr) {
+        delete mpGetAreaWarpPointListPacket;
+        mpGetAreaWarpPointListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataAreaWarpPoint>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataAreaWarpPoint>;
+    t6 = false;
+    mpGetAreaWarpPointListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetAreaWarpPointListPacket != nullptr) {
+                        delete mpGetAreaWarpPointListPacket;
+                        mpGetAreaWarpPointListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_AREA_WARP_POINT_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_AREA_WARP_POINT_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_AREA_WARP_POINT_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_AREA_WARP_POINT_LIST]) {
+                if (t11[cNetGameServer::COM_GET_AREA_WARP_POINT_LIST]) {
+                    t11[cNetGameServer::COM_GET_AREA_WARP_POINT_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_AREA_WARP_POINT_LIST] = false;
+        return 1;
+    }
+    if (mpGetAreaWarpPointListPacket != nullptr) {
+        delete mpGetAreaWarpPointListPacket;
+        mpGetAreaWarpPointListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_AREA_WARP_RES(CPacket* pPacket) {
@@ -12643,18 +13514,207 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GROUP_CHAT_BREAKU
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES")
-    return {};
+    if (mpGetAcquirableNormalSkillListPacket != nullptr) {
+        delete mpGetAcquirableNormalSkillListPacket;
+        mpGetAcquirableNormalSkillListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataNormalSkillParam>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataNormalSkillParam>;
+    t6 = false;
+    mpGetAcquirableNormalSkillListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetAcquirableNormalSkillListPacket != nullptr) {
+                        delete mpGetAcquirableNormalSkillListPacket;
+                        mpGetAcquirableNormalSkillListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_ACQUIRABLE_NORMAL_SKILL_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_ACQUIRABLE_NORMAL_SKILL_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_ACQUIRABLE_NORMAL_SKILL_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_ACQUIRABLE_NORMAL_SKILL_LIST]) {
+                if (t11[cNetGameServer::COM_GET_ACQUIRABLE_NORMAL_SKILL_LIST]) {
+                    t11[cNetGameServer::COM_GET_ACQUIRABLE_NORMAL_SKILL_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_ACQUIRABLE_NORMAL_SKILL_LIST] = false;
+        return 1;
+    }
+    if (mpGetAcquirableNormalSkillListPacket != nullptr) {
+        delete mpGetAcquirableNormalSkillListPacket;
+        mpGetAcquirableNormalSkillListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES")
-    return {};
+    if (mpGetAcquirableSkillListPacket != nullptr) {
+        delete mpGetAcquirableSkillListPacket;
+        mpGetAcquirableSkillListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataSkillParam>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataSkillParam>;
+    t6 = false;
+    mpGetAcquirableSkillListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetAcquirableSkillListPacket != nullptr) {
+                        delete mpGetAcquirableSkillListPacket;
+                        mpGetAcquirableSkillListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_ACQUIRABLE_SKILL_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_ACQUIRABLE_SKILL_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_ACQUIRABLE_SKILL_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_ACQUIRABLE_SKILL_LIST]) {
+                if (t11[cNetGameServer::COM_GET_ACQUIRABLE_SKILL_LIST]) {
+                    t11[cNetGameServer::COM_GET_ACQUIRABLE_SKILL_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_ACQUIRABLE_SKILL_LIST] = false;
+        return 1;
+    }
+    if (mpGetAcquirableSkillListPacket != nullptr) {
+        delete mpGetAcquirableSkillListPacket;
+        mpGetAcquirableSkillListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES")
-    return {};
+    if (mpGetAcquirableAbilityListPacket != nullptr) {
+        delete mpGetAcquirableAbilityListPacket;
+        mpGetAcquirableAbilityListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataAbilityParam>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataAbilityParam>;
+    t6 = false;
+    mpGetAcquirableAbilityListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetAcquirableAbilityListPacket != nullptr) {
+                        delete mpGetAcquirableAbilityListPacket;
+                        mpGetAcquirableAbilityListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_ACQUIRABLE_ABILITY_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_ACQUIRABLE_ABILITY_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_ACQUIRABLE_ABILITY_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_ACQUIRABLE_ABILITY_LIST]) {
+                if (t11[cNetGameServer::COM_GET_ACQUIRABLE_ABILITY_LIST]) {
+                    t11[cNetGameServer::COM_GET_ACQUIRABLE_ABILITY_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_ACQUIRABLE_ABILITY_LIST] = false;
+        return 1;
+    }
+    if (mpGetAcquirableAbilityListPacket != nullptr) {
+        delete mpGetAcquirableAbilityListPacket;
+        mpGetAcquirableAbilityListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_LEARN_NORMAL_SKILL_RES(CPacket* pPacket) {
@@ -12879,8 +13939,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SET_PRESET_ABILIT
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_PRESET_ABILITY_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_PRESET_ABILITY_LIST_RES")
-    return {};
+    if (mpGetPresetAbilityListPacket != nullptr) {
+        delete mpGetPresetAbilityListPacket;
+        mpGetPresetAbilityListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataPresetAbilityParam>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataPresetAbilityParam>;
+    t6 = false;
+    mpGetPresetAbilityListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetPresetAbilityListPacket != nullptr) {
+                        delete mpGetPresetAbilityListPacket;
+                        mpGetPresetAbilityListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_PRESET_ABILITY_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_PRESET_ABILITY_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_PRESET_ABILITY_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_PRESET_ABILITY_LIST]) {
+                if (t11[cNetGameServer::COM_GET_PRESET_ABILITY_LIST]) {
+                    t11[cNetGameServer::COM_GET_PRESET_ABILITY_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_PRESET_ABILITY_LIST] = false;
+        return 1;
+    }
+    if (mpGetPresetAbilityListPacket != nullptr) {
+        delete mpGetPresetAbilityListPacket;
+        mpGetPresetAbilityListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SET_PRESET_ABILITY_LIST_RES(CPacket* pPacket) {
@@ -12949,8 +14072,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SET_PRESET_PAWN_A
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_SHOP_GOODS_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_SHOP_GOODS_LIST_RES")
-    return {};
+    if (mpGetShopGoodsListPacket != nullptr) {
+        delete mpGetShopGoodsListPacket;
+        mpGetShopGoodsListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataGoodsParam>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataGoodsParam>;
+    t6 = false;
+    mpGetShopGoodsListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetShopGoodsListPacket != nullptr) {
+                        delete mpGetShopGoodsListPacket;
+                        mpGetShopGoodsListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_SHOP_GOODS_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_SHOP_GOODS_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_SHOP_GOODS_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_SHOP_GOODS_LIST]) {
+                if (t11[cNetGameServer::COM_GET_SHOP_GOODS_LIST]) {
+                    t11[cNetGameServer::COM_GET_SHOP_GOODS_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_SHOP_GOODS_LIST] = false;
+        return 1;
+    }
+    if (mpGetShopGoodsListPacket != nullptr) {
+        delete mpGetShopGoodsListPacket;
+        mpGetShopGoodsListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_BUY_SHOP_GOODS_RES(CPacket* pPacket) {
@@ -13018,13 +14204,139 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_AREA_RELEASE_
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES")
-    return {};
+    if (mpGetLeaderAreaReleasePacket != nullptr) {
+        delete mpGetLeaderAreaReleasePacket;
+        mpGetLeaderAreaReleasePacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataReleaseAreaInfoSet>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataReleaseAreaInfoSet>;
+    t6 = false;
+    mpGetLeaderAreaReleasePacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetLeaderAreaReleasePacket != nullptr) {
+                        delete mpGetLeaderAreaReleasePacket;
+                        mpGetLeaderAreaReleasePacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_LEADER_AREA_RELEASE_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_LEADER_AREA_RELEASE_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_LEADER_AREA_RELEASE_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_LEADER_AREA_RELEASE_LIST]) {
+                if (t11[cNetGameServer::COM_GET_LEADER_AREA_RELEASE_LIST]) {
+                    t11[cNetGameServer::COM_GET_LEADER_AREA_RELEASE_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_LEADER_AREA_RELEASE_LIST] = false;
+        return 1;
+    }
+    if (mpGetLeaderAreaReleasePacket != nullptr) {
+        delete mpGetLeaderAreaReleasePacket;
+        mpGetLeaderAreaReleasePacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES")
-    return {};
+    if (mpGetAreaQuestInfoListPacket != nullptr) {
+        delete mpGetAreaQuestInfoListPacket;
+        mpGetAreaQuestInfoListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataAreaQuestHint>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataAreaQuestHint>;
+    t6 = false;
+    mpGetAreaQuestInfoListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetAreaQuestInfoListPacket != nullptr) {
+                        delete mpGetAreaQuestInfoListPacket;
+                        mpGetAreaQuestInfoListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_AREA_QUEST_INFO_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_AREA_QUEST_INFO_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_AREA_QUEST_INFO_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_AREA_QUEST_INFO_LIST]) {
+                if (t11[cNetGameServer::COM_GET_AREA_QUEST_INFO_LIST]) {
+                    t11[cNetGameServer::COM_GET_AREA_QUEST_INFO_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_AREA_QUEST_INFO_LIST] = false;
+        return 1;
+    }
+    if (mpGetAreaQuestInfoListPacket != nullptr) {
+        delete mpGetAreaQuestInfoListPacket;
+        mpGetAreaQuestInfoListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_BUY_AREA_QUEST_HINT_RES(CPacket* pPacket) {
@@ -13033,8 +14345,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_BUY_AREA_QUEST_HI
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_SPOT_INFO_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_SPOT_INFO_LIST_RES")
-    return {};
+    if (mpGetSpotInfoListPacket != nullptr) {
+        delete mpGetSpotInfoListPacket;
+        mpGetSpotInfoListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataSpotInfo>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataSpotInfo>;
+    t6 = false;
+    mpGetSpotInfoListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetSpotInfoListPacket != nullptr) {
+                        delete mpGetSpotInfoListPacket;
+                        mpGetSpotInfoListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_SPOT_INFO_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_SPOT_INFO_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_SPOT_INFO_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_SPOT_INFO_LIST]) {
+                if (t11[cNetGameServer::COM_GET_SPOT_INFO_LIST]) {
+                    t11[cNetGameServer::COM_GET_SPOT_INFO_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_SPOT_INFO_LIST] = false;
+        return 1;
+    }
+    if (mpGetSpotInfoListPacket != nullptr) {
+        delete mpGetSpotInfoListPacket;
+        mpGetSpotInfoListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_AREA_BASE_INFO_LIST_RES(CPacket* pPacket) {
@@ -13082,8 +14457,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_ALL_ORB_ELEME
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES")
-    return {};
+    if (mpGetReleaseOrbElementListPacket != nullptr) {
+        delete mpGetReleaseOrbElementListPacket;
+        mpGetReleaseOrbElementListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataReleaseOrbElement>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataReleaseOrbElement>;
+    t6 = false;
+    mpGetReleaseOrbElementListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetReleaseOrbElementListPacket != nullptr) {
+                        delete mpGetReleaseOrbElementListPacket;
+                        mpGetReleaseOrbElementListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_RELEASE_ORB_ELEMENT_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_RELEASE_ORB_ELEMENT_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_RELEASE_ORB_ELEMENT_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_RELEASE_ORB_ELEMENT_LIST]) {
+                if (t11[cNetGameServer::COM_GET_RELEASE_ORB_ELEMENT_LIST]) {
+                    t11[cNetGameServer::COM_GET_RELEASE_ORB_ELEMENT_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_RELEASE_ORB_ELEMENT_LIST] = false;
+        return 1;
+    }
+    if (mpGetReleaseOrbElementListPacket != nullptr) {
+        delete mpGetReleaseOrbElementListPacket;
+        mpGetReleaseOrbElementListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_RELEASE_ORB_ELEMENT_RES(CPacket* pPacket) {
@@ -13147,8 +14585,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_MY_CHARACTER_
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES")
-    return {};
+    if (mpArisenCardBGListPacket != nullptr) {
+        delete mpArisenCardBGListPacket;
+        mpArisenCardBGListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataCommonU32>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataCommonU32>;
+    t6 = false;
+    mpArisenCardBGListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpArisenCardBGListPacket != nullptr) {
+                        delete mpArisenCardBGListPacket;
+                        mpArisenCardBGListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_AVAILABLE_BACKGROUND] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_AVAILABLE_BACKGROUND] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_AVAILABLE_BACKGROUND] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_AVAILABLE_BACKGROUND]) {
+                if (t11[cNetGameServer::COM_GET_AVAILABLE_BACKGROUND]) {
+                    t11[cNetGameServer::COM_GET_AVAILABLE_BACKGROUND] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_AVAILABLE_BACKGROUND] = false;
+        return 1;
+    }
+    if (mpArisenCardBGListPacket != nullptr) {
+        delete mpArisenCardBGListPacket;
+        mpArisenCardBGListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_CHARACTER_STATUS_NTC(CPacket* pPacket) {
@@ -13211,8 +14712,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_RETURN_LOCATI
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES")
-    return {};
+    if (mpAchievementGetProgressListPacket != nullptr) {
+        delete mpAchievementGetProgressListPacket;
+        mpAchievementGetProgressListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataAchievementProgress>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataAchievementProgress>;
+    t6 = false;
+    mpAchievementGetProgressListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpAchievementGetProgressListPacket != nullptr) {
+                        delete mpAchievementGetProgressListPacket;
+                        mpAchievementGetProgressListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_ACHIEVEMENT_PROGRESS] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_ACHIEVEMENT_PROGRESS] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_ACHIEVEMENT_PROGRESS] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_ACHIEVEMENT_PROGRESS]) {
+                if (t11[cNetGameServer::COM_GET_ACHIEVEMENT_PROGRESS]) {
+                    t11[cNetGameServer::COM_GET_ACHIEVEMENT_PROGRESS] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_ACHIEVEMENT_PROGRESS] = false;
+        return 1;
+    }
+    if (mpAchievementGetProgressListPacket != nullptr) {
+        delete mpAchievementGetProgressListPacket;
+        mpAchievementGetProgressListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_COMPLETE_NTC(CPacket* pPacket) {
@@ -13221,18 +14785,207 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_COMPL
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES")
-    return {};
+    if (mpAchievementGetRewardListPacket != nullptr) {
+        delete mpAchievementGetRewardListPacket;
+        mpAchievementGetRewardListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataAchievementRewardProgress>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataAchievementRewardProgress>;
+    t6 = false;
+    mpAchievementGetRewardListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpAchievementGetRewardListPacket != nullptr) {
+                        delete mpAchievementGetRewardListPacket;
+                        mpAchievementGetRewardListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_ACHIEVEMENT_REWARD] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_ACHIEVEMENT_REWARD] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_ACHIEVEMENT_REWARD] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_ACHIEVEMENT_REWARD]) {
+                if (t11[cNetGameServer::COM_GET_ACHIEVEMENT_REWARD]) {
+                    t11[cNetGameServer::COM_GET_ACHIEVEMENT_REWARD] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_ACHIEVEMENT_REWARD] = false;
+        return 1;
+    }
+    if (mpAchievementGetRewardListPacket != nullptr) {
+        delete mpAchievementGetRewardListPacket;
+        mpAchievementGetRewardListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES")
-    return {};
+    if (mpAchievementGetFurnitureRewardListPacket != nullptr) {
+        delete mpAchievementGetFurnitureRewardListPacket;
+        mpAchievementGetFurnitureRewardListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataAchievementFurnitureReward>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataAchievementFurnitureReward>;
+    t6 = false;
+    mpAchievementGetFurnitureRewardListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpAchievementGetFurnitureRewardListPacket != nullptr) {
+                        delete mpAchievementGetFurnitureRewardListPacket;
+                        mpAchievementGetFurnitureRewardListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST]) {
+                if (t11[cNetGameServer::COM_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST]) {
+                    t11[cNetGameServer::COM_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST] = false;
+        return 1;
+    }
+    if (mpAchievementGetFurnitureRewardListPacket != nullptr) {
+        delete mpAchievementGetFurnitureRewardListPacket;
+        mpAchievementGetFurnitureRewardListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES")
-    return {};
+    if (mpAchievementGetReceiveableRewardListPacket != nullptr) {
+        delete mpAchievementGetReceiveableRewardListPacket;
+        mpAchievementGetReceiveableRewardListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataAchieveRewardCommon>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataAchieveRewardCommon>;
+    t6 = false;
+    mpAchievementGetReceiveableRewardListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpAchievementGetReceiveableRewardListPacket != nullptr) {
+                        delete mpAchievementGetReceiveableRewardListPacket;
+                        mpAchievementGetReceiveableRewardListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST]) {
+                if (t11[cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST]) {
+                    t11[cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST] = false;
+        return 1;
+    }
+    if (mpAchievementGetReceiveableRewardListPacket != nullptr) {
+        delete mpAchievementGetReceiveableRewardListPacket;
+        mpAchievementGetReceiveableRewardListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC(CPacket* pPacket) {
@@ -13567,6 +15320,7 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_UPDATE_HIDE_PAWN_
 }
 
 BOOL cSeedGameSvConnection::OnPacket_S2C_UPDATE_EQUIP_HIDE_NOTICE(CPacket* pPacket) {
+    // Approximate from the ELF
     nUserSession::CPacket_S2C_UPDATE_EQUIP_HIDE_NOTICE packet;
     if (packet.ReadPacket(pPacket) != 0) {
         sItemManager::getInstance()->updateHideEquip(static_cast<void*>(&packet), 3u, 0u);
@@ -13627,8 +15381,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_NOT_RECV_CYCLE_CO
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES")
-    return {};
+    if (mpGetCycleContentsRewardItemPacket != nullptr) {
+        delete mpGetCycleContentsRewardItemPacket;
+        mpGetCycleContentsRewardItemPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataCycleContentsExtraReward>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataCycleContentsExtraReward>;
+    t6 = false;
+    mpGetCycleContentsRewardItemPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetCycleContentsRewardItemPacket != nullptr) {
+                        delete mpGetCycleContentsRewardItemPacket;
+                        mpGetCycleContentsRewardItemPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_CYCLE_CONTENTS_REWARD_ITEM] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_CYCLE_CONTENTS_REWARD_ITEM] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_CYCLE_CONTENTS_REWARD_ITEM] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_CYCLE_CONTENTS_REWARD_ITEM]) {
+                if (t11[cNetGameServer::COM_GET_CYCLE_CONTENTS_REWARD_ITEM]) {
+                    t11[cNetGameServer::COM_GET_CYCLE_CONTENTS_REWARD_ITEM] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_CYCLE_CONTENTS_REWARD_ITEM] = false;
+        return 1;
+    }
+    if (mpGetCycleContentsRewardItemPacket != nullptr) {
+        delete mpGetCycleContentsRewardItemPacket;
+        mpGetCycleContentsRewardItemPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_DELIVER_ITEM_RES(CPacket* pPacket) {
@@ -13783,6 +15600,7 @@ BOOL cSeedGameSvConnection::OnPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES(CPacket* pPa
 }
 
 BOOL cSeedGameSvConnection::OnPacket_S2C_UPDATE_EQUIP_GRADE_NOTICE(CPacket* pPacket) {
+    // Approximate from the ELF
     nUserSession::CPacket_S2C_UPDATE_EQUIP_GRADE_NOTICE packet;
     return packet.ReadPacket(pPacket) != 0;
 }
@@ -13793,6 +15611,7 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_UPDATE_EQUIP_ELEM
 }
 
 BOOL cSeedGameSvConnection::OnPacket_S2C_UPDATE_EQUIP_COLOR_NOTICE(CPacket* pPacket) {
+    // Approximate from the ELF
     nUserSession::CPacket_S2C_UPDATE_EQUIP_COLOR_NOTICE packet;
     if (packet.ReadPacket(pPacket) != 0) {
         sItemManager::getInstance()->setEquipToServer(static_cast<void*>(&packet), 6u);
@@ -13872,8 +15691,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_UPDATE_RES(C
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_GET_MEMBER_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_CLAN_GET_MEMBER_LIST_RES")
-    return {};
+    if (mpClanMemberListPacket != nullptr) {
+        delete mpClanMemberListPacket;
+        mpClanMemberListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataClanMemberInfo>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataClanMemberInfo>;
+    t6 = false;
+    mpClanMemberListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpClanMemberListPacket != nullptr) {
+                        delete mpClanMemberListPacket;
+                        mpClanMemberListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_CLAN_MEMBER_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_CLAN_MEMBER_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_CLAN_MEMBER_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_CLAN_MEMBER_LIST]) {
+                if (t11[cNetGameServer::COM_GET_CLAN_MEMBER_LIST]) {
+                    t11[cNetGameServer::COM_GET_CLAN_MEMBER_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_CLAN_MEMBER_LIST] = false;
+        return 1;
+    }
+    if (mpClanMemberListPacket != nullptr) {
+        delete mpClanMemberListPacket;
+        mpClanMemberListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES(CPacket* pPacket) {
@@ -14041,8 +15923,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_SCOUT_ENTRY_
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES")
-    return {};
+    if (mpClanScoutEntryListPacket != nullptr) {
+        delete mpClanScoutEntryListPacket;
+        mpClanScoutEntryListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES& packet = *new (16u) nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataClanScoutEntrySearchResult>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataClanScoutEntrySearchResult>;
+    t6 = false;
+    mpClanScoutEntryListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpClanScoutEntryListPacket != nullptr) {
+                        delete mpClanScoutEntryListPacket;
+                        mpClanScoutEntryListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_SEARCH_CLAN_SCOUT_ENTRY] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_SEARCH_CLAN_SCOUT_ENTRY] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_SEARCH_CLAN_SCOUT_ENTRY] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_SEARCH_CLAN_SCOUT_ENTRY]) {
+                if (t11[cNetGameServer::COM_SEARCH_CLAN_SCOUT_ENTRY]) {
+                    t11[cNetGameServer::COM_SEARCH_CLAN_SCOUT_ENTRY] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_SEARCH_CLAN_SCOUT_ENTRY] = false;
+        return 1;
+    }
+    if (mpClanScoutEntryListPacket != nullptr) {
+        delete mpClanScoutEntryListPacket;
+        mpClanScoutEntryListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_RES(CPacket* pPacket) {
@@ -14056,8 +16001,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_SCOUT_ENTRY_
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES")
-    return {};
+    if (mpClanInviteListPacket != nullptr) {
+        delete mpClanInviteListPacket;
+        mpClanInviteListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataClanScoutEntryInviteInfo>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataClanScoutEntryInviteInfo>;
+    t6 = false;
+    mpClanInviteListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpClanInviteListPacket != nullptr) {
+                        delete mpClanInviteListPacket;
+                        mpClanInviteListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_CLAN_INVITE_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_CLAN_INVITE_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_CLAN_INVITE_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_CLAN_INVITE_LIST]) {
+                if (t11[cNetGameServer::COM_GET_CLAN_INVITE_LIST]) {
+                    t11[cNetGameServer::COM_GET_CLAN_INVITE_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_CLAN_INVITE_LIST] = false;
+        return 1;
+    }
+    if (mpClanInviteListPacket != nullptr) {
+        delete mpClanInviteListPacket;
+        mpClanInviteListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_RES(CPacket* pPacket) {
@@ -14096,8 +16104,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_SCOUT_ENTRY_
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_GET_HISTORY_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_CLAN_GET_HISTORY_RES")
-    return {};
+    if (mpClanGetHistoryPacket != nullptr) {
+        delete mpClanGetHistoryPacket;
+        mpClanGetHistoryPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES& packet = *new (16u) nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataClanHistoryElement>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataClanHistoryElement>;
+    t6 = false;
+    mpClanGetHistoryPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpClanGetHistoryPacket != nullptr) {
+                        delete mpClanGetHistoryPacket;
+                        mpClanGetHistoryPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_CLAN_GET_HISTORY] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_CLAN_GET_HISTORY] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_CLAN_GET_HISTORY] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_CLAN_GET_HISTORY]) {
+                if (t11[cNetGameServer::COM_CLAN_GET_HISTORY]) {
+                    t11[cNetGameServer::COM_CLAN_GET_HISTORY] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_CLAN_GET_HISTORY] = false;
+        return 1;
+    }
+    if (mpClanGetHistoryPacket != nullptr) {
+        delete mpClanGetHistoryPacket;
+        mpClanGetHistoryPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_BASE_GET_INFO_RES(CPacket* pPacket) {
@@ -14555,8 +16626,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SYSTEM_MAIL_SEND_
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_RANKING_BOARD_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_RANKING_BOARD_LIST_RES")
-    return {};
+    if (mpRankingBoardListPacket != nullptr) {
+        delete mpRankingBoardListPacket;
+        mpRankingBoardListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataRankingBoard>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataRankingBoard>;
+    t6 = false;
+    mpRankingBoardListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpRankingBoardListPacket != nullptr) {
+                        delete mpRankingBoardListPacket;
+                        mpRankingBoardListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_RANKING_BOARD_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_RANKING_BOARD_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_RANKING_BOARD_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_RANKING_BOARD_LIST]) {
+                if (t11[cNetGameServer::COM_GET_RANKING_BOARD_LIST]) {
+                    t11[cNetGameServer::COM_GET_RANKING_BOARD_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_RANKING_BOARD_LIST] = false;
+        return 1;
+    }
+    if (mpRankingBoardListPacket != nullptr) {
+        delete mpRankingBoardListPacket;
+        mpRankingBoardListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_RANKING_DATA_RANK_RES(CPacket* pPacket) {
@@ -14650,8 +16784,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_UPDATE_REVIVE_POI
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GACHA_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GACHA_LIST_RES")
-    return {};
+    if (mpGetGachaListPacket != nullptr) {
+        delete mpGetGachaListPacket;
+        mpGetGachaListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GACHA_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GACHA_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataGachaInfo>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataGachaInfo>;
+    t6 = false;
+    mpGetGachaListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetGachaListPacket != nullptr) {
+                        delete mpGetGachaListPacket;
+                        mpGetGachaListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_GACHA_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_GACHA_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_GACHA_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_GACHA_LIST]) {
+                if (t11[cNetGameServer::COM_GET_GACHA_LIST]) {
+                    t11[cNetGameServer::COM_GET_GACHA_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_GACHA_LIST] = false;
+        return 1;
+    }
+    if (mpGetGachaListPacket != nullptr) {
+        delete mpGetGachaListPacket;
+        mpGetGachaListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GACHA_BUY_RES(CPacket* pPacket) {
@@ -14805,13 +17002,139 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_EJECTION_NTC(CPac
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SUPPORT_POINT_GET_RATE_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_SUPPORT_POINT_GET_RATE_RES")
-    return {};
+    if (mpSupportPointRate != nullptr) {
+        delete mpSupportPointRate;
+        mpSupportPointRate = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES& packet = *new (16u) nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataSupportRate>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataSupportRate>;
+    t6 = false;
+    mpSupportPointRate = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpSupportPointRate != nullptr) {
+                        delete mpSupportPointRate;
+                        mpSupportPointRate = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_SUPPORT_POINT_GET_RATE_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_SUPPORT_POINT_GET_RATE_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_SUPPORT_POINT_GET_RATE_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_SUPPORT_POINT_GET_RATE_LIST]) {
+                if (t11[cNetGameServer::COM_SUPPORT_POINT_GET_RATE_LIST]) {
+                    t11[cNetGameServer::COM_SUPPORT_POINT_GET_RATE_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_SUPPORT_POINT_GET_RATE_LIST] = false;
+        return 1;
+    }
+    if (mpSupportPointRate != nullptr) {
+        delete mpSupportPointRate;
+        mpSupportPointRate = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SUPPORT_POINT_USE_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_SUPPORT_POINT_USE_RES")
-    return {};
+    if (mpSupportPointUse != nullptr) {
+        delete mpSupportPointUse;
+        mpSupportPointUse = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES& packet = *new (16u) nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataUseSupportPointRes>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataUseSupportPointRes>;
+    t6 = false;
+    mpSupportPointUse = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpSupportPointUse != nullptr) {
+                        delete mpSupportPointUse;
+                        mpSupportPointUse = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_SUPPORT_POINT_USE] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_SUPPORT_POINT_USE] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_SUPPORT_POINT_USE] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_SUPPORT_POINT_USE]) {
+                if (t11[cNetGameServer::COM_SUPPORT_POINT_USE]) {
+                    t11[cNetGameServer::COM_SUPPORT_POINT_USE] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_SUPPORT_POINT_USE] = false;
+        return 1;
+    }
+    if (mpSupportPointUse != nullptr) {
+        delete mpSupportPointUse;
+        mpSupportPointUse = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_ITEM_SORTDATA_BIN_RES(CPacket* pPacket) {
@@ -14825,18 +17148,207 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SET_ITEM_SORTDATA
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES")
-    return {};
+    if (mpScreenShotCategory != nullptr) {
+        delete mpScreenShotCategory;
+        mpScreenShotCategory = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataScreenShotCategory>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataScreenShotCategory>;
+    t6 = false;
+    mpScreenShotCategory = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpScreenShotCategory != nullptr) {
+                        delete mpScreenShotCategory;
+                        mpScreenShotCategory = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_SCREEN_SHOT_CATEGORY] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_SCREEN_SHOT_CATEGORY] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_SCREEN_SHOT_CATEGORY] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_SCREEN_SHOT_CATEGORY]) {
+                if (t11[cNetGameServer::COM_SCREEN_SHOT_CATEGORY]) {
+                    t11[cNetGameServer::COM_SCREEN_SHOT_CATEGORY] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_SCREEN_SHOT_CATEGORY] = false;
+        return 1;
+    }
+    if (mpScreenShotCategory != nullptr) {
+        delete mpScreenShotCategory;
+        mpScreenShotCategory = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_ITEM_STORAGE_INFO_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_ITEM_STORAGE_INFO_RES")
-    return {};
+    if (mpItemStorageInfo != nullptr) {
+        delete mpItemStorageInfo;
+        mpItemStorageInfo = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataGameItemStorageInfo>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataGameItemStorageInfo>;
+    t6 = false;
+    mpItemStorageInfo = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpItemStorageInfo != nullptr) {
+                        delete mpItemStorageInfo;
+                        mpItemStorageInfo = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_ITEM_STORAGE_INFO] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_ITEM_STORAGE_INFO] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_ITEM_STORAGE_INFO] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_ITEM_STORAGE_INFO]) {
+                if (t11[cNetGameServer::COM_GET_ITEM_STORAGE_INFO]) {
+                    t11[cNetGameServer::COM_GET_ITEM_STORAGE_INFO] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_ITEM_STORAGE_INFO] = false;
+        return 1;
+    }
+    if (mpItemStorageInfo != nullptr) {
+        delete mpItemStorageInfo;
+        mpItemStorageInfo = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_DISPEL_ITEM_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_DISPEL_ITEM_LIST_RES")
-    return {};
+    if (mpDispelItemList != nullptr) {
+        delete mpDispelItemList;
+        mpDispelItemList = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataDispelBaseItem>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataDispelBaseItem>;
+    t6 = false;
+    mpDispelItemList = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpDispelItemList != nullptr) {
+                        delete mpDispelItemList;
+                        mpDispelItemList = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_DISPEL_ITEM_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_DISPEL_ITEM_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_DISPEL_ITEM_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_DISPEL_ITEM_LIST]) {
+                if (t11[cNetGameServer::COM_GET_DISPEL_ITEM_LIST]) {
+                    t11[cNetGameServer::COM_GET_DISPEL_ITEM_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_DISPEL_ITEM_LIST] = false;
+        return 1;
+    }
+    if (mpDispelItemList != nullptr) {
+        delete mpDispelItemList;
+        mpDispelItemList = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_EXCHANGE_DISPEL_ITEM_RES(CPacket* pPacket) {
@@ -14948,8 +17460,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_CRAFT_IR_COLL
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CHARACTER_SEARCH_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_CHARACTER_SEARCH_RES")
-    return {};
+    if (mpCharacterSearchPacket != nullptr) {
+        delete mpCharacterSearchPacket;
+        mpCharacterSearchPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_CHARACTER_SEARCH_RES& packet = *new (16u) nUserSession::CPacket_S2C_CHARACTER_SEARCH_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataCharacterListElement>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataCharacterListElement>;
+    t6 = false;
+    mpCharacterSearchPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpCharacterSearchPacket != nullptr) {
+                        delete mpCharacterSearchPacket;
+                        mpCharacterSearchPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_CHARACTER_SEARCH] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_CHARACTER_SEARCH] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_CHARACTER_SEARCH] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_CHARACTER_SEARCH]) {
+                if (t11[cNetGameServer::COM_CHARACTER_SEARCH]) {
+                    t11[cNetGameServer::COM_CHARACTER_SEARCH] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_CHARACTER_SEARCH] = false;
+        return 1;
+    }
+    if (mpCharacterSearchPacket != nullptr) {
+        delete mpCharacterSearchPacket;
+        mpCharacterSearchPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_MY_ROOM_RELEASE_RES(CPacket* pPacket) {
@@ -15052,8 +17627,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_JOB_ORB_TREE_
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES")
-    return {};
+    if (mpGetAllJobOrbElementListPacket != nullptr) {
+        delete mpGetAllJobOrbElementListPacket;
+        mpGetAllJobOrbElementListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataJobOrbDevoteElement>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataJobOrbDevoteElement>;
+    t6 = false;
+    mpGetAllJobOrbElementListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetAllJobOrbElementListPacket != nullptr) {
+                        delete mpGetAllJobOrbElementListPacket;
+                        mpGetAllJobOrbElementListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_JOB_ORB_TREE_ELEMENT_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_JOB_ORB_TREE_ELEMENT_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_JOB_ORB_TREE_ELEMENT_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_JOB_ORB_TREE_ELEMENT_LIST]) {
+                if (t11[cNetGameServer::COM_GET_JOB_ORB_TREE_ELEMENT_LIST]) {
+                    t11[cNetGameServer::COM_GET_JOB_ORB_TREE_ELEMENT_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_JOB_ORB_TREE_ELEMENT_LIST] = false;
+        return 1;
+    }
+    if (mpGetAllJobOrbElementListPacket != nullptr) {
+        delete mpGetAllJobOrbElementListPacket;
+        mpGetAllJobOrbElementListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_RELEASE_JOB_ORB_ELEMENT_RES(CPacket* pPacket) {
@@ -15087,13 +17725,139 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SERVER_UI_COMMAND
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_DISPEL_ITEM_SETTING_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_DISPEL_ITEM_SETTING_RES")
-    return {};
+    if (mpDispelItemSetting != nullptr) {
+        delete mpDispelItemSetting;
+        mpDispelItemSetting = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataDispelCategoryInfo>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataDispelCategoryInfo>;
+    t6 = false;
+    mpDispelItemSetting = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpDispelItemSetting != nullptr) {
+                        delete mpDispelItemSetting;
+                        mpDispelItemSetting = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_DISPEL_ITEM_SETTING] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_DISPEL_ITEM_SETTING] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_DISPEL_ITEM_SETTING] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_DISPEL_ITEM_SETTING]) {
+                if (t11[cNetGameServer::COM_GET_DISPEL_ITEM_SETTING]) {
+                    t11[cNetGameServer::COM_GET_DISPEL_ITEM_SETTING] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_DISPEL_ITEM_SETTING] = false;
+        return 1;
+    }
+    if (mpDispelItemSetting != nullptr) {
+        delete mpDispelItemSetting;
+        mpDispelItemSetting = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_BOX_GACHA_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_BOX_GACHA_LIST_RES")
-    return {};
+    if (mpGetBoxGachaListPacket != nullptr) {
+        delete mpGetBoxGachaListPacket;
+        mpGetBoxGachaListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataBoxGachaInfo>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataBoxGachaInfo>;
+    t6 = false;
+    mpGetBoxGachaListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetBoxGachaListPacket != nullptr) {
+                        delete mpGetBoxGachaListPacket;
+                        mpGetBoxGachaListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_BOX_GACHA_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_BOX_GACHA_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_BOX_GACHA_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_BOX_GACHA_LIST]) {
+                if (t11[cNetGameServer::COM_GET_BOX_GACHA_LIST]) {
+                    t11[cNetGameServer::COM_GET_BOX_GACHA_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_BOX_GACHA_LIST] = false;
+        return 1;
+    }
+    if (mpGetBoxGachaListPacket != nullptr) {
+        delete mpGetBoxGachaListPacket;
+        mpGetBoxGachaListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_BOX_GACHA_BUY_RES(CPacket* pPacket) {
@@ -15112,8 +17876,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_BOX_GACHA_DRAW_IN
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES")
-    return {};
+    if (mpGetCraftLockedElementListPacket != nullptr) {
+        delete mpGetCraftLockedElementListPacket;
+        mpGetCraftLockedElementListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataItemEquipElement>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataItemEquipElement>;
+    t6 = false;
+    mpGetCraftLockedElementListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetCraftLockedElementListPacket != nullptr) {
+                        delete mpGetCraftLockedElementListPacket;
+                        mpGetCraftLockedElementListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_CRAFT_LOCKED_ELEMENT_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_CRAFT_LOCKED_ELEMENT_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_CRAFT_LOCKED_ELEMENT_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_CRAFT_LOCKED_ELEMENT_LIST]) {
+                if (t11[cNetGameServer::COM_GET_CRAFT_LOCKED_ELEMENT_LIST]) {
+                    t11[cNetGameServer::COM_GET_CRAFT_LOCKED_ELEMENT_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_CRAFT_LOCKED_ELEMENT_LIST] = false;
+        return 1;
+    }
+    if (mpGetCraftLockedElementListPacket != nullptr) {
+        delete mpGetCraftLockedElementListPacket;
+        mpGetCraftLockedElementListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_CONCIERGE_UPDATE_RES(CPacket* pPacket) {
@@ -15137,8 +17964,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CLAN_PARTNER_PAWN
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_CRAFT_SKILL_ANALYZE_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_CRAFT_SKILL_ANALYZE_RES")
-    return {};
+    if (mpCraftSkillAnalizePacket != nullptr) {
+        delete mpCraftSkillAnalizePacket;
+        mpCraftSkillAnalizePacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES& packet = *new (16u) nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataCraftSkillAnalyzeResult>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataCraftSkillAnalyzeResult>;
+    t6 = false;
+    mpCraftSkillAnalizePacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpCraftSkillAnalizePacket != nullptr) {
+                        delete mpCraftSkillAnalizePacket;
+                        mpCraftSkillAnalizePacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_CRAFT_SKILL_ANALYZE] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_CRAFT_SKILL_ANALYZE] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_CRAFT_SKILL_ANALYZE] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_CRAFT_SKILL_ANALYZE]) {
+                if (t11[cNetGameServer::COM_CRAFT_SKILL_ANALYZE]) {
+                    t11[cNetGameServer::COM_CRAFT_SKILL_ANALYZE] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_CRAFT_SKILL_ANALYZE] = false;
+        return 1;
+    }
+    if (mpCraftSkillAnalizePacket != nullptr) {
+        delete mpCraftSkillAnalizePacket;
+        mpCraftSkillAnalizePacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_PAWN_EXPEDITION_GET_SALLY_INFO_RES(CPacket* pPacket) {
@@ -15226,6 +18116,7 @@ u32 cSeedGameSvConnection::getOnPacketFuncNum() {
 }
 
 s32 cSeedGameSvConnection::Send_C2S_PING_REQ(const MtTypedArray<CDataCheatInfo>& in_Info) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(1)) != 0) {
@@ -15242,6 +18133,7 @@ s32 cSeedGameSvConnection::Send_C2S_PING_REQ(const MtTypedArray<CDataCheatInfo>&
 }
 
 s32 cSeedGameSvConnection::Send_C2S_LOGOUT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(3)) != 0) {
@@ -15256,6 +18148,7 @@ s32 cSeedGameSvConnection::Send_C2S_LOGOUT_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LOGIN_ANNOUNCEMENT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(4)) != 0) {
@@ -15270,6 +18163,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LOGIN_ANNOUNCEMENT
 }
 
 s32 cSeedGameSvConnection::Send_C2S_MOVE_OUT_SERVER_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(6)) != 0) {
@@ -15284,6 +18178,7 @@ s32 cSeedGameSvConnection::Send_C2S_MOVE_OUT_SERVER_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SERVER_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(7)) != 0) {
@@ -15298,6 +18193,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SERVER_LIST_REQ() 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_GAME_SETTING_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(8)) != 0) {
@@ -15312,6 +18208,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_GAME_SETTING_REQ()
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_WORLD_INFO_REQ(u32 in_WorldID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(9)) != 0) {
@@ -15333,6 +18230,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_WORLD_INFO_REQ(u32
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_REAL_TIME_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(11)) != 0) {
@@ -15347,6 +18245,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_REAL_TIME_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DECIDE_CHARACTER_ID_REQ(u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(12)) != 0) {
@@ -15363,6 +18262,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DECIDE_CHARACTER_ID_RE
 }
 
 s32 cSeedGameSvConnection::Send_C2S_LOBBY_JOIN_REQ(u32 in_CharacterID, u32 in_UserListMaxNum) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(13)) != 0) {
@@ -15381,6 +18281,7 @@ s32 cSeedGameSvConnection::Send_C2S_LOBBY_JOIN_REQ(u32 in_CharacterID, u32 in_Us
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOBBY_LEAVE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(14)) != 0) {
@@ -15400,6 +18301,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOBBY_DATA_MSG_REQ(u8 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_CREATE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(21)) != 0) {
@@ -15414,6 +18316,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_CREATE_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_CHARACTER_REQ(u32 in_CharacterId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(23)) != 0) {
@@ -15430,6 +18333,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_CHARACTER
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_CANCEL_REQ(u16 in_ServerId, u32 in_PartyId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(24)) != 0) {
@@ -15448,6 +18352,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_CANCEL_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_REFUSE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(25)) != 0) {
@@ -15462,6 +18367,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_REFUSE_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_PREPARE_ACCEPT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(26)) != 0) {
@@ -15476,6 +18382,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_PREPARE_A
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_ENTRY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(27)) != 0) {
@@ -15490,6 +18397,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_INVITE_ENTRY_REQ
 }
 
 s32 cSeedGameSvConnection::Send_C2S_PARTY_JOIN_REQ(u32 in_PartyId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(29)) != 0) {
@@ -15506,6 +18414,7 @@ s32 cSeedGameSvConnection::Send_C2S_PARTY_JOIN_REQ(u32 in_PartyId) {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_LEAVE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(31)) != 0) {
@@ -15520,6 +18429,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_LEAVE_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_MEMBER_KICK_REQ(u8 in_MemberIndex) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(32)) != 0) {
@@ -15536,6 +18446,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_MEMBER_KICK_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_BREAKUP_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(33)) != 0) {
@@ -15550,6 +18461,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_BREAKUP_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_CHANGE_LEADER_REQ(u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(34)) != 0) {
@@ -15566,6 +18478,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_CHANGE_LEADER_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_MEMBER_SET_VALUE_REQ(u8 in_Index, u8 in_Value) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(36)) != 0) {
@@ -15584,6 +18497,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_MEMBER_SET_VALUE
 }
 
 s32 cSeedGameSvConnection::Send_C2S_QUICK_PARTY_REGISTER_QUEST_REQ(u32 in_QuestScheduleId, const CQuickPartyMatching& in_QuickPartyMatching) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(38)) != 0) {
@@ -15610,6 +18524,7 @@ s32 cSeedGameSvConnection::Send_C2S_QUICK_PARTY_REGISTER_QUEST_REQ(u32 in_QuestS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUICK_PARTY_CANCEL_NTC() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(39)) != 0) {
@@ -15624,6 +18539,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUICK_PARTY_CANCEL_NTC
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUICK_PARTY_ENTRY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(40)) != 0) {
@@ -15638,6 +18554,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUICK_PARTY_ENTRY_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUICK_PARTY_REFUSE_NTC() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(41)) != 0) {
@@ -15657,6 +18574,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CREATE_MYPAWN_REQ(u8 i
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DELETE_MYPAWN_REQ(u8 in_SlotNo, b8 in_IsKeepEquip) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(43)) != 0) {
@@ -15675,6 +18593,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DELETE_MYPAWN_REQ(u8 i
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_MYPAWN_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(44)) != 0) {
@@ -15689,6 +18608,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_MYPAWN_LIST_REQ() 
 }
 
 s32 cSeedGameSvConnection::Send_C2S_GET_MYPAWN_DATA_REQ(u8 in_SlotNo, s32 in_PawnId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(45)) != 0) {
@@ -15707,6 +18627,7 @@ s32 cSeedGameSvConnection::Send_C2S_GET_MYPAWN_DATA_REQ(u8 in_SlotNo, s32 in_Paw
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_REGISTERED_PAWN_LIST_REQ(const CPawnSearchParameter& in_SearchParam) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(46)) != 0) {
@@ -15723,6 +18644,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_REGISTERED_PAWN_LI
 }
 
 s32 cSeedGameSvConnection::Send_C2S_GET_REGISTERED_PAWN_DATA_REQ(s32 in_PawnId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(48)) != 0) {
@@ -15739,6 +18661,7 @@ s32 cSeedGameSvConnection::Send_C2S_GET_REGISTERED_PAWN_DATA_REQ(s32 in_PawnId) 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RENTED_PAWN_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(50)) != 0) {
@@ -15753,6 +18676,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RENTED_PAWN_LIST_R
 }
 
 s32 cSeedGameSvConnection::Send_C2S_GET_RENTED_PAWN_DATA_REQ(u8 in_SlotNo, s32 in_PawnId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(51)) != 0) {
@@ -15771,6 +18695,7 @@ s32 cSeedGameSvConnection::Send_C2S_GET_RENTED_PAWN_DATA_REQ(u8 in_SlotNo, s32 i
 }
 
 s32 cSeedGameSvConnection::Send_C2S_RETURN_RENTED_PAWN_REQ(u8 in_SlotNo, const MtTypedArray<CDataPawnFeedback>& in_PawnFeedbackList) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(52)) != 0) {
@@ -15789,6 +18714,7 @@ s32 cSeedGameSvConnection::Send_C2S_RETURN_RENTED_PAWN_REQ(u8 in_SlotNo, const M
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_JOIN_PARTY_MYPAWN_REQ(u8 in_SlotNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(54)) != 0) {
@@ -15805,6 +18731,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_JOIN_PARTY_MYPAWN_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_JOIN_PARTY_RENTED_PAWN_REQ(u8 in_SlotNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(55)) != 0) {
@@ -15821,6 +18748,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_JOIN_PARTY_RENTED_PAWN
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_FAVORITE_PAWN_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(56)) != 0) {
@@ -15835,6 +18763,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_FAVORITE_PAWN_LIST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_FAVORITE_PAWN_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(57)) != 0) {
@@ -15851,6 +18780,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_FAVORITE_PAWN_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DELETE_FAVORITE_PAWN_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(58)) != 0) {
@@ -15867,6 +18797,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DELETE_FAVORITE_PAWN_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_OFFICIAL_PAWN_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(59)) != 0) {
@@ -15881,6 +18812,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_OFFICIAL_PAWN_LIST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEGEND_PAWN_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(60)) != 0) {
@@ -15895,6 +18827,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEGEND_PAWN_LIST_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_LOST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(61)) != 0) {
@@ -15911,6 +18844,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_LOST_REQ(u32 in_P
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LOST_PAWN_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(62)) != 0) {
@@ -15925,6 +18859,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LOST_PAWN_LIST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOST_PAWN_REVIVE_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(63)) != 0) {
@@ -15941,6 +18876,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOST_PAWN_REVIVE_REQ(u
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOST_PAWN_POINT_REVIVE_REQ(u32 in_PawnId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(64)) != 0) {
@@ -15957,6 +18893,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOST_PAWN_POINT_REVIVE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOST_PAWN_GOLDEN_REVIVE_REQ(u32 in_PawnId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(65)) != 0) {
@@ -15973,6 +18910,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOST_PAWN_GOLDEN_REVIV
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RENTAL_PAWN_LOST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(67)) != 0) {
@@ -15989,6 +18927,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RENTAL_PAWN_LOST_REQ(u
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_PAWN_SHARE_RANGE_REQ(u32 in_PawnID, u8 in_ShareRange) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(69)) != 0) {
@@ -16007,6 +18946,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_PAWN_SHARE_RANG
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_HISTORY_LIST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(70)) != 0) {
@@ -16023,6 +18963,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_HISTORY_LIST_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_TOTAL_SCORE_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(71)) != 0) {
@@ -16039,6 +18980,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_TOTAL_SCORE_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_NORA_PAWN_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(72)) != 0) {
@@ -16053,6 +18995,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_NORA_PAWN_LIST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_FREE_RENTAL_PAWN_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(73)) != 0) {
@@ -16072,6 +19015,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_CHARACTER_BIN_SAVE
 }
 
 s32 cSeedGameSvConnection::Send_C2S_USE_BAG_ITEM_REQ(const char* in_strUID, u32 in_Num) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(76)) != 0) {
@@ -16095,6 +19039,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_USE_JOB_ITEMS_REQ(cons
 }
 
 s32 cSeedGameSvConnection::Send_C2S_CONSUME_STORAGE_ITEM_REQ(const MtTypedArray<CDataStorageItemUIDList>& in_ConsumeItemList) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(79)) != 0) {
@@ -16111,6 +19056,7 @@ s32 cSeedGameSvConnection::Send_C2S_CONSUME_STORAGE_ITEM_REQ(const MtTypedArray<
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_POST_ITEM_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(80)) != 0) {
@@ -16125,6 +19071,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_POST_ITEM_LIST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LIGHT_QUEST_LIST_REQ(u32 in_BaseID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(82)) != 0) {
@@ -16141,6 +19088,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LIGHT_QUEST_LIST_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_QUEST_LIST_REQ(u32 in_DistributeID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(83)) != 0) {
@@ -16157,6 +19105,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_QUEST_LIST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_MAIN_QUEST_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(84)) != 0) {
@@ -16171,6 +19120,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_MAIN_QUEST_LIST_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_TUTORIAL_QUEST_LIST_REQ(u32 in_StageNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(85)) != 0) {
@@ -16187,6 +19137,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_TUTORIAL_QUEST_LIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LOT_QUEST_LIST_REQ(u32 in_LotQuestType) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(86)) != 0) {
@@ -16203,6 +19154,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LOT_QUEST_LIST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_TIME_LIMITED_QUEST_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(87)) != 0) {
@@ -16217,6 +19169,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_TIME_LIMITED_QUEST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_WORLD_MANAGE_QUEST_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(88)) != 0) {
@@ -16231,6 +19184,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_WORLD_MANAGE_QUEST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_END_CONTENTS_GROUP_REQ(u32 in_GroupID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(89)) != 0) {
@@ -16247,6 +19201,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_END_CONTENTS_GROUP
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_QUEST_SCHEDULE_INFO_REQ(u32 in_QuestScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(90)) != 0) {
@@ -16263,6 +19218,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_QUEST_SCHEDULE_INF
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_MAIN_QUEST_COMPLETE_INFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(91)) != 0) {
@@ -16277,6 +19233,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_MAIN_QUEST_COMPLET
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RECOMMENDED_QUEST_INFO_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(92)) != 0) {
@@ -16291,6 +19248,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RECOMMENDED_QUEST_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_QUEST_INFO_LIST_REQ(u32 in_DistributeID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(93)) != 0) {
@@ -16307,6 +19265,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_QUEST_INFO_LIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_NEWS_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(94)) != 0) {
@@ -16321,6 +19280,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_NEW
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_BONUS_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(95)) != 0) {
@@ -16335,6 +19295,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_BONUS_LIST_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUEST_ORDER_REQ(u32 in_QuestScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(96)) != 0) {
@@ -16351,6 +19312,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUEST_ORDER_REQ(u32 in
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LIGHT_QUEST_GP_COMPLETE_REQ(u32 in_BaseID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(99)) != 0) {
@@ -16367,6 +19329,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LIGHT_QUEST_GP_COMPLET
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHECK_QUEST_DISTRIBUTION_REQ(u32 in_QuestScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(100)) != 0) {
@@ -16383,6 +19346,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHECK_QUEST_DISTRIBUTI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUEST_CANCEL_REQ(u32 in_QuestScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(101)) != 0) {
@@ -16399,6 +19363,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUEST_CANCEL_REQ(u32 i
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_END_DISTRIBUTION_QUEST_CANCEL_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(102)) != 0) {
@@ -16413,6 +19378,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_END_DISTRIBUTION_QUEST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUEST_COMPLETE_FLAG_CLEAR_REQ(u32 in_QuestScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(103)) != 0) {
@@ -16429,6 +19395,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUEST_COMPLETE_FLAG_CL
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_QUEST_DETAIL_LIST_REQ(u32 in_QuestScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(104)) != 0) {
@@ -16445,6 +19412,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_QUEST_DETAIL_LIST_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_QUEST_COMPLETE_LIST_REQ(u8 in_QuestType) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(105)) != 0) {
@@ -16461,6 +19429,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_QUEST_COMPLETE_LIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_PRIORITY_QUEST_REQ(u32 in_QuestScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(106)) != 0) {
@@ -16477,6 +19446,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_PRIORITY_QUEST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CANCEL_PRIORITY_QUEST_REQ(u32 in_QuestScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(107)) != 0) {
@@ -16493,6 +19463,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CANCEL_PRIORITY_QUEST_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PRIORITY_QUEST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(108)) != 0) {
@@ -16507,6 +19478,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PRIORITY_QUEST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_QUEST_OPEN_DATE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(109)) != 0) {
@@ -16521,6 +19493,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_QUEST_OPEN_DAT
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_QUEST_LAYOUT_FLAG_REQ(u32 in_FlagNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(110)) != 0) {
@@ -16537,6 +19510,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_QUEST_LAYOUT_FLAG_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_STATE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(111)) != 0) {
@@ -16551,6 +19525,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_STA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_REQ(u32 in_CycleContentsScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(112)) != 0) {
@@ -16567,6 +19542,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_SIT
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_ENTRY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(113)) != 0) {
@@ -16581,6 +19557,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_ENTRY_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_ENTRY_CANCEL_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(114)) != 0) {
@@ -16595,6 +19572,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_ENTRY_CANCEL_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_START_REQ(u32 in_QuestScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(115)) != 0) {
@@ -16611,6 +19589,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_START_REQ(u32 in_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_START_TIMER_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(116)) != 0) {
@@ -16625,6 +19604,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_START_TIMER_REQ()
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_INTERRUPT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(117)) != 0) {
@@ -16639,6 +19619,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_INTERRUPT_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_INTERRUPT_ANSWER_REQ(b8 in_IsInterrupt) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(118)) != 0) {
@@ -16655,6 +19636,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_INTERRUPT_ANSWER_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_END_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(119)) != 0) {
@@ -16669,6 +19651,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PLAY_END_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CYCLE_CONTENTS_PLAY_START_REQ(u32 in_CycleContentsScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(120)) != 0) {
@@ -16685,6 +19668,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CYCLE_CONTENTS_PLAY_ST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CYCLE_CONTENTS_PLAY_END_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(121)) != 0) {
@@ -16699,6 +19683,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CYCLE_CONTENTS_PLAY_EN
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_POINT_LIST_REQ(u32 in_CycleContentsScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(122)) != 0) {
@@ -16715,6 +19700,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_POI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_NOW_POINT_LIST_REQ(u32 in_CycleContentsScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(123)) != 0) {
@@ -16731,6 +19717,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_NOW
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_REQ(u32 in_CycleContentsScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(124)) != 0) {
@@ -16747,6 +19734,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_BOR
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_REQ(u32 in_CycleContentsScheduleId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(125)) != 0) {
@@ -16773,6 +19761,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SEND_BINARY_MSG_NOTICE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_INFO_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(131)) != 0) {
@@ -16787,6 +19776,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_INFO_LIST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_QUEST_PARTY_BONUS_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(132)) != 0) {
@@ -16806,6 +19796,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SEND_LEADER_QUEST_ORDE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PRT_READY_SET_RETURN_SESSION(b8 in_IsReturnSession) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(135)) != 0) {
@@ -16822,6 +19813,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PRT_READY_SET_RETURN_S
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUEST_LOG_INFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(136)) != 0) {
@@ -16836,6 +19828,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_QUEST_LOG_INFO_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_STAGE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(137)) != 0) {
@@ -16850,6 +19843,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_STAGE_LIST_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_AREA_CHANGE_REQ(u32 in_StageId, u32 in_JumpType) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(138)) != 0) {
@@ -16868,6 +19862,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_AREA_CHANGE_REQ(u32 in
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_TRANING_ROOM_GET_ENEMY_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(152)) != 0) {
@@ -16882,6 +19877,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_TRANING_ROOM_GET_ENEMY
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_TRANING_ROOM_SET_ENEMY_REQ(u32 in_ID, u32 in_LV) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(153)) != 0) {
@@ -16900,6 +19896,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_TRANING_ROOM_SET_ENEMY
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_OM_INSTANT_KEY_VALUE_REQ(const COmData& in_Data) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(155)) != 0) {
@@ -16918,6 +19915,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_OM_INSTANT_KEY_VAL
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_OM_INSTANT_KEY_VALUE_ALL_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(157)) != 0) {
@@ -16932,6 +19930,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_OM_INSTANT_KEY_VAL
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EXCHANGE_OM_INSTANT_KEY_VALUE_REQ(const COmData& in_Data) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(158)) != 0) {
@@ -16950,6 +19949,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EXCHANGE_OM_INSTANT_KE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RELEASE_WARP_POINT_REQ(u32 in_WarpPointID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(159)) != 0) {
@@ -16966,6 +19966,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RELEASE_WARP_POINT_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RELEASE_WARP_POINT_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(160)) != 0) {
@@ -16980,6 +19981,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RELEASE_WARP_POINT
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_WARP_POINT_LIST_REQ(u32 in_CurrentPointID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(161)) != 0) {
@@ -16996,6 +19998,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_WARP_POINT_LIST_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_FAVORITE_WARP_POINT_LIST_REQ(u32 in_AreaID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(163)) != 0) {
@@ -17012,6 +20015,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_FAVORITE_WARP_POIN
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REGISTER_FAVORITE_WARP_REQ(u32 in_SlotNo, u32 in_WarpPointID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(165)) != 0) {
@@ -17030,6 +20034,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REGISTER_FAVORITE_WARP
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_WARP_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(166)) != 0) {
@@ -17044,6 +20049,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTY_WARP_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_WARP_POINT_LIST_REQ(u32 in_CurrentAreaID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(167)) != 0) {
@@ -17060,6 +20066,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_WARP_POINT_LI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_WARP_END_NTC() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(169)) != 0) {
@@ -17074,6 +20081,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_WARP_END_NTC() {
 }
 
 s32 cSeedGameSvConnection::Send_C2S_SET_ONLINE_STATUS_REQ(u8 in_StatusID, b8 in_IsSaveSetting) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(170)) != 0) {
@@ -17092,6 +20100,7 @@ s32 cSeedGameSvConnection::Send_C2S_SET_ONLINE_STATUS_REQ(u8 in_StatusID, b8 in_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EVENT_START_NTC() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(171)) != 0) {
@@ -17106,6 +20115,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EVENT_START_NTC() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EVENT_END_NTC() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(172)) != 0) {
@@ -17120,6 +20130,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EVENT_END_NTC() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_FRIEND_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(173)) != 0) {
@@ -17134,6 +20145,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_FRIEND_LIST_REQ() 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_APPLY_FRIEND_REQ(u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(174)) != 0) {
@@ -17150,6 +20162,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_APPLY_FRIEND_REQ(u32 i
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_APPROVE_FRIEND_REQ(u32 in_CharacterID, u8 in_IsApproved) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(175)) != 0) {
@@ -17168,6 +20181,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_APPROVE_FRIEND_REQ(u32
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REMOVE_FRIEND_REQ(u32 in_FriendNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(176)) != 0) {
@@ -17184,6 +20198,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REMOVE_FRIEND_REQ(u32 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REGISTER_FAVORITE_FRIEND_REQ(u32 in_FriendNo, b8 in_IsFavorite) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(177)) != 0) {
@@ -17202,6 +20217,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REGISTER_FAVORITE_FRIE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CANCEL_FRIEND_APPLICATION_REQ(u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(178)) != 0) {
@@ -17218,6 +20234,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CANCEL_FRIEND_APPLICAT
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RECENT_CHARACTER_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(179)) != 0) {
@@ -17232,6 +20249,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RECENT_CHARACTER_L
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_BLACK_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(180)) != 0) {
@@ -17251,6 +20269,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ADD_BLACK_LIST_REQ(con
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REMOVE_BLACK_LIST_REQ(u32 in_CharacterId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(182)) != 0) {
@@ -17267,6 +20286,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REMOVE_BLACK_LIST_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GROUP_CHAT_GET_MEMBER_LIST_REQ(u64 in_GroupID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(183)) != 0) {
@@ -17283,6 +20303,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GROUP_CHAT_GET_MEMBER_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GROUP_CHAT_INVITE_CHARACTER_REQ(u64 in_GroupID, u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(184)) != 0) {
@@ -17301,6 +20322,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GROUP_CHAT_INVITE_CHAR
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GROUP_CHAT_LEAVE_CHARACTER_REQ(u64 in_GroupID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(185)) != 0) {
@@ -17317,6 +20339,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GROUP_CHAT_LEAVE_CHARA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GROUP_CHAT_KICK_CHARACTER_REQ(u64 in_GroupID, u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(186)) != 0) {
@@ -17335,6 +20358,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GROUP_CHAT_KICK_CHARAC
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ACQUIRABLE_SKILL_LIST_REQ(u8 in_Job) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(188)) != 0) {
@@ -17351,6 +20375,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ACQUIRABLE_SKILL_L
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ACQUIRABLE_ABILITY_LIST_REQ(u8 in_Job) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(189)) != 0) {
@@ -17367,6 +20392,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ACQUIRABLE_ABILITY
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LEARN_NORMAL_SKILL_REQ(u8 in_Job, u32 in_SkillNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(190)) != 0) {
@@ -17385,6 +20411,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LEARN_NORMAL_SKILL_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEARNED_NORMAL_SKILL_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(196)) != 0) {
@@ -17399,6 +20426,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEARNED_NORMAL_SKI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEARNED_SKILL_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(197)) != 0) {
@@ -17413,6 +20441,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEARNED_SKILL_LIST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEARNED_ABILITY_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(198)) != 0) {
@@ -17427,6 +20456,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEARNED_ABILITY_LI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(199)) != 0) {
@@ -17443,6 +20473,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_LEARNED_NORMA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_LEARNED_SKILL_LIST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(200)) != 0) {
@@ -17459,6 +20490,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_LEARNED_SKILL
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_LEARNED_ABILITY_LIST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(201)) != 0) {
@@ -17475,6 +20507,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_LEARNED_ABILI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_OFF_SKILL_REQ(u8 in_Job, u8 in_SlotNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(206)) != 0) {
@@ -17493,6 +20526,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_OFF_SKILL_REQ(u8 i
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_OFF_ABILITY_REQ(u8 in_SlotNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(207)) != 0) {
@@ -17509,6 +20543,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_OFF_ABILITY_REQ(u8
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_OFF_PAWN_ABILITY_REQ(u32 in_PawnID, u8 in_SlotNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(209)) != 0) {
@@ -17527,6 +20562,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_OFF_PAWN_ABILITY_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_SKILL_LIST_REQ(u8 in_Job) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(210)) != 0) {
@@ -17543,6 +20579,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_SKILL_LIST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_ABILITY_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(211)) != 0) {
@@ -17557,6 +20594,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SET_ABILITY_LIST_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_SET_SKILL_LIST_REQ(u32 in_PawnID, u8 in_Job) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(212)) != 0) {
@@ -17575,6 +20613,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_SET_SKILL_LIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_SET_ABILITY_LIST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(213)) != 0) {
@@ -17591,6 +20630,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_SET_ABILITY_L
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CURRENT_SET_SKILL_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(214)) != 0) {
@@ -17605,6 +20645,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CURRENT_SET_SKILL_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RELEASE_SKILL_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(218)) != 0) {
@@ -17619,6 +20660,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RELEASE_SKILL_LIST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RELEASE_ABILITY_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(219)) != 0) {
@@ -17633,6 +20675,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RELEASE_ABILITY_LI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REGISTER_PRESET_ABILITY_REQ(u32 in_PawnID, u8 in_PresetNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(220)) != 0) {
@@ -17651,6 +20694,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REGISTER_PRESET_ABILIT
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_PRESET_ABILITY_NAME_REQ(u8 in_PresetNo, const char* in_strPresetName) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(221)) != 0) {
@@ -17669,6 +20713,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_PRESET_ABILITY_NAM
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PRESET_ABILITY_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(222)) != 0) {
@@ -17683,6 +20728,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PRESET_ABILITY_LIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_PRESET_ABILITY_LIST_REQ(u32 in_PawnID, u8 in_PresetNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(223)) != 0) {
@@ -17701,6 +20747,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_PRESET_ABILITY_LIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ABILITY_COST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(225)) != 0) {
@@ -17715,6 +20762,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ABILITY_COST_REQ()
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_ABILITY_COST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(226)) != 0) {
@@ -17731,6 +20779,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_ABILITY_COST_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SHOP_GOODS_LIST_REQ(u32 in_ShopID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(227)) != 0) {
@@ -17747,6 +20796,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SHOP_GOODS_LIST_RE
 }
 
 s32 cSeedGameSvConnection::Send_C2S_SELL_ITEM_REQ(const MtTypedArray<CDataStorageItemUIDList>& in_SellItemList) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(229)) != 0) {
@@ -17763,6 +20813,7 @@ s32 cSeedGameSvConnection::Send_C2S_SELL_ITEM_REQ(const MtTypedArray<CDataStorag
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_STAY_PRICE_REQ(u32 in_InnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(230)) != 0) {
@@ -17779,6 +20830,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_STAY_PRICE_REQ(u32
 }
 
 s32 cSeedGameSvConnection::Send_C2S_HP_RECOVERY_COMPLETE_NOTICE() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(232)) != 0) {
@@ -17793,6 +20845,7 @@ s32 cSeedGameSvConnection::Send_C2S_HP_RECOVERY_COMPLETE_NOTICE() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PENALTY_HEAL_STAY_PRICE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(235)) != 0) {
@@ -17807,6 +20860,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PENALTY_HEAL_STAY_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_MASTER_INFO_REQ(u32 in_AreaID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(237)) != 0) {
@@ -17823,6 +20877,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_MASTER_INFO_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_AREA_RANK_UP_REQ(u32 in_AreaID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(239)) != 0) {
@@ -17839,6 +20894,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_AREA_RANK_UP_REQ(u32 i
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_SUPPLY_INFO_REQ(u32 in_AreaID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(240)) != 0) {
@@ -17855,6 +20911,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_SUPPLY_INFO_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEADER_AREA_RELEASE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(245)) != 0) {
@@ -17869,6 +20926,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_LEADER_AREA_RELEAS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_QUEST_HINT_LIST_REQ(u32 in_AreaID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(246)) != 0) {
@@ -17885,6 +20943,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_QUEST_HINT_LI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BUY_AREA_QUEST_HINT_REQ(u32 in_AreaID, u32 in_QuestScheduleID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(247)) != 0) {
@@ -17903,6 +20962,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BUY_AREA_QUEST_HINT_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SPOT_INFO_LIST_REQ(u32 in_AreaID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(248)) != 0) {
@@ -17919,6 +20979,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SPOT_INFO_LIST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_BASE_INFO_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(249)) != 0) {
@@ -17933,6 +20994,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AREA_BASE_INFO_LIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_JOB_MASTER_ORDER_PROGRESS_REQ(u8 in_JobID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(250)) != 0) {
@@ -17949,6 +21011,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_JOB_MASTER_ORDER_P
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REPORT_JOB_ORDER_PROGRESS_REQ(u8 in_JobID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(251)) != 0) {
@@ -17965,6 +21028,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REPORT_JOB_ORDER_PROGR
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RELEASE_ORB_ELEMENT_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(255)) != 0) {
@@ -17979,6 +21043,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RELEASE_ORB_ELEMEN
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RELEASE_ORB_ELEMENT_REQ(u32 in_ElementID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(256)) != 0) {
@@ -17995,6 +21060,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RELEASE_ORB_ELEMENT_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(257)) != 0) {
@@ -18011,6 +21077,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_RELEASE_ORB_E
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RELEASE_PAWN_ORB_ELEMENT_REQ(u32 in_PawnID, u32 in_ElementID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(258)) != 0) {
@@ -18029,6 +21096,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RELEASE_PAWN_ORB_ELEME
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ORB_GAIN_EXTEND_PARAM_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(259)) != 0) {
@@ -18043,6 +21111,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ORB_GAIN_EXTEND_PA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CHARACTER_PROFILE_REQ(u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(260)) != 0) {
@@ -18059,6 +21128,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CHARACTER_PROFILE_
 }
 
 s32 cSeedGameSvConnection::Send_C2S_GET_MY_CHARACTER_PROFILE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(261)) != 0) {
@@ -18073,6 +21143,7 @@ s32 cSeedGameSvConnection::Send_C2S_GET_MY_CHARACTER_PROFILE_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_AVAILABLE_BACKGROUND_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(262)) != 0) {
@@ -18092,6 +21163,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_ARISEN_PROFILE_REQ
 }
 
 s32 cSeedGameSvConnection::Send_C2S_SET_PAWN_PROFILE_COMMENT_REQ(u32 in_PawnId, const char* in_strComment) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(266)) != 0) {
@@ -18110,6 +21182,7 @@ s32 cSeedGameSvConnection::Send_C2S_SET_PAWN_PROFILE_COMMENT_REQ(u32 in_PawnId, 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_ARISEN_PROFILE_SHARE_RANGE_REQ(u8 in_CharacterShareRange, u8 in_PawnShareRange) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(267)) != 0) {
@@ -18128,6 +21201,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_ARISEN_PROFILE_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_LAST_BASE_NTC(u32 in_BaseID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(268)) != 0) {
@@ -18144,6 +21218,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_LAST_BASE_NTC(u
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RETURN_LOCATION_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(269)) != 0) {
@@ -18158,6 +21233,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_RETURN_LOCATION_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ACHIEVEMENT_GET_PROGRESS_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(270)) != 0) {
@@ -18172,6 +21248,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ACHIEVEMENT_GET_PROGRE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ACHIEVEMENT_GET_REWARD_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(271)) != 0) {
@@ -18186,6 +21263,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ACHIEVEMENT_GET_REWARD
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(272)) != 0) {
@@ -18200,6 +21278,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ACHIEVEMENT_GET_FURNIT
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(273)) != 0) {
@@ -18219,6 +21298,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ACHIEVEMENT_REWARD_REC
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_GP_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(281)) != 0) {
@@ -18233,6 +21313,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_GP_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_GP_DETAIL_REQ(b8 in_IsAll) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(282)) != 0) {
@@ -18249,6 +21330,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_GP_DETAIL_REQ(b8 i
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_GP_PERIOD_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(283)) != 0) {
@@ -18263,6 +21345,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_GP_PERIOD_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CAP_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(284)) != 0) {
@@ -18277,6 +21360,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CAP_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CAP_TO_GP_CHANGE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(285)) != 0) {
@@ -18291,6 +21375,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CAP_TO_GP_CHANGE_L
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_CAP_TO_GP_REQ(u32 in_ChangeListID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(286)) != 0) {
@@ -18307,6 +21392,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_CAP_TO_GP_REQ(u
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_COG_GET_ID_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(287)) != 0) {
@@ -18321,6 +21407,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_COG_GET_ID_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_DISPLAY_GET_TYPE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(288)) != 0) {
@@ -18335,6 +21422,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_DISPLAY_GET_TY
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_DISPLAY_GET_LINEUP_REQ(u32 in_DisplayID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(289)) != 0) {
@@ -18351,6 +21439,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_DISPLAY_GET_LI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_DISPLAY_BUY_REQ(u32 in_DisplayLineupId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(290)) != 0) {
@@ -18367,6 +21456,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_DISPLAY_BUY_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_GET_BUY_HISTORY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(296)) != 0) {
@@ -18381,6 +21471,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_GET_BUY_HISTOR
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_GET_CAP_CHARGE_URL_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(297)) != 0) {
@@ -18395,6 +21486,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_GET_CAP_CHARGE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_COURSE_GET_AVAILABLE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(298)) != 0) {
@@ -18409,6 +21501,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_COURSE_GET_AVAILABL
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_COURSE_GET_VALID_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(299)) != 0) {
@@ -18423,6 +21516,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_COURSE_GET_VALID_LI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_COURSE_USE_FROM_AVAILABLE_REQ(u32 in_AvailableId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(300)) != 0) {
@@ -18439,6 +21533,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_COURSE_USE_FROM_AVA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_EDIT_GET_VOICE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(303)) != 0) {
@@ -18453,6 +21548,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_EDIT_GET_VOICE_LIST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_EDIT_GET_GP_PRICE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(304)) != 0) {
@@ -18467,6 +21563,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_EDIT_GET_GP_PRICE_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_CAN_BUY_PAWN_REQ(u32 in_LineupId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(305)) != 0) {
@@ -18483,6 +21580,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_CAN_BUY_PAWN_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_CAN_BUY_PAWN_VOICE_REQ(u32 in_LineupId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(306)) != 0) {
@@ -18499,6 +21597,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GP_SHOP_CAN_BUY_PAWN_V
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CHARACTER_EQUIP_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(307)) != 0) {
@@ -18513,6 +21612,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CHARACTER_EQUIP_LI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_CHARACTER_EQUIP_REQ(const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(308)) != 0) {
@@ -18529,6 +21629,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_CHARACTER_EQUIP
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_CHARACTER_STORAGE_EQUIP_REQ(const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(309)) != 0) {
@@ -18545,6 +21646,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_CHARACTER_STORA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_EQUIP_LIST_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(310)) != 0) {
@@ -18561,6 +21663,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PAWN_EQUIP_LIST_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_PAWN_EQUIP_REQ(u32 in_PawnID, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(311)) != 0) {
@@ -18579,6 +21682,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_PAWN_EQUIP_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_PAWN_STORAGE_EQUIP_REQ(u32 in_PawnID, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(312)) != 0) {
@@ -18602,6 +21706,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_CHARACTER_EQUIP
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_REQ(b8 in_Hide) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(315)) != 0) {
@@ -18618,6 +21723,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_HIDE_CHARACTER_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_HIDE_PAWN_HEAD_ARMOR_REQ(b8 in_Hide) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(316)) != 0) {
@@ -18634,6 +21740,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_HIDE_PAWN_HEAD_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_HIDE_CHARACTER_LANTERN_REQ(b8 in_Hide) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(317)) != 0) {
@@ -18650,6 +21757,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_HIDE_CHARACTER_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_HIDE_PAWN_LANTERN_REQ(b8 in_Hide) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(318)) != 0) {
@@ -18666,6 +21774,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_HIDE_PAWN_LANTE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_EQUIP_PRESET_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(319)) != 0) {
@@ -18680,6 +21789,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_EQUIP_PRESET_LIST_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_EQUIP_PRESET_NAME_REQ(u32 in_PresetNo, const char* in_strPresetName) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(321)) != 0) {
@@ -18698,6 +21808,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_EQUIP_PRESET_NA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_REWARD_BOX_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(322)) != 0) {
@@ -18712,6 +21823,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_REWARD_BOX_LIST_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(325)) != 0) {
@@ -18726,6 +21838,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_NOT_RECV_CYCLE_CON
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DECIDE_DELIVERY_ITEM_REQ(u32 in_QuestScheduleId, u16 in_ProcessNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(329)) != 0) {
@@ -18744,6 +21857,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DECIDE_DELIVERY_ITEM_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(330)) != 0) {
@@ -18758,6 +21872,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PARTY_QUEST_PROGRE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DEBUG_MAIN_QUEST_JUMP_REQ(u32 in_QuestId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(332)) != 0) {
@@ -18774,6 +21889,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DEBUG_MAIN_QUEST_JUMP_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DEBUG_QUEST_RESET_REQ(u32 in_QuestId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(333)) != 0) {
@@ -18790,6 +21906,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DEBUG_QUEST_RESET_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DEBUG_QUEST_RESET_ALL_REQ(u8 in_QuestType) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(334)) != 0) {
@@ -18806,6 +21923,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DEBUG_QUEST_RESET_ALL_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_PROGRESS_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(342)) != 0) {
@@ -18825,6 +21943,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_START_CRAFT_REQ(u32 in
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_PRODUCT_INFO_REQ(u32 in_CraftMainPawnID, u8 in_DebugFlag) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(344)) != 0) {
@@ -18843,6 +21962,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_PRODUCT_INFO
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CANCEL_CRAFT_REQ(u32 in_CraftMainPawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(346)) != 0) {
@@ -18879,6 +21999,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_START_EQUIP_COLOR_CHAN
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_MATCHING_PROFILE_REQ(const CMatchingProfile& in_MatchingProfile) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(355)) != 0) {
@@ -18895,6 +22016,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SET_MATCHING_PROFILE_R
 }
 
 s32 cSeedGameSvConnection::Send_C2S_CLAN_CREATE_REQ(const CClanUserParam& in_CreateParam) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(364)) != 0) {
@@ -18911,6 +22033,7 @@ s32 cSeedGameSvConnection::Send_C2S_CLAN_CREATE_REQ(const CClanUserParam& in_Cre
 }
 
 s32 cSeedGameSvConnection::Send_C2S_CLAN_UPDATE_REQ(const CClanUserParam& in_CreateParam) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(365)) != 0) {
@@ -18927,6 +22050,7 @@ s32 cSeedGameSvConnection::Send_C2S_CLAN_UPDATE_REQ(const CClanUserParam& in_Cre
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_MEMBER_LIST_REQ(u32 in_ClanID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(366)) != 0) {
@@ -18943,6 +22067,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_MEMBER_LIST_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_MY_MEMBER_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(367)) != 0) {
@@ -18957,6 +22082,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_MY_MEMBER_LIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SEARCH_REQ(const CClanSearchParam& in_SearchParam) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(368)) != 0) {
@@ -18973,6 +22099,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SEARCH_REQ(const 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_INFO_REQ(u32 in_ClanID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(369)) != 0) {
@@ -18989,6 +22116,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_INFO_REQ(u32 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_REGISTER_JOIN_REQ(u32 in_ClanID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(370)) != 0) {
@@ -19005,6 +22133,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_REGISTER_JOIN_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_CANCEL_JOIN_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(371)) != 0) {
@@ -19019,6 +22148,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_CANCEL_JOIN_REQ()
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_JOIN_REQUESTED_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(372)) != 0) {
@@ -19033,6 +22163,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_JOIN_REQUESTE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_MY_JOIN_REQUEST_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(373)) != 0) {
@@ -19047,6 +22178,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_MY_JOIN_REQUE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_APPROVE_JOIN_REQ(u32 in_RequestID, b8 in_IsApprove) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(374)) != 0) {
@@ -19065,6 +22197,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_APPROVE_JOIN_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_LEAVE_MEMBER_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(375)) != 0) {
@@ -19079,6 +22212,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_LEAVE_MEMBER_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_EXPEL_MEMBER_REQ(u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(376)) != 0) {
@@ -19095,6 +22229,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_EXPEL_MEMBER_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_NEGOTIATE_MASTER_REQ(u32 in_CharacterID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(377)) != 0) {
@@ -19111,6 +22246,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_NEGOTIATE_MASTER_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SETTING_UPDATE_REQ(b8 in_IsMemberNotice) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(380)) != 0) {
@@ -19127,6 +22263,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SETTING_UPDATE_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_INVITE_REQ(u32 in_CharacterId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(381)) != 0) {
@@ -19143,6 +22280,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_INVITE_REQ(u32 in
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_INVITE_ACCEPT_REQ(u32 in_ClanId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(382)) != 0) {
@@ -19159,6 +22297,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_INVITE_ACCEPT_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_REGISTER_REQ(const CClanScoutEntryParam& in_Param) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(383)) != 0) {
@@ -19175,6 +22314,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_REGIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_CANCEL_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(384)) != 0) {
@@ -19189,6 +22329,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_CANCE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_GET_MY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(385)) != 0) {
@@ -19203,6 +22344,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_GET_M
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_SEARCH_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(386)) != 0) {
@@ -19217,6 +22359,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_SEARC
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_INVITE_REQ(u32 in_ScoutEntryID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(387)) != 0) {
@@ -19233,6 +22376,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_INVIT
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(388)) != 0) {
@@ -19247,6 +22391,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_GET_I
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_CANCEL_INVITE_REQ(u32 in_InviteID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(389)) != 0) {
@@ -19263,6 +22408,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_CANCE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(390)) != 0) {
@@ -19277,6 +22423,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_GET_I
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_APPROVE_INVITED_REQ(u32 in_InviteID, b8 in_IsApprove) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(391)) != 0) {
@@ -19295,6 +22442,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SCOUT_ENTRY_APPRO
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_MY_INFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(392)) != 0) {
@@ -19309,6 +22457,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_MY_INFO_REQ()
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_HISTORY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(393)) != 0) {
@@ -19323,6 +22472,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_GET_HISTORY_REQ()
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_BASE_GET_INFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(394)) != 0) {
@@ -19337,6 +22487,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_BASE_GET_INFO_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_BASE_RELEASE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(395)) != 0) {
@@ -19351,6 +22502,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_BASE_RELEASE_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(396)) != 0) {
@@ -19365,6 +22517,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SHOP_GET_FUNCTION
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SHOP_GET_BUFF_ITEM_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(397)) != 0) {
@@ -19379,6 +22532,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SHOP_GET_BUFF_ITE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SHOP_BUY_FUNCTION_ITEM_REQ(u32 in_LineupId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(398)) != 0) {
@@ -19395,6 +22549,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SHOP_BUY_FUNCTION
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ(u32 in_LineupId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(399)) != 0) {
@@ -19411,6 +22566,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_SHOP_BUY_BUFF_ITE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_JOB_CHANGE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(402)) != 0) {
@@ -19425,6 +22581,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_JOB_CHANGE_LIST_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_JOB_REQ(u8 in_JobID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(403)) != 0) {
@@ -19441,6 +22598,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_JOB_REQ(u8 in_J
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHANGE_PAWN_JOB_REQ(u32 in_PawnID, u8 in_JobID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(404)) != 0) {
@@ -19474,6 +22632,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_RECRE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(409)) != 0) {
@@ -19488,6 +22647,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_LEAVE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_READY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(410)) != 0) {
@@ -19502,6 +22662,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_READY
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_FORCE_START_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(411)) != 0) {
@@ -19516,6 +22677,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_FORCE
 }
 
 s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_INFO_REQ(u64 in_BoardID, u32 in_EntryID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(412)) != 0) {
@@ -19534,6 +22696,7 @@ s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_INFO_REQ(u64 in_BoardID, u3
 }
 
 s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_INFO_MYSELF_REQ(b8 in_IsNotice) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(413)) != 0) {
@@ -19550,6 +22713,7 @@ s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_INFO_MYSELF_REQ(b8 in_IsNot
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(414)) != 0) {
@@ -19564,6 +22728,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_EXTEN
 }
 
 s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_INFO_CHANGE_REQ(const char* in_strPassword, const CEntryItemParam& in_Param) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(416)) != 0) {
@@ -19582,6 +22747,7 @@ s32 cSeedGameSvConnection::Send_C2S_ENTRY_BOARD_ITEM_INFO_CHANGE_REQ(const char*
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_START_BAD_STATUS_NOTICE(u32 in_StatusID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(423)) != 0) {
@@ -19598,6 +22764,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_START_BAD_ST
 }
 
 s32 cSeedGameSvConnection::Send_C2S_GET_SET_CONTEXT_REQ(const CContextSetBase& in_ContextBase) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(425)) != 0) {
@@ -19622,6 +22789,7 @@ s32 cSeedGameSvConnection::Send_C2S_GET_SET_CONTEXT_REQ(const CContextSetBase& i
 }
 
 s32 cSeedGameSvConnection::Send_C2S_SET_CONTEXT_BASE_NOTICE(const CContextSetBase& in_ContextBase) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(426)) != 0) {
@@ -19656,6 +22824,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MASTER_THROW_REQ(const
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_CHARACTER_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(429)) != 0) {
@@ -19670,6 +22839,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_CHARACTER_L
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_ITEM_INFO_REQ(u32 in_ItemId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(431)) != 0) {
@@ -19686,6 +22856,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_ITEM_INFO_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_ITEM_HISTORY_INFO_REQ(u32 in_ItemId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(432)) != 0) {
@@ -19702,6 +22873,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_ITEM_HISTOR
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_RE_EXHIBIT_REQ(u64 in_BazaarId, u32 in_Price) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(434)) != 0) {
@@ -19720,6 +22892,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_RE_EXHIBIT_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_CANCEL_REQ(u64 in_BazaarId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(435)) != 0) {
@@ -19736,6 +22909,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_CANCEL_REQ(u64 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_RECEIVE_PROCEEDS_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(437)) != 0) {
@@ -19750,6 +22924,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_RECEIVE_PROCEED
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ(u32 in_ItemId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(438)) != 0) {
@@ -19766,6 +22941,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_ITEM_PRICE_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(440)) != 0) {
@@ -19780,6 +22956,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BAZAAR_GET_EXHIBIT_POS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_GET_LIST_HEAD_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(441)) != 0) {
@@ -19794,6 +22971,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_GET_LIST_HEAD_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_GET_LIST_DATA_REQ(u32 in_Offset, u32 in_Num) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(442)) != 0) {
@@ -19812,6 +22990,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_GET_LIST_DATA_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_GET_LIST_FOOT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(443)) != 0) {
@@ -19826,6 +23005,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_GET_LIST_FOOT_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_GET_TEXT_REQ(u64 in_Id) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(444)) != 0) {
@@ -19842,6 +23022,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_GET_TEXT_REQ(u64 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_DELETE_REQ(u64 in_Id) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(445)) != 0) {
@@ -19858,6 +23039,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MAIL_DELETE_REQ(u64 in
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_LIST_HEAD_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(447)) != 0) {
@@ -19872,6 +23054,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_LIST_H
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_LIST_DATA_REQ(u32 in_Offset, u32 in_Num) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(448)) != 0) {
@@ -19890,6 +23073,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_LIST_D
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_LIST_FOOT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(449)) != 0) {
@@ -19904,6 +23088,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_LIST_F
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_TEXT_REQ(u64 in_Id) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(450)) != 0) {
@@ -19920,6 +23105,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_TEXT_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_ALL_ITEM_REQ(u64 in_Id) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(452)) != 0) {
@@ -19936,6 +23122,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_GET_ALL_IT
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_DELETE_REQ(u64 in_Id) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(453)) != 0) {
@@ -19952,6 +23139,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SYSTEM_MAIL_DELETE_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RANKING_BOARD_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(454)) != 0) {
@@ -19966,6 +23154,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RANKING_BOARD_LIST_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GACHA_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(458)) != 0) {
@@ -19980,6 +23169,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GACHA_LIST_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_WEATHER_FORECAST_GET_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(463)) != 0) {
@@ -19994,6 +23184,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_WEATHER_FORECAST_GET_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_DOWN_NOTICE() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(464)) != 0) {
@@ -20008,6 +23199,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_DOWN_NOTICE(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_DOWN_CANCEL_NOTICE() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(465)) != 0) {
@@ -20022,6 +23214,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_DOWN_CANCEL_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_DEAD_NOTICE() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(466)) != 0) {
@@ -20036,6 +23229,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_DEAD_NOTICE(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_POINT_REVIVE_REQ(u32 in_HpMax) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(467)) != 0) {
@@ -20052,6 +23246,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_POINT_REVIVE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_GOLDEN_REVIVE_REQ(u32 in_HpMax) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(468)) != 0) {
@@ -20068,6 +23263,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_GOLDEN_REVIV
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_PENALTY_REVIVE_REQ(u32 in_HpMax) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(469)) != 0) {
@@ -20084,6 +23280,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_PENALTY_REVI
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_DOWN_NOTICE(u32 in_PawnId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(470)) != 0) {
@@ -20100,6 +23297,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_DOWN_NOTICE(u32 i
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_DOWN_CANCEL_NOTICE(u32 in_PawnId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(471)) != 0) {
@@ -20116,6 +23314,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_DOWN_CANCEL_NOTIC
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_DEAD_NOTICE(u32 in_PawnId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(472)) != 0) {
@@ -20132,6 +23331,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_DEAD_NOTICE(u32 i
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_POINT_REVIVE_REQ(u32 in_PawnId, u32 in_HpMax) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(473)) != 0) {
@@ -20150,6 +23350,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_POINT_REVIVE_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_GOLDEN_REVIVE_REQ(u32 in_PawnId, u32 in_HpMax) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(474)) != 0) {
@@ -20168,6 +23369,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_GOLDEN_REVIVE_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_REVIVE_CHARGEABLE_TIME_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(475)) != 0) {
@@ -20182,6 +23384,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_REVIVE_CHARGEABLE_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARGE_REVIVE_POINT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(476)) != 0) {
@@ -20196,6 +23399,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARGE_REVIVE_POINT_RE
 }
 
 s32 cSeedGameSvConnection::Send_C2S_UPDATE_CHARACTER_EDIT_PARAM_REQ(u8 in_UpdateType, const CEditInfo& in_EditInfo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(480)) != 0) {
@@ -20214,6 +23418,7 @@ s32 cSeedGameSvConnection::Send_C2S_UPDATE_CHARACTER_EDIT_PARAM_REQ(u8 in_Update
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PHOTO_TAKE_NTC() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(482)) != 0) {
@@ -20228,6 +23433,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PHOTO_TAKE_NTC() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PHOTO_GET_AUTH_ADDRESS_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(483)) != 0) {
@@ -20242,6 +23448,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PHOTO_GET_AUTH_ADDRESS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOADING_GET_INFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(484)) != 0) {
@@ -20256,6 +23463,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_LOADING_GET_INFO_REQ()
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_STAMP_BONUS_GET_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(486)) != 0) {
@@ -20270,6 +23478,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_STAMP_BONUS_GET_LIST_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_STAMP_BONUS_CHECK_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(487)) != 0) {
@@ -20284,6 +23493,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_STAMP_BONUS_CHECK_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_STAMP_BONUS_RECIEVE_REQ(u8 in_BonusType) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(488)) != 0) {
@@ -20300,6 +23510,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_STAMP_BONUS_RECIEVE_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_STAMP_BONUS_ADD_TOTAL_NUM_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(489)) != 0) {
@@ -20314,6 +23525,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_STAMP_BONUS_ADD_TOTAL_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REPORT_SITE_GET_ADDRESS_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(491)) != 0) {
@@ -20328,6 +23540,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_REPORT_SITE_GET_ADDRES
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EVENT_CODE_INPUT_REQ(const char* in_strCode) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(493)) != 0) {
@@ -20344,6 +23557,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EVENT_CODE_INPUT_REQ(c
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DLC_GET_BOUGHT_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(495)) != 0) {
@@ -20358,6 +23572,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DLC_GET_BOUGHT_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DLC_USE_REQ(u32 in_UseDLCLineupID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(496)) != 0) {
@@ -20374,6 +23589,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DLC_USE_REQ(u32 in_Use
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DLC_GET_HISTORY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(497)) != 0) {
@@ -20388,6 +23604,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_DLC_GET_HISTORY_REQ() 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_END_RETURN_PREPARE_NOTICE() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(498)) != 0) {
@@ -20402,6 +23619,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_END_RETURN_PREPARE_NOT
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_COG_GET_SESSION_KEY_REQ(b8 in_Update) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(501)) != 0) {
@@ -20418,6 +23636,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_COG_GET_SESSION_KEY_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_COMMUNITY_CHARACTER_STATUS_GET_REQ(u32 in_Type) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(502)) != 0) {
@@ -20434,6 +23653,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_COMMUNITY_CHARACTER_ST
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GAME_TIME_GET_BASEINFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(503)) != 0) {
@@ -20448,6 +23668,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GAME_TIME_GET_BASEINFO
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SUPPORT_POINT_GET_RATE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(504)) != 0) {
@@ -20462,6 +23683,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_SUPPORT_POINT_GET_RATE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SCREEN_SHOT_CATEGORY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(508)) != 0) {
@@ -20476,6 +23698,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_SCREEN_SHOT_CATEGO
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_DISPEL_ITEM_LIST_REQ(u8 in_Category) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(0x1FE)) != 0) {
@@ -20492,6 +23715,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_DISPEL_ITEM_LIST_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EXCHANGE_DISPEL_ITEM_REQ(const MtTypedArray<CDataGetDispelItem>& in_GetDispelItemList) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(511)) != 0) {
@@ -20508,6 +23732,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_EXCHANGE_DISPEL_ITEM_R
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RESET_CRAFTPOINT_REQ(u32 in_PawnID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(513)) != 0) {
@@ -20524,6 +23749,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RESET_CRAFTPOINT_REQ(u
 }
 
 s32 cSeedGameSvConnection::Send_C2S_GET_CHEAT_INFO_RES(s32 in_Result, const MtTypedArray<CDataCheatInfo>& in_Info) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(514)) != 0) {
@@ -20542,6 +23768,7 @@ s32 cSeedGameSvConnection::Send_C2S_GET_CHEAT_INFO_RES(s32 in_Result, const MtTy
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_SETTING_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(515)) != 0) {
@@ -20556,6 +23783,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_SETTING_REQ(
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_IR_COLLECTION_VALUE_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(518)) != 0) {
@@ -20570,6 +23798,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_IR_COLLECTIO
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_SEARCH_REQ(const CCharacterSearchParam& in_SearchParam) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(519)) != 0) {
@@ -20588,6 +23817,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CHARACTER_SEARCH_REQ(c
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MY_ROOM_RELEASE_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(520)) != 0) {
@@ -20602,6 +23832,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MY_ROOM_RELEASE_REQ() 
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_FURNITURE_LIST_GET_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(521)) != 0) {
@@ -20621,6 +23852,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_FURNITURE_LAYOUT_REQ(c
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MY_ROOM_BGM_UPDATE_REQ(u32 in_BgmAcquirementNo) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(523)) != 0) {
@@ -20637,6 +23869,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_MY_ROOM_BGM_UPDATE_REQ
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTNER_PAWN_SET_REQ(u32 in_PawnId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(526)) != 0) {
@@ -20653,6 +23886,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTNER_PAWN_SET_REQ(u
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_LIKABILITY_REWARD_LIST_GET_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(530)) != 0) {
@@ -20667,6 +23901,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_LIKABILITY_REWARD
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_LIKABILITY_REWARD_GET_REQ(const MtTypedArray<CDataPartnerPawnReward>& in_RewardUidList, u64 in_UpdateHairUid) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(531)) != 0) {
@@ -20685,6 +23920,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_LIKABILITY_REWARD
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(532)) != 0) {
@@ -20699,6 +23935,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_LIKABILITY_RELEAS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(533)) != 0) {
@@ -20718,6 +23955,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PRESENT_FOR_PARTNER_PA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_JOB_ORB_TREE_STATUS_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(538)) != 0) {
@@ -20732,6 +23970,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_JOB_ORB_TREE_STATU
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ALL_JOB_ORB_ELEMENT_LIST_REQ(u8 in_JobID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(539)) != 0) {
@@ -20748,6 +23987,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_ALL_JOB_ORB_ELEMEN
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RELEASE_JOB_ORB_ELEMENT_REQ(u32 in_ElementID) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(540)) != 0) {
@@ -20764,6 +24004,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_RELEASE_JOB_ORB_ELEMEN
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_DISPEL_ITEM_SETTING_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(543)) != 0) {
@@ -20778,6 +24019,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_DISPEL_ITEM_SETTIN
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BOX_GACHA_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(544)) != 0) {
@@ -20792,6 +24034,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BOX_GACHA_LIST_REQ() {
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BOX_GACHA_RESET_REQ(u32 in_Id) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(546)) != 0) {
@@ -20808,6 +24051,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BOX_GACHA_RESET_REQ(u3
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BOX_GACHA_DRAW_INFO_REQ(u32 in_Id) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(547)) != 0) {
@@ -20824,6 +24068,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_BOX_GACHA_DRAW_INFO_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_LOCKED_ELEMENT_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(548)) != 0) {
@@ -20838,6 +24083,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_LOCKED_ELEME
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_CONCIERGE_UPDATE_REQ(u32 in_NpcId, u32 in_Price) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(549)) != 0) {
@@ -20856,6 +24102,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_CONCIERGE_UPDATE_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_CONCIERGE_GET_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(550)) != 0) {
@@ -20870,6 +24117,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_CLAN_CONCIERGE_GET_LIS
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_GET_SALLY_INFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(554)) != 0) {
@@ -20884,6 +24132,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_GET_SA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_GET_MY_SALLY_INFO_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(555)) != 0) {
@@ -20898,6 +24147,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_GET_MY
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_REQ(u8 in_Price) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(556)) != 0) {
@@ -20914,6 +24164,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_CHARGE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_SALLY_REQ(u32 in_AreaId, u32 in_SpotId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(557)) != 0) {
@@ -20932,6 +24183,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_SALLY_
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_REQ(u8 in_Price) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(558)) != 0) {
@@ -20948,6 +24200,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_CHANGE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_GET_SALLY_REWARD_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(559)) != 0) {
@@ -20962,6 +24215,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_GET_SA
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_CANCEL_SALLY_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(560)) != 0) {
@@ -20976,6 +24230,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_CANCEL
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(561)) != 0) {
@@ -20990,6 +24245,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_GET_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_REQ(u32 in_PawnRewardBoxId) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(562)) != 0) {
@@ -21011,6 +24267,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_UPDATE_EXP_MODE_REQ(co
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PLAY_POINT_LIST_REQ() {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(566)) != 0) {
@@ -21025,6 +24282,7 @@ __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_GET_PLAY_POINT_LIST_RE
 }
 
 __attribute__((weak)) s32 cSeedGameSvConnection::Send_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ(u8 in_JobId, u8 in_JobValueType) {
+    // Approximate from the ELF
     CPacket sendPacket;
     if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
         if (nPacket::Write(sendPacket, static_cast<u16>(567)) != 0) {

@@ -23,6 +23,7 @@ const MtDTI& cEnemyGroup::getDTI() const {
 }
 
 cEnemyGroup::~cEnemyGroup() {
+    // Approximate from the ELF
     if (mEmList.mLength != 0) {
         u32 v0_0 = mEmList.mLength;
         unsigned int i0_3 = 0;
@@ -123,6 +124,7 @@ template cEnemyGroup* rTbl2<cEnemyGroup>::getData(unsigned int);
 
 template bool rTbl2<cEnemyGroup>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cEnemyGroup>::loadCore(MtDataReader&);
 
 template const cEnemyGroup* rTbl2<cEnemyGroup>::getData(unsigned int) const;

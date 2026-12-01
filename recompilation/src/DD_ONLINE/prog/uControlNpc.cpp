@@ -115,6 +115,7 @@ __attribute__((weak)) MT_CTSTR uControlNpc::getName() {
 }
 
 bool uControlNpc::isDispClassName() {
+    // Approximate from the ELF
     if (!mIsForceListTalk && (mLayout.mQuestId != 0)) {
         return false;
     }
@@ -132,6 +133,7 @@ bool uControlNpc::isDispClassName() {
 }
 
 MT_CTSTR uControlNpc::getClassName() {
+    // Approximate from the ELF
     if (!mIsForceListTalk && (mLayout.mQuestId != 0)) {
         return "";
     }
@@ -310,6 +312,7 @@ bool uControlNpc::isUseMotionListLight() {
 }
 
 bool uControlNpc::isArcLoadFinish() {
+    // Approximate from the ELF
     if (isFsmEventNpc() && !sNpcManager::getInstance()->isFinishLoadFsmMotionArc()) {
         return false;
     }

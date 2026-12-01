@@ -18,6 +18,7 @@ const MtDTI& cLayoutPreset::getDTI() const {
 }
 
 cLayoutPreset::~cLayoutPreset() {
+    // Approximate from the ELF
 }
 
 void cLayoutPreset::createProperty(MtPropertyList& s) {
@@ -69,11 +70,13 @@ template cLayoutPreset* rTbl2<cLayoutPreset>::getData(unsigned int);
 
 template bool rTbl2<cLayoutPreset>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cLayoutPreset>::loadCore(MtDataReader&);
 
 template const cLayoutPreset* rTbl2<cLayoutPreset>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cLayoutPreset>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cLayoutPreset>::~rTbl2();
 

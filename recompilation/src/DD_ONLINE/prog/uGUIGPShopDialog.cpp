@@ -43,6 +43,7 @@ void* uGUIGPShopDialog::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIGPShopDialog::~uGUIGPShopDialog() {
+    // Approximate from the ELF
     static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->releaseGPPeriodPacket();
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
@@ -135,6 +136,7 @@ void uGUIGPShopDialog::updateWait() {
 }
 
 void uGUIGPShopDialog::updateLimit() {
+    // Approximate from the ELF
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     MtVector2 frame64(getObjectScreenPos(static_cast<cGUIObject*>(mpLimitExplainCursorObj), mPos));
     u32 t1 = getBasePointerPriority();
@@ -149,6 +151,7 @@ void uGUIGPShopDialog::updateHistory() {
 }
 
 void uGUIGPShopDialog::updateGoldStone() {
+    // Approximate from the ELF
     mClose.uGUIBase::cReferenceUICloseBtn::update();
     MtVector2 frame64(getObjectScreenPos(static_cast<cGUIObject*>(mpGSBuyButtonCursorObj), mPos));
     u32 t1 = getBasePointerPriority();
@@ -381,6 +384,7 @@ void uGUIGPShopDialog::updateScrollHistoryListHide(uGUIBase::cScrollListItemBase
 }
 
 void uGUIGPShopDialog::setType(u32 Type) {
+    // Approximate from the ELF
     switch (Type) {
         case 0:
         {
@@ -1355,8 +1359,7 @@ bool uGUIGPShopDialog::onKeyEvent(const nInputTextKeyboardHook::Keycode& keycode
 }
 
 __attribute__((weak)) MtObject* uGUIGPShopDialog::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShopDialog::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIGPShopDialog;
 }
 
 const MtDTI& uGUIGPShopDialog::cScrollLimitDispList::getDTI() const {

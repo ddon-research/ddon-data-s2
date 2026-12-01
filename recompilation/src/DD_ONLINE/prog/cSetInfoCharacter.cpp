@@ -42,6 +42,7 @@ MtUI* cSetInfoCharacter::createUI(MtProperty& prop) {
 }
 
 bool cSetInfoCharacter::applyInfo(cUnit* pu) const {
+    // Approximate from the ELF
     if (this->cSetInfoCoord::applyInfo(pu)) {
         const MtDTI& t0 = pu->getDTI();
         MT_CTSTR v0_1 = uControl::DTI.mName;
@@ -74,6 +75,7 @@ bool cSetInfoCharacter::applyInfo(cUnit* pu) const {
 }
 
 void cSetInfoCharacter::copy(cSetInfo* p) {
+    // Approximate from the ELF
     this->cSetInfoCoord::copy(p);
     const MtDTI& t0 = p->getDTI();
     MT_CTSTR v0_1 = cSetInfoCharacter::DTI.mName;

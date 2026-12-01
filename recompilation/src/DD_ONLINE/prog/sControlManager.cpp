@@ -99,6 +99,7 @@ sControlManager::sControlManager() {
 }
 
 __attribute__((noinline)) sControlManager::~sControlManager() {
+    // Approximate from the ELF
     if (mDispPriorityData.mLength != 0) {
         u32 v0_0 = mDispPriorityData.mLength;
         unsigned int i0_3 = 0;
@@ -158,6 +159,7 @@ MtUI* sControlManager::createUI(MtProperty& prop) {
 }
 
 void sControlManager::init() {
+    // Approximate from the ELF
     if (mRefArray.mpArray != nullptr) {
         MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mRefArray.mpArray));
     }
@@ -206,6 +208,7 @@ __attribute__((weak)) bool sControlManager::update() {
 }
 
 __attribute__((weak)) void sControlManager::addUnit(uControl* p, u32 unique_id, u32 line, u64 unit_group, u32 add_type) {
+    // Approximate from the ELF
     if (p == nullptr) {
         return;
     }
@@ -298,6 +301,7 @@ __attribute__((weak)) void sControlManager::releaseUnit(uControl* p) {
 }
 
 void sControlManager::releaseUnitAllFromType(s32 Type, bool IsDeleteContext) {
+    // Approximate from the ELF
     u32 num = mRefArray.mLength;
     if (num != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -317,6 +321,7 @@ void sControlManager::releaseUnitAllFromType(s32 Type, bool IsDeleteContext) {
 }
 
 __attribute__((weak)) void sControlManager::releaseUnitAll() {
+    // Approximate from the ELF
     update();
     u32 num = mRefArray.mLength;
     if (num != 0) {
@@ -357,6 +362,7 @@ __attribute__((weak)) void sControlManager::releaseUnitAll() {
 }
 
 __attribute__((weak)) uControl* sControlManager::getUnitFromUniqueId(u32 UniqueId) {
+    // Approximate from the ELF
     u32 v0_0 = getUnitNum();
     if (v0_0 != 0) {
         MtObject* * v0_1 = mRefArray.getBuffer();
@@ -453,6 +459,7 @@ __attribute__((weak)) uControl* sControlManager::getUnit(const cContextInstance*
 }
 
 uDDOModel* sControlManager::getUnitFSMDemo(u32 type, u32 group, u32 id) {
+    // Approximate from the ELF
     switch (type) {
         case 0:
         {
@@ -539,6 +546,7 @@ __attribute__((weak)) bool sControlManager::dispObjModel(uControl* pCtrl) {
 }
 
 void sControlManager::dispPlayerModel(uControl* pCtrl) {
+    // Approximate from the ELF
     const MtDTI* v0_0;
     MT_CTSTR v0_1;
     cContextInstance* p_inst;
@@ -636,6 +644,7 @@ __attribute__((weak)) void sControlManager::checkNpcExMotionLoad(MtTypedArray<sC
 }
 
 void sControlManager::resetClanBaseManager() {
+    // Approximate from the ELF
     if (getUnitNum() != 0) {
         u32 v0_0 = getUnitNum();
         unsigned int i0_3 = 0;

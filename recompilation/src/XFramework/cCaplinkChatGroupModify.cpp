@@ -49,6 +49,7 @@ inline nCaplink::ChatGroupModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 nCaplink::ChatGroupModifyReqCtx::MyDTI nCaplink::ChatGroupModifyReqCtx::DTI("ChatGroupModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 128ul, 0u, 0u);
 
 MtObject* nCaplink::ChatGroupModifyReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nCaplink::ChatGroupModifyReqCtx;
 }
 

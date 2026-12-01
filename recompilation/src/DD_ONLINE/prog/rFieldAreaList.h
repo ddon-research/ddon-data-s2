@@ -218,6 +218,10 @@ inline rFieldAreaList::rFieldAreaList() {
     this->::cResource::setAttribute(22u);
 }
 
+inline void* rFieldAreaList::cFieldAreaInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rFieldAreaList::cFieldAreaInfo::DTI)->memAlloc(sz, align, ::rFieldAreaList::cFieldAreaInfo::DTI.::MtDTI::getID());
+}
+
 inline void rFieldAreaList::cFieldAreaInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rFieldAreaList::cFieldAreaInfo::DTI)->memFree(p_addr);
 }

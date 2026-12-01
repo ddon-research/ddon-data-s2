@@ -95,6 +95,7 @@ void sCollision::sync() {
 }
 
 void sCollision::setup() {
+    // Approximate from the ELF
     mbSetup = true;
     mbMove = false;
     mCollider.setup();
@@ -126,6 +127,7 @@ bool sCollision::isEnableMoveLock() const {
 }
 
 void sCollision::lockSystem() {
+    // Approximate from the ELF
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -135,6 +137,7 @@ void sCollision::lockSystem() {
 }
 
 void sCollision::unlockSystem() {
+    // Approximate from the ELF
     if (!(mThreadSafe || (cSystem::mJobSafe))) {
         return;
     }
@@ -280,6 +283,7 @@ __attribute__((weak)) void sCollision::unregistResourceFromIndex(u32 index) {
 }
 
 void sCollision::unregistResource(sCollision::SBC_HANDLE SbcHandle) {
+    // Approximate from the ELF
     if (SbcHandle < getSbcSize()) {
         MtObject* t0 = mSbcArray.mpArray[SbcHandle];
         if (t0 != nullptr) {
@@ -352,6 +356,7 @@ void sCollision::setCeilingDegree(f32 deg) {
 }
 
 void sCollision::setActive(sCollision::SBC_HANDLE SbcHandle, bool bActive) {
+    // Approximate from the ELF
     if (SbcHandle == 0xFFFFFFFFu) {
         return;
     }
@@ -363,6 +368,7 @@ void sCollision::setActive(sCollision::SBC_HANDLE SbcHandle, bool bActive) {
 }
 
 bool sCollision::getActive(sCollision::SBC_HANDLE SbcHandle) {
+    // Approximate from the ELF
     if (SbcHandle != 0xFFFFFFFFu) {
         if (SbcHandle < mSbcArray.mLength) {
             if (mSbcArray.mpArray[SbcHandle] != nullptr) {
@@ -374,6 +380,7 @@ bool sCollision::getActive(sCollision::SBC_HANDLE SbcHandle) {
 }
 
 void sCollision::setType(sCollision::SBC_HANDLE SbcHandle, u32 NewType) {
+    // Approximate from the ELF
     if (SbcHandle == 0xFFFFFFFFu) {
         return;
     }
@@ -385,6 +392,7 @@ void sCollision::setType(sCollision::SBC_HANDLE SbcHandle, u32 NewType) {
 }
 
 u32 sCollision::getType(sCollision::SBC_HANDLE SbcHandle) {
+    // Approximate from the ELF
     if (SbcHandle != 0xFFFFFFFFu) {
         if (SbcHandle < mSbcArray.mLength) {
             if (mSbcArray.mpArray[SbcHandle] != nullptr) {
@@ -396,6 +404,7 @@ u32 sCollision::getType(sCollision::SBC_HANDLE SbcHandle) {
 }
 
 bool sCollision::getPartsActive(sCollision::SBC_HANDLE TargetSbcHandle, u32 TargetPartsIndex) {
+    // Approximate from the ELF
     if (TargetSbcHandle != 0xFFFFFFFFu) {
         if (TargetSbcHandle < mSbcArray.mLength) {
             if (mSbcArray.mpArray[TargetSbcHandle] != nullptr) {
@@ -407,6 +416,7 @@ bool sCollision::getPartsActive(sCollision::SBC_HANDLE TargetSbcHandle, u32 Targ
 }
 
 void sCollision::setPartsActive(sCollision::SBC_HANDLE TargetSbcHandle, u32 TargetPartsIndex, bool FlagNextActive) {
+    // Approximate from the ELF
     if (TargetSbcHandle == 0xFFFFFFFFu) {
         return;
     }
@@ -427,6 +437,7 @@ __attribute__((weak)) void sCollision::setPartsActiveID(sCollision::SBC_HANDLE T
 }
 
 void sCollision::setPartsActiveByIndex(u32 TargetSbcIndex, u32 TargetPartsIndex, bool FlagNextActive) {
+    // Approximate from the ELF
     if (TargetSbcIndex == 0xFFFFFFFFu) {
         return;
     }
@@ -559,6 +570,7 @@ __attribute__((weak)) void sCollision::setSbcOwnerFromHandle(MtObject* pOwnerObj
 }
 
 void sCollision::setSbcActiveFromHandle(bool FlgNextActiveSetting, sCollision::SBC_HANDLE TargetSbcHandle) {
+    // Approximate from the ELF
     if (TargetSbcHandle == 0xFFFFFFFFu) {
         return;
     }
@@ -570,6 +582,7 @@ void sCollision::setSbcActiveFromHandle(bool FlgNextActiveSetting, sCollision::S
 }
 
 bool sCollision::isSbcActiveFromHandle(sCollision::SBC_HANDLE TargetSbcHandle) {
+    // Approximate from the ELF
     if (TargetSbcHandle != 0xFFFFFFFFu) {
         if (TargetSbcHandle < mSbcArray.mLength) {
             if (mSbcArray.mpArray[TargetSbcHandle] != nullptr) {
@@ -581,6 +594,7 @@ bool sCollision::isSbcActiveFromHandle(sCollision::SBC_HANDLE TargetSbcHandle) {
 }
 
 u32 sCollision::getSbcTypeFromHandle(sCollision::SBC_HANDLE TargetSbcHandle) {
+    // Approximate from the ELF
     if (TargetSbcHandle != 0xFFFFFFFFu) {
         if (TargetSbcHandle < mSbcArray.mLength) {
             if (mSbcArray.mpArray[TargetSbcHandle] != nullptr) {
@@ -603,6 +617,7 @@ void sCollision::setSbcGroupByBitFromHandle(u32 NewFilterGroupBit, sCollision::S
 }
 
 u32 sCollision::getSbcGroupByBitFromHandle(sCollision::SBC_HANDLE TargetSbcHandle) {
+    // Approximate from the ELF
     if (TargetSbcHandle != 0xFFFFFFFFu) {
         if (TargetSbcHandle < mSbcArray.mLength) {
             if (mSbcArray.mpArray[TargetSbcHandle] != nullptr) {
@@ -614,6 +629,7 @@ u32 sCollision::getSbcGroupByBitFromHandle(sCollision::SBC_HANDLE TargetSbcHandl
 }
 
 u32 sCollision::getSbcGroupByIndexFromHandle(sCollision::SBC_HANDLE TargetSbcHandle) {
+    // Approximate from the ELF
     if (TargetSbcHandle != 0xFFFFFFFFu) {
         if (TargetSbcHandle < mSbcArray.mLength) {
             if (mSbcArray.mpArray[TargetSbcHandle] != nullptr) {
@@ -625,6 +641,7 @@ u32 sCollision::getSbcGroupByIndexFromHandle(sCollision::SBC_HANDLE TargetSbcHan
 }
 
 bool sCollision::isTargetPolygon(u32 TargetPolygonAttribute, const rCollision::MaterialInfo& RSbcPolygonMaterial, u32 scr_type) {
+    // Approximate from the ELF
     if ((TargetPolygonAttribute & 0x40000000u) != 0) {
         if ((RSbcPolygonMaterial.attribute & 0x40000000u) != 0) {
             if (((TargetPolygonAttribute & RSbcPolygonMaterial.attribute) & 0x3FFFFFFFu) == 0) {
@@ -758,6 +775,7 @@ u32 sCollision::enumSbcContactCallbackOneHitEnd(MtGeometry* pTraverseGeometry, M
 }
 
 u32 sCollision::enumPartsContact2MovingCoreNormal(MtGeomConvex& geom, sCollision::Sbc& sbc, u32 PartsID, sCollision::TraverseInfo& MyTraverseInfo, u32 ThreadIndex) {
+    // Approximate from the ELF
     if (static_cast<int>(geom.mType) <= 20) {
         switch (geom.mType - 2u) {
             case 0:
@@ -841,6 +859,7 @@ __attribute__((weak)) u32 sCollision::callbackBvhPartsCore(uintptr SendDataPtr, 
 }
 
 u32 sCollision::callbackSbcBvhTriangle(uintptr SendUPTR, u32 HitLeafIndex, uintptr SystemParam) {
+    // Approximate from the ELF
     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(SendUPTR) + 400);
     unsigned short t1 = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(((static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16)) * 96) + (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mSbcArray.mpArray[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 12)]) + 136)) + 216))) + 56)) * 10) + (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mSbcArray.mpArray[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 12)]) + 136)) + 232))) + (static_cast<unsigned long>(HitLeafIndex) * 10)) + 8);
     unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mSbcArray.mpArray[*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 12)]) + 136)) + 224);
@@ -1201,6 +1220,7 @@ __attribute__((weak)) u32 sCollision::enumSphereHeightFieldFunc(sCollision::Trav
 }
 
 void sCollision::enumSphereTriBeforeFunc(const MtSphere& s, sCollision::ScrCollisionInfo& MyCollisionInfo) {
+    // Approximate from the ELF
     const f32 t0 = s.r;
     MyCollisionInfo.workVec[3].z = t0;
     MyCollisionInfo.workVec[3].y = MyCollisionInfo.workVec[3].z;
@@ -1608,6 +1628,7 @@ __attribute__((noinline)) sCollision::cSbcArrayBP::~cSbcArrayBP() {
 }
 
 void sCollision::cSbcArrayBP::setClass(MtObject* pObj, u32 i) {
+    // Approximate from the ELF
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pObj) + 12) = i;
     if (i < mBufsiz) {
         mpArray[i] = pObj;
@@ -1635,6 +1656,7 @@ __attribute__((weak)) void sCollision::cSbcArrayBP::runReserveInfoRCollisionMatr
 }
 
 void sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrixIdentity(const sCollision::cSbcMoveResetReserveInfo& RegistResetMatrixInfo) {
+    // Approximate from the ELF
     Sbc::Parts* pTargetParts = RegistResetMatrixInfo.mpTargetParts;
     if (!pTargetParts->mMatrixInfo.mFlgMoveEnable) {
         return;
@@ -1771,6 +1793,7 @@ __attribute__((weak)) bool sCollision::cSbcMoveReserveInfo::registReserveInfo(sC
 }
 
 const sCollision::cSbcMoveReserveInfo& sCollision::cSbcMoveReserveInfo::operator=(const sCollision::cSbcMoveReserveInfo& src) {
+    // Approximate from the ELF
     mpTargetSbc = src.mpTargetSbc;
     mpTargetParts = src.mpTargetParts;
     mFlgResetSet = src.mFlgResetSet;
@@ -1977,6 +2000,7 @@ bool sCollision::cSbcRegistReserveInfo::registReserveInfo(rCollision* pRSbc, sCo
 }
 
 const sCollision::cSbcRegistReserveInfo& sCollision::cSbcRegistReserveInfo::operator=(const sCollision::cSbcRegistReserveInfo& src) {
+    // Approximate from the ELF
     rCollision* t0 = src.mpRSbc;
     mpRSbc = t0;
     mpOutputHandle = src.mpOutputHandle;
@@ -2015,6 +2039,7 @@ sCollision::cSbcMoveReserveInfoAll::~cSbcMoveReserveInfoAll() {
 }
 
 bool sCollision::cSbcMoveReserveInfoAll::registReserveInfo(sCollision::Sbc& TargetSbc, const MtMatrix& MoveMatrix, bool FlgResetSet) {
+    // Approximate from the ELF
     if (TargetSbc.mpRSbc != nullptr) {
         if (TargetSbc.mActive) {
             mpTargetSbc = &TargetSbc;
@@ -2042,6 +2067,7 @@ bool sCollision::cSbcMoveReserveInfoAll::registReserveInfo(sCollision::Sbc& Targ
 }
 
 const sCollision::cSbcMoveReserveInfoAll& sCollision::cSbcMoveReserveInfoAll::operator=(const sCollision::cSbcMoveReserveInfoAll& src) {
+    // Approximate from the ELF
     mpTargetSbc = src.mpTargetSbc;
     mFlgResetSet = src.mFlgResetSet;
     mRegistMatrix.m[0].x = src.mRegistMatrix.m[0].x;
@@ -2096,8 +2122,7 @@ inline sCollision::cSbcMoveResetReserveInfoAll::MyDTI::MyDTI(MT_CTSTR class_name
 sCollision::cSbcMoveResetReserveInfoAll::MyDTI sCollision::cSbcMoveResetReserveInfoAll::DTI("sCollision::cSbcMoveResetReserveInfoAll", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* sCollision::cSbcMoveResetReserveInfoAll::MyDTI::newInstance() const {
-    DDON_STUB("sCollision::cSbcMoveResetReserveInfoAll::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cSbcMoveResetReserveInfoAll::DTI)->memAlloc(sizeof(cSbcMoveResetReserveInfoAll), 16u, cSbcMoveResetReserveInfoAll::DTI.getID())) cSbcMoveResetReserveInfoAll;
 }
 
 const MtDTI& sCollision::SbcObject::getDTI() const {
@@ -2239,6 +2264,7 @@ void sCollision::cSbcSkinMesh::removeBroadPhaseDBVTNoUseBuffer() {
 }
 
 __attribute__((weak)) void sCollision::cSbcSkinMesh::runUnregisterUnitReserveAll() {
+    // Approximate from the ELF
     if (mReserveUnregisterNum > 0) {
         mReserveUnregisterNum = 0;
         u32 i = 0;
@@ -2366,6 +2392,7 @@ __attribute__((weak)) u32 sCollision::cSbcHeightField::getArrayLength() const {
 }
 
 void sCollision::cSbcHeightField::clear() {
+    // Approximate from the ELF
     if (mHeightFieldArray.mLength != 0) {
         u32 v0_0 = mHeightFieldArray.mLength;
         unsigned int i0_3 = 0;
@@ -2445,6 +2472,7 @@ sCollision::Collider::~Collider() {
 }
 
 void sCollision::Collider::initialize(u32 NodeListNum) {
+    // Approximate from the ELF
     if (mNodeListArray.mLength != 0) {
         u32 v0_0 = mNodeListArray.mLength;
         unsigned int i0_3 = 0;
@@ -2590,6 +2618,7 @@ void sCollision::Node::createProperty(MtPropertyList& s) {
 }
 
 void sCollision::Node::copy(const nCollision::cObjectBase& src) {
+    // Approximate from the ELF
     const MtDTI& t0 = src.getDTI();
     MT_CTSTR v0_1 = sCollision::Node::DTI.mName;
     for (const MtDTI* v0_0 = &t0;;) {
@@ -2646,6 +2675,7 @@ sCollision::TriangleInfo::TriangleInfo() {
 }
 
 sCollision::TriangleInfo::~TriangleInfo() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) sCollision::TriangleInfo& sCollision::TriangleInfo::operator=(const sCollision::SbcInfo& info) {
@@ -2836,6 +2866,7 @@ void sCollision::SbcInfoBase::clearHitInfo() {
 }
 
 sCollision::SbcInfoBase& sCollision::SbcInfoBase::operator=(const sCollision::SbcInfo& info) {
+    // Approximate from the ELF
     SbcHandle = info.SbcHandle;
     SbcNo = info.SbcNo;
     PartsNo = info.PartsNo;
@@ -2850,6 +2881,7 @@ sCollision::SbcInfoBase& sCollision::SbcInfoBase::operator=(const sCollision::Sb
 }
 
 void sCollision::SbcInfoBase::copy(const sCollision::SbcInfoBase& src) {
+    // Approximate from the ELF
     SbcHandle = src.SbcHandle;
     SbcNo = src.SbcNo;
     PartsNo = src.PartsNo;
@@ -2921,6 +2953,7 @@ inline sCollision::ActiveNodeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 sCollision::ActiveNodeInfo::MyDTI sCollision::ActiveNodeInfo::DTI("sCollision::ActiveNodeInfo", &::MtObject::DTI, 80ul, 0u, 0u);
 
 MtObject* sCollision::ActiveNodeInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) sCollision::ActiveNodeInfo;
 }
 
@@ -3009,6 +3042,7 @@ __attribute__((weak)) bool sCollision::NodeList::setNodeListBufSize(u32 entrySiz
 }
 
 void sCollision::NodeList::removeWorkBuffer() {
+    // Approximate from the ELF
     u32 i = 0;
     u32 v1_0;
     unsigned int i1_7;
@@ -3222,6 +3256,7 @@ __attribute__((weak)) bool sCollision::Param::isRegistAdjPosAxisSphereCheck() co
 }
 
 sCollision::Param& sCollision::Param::operator=(const sCollision::Param& src) {
+    // Approximate from the ELF
     type = src.type;
     filter = src.filter;
     checkGroupBit = src.checkGroupBit;
@@ -3313,6 +3348,7 @@ sCollision::ScrCollisionInfo::ScrCollisionInfo(const MtVector3& _cpos, const MtV
 }
 
 sCollision::ScrCollisionInfo::~ScrCollisionInfo() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) void sCollision::ScrCollisionInfo::getBoundingAABBByOrg(MtAABB& aabb_out) {
@@ -3400,6 +3436,7 @@ sCollision::ScrCollisionInfoFind::ScrCollisionInfoFind(const MtVector3& _cpos, c
 }
 
 sCollision::ScrCollisionInfoFind::~ScrCollisionInfoFind() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) MtVector3 sCollision::ScrCollisionInfoFind::getHitNormalWorld(const sCollision::SbcInfo& info) const {
@@ -3431,6 +3468,7 @@ sCollision::ScrCollisionInfoCastConvex::ScrCollisionInfoCastConvex(const MtVecto
 }
 
 sCollision::ScrCollisionInfoCastConvex::~ScrCollisionInfoCastConvex() {
+    // Approximate from the ELF
 }
 
 void sCollision::ScrCollisionInfoCastConvex::initCastConvexCollisionParam() {
@@ -3570,6 +3608,7 @@ sCollision::ScrCollisionInfoOriginal::ScrCollisionInfoOriginal(MtObject* _pCallb
 }
 
 sCollision::ScrCollisionInfoOriginal::~ScrCollisionInfoOriginal() {
+    // Approximate from the ELF
 }
 
 __attribute__((weak)) u32 sCollision::ScrCollisionInfoOriginal::runCallback(const sCollision::SbcInfo& info, u32 GeometryIndex) {
@@ -3606,6 +3645,7 @@ sCollision::ScrCollisionInfoPreTraverse::ScrCollisionInfoPreTraverse() {
 }
 
 sCollision::ScrCollisionInfoPreTraverse::~ScrCollisionInfoPreTraverse() {
+    // Approximate from the ELF
 }
 
 inline sCollision::ScrCollisionInfoPreTraverse::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3622,6 +3662,7 @@ const MtDTI& sCollision::ScrCollisionInfoFind4::getDTI() const {
 }
 
 sCollision::ScrCollisionInfoFind4::~ScrCollisionInfoFind4() {
+    // Approximate from the ELF
 }
 
 inline sCollision::ScrCollisionInfoFind4::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3707,6 +3748,7 @@ const MtDTI& sCollision::SbcLockInfo::getDTI() const {
 }
 
 sCollision::SbcLockInfo::~SbcLockInfo() {
+    // Approximate from the ELF
 }
 
 inline sCollision::SbcLockInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

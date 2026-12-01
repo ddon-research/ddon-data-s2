@@ -32,6 +32,7 @@ void* uSoundSequenceSe::operator new(size_t sz, u32 align) {
 }
 
 uSoundSequenceSe::uSoundSequenceSe() {
+    // Approximate from the ELF
     mSeqState = 0;
     mSeqStateOld = 0;
     mJointNo = 0;
@@ -140,6 +141,7 @@ inline uSoundSequenceSe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 uSoundSequenceSe::MyDTI uSoundSequenceSe::DTI("uSoundSequenceSe", &::cUnit::DTI, 128ul, 0u, 0u);
 
 MtObject* uSoundSequenceSe::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) uSoundSequenceSe;
 }
 

@@ -4,11 +4,13 @@
 #include <cstddef>
 
 // Forward declarations
+class MtFile;
 class MtNetStorageInfo;
 class MtString;
 class cGUIUtility;
 class cQuestTaskParam;
 class sCaplinkManager;
+class sCraftManager;
 class sNetworkExt;
 class sQuestManagerExt;
 struct tm;
@@ -28,10 +30,12 @@ using t64 = time_t;
 
 class MtTime
 {
+    friend class MtFile;
     friend class MtNetStorageInfo;
     friend class cGUIUtility;
     friend class cQuestTaskParam;
     friend class sCaplinkManager;
+    friend class sCraftManager;
     friend class sNetworkExt;
     friend class sQuestManagerExt;
 public:

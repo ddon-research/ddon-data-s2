@@ -46,6 +46,7 @@ void* uGUIMenuAreaInfo::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIMenuAreaInfo::~uGUIMenuAreaInfo() {
+    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }
@@ -331,8 +332,7 @@ __attribute__((weak)) void uGUIMenuAreaInfo::updateScrollListHide(uGUIBase::cScr
 }
 
 __attribute__((weak)) MtObject* uGUIMenuAreaInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMenuAreaInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIMenuAreaInfo;
 }
 
 const MtDTI& uGUIMenuAreaInfo::cListItem::getDTI() const {

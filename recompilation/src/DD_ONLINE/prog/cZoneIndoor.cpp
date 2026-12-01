@@ -88,6 +88,7 @@ const MtDTI& cZoneIndoorLight::getDTI() const {
 }
 
 __attribute__((noinline)) cZoneIndoorLight::~cZoneIndoorLight() {
+    // Approximate from the ELF
     if (mDayFogParamArray.mLength != 0) {
         u32 v0_0 = mDayFogParamArray.mLength;
         unsigned int i0_3 = 0;
@@ -169,8 +170,9 @@ inline cZoneIndoorLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 cZoneIndoorLight::MyDTI cZoneIndoorLight::DTI("cZoneIndoorLight", &::nSoundTrigger::cCategory::DTI, 128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cZoneIndoorLight::MyDTI::newInstance() const {
-    return new (16u) ::cZoneIndoorLight;
+MtObject* cZoneIndoorLight::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cZoneIndoorLight;
 }
 
 const MtDTI& cZoneIndoorScrlEfcOff::getDTI() const {

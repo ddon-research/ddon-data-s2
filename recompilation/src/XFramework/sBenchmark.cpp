@@ -36,6 +36,7 @@ __attribute__((weak)) void sBenchmark::reset() {
 }
 
 void sBenchmark::move() {
+    // Approximate from the ELF
     switch (mBenchmarkState - 2u) {
         case 0:
         {
@@ -146,6 +147,7 @@ __attribute__((weak)) s32 sBenchmark::addBenchmark(const MtDTI& area, u32 frame,
 }
 
 void sBenchmark::startBenchmark(s32 benchmark_index) {
+    // Approximate from the ELF
     mBenchmarkState = 2;
     mBenchmarkIndex = (benchmark_index <= -1) ? 0u : static_cast<unsigned int>(benchmark_index);
     mBenchmarkAll = static_cast<bool>(static_cast<unsigned int>(benchmark_index) >> 31);
@@ -156,6 +158,7 @@ static auto ddon_emit_0x01b9e8a0 __attribute__((used)) = &sBenchmark::getBenchma
 static auto ddon_emit_0x01b9e880 __attribute__((used)) = &sBenchmark::getBenchmarkInfo;
 
 bool sBenchmark::jumpArea(const sBenchmark::BenchmarkInfo* pinfo) {
+    // Approximate from the ELF
     sArea* v0_3 = sArea::mpInstance;
     bool b2_0;
     if (v0_3 != nullptr) {

@@ -215,6 +215,7 @@ void cContextCharacter::clearCorePointSlaveMsgAll() {
 }
 
 void cContextCharacter::clearCorePointSlaveMsgTop() {
+    // Approximate from the ELF
     bool* v0_0 = &mCorePointSlaveMsg[0].mIsStandby;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 6, i0_1 = i0_1 + 1u) {
         if (*v0_0) {
@@ -227,6 +228,7 @@ void cContextCharacter::clearCorePointSlaveMsgTop() {
 }
 
 const nRegionStatus::stCorePointSlaveMsg& cContextCharacter::getCorePointSlaveMsgTop() const {
+    // Approximate from the ELF
     unsigned int i0_0 = 0;
     for (const bool* v0_1 = &mCorePointSlaveMsg[0].mIsStandby; i0_0 <= 7u; i0_0 = i0_0 + 1u, v0_1 += 6) {
         if (*v0_1) {
@@ -309,6 +311,7 @@ void cContextCharacter::clearAbsorpReqInfoTop() {
 }
 
 void cContextCharacter::registAbsorpReqMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
+    // Approximate from the ELF
     bool* v0_0 = &mAbsorpReqArray[0].mIsSeted;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 16, i0_1 = i0_1 + 1u) {
         if (!(*v0_0)) {
@@ -429,6 +432,7 @@ void cContextCharacter::clearSoulAbsorpReqInfoTop() {
 }
 
 void cContextCharacter::registSoulAbsorpReqMsg(const nObjCondition::stHolyAbsorpReqMsg& srcMsg) {
+    // Approximate from the ELF
     bool* v0_0 = &mSoulAbsorpReqArray[0].mIsSeted;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 16, i0_1 = i0_1 + 1u) {
         if (!(*v0_0)) {
@@ -573,6 +577,7 @@ void cContextCharacter::clearShellRequestInfoTop() {
 }
 
 void cContextCharacter::registShellRequestMsg(const nHuman::stShellRequestMsg& srcMsg) {
+    // Approximate from the ELF
     bool* v0_0 = &mSheRequestArray[0].mIsSeted;
     for (unsigned int i0_1 = 0; i0_1 <= 7u; v0_0 += 20, i0_1 = i0_1 + 1u) {
         if (!(*v0_0)) {
@@ -687,8 +692,7 @@ inline cContextCharacter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cContextCharacter::MyDTI cContextCharacter::DTI("cContextCharacter", &::cContext::DTI, 2240ul, 0x50000000u, 0u);
 
 __attribute__((weak)) MtObject* cContextCharacter::MyDTI::newInstance() const {
-    DDON_STUB("cContextCharacter::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cContextCharacter;
 }
 
 template MtTypedArray<cDamageMsg>::~MtTypedArray();

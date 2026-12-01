@@ -176,10 +176,13 @@ template bool rTbl2<cFurnitureItem>::load(MtStream&);
 
 template bool rTbl2<cFurnitureLayout>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cFurnitureGroup>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cFurnitureItem>::loadCore(MtDataReader&);
 
+// Approximate from the ELF
 template bool rTbl2<cFurnitureLayout>::loadCore(MtDataReader&);
 
 template const cFurnitureGroup* rTbl2<cFurnitureGroup>::getData(unsigned int) const;
@@ -194,9 +197,12 @@ template unsigned int rTbl2<cFurnitureItem>::getDataNum() const;
 
 template unsigned int rTbl2<cFurnitureLayout>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cFurnitureGroup>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cFurnitureItem>::~rTbl2();
 
+// Approximate from the ELF
 template rTbl2<cFurnitureLayout>::~rTbl2();
 

@@ -74,11 +74,13 @@ template cNpcCustomSkill* rTbl2<cNpcCustomSkill>::getData(unsigned int);
 
 template bool rTbl2<cNpcCustomSkill>::load(MtStream&);
 
+// Approximate from the ELF
 template bool rTbl2<cNpcCustomSkill>::loadCore(MtDataReader&);
 
 template const cNpcCustomSkill* rTbl2<cNpcCustomSkill>::getData(unsigned int) const;
 
 template unsigned int rTbl2<cNpcCustomSkill>::getDataNum() const;
 
+// Approximate from the ELF
 template rTbl2<cNpcCustomSkill>::~rTbl2();
 

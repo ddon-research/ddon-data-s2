@@ -34,6 +34,7 @@ __attribute__((weak)) void cDamageMsg::operator delete(void* p_addr) {
 }
 
 void cDamageMsg::makeInfoFromHitNode(const cHitInfo* pHitInfo) {
+    // Approximate from the ELF
     if (pHitInfo != nullptr) {
         if (pHitInfo->mpAtkModel != nullptr) {
             if (pHitInfo->mpAtkModel->isEnable()) {

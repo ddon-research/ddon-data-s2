@@ -89,6 +89,7 @@ const MtDTI& MtCollisionUtil::MtFunc::getDTI() const {
 }
 
 MtCollisionUtil::MtFunc::~MtFunc() {
+    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFunc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -105,6 +106,7 @@ const MtDTI& MtCollisionUtil::MtFunc32::getDTI() const {
 }
 
 MtCollisionUtil::MtFunc32::~MtFunc32() {
+    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFunc32::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -121,6 +123,7 @@ const MtDTI& MtCollisionUtil::MtFunc32X2::getDTI() const {
 }
 
 MtCollisionUtil::MtFunc32X2::~MtFunc32X2() {
+    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFunc32X2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -137,6 +140,7 @@ const MtDTI& MtCollisionUtil::MtFuncPtr::getDTI() const {
 }
 
 MtCollisionUtil::MtFuncPtr::~MtFuncPtr() {
+    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFuncPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -153,6 +157,7 @@ const MtDTI& MtCollisionUtil::MtFuncPtr32::getDTI() const {
 }
 
 MtCollisionUtil::MtFuncPtr32::~MtFuncPtr32() {
+    // Approximate from the ELF
 }
 
 inline MtCollisionUtil::MtFuncPtr32::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -189,6 +194,7 @@ inline MtCollisionUtil::MtListElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 MtCollisionUtil::MtListElement::MyDTI MtCollisionUtil::MtListElement::DTI("MtCollisionUtil::MtListElement", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* MtCollisionUtil::MtListElement::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::MtCollisionUtil::MtListElement;
 }
 

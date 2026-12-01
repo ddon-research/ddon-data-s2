@@ -67,6 +67,7 @@ __attribute__((weak)) uFSMTask* cFSMTaskCtrl::createFSMTask() {
 }
 
 cFSMTaskCtrl::cFSMTaskCtrl() {
+    // Approximate from the ELF
     mIsStopFSM = false;
     mIsStopFSM_mix = false;
     mpStage = nullptr;
@@ -87,6 +88,7 @@ inline cFSMTaskCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cFSMTaskCtrl::MyDTI cFSMTaskCtrl::DTI("cFSMTaskCtrl", &::MtObject::DTI, 56ul, 0u, 0u);
 
 MtObject* cFSMTaskCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cFSMTaskCtrl;
 }
 
@@ -133,6 +135,7 @@ void uFSMTask::createProperty(MtPropertyList& s) {
 }
 
 void uFSMTask::move() {
+    // Approximate from the ELF
     aStage* t0 = static_cast<sAreaExt*>(sArea::getInstance())->getCurrentStage();
     if (t0 != nullptr) {
         if (t0->isInit()) {

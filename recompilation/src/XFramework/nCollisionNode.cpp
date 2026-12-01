@@ -45,6 +45,7 @@ nCollision::cCollisionNode::cCollisionNode(const MtDTI* pEditGeometryDTI) {
 }
 
 nCollision::cCollisionNode::~cCollisionNode() {
+    // Approximate from the ELF
     if (mGeometryArray.mLength != 0) {
         u32 v0_0 = mGeometryArray.mLength;
         unsigned int i0_3 = 0;
@@ -115,6 +116,7 @@ __attribute__((weak)) void nCollision::cCollisionNode::updateBoundingAABB() {
 }
 
 __attribute__((weak)) u32 nCollision::cCollisionNode::addGeometry(MtGeomConvex* pGeomConvex, bool FlgEnableDeepCopy) {
+    // Approximate from the ELF
     unsigned int v2_3;
     if (mpEditDTI == nullptr) {
         v2_3 = 0xFFFFFFFF;
@@ -219,6 +221,7 @@ __attribute__((weak)) bool nCollision::cCollisionNode::eraseGeometry(u32 TargetG
 }
 
 void nCollision::cCollisionNode::eraseGeometryAll() {
+    // Approximate from the ELF
     if (mGeometryArray.mLength != 0) {
         u32 v0_0 = mGeometryArray.mLength;
         unsigned int i0_3 = 0;
@@ -411,8 +414,19 @@ __attribute__((weak)) bool nCollision::cCollisionNodeObject::load(MtDataReader& 
 }
 
 __attribute__((weak)) bool nCollision::cCollisionNodeObject::save(MtDataWriter& w, MtStream& out) {
-    DDON_STUB("nCollision::cCollisionNodeObject::save")
-    return {};
+    cCollisionNode::save(w, out);
+    w.writeU32(mAttribute);
+    w.writeU32(mUserDataU32);
+    w.writeU8(static_cast<u8>(mFlgAutoDeleteUserDataPtr));
+    if (mpUserDataPtr != nullptr) {
+        MtCollisionUtil::saveDTI(w, &mpUserDataPtr->getDTI());
+        w.flush();
+        MtSerializer sz(0x10000);
+        return sz.serializeBinary(out, VERSION, mpUserDataPtr, MtSerializer::MODE_STATE, nullptr);
+    } else {
+        MtCollisionUtil::saveDTI(w, nullptr);
+        return true;
+    }
 }
 
 void nCollision::cCollisionNodeObject::move() {
@@ -833,6 +847,7 @@ void nCollision::cObjectBase::createProperty(MtPropertyList& s) {
 }
 
 bool nCollision::cObjectBase::load(MtDataReader& r, MtStream& in) {
+    // Approximate from the ELF
     u32 t0 = r.mSeekPt;
     u32 t1 = r.mBufsiz;
     if (t0 >= t1) {
@@ -857,6 +872,7 @@ bool nCollision::cObjectBase::load(MtDataReader& r, MtStream& in) {
 }
 
 bool nCollision::cObjectBase::save(MtDataWriter& w, MtStream& out) {
+    // Approximate from the ELF
     bool t0 = mFlgActive;
     if (w.mSeekPt >= w.mBufsiz) {
         w.flush();

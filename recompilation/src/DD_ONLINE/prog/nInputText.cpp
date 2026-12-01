@@ -139,6 +139,7 @@ void nInputText::cUnicodeString::clear() {
 }
 
 bool nInputText::cUnicodeString::getSelectRange(u32* pTop, u32* pLen, u32* pEnd) const {
+    // Approximate from the ELF
     const u32 t0 = mSelectIndex;
     if (t0 != 0xFFFFFFFFu) {
         const u32 t1 = mIndex;

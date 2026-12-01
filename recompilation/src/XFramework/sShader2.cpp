@@ -56,6 +56,7 @@ __attribute__((noinline)) sShader2::~sShader2() {
 static auto ddon_emit_0x01ba73c0 __attribute__((used)) = &sShader2::isDynamicShaderLoading;
 
 void sShader2::setDynamicShaderLoading(bool v) {
+    // Approximate from the ELF
     if (mDynamicShaderLoading == v) {
         return;
     }
@@ -154,6 +155,7 @@ __attribute__((weak)) SO_HANDLE sShader2::remapObjectHandle(SO_HANDLE handle) co
 }
 
 SO_HANDLE sShader2::getObjectHandle(u32 index) {
+    // Approximate from the ELF
     return index | ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&mObjectInfos[index]) + 0)) * 4096u);
 }
 
@@ -223,6 +225,7 @@ __attribute__((weak)) void sShader2::createShaderObjectKey(SO_HANDLE handle, con
 }
 
 void sShader2::calcShaderObjectKey(SO_HANDLE handle, const nDraw::SHADER_STATE* states, u32& key_num) {
+    // Approximate from the ELF
     const nDraw::OBJECT_INFO* info = mObjectInfos;
     unsigned int v1_0;
     const u16* v1_3;

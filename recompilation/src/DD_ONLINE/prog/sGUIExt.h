@@ -3550,6 +3550,13 @@ inline void* sGUIExt::cWardInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sGUIExt::cSameWardInfo::cSameWardInfo() {
+    this->mSrcLenUTF8 = 0;
+    this->mDstLenUTF8 = 0;
+    this->mSrcWardInfo.::MtArray::mAutoDelete = true;
+    this->mDstWardInfo.::MtArray::mAutoDelete = true;
+}
+
 inline void* sGUIExt::cSameWardInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3681,6 +3688,10 @@ inline void* sGUIExt::cWardInfo::operator new(size_t sz, u32 align) {
 
 inline void sGUIExt::cWardInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGUIExt::cWardInfo::DTI)->memFree(p_addr);
+}
+
+inline void* sGUIExt::cSameWardInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sGUIExt::cSameWardInfo::DTI)->memAlloc(sz, align, ::sGUIExt::cSameWardInfo::DTI.::MtDTI::getID());
 }
 
 inline void sGUIExt::cSameWardInfo::operator delete(void* p_addr) {

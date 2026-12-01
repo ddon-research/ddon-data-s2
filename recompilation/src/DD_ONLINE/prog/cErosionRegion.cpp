@@ -133,6 +133,7 @@ void cErosionRegion::setupContextErosion(bool recvFlag, bool initSet) {
 }
 
 __attribute__((weak)) void cErosionRegion::changeStateGenerate(bool isSetup) {
+    // Approximate from the ELF
     mErosionMode = nErosionEnemy::EROSION_MODE_ACTIVE;
     cpStatusChange* pCpStatusChange = mpEnemy->getStatusChangePtr();
     if (pCpStatusChange == nullptr) {
@@ -178,6 +179,7 @@ __attribute__((weak)) void cErosionRegion::changeStateGenerate(bool isSetup) {
 }
 
 __attribute__((weak)) void cErosionRegion::changeStateBreak(bool isSetup) {
+    // Approximate from the ELF
     mErosionMode = nErosionEnemy::EROSION_MODE_WAIT;
     cpStatusChange* pCpStatusChange = mpEnemy->getStatusChangePtr();
     if (pCpStatusChange == nullptr) {

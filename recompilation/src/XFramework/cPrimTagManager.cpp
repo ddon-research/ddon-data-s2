@@ -5,6 +5,7 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "cPrim.h"
 #include "cPrimObj.h"
 #include "cPrimTagList.h"
 #ifndef DDON_STUB

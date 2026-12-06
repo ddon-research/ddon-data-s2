@@ -11,6 +11,7 @@
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class sGame;
 class uScheduler;
 
 // Declarations
@@ -27,6 +28,7 @@ using u32 = unsigned int;
 
 class uFade : public cUnit
 {
+    friend class sGame;
 public:
     enum
     {

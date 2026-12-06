@@ -9,6 +9,7 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSerializer.h"
+#include "../../MT/MtStream.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rCameraList.h"

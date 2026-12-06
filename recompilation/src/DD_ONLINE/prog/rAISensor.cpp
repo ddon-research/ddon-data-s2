@@ -14,6 +14,7 @@
 #include "../../generated/shared/nDDOIO.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "../../XFramework/uCoord.h"
 #include "../../XFramework/uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

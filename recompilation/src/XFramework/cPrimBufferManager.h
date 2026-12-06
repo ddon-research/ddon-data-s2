@@ -78,3 +78,11 @@ inline void* cPrimBufferManager::operator new(size_t sz, void* p_addr) {
 
 inline cPrimBufferManager::cPrimBufferManager() {
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtAllocator.h"
+#include "../MT/MtMemoryAllocator.h"
+
+inline void cPrimBufferManager::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cPrimBufferManager::DTI)->memFree(p_addr);
+}

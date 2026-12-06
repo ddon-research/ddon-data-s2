@@ -94,9 +94,28 @@ inline void* nDraw::MaterialSSS::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nDraw::MaterialSSS::MaterialSSS() : nDraw::Material(0xA48A5B28u) {
+    this->mMapSize = 0;
+    this->mLayerNum = 0;
+    this->mpLightMaskTexture = nullptr;
+    this->mpDiffuseTexture[5] = nullptr;
+    this->mpDiffuseTexture[4] = nullptr;
+    this->mpDiffuseTexture[3] = nullptr;
+    this->mpDiffuseTexture[2] = nullptr;
+    this->mpDiffuseTexture[1] = nullptr;
+    this->mpDiffuseTexture[0] = nullptr;
+    this->mpTempTexture = nullptr;
+    this->mpDistortionTexture = nullptr;
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 27) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 27)) & 253;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void* nDraw::MaterialSSS::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nDraw::MaterialSSS::DTI)->memAlloc(sz, align, ::nDraw::MaterialSSS::DTI.::MtDTI::mID);
+}
 
 inline void nDraw::MaterialSSS::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::MaterialSSS::DTI)->memFree(p_addr);

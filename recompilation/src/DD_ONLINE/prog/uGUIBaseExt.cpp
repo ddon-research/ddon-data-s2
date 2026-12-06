@@ -26,8 +26,7 @@ const MtDTI& uGUIBaseExt::getDTI() const {
 }
 
 uGUIBaseExt::~uGUIBaseExt() {
-    DDON_STUB("uGUIBaseExt::~uGUIBaseExt")
-    /* stub */
+    releaseResources();
 }
 
 __attribute__((weak)) void uGUIBaseExt::setAutoShow(bool isAutoShow) {

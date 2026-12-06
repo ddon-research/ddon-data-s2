@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "sMenu.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
@@ -55,9 +56,32 @@ void sMenu::createProperty(MtPropertyList& s) {
     this->cSystem::createProperty(s);
 }
 
-__attribute__((weak)) void sMenu::move() {
-    DDON_STUB("sMenu::move")
-    /* stub */
+void sMenu::move() {
+    // Approximate from the ELF
+    if (static_cast<int>(mMenuArray.mLength - 1u) > -1) {
+        for (s32 i = static_cast<int>(mMenuArray.mLength - 1u);;) {
+            MtObject* t0 = mMenuArray.getBuffer()[i];
+            if (static_cast<cMenuBase*>(t0)->mNowMoveFlag) {
+                if (sMain::getInstance()->mSkip == 0) {
+                    if (sMain::getInstance()->mPause) {
+                        static_cast<cMenuBase*>(t0)->updatePtr();
+                        static_cast<cMenuBase*>(t0)->mNowMoveFlag = true;
+                    } else {
+                        static_cast<cMenuBase*>(t0)->mNowMoveFlag = false;
+                    }
+                } else {
+                    static_cast<cMenuBase*>(t0)->mNowMoveFlag = false;
+                }
+            } else {
+                static_cast<cMenuBase*>(t0)->exitMenu();
+            }
+            if ((i - 1) > -1) {
+                i = i - 1;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void sMenu::reset() {
@@ -190,8 +214,7 @@ sMenu::MyDTI sMenu::DTI("sMenu", &::cSystem::DTI, 0x149D0ul, 0u, 0u);
 sMenu* sMenu::mpInstance;
 
 __attribute__((weak)) MtObject* sMenu::MyDTI::newInstance() const {
-    DDON_STUB("sMenu::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sMenu;
 }
 
 template MtTypedArray<cMenuBase>::~MtTypedArray();

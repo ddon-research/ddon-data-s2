@@ -115,6 +115,14 @@ inline void* CDataLobbyMemberInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataLobbyMemberInfo::CDataLobbyMemberInfo() {
+    this->m_unPawnId = 0;
+    this->m_ucPlatform = 0;
+    this->m_ucClientVersion = 0;
+    this->m_ucSessionStatus = 0;
+    this->m_ucOnlineStatus = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
@@ -131,13 +139,24 @@ inline MtAllocator* CDataLobbyMemberInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataLobbyMemberInfo::DTI);
 }
 
-inline CDataLobbyMemberInfo::CDataLobbyMemberInfo() {
-    this->m_unPawnId = 0;
-    this->m_ucPlatform = 0;
-    this->m_ucClientVersion = 0;
-    this->m_ucSessionStatus = 0;
-    this->m_ucOnlineStatus = 0;
-    this->m_CommunityCharacterBaseInfo.m_wstrClanName.value = nullptr;
-    this->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName.value = nullptr;
-    this->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
+template <>
+inline int nPacket::Read<CDataLobbyMemberInfo>(CPacket& packet, CDataLobbyMemberInfo& d) {
+    if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_unCharacterID) != 0) {
+        if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+            if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_wstrClanName) != 0) {
+                    if (::nPacket::Read(packet, d.m_unPawnId) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucPlatform) != 0) {
+                            if (::nPacket::Read(packet, d.m_ucClientVersion) != 0) {
+                                if (::nPacket::Read(packet, d.m_ucSessionStatus) != 0) {
+                                    return ::nPacket::Read(packet, d.m_ucOnlineStatus) != 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

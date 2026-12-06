@@ -22,6 +22,7 @@
 #include "cpMotionSe.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "rEffectProvider.h"
 #include "rMagicCommand.h"
 #include "rMagicCommandWord.h"
 #include "sAIPawnSys.h"

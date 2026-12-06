@@ -2376,7 +2376,7 @@ public:
 public:
     using cOptFlag = nDDOUtility::cBitSet<22>;
     using checkEndSpFunc = u32(cPawnActInterActNo::*)(cPawnActInterIO&, uCharacter&);
-    using endWaitSpFunc = bool(cPawnActInterActNo::*)(cPawnActInterIO&, uCharacter&);
+    using endWaitSpFunc = bool(cPawnActInterActNo::*)(cPawnActInterIO&, uCharacter&) const;
 public:
     class MyDTI : public MtDTI
     {

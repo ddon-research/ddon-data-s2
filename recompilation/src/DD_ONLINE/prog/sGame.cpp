@@ -1,6 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "sGame.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/GP.h"
@@ -32,6 +35,7 @@
 #include "cEndContentsManager.h"
 #include "cFSMBase.h"
 #include "cFSMCore.h"
+#include "cFSMOrder.h"
 #include "cFSMUnit.h"
 #include "cGUIUtility.h"
 #include "cGameTime.h"
@@ -41,6 +45,7 @@
 #include "cPRTManager.h"
 #include "cPlayPointInfo.h"
 #include "cQuestEventArg.h"
+#include "cQuestEventManager.h"
 #include "../../XFramework/cRemoteProcedure.h"
 #include "../../XFramework/cResource.h"
 #include "cStageCtrl.h"
@@ -53,6 +58,7 @@
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
+#include "nObjCondition.h"
 #include "nQuest.h"
 #include "rAbilityList.h"
 #include "rAdjustParam.h"
@@ -61,6 +67,7 @@
 #include "rAreaInfo.h"
 #include "rAreaInfoJointArea.h"
 #include "rAreaInfoStage.h"
+#include "rCharacterEdit.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rJobLevelUpTbl.h"
 #include "rLandInfo.h"
@@ -97,6 +104,7 @@
 #include "uDDOModel.h"
 #include "uFade.h"
 #include "uHuman.h"
+#include "uLantern.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -266,9 +274,63 @@ __attribute__((weak)) void sGame::reset() {
     /* stub */
 }
 
-__attribute__((weak)) void sGame::move() {
-    DDON_STUB("sGame::move")
-    /* stub */
+void sGame::move() {
+    if (mpFade != nullptr) {
+        if (mpFade->isEnable()) {
+            if (mpFade->isEnd()) {
+                if (mpFade->mFadeType <= 1) {
+                    mpFade->kill();
+                    mpFade = nullptr;
+                    mFadeType = 0;
+                    t64 ServerTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->mWorldServerTime.getTime();
+                    u32 game_time = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->calcGameTimeMSec(ServerTime, static_cast<sNetworkExt*>(sNetwork::getInstance())->mTotalDeltaTime);
+                    mGameTime.reqGameTime(game_time);
+                    mGameWeather.reqWeatherID(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcWeather(ServerTime));
+                    mGameMoonAge.reqMoonAge(static_cast<s32>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcMoonAge(ServerTime)));
+                    mGameTime.updateGameTime();
+                    mGameWeather.updateGameWeather();
+                    mGameMoonAge.updateGameMoonAge();
+                } else {
+                    t64 ServerTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->mWorldServerTime.getTime();
+                    u32 game_time = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->calcGameTimeMSec(ServerTime, static_cast<sNetworkExt*>(sNetwork::getInstance())->mTotalDeltaTime);
+                    mGameTime.reqGameTime(game_time);
+                    mGameWeather.reqWeatherID(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcWeather(ServerTime));
+                    mGameMoonAge.reqMoonAge(static_cast<s32>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcMoonAge(ServerTime)));
+                    mGameTime.updateGameTime();
+                    mGameWeather.updateGameWeather();
+                    mGameMoonAge.updateGameMoonAge();
+                }
+            } else {
+                t64 ServerTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->mWorldServerTime.getTime();
+                u32 game_time = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->calcGameTimeMSec(ServerTime, static_cast<sNetworkExt*>(sNetwork::getInstance())->mTotalDeltaTime);
+                mGameTime.reqGameTime(game_time);
+                mGameWeather.reqWeatherID(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcWeather(ServerTime));
+                mGameMoonAge.reqMoonAge(static_cast<s32>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcMoonAge(ServerTime)));
+                mGameTime.updateGameTime();
+                mGameWeather.updateGameWeather();
+                mGameMoonAge.updateGameMoonAge();
+            }
+        } else {
+            mpFade = nullptr;
+            t64 ServerTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->mWorldServerTime.getTime();
+            u32 game_time = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->calcGameTimeMSec(ServerTime, static_cast<sNetworkExt*>(sNetwork::getInstance())->mTotalDeltaTime);
+            mGameTime.reqGameTime(game_time);
+            mGameWeather.reqWeatherID(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcWeather(ServerTime));
+            mGameMoonAge.reqMoonAge(static_cast<s32>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcMoonAge(ServerTime)));
+            mGameTime.updateGameTime();
+            mGameWeather.updateGameWeather();
+            mGameMoonAge.updateGameMoonAge();
+        }
+    } else {
+        t64 ServerTime = static_cast<sNetworkExt*>(sNetwork::getInstance())->mWorldServerTime.getTime();
+        u32 game_time = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->calcGameTimeMSec(ServerTime, static_cast<sNetworkExt*>(sNetwork::getInstance())->mTotalDeltaTime);
+        mGameTime.reqGameTime(game_time);
+        mGameWeather.reqWeatherID(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcWeather(ServerTime));
+        mGameMoonAge.reqMoonAge(static_cast<s32>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCalcMoonAge(ServerTime)));
+        mGameTime.updateGameTime();
+        mGameWeather.updateGameWeather();
+        mGameMoonAge.updateGameMoonAge();
+    }
 }
 
 void sGame::initDecideCharacter() {
@@ -364,8 +426,8 @@ __attribute__((weak)) void sGame::startRaidBoss(u32 cycleContentsScheduleId, u32
 }
 
 __attribute__((weak)) void sGame::startEndContents(u32 questId) {
-    DDON_STUB("sGame::startEndContents")
-    /* stub */
+    static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->setPlayStartQuestId(nQuest::QUEST_ID(questId));
+    static_cast<cEndContentsManager*>(sQuestManagerExt::getInstance()->getQuestManager(nQuest::QUEST_TYPE_END_CONTENTS))->reqPlayStartDemoAfterJump();
 }
 
 __attribute__((weak)) bool sGame::isPlayPrologue() {
@@ -1840,12 +1902,71 @@ void sGame::releaseKeepTex() {
     }
 }
 
-__attribute__((weak)) void sGame::keepArcOm() {
-    DDON_STUB("sGame::keepArcOm")
-    /* stub */
+void sGame::keepArcOm() {
+    // Approximate from the ELF
+    if ((sOmManager::mpInstance) != nullptr) {
+        releaseKeepOm();
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+        if (sOmManager::getInstance()->mArcLoader.mLength != 0) {
+            sOmManager* v0_0 = sOmManager::getInstance();
+            for (unsigned int i0_10 = 0;;) {
+                MtObject* t0 = v0_0->mArcLoader.getBuffer()[static_cast<int>(i0_10)];
+                if (t0 != nullptr) {
+                    if (static_cast<sOmManager::cOmArcLoader*>(t0)->mLoadLength > 10000.0f) {
+                    } else {
+                        if (static_cast<sOmManager::cOmArcLoader*>(t0)->isEnableArc()) {
+                            if (static_cast<sOmManager::cOmArcLoader*>(t0)->mArc.mNum != 0) {
+                                rArchive* t1 = static_cast<sOmManager::cOmArcLoader*>(t0)->mArc.getArcPtr(0u);
+                                if (t1 != nullptr) {
+                                    if (t1->isUsage()) {
+                                        u32 t2 = mKeepOm.mLength;
+                                        u32 t3 = mKeepOm.mBufsiz;
+                                        if (t2 < t3) {
+                                            mKeepOm.mLength = t2 + 1u;
+                                            mKeepOm.mpArray[t2] = static_cast<MtObject*>(t1);
+                                        } else {
+                                            void* t4 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
+                                            memset(t4, 0, static_cast<size_t>(t3 + 32u) * 8);
+                                            memcpy(t4, static_cast<const void*>(mKeepOm.mpArray), static_cast<size_t>(mKeepOm.mLength) * 8);
+                                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mKeepOm.mpArray));
+                                            mKeepOm.mpArray = static_cast<MtObject* *>(t4);
+                                            mKeepOm.mBufsiz = t3 + 32u;
+                                            u32 t5 = mKeepOm.mLength;
+                                            mKeepOm.mLength = t5 + 1u;
+                                            mKeepOm.mpArray[t5] = static_cast<MtObject*>(t1);
+                                        }
+                                        t1->addRef();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if ((i0_10 + 1u) < sOmManager::getInstance()->mArcLoader.mLength) {
+                    v0_0 = sOmManager::getInstance();
+                    i0_10 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    } else {
+        return;
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
 }
 
-void sGame::releaseKeepOm() {
+__attribute__((weak)) void sGame::releaseKeepOm() {
     // Approximate from the ELF
     if (mKeepOm.mLength == 0) {
         if (mKeepOm.mpArray != nullptr) {
@@ -1918,8 +2039,7 @@ inline sGame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, 
 sGame::MyDTI sGame::DTI("sGame", &::cSystem::DTI, 14312ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* sGame::MyDTI::newInstance() const {
-    DDON_STUB("sGame::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sGame;
 }
 
 template MtTypedArray<rArchive>::~MtTypedArray();

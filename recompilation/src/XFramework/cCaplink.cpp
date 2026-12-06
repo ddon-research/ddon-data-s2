@@ -36,6 +36,7 @@
 #include "cCaplinkContentInviteRemove.h"
 #include "cCaplinkContentInviteTotalGet.h"
 #include "cCaplinkContentListGet.h"
+#include "cCaplinkContext.h"
 #include "cCaplinkFriendAttribute.h"
 #include "cCaplinkFriendEntryCancel.h"
 #include "cCaplinkFriendEntryRecvListGet.h"

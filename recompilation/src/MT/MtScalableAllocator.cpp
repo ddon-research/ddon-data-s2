@@ -1,10 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "MtScalableAllocator.h"
 #include "MtAllocator.h"
 #include "MtDTI.h"
 #include "MtMemory.h"
 #include "MtMemoryAllocator.h"
+#include "MtObject.h"
 #include "MtSynchronize.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

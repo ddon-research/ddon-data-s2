@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIGPShop.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../generated/shared/Error.h"
@@ -893,9 +894,33 @@ u32 uGUIGPShop::evCtrlShopCancel(cControl::Message* pMsg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIGPShop::evCtrlShopDecide(cControl::Message* pMsg) {
-    DDON_STUB("uGUIGPShop::evCtrlShopDecide")
-    return {};
+u32 uGUIGPShop::evCtrlShopDecide(cControl::Message* pMsg) {
+    // Approximate from the ELF
+    u32 b2_3;
+    if (mShopCursorX == 1) {
+        setInputEvent(80u);
+        b2_3 = 1;
+    } else {
+        if (mShopCursorX != 0) {
+            b2_3 = 0;
+        } else {
+            s32 v0_0 = mShopControl.getCurrentPos(4u);
+            int i0_1 = 0;
+            for (s32* v0_2 = &mShopItem[0].mIndex; i0_1 <= 8; i0_1 = i0_1 + 1, v0_2 += 54) {
+                if ((*v0_2) == v0_0) {
+                    if (i0_1 > -1) {
+                        if (mShopItem[i0_1].mInst.isEnable) {
+                            setInputEvent(78u);
+                        }
+                    }
+                    b2_3 = 1;
+                    return b2_3;
+                }
+            }
+            b2_3 = 1;
+        }
+    }
+    return b2_3;
 }
 
 u32 uGUIGPShop::evCtrlShopCursorUD(cControl::Message* pMsg) {
@@ -1284,8 +1309,14 @@ void uGUIGPShop::updateNoUseButton(bool IsOperate) {
 }
 
 __attribute__((weak)) void uGUIGPShop::updateGP() {
-    DDON_STUB("uGUIGPShop::updateGP")
-    /* stub */
+    if (sItemManager::getInstance()->getGp() != mGPNum) {
+        mGPNum = static_cast<u32>(sItemManager::getInstance()->getGp());
+        if (mCharge.pMessage != nullptr) {
+            MtString str;
+            str.format("%d", mGPNum);
+            setObjectMessage(mCharge.pMessage, str.ptr(), 0u, false);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGPShop::updateCAP() {
@@ -1607,9 +1638,41 @@ __attribute__((weak)) void uGUIGPShop::setBuyItemDialog() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGPShop::setBuyGSDialog() {
-    DDON_STUB("uGUIGPShop::setBuyGSDialog")
-    /* stub */
+void uGUIGPShop::setBuyGSDialog() {
+    // Approximate from the ELF
+    if (mpGPConfirm != nullptr) {
+        mpGPConfirm->mEndType = 0;
+        mpGPConfirm->end();
+        mpGPConfirm = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES* plist = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCAPToGPChangeListPacket();
+        if (plist != nullptr) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+            if ((mpGPConfirm = new (16u) uGUIGPConfirm) != nullptr) {
+                s32 index = mShopControl.getCurrentPos(7u);
+                mpGPConfirm->setGoldStoneInfo(static_cast<CDataCAPtoGPChangeElement*>(plist->m_List.getBuffer()[index])->m_unGP, static_cast<CDataCAPtoGPChangeElement*>(plist->m_List.getBuffer()[index])->m_unCAP);
+                mpGPConfirm->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                mpGPConfirm->mPointerPrioRange = 1;
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGPConfirm), getUnitGroup());
+            }
+        }
+    } else {
+        mpGPConfirm = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES* plist = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCAPToGPChangeListPacket();
+        if (plist != nullptr) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+            if ((mpGPConfirm = new (16u) uGUIGPConfirm) != nullptr) {
+                s32 index = mShopControl.getCurrentPos(7u);
+                mpGPConfirm->setGoldStoneInfo(static_cast<CDataCAPtoGPChangeElement*>(plist->m_List.getBuffer()[index])->m_unGP, static_cast<CDataCAPtoGPChangeElement*>(plist->m_List.getBuffer()[index])->m_unCAP);
+                mpGPConfirm->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                mpGPConfirm->mPointerPrioRange = 1;
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGPConfirm), getUnitGroup());
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGPShop::setUseItemDialog() {
@@ -1837,8 +1900,24 @@ __attribute__((weak)) void uGUIGPShop::updateShopMenuPointer() {
 }
 
 __attribute__((weak)) void uGUIGPShop::updateStatusMenuPointer() {
-    DDON_STUB("uGUIGPShop::updateStatusMenuPointer")
-    /* stub */
+    if (mIsWindowActive) {
+        cGUIInstAnimation* t0 = mStatusMenuCursor.mpInstance;
+        if (t0 == nullptr || (*reinterpret_cast<u32*>(reinterpret_cast<char*>(t0) + 0x58) & 1u) == 0u) {
+            if (mStatusControl.getCurrentPos(0u) == 1) {
+                MtVector2 vec;
+                MtVector2 t3 = mStatusMenuCursor.getPointerPos();
+                f32 t6 = 0.0f + t3.x;
+                f32 t7 = t3.y + -10.0f;
+                f32 t8 = t6 + mPos.x;
+                f32 t9 = t7 + mPos.y;
+                vec.x = t8;
+                vec.y = t9;
+                u32 t4 = mBasePointerPrio - mPointerPrioRange;
+                sGUI* t5 = sGUI::getInstance();
+                static_cast<sGUIExt*>(t5)->setPointerPosReq(static_cast<uGUIBase*>(this), vec, t4, static_cast<sGUIExt*>(t5)->getPrioGrpFromIssueIdx(mPrioIssueIdx), static_cast<const MtVector2*>(nullptr));
+            }
+        }
+    }
 }
 
 void uGUIGPShop::setPointerPos(cGUIObject* pObj, const MtVector2& Ofs) {

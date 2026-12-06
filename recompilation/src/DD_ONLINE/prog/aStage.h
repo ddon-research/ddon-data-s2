@@ -29,6 +29,7 @@ class cArcLoaderBase;
 class cCamExParam;
 class cDayNightColorFogParam;
 class cFSMBase;
+class cFSMOrder;
 class cFSMTaskCtrl;
 class cOmTreeControl;
 class cPlDeadFlow;
@@ -95,6 +96,7 @@ using u8 = unsigned char;
 class aStage : public cArea
 {
     friend class cFSMBase;
+    friend class cFSMOrder;
     friend class cPrioThkCmdIsStageNo;
     friend class cPrioThkCmdIsStageType;
     friend class cpTalk;
@@ -723,6 +725,10 @@ inline s32 aStage::getReqEventId() const {
 
 inline void aStage::setExecEventId(s32 id) {
     this->mExecEventId = id;
+}
+
+inline bool aStage::isEventBusy() {
+    return this->mEventBusy;
 }
 
 inline bool aStage::isFsmEvent() {

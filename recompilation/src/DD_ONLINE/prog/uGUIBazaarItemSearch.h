@@ -587,6 +587,10 @@ inline void uGUIBazaarItemSearch::cCategoryBigData::operator delete(void* p_addr
     ::MtMemoryAllocator::getAllocator(::uGUIBazaarItemSearch::cCategoryBigData::DTI)->memFree(p_addr);
 }
 
+inline void uGUIBazaarItemSearch::cCategoryData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIBazaarItemSearch::cCategoryData::DTI)->memFree(p_addr);
+}
+
 inline void* uGUIBazaarItemSearch::cSearchItemData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIBazaarItemSearch::cSearchItemData::DTI)->memAlloc(sz, align, ::uGUIBazaarItemSearch::cSearchItemData::DTI.::MtDTI::getID());
 }

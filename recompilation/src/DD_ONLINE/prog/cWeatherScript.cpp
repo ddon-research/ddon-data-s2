@@ -7,6 +7,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "cEfcHandle.h"
 #include "nDDOUtility.h"
 #include "nWeather.h"
 #include "rWeatherScript.h"

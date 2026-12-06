@@ -293,6 +293,7 @@ u32 uGUICaplinkChat::evCtrlAdjustCursor(cControl::Message* msg) {
 }
 
 u32 uGUICaplinkChat::evCtrlMouseClick(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg != nullptr) {
         if (msg->pSender != nullptr) {
             if (msg->pSender != mpMenuCtrl) {

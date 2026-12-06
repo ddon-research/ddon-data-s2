@@ -138,8 +138,7 @@ inline void rQuestMarkerInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rQuestMarkerInfo::DTI)->memFree(p_addr);
 }
 
-inline rQuestMarkerInfo::rQuestMarkerInfo() {
-    this->mStageNo = 0;
+inline rQuestMarkerInfo::rQuestMarkerInfo() : mStageNo(0u) {
     this->::cResource::setAttribute(22u);
     this->mInfoList.::MtArray::mAutoDelete = true;
 }

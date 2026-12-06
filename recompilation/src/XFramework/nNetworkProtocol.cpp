@@ -12,6 +12,7 @@
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtRandom.h"
 #include "../MT/MtStream.h"
+#include "../MT/MtString.h"
 #include "nNetworkCoder.h"
 #include "nNetworkPacket.h"
 #include "nNetworkQueue.h"

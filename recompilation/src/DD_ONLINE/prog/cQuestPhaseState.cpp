@@ -3,6 +3,7 @@
 #include "cQuestPhaseState.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "cQuestPhaseState001.h"
 #include "cQuestPhaseState002.h"
 #ifndef DDON_STUB

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cContextInstance.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -30,6 +31,15 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+cContextInstHm::~cContextInstHm() {
+    // Approximate from the ELF
+    if (mpCharacterEdit == nullptr) {
+        return;
+    }
+    mpCharacterEdit->release();
+    mpCharacterEdit = nullptr;
+}
 
 const MtDTI& cContextInstChar::getDTI() const {
     return cContextInstChar::DTI;
@@ -258,8 +268,22 @@ void cContextInstChar::setLv(s32 lv) {
 }
 
 __attribute__((weak)) void cContextInstChar::addCorePointMsg(const cCorePointMsg* pSrc) {
-    DDON_STUB("cContextInstChar::addCorePointMsg")
-    /* stub */
+    if (pSrc != nullptr) {
+        cCorePointMsg* pMsg = new(16) cCorePointMsg();
+        if (pMsg != nullptr) {
+            // workaround
+            *reinterpret_cast<s16*>(reinterpret_cast<u8*>(pMsg) + 0x8) = *reinterpret_cast<const s16*>(reinterpret_cast<const u8*>(pSrc) + 0x8);
+            // workaround
+            *reinterpret_cast<s16*>(reinterpret_cast<u8*>(pMsg) + 0xa) = *reinterpret_cast<const s16*>(reinterpret_cast<const u8*>(pSrc) + 0xa);
+            // workaround
+            *reinterpret_cast<t64*>(reinterpret_cast<u8*>(pMsg) + 0x10) = *reinterpret_cast<const t64*>(reinterpret_cast<const u8*>(pSrc) + 0x10);
+            // workaround
+            *reinterpret_cast<bool*>(reinterpret_cast<u8*>(pMsg) + 0x18) = *reinterpret_cast<const bool*>(reinterpret_cast<const u8*>(pSrc) + 0x18);
+            // workaround
+            *reinterpret_cast<bool*>(reinterpret_cast<u8*>(pMsg) + 0x19) = *reinterpret_cast<const bool*>(reinterpret_cast<const u8*>(pSrc) + 0x19);
+            mCorePointMsgArray.add(pMsg);
+        }
+    }
 }
 
 __attribute__((weak)) u32 cContextInstChar::getUnSendedCorePointMsgNum() const {
@@ -355,15 +379,6 @@ void* cContextInstHm::operator new(size_t sz, void* p_addr) {
 cContextInstHm::cContextInstHm() {
     DDON_STUB("cContextInstHm::cContextInstHm")
     /* stub */
-}
-
-cContextInstHm::~cContextInstHm() {
-    // Approximate from the ELF
-    if (mpCharacterEdit == nullptr) {
-        return;
-    }
-    mpCharacterEdit->release();
-    mpCharacterEdit = nullptr;
 }
 
 __attribute__((weak)) void cContextInstHm::createProperty(MtPropertyList& s) {

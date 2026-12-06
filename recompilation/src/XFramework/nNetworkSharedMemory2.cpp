@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "nNetworkSharedMemory2.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"

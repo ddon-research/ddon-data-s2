@@ -1,17 +1,21 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "cpJob05.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "cCharParamEnemy.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cEquipData.h"
 #include "cEvaluation.h"
 #include "cGuardInfo.h"
 #include "cHitGeom.h"
+#include "cHitInfoAfter.h"
 #include "cHumanActId.h"
 #include "cShlNotifyInfo.h"
 #include "../../XFramework/cUnit.h"
@@ -38,7 +42,9 @@
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
 #include "rCollGeom.h"
+#include "rEffectProvider.h"
 #include "rHumanEnemyParam.h"
+#include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "../../XFramework/sEffect.h"

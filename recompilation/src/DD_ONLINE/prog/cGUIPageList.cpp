@@ -6,6 +6,7 @@
 #include "cControl.h"
 #include "cGUIControlMgr.h"
 #include "../../XFramework/cGUIInstance.h"
+#include "../../XFramework/cGUIObject.h"
 #include "cUIObject.h"
 #include "uGUIBase.h"
 #ifndef DDON_STUB

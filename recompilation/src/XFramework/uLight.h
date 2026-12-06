@@ -35,8 +35,10 @@ class uCoord;
 class uPointShadow;
 
 // Declarations
+class uInfiniteLight;
 class uLight;
 class uPointLight;
+class uSpotLight;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -346,7 +348,7 @@ public:
     f32 getStart();
     f32 getEnd();
     void setAttenuation(f32 start, f32 end);
-    void setParent(uCoord* pcoord, s32 no);
+    void setParent(uCoord* pcoord, s32 no = -1);
     const MtVector3& getWorldPos() const;
     void setProjectionAngle(const MtVector3& ang);
     MtVector3 getProjectionAngle() const;
@@ -364,6 +366,132 @@ protected:
 public:
     static MyDTI DTI;
 };
+
+class uSpotLight : public uLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uSpotLight();
+    virtual ~uSpotLight();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset);  // vtable slot 15
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+    const MtVector3& getDir() const;
+    void setDir(const MtVector3& dir);
+    void setTargetPos(const MtVector3&);
+    const MtVector3& getTargetPos();
+    void setTargetMode(bool);
+    bool isTargetMode();
+    const MtVector3& getPos() const;
+    void setPos(const MtVector3& pos);
+    f32 getStart();
+    f32 getEnd();
+    f32 getCone();
+    f32 getSpread();
+    void setAttenuation(f32 start, f32 end, f32 cone, f32 spread, f32 falloff);
+    void setParent(uCoord*, s32);
+    void setTarget(uCoord*, s32);
+    const MtVector3& getWorldPos() const;
+    const MtVector3& getWorldDir() const;
+    void setProjectionWrap(f32);
+    f32 getProjectionWrap() const;
+    virtual bool getLimitRangeOBB(MtOBB* obb) const;  // vtable slot 26
+    virtual void setLimitRangeOBB(const MtOBB& obb);  // vtable slot 27
+    f32 getFalloff();
+    void setStart(f32 set);
+    void setEnd(f32 set);
+    void setCone(f32 set);
+    void setSpread(f32 set);
+    void setFalloff(f32 set);
+    void setShadowGroup0(f32);
+protected:
+    MtVector3 mPos;  // offset: 0x3e0
+    MtVector3 mDir;  // offset: 0x3f0
+    MtVector3 mTargetPos;  // offset: 0x400
+    MtVector3 mWPos;  // offset: 0x410
+    MtVector3 mWDir;  // offset: 0x420
+    f32 mStart;  // offset: 0x430
+    f32 mEnd;  // offset: 0x434
+    f32 mCone;  // offset: 0x438
+    f32 mSpread;  // offset: 0x43c
+    bool mTargetMode;  // offset: 0x440
+    uCoord* mpParent;  // offset: 0x448
+    uCoord* mpTarget;  // offset: 0x450
+    s32 mParentNo;  // offset: 0x458
+    s32 mTargetNo;  // offset: 0x45c
+    f32 mProjectionWrap;  // offset: 0x460
+    f32 mFalloff;  // offset: 0x464
+    MtOBB mRangeOBB;  // offset: 0x470
+public:
+    static MyDTI DTI;
+};
+
+class uInfiniteLight : public uLight
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uInfiniteLight();
+    virtual ~uInfiniteLight();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual bool getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const;  // vtable slot 24
+    virtual void setState(cDraw* pdraw, u32 slot, bool approx_enable);  // vtable slot 25
+    const MtVector3& getDir() const;
+    void setDir(const MtVector3& dir);
+protected:
+    MtVector3 mDir;  // offset: 0x3e0
+public:
+    static MyDTI DTI;
+};
+
+inline void* uInfiniteLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
 
 inline void* uLight::operator new(size_t sz, void* p_addr) {
     return p_addr;
@@ -413,9 +541,22 @@ inline void* uPointLight::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void uPointLight::setParent(uCoord* pcoord, s32 no) {
+    this->mpParent = pcoord;
+    this->mParentNo = -1;
+}
+
+inline void* uSpotLight::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void uInfiniteLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uInfiniteLight::DTI)->memFree(p_addr);
+}
 
 inline void uLight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uLight::DTI)->memFree(p_addr);
@@ -427,4 +568,8 @@ inline void uLight::cHardwareDispCtrlLight::operator delete(void* p_addr) {
 
 inline void uPointLight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uPointLight::DTI)->memFree(p_addr);
+}
+
+inline void uSpotLight::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uSpotLight::DTI)->memFree(p_addr);
 }

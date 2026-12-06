@@ -9,6 +9,7 @@
 #include "MtGeometry3D.h"
 #include "MtMath.h"
 #include "MtMemoryAllocator.h"
+#include "MtObject.h"
 #include "MtPrimitive3D.h"
 #include "MtPropertyList.h"
 #ifndef DDON_STUB
@@ -191,8 +192,24 @@ bool MtGeomLineSegment::getClosest(const MtLine& line, MtContact* pContact) cons
 }
 
 __attribute__((weak)) bool MtGeomLineSegment::getClosest(const MtRay& ray, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSegment::getClosest")
-    return {};
+    f32 t;
+    const f32 t1 = MtCollision::sqrDistance(ray, mLineSegment, nullptr, &t, 0.001f);
+    if (pContact != nullptr) {
+        const bool ret = 1.1920929e-7f > t1;
+        const f32 t2 = t;
+        pContact->pos.x = MtVector3::Zero.x;
+        pContact->pos.y = MtVector3::Zero.y;
+        pContact->pos.z = MtVector3::Zero.z;
+        pContact->pos.pad_ = 0.0f;
+        pContact->normal.x = MtVector3::Zero.x;
+        pContact->normal.y = MtVector3::Zero.y;
+        pContact->normal.z = MtVector3::Zero.z;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t2;
+        pContact->bFind = ret;
+    }
+    return 1.1920929e-7f > t1;
 }
 
 bool MtGeomLineSegment::getClosest(const MtLineSegment& ls, MtContact* pContact) const {
@@ -247,13 +264,43 @@ __attribute__((weak)) bool MtGeomLineSegment::getClosest(const MtSphere& sphere,
 }
 
 __attribute__((weak)) bool MtGeomLineSegment::getClosest(const MtCapsule& capsule, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSegment::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(capsule, mLineSegment, static_cast<MtContact*>(nullptr), &t);
+    if (pContact != nullptr) {
+        const f32 t1 = t;
+        pContact->pos.x = MtVector3::Zero.x;
+        pContact->pos.y = MtVector3::Zero.y;
+        pContact->pos.z = MtVector3::Zero.z;
+        pContact->pos.pad_ = 0.0f;
+        pContact->normal.x = MtVector3::Zero.x;
+        pContact->normal.y = MtVector3::Zero.y;
+        pContact->normal.z = MtVector3::Zero.z;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t1;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool MtGeomLineSegment::getClosest(const MtAABB& aabb, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSegment::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(aabb, mLineSegment, static_cast<MtContact*>(nullptr), &t);
+    if (pContact != nullptr) {
+        const f32 t1 = t;
+        pContact->pos.x = MtVector3::Zero.x;
+        pContact->pos.y = MtVector3::Zero.y;
+        pContact->pos.z = MtVector3::Zero.z;
+        pContact->pos.pad_ = 0.0f;
+        pContact->normal.x = MtVector3::Zero.x;
+        pContact->normal.y = MtVector3::Zero.y;
+        pContact->normal.z = MtVector3::Zero.z;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t1;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool MtGeomLineSegment::getClosest(const MtOBB& obb, MtContact* pContact) const {

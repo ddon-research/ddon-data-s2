@@ -150,6 +150,7 @@ public:
 public:
     class cStorageThread : public MtThread
     {
+        friend class sSavedata;
     public:
         enum PROCESS_TASK
         {

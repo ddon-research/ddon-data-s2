@@ -12,6 +12,7 @@
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../MT/MtStream.h"
 #include "cAreaHit.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"

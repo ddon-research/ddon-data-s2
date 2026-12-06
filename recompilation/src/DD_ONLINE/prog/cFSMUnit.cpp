@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cFSMUnit.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,7 @@
 #include "cComponentManager.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
+#include "cEfcHandle.h"
 #include "cFSMBase.h"
 #include "cFSMCore.h"
 #include "cFSMOrderParam.h"
@@ -31,10 +33,12 @@
 #include "cpEnemyThink.h"
 #include "cpEquip.h"
 #include "cpFsmCtrl.h"
+#include "cpFsmItem.h"
 #include "cpIKCtrl.h"
 #include "cpInput.h"
 #include "cpMotionSe.h"
 #include "cpScrCollision.h"
+#include "cpTransparencyCtrl.h"
 #include "cpWaypoint.h"
 #include "nCastUtility.h"
 #include "../../generated/shared/nDDOMath.h"

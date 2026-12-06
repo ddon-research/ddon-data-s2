@@ -1,8 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sQuestManagerExt.h"
+#include "Protocol/PacketData/AreaMaster.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +13,8 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "../../MT/MtTime.h"
@@ -27,23 +32,28 @@
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
+#include "cCycle01QuestManager.h"
 #include "cCycle04QuestManager.h"
 #include "cCycleQuestManagerBase.h"
 #include "cCycleQuestSubCategoryManager.h"
 #include "cEndContentsManager.h"
 #include "cGUIUtility.h"
 #include "cLightQuestManager.h"
+#include "cMainQuestManager.h"
 #include "cNetGameServer.h"
 #include "cNetSessionManager.h"
 #include "cOmComponent.h"
+#include "cOmControl.h"
 #include "cPRTManager.h"
 #include "cPawnQuestManager.h"
 #include "cQuestDeliverManager.h"
 #include "cQuestEventArg.h"
+#include "cQuestEventManager.h"
 #include "cQuestFunctionManagerBAse.h"
 #include "cQuestManagerBase.h"
 #include "cQuestMarkerManager.h"
 #include "cQuestMemoryPool.h"
+#include "cQuestPartyManager.h"
 #include "cQuestPhaseManager.h"
 #include "cQuestPhaseState.h"
 #include "cQuestResourceLoadManager.h"
@@ -59,6 +69,7 @@
 #include "../../XFramework/cSystem.h"
 #include "cTutorialQuestManager.h"
 #include "../../XFramework/cUnit.h"
+#include "cWorldSettingQuestManager.h"
 #include "cpLayout.h"
 #include "cpNpc.h"
 #include "nCharacterData.h"
@@ -67,7 +78,10 @@
 #include "nNet.h"
 #include "nQuest.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "rJobMasterCtrl.h"
+#include "rNamedParam.h"
 #include "rNpcMeetingPlace.h"
+#include "rOmParam.h"
 #include "rTutorialQuestGroup.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -90,6 +104,7 @@
 #include "sTalkManager.h"
 #include "sWeatherManager.h"
 #include "sWorldOffset.h"
+#include "uCharacter.h"
 #include "uControl.h"
 #include "uControlEnemy.h"
 #include "../../XFramework/uCoord.h"
@@ -2011,8 +2026,14 @@ __attribute__((weak)) bool sQuestManagerExt::isEnableEntryBoard() {
 }
 
 __attribute__((weak)) void sQuestManagerExt::releaseEntryBoardChangePhase(nQuest::SCHEDULE_ID ScheduleId) {
-    DDON_STUB("sQuestManagerExt::releaseEntryBoardChangePhase")
-    /* stub */
+    if (mNowCallEntryBoardContentsType == nNetSv::CONTENT_TYPE_CYCLE) {
+        if (ScheduleId == nQuest::INVALID_SCHEDULE_ID || ScheduleId == nQuest::SCHEDULE_ID(mNowCallCycleContentsScheduleId)) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->setEntryBoardReadyWait(false);
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->mEntryBoardReady = false;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->mEntryBoardPartyReserve = false;
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->mIsEntryBoardItem = false;
+        }
+    }
 }
 
 bool sQuestManagerExt::isDistEnableEntryBoard(u32 npcId) {
@@ -5042,8 +5063,16 @@ __attribute__((weak)) bool sQuestManagerExt::isEnableContents(u32 chkContents) c
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isJoinPartyPawn_Create() {
-    DDON_STUB("sQuestManagerExt::isJoinPartyPawn_Create")
-    return {};
+    if (!isOrderQuest(nQuest::QUEST_ID(26))) {
+        return false;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength == 0) {
+        return false;
+    }
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->getGameSessionPawnMemberNum(true) > 0) {
+        return false;
+    }
+    return sGame::getInstance()->getStageNo() == 201;
 }
 
 __attribute__((weak)) void sQuestManagerExt::addFuncChkData(u32 FunctionId, nQuest::SCHEDULE_ID ScheduleId, s32 Param) {
@@ -5486,8 +5515,7 @@ sQuestManagerExt::MyDTI sQuestManagerExt::DTI("sQuestManagerExt", &::cSystem::DT
 sQuestManagerExt* sQuestManagerExt::mpInstance;
 
 __attribute__((weak)) MtObject* sQuestManagerExt::MyDTI::newInstance() const {
-    DDON_STUB("sQuestManagerExt::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sQuestManagerExt;
 }
 
 const MtDTI& sQuestManagerExt::cKilledEnemy::getDTI() const {

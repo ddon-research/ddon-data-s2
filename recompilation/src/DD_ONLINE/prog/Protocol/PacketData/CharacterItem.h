@@ -71,3 +71,10 @@ inline CDataSwitchStorage::CDataSwitchStorage() {
 inline MtAllocator* CDataSwitchStorage::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataSwitchStorage::DTI);
 }
+
+template <> inline int nPacket::Read<CDataSwitchStorage>(CPacket& packet, CDataSwitchStorage& d) {
+    if (::nPacket::Read(packet, d.m_ucTargetStorageType) != 0) {
+        return ::nPacket::Read(packet, d.m_ucChangeStorageType) != 0;
+    }
+    return 0;
+}

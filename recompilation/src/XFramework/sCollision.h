@@ -4230,6 +4230,10 @@ inline void* sCollision::cSbcRegistReserveInfo::operator new(size_t sz, u32 alig
     return ::MtMemoryAllocator::getAllocator(::sCollision::cSbcRegistReserveInfo::DTI)->memAlloc(sz, align, ::sCollision::cSbcRegistReserveInfo::DTI.::MtDTI::mID);
 }
 
+inline void sCollision::cSbcRegistReserveInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sCollision::cSbcRegistReserveInfo::DTI)->memFree(p_addr);
+}
+
 inline void* sCollision::cSbcMoveReserveInfoAll::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sCollision::cSbcMoveReserveInfoAll::DTI)->memAlloc(sz, align, ::sCollision::cSbcMoveReserveInfoAll::DTI.::MtDTI::mID);
 }

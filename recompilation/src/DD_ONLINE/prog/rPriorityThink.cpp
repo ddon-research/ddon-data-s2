@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include <string.h>
 #include "rPriorityThink.h"
 #include "../../MT/MtAllocator.h"
@@ -7,14 +8,19 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
+#include "../../MT/MtDataWriter.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPrimitive2D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtRandom.h"
+#include "../../MT/MtString.h"
 #include "aStage.h"
 #include "cAIGrid.h"
 #include "../../XFramework/cAIObject.h"
 #include "cAITargetInfo.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cEquipData.h"
 #include "cEvaluation.h"
@@ -40,7 +46,9 @@
 #include "nDDOUtility.h"
 #include "nPawn.h"
 #include "nShlStick.h"
+#include "rAIPawnEmParam.h"
 #include "rAIPawnOrder.h"
+#include "rAIPawnSkillParam.h"
 #include "rPawnAI.h"
 #include "rTbl2.h"
 #include "sAIPawnSys.h"
@@ -59,6 +67,7 @@
 #include "uEnemy.h"
 #include "uHuman.h"
 #include "uOmModel.h"
+#include "uShlAlchemy.h"
 #include "uShlBakuensen.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB

@@ -310,9 +310,8 @@ inline cZoneMultiStack::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cZoneMultiStack::MyDTI cZoneMultiStack::DTI("cZoneMultiStack", &::cAIObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cZoneMultiStack::MyDTI::newInstance() const {
-    DDON_STUB("cZoneMultiStack::MyDTI::newInstance")
-    return nullptr;
+MtObject* cZoneMultiStack::MyDTI::newInstance() const {
+    return new (16u) cZoneMultiStack;
 }
 
 const MtDTI& cZoneMultiStackNode::getDTI() const {

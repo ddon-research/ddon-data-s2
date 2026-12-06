@@ -1,10 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <libsysmodule.h>
+#include <string.h>
 #include "sKeyboardInterface.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemory.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "cInputTextKeyboardHook.h"
 #include "../../XFramework/cSystem.h"
 #include "../../generated/shared/ime_dialog.h"

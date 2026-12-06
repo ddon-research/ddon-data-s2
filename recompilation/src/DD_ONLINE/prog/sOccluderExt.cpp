@@ -17,12 +17,12 @@
 #include "../../XFramework/nZone.h"
 #include "../../XFramework/rOccluder.h"
 #include "rOccluderExt.h"
-
-#include "../../XFramework/rOccluder.h"
 #include "../../XFramework/sArea.h"
 #include "../../XFramework/sCamera.h"
 #include "../../XFramework/sOccluder.h"
 #include "../../XFramework/uCamera.h"
+
+#include "../../XFramework/rOccluder.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

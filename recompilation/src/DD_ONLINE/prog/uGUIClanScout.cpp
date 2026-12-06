@@ -1,7 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIClanScout.h"
 #include "Protocol/PacketData/Clan.h"
+#include "Protocol/PacketData/Community.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
@@ -232,6 +234,10 @@ MtObject* uGUIClanScout::cGUIPageListScoutEntry::MyDTI::newInstance() const {
     return new (16u) uGUIClanScout::cGUIPageListScoutEntry;
 }
 
+uGUIClanScoutEntry::~uGUIClanScoutEntry() {
+    // Approximate from the ELF
+}
+
 const MtDTI& uGUIClanScoutBase::getDTI() const {
     return uGUIClanScoutBase::DTI;
 }
@@ -327,10 +333,6 @@ const MtDTI& uGUIClanScoutEntry::getDTI() const {
 uGUIClanScoutEntry::uGUIClanScoutEntry() {
     DDON_STUB("uGUIClanScoutEntry::uGUIClanScoutEntry")
     /* stub */
-}
-
-uGUIClanScoutEntry::~uGUIClanScoutEntry() {
-    // Approximate from the ELF
 }
 
 s32 uGUIClanScoutEntry::getSMenuCursorY() {

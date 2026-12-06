@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpScrCollision.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -7,6 +8,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtPropertyList.h"
 #include "cDelegate.h"
 #include "../../XFramework/cUnit.h"
 #include "cWallHitInfo.h"
@@ -169,7 +171,6 @@ inline cpScrCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cpScrCollision::MyDTI cpScrCollision::DTI("cpScrCollision", &::cpComponent::DTI, 1232ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpScrCollision::MyDTI::newInstance() const {
-    DDON_STUB("cpScrCollision::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cpScrCollision;
 }
 

@@ -1,14 +1,20 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "nPhysicsRigidBody.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
+#include "../MT/MtPrimitive3D.h"
 #include "nPhysicsBase.h"
+#include "nPhysicsCommand.h"
 #include "nPhysicsInertiaTensor.h"
 #include "nPhysicsList.h"
 #include "nPhysicsMass.h"
+#include "nPhysicsMathMatrix3.h"
 #include "nPhysicsPower.h"
 #include "nPhysicsShapes.h"
 #include "nPhysicsStruct.h"

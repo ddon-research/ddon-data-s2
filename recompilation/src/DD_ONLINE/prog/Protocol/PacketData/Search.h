@@ -203,9 +203,7 @@ inline void* CDataPartySearchParameter::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPartySearchParameter::CDataPartySearchParameter() {
-    this->m_unObjectiveType1 = 0;
-    this->m_unPlayStyle = 0;
+inline CDataPartySearchParameter::CDataPartySearchParameter() : m_unObjectiveType1(0u), m_unPlayStyle(0u) {
 }
 
 inline void* CDataPawnSearchParameter::operator new(size_t sz, void* p_addr) {

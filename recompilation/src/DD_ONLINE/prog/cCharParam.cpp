@@ -3,6 +3,7 @@
 #include "cCharParam.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

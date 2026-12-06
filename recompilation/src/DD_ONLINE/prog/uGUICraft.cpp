@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUICraft.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/Craft.h"
@@ -13,11 +14,13 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "Protocol/PacketData/Pawn.h"
+#include "Protocol/UserSession/S2C.h"
 #include "cCharacterData.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cControl.h"
 #include "cCraftRecipe.h"
+#include "cEfcHandle.h"
 #include "cEquipData.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
@@ -30,6 +33,7 @@
 #include "../../XFramework/cUnit.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../XFramework/nGUI.h"
 #include "nGUIItem.h"
 #include "rArchiveListArray.h"
 #include "rCraftCapPass.h"
@@ -615,9 +619,24 @@ __attribute__((weak)) void uGUICraft::setupSubMenu() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::setupCharaSelect() {
-    DDON_STUB("uGUICraft::setupCharaSelect")
-    /* stub */
+void uGUICraft::setupCharaSelect() {
+    // Approximate from the ELF
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        mpSystemMsg = cGUIUtility::createPawnSelectDialog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 205u), mCompPawnId);
+        sUnit* t0 = sUnit::getInstance();
+        t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    } else {
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        mpSystemMsg = cGUIUtility::createPawnSelectDialog(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 205u), mCompPawnId);
+        sUnit* t0 = sUnit::getInstance();
+        t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    }
+    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 void uGUICraft::updateCharaSelect() {
@@ -710,8 +729,26 @@ __attribute__((weak)) void uGUICraft::updateAnalyze() {
 }
 
 __attribute__((weak)) void uGUICraft::setupCreateNumSelect() {
-    DDON_STUB("uGUICraft::setupCreateNumSelect")
-    /* stub */
+    if (mpNumSelect != nullptr) {
+        mpNumSelect->mEndType = ENDTYPE_KILL;
+        mpNumSelect->end();
+    }
+    mpNumSelect = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    
+    uGUIPopNumber01* t1 = new (alignof(uGUIPopNumber01)) uGUIPopNumber01;
+    mpNumSelect = t1;
+    const MtVector2 t2 = getInstanceScreenPos(mOrder.mCreateNum.mpInstAnim, MtVector3::Zero);
+    t1->mPos = MtVector3(t2.x, t2.y, reinterpret_cast<const MtVector3&>(t2).z);
+    
+    sCraftManager::cCraftPawnCtrl* pCtrl = &sCraftManager::getInstance()->mCraftCtrl;
+    mpNumSelect->setMaxNum(pCtrl->getCreateCountMax());
+    mpNumSelect->setNum(pCtrl->mCreateCount);
+    
+    sUnit* t3 = sUnit::getInstance();
+    t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(getMoveLine())), mpNumSelect, getUnitGroup());
+    uGUIPopNumber01* t4 = mpNumSelect;
+    t4->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 __attribute__((weak)) void uGUICraft::setupUpGradeItem() {

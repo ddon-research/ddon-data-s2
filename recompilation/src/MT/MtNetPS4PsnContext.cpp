@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "MtNetPS4PsnContext.h"
 #include "MtNetBuffer.h"
 #include "MtNetContext.h"
@@ -10,12 +11,15 @@
 #include "MtNetMediator.h"
 #include "MtNetObject.h"
 #include "MtNetRequest.h"
+#include "MtNetSession.h"
 #include "MtNetUtilityPS4.h"
 #include "MtObject.h"
 #include "MtProperty.h"
 #include "MtPropertyList.h"
 #include "MtSynchronize.h"
 #include "MtTime.h"
+#include "../generated/shared/_rtc.h"
+#include "../generated/shared/np_auth.h"
 #include "../generated/shared/np_common.h"
 #include "../generated/shared/np_npid.h"
 #ifndef DDON_STUB

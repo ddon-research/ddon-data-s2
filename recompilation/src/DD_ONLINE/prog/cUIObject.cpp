@@ -4,8 +4,10 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
+#include "../../XFramework/rTexture.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -19,8 +21,11 @@ void* cTexturePNG::operator new(size_t sz, u32 align) {
 }
 
 cTexturePNG::~cTexturePNG() {
-    DDON_STUB("cTexturePNG::~cTexturePNG")
-    /* stub */
+    if (mpTex == nullptr) {
+        return;
+    }
+    mpTex->release();
+    mpTex = nullptr;
 }
 
 __attribute__((weak)) void cTexturePNG::set(void* ppng, size_t size) {

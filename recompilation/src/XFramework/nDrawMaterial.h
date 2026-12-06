@@ -650,3 +650,11 @@ inline void nDraw::Animation::operator delete(void* p_addr) {
 inline void nDraw::CBuffer::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::CBuffer::DTI)->memFree(p_addr);
 }
+
+inline void nDraw::CBufferSystem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nDraw::CBufferSystem::DTI)->memFree(p_addr);
+}
+
+inline void nDraw::Material::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nDraw::Material::DTI)->memFree(p_addr);
+}

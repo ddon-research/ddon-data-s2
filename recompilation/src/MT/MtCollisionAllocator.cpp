@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "MtCollisionAllocator.h"
 #include "MtSynchronize.h"
 #ifndef DDON_STUB

@@ -15,6 +15,7 @@
 #include "nShlBase.h"
 #include "nShlStick.h"
 #include "sSetManager.h"
+#include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "../../XFramework/uModel.h"

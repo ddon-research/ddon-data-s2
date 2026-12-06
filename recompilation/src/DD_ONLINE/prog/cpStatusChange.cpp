@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpStatusChange.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -45,9 +46,15 @@ void* cpStatusChange::operator new(size_t sz, u32 align) {
     return cpStatusChange::getAllocator()->memAlloc(sz, align, cpStatusChange::DTI.getID());
 }
 
-cpStatusChange::cpStatusChange() {
-    DDON_STUB("cpStatusChange::cpStatusChange")
-    /* stub */
+cpStatusChange::cpStatusChange() : mpEnemy(static_cast<uEnemy*>(nullptr)) {
+    mpResource = nullptr;
+    mpEmScaleTableResource = nullptr;
+    mFlgEyelidsMontage = false;
+    mMontageBitProgMask = 0;
+    mMontageBitProg = 0;
+    mpMontageEmResource = nullptr;
+    mCollsionBitProgMask = 0;
+    mCollsionBitProg = 0;
 }
 
 __attribute__((noinline)) cpStatusChange::~cpStatusChange() {
@@ -257,9 +264,9 @@ bool cpStatusChange::repeat_ExecFunc(u32 repeatCount, u32 index) {
                     if (index < mcStatusChange.mLength) {
                         MtObject* v0_11 = mcStatusChange.getBuffer()[static_cast<int>(index)];
                         if (v0_11 != nullptr) {
-                            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_11) + 25) = 1;
-                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_11) + 28) = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_11) + 28)) + 1u;
-                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_11) + 8) = static_cast<unsigned int>(((t0->mRepeatSetting - 5u) <= 1u) ? 4 : 3);
+                            static_cast<cStatusChange*>(v0_11)->mData.mRepeatOnce = true;
+                            static_cast<cStatusChange*>(v0_11)->mData.mRepeatCount = static_cast<cStatusChange*>(v0_11)->mData.mRepeatCount + 1u;
+                            static_cast<cStatusChange*>(v0_11)->mData.mStatus = static_cast<u32>(((t0->mRepeatSetting - 5u) <= 1u) ? 4 : 3);
                             setChangeStatusBit(t0->mChangeStatus, t0->mSelectNo, t0->mBitContrlCommand);
                             setConText(t0->mGroupNo, t0->mGroupSubNo);
                             checkNextGroup(t0->mGroupNo, t0->mGroupSubNo, t0->mNextGroupSubNo, t0->mNextGroupSubOneGo);
@@ -396,9 +403,8 @@ inline cpStatusChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cpStatusChange::MyDTI cpStatusChange::DTI("cpStatusChange", &::cpComponent::DTI, 5536ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpStatusChange::MyDTI::newInstance() const {
-    DDON_STUB("cpStatusChange::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpStatusChange::MyDTI::newInstance() const {
+    return new (16u) cpStatusChange;
 }
 
 template MtTypedArray<cStatusChange>::~MtTypedArray();

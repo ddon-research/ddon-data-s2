@@ -7,6 +7,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "cChildRegionStatus.h"
 #include "cEfcHandle.h"
 #include "cEmRandomCtrl.h"
 #include "cErosionRegion.h"

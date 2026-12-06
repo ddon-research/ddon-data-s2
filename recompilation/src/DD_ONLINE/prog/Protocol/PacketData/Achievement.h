@@ -341,17 +341,14 @@ inline void* CDataAchievementCategory::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataAchievementCategory::CDataAchievementCategory() {
-    this->m_ucId = 0;
+inline CDataAchievementCategory::CDataAchievementCategory() : m_ucId(static_cast<u8>(0)) {
 }
 
 inline void* CDataAchievementFurnitureReward::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataAchievementFurnitureReward::CDataAchievementFurnitureReward() {
-    this->m_unRewardId = 0;
-    this->m_unSortId = 0;
+inline CDataAchievementFurnitureReward::CDataAchievementFurnitureReward() : m_unRewardId(0u), m_unSortId(0u) {
     this->m_bIsRecieved = false;
     this->m_unFurnitureItemId = 0;
 }
@@ -413,6 +410,10 @@ inline void* CDataAchievementCategory::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataAchievementCategory::DTI)->memAlloc(sz, align, ::CDataAchievementCategory::DTI.::MtDTI::getID());
 }
 
+inline void CDataAchievementCategory::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataAchievementCategory::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* CDataAchievementFurnitureReward::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAchievementFurnitureReward::DTI);
 }
@@ -435,4 +436,58 @@ inline MtAllocator* CDataAchievementRewardProgress::getAllocator() {
 
 inline void* CDataEventAchievementData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataEventAchievementData::DTI)->memAlloc(sz, align, ::CDataEventAchievementData::DTI.::MtDTI::getID());
+}
+
+inline void CDataEventAchievementData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataEventAchievementData::DTI)->memFree(p_addr);
+}
+
+template <> inline int nPacket::Write<CDataAchievementIdentifier>(CPacket& packet, const CDataAchievementIdentifier& d) {
+    if (::nPacket::Write(packet, d.m_unUid) != 0) {
+        if (::nPacket::Write(packet, d.m_unIndex) != 0) {
+            *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+            return 1;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAchievementProgress>(CPacket& packet, CDataAchievementProgress& d) {
+    if (::nPacket::Read(packet, d.m_AchieveIdenfier.m_unUid) != 0) {
+        if (::nPacket::Read(packet, d.m_AchieveIdenfier.m_unIndex) != 0) {
+            if (::nPacket::Read(packet, d.m_unCurrentNum) != 0) {
+                if (::nPacket::Read(packet, d.m_unSeqence) != 0) {
+                    return ::nPacket::Read(packet, d.m_llCompleteDate) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAchievementRewardProgress>(CPacket& packet, CDataAchievementRewardProgress& d) {
+    if (::nPacket::Read(packet, d.m_unRewardId) != 0) {
+        if (::nPacket::Read(packet, d.m_unCurrentNum) != 0) {
+            if (::nPacket::Read(packet, d.m_unTargetNum) != 0) {
+                return ::nPacket::Read(packet, d.m_bIsRecieved) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAchieveRewardCommon>(CPacket& packet, CDataAchieveRewardCommon& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        return ::nPacket::Read(packet, d.m_unRewardId) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAchieveCategoryStatus>(CPacket& packet, CDataAchieveCategoryStatus& d) {
+    if (::nPacket::Read(packet, d.m_ucCategoryID) != 0) {
+        if (::nPacket::Read(packet, d.m_usAchieveNum) != 0) {
+            return ::nPacket::Read(packet, d.m_usTargetNum) != 0;
+        }
+    }
+    return 0;
 }

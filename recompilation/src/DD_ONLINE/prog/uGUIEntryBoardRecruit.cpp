@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "uGUIEntryBoardRecruit.h"
 #include "Protocol/PacketData/EntryBoard.h"
 #include "../../MT/MtAllocator.h"
@@ -9,6 +11,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cControl.h"
 #include "cEquipData.h"
@@ -90,8 +93,36 @@ __attribute__((weak)) bool uGUIEntryBoardRecruit::isEndTextBox() {
 }
 
 __attribute__((weak)) void uGUIEntryBoardRecruit::updatePopRecruit() {
-    DDON_STUB("uGUIEntryBoardRecruit::updatePopRecruit")
-    /* stub */
+        const bool isMouseOver = mpClickCtrk && mpClickCtrk->mMouseExec.mIsMouseOver;
+        if (isMouseOver && static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isActiveMouse() && !mIsJobDecide) {
+            const s32 pos = mpClickCtrk->getMouseOverPos();
+            if (pos >= 5 && static_cast<u32>(pos) < 5 + RECRUIT_MAX) {
+                const s32 req = pos - 4;
+                if (mDrawRecruitNo != req) {
+                    mDrawRecruitNo = req;
+                    sMenu::getInstance()->mMenuEntryBoardItem.mRecruitNo = req;
+                }
+            }
+        } else {
+            // workaround
+            if (reinterpret_cast<const unsigned char*>(sGUI::getInstance())[0x360] && !mIsJobDecide) {
+                mSelectRecruitNo = -1;
+            }
+            if (mSelectRecruitNo == -1) {
+                hidePopRecruit();
+            } else if (mDrawRecruitNo != mSelectRecruitNo) {
+                mDrawRecruitNo = mSelectRecruitNo;
+                sMenu::getInstance()->mMenuEntryBoardItem.mRecruitNo = mDrawRecruitNo;
+            }
+        }
+        if (mDrawRecruitNo > 0) {
+            const f32 scale = cGUIUtility::getScaleForDefaultResolution(1.0f);
+            const MtVector2 null_pos = getInstanceScreenPos(mDataInst.Null_icon_job[mDrawRecruitNo - 1], mPos);
+            const MtVector3 pos(mPopRecruitOffset.x * scale + null_pos.x,
+                                mPopRecruitOffset.y * scale + null_pos.y, 0.0f);
+            sMenu::getInstance()->mMenuEntryBoardItem.mPopRecruitPos = pos;
+        }
+        mIsJobDecide = false;
 }
 
 void uGUIEntryBoardRecruit::updateInit() {

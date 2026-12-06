@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIServerSelect.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
@@ -463,8 +464,13 @@ const MtDTI& uGUIServerSelectSMENU::getDTI() const {
 }
 
 __attribute__((weak)) void uGUIServerSelectSMENU::setup() {
-    DDON_STUB("uGUIServerSelectSMENU::setup")
-    /* stub */
+    uGUIServerSelectBase::setup();
+    cGUIInstAnimation* pInst = static_cast<cGUIInstAnimation*>(getInstance(2u, false));
+    if (pInst) {
+        MtVector4 v = pInst->getColorScale();
+        v.w = 1.0f;
+        pInst->setColorScale(v);
+    }
 }
 
 s32 uGUIServerSelectSMENU::getSMenuCursorX() {

@@ -36,6 +36,7 @@ class uBaseModel;
 class uDDOModel;
 class uGUIGaugeNpc;
 class uHuman;
+class uLantern;
 class uPlayer;
 
 // Declarations
@@ -58,6 +59,7 @@ class sPlayerManager : public sUnitManager
     friend class sOmManager;
     friend class sSoundManager;
     friend class uGUIGaugeNpc;
+    friend class uLantern;
 public:
     enum
     {

@@ -14,6 +14,7 @@
 #include "sEffect.h"
 #include "sUnit.h"
 #include "uBaseEffect.h"
+#include "uCamera.h"
 #include "uEffect.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

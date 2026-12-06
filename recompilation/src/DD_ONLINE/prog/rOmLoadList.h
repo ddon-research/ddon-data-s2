@@ -146,9 +146,7 @@ inline void* cOmLoadList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cOmLoadList::cOmLoadList() {
-    this->mStageNo = -1;
-    this->mStartPos = -1;
+inline cOmLoadList::cOmLoadList() : mStageNo(-1), mStartPos(-1) {
 }
 
 inline void* cOmLoadList::cOmList::operator new(size_t sz, void* p_addr) {

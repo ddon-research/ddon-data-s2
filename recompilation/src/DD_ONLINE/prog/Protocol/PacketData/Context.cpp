@@ -197,9 +197,9 @@ inline CDataContextSetAdditional::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 CDataContextSetAdditional::MyDTI CDataContextSetAdditional::DTI("CDataContextSetAdditional", &::CPacketDataBase::DTI, 752ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataContextSetAdditional::MyDTI::newInstance() const {
-    DDON_STUB("CDataContextSetAdditional::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataContextSetAdditional::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataContextSetAdditional;
 }
 
 const MtDTI& CDataContextSetBase::getDTI() const {

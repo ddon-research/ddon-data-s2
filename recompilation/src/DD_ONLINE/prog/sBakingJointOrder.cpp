@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <kernel.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sBakingJointOrder.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"

@@ -3,8 +3,12 @@
 #include <cstdint>
 #include <cstddef>
 
+// Dependencies
+#include "nOcdMsg.h"
+
 // Forward declarations
 namespace nNetMsg { class cDecoder; }
+namespace nNetMsgData { namespace CtrlAction { struct stShlShot; } }
 namespace nNetwork { class Coder; }
 namespace nNetwork { class Decoder; }
 namespace nObjCondition { struct stOcdActiveInfo; }
@@ -187,14 +191,23 @@ namespace nTool {
 }  // namespace nNetMsgData
 
 // Declarations
+namespace nNetMsgData { namespace Base { struct stMsgBaseData; } }
+namespace nNetMsgData { namespace CtrlAction { struct stBowActInfo; } }
+namespace nNetMsgData { namespace CtrlAction { struct stCatchInfo; } }
+namespace nNetMsgData { namespace CtrlAction { struct stMsgCtrlActionData; } }
+namespace nNetMsgData { namespace CtrlBase { struct stMsgCtrlBaseData; } }
 namespace nNetMsgData { struct stNetPos; }
 namespace nNetMsgData { struct stVector3; }
 namespace nNetMsgData { namespace Head { struct stMsgHead; } }
 
 // Type aliases from DWARF
+using __uint64_t = long unsigned int;
+using u64 = __uint64_t;
+using HP_DATATYPE = u64;
 using f32 = float;
 using f64 = double;
 using s32 = int;
+using u16 = unsigned short;
 using u32 = unsigned int;
 using u8 = unsigned char;
 
@@ -285,3 +298,188 @@ namespace nNetMsgData {
 
     }  // namespace Head
 }  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace Base {
+        struct stMsgBaseData
+        {
+        public:
+            u8 mDummy;  // offset: 0x0
+        };
+    }  // namespace Base
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace CtrlAction {
+        struct stBowActInfo
+        {
+        public:
+            stBowActInfo();
+        public:
+            u8 mType;  // offset: 0x0
+            u8 mActNo;  // offset: 0x1
+            u8 mSkillType;  // offset: 0x2
+            u8 mBowNetBit;  // offset: 0x3
+            u8 mShlShotNum;  // offset: 0x4
+            u8 mArrowNum;  // offset: 0x5
+            u32 mTargetUId[4];  // offset: 0x8
+            u32 mLockOnId[4];  // offset: 0x18
+            bool mIsArrowNum;  // offset: 0x28
+            bool mIsShlShotNum;  // offset: 0x29
+        };
+    }  // namespace CtrlAction
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace CtrlAction {
+        struct stCatchInfo
+        {
+        public:
+            stCatchInfo();
+        public:
+            u8 mCatchType;  // offset: 0x0
+            u32 mCatchUid;  // offset: 0x4
+            u8 mJointNo;  // offset: 0x8
+        };
+    }  // namespace CtrlAction
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace CtrlAction {
+        struct stMsgCtrlActionData
+        {
+        public:
+            bool mIsEnemy;  // offset: 0x0
+            bool mIsCharacter;  // offset: 0x1
+            bool mIsHuman;  // offset: 0x2
+            bool mIsEnemyLarge;  // offset: 0x3
+            nNetMsgData::stNetPos mPos;  // offset: 0x8
+            f32 mMoveSpeed;  // offset: 0x20
+            f32 mMoveAngle;  // offset: 0x24
+            f32 mAngleY;  // offset: 0x28
+            u32 mActNo;  // offset: 0x2c
+            u8 mActReqPrio;  // offset: 0x30
+            u16 mActAtkAdjustUniqueId;  // offset: 0x32
+            u32 mActFreeWork;  // offset: 0x34
+            HP_DATATYPE mHp;  // offset: 0x38
+            u16 mUseRegionBit;  // offset: 0x40
+            u64 mRegionRateBit;  // offset: 0x48
+            HP_DATATYPE mHpWhite;  // offset: 0x50
+            u32 mStamina;  // offset: 0x58
+            u16 mCommonWork;  // offset: 0x5c
+            u16 mCustomWork;  // offset: 0x5e
+            u32 mOcdActiveMsgNum;  // offset: 0x60
+            nObjCondition::stOcdActiveInfo mOcdActiveMsgArray[75];  // offset: 0x64
+            nNetMsgData::stNetPos mCliffPos;  // offset: 0x190
+            nNetMsgData::stVector3 mCliffNormal;  // offset: 0x1a8
+            nNetMsgData::stNetPos mCliffStartPos;  // offset: 0x1b8
+            nNetMsgData::stNetPos mCliffStartOldPos;  // offset: 0x1d0
+            nNetMsgData::stNetPos mWallClimbPos;  // offset: 0x1e8
+            nNetMsgData::stVector3 mWallClimbNormal;  // offset: 0x200
+            nNetMsgData::stNetPos mWallClimbLandPos;  // offset: 0x210
+            u32 mClimbEnemyUId;  // offset: 0x228
+            s32 mJointNo;  // offset: 0x22c
+            nNetMsgData::stVector3 mJointOffset;  // offset: 0x230
+            u16 mNodeIndex;  // offset: 0x23c
+            u16 mGeomIndex;  // offset: 0x23e
+            u32 mTargetUid;  // offset: 0x240
+            nNetMsgData::stNetPos mTargetPos;  // offset: 0x248
+            u32 mShlDelFlag;  // offset: 0x260
+            u8 mReceiveNum;  // offset: 0x264
+            nNetMsgData::CtrlAction::stShlShot* mpShlShot;  // offset: 0x268
+            u32 mStateLive;  // offset: 0x270
+            nNetMsgData::stNetPos mSafePos;  // offset: 0x278
+            u32 mAtkUID;  // offset: 0x290
+            u64 mAtkParamUID;  // offset: 0x298
+            u64 mdfdNodeUID;  // offset: 0x2a0
+            u16 mAtkAdjustUniqueId;  // offset: 0x2a8
+            u32 mShlOwnerUID;  // offset: 0x2ac
+            u32 mAttackAttr;  // offset: 0x2b0
+            nNetMsgData::stVector3 mDamageDir;  // offset: 0x2b4
+            u32 mCatchRequestUid;  // offset: 0x2c0
+            u8 mCatchRequestType;  // offset: 0x2c4
+            u8 mCatchJointNo;  // offset: 0x2c5
+            nNetMsgData::stVector3 mCatchHitPos;  // offset: 0x2c8
+            nNetMsgData::stNetPos mOmReleasePos;  // offset: 0x2d8
+            f32 mOmReleaseAngle;  // offset: 0x2f0
+            f32 mOmReleaseQuatW;  // offset: 0x2f4
+            f32 mOmReleaseQuatX;  // offset: 0x2f8
+            f32 mOmReleaseQuatY;  // offset: 0x2fc
+            f32 mOmReleaseQuatZ;  // offset: 0x300
+            nNetMsgData::CtrlAction::stCatchInfo mCatchInfo;  // offset: 0x304
+            s32 mEncountArea[3];  // offset: 0x310
+            u32 mEnemyStatusGroupNoNum;  // offset: 0x31c
+            u32 mEnemyStatusGroupNo[16];  // offset: 0x320
+            u32 mEnemyStatusSubGroupNo[16];  // offset: 0x360
+            u64 mEnemyBitCtrlCollision;  // offset: 0x3a0
+            u8 mEnemyCtrlRegionSelectNo;  // offset: 0x3a8
+            u64 mEnemyBitCtrlParts;  // offset: 0x3b0
+            u64 mEnemyBitCtrlWorkRate;  // offset: 0x3b8
+            u64 mEnemyBitCtrlScale;  // offset: 0x3c0
+            u64 mEnemyBitCtrlMontage;  // offset: 0x3c8
+            u32 mEnemyBitCtrlSyncBit;  // offset: 0x3d0
+            u64 mAttackParamUIDForDmVec;  // offset: 0x3d8
+            u32 mBowNetUpdateFlag;  // offset: 0x3e0
+            nNetMsgData::CtrlAction::stBowActInfo mBowNetDataUp;  // offset: 0x3e4
+            nNetMsgData::CtrlAction::stBowActInfo mBowNetDataLow;  // offset: 0x410
+            nNetMsgData::CtrlAction::stBowActInfo mBowNetDataPeriod;  // offset: 0x43c
+            nNetMsgData::stNetPos mBowNetAimPos;  // offset: 0x468
+            u8 mBowArrowType;  // offset: 0x480
+            f32 mEnchantRate;  // offset: 0x484
+            f32 mAilmentDamage;  // offset: 0x488
+            f32 mShakeEndurance;  // offset: 0x48c
+            f32 mRageShrinkEndurance;  // offset: 0x490
+            u8 mStickCreateControl;  // offset: 0x494
+            u32 mStickShlUniqueId;  // offset: 0x498
+            u32 mStickUniqueId;  // offset: 0x49c
+            u8 mStickJointNo;  // offset: 0x4a0
+            u8 mStickShlGroup;  // offset: 0x4a1
+            u8 mStickShlIndex;  // offset: 0x4a2
+            nNetMsgData::stVector3 mStickJointOffset;  // offset: 0x4a4
+            nNetMsgData::stVector3 mStickDirection;  // offset: 0x4b0
+            HP_DATATYPE mRegionHp[9];  // offset: 0x4c0
+            bool mEnemyWaitting;  // offset: 0x508
+            bool mEnemyStartWait;  // offset: 0x509
+            u16 mRegionCorePointID;  // offset: 0x50a
+            u16 mActiveTimer;  // offset: 0x50c
+            u16 mRegionCorePointID_Slave;  // offset: 0x50e
+            u16 mActiveTimer_Slave;  // offset: 0x510
+            u32 mHolyAbsorpAtkUID;  // offset: 0x514
+            u16 mHolyAbsorpHealVal;  // offset: 0x518
+            u8 mCustom1[2];  // offset: 0x51a
+            u8 mCustom2[2];  // offset: 0x51c
+            u8 mCustom3[2];  // offset: 0x51e
+            u8 mCustom4[2];  // offset: 0x520
+            u8 mCustom1Lv[2];  // offset: 0x522
+            u8 mCustom2Lv[2];  // offset: 0x524
+            u8 mCustom3Lv[2];  // offset: 0x526
+            u8 mCustom4Lv[2];  // offset: 0x528
+            u8 mShlKillSync;  // offset: 0x52a
+            u8 mCustomSkillGroup;  // offset: 0x52b
+            u32 mSoulAbsorpAtkUID;  // offset: 0x52c
+            u16 mSoulAbsorpHealVal;  // offset: 0x530
+            u32 mShlRequestShlOwnerUID;  // offset: 0x534
+            u32 mShlRequestTargetUID;  // offset: 0x538
+            u32 mShlRequestShotSys;  // offset: 0x53c
+            u8 mShlRequestShotGroup;  // offset: 0x540
+            u8 mShlRequestShotIndex;  // offset: 0x541
+            u8 mShlRequestLockOnIndex;  // offset: 0x542
+        };
+    }  // namespace CtrlAction
+}  // namespace nNetMsgData
+
+namespace nNetMsgData {
+    namespace CtrlBase {
+        struct stMsgCtrlBaseData
+        {
+        public:
+            u32 mUniqueId;  // offset: 0x0
+        };
+    }  // namespace CtrlBase
+}  // namespace nNetMsgData
+
+inline nNetMsgData::CtrlAction::stBowActInfo::stBowActInfo() {
+}
+
+inline nNetMsgData::CtrlAction::stCatchInfo::stCatchInfo() {
+}

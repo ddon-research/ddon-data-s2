@@ -2,6 +2,7 @@
 #include <new>
 #include <math.h>
 #include <string.h>
+#include <ymath.h>
 #include "rSky.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -10,6 +11,7 @@
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtStream.h"
 #include "cResource.h"
 #include "rTexture.h"
 #include "sResource.h"

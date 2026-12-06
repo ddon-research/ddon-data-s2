@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <string.h>
+#include <ymath.h>
 #include "uShadow.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollision.h"
@@ -10,15 +13,19 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtPrimitive3D.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtRandom.h"
 #include "cDraw.h"
 #include "cLightVolume.h"
 #include "cUnit.h"
+#include "nDrawConstantTable.h"
 #include "nDrawRasterizerState.h"
 #include "nDrawResource.h"
+#include "nDrawScene.h"
 #include "nDrawTexture.h"
+#include "nGUI.h"
 #include "sScene.h"
 #include "sShadow.h"
 #include "sUnit.h"
@@ -200,8 +207,27 @@ __attribute__((weak)) void uPointShadow::restoreShadowMapFromCache(cDraw* pdraw,
 }
 
 __attribute__((weak)) void uPointShadow::createShadowMap() {
-    DDON_STUB("uPointShadow::createShadowMap")
-    /* stub */
+    if (!mInitialized || mStandBy || mManagedType == MANAGED_TYPE_ALLOCATION_CULLING) {
+        return;
+    }
+    
+    mCacheCounter = 0;
+    mValidShadowMapCache = false;
+    
+    u32 rt_offset = 0;
+    u32 ds_offset = 0;
+    u32 rt_offset_scratch = 0;
+    u32 ds_offset_scratch = 0;
+    
+    allocateShadowMap(mShadowMapType, mMapSize, &mpDepthMap, &mpTempMap,
+                      &mpDepthStencil, false, mSharedTexture, rt_offset, ds_offset,
+                      false, rt_offset_scratch, ds_offset_scratch);
+    
+    if (mShadowMapCacheEnable) {
+        allocateShadowMap(mShadowMapType, mMapSize, &mpDepthMapCache, nullptr,
+                          &mpDepthStencilCache, true, mSharedTexture, rt_offset, ds_offset,
+                          false, rt_offset_scratch, ds_offset_scratch);
+    }
 }
 
 void uPointShadow::releaseShadowMapSub() {
@@ -299,6 +325,21 @@ uPointShadow::MyDTI uPointShadow::DTI("uPointShadow", &::uShadow::DTI, 752ul, 0u
 __attribute__((weak)) MtObject* uPointShadow::MyDTI::newInstance() const {
     DDON_STUB("uPointShadow::MyDTI::newInstance")
     return nullptr;
+}
+
+uSpotShadow::~uSpotShadow() {
+    if (mSharedTexture.mRenderTarget != nullptr) {
+        mSharedTexture.mRenderTarget->release();
+        mSharedTexture.mRenderTarget = nullptr;
+    }
+    if (mSharedTexture.mDepthStencil != nullptr) {
+        mSharedTexture.mDepthStencil->release();
+        mSharedTexture.mDepthStencil = nullptr;
+    }
+    if ((sShadow::mpInstance) == nullptr) {
+        return;
+    }
+    (sShadow::mpInstance)->sShadow::detach(static_cast<uShadow*>(this));
 }
 
 __attribute__((weak)) void uShadow::usage() {
@@ -994,6 +1035,193 @@ uShadow::cHardwareDispCtrlShadow::MyDTI uShadow::cHardwareDispCtrlShadow::DTI("u
 
 __attribute__((weak)) MtObject* uShadow::cHardwareDispCtrlShadow::MyDTI::newInstance() const {
     DDON_STUB("uShadow::cHardwareDispCtrlShadow::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& uSpotShadow::getDTI() const {
+    return uSpotShadow::DTI;
+}
+
+uSpotShadow::uSpotShadow() {
+    DDON_STUB("uSpotShadow::uSpotShadow")
+    /* stub */
+}
+
+__attribute__((weak)) void uSpotShadow::moveAfter() {
+    DDON_STUB("uSpotShadow::moveAfter")
+    /* stub */
+}
+
+void uSpotShadow::createProperty(MtPropertyList& s) {
+    createCommonProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightPos", &mLightPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightDir", &mLightDir, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightCone", &mLightCone, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightSpread", &mLightSpread, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetLightEnable", &mTargetLightEnable, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTargetLight", reinterpret_cast<MtObject* *>(&mpTargetLight), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "NearClipDistance", reinterpret_cast<MT_MFUNC>(&::uShadow::getNearClipDistance), reinterpret_cast<MT_MFUNC>(&::uShadow::setNearClipDistance), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "LimitRangeEnable", reinterpret_cast<MT_MFUNC>(&::uShadow::isLimitRangeEnable), reinterpret_cast<MT_MFUNC>(&::uShadow::setLimitRangeEnable), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB", &mRangeOBB, 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.extent", &mRangeOBB.extent, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.coord", &mRangeOBB.coord, 0u, 0u);
+}
+
+MtUI* uSpotShadow::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+__attribute__((weak)) void uSpotShadow::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    DDON_STUB("uSpotShadow::applyWorldOffset")
+    /* stub */
+}
+
+__attribute__((weak)) bool uSpotShadow::isShadowed(const MtSphere& boundary) const {
+    DDON_STUB("uSpotShadow::isShadowed")
+    return {};
+}
+
+bool uSpotShadow::getLimitRangeOBB(MtOBB* obb) const {
+    // Approximate from the ELF
+    if (mLimitRangeEnable) {
+        if (obb != nullptr) {
+            obb->extent.x = mRangeOBB.extent.x;
+            obb->extent.y = mRangeOBB.extent.y;
+            obb->extent.z = mRangeOBB.extent.z;
+            obb->extent.pad_ = 0.0f;
+            obb->coord.m[0].x = mRangeOBB.coord.m[0].x;
+            obb->coord.m[0].y = mRangeOBB.coord.m[0].y;
+            obb->coord.m[0].z = mRangeOBB.coord.m[0].z;
+            obb->coord.m[0].w = mRangeOBB.coord.m[0].w;
+            obb->coord.m[1].x = mRangeOBB.coord.m[1].x;
+            obb->coord.m[1].y = mRangeOBB.coord.m[1].y;
+            obb->coord.m[1].z = mRangeOBB.coord.m[1].z;
+            obb->coord.m[1].w = mRangeOBB.coord.m[1].w;
+            obb->coord.m[2].x = mRangeOBB.coord.m[2].x;
+            obb->coord.m[2].y = mRangeOBB.coord.m[2].y;
+            obb->coord.m[2].z = mRangeOBB.coord.m[2].z;
+            obb->coord.m[2].w = mRangeOBB.coord.m[2].w;
+            obb->coord.m[3].x = mRangeOBB.coord.m[3].x;
+            obb->coord.m[3].y = mRangeOBB.coord.m[3].y;
+            obb->coord.m[3].z = mRangeOBB.coord.m[3].z;
+            obb->coord.m[3].w = mRangeOBB.coord.m[3].w;
+            return true;
+        }
+    }
+    return false;
+}
+
+void uSpotShadow::setLimitRangeOBB(const MtOBB& obb) {
+    // Approximate from the ELF
+    mRangeOBB.extent.x = obb.extent.x;
+    mRangeOBB.extent.y = obb.extent.y;
+    mRangeOBB.extent.z = obb.extent.z;
+    mRangeOBB.extent.pad_ = 0.0f;
+    mRangeOBB.coord.m[0].x = obb.coord.m[0].x;
+    mRangeOBB.coord.m[0].y = obb.coord.m[0].y;
+    mRangeOBB.coord.m[0].z = obb.coord.m[0].z;
+    mRangeOBB.coord.m[0].w = obb.coord.m[0].w;
+    mRangeOBB.coord.m[1].x = obb.coord.m[1].x;
+    mRangeOBB.coord.m[1].y = obb.coord.m[1].y;
+    mRangeOBB.coord.m[1].z = obb.coord.m[1].z;
+    mRangeOBB.coord.m[1].w = obb.coord.m[1].w;
+    mRangeOBB.coord.m[2].x = obb.coord.m[2].x;
+    mRangeOBB.coord.m[2].y = obb.coord.m[2].y;
+    mRangeOBB.coord.m[2].z = obb.coord.m[2].z;
+    mRangeOBB.coord.m[2].w = obb.coord.m[2].w;
+    mRangeOBB.coord.m[3].x = obb.coord.m[3].x;
+    mRangeOBB.coord.m[3].y = obb.coord.m[3].y;
+    mRangeOBB.coord.m[3].z = obb.coord.m[3].z;
+    mRangeOBB.coord.m[3].w = obb.coord.m[3].w;
+}
+
+__attribute__((weak)) MtSphere uSpotShadow::getBoundingSphere() const {
+    DDON_STUB("uSpotShadow::getBoundingSphere")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) void uSpotShadow::allocateShadowMap(u32 shadowMapType, u32 mapSize, nDraw::Texture* * depthMap, nDraw::Texture* * tempMap, nDraw::Texture* * depthStencil, bool cache, sShadow::SharedTexture& sharedTexture, u32& rt_offset, u32& ds_offset, bool scratch, u32& rtOffsetScratch, u32& dsOffsetScratch) {
+    DDON_STUB("uSpotShadow::allocateShadowMap")
+    /* stub */
+}
+
+__attribute__((weak)) void uSpotShadow::drawSpot(cDraw* pdraw) {
+    DDON_STUB("uSpotShadow::drawSpot")
+    /* stub */
+}
+
+__attribute__((weak)) void uSpotShadow::restoreShadowMapFromCache(cDraw* pdraw) {
+    DDON_STUB("uSpotShadow::restoreShadowMapFromCache")
+    /* stub */
+}
+
+__attribute__((weak)) void uSpotShadow::createShadowMap() {
+    DDON_STUB("uSpotShadow::createShadowMap")
+    /* stub */
+}
+
+void uSpotShadow::releaseShadowMapSub() {
+    if (mSharedTexture.mRenderTarget != nullptr) {
+        mSharedTexture.mRenderTarget->release();
+        mSharedTexture.mRenderTarget = nullptr;
+    }
+    if (mSharedTexture.mDepthStencil == nullptr) {
+        return;
+    }
+    mSharedTexture.mDepthStencil->release();
+    mSharedTexture.mDepthStencil = nullptr;
+}
+
+void uSpotShadow::drawSub(cDraw* pdraw) {
+    if (mManagedType != 0) {
+        if ((sShadow::mpInstance) != nullptr) {
+            (sShadow::mpInstance)->sShadow::issueOcclusionQuery(pdraw, static_cast<const uShadow*>(this));
+        }
+    }
+    drawSpot(pdraw);
+}
+
+__attribute__((weak)) void uSpotShadow::setupCasterDrawContext(cDraw* pdraw) {
+    DDON_STUB("uSpotShadow::setupCasterDrawContext")
+    /* stub */
+}
+
+__attribute__((weak)) void uSpotShadow::makeMipMap(cDraw* pdraw, nDraw::Texture* pdepth, nDraw::Texture* ptemp) {
+    DDON_STUB("uSpotShadow::makeMipMap")
+    /* stub */
+}
+
+__attribute__((weak)) bool uSpotShadow::getBoundingVolume(cConvexBoundingVolume* * volume) const {
+    DDON_STUB("uSpotShadow::getBoundingVolume")
+    return {};
+}
+
+__attribute__((weak)) void uSpotShadow::beginBranchCaster(cDraw* pdraw, uShadow::ShadowMap& shadowMap) {
+    DDON_STUB("uSpotShadow::beginBranchCaster")
+    /* stub */
+}
+
+__attribute__((weak)) bool uSpotShadow::checkValidShadowMapCacheSub() {
+    DDON_STUB("uSpotShadow::checkValidShadowMapCacheSub")
+    return {};
+}
+
+__attribute__((weak)) void uSpotShadow::setupViewIndependentReceiveState(uShadow::ShadowViewIndependentReceiveState& state) const {
+    DDON_STUB("uSpotShadow::setupViewIndependentReceiveState")
+    /* stub */
+}
+
+__attribute__((weak)) void uSpotShadow::setupViewDependentReceiveState(cDraw* pdraw, uShadow::ShadowReceiveParam& param, bool enableFrustum) {
+    DDON_STUB("uSpotShadow::setupViewDependentReceiveState")
+    /* stub */
+}
+
+inline uSpotShadow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSpotShadow::MyDTI uSpotShadow::DTI("uSpotShadow", &::uShadow::DTI, 896ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* uSpotShadow::MyDTI::newInstance() const {
+    DDON_STUB("uSpotShadow::MyDTI::newInstance")
     return nullptr;
 }
 

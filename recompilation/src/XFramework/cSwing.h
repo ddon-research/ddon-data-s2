@@ -181,3 +181,7 @@ inline void* cSwing::operator new(size_t sz, u32 align) {
 inline void cSwing::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cSwing::DTI)->memFree(p_addr);
 }
+
+inline void cSwingModel::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cSwingModel::DTI)->memFree(p_addr);
+}

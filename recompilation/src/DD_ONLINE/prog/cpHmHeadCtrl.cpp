@@ -14,6 +14,8 @@
 #include "cpActionManager.h"
 #include "cpComponent.h"
 #include "cpHeadCtrl.h"
+#include "cpLockOn.h"
+#include "cpRootComponent.h"
 #include "nDDOUtility.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -21,8 +23,10 @@
 #include "sSetManager.h"
 #include "sSoundManager.h"
 #include "sTalkManager.h"
+#include "../../XFramework/uBaseModel.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
+#include "uHumanEnemy.h"
 #include "../../XFramework/uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

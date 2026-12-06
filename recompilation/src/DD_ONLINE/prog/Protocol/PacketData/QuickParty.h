@@ -82,3 +82,19 @@ inline MtAllocator* CDataQuickPartyMatching::getAllocator() {
 inline void* CDataQuickPartyMatching::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataQuickPartyMatching::DTI)->memAlloc(sz, align, ::CDataQuickPartyMatching::DTI.::MtDTI::getID());
 }
+
+template <> inline int nPacket::Write<CDataQuickPartyMatching>(CPacket& packet, const CDataQuickPartyMatching& d) {
+    if (::nPacket::Write(packet, d.m_unParam1) != 0) {
+        if (::nPacket::Write(packet, d.m_unParam2) != 0) {
+            if (::nPacket::Write(packet, d.m_bIsJobBalance) != 0) {
+                if (::nPacket::Write(packet, d.m_bIsLevelBalance) != 0) {
+                    if (::nPacket::Write(packet, d.m_bIsLeader) != 0) {
+                        *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}

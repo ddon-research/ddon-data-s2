@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "uWeapon.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +13,8 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "cDelegate.h"
+#include "cOcdBase.h"
+#include "cOcdEnchant.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpCharacterEdit.h"
@@ -20,6 +24,7 @@
 #include "rDDOModelMontage.h"
 #include "../../XFramework/rModel.h"
 #include "rNpcConstItem.h"
+#include "rWeaponOffset.h"
 #include "rWeaponResTable.h"
 #include "sArchiveManager.h"
 #include "sGame.h"

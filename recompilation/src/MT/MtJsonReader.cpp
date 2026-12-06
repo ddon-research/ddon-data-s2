@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "MtJsonReader.h"
 #include "MtMemory.h"
 #include "MtString.h"

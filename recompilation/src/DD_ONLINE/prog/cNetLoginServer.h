@@ -27,6 +27,7 @@ class MtProperty;
 class MtPropertyList;
 class MtUI;
 class cCharacterData;
+class cSeedGameSvConnection;
 namespace nLoginSession { class CPacket_L2C_GET_CHARACTER_LIST_RES; }
 namespace nLoginSession { class CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC; }
 namespace nLoginSession { class CPacket_L2C_GET_GAME_SERVER_LIST_RES; }
@@ -55,6 +56,7 @@ using u8 = unsigned char;
 
 class cNetLoginServer : public MtObject
 {
+    friend class cSeedGameSvConnection;
     friend class cSeedLoginSvConnection;
 public:
     enum
@@ -512,6 +514,14 @@ inline cNetLoginServer* cSeedLoginSvConnection::getManager() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void cNetLoginServer::reqSpecialFreeMsg(MT_CTSTR pMsg, bool isLogout, bool isReturnLauncher) {
+    reqSpecialErrorCore(-1, pMsg, nullptr, isLogout, isReturnLauncher);
+}
+
+inline void cNetLoginServer::setIsWaitDecideCharacter(bool flag) {
+    mIsWaitDecideCharacter = flag;
+}
 
 inline MtAllocator* cNetLoginServer::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cNetLoginServer::DTI);

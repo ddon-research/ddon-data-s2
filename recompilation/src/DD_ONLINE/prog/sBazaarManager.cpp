@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "sBazaarManager.h"
 #include "Protocol/PacketData/Bazaar.h"
 #include "Protocol/PacketData/Character.h"
@@ -1181,8 +1182,10 @@ void sBazaarManager::cBazaarItemInfoData::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) MT_CTSTR sBazaarManager::cBazaarItemInfoData::getExhibitTimeStr() {
-    DDON_STUB("sBazaarManager::cBazaarItemInfoData::getExhibitTimeStr")
-    return {};
+    // workaround
+    MtTime rTime(*reinterpret_cast<const MtTime*>(&mTime));
+    cGUIUtility::makeDateTimeString(rTime, mExhibitTimeStr, 0x3e);
+    return mExhibitTimeStr.ptr();
 }
 
 inline sBazaarManager::cBazaarItemInfoData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

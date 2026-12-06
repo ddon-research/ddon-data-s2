@@ -27,6 +27,7 @@ class cGUIObjPolygon;
 class rGUI;
 class uGUIArisenCard;
 class uGUIBase;
+class uGUICharacter;
 class uGUIItemBase01;
 class uGUISkill;
 
@@ -44,6 +45,7 @@ using u32 = unsigned int;
 class uGUIPopCmd01 : public uGUIPopBase
 {
     friend class uGUIArisenCard;
+    friend class uGUICharacter;
     friend class uGUIItemBase01;
     friend class uGUISkill;
 public:
@@ -241,4 +243,8 @@ inline MtAllocator* uGUIPopCmd01::getAllocator() {
 
 inline void uGUIPopCmd01::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopCmd01::DTI)->memFree(p_addr);
+}
+
+inline void uGUIPopCmd01::cItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIPopCmd01::cItem::DTI)->memFree(p_addr);
 }

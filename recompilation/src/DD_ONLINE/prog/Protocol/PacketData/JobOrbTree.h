@@ -141,3 +141,38 @@ inline MtAllocator* CDataJobOrbDevoteElement::getAllocator() {
 inline MtAllocator* CDataJobOrbTreeStatus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataJobOrbTreeStatus::DTI);
 }
+
+template <>
+inline int nPacket::Read<CDataJobOrbDevoteElement>(CPacket& packet, CDataJobOrbDevoteElement& d) {
+    if (::nPacket::Read(packet, d.m_unElementID) != 0) {
+        if (::nPacket::Read(packet, d.m_ucJobID) != 0) {
+            if (::nPacket::Read(packet, d.m_unRequireOrb) != 0) {
+                if (::nPacket::Read(packet, d.m_ucOrbRewardType) != 0) {
+                    if (::nPacket::Read(packet, d.m_unParamID) != 0) {
+                        if (::nPacket::Read(packet, d.m_unParamValue) != 0) {
+                            if (::nPacket::Read(packet, d.m_unPosX) != 0) {
+                                if (::nPacket::Read(packet, d.m_unPosY) != 0) {
+                                    if (::nPacket::Read(packet, d.m_bIsReleased) != 0) {
+                                        if (::nPacket::Read(packet, d.m_RequireElementIDList) != 0) {
+                                            return ::nPacket::Read(packet, d.m_RequireQuestList) != 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataJobOrbTreeStatus>(CPacket& packet, CDataJobOrbTreeStatus& d) {
+    if (::nPacket::Read(packet, d.m_ucJobID) != 0) {
+        if (::nPacket::Read(packet, d.m_bIsReleased) != 0) {
+            return ::nPacket::Read(packet, d.m_fRate) != 0;
+        }
+    }
+    return 0;
+}

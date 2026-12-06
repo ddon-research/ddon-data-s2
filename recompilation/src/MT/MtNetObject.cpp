@@ -27,8 +27,11 @@ void* MtNetObject::operator new(size_t sz, u32 align) {
 }
 
 MtNetObject::MtNetObject() {
-    DDON_STUB("MtNetObject::MtNetObject")
-    /* stub */
+    mIsThreadSafe = true;
+    mFatal.mCause = 0;
+    mFatal.mNative = 0;
+    mLockCount = 0;
+    mFatal.mNo = 0;
 }
 
 MtNetObject::~MtNetObject() {
@@ -124,8 +127,7 @@ inline MtNetObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 MtNetObject::MyDTI MtNetObject::DTI("MtNetObject", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtNetObject::MyDTI::newInstance() const {
-    DDON_STUB("MtNetObject::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtNetObject::MyDTI::newInstance() const {
+    return new (16u) MtNetObject;
 }
 

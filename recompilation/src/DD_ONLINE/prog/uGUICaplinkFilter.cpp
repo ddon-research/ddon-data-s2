@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUICaplinkFilter.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -9,6 +10,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cCaplinkContext.h"
+#include "../../XFramework/cCaplinkDataDef.h"
 #include "../../XFramework/cCaplinkFriendTagFree.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -368,4 +370,6 @@ __attribute__((weak)) MtObject* uGUICaplinkFilter::cListInfo::MyDTI::newInstance
     DDON_STUB("uGUICaplinkFilter::cListInfo::MyDTI::newInstance")
     return nullptr;
 }
+
+template MtTypedArray<nCaplink::cFreeTagAliveInfo>::~MtTypedArray();
 

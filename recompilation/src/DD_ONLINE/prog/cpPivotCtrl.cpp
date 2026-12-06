@@ -5,6 +5,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "../../XFramework/uCoord.h"

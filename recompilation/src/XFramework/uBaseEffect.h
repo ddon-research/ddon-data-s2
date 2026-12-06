@@ -26,7 +26,11 @@ class cDraw;
 class cEffectJoint;
 class cEffectTransparency;
 class cParticleGenerator;
+class cParticleGeneratorMassBillboard;
+class cParticleGeneratorPoint;
 class cParticleManager;
+class cParticleNode;
+class cParticleNodeInfinite;
 class cUnit;
 namespace nPrim { struct Material; }
 class rEffectList;
@@ -50,7 +54,11 @@ class uBaseEffect : public uCoord
 {
     friend class cEffectJoint;
     friend class cParticleGenerator;
+    friend class cParticleGeneratorMassBillboard;
+    friend class cParticleGeneratorPoint;
     friend class cParticleManager;
+    friend class cParticleNode;
+    friend class cParticleNodeInfinite;
     friend class sEffectExt;
 public:
     enum BASE_STATUS

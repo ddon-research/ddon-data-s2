@@ -7,7 +7,9 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "Protocol/PacketData/Quest.h"
+#include "cActiveQuestManager.h"
 #include "cNetGameServer.h"
 #include "cNetSessionManager.h"
 #include "cQuestResourceLoadManager.h"
@@ -21,6 +23,33 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+const MtDTI& cQuestSvReqCancelActiveQuest::getDTI() const {
+    return cQuestSvReqCancelActiveQuest::DTI;
+}
+
+u32 cQuestSvReqCancelActiveQuest::getComId() const {
+    return 141;
+}
+
+__attribute__((weak)) bool cQuestSvReqCancelActiveQuest::serverRequest() const {
+    DDON_STUB("cQuestSvReqCancelActiveQuest::serverRequest")
+    return {};
+}
+
+bool cQuestSvReqCancelActiveQuest::isScheduleIdSame(nQuest::SCHEDULE_ID scheduleId) const {
+    bool t0 = scheduleId.nQuest::SCHEDULE_ID::operator==(mScheduleId);
+    return t0;
+}
+
+inline cQuestSvReqCancelActiveQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqCancelActiveQuest::MyDTI cQuestSvReqCancelActiveQuest::DTI("cQuestSvReqCancelActiveQuest", &::cQuestSvRequest::DTI, 56ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cQuestSvReqCancelActiveQuest::MyDTI::newInstance() const {
+    DDON_STUB("cQuestSvReqCancelActiveQuest::MyDTI::newInstance")
+    return nullptr;
+}
 
 const MtDTI& cQuestSvReqCycleContentsPlayEnd::getDTI() const {
     return cQuestSvReqCycleContentsPlayEnd::DTI;
@@ -109,6 +138,117 @@ MtObject* cQuestSvReqGetAreaBonusList::MyDTI::newInstance() const {
     return new (16u) cQuestSvReqGetAreaBonusList;
 }
 
+const MtDTI& cQuestSvReqGetAreaQuestInfoList::getDTI() const {
+    return cQuestSvReqGetAreaQuestInfoList::DTI;
+}
+
+u32 cQuestSvReqGetAreaQuestInfoList::getComId() const {
+    return 371;
+}
+
+bool cQuestSvReqGetAreaQuestInfoList::serverRequest() const {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaQuestInfoList(mAreaNo);
+}
+
+inline cQuestSvReqGetAreaQuestInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqGetAreaQuestInfoList::MyDTI cQuestSvReqGetAreaQuestInfoList::DTI("cQuestSvReqGetAreaQuestInfoList", &::cQuestSvRequest::DTI, 48ul, 0u, 0u);
+
+MtObject* cQuestSvReqGetAreaQuestInfoList::MyDTI::newInstance() const {
+    return new (16u) cQuestSvReqGetAreaQuestInfoList;
+}
+
+const MtDTI& cQuestSvReqGetCycleContentsBorderRewardList::getDTI() const {
+    return cQuestSvReqGetCycleContentsBorderRewardList::DTI;
+}
+
+u32 cQuestSvReqGetCycleContentsBorderRewardList::getComId() const {
+    return 166;
+}
+
+__attribute__((weak)) bool cQuestSvReqGetCycleContentsBorderRewardList::serverRequest() const {
+    DDON_STUB("cQuestSvReqGetCycleContentsBorderRewardList::serverRequest")
+    return {};
+}
+
+bool cQuestSvReqGetCycleContentsBorderRewardList::isScheduleIdSame(nQuest::SCHEDULE_ID scheduleId) const {
+    bool t0 = scheduleId.nQuest::SCHEDULE_ID::operator==(mScheduleId);
+    return t0;
+}
+
+__attribute__((weak)) void cQuestSvReqGetCycleContentsBorderRewardList::executeCallbackFunc(u32 errorCode) {
+    DDON_STUB("cQuestSvReqGetCycleContentsBorderRewardList::executeCallbackFunc")
+    /* stub */
+}
+
+inline cQuestSvReqGetCycleContentsBorderRewardList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqGetCycleContentsBorderRewardList::MyDTI cQuestSvReqGetCycleContentsBorderRewardList::DTI("cQuestSvReqGetCycleContentsBorderRewardList", &::cQuestSvRequest::DTI, 56ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cQuestSvReqGetCycleContentsBorderRewardList::MyDTI::newInstance() const {
+    DDON_STUB("cQuestSvReqGetCycleContentsBorderRewardList::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cQuestSvReqGetCycleContentsPointList::getDTI() const {
+    return cQuestSvReqGetCycleContentsPointList::DTI;
+}
+
+u32 cQuestSvReqGetCycleContentsPointList::getComId() const {
+    return 200;
+}
+
+__attribute__((weak)) bool cQuestSvReqGetCycleContentsPointList::serverRequest() const {
+    DDON_STUB("cQuestSvReqGetCycleContentsPointList::serverRequest")
+    return {};
+}
+
+bool cQuestSvReqGetCycleContentsPointList::isScheduleIdSame(nQuest::SCHEDULE_ID scheduleId) const {
+    bool t0 = scheduleId.nQuest::SCHEDULE_ID::operator==(mScheduleId);
+    return t0;
+}
+
+inline cQuestSvReqGetCycleContentsPointList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqGetCycleContentsPointList::MyDTI cQuestSvReqGetCycleContentsPointList::DTI("cQuestSvReqGetCycleContentsPointList", &::cQuestSvRequest::DTI, 56ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cQuestSvReqGetCycleContentsPointList::MyDTI::newInstance() const {
+    DDON_STUB("cQuestSvReqGetCycleContentsPointList::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cQuestSvReqGetCycleContentsRankingRewardList::getDTI() const {
+    return cQuestSvReqGetCycleContentsRankingRewardList::DTI;
+}
+
+u32 cQuestSvReqGetCycleContentsRankingRewardList::getComId() const {
+    return 167;
+}
+
+__attribute__((weak)) bool cQuestSvReqGetCycleContentsRankingRewardList::serverRequest() const {
+    DDON_STUB("cQuestSvReqGetCycleContentsRankingRewardList::serverRequest")
+    return {};
+}
+
+bool cQuestSvReqGetCycleContentsRankingRewardList::isScheduleIdSame(nQuest::SCHEDULE_ID scheduleId) const {
+    bool t0 = scheduleId.nQuest::SCHEDULE_ID::operator==(mScheduleId);
+    return t0;
+}
+
+__attribute__((weak)) void cQuestSvReqGetCycleContentsRankingRewardList::executeCallbackFunc(u32 errorCode) {
+    DDON_STUB("cQuestSvReqGetCycleContentsRankingRewardList::executeCallbackFunc")
+    /* stub */
+}
+
+inline cQuestSvReqGetCycleContentsRankingRewardList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqGetCycleContentsRankingRewardList::MyDTI cQuestSvReqGetCycleContentsRankingRewardList::DTI("cQuestSvReqGetCycleContentsRankingRewardList", &::cQuestSvRequest::DTI, 56ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cQuestSvReqGetCycleContentsRankingRewardList::MyDTI::newInstance() const {
+    DDON_STUB("cQuestSvReqGetCycleContentsRankingRewardList::MyDTI::newInstance")
+    return nullptr;
+}
+
 const MtDTI& cQuestSvReqGetLightQuestList::getDTI() const {
     return cQuestSvReqGetLightQuestList::DTI;
 }
@@ -127,6 +267,26 @@ cQuestSvReqGetLightQuestList::MyDTI cQuestSvReqGetLightQuestList::DTI("cQuestSvR
 
 MtObject* cQuestSvReqGetLightQuestList::MyDTI::newInstance() const {
     return new (16u) cQuestSvReqGetLightQuestList;
+}
+
+const MtDTI& cQuestSvReqGetMainQuestList::getDTI() const {
+    return cQuestSvReqGetMainQuestList::DTI;
+}
+
+u32 cQuestSvReqGetMainQuestList::getComId() const {
+    return 120;
+}
+
+bool cQuestSvReqGetMainQuestList::serverRequest() const {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMainQuestList();
+}
+
+inline cQuestSvReqGetMainQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqGetMainQuestList::MyDTI cQuestSvReqGetMainQuestList::DTI("cQuestSvReqGetMainQuestList", &::cQuestSvRequest::DTI, 40ul, 0u, 0u);
+
+MtObject* cQuestSvReqGetMainQuestList::MyDTI::newInstance() const {
+    return new (16u) cQuestSvReqGetMainQuestList;
 }
 
 const MtDTI& cQuestSvReqGetPartyQuestProgressInfo::getDTI() const {
@@ -299,6 +459,26 @@ MtObject* cQuestSvReqGetTutorialQuestList::MyDTI::newInstance() const {
     return new (16u) cQuestSvReqGetTutorialQuestList;
 }
 
+const MtDTI& cQuestSvReqGetWorldManageQuestList::getDTI() const {
+    return cQuestSvReqGetWorldManageQuestList::DTI;
+}
+
+u32 cQuestSvReqGetWorldManageQuestList::getComId() const {
+    return 123;
+}
+
+bool cQuestSvReqGetWorldManageQuestList::serverRequest() const {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getWorldManageQuestList();
+}
+
+inline cQuestSvReqGetWorldManageQuestList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqGetWorldManageQuestList::MyDTI cQuestSvReqGetWorldManageQuestList::DTI("cQuestSvReqGetWorldManageQuestList", &::cQuestSvRequest::DTI, 40ul, 0u, 0u);
+
+MtObject* cQuestSvReqGetWorldManageQuestList::MyDTI::newInstance() const {
+    return new (16u) cQuestSvReqGetWorldManageQuestList;
+}
+
 const MtDTI& cQuestSvReqGpCompleteLightQuestList::getDTI() const {
     return cQuestSvReqGpCompleteLightQuestList::DTI;
 }
@@ -317,6 +497,33 @@ cQuestSvReqGpCompleteLightQuestList::MyDTI cQuestSvReqGpCompleteLightQuestList::
 
 MtObject* cQuestSvReqGpCompleteLightQuestList::MyDTI::newInstance() const {
     return new (16u) cQuestSvReqGpCompleteLightQuestList;
+}
+
+const MtDTI& cQuestSvReqLeaderQuestProgress::getDTI() const {
+    return cQuestSvReqLeaderQuestProgress::DTI;
+}
+
+u32 cQuestSvReqLeaderQuestProgress::getComId() const {
+    return 143;
+}
+
+__attribute__((weak)) bool cQuestSvReqLeaderQuestProgress::serverRequest() const {
+    DDON_STUB("cQuestSvReqLeaderQuestProgress::serverRequest")
+    return {};
+}
+
+bool cQuestSvReqLeaderQuestProgress::isScheduleIdSame(nQuest::SCHEDULE_ID scheduleId) const {
+    bool t0 = scheduleId.nQuest::SCHEDULE_ID::operator==(mScheduleId);
+    return t0;
+}
+
+inline cQuestSvReqLeaderQuestProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqLeaderQuestProgress::MyDTI cQuestSvReqLeaderQuestProgress::DTI("cQuestSvReqLeaderQuestProgress", &::cQuestSvRequest::DTI, 64ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cQuestSvReqLeaderQuestProgress::MyDTI::newInstance() const {
+    DDON_STUB("cQuestSvReqLeaderQuestProgress::MyDTI::newInstance")
+    return nullptr;
 }
 
 const MtDTI& cQuestSvReqQuestCancel::getDTI() const {
@@ -565,6 +772,33 @@ cQuestSvReqSendLeaderWaitOrderQuestList::MyDTI cQuestSvReqSendLeaderWaitOrderQue
 
 __attribute__((weak)) MtObject* cQuestSvReqSendLeaderWaitOrderQuestList::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cQuestSvReqSendLeaderWaitOrderQuestList::DTI)->memAlloc(sizeof(cQuestSvReqSendLeaderWaitOrderQuestList), 16u, cQuestSvReqSendLeaderWaitOrderQuestList::DTI.getID())) cQuestSvReqSendLeaderWaitOrderQuestList;
+}
+
+const MtDTI& cQuestSvReqSetActiveQuest::getDTI() const {
+    return cQuestSvReqSetActiveQuest::DTI;
+}
+
+u32 cQuestSvReqSetActiveQuest::getComId() const {
+    return 140;
+}
+
+__attribute__((weak)) bool cQuestSvReqSetActiveQuest::serverRequest() const {
+    DDON_STUB("cQuestSvReqSetActiveQuest::serverRequest")
+    return {};
+}
+
+bool cQuestSvReqSetActiveQuest::isScheduleIdSame(nQuest::SCHEDULE_ID scheduleId) const {
+    bool t0 = scheduleId.nQuest::SCHEDULE_ID::operator==(mScheduleId);
+    return t0;
+}
+
+inline cQuestSvReqSetActiveQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqSetActiveQuest::MyDTI cQuestSvReqSetActiveQuest::DTI("cQuestSvReqSetActiveQuest", &::cQuestSvRequest::DTI, 56ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cQuestSvReqSetActiveQuest::MyDTI::newInstance() const {
+    DDON_STUB("cQuestSvReqSetActiveQuest::MyDTI::newInstance")
+    return nullptr;
 }
 
 const MtDTI& cQuestSvReqStartQuestTime::getDTI() const {

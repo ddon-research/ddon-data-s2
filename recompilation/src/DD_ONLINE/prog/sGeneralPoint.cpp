@@ -1,9 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <sce_atomic.h>
+#include <string.h>
 #include "sGeneralPoint.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
+#include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cGeneralPoint.h"

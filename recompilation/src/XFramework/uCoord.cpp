@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "uCoord.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"

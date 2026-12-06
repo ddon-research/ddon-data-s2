@@ -396,3 +396,23 @@ MtObject* cpErosionEnemySmall::MyDTI::newInstance() const {
     return new (16u) cpErosionEnemySmall;
 }
 
+const MtDTI& cpErosionSuperEnemySmall::getDTI() const {
+    return cpErosionSuperEnemySmall::DTI;
+}
+
+void* cpErosionSuperEnemySmall::operator new(size_t sz, u32 align) {
+    return cpErosionSuperEnemySmall::getAllocator()->memAlloc(sz, align, cpErosionSuperEnemySmall::DTI.getID());
+}
+
+cpErosionSuperEnemySmall::cpErosionSuperEnemySmall() {
+    mErosionSmallType = nErosionEnemySmall::EROSION_TYPE_SMALL_SUPER;
+}
+
+inline cpErosionSuperEnemySmall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpErosionSuperEnemySmall::MyDTI cpErosionSuperEnemySmall::DTI("cpErosionSuperEnemySmall", &::cpErosionEnemySmall::DTI, 232ul, 0u, 0u);
+
+MtObject* cpErosionSuperEnemySmall::MyDTI::newInstance() const {
+    return new (16u) cpErosionSuperEnemySmall;
+}
+

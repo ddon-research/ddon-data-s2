@@ -4,6 +4,7 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../XFramework/sCollision.h"
 #include "../../XFramework/uModel.h"
 #ifndef DDON_STUB

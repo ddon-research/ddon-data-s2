@@ -16,8 +16,10 @@
 #include "cpHpDamageCtrl.h"
 #include "cpOcdCtrl.h"
 #include "../../generated/shared/nEnemy.h"
+#include "rCalcDamage.h"
 #include "rCharParamEnemy.h"
 #include "rEmLvUpParam.h"
+#include "rNamedParam.h"
 #include "rRegionStatusParam.h"
 #include "sObjCollision.h"
 #include "sObjCondition.h"
@@ -98,8 +100,35 @@ __attribute__((weak)) void cpEmParamCtrl::calcSetStatus(cpEmParamCtrl::PARAM_TYP
 }
 
 __attribute__((weak)) void cpEmParamCtrl::calcOcdEnduranceMax(u32 OcdUID, nEnemy::PARAM_RESET_TYPE resetType) {
-    DDON_STUB("cpEmParamCtrl::calcOcdEnduranceMax")
-    /* stub */
+    // workaround
+    alignas(stTempInfoSet) unsigned char t1[sizeof(stTempInfoSet)] = {};
+    stTempInfoSet& tempInfo = *reinterpret_cast<stTempInfoSet*>(t1);
+    
+    if (mpEnemy == nullptr || mpEnemy->getHpDamageCtrlPtr() == nullptr) {
+        return;
+    }
+    auto* t2 = mpEnemy->getCharaParamEnemy();
+    if (t2 == nullptr) {
+        return;
+    }
+    auto* t3 = t2->getCharParamEnemy();
+    if (t3 == nullptr) {
+        return;
+    }
+    auto* t4 = mpEnemy->getOcdCtrlPtr();
+    if (t4 == nullptr || mpEnemy->mpEmLvUpCtrl == nullptr) {
+        return;
+    }
+    auto* t5 = mpEnemy->mpEmLvUpCtrl->getLvUpParam();
+    if (t5 == nullptr) {
+        return;
+    }
+    
+    tempInfo.mpEnemyParam = t3;
+    tempInfo.mpOcdCtrl = t4;
+    tempInfo.mpLvUpParam = t5;
+    bool isReset = resetType != nEnemy::PARAM_RESET_TYPE_OCD;
+    calcOcdEnduranceMax(OcdUID, tempInfo, isReset);
 }
 
 __attribute__((weak)) void cpEmParamCtrl::callCalcFunc(cpEmParamCtrl::PARAM_TYPE type, cpEmParamCtrl::stTempInfoSet tempInfo, nEnemy::PARAM_RESET_TYPE resetType) {

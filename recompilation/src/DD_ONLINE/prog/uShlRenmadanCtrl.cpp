@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uShlRenmadanCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +12,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "cEfcHandle.h"
 #include "../../XFramework/cUnit.h"
+#include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nShlStick.h"
@@ -18,6 +20,7 @@
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "sSetManager.h"
+#include "../../XFramework/uBaseModel.h"
 #include "uDDOModel.h"
 #include "uShlBase.h"
 #include "uShlHoming.h"

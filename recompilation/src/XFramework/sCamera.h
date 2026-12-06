@@ -286,3 +286,7 @@ inline void sCamera::operator delete(void* p_addr) {
 inline void* sCamera::Viewport::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::sCamera::Viewport::DTI)->memAlloc(sz, align, ::sCamera::Viewport::DTI.::MtDTI::mID);
 }
+
+inline void sCamera::Viewport::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sCamera::Viewport::DTI)->memFree(p_addr);
+}

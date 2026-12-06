@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpDDMrlMgr.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,6 +18,7 @@
 #include "../../XFramework/nDrawMaterial.h"
 #include "rOutlineParamList.h"
 #include "sEffectExt.h"
+#include "uArmor.h"
 #include "../../XFramework/uBaseModel.h"
 #include "uDDOActorModel.h"
 #include "uDDOModel.h"

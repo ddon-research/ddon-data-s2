@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uShlGeneErosionTentacle.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -79,7 +80,7 @@ void cShlParamGeneErosionTentacle::copy(const cShlParamBase* pParamBase) {
     const cShlParamGeneErosionTentacle* pParam = static_cast<const cShlParamGeneErosionTentacle*>(pParamBase);
     mWaitTime = pParam->mWaitTime;
     mStartWaitTime = pParam->mStartWaitTime;
-    mFlgReqTentacleNoticeSe = static_cast<bool>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pParamBase) + 392));
+    mFlgReqTentacleNoticeSe = *reinterpret_cast<const bool*>(reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pParamBase) + 392));
 }
 
 __attribute__((weak)) void cShlParamGeneErosionTentacle::addShlList(const cShlParamGeneErosionTentacle* pParam) {

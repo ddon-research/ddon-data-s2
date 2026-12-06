@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "MtAllocator.h"
 #include "MtDTI.h"
 #include "MtMemory.h"
@@ -11,6 +14,11 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+MtDefaultAllocator::~MtDefaultAllocator() {
+    DDON_STUB("MtDefaultAllocator::~MtDefaultAllocator")
+    /* stub */
+}
 
 const MtDTI& MtAllocator::getDTI() const {
     return MtAllocator::DTI;
@@ -85,11 +93,6 @@ const MtDTI& MtDefaultAllocator::getDTI() const {
 
 MtDefaultAllocator::MtDefaultAllocator() {
     DDON_STUB("MtDefaultAllocator::MtDefaultAllocator")
-    /* stub */
-}
-
-MtDefaultAllocator::~MtDefaultAllocator() {
-    DDON_STUB("MtDefaultAllocator::~MtDefaultAllocator")
     /* stub */
 }
 

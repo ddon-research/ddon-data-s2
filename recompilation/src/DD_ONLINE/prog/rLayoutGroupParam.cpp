@@ -15,6 +15,7 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
+#include "../../MT/MtStream.h"
 #include "../../MT/MtString.h"
 #include "Protocol/PacketData/Stage.h"
 #include "cAreaHit.h"
@@ -26,6 +27,7 @@
 #include "../../XFramework/cResource.h"
 #include "cpComponent.h"
 #include "cpOmGather.h"
+#include "../../XFramework/nCollision.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "nDDOUtility.h"
 #include "nLayout.h"
@@ -408,7 +410,7 @@ void cGroupParam::setIsDisableSplit(bool b) {
 
 void cGroupParam::setSetMax(s32 no) {
     // Approximate from the ELF
-    mSetCondition.mSetCondition = static_cast<u32>(static_cast<unsigned long>(mSetCondition.mSetCondition & 0xFFFFFC03u) | static_cast<unsigned long>((no * 4) & 0x3FC));
+    mSetCondition.mSetCondition = static_cast<u32>(static_cast<unsigned long>(mSetCondition.mSetCondition & 0xFFFFFC03u) | static_cast<unsigned long>(static_cast<s32>(static_cast<unsigned int>(no) * 4) & 0x3FC));
 }
 
 void cGroupParam::setHasMarkerPos(bool b) {
@@ -837,8 +839,7 @@ inline cGroupParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cGroupParam::MyDTI cGroupParam::DTI("cGroupParam", &::MtObject::DTI, 800ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cGroupParam::MyDTI::newInstance() const {
-    DDON_STUB("cGroupParam::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cGroupParam;
 }
 
 const MtDTI& cGroupParam::cLifeArea::getDTI() const {

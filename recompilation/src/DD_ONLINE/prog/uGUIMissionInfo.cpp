@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIMissionInfo.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -9,6 +10,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "Protocol/PacketData/Quest.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cControl.h"
 #include "cEndContentsManager.h"
@@ -327,8 +329,39 @@ __attribute__((weak)) void uGUIMissionInfo::settingItemInit(f32 offset) {
 }
 
 __attribute__((weak)) void uGUIMissionInfo::updateItem() {
-    DDON_STUB("uGUIMissionInfo::updateItem")
-    /* stub */
+    // Approximate from the ELF
+    if (mItemArray.mLength != 0) {
+        for (unsigned int i0_8 = 0;;) {
+            static_cast<cItem*>(mItemArray.getBuffer()[static_cast<int>(i0_8)])->mRefItem.uGUIBase::cReferenceUIIconItem::update();
+            MtObject* t0 = mItemArray.getBuffer()[static_cast<int>(i0_8)];
+            if (i0_8 < mItemNum) {
+                if (static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[0] != nullptr) {
+                    static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[0]->cGUIInstance::setVisible(true);
+                }
+                if (static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[1] != nullptr) {
+                    static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[1]->cGUIInstance::setVisible(true);
+                }
+                if (static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[2] != nullptr) {
+                    static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[2]->cGUIInstance::setVisible(true);
+                }
+            } else {
+                if (static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[0] != nullptr) {
+                    static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[0]->cGUIInstance::setVisible(false);
+                }
+                if (static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[1] != nullptr) {
+                    static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[1]->cGUIInstance::setVisible(false);
+                }
+                if (static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[2] != nullptr) {
+                    static_cast<cItem*>(t0)->mRefItem.mpInstances.elems[2]->cGUIInstance::setVisible(false);
+                }
+            }
+            if ((i0_8 + 1u) < mItemArray.mLength) {
+                i0_8 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIMissionInfo::updateCharges() {

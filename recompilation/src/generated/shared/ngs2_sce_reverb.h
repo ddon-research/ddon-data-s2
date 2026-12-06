@@ -3,8 +3,15 @@
 #include <cstdint>
 #include <cstddef>
 
+// Dependencies
+#include "ngs2_system.h"
+
+// Forward declarations
+struct SceNgs2RackOption;
+
 // Declarations
 struct SceNgs2ReverbI3DL2Param;
+struct SceNgs2ReverbRackOption;
 
 // Type aliases from DWARF
 using __int32_t = int;
@@ -30,4 +37,12 @@ public:
     float density;  // offset: 0x30
     float HFReference;  // offset: 0x34
     uint32_t reserve[8];  // offset: 0x38
+};
+
+struct SceNgs2ReverbRackOption
+{
+public:
+    SceNgs2RackOption rackOption;  // offset: 0x0
+    uint32_t maxChannels;  // offset: 0x80
+    uint32_t reverbSize;  // offset: 0x84
 };

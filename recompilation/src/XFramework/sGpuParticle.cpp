@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "sGpuParticle.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtColor.h"
@@ -16,9 +19,11 @@
 #include "cResource.h"
 #include "cSystem.h"
 #include "nDraw.h"
+#include "nDrawConstantTable.h"
 #include "nDrawIndexBuffer.h"
 #include "nDrawResource.h"
 #include "nDrawVertexBuffer.h"
+#include "nPrim.h"
 #include "sScene.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -153,8 +158,13 @@ s32 sGpuParticle::Context::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPo
 }
 
 sGpuParticle::Context::~Context() {
-    DDON_STUB("sGpuParticle::Context::~Context")
-    /* stub */
+    if (mpNext != nullptr) {
+        mpNext->mpPrev = mpPrev;
+    }
+    if (mpPrev == nullptr) {
+        return;
+    }
+    mpPrev->mpNext = mpNext;
 }
 
 void sGpuParticle::Context::update(cDraw* p_draw) {

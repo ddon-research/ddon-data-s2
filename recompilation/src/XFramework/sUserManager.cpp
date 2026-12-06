@@ -5,9 +5,11 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtStlAllocator.h"
 #include "../MT/MtStlCustom.h"
 #include "cSystem.h"
+#include "cUserManagerListener.h"
 #include "../generated/shared/user_service_api.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

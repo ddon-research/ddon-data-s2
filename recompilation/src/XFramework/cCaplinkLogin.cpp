@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cCaplinkLogin.h"
 #include "../MT/MtMemory.h"
 #include "../MT/MtString.h"

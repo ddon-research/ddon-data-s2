@@ -8,6 +8,8 @@
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../MT/MtRegistry.h"
+#include "../../XFramework/cDraw.h"
 #include "../../XFramework/nDrawScene.h"
 #include "../../XFramework/sApp.h"
 #include "../../XFramework/sRender.h"

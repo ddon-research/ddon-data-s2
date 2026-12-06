@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cCameraGameTemplate.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -51,8 +52,13 @@ cCamExParamTemplate::~cCamExParamTemplate() {
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamTemplate::createCamImpInstance(uCameraGame* pCamera) const {
-    DDON_STUB("cCamExParamTemplate::createCamImpInstance")
-    return nullptr;
+    cCamImpTemplate* t1 = new (16) cCamImpTemplate();
+    constexpr size_t t2 = 0x20;
+    constexpr size_t t3 = 0x8;
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<u8*>(t1) + t2) = this;
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<u8*>(t1) + t3) = pCamera;
+    return t1;
 }
 
 __attribute__((weak)) void cCamExParamTemplate::copy(const cCamExParam* pParam) {

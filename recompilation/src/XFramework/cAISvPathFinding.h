@@ -481,3 +481,7 @@ inline void cAISvPathFinding::operator delete(void* p_addr) {
 inline void* cAISvPathFinding::Node::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAISvPathFinding::Node::DTI)->memAlloc(sz, align, ::cAISvPathFinding::Node::DTI.::MtDTI::mID);
 }
+
+inline void cAISvPathFinding::Node::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAISvPathFinding::Node::DTI)->memFree(p_addr);
+}

@@ -1,8 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "rQuestList.h"
-
-#include "rLayout.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
@@ -15,6 +13,8 @@
 #include "../../XFramework/cResource.h"
 #include "cSetInfo.h"
 #include "nLayout.h"
+
+#include "rLayout.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

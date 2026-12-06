@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIFreeGroupChat.h"
 #include "Protocol/PacketData/Community.h"
 #include "../../MT/MtAllocator.h"

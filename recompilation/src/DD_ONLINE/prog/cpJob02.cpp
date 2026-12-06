@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "cpJob02.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -8,10 +10,13 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "cCharParamEnemy.h"
+#include "cContext.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cDelegate.h"
 #include "cHitGeom.h"
+#include "cHitInfoAfter.h"
 #include "cHitNode.h"
 #include "cHumanActId.h"
 #include "cHumanAction.h"
@@ -34,6 +39,7 @@
 #include "cpMotionSe.h"
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
+#include "cpRootComponent.h"
 #include "cpScrCollision.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
@@ -43,6 +49,7 @@
 #include "nKeyCommand.h"
 #include "nObjCondition.h"
 #include "rAttackParam.h"
+#include "../../XFramework/rSoundRequest.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -61,6 +68,7 @@
 #include "sUnitManager.h"
 #include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCamera.h"
+#include "uCameraGame.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
@@ -68,6 +76,7 @@
 #include "uJobEquip.h"
 #include "../../XFramework/uModel.h"
 #include "uShlBakuensen.h"
+#include "uShlBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

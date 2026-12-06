@@ -4,6 +4,12 @@
 #include "../MT/MtCollisionDefine.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtDataReader.h"
+#include "../MT/MtDataWriter.h"
+#include "../MT/MtGeomCapsule.h"
+#include "../MT/MtGeomCylinder.h"
+#include "../MT/MtGeomLineSweptSphere.h"
+#include "../MT/MtGeomOBB.h"
+#include "../MT/MtGeomSphere.h"
 #include "../MT/MtGeometry3D.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -15,6 +21,7 @@
 #include "../MT/MtStream.h"
 #include "cResource.h"
 #include "nCollisionNode.h"
+#include "rMotionList.h"
 #include "uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

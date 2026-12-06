@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uFSMTask.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -7,6 +8,7 @@
 #include "../../MT/MtFilePath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
@@ -15,6 +17,7 @@
 #include "../../XFramework/cArea.h"
 #include "cFSMBase.h"
 #include "cFSMCore.h"
+#include "cFSMOrder.h"
 #include "../../XFramework/cUnit.h"
 #include "../../XFramework/rAIFSM.h"
 #include "../../XFramework/sArea.h"
@@ -62,8 +65,10 @@ __attribute__((weak)) bool cFSMTaskCtrl::addFSMTaskCamEvFromName(MT_CTSTR filePa
 }
 
 __attribute__((weak)) uFSMTask* cFSMTaskCtrl::createFSMTask() {
-    DDON_STUB("cFSMTaskCtrl::createFSMTask")
-    return nullptr;
+    uFSMTask* t1 = new (16) uFSMTask();
+    mFSMTaskList.add(t1);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(sUnitExt::ML_PREPROCESS), t1, sUnitExt::GPT_PREPROCESS);
+    return t1;
 }
 
 cFSMTaskCtrl::cFSMTaskCtrl() {

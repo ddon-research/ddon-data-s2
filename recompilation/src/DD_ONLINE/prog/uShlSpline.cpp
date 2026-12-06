@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "uShlSpline.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +12,7 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cUnit.h"
+#include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
 #include "../../XFramework/rCollisionHeightField.h"

@@ -76,8 +76,13 @@ bool rGeometry3::load(MtStream& in) {
 }
 
 __attribute__((weak)) bool rGeometry3::save(MtStream& out) {
-    DDON_STUB("rGeometry3::save")
-    return {};
+    const u32 FileMagic = 0x336F6567u;
+    const u32 FileVersion = 0x77CFDF9Cu;
+    out.write(&FileMagic, sizeof(FileMagic));
+    out.write(&FileVersion, sizeof(FileVersion));
+    
+    MtSerializer sz(65536);
+    return sz.serializeBinary(out, 0, this, MtSerializer::MODE_STATE, &rGeometry3::DTI);
 }
 
 MT_CTSTR rGeometry3::getExt() const {

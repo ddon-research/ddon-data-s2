@@ -29,7 +29,11 @@ class MtVector3;
 class MtVector4;
 class cBlendState;
 class cDraw;
+class cParticleGeneratorMassBillboard;
+class cParticleGeneratorPoint;
 class cParticleManager;
+class cParticleNode;
+class cParticleNodeInfinite;
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { class VertexBuffer; }
 namespace nPrim { struct Material; }
@@ -53,7 +57,11 @@ using u8 = unsigned char;
 
 class sGpuParticle : public cSystem
 {
+    friend class cParticleGeneratorMassBillboard;
+    friend class cParticleGeneratorPoint;
     friend class cParticleManager;
+    friend class cParticleNode;
+    friend class cParticleNodeInfinite;
 public:
     class MyDTI;
     class Context;
@@ -596,5 +604,9 @@ inline void* sGpuParticle::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtMemoryAllocator.h"
 
 inline void sGpuParticle::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sGpuParticle::DTI)->memFree(p_addr);
+}
+
+inline void sGpuParticle::Context::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGpuParticle::DTI)->memFree(p_addr);
 }

@@ -1,8 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ymath.h>
 #include "sOmManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +14,8 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
@@ -54,6 +59,7 @@
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "sGame.h"
+#include "sItemManager.h"
 #include "../../XFramework/sMain.h"
 #include "sPlayerManager.h"
 #include "sQuestManagerExt.h"
@@ -66,6 +72,7 @@
 #include "sWorldOffset.h"
 #include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCamera.h"
+#include "uCharacter.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "../../XFramework/uModel.h"
@@ -712,9 +719,80 @@ __attribute__((weak)) bool sOmManager::isInsideGrp(u32 group, const MtSphere& sh
     return {};
 }
 
-__attribute__((weak)) bool sOmManager::isInAtkOm(const MtVector3& realPos, f32 length) {
-    DDON_STUB("sOmManager::isInAtkOm")
-    return {};
+bool sOmManager::isInAtkOm(const MtVector3& realPos, f32 length) {
+    // Approximate from the ELF
+    u32 num = mRefOmCtrlArray.mLength;
+    bool b3_0;
+    if (num == 0) {
+        b3_0 = false;
+    } else {
+        for (unsigned int i0_3 = 0;;) {
+            MtObject* t0 = mRefOmCtrlArray.getBuffer()[static_cast<int>(i0_3)];
+            if (t0 != nullptr) {
+                if (static_cast<cOmControl*>(t0)->mpuModel != nullptr) {
+                    const cOmParam* t1 = static_cast<cOmControl*>(t0)->getOmParam();
+                    if (t1 != nullptr) {
+                        if (t1->mShotGroup == 0) {
+                            if (t1->mbAtk) {
+                                if (t1->mOmID <= 508160) {
+                                    if (static_cast<unsigned int>(t1->mOmID - 508000) <= 43) {
+                                        if (((0xF00C0100001ul >> static_cast<unsigned long>(static_cast<unsigned int>(t1->mOmID - 508000) & 63)) & 1ul) == 0) {
+                                            if (nDDOMath::isInSide(realPos, static_cast<cOmControl*>(t0)->mLot.mPos, length, -1.0f)) {
+                                                b3_0 = true;
+                                                return b3_0;
+                                            }
+                                        }
+                                    } else {
+                                        if (nDDOMath::isInSide(realPos, static_cast<cOmControl*>(t0)->mLot.mPos, length, -1.0f)) {
+                                            b3_0 = true;
+                                            return b3_0;
+                                        }
+                                    }
+                                } else {
+                                    if (t1->mOmID != 508161) {
+                                        if (nDDOMath::isInSide(realPos, static_cast<cOmControl*>(t0)->mLot.mPos, length, -1.0f)) {
+                                            b3_0 = true;
+                                            return b3_0;
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (t1->mOmID <= 508160) {
+                                if (static_cast<unsigned int>(t1->mOmID - 508000) <= 43) {
+                                    if (((0xF00C0100001ul >> static_cast<unsigned long>(static_cast<unsigned int>(t1->mOmID - 508000) & 63)) & 1ul) == 0) {
+                                        if (nDDOMath::isInSide(realPos, static_cast<cOmControl*>(t0)->mLot.mPos, length, -1.0f)) {
+                                            b3_0 = true;
+                                            return b3_0;
+                                        }
+                                    }
+                                } else {
+                                    if (nDDOMath::isInSide(realPos, static_cast<cOmControl*>(t0)->mLot.mPos, length, -1.0f)) {
+                                        b3_0 = true;
+                                        return b3_0;
+                                    }
+                                }
+                            } else {
+                                if (t1->mOmID != 508161) {
+                                    if (nDDOMath::isInSide(realPos, static_cast<cOmControl*>(t0)->mLot.mPos, length, -1.0f)) {
+                                        b3_0 = true;
+                                        return b3_0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if ((i0_3 + 1u) < num) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        b3_0 = false;
+    }
+    return b3_0;
 }
 
 u32 sOmManager::getAtkOmPosNum() {
@@ -908,9 +986,42 @@ __attribute__((weak)) s32 sOmManager::isCtrledEM(uCharacter* puc) {
     return {};
 }
 
-__attribute__((weak)) void sOmManager::getOmMapErase(u32 index, MtVector3& out_pos, MtVector3& out_rot, MtVector3& out_scale) {
-    DDON_STUB("sOmManager::getOmMapErase")
-    /* stub */
+void sOmManager::getOmMapErase(u32 index, MtVector3& out_pos, MtVector3& out_rot, MtVector3& out_scale) {
+    // Approximate from the ELF
+    if (index < mRefOmCtrlArray.mLength) {
+        MtObject* t0 = mRefOmCtrlArray.getBuffer()[static_cast<int>(index)];
+        if (t0 != nullptr) {
+            if (static_cast<cOmControl*>(t0)->mOmID == 522920) {
+                out_pos.x = static_cast<cOmControl*>(t0)->mLot.mPos.x;
+                out_pos.y = static_cast<cOmControl*>(t0)->mLot.mPos.y;
+                out_pos.z = static_cast<cOmControl*>(t0)->mLot.mPos.z;
+                out_pos.pad_ = 0.0f;
+                if (0.999999f > __builtin_fabsf(static_cast<cOmControl*>(t0)->mLot.mQuat.w)) {
+                    if ((((static_cast<cOmControl*>(t0)->mLot.mQuat.x * static_cast<cOmControl*>(t0)->mLot.mQuat.x) + (static_cast<cOmControl*>(t0)->mLot.mQuat.y * static_cast<cOmControl*>(t0)->mLot.mQuat.y)) + (static_cast<cOmControl*>(t0)->mLot.mQuat.z * static_cast<cOmControl*>(t0)->mLot.mQuat.z)) > 1.0000001e-6f) {
+                        float t1 = acosf(static_cast<cOmControl*>(t0)->mLot.mQuat.w);
+                        _FSin(t1, 0u, 0);
+                        out_rot.y = t1 + t1;
+                        out_scale.x = static_cast<cOmControl*>(t0)->mLot.mScale.x;
+                        out_scale.y = static_cast<cOmControl*>(t0)->mLot.mScale.y;
+                        out_scale.z = static_cast<cOmControl*>(t0)->mLot.mScale.z;
+                        out_scale.pad_ = 0.0f;
+                    } else {
+                        out_rot.y = 0.0f;
+                        out_scale.x = static_cast<cOmControl*>(t0)->mLot.mScale.x;
+                        out_scale.y = static_cast<cOmControl*>(t0)->mLot.mScale.y;
+                        out_scale.z = static_cast<cOmControl*>(t0)->mLot.mScale.z;
+                        out_scale.pad_ = 0.0f;
+                    }
+                } else {
+                    out_rot.y = 0.0f;
+                    out_scale.x = static_cast<cOmControl*>(t0)->mLot.mScale.x;
+                    out_scale.y = static_cast<cOmControl*>(t0)->mLot.mScale.y;
+                    out_scale.z = static_cast<cOmControl*>(t0)->mLot.mScale.z;
+                    out_scale.pad_ = 0.0f;
+                }
+            }
+        }
+    }
 }
 
 void sOmManager::getOmBadStatus(u32 index, MtVector3& out_pos, f32& out_radius, f32& out_height) {
@@ -1116,10 +1227,10 @@ void sOmManager::startCutscene(const MtTypedArray<cEventParam::cOmList>* pomlist
             MtObject* * t0 = v0_3->mpArray;
             MtObject* t1 = t0[i0_8];
             if (t1 != nullptr) {
-                unsigned short t2 = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(t1) + 12);
+                u16 t2 = static_cast<cEventParam::cOmList*>(t1)->mCtrlType;
                 if (t2 == 4) {
                     if (v0_0 <= 63u) {
-                        unsigned int t3 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 8);
+                        u32 t3 = static_cast<cEventParam::cOmList*>(t1)->mOmId;
                         mCutsceneLoadOMID[v0_0] = static_cast<int>(t3);
                         bool t4 = cSystem::mJobSafe;
                         bool t5 = mThreadSafe;
@@ -1181,13 +1292,13 @@ void sOmManager::startCutscene(const MtTypedArray<cEventParam::cOmList>* pomlist
                 MtObject* * t14 = t13->mpArray;
                 MtObject* t15 = t14[i2_0];
                 if (t15 != nullptr) {
-                    unsigned short t16 = *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(t15) + 12);
+                    u16 t16 = static_cast<cEventParam::cOmList*>(t15)->mCtrlType;
                     if (t16 == 3) {
                         u32 t17 = mCutsceneLoadOMIDNum;
                         if (t17 > 63u) {
                             break;
                         } else {
-                            unsigned int t18 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t15) + 8);
+                            u32 t18 = static_cast<cEventParam::cOmList*>(t15)->mOmId;
                             u32 t19 = mCutsceneMoveOMIDNum;
                             mCutsceneMoveOMID[t19] = static_cast<int>(t18);
                             u32 t20 = mCutsceneMoveOMIDNum;
@@ -1305,8 +1416,8 @@ void sOmManager::setUnitGroup(bool flag, s32 omNo, u32 setGroup) {
         for (;;) {
             MtObject* t2 = mpuOmIns.getBuffer()[static_cast<int>(i3_3)];
             if (t2 != nullptr) {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t2) + 4808)) != 0) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t2) + 4808)) + 216)) == static_cast<unsigned int>(omNo)) {
+                if (static_cast<uOmSwingInstancing*>(t2)->mpControl != nullptr) {
+                    if (static_cast<uOmSwingInstancing*>(t2)->mpControl->mLot.mOmID == omNo) {
                         bool t3 = static_cast<cUnit*>(t2)->checkUnitGroup(setGroup);
                         if (flag) {
                             if (!t3) {
@@ -1972,8 +2083,7 @@ sOmManager::MyDTI sOmManager::DTI("sOmManager", &::sUnitManager::DTI, 20816ul, 0
 sOmManager* sOmManager::mpInstance;
 
 __attribute__((weak)) MtObject* sOmManager::MyDTI::newInstance() const {
-    DDON_STUB("sOmManager::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sOmManager;
 }
 
 const MtDTI& sOmManager::cOmArcLoader::getDTI() const {

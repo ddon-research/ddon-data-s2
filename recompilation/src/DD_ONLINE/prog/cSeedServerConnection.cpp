@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <sce_atomic.h>
+#include <stdlib.h>
+#include <string.h>
 #include "cSeedServerConnection.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -7,6 +11,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtNetCore.h"
 #include "../../MT/MtNetDevice.h"
+#include "../../MT/MtNetObject.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtStream.h"
 #include "../../MT/MtString.h"
@@ -120,8 +125,9 @@ __attribute__((weak)) void cSeedServerConnection::moveConnecting() {
 }
 
 __attribute__((weak)) void cSeedServerConnection::moveHandShaking() {
-    DDON_STUB("cSeedServerConnection::moveHandShaking")
-    /* stub */
+    onHandshakeDone(true);
+    
+    sceAtomicExchange32(reinterpret_cast<s32*>(&mConnStatus), CONN_CONNECTED);
 }
 
 __attribute__((weak)) void cSeedServerConnection::moveConnected() {

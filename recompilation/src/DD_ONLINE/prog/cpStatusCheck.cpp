@@ -11,6 +11,7 @@
 #include "cpOcdCtrl.h"
 #include "rStatusCheck.h"
 #include "uDDOModel.h"
+#include "uEnemy.h"
 #include "../../XFramework/uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

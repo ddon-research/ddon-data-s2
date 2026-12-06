@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_kernel.h>
+#include <_pthread.h>
+#include <stdlib.h>
 #include <string.h>
 #include "MtNetUtilityPS4.h"
 #include "MtAllocator.h"
@@ -14,6 +17,7 @@
 #include "MtThread.h"
 #include "../generated/shared/_rtc.h"
 #include "../generated/shared/json2.h"
+#include "../generated/shared/np_common.h"
 #include "../generated/shared/np_matching2.h"
 #include "../generated/shared/np_npid.h"
 #include "../generated/shared/np_webapi.h"
@@ -185,6 +189,11 @@ __attribute__((weak)) MtObject* MtNet::Utility::PS4::MtNetString::MyDTI::newInst
     return nullptr;
 }
 
+MtNet::Utility::PS4::WebApi::~WebApi() {
+    DDON_STUB("MtNet::Utility::PS4::WebApi::~WebApi")
+    /* stub */
+}
+
 const MtDTI& MtNet::Utility::PS4::MtNetThread::getDTI() const {
     return MtNet::Utility::PS4::MtNetThread::DTI;
 }
@@ -222,11 +231,6 @@ const MtDTI& MtNet::Utility::PS4::WebApi::getDTI() const {
 
 void* MtNet::Utility::PS4::WebApi::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtNet::Utility::PS4::WebApi::DTI)->memAlloc(sz, align, ::MtNet::Utility::PS4::WebApi::DTI.mID);
-}
-
-MtNet::Utility::PS4::WebApi::~WebApi() {
-    DDON_STUB("MtNet::Utility::PS4::WebApi::~WebApi")
-    /* stub */
 }
 
 __attribute__((weak)) MtNet::Utility::PS4::ReqCtxPtr MtNet::Utility::PS4::WebApi::reqInitialize(const void* owner_ptr, int32_t lib_ctx_id, SceNpServiceLabel service_label, bool disuse_friend, bool disuse_presence, bool disuse_match, bool disuse_entitlement) {

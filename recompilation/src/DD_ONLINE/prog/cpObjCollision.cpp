@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <string.h>
+#include <ymath.h>
 #include "cpObjCollision.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -26,12 +27,17 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "cpRootComponent.h"
+#include "cpSequenceCtrl.h"
 #include "cpWorkRate.h"
 #include "../../XFramework/nCollisionNode.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nObjCollision.h"
 #include "rAttackParam.h"
+#include "rCollGeom.h"
+#include "rCollIndex.h"
 #include "rCollNode.h"
+#include "rObjCollision.h"
 #include "rPushRate.h"
 #include "sAIPawnNotice.h"
 #include "../../XFramework/sCollision.h"
@@ -898,4 +904,6 @@ cpObjCollisionBase::cHitFlag::MyDTI cpObjCollisionBase::cHitFlag::DTI("cpObjColl
 MtObject* cpObjCollisionBase::cHitFlag::MyDTI::newInstance() const {
     return new (16u) cpObjCollisionBase::cHitFlag;
 }
+
+template const MtDTI& cpObjCollisionInst<128, 64>::getDTI() const;
 

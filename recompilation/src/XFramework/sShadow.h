@@ -33,6 +33,7 @@ namespace nDraw { class OcclusionQuery; }
 namespace nDraw { class Texture; }
 class uPointShadow;
 class uShadow;
+class uSpotShadow;
 
 // Declarations
 class cShadowPriorityState;
@@ -55,6 +56,7 @@ class sShadow : public cSystem
 {
     friend class uPointShadow;
     friend class uShadow;
+    friend class uSpotShadow;
 public:
     enum RESOURCE_TYPE
     {
@@ -677,6 +679,10 @@ inline sShadow::Node::Node() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void cShadowPriorityState::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cShadowPriorityState::DTI)->memFree(p_addr);
+}
 
 inline void sShadow::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sShadow::DTI)->memFree(p_addr);

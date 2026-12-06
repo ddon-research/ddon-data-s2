@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include <stdio.h>
+#include <string.h>
 #include "cpJob03.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -38,6 +40,7 @@
 #include "nHumanMsg.h"
 #include "nKeyCommand.h"
 #include "rAttackParam.h"
+#include "rEffectProvider.h"
 #include "../../XFramework/rModel.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "sArchiveManager.h"
@@ -66,6 +69,8 @@
 #include "uJobEquip.h"
 #include "../../XFramework/uModel.h"
 #include "uShlArrow.h"
+#include "uShlBase.h"
+#include "uWeapon.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

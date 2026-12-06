@@ -16,6 +16,7 @@
 #include "cMenuSupport.h"
 #include "cNetGameServer.h"
 #include "nCharacterData.h"
+#include "nDDOUtility.h"
 #include "nMenu.h"
 #include "nNet.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -2016,9 +2017,18 @@ const MtDTI& cMenuSetClanName::getDTI() const {
     return cMenuSetClanName::DTI;
 }
 
-__attribute__((weak)) void cMenuSetClanName::initSetClanName(s32 setType, MtString& dstClanName, uGUIBase* pRefGUI) {
-    DDON_STUB("cMenuSetClanName::initSetClanName")
-    /* stub */
+void cMenuSetClanName::initSetClanName(s32 setType, MtString& dstClanName, uGUIBase* pRefGUI) {
+    initMenu();
+    mMenuRno[0] = 0;
+    mSetType = setType;
+    snprintf(&mClanName[0], 13ul, "%s", dstClanName.ptr());
+    mpDstClanName = &dstClanName;
+    setupSupportMenu(3u, true, true);
+    mpGUIMenu = registerGUI(uGUIClanEditInputName::DTI, (cMenuBase::DEFAULT_GUI_LINE) + 1u, cMenuBase::DEFAULT_GUI_GROUP);
+    if (pRefGUI == nullptr) {
+        return;
+    }
+    setGUIBasePointerPriority(pRefGUI->mBasePointerPrio - pRefGUI->mPointerPrioRange);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuSetClanName::moveSetClanName() {
@@ -2048,9 +2058,18 @@ const MtDTI& cMenuSetClanNickName::getDTI() const {
     return cMenuSetClanNickName::DTI;
 }
 
-__attribute__((weak)) void cMenuSetClanNickName::initSetClanNickName(s32 setType, MtString& dstClanNickName, uGUIBase* pRefGUI) {
-    DDON_STUB("cMenuSetClanNickName::initSetClanNickName")
-    /* stub */
+void cMenuSetClanNickName::initSetClanNickName(s32 setType, MtString& dstClanNickName, uGUIBase* pRefGUI) {
+    initMenu();
+    mMenuRno[0] = 0;
+    mSetType = setType;
+    snprintf(&mClanNickName[0], 4ul, "%s", dstClanNickName.ptr());
+    mpDstClanNickName = &dstClanNickName;
+    setupSupportMenu(3u, true, true);
+    mpGUIMenu = registerGUI(uGUIClanEditInputNickname::DTI, (cMenuBase::DEFAULT_GUI_LINE) + 1u, cMenuBase::DEFAULT_GUI_GROUP);
+    if (pRefGUI == nullptr) {
+        return;
+    }
+    setGUIBasePointerPriority(pRefGUI->mBasePointerPrio - pRefGUI->mPointerPrioRange);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuSetClanNickName::moveSetClanNickName() {
@@ -2074,5 +2093,53 @@ cMenuSetClanNickName::MyDTI cMenuSetClanNickName::DTI("cMenuSetClanNickName", &:
 
 MtObject* cMenuSetClanNickName::MyDTI::newInstance() const {
     return new (16u) cMenuSetClanNickName;
+}
+
+nMenuClanHistory::ListItems::~ListItems() {
+    // Approximate from the ELF
+}
+
+u32 nMenuClanHistory::ListItems::getItemNum() const {
+    return mClanHistoryList.mLength;
+}
+
+__attribute__((weak)) u64 nMenuClanHistory::ListItems::getDate(u32 itemIndex) const {
+    DDON_STUB("nMenuClanHistory::ListItems::getDate")
+    return {};
+}
+
+__attribute__((weak)) u8 nMenuClanHistory::ListItems::getHistoryType(u32 itemIndex) const {
+    DDON_STUB("nMenuClanHistory::ListItems::getHistoryType")
+    return {};
+}
+
+__attribute__((weak)) MT_CTSTR nMenuClanHistory::ListItems::getFirstName(u32 itemIndex) const {
+    DDON_STUB("nMenuClanHistory::ListItems::getFirstName")
+    return {};
+}
+
+__attribute__((weak)) MT_CTSTR nMenuClanHistory::ListItems::getLastName(u32 itemIndex) const {
+    DDON_STUB("nMenuClanHistory::ListItems::getLastName")
+    return {};
+}
+
+__attribute__((weak)) u32 nMenuClanHistory::ListItems::getParam1(u32 itemIndex) const {
+    DDON_STUB("nMenuClanHistory::ListItems::getParam1")
+    return {};
+}
+
+__attribute__((weak)) u32 nMenuClanHistory::ListItems::getParam2(u32 itemIndex) const {
+    DDON_STUB("nMenuClanHistory::ListItems::getParam2")
+    return {};
+}
+
+__attribute__((weak)) u32 nMenuClanHistory::ListItems::getParam3(u32 itemIndex) const {
+    DDON_STUB("nMenuClanHistory::ListItems::getParam3")
+    return {};
+}
+
+__attribute__((weak)) MT_CTSTR nMenuClanHistory::ListItems::getFreeText(u32 itemIndex) const {
+    DDON_STUB("nMenuClanHistory::ListItems::getFreeText")
+    return {};
 }
 

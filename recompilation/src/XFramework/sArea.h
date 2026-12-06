@@ -16,11 +16,15 @@ class MtPropertyList;
 class aStage;
 class cArea;
 class cFSMBase;
+class cFSMOrder;
 class cFSMUnit;
 class cLayoutSet;
 class cMenuPartyList;
 class cNetGameServer;
 class cQuestTask;
+class cpOmLever;
+class cpOmOutPost;
+class cpOmWarp;
 class cpTalk;
 class cpWaypoint;
 namespace nFsm { class cCameraCtrl; }
@@ -68,11 +72,15 @@ class sArea : public cSystem
 {
     friend class aStage;
     friend class cFSMBase;
+    friend class cFSMOrder;
     friend class cFSMUnit;
     friend class cLayoutSet;
     friend class cMenuPartyList;
     friend class cNetGameServer;
     friend class cQuestTask;
+    friend class cpOmLever;
+    friend class cpOmOutPost;
+    friend class cpOmWarp;
     friend class cpTalk;
     friend class cpWaypoint;
     friend void nDDOUtility::requestOnTutorialFlg(s32 questTarget);

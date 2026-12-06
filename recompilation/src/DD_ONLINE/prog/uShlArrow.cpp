@@ -21,6 +21,7 @@
 #include "../../generated/shared/nDDOMath.h"
 #include "nHumanMsg.h"
 #include "../../generated/shared/nWeapon.h"
+#include "rAttackParam.h"
 #include "../../XFramework/rCollision.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "rEffectProvider.h"
@@ -34,6 +35,7 @@
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uShlBase.h"
 #include "uShlSpeed.h"
 #ifndef DDON_STUB

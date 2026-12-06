@@ -3,6 +3,9 @@
 #include <cstdint>
 #include <cstddef>
 
+// Forward declarations
+namespace nDraw { struct Layout; }
+
 namespace nDraw {
     enum COMPARISON_FUNC
     {
@@ -139,6 +142,8 @@ namespace nDraw {
 }  // namespace nDraw
 
 // Declarations
+namespace nDraw { struct BLENDSTATE_CONVERT; }
+namespace nDraw { struct InputLayouts; }
 namespace nDraw { struct OBJECT_INFO; }
 namespace nDraw { struct SHADER_STATE; }
 
@@ -148,6 +153,24 @@ using __uintptr_t = __uint64_t;
 using u16 = unsigned short;
 using u32 = unsigned int;
 using uintptr = __uintptr_t;
+
+namespace nDraw {
+    struct BLENDSTATE_CONVERT
+    {
+    public:
+        u32 dindex : 16;  // offset: 0x0
+        u32 sindex : 16;  // offset: 0x0
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct InputLayouts
+    {
+    public:
+        u32 num;  // offset: 0x0
+        nDraw::Layout* layouts;  // offset: 0x8
+    };
+}  // namespace nDraw
 
 namespace nDraw {
     struct OBJECT_INFO

@@ -26,6 +26,7 @@ class MtObject;
 class aStage;
 class cNetGameServer;
 class cPartyMemberInfo;
+class cSeedGameSvConnection;
 namespace nNet { class cProgress; }
 namespace nNet { class cResult; }
 class uGUINewspaper;
@@ -148,6 +149,7 @@ namespace nSessionManager {
     {
         friend class ::aStage;
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
         friend class nSessionManager::MyListener;
         friend class ::uGUINewspaper;
     public:
@@ -423,6 +425,10 @@ inline u32 nSessionManager::cNetSessionManager::getSessionChannel() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline nSessionManager::MyListener* nSessionManager::cNetSessionManager::getListener(s32 session_id) {
+    return &mListener[session_id];
+}
 
 inline void* nSessionManager::MyListener::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nSessionManager::MyListener::DTI)->memAlloc(sz, align, ::nSessionManager::MyListener::DTI.::MtDTI::getID());

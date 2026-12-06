@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIRimWarp.h"
+#include "Protocol/PacketData/Clan.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtColor.h"

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "nFurnitureMenuFlow.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"

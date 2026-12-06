@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include "cSplitBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -52,6 +53,25 @@ MtObject* cSplitArc::MyDTI::newInstance() const {
     return new (16u) cSplitArc;
 }
 
+cSplitLot::~cSplitLot() {
+    mLotSet.kill();
+    if (getX() != 0) {
+        if (getZ() != 0) {
+            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_ENEMY, static_cast<u32>(getX()), static_cast<u32>(getZ()));
+            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_NPC, static_cast<u32>(getX()), static_cast<u32>(getZ()));
+            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_SCR, static_cast<u32>(getX()), static_cast<u32>(getZ()));
+            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_PLAN, static_cast<u32>(getX()), static_cast<u32>(getZ()));
+            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_TARGET, static_cast<u32>(getX()), static_cast<u32>(getZ()));
+        }
+    }
+    if (!static_cast<sAreaExt*>(sArea::getInstance())->isPartsStage()) {
+        return;
+    }
+    sSetManager::getInstance()->releaseSplitPartsSet(rLayout::TYPE_SCR, static_cast<u32>(getZ()));
+    sSetManager::getInstance()->releaseSplitPartsSet(rLayout::TYPE_PLAN, static_cast<u32>(getZ()));
+    sSetManager::getInstance()->releaseSplitPartsSet(rLayout::TYPE_ENEMY, static_cast<u32>(getZ()));
+}
+
 const MtDTI& cSplitBase::getDTI() const {
     return cSplitBase::DTI;
 }
@@ -80,25 +100,6 @@ void* cSplitLot::operator new(size_t sz, u32 align) {
 
 cSplitLot::cSplitLot() {
     mEraseTimer = 1.0f;
-}
-
-cSplitLot::~cSplitLot() {
-    mLotSet.kill();
-    if (getX() != 0) {
-        if (getZ() != 0) {
-            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_ENEMY, static_cast<u32>(getX()), static_cast<u32>(getZ()));
-            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_NPC, static_cast<u32>(getX()), static_cast<u32>(getZ()));
-            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_SCR, static_cast<u32>(getX()), static_cast<u32>(getZ()));
-            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_PLAN, static_cast<u32>(getX()), static_cast<u32>(getZ()));
-            sSetManager::getInstance()->releaseSplitUnitSet(rLayout::TYPE_TARGET, static_cast<u32>(getX()), static_cast<u32>(getZ()));
-        }
-    }
-    if (!static_cast<sAreaExt*>(sArea::getInstance())->isPartsStage()) {
-        return;
-    }
-    sSetManager::getInstance()->releaseSplitPartsSet(rLayout::TYPE_SCR, static_cast<u32>(getZ()));
-    sSetManager::getInstance()->releaseSplitPartsSet(rLayout::TYPE_PLAN, static_cast<u32>(getZ()));
-    sSetManager::getInstance()->releaseSplitPartsSet(rLayout::TYPE_ENEMY, static_cast<u32>(getZ()));
 }
 
 void cSplitLot::createProperty(MtPropertyList& s) {

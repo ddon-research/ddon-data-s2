@@ -37,6 +37,7 @@ class sEffect;
 class sEffectExt;
 class sGUI;
 class sGUIExt;
+class sGame;
 class sGrass;
 class sInputManager;
 class sLightExt;
@@ -100,6 +101,7 @@ class cSystem : public MtObject
     friend class sEffectExt;
     friend class sGUI;
     friend class sGUIExt;
+    friend class sGame;
     friend class sGrass;
     friend class sInputManager;
     friend class sLightExt;

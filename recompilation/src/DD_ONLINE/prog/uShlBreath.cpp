@@ -12,6 +12,7 @@
 #include "cEfcHandle.h"
 #include "cGeneralPoint.h"
 #include "cGeneralPointPtr.h"
+#include "cHitGeom.h"
 #include "cHitNode.h"
 #include "cpObjCollision.h"
 #include "../../generated/shared/nDDOMath.h"

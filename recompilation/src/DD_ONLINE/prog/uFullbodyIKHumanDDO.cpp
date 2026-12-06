@@ -8,9 +8,11 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../XFramework/cDraw.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpIKCtrl.h"
+#include "../../XFramework/rFullbodyIKHuman2.h"
 #include "../../XFramework/rModel.h"
 #include "../../XFramework/sResource.h"
 #include "../../XFramework/sUnit.h"
@@ -514,8 +516,7 @@ inline uFullbodyIKHumanDDO::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 uFullbodyIKHumanDDO::MyDTI uFullbodyIKHumanDDO::DTI("uFullbodyIKHumanDDO", &::uModel::DTI, 43616ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uFullbodyIKHumanDDO::MyDTI::newInstance() const {
-    DDON_STUB("uFullbodyIKHumanDDO::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uFullbodyIKHumanDDO;
 }
 
 const MtDTI& uFullbodyIKHumanDDO::Node::getDTI() const {

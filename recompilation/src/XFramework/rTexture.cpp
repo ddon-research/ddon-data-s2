@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <png_dec.h>
 #include "rTexture.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -9,15 +10,30 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtStream.h"
 #include "cResource.h"
+#include "../generated/shared/dataformats.h"
+#include "../generated/shared/gpumem.h"
+#include "nDrawBuffer.h"
 #include "nDrawResource.h"
 #include "nDrawTexture.h"
 #include "sResource.h"
 #include "sScene.h"
 #include "sShader2.h"
+#include "../generated/shared/texture.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+rTextureMemory::~rTextureMemory() {
+    DDON_STUB("rTextureMemory::~rTextureMemory")
+    /* stub */
+}
+
+rTexturePNG::~rTexturePNG() {
+    DDON_STUB("rTexturePNG::~rTexturePNG")
+    /* stub */
+}
 
 const MtDTI& rTexture::getDTI() const {
     return rTexture::DTI;
@@ -263,17 +279,39 @@ rTextureMemory::rTextureMemory(nDraw::Texture* ptex) {
     /* stub */
 }
 
-rTextureMemory::~rTextureMemory() {
-    DDON_STUB("rTextureMemory::~rTextureMemory")
-    /* stub */
-}
-
 inline rTextureMemory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 rTextureMemory::MyDTI rTextureMemory::DTI("rTextureMemory", &::rTexture::DTI, 264ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* rTextureMemory::MyDTI::newInstance() const {
     DDON_STUB("rTextureMemory::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& rTexturePNG::getDTI() const {
+    return rTexturePNG::DTI;
+}
+
+void* rTexturePNG::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(rTexturePNG::DTI)->memAlloc(sz, align, rTexturePNG::DTI.mID);
+}
+
+rTexturePNG::rTexturePNG() {
+    DDON_STUB("rTexturePNG::rTexturePNG")
+    /* stub */
+}
+
+__attribute__((weak)) bool rTexturePNG::loadPngOnMemory(void* ppng, size_t size) {
+    DDON_STUB("rTexturePNG::loadPngOnMemory")
+    return {};
+}
+
+inline rTexturePNG::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+rTexturePNG::MyDTI rTexturePNG::DTI("rTexturePNG", &::rTexture::DTI, 264ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* rTexturePNG::MyDTI::newInstance() const {
+    DDON_STUB("rTexturePNG::MyDTI::newInstance")
     return nullptr;
 }
 

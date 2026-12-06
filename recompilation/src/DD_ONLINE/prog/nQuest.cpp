@@ -12,6 +12,7 @@
 #include "../../MT/MtString.h"
 #include "../../MT/MtTime.h"
 #include "Protocol/PacketData/Quest.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cCycleQuestManagerBase.h"
@@ -401,9 +402,19 @@ __attribute__((weak)) void nQuest::cOrderCondition::updateConditionMessage() {
     mIsMsgCreated = true;
 }
 
-__attribute__((weak)) bool nQuest::cOrderCondition::loadConditionInfo() {
-    DDON_STUB("nQuest::cOrderCondition::loadConditionInfo")
-    return {};
+bool nQuest::cOrderCondition::loadConditionInfo() {
+    bool isLoadNow = true;
+    if (static_cast<u32>(mConditionType) - nQuest::ORDER_CONDITION_TYPE_MAIN_QUEST_CLEAR <=
+        nQuest::ORDER_CONDITION_TYPE_END_QUEST_CLEAR - nQuest::ORDER_CONDITION_TYPE_MAIN_QUEST_CLEAR) {
+        nQuest::QUEST_ID questId(mConditionParam1);
+        const bool isFinished = ::sQuestManagerExt::getInstance()->isFinishedLoadingQuestResource(questId);
+        if (!isFinished) {
+            ::sQuestManagerExt::getInstance()->loadQuestResource(questId);
+            isLoadNow = false;
+        }
+        mIsMsgCreated = false;
+    }
+    return isLoadNow;
 }
 
 inline nQuest::cOrderCondition::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1268,7 +1279,14 @@ const MtDTI& nQuest::cCycleContentsResultPointInfo::getDTI() const {
 }
 
 __attribute__((weak)) nQuest::cCycleContentsResultPointInfo* nQuest::cCycleContentsResultPointInfo::newInstance(nQuest::cCycleContentsResultPointInfo::RESULT_POINT_TYPE type, u32 param01, u32 param02, u32 point) {
-    DDON_STUB("nQuest::cCycleContentsResultPointInfo::newInstance")
+    cCycleContentsResultPointInfo* pInfo = new (16u) cCycleContentsResultPointInfo;
+    if (pInfo != nullptr) {
+        pInfo->mType = static_cast<u8>(type);
+        pInfo->mParam01 = param01;
+        pInfo->mParam02 = param02;
+        pInfo->mPoint = point;
+        return pInfo;
+    }
     return nullptr;
 }
 
@@ -1324,7 +1342,13 @@ const MtDTI& nQuest::cCycleContentsResultRewardInfo::getDTI() const {
 }
 
 __attribute__((weak)) nQuest::cCycleContentsResultRewardInfo* nQuest::cCycleContentsResultRewardInfo::newInstance(nQuest::cCycleContentsResultRewardInfo::RESULT_REWARD_TYPE type, u32 param01) {
-    DDON_STUB("nQuest::cCycleContentsResultRewardInfo::newInstance")
+    cCycleContentsResultRewardInfo* pInfo = new (16u) cCycleContentsResultRewardInfo;
+    if (pInfo != nullptr) {
+        pInfo->mType = static_cast<u8>(type);
+        pInfo->mParam01 = param01;
+        pInfo->mParam02 = 0;
+        return pInfo;
+    }
     return nullptr;
 }
 

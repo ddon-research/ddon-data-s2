@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpEnemyThink.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -26,12 +27,15 @@
 #include "nDDOUtility.h"
 #include "rTbl2.h"
 #include "res_ptr.h"
+#include "rkThinkData.h"
 #include "sPlayerManager.h"
 #include "sUnitManager.h"
 #include "../../XFramework/uBaseModel.h"
 #include "uCharacter.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uEnemy.h"
+#include "uHuman.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

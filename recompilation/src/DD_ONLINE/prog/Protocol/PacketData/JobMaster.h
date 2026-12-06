@@ -208,18 +208,14 @@ inline void* CDataActiveJobOrder::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataActiveJobOrder::CDataActiveJobOrder() {
-    this->m_ucReleaseType = 0;
-    this->m_unReleaseID = 0;
-    this->m_ucReleaseLv = 0;
+inline CDataActiveJobOrder::CDataActiveJobOrder() : m_ucReleaseType(static_cast<u8>(0)), m_unReleaseID(0u), m_ucReleaseLv(static_cast<u8>(0)) {
 }
 
 inline void* CDataJobChangeInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataJobChangeInfo::CDataJobChangeInfo() {
-    this->m_ucJobID = 0;
+inline CDataJobChangeInfo::CDataJobChangeInfo() : m_ucJobID(static_cast<u8>(0)) {
 }
 
 inline void* CDataJobOrderProgress::operator new(size_t sz, void* p_addr) {
@@ -274,4 +270,44 @@ inline MtAllocator* CDataPawnJobChangeInfo::getAllocator() {
 
 inline MtAllocator* CDataReleaseElement::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataReleaseElement::DTI);
+}
+
+template <> inline int nPacket::Read<CDataJobOrderProgress>(CPacket& packet, CDataJobOrderProgress& d) {
+    if (::nPacket::Read(packet, d.m_ucConditionType) != 0) {
+        if (::nPacket::Read(packet, d.m_unTargetID) != 0) {
+            if (::nPacket::Read(packet, d.m_unTargetRank) != 0) {
+                if (::nPacket::Read(packet, d.m_unTargetNum) != 0) {
+                    return ::nPacket::Read(packet, d.m_unCurrentNum) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataReleaseElement>(CPacket& packet, CDataReleaseElement& d) {
+    if (::nPacket::Read(packet, d.m_ucReleaseType) != 0) {
+        if (::nPacket::Read(packet, d.m_unReleaseID) != 0) {
+            return ::nPacket::Read(packet, d.m_ucReleaseLv) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataActiveJobOrder>(CPacket& packet, CDataActiveJobOrder& d) {
+    if (::nPacket::Read(packet, d.m_ucReleaseType) != 0) {
+        if (::nPacket::Read(packet, d.m_unReleaseID) != 0) {
+            if (::nPacket::Read(packet, d.m_ucReleaseLv) != 0) {
+                return ::nPacket::Read(packet, d.m_JobOrderProgressList) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataJobChangeInfo>(CPacket& packet, CDataJobChangeInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucJobID) != 0) {
+        return ::nPacket::Read(packet, d.m_EquipItemList) != 0;
+    }
+    return 0;
 }

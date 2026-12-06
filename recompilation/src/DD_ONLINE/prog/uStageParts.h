@@ -66,6 +66,7 @@ using u64 = __uint64_t;
 
 class uStagePartsMdl : public uCoord
 {
+    friend class uStagePartsCtrl;
 public:
     class MyDTI;
 public:

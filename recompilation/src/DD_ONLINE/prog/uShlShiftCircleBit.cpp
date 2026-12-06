@@ -11,6 +11,7 @@
 #include "sCameraExt.h"
 #include "sControlManager.h"
 #include "../../XFramework/uBaseModel.h"
+#include "uCameraGame.h"
 #include "uControl.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"

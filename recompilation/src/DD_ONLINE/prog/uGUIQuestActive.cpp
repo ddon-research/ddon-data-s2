@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIQuestActive.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -9,6 +10,8 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
+#include "cCharacterData.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cEndContentsManager.h"
 #include "../../XFramework/cGUIInstance.h"

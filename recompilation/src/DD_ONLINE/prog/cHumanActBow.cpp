@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "cHumanActBow.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +16,7 @@
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cEfcHandle.h"
+#include "cHitGeom.h"
 #include "cHitNode.h"
 #include "cHumanAction.h"
 #include "cJumpParamCtrl.h"
@@ -43,6 +46,8 @@
 #include "../../generated/shared/nHuman.h"
 #include "nHumanBow.h"
 #include "nHumanMsg.h"
+#include "../../XFramework/nMotion.h"
+#include "rEffectProvider.h"
 #include "rObjCollision.h"
 #include "rShlParamList.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -64,12 +69,14 @@
 #include "sUnitExt.h"
 #include "sUnitManager.h"
 #include "uAimCheck.h"
+#include "../../XFramework/uCamera.h"
 #include "uCameraBase.h"
 #include "uCameraGame.h"
 #include "../../XFramework/uCoord.h"
 #include "uCorePointSearch.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
+#include "uHumanEnemy.h"
 #include "../../XFramework/uModel.h"
 #include "uShlArrowRainCtrl.h"
 #include "uShlBase.h"
@@ -79,6 +86,80 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+namespace nHumanBow {
+extern const nHumanBow::stBowActParamIndex shortbowActParamIndexTbl[32] = {
+    {0, -1, static_cast<nHumanBow::SKILL_USE_LV>(0)},
+    {1, -2, static_cast<nHumanBow::SKILL_USE_LV>(0)},
+    {2, -3, static_cast<nHumanBow::SKILL_USE_LV>(0)},
+    {2, -4, static_cast<nHumanBow::SKILL_USE_LV>(0)},
+    {4, 1, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {5, 2, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {6, 3, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {7, 4, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {8, 5, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {9, 6, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {10, 7, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {11, 8, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {12, 9, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {13, 10, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {14, 11, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {15, 12, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {16, 13, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {17, 14, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {18, 1, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {19, 2, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {20, 3, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {21, 4, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {22, 5, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {23, 6, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {24, 7, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {25, 8, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {26, 9, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {27, 10, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {28, 11, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {29, 12, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {30, 13, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {31, 14, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+};
+}
+
+namespace nHumanBow {
+extern const nHumanBow::stBowActParamIndex magicbowActParamIndexTbl[32] = {
+    {0, -1, static_cast<nHumanBow::SKILL_USE_LV>(0)},
+    {1, -2, static_cast<nHumanBow::SKILL_USE_LV>(0)},
+    {2, -3, static_cast<nHumanBow::SKILL_USE_LV>(0)},
+    {3, -4, static_cast<nHumanBow::SKILL_USE_LV>(0)},
+    {4, 1, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {5, 2, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {6, 3, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {7, 4, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {8, 5, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {9, 6, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {10, 7, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {11, 8, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {12, 9, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {13, 10, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {14, 11, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {15, 12, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {16, 13, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {17, 14, static_cast<nHumanBow::SKILL_USE_LV>(1)},
+    {18, 1, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {19, 2, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {20, 3, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {21, 4, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {22, 5, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {23, 6, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {24, 7, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {25, 8, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {26, 9, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {27, 10, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {28, 11, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {29, 12, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {30, 13, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+    {31, 14, static_cast<nHumanBow::SKILL_USE_LV>(2)},
+};
+}
 
 namespace nHumanBow {
 u32 job03NoArrowWait = 1104;

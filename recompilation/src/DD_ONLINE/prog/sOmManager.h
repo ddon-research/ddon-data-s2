@@ -43,6 +43,7 @@ class rOmParam;
 class rRenderTargetTexture;
 class rShlParamList;
 class rSoundRequest;
+class sGame;
 class uBaseModel;
 class uCharacter;
 class uDDOModel;
@@ -73,6 +74,7 @@ using uintptr = __uintptr_t;
 
 class sOmManager : public sUnitManager
 {
+    friend class sGame;
 public:
     enum
     {

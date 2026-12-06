@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "Community.h"
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtDTI.h"
@@ -27,6 +28,7 @@ inline CDataCharacterListElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 CDataCharacterListElement::MyDTI CDataCharacterListElement::DTI("CDataCharacterListElement", &::CPacketDataBase::DTI, 104ul, 0u, 0u);
 
 MtObject* CDataCharacterListElement::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataCharacterListElement;
 }
 

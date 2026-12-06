@@ -1,7 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <ymath.h>
 #include "uCharacterEdit.h"
 #include "Protocol/PacketData/Character.h"
 #include "../../MT/MtAllocator.h"
@@ -17,6 +20,7 @@
 #include "../../MT/MtSynchronize.h"
 #include "cCharacterData.h"
 #include "cComponentManager.h"
+#include "cContextInstance.h"
 #include "cDelegate.h"
 #include "cEditChargeInfoUpdator.h"
 #include "cEditParam.h"
@@ -54,6 +58,7 @@
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/rSoundReverb.h"
 #include "../../XFramework/rSoundStreamRequest.h"
+#include "rWeatherEffectParam.h"
 #include "rWeatherInfo.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -936,8 +941,30 @@ __attribute__((weak)) void uCharacterEdit::changeShape(nCharacterEdit::EDIT_TYPE
 }
 
 __attribute__((weak)) void uCharacterEdit::loadEditData(const cStorageDataEdit& strageData) {
-    DDON_STUB("uCharacterEdit::loadEditData")
-    /* stub */
+    if (mpEditRes == nullptr) {
+        return;
+    }
+    cEditParam* pEditParam = mpEditRes->mpEditParam;
+    if (pEditParam == nullptr) {
+        return;
+    }
+    if (mpModel == nullptr) {
+        return;
+    }
+    cpCharacterEdit* pCpCharaEdit = mpModel->mpCharacterEdit;
+    if (pCpCharaEdit == nullptr) {
+        return;
+    }
+    if (pEditParam->mBodyType != strageData.mBodyType) {
+        return;
+    }
+    pEditParam->copyFromStrageData(&strageData);
+    pCpCharaEdit->mUpdateAllReq = true;
+    if (mpCompareEditParam != nullptr && cGUIUtility::isSalon(mEdit)) {
+        mpCompareEditParam->copy(pEditParam, false);
+        searchDiffEditParam(mPalorParam.mpEditParam, true);
+    }
+    registerRedoUndo(nCharacterEdit::EDIT_TYPE_LOAD);
 }
 
 void uCharacterEdit::randamFace() {
@@ -1007,9 +1034,52 @@ __attribute__((weak)) cEditValue* uCharacterEdit::getEditValueParameter(nCharact
     return nullptr;
 }
 
-__attribute__((weak)) f32 uCharacterEdit::getEditValue(nCharacterEdit::EDIT_TYPE type, cEditParam* pParam) {
-    DDON_STUB("uCharacterEdit::getEditValue")
-    return {};
+f32 uCharacterEdit::getEditValue(nCharacterEdit::EDIT_TYPE type, cEditParam* pParam) {
+    // Approximate from the ELF
+    MtProperty frame280(getPropertyEditParameter(type, pParam));
+    u32 t1 = frame280.mType;
+    if (t1 == 1) {
+        cEditValue* pValue = static_cast<cEditValue*>(frame280.getClass());
+        if (pValue != nullptr) {
+            const MtDTI& t3 = pValue->getDTI();
+            if (!t3.MtDTI::operator==(cEditValue::DTI)) {
+                MtProperty frame168(getPropertyEditParameter(type, pParam));
+                u32 t5 = frame168.mType;
+                float t6 = -10.0f;
+                if (t5 <= 12u) {
+                    if (((5184ul >> static_cast<unsigned long>(t5 & 31u)) & 1ul) != 0) {
+                        s32 t7 = frame168.getS32();
+                        return static_cast<float>(t7);
+                    }
+                }
+                return t6;
+            } else {
+                return pValue->getValue();
+            }
+        } else {
+            MtProperty frame168(getPropertyEditParameter(type, pParam));
+            u32 t5 = frame168.mType;
+            float t6 = -10.0f;
+            if (t5 <= 12u) {
+                if (((5184ul >> static_cast<unsigned long>(t5 & 31u)) & 1ul) != 0) {
+                    s32 t7 = frame168.getS32();
+                    return static_cast<float>(t7);
+                }
+            }
+            return t6;
+        }
+    } else {
+        MtProperty frame168(getPropertyEditParameter(type, pParam));
+        u32 t5 = frame168.mType;
+        float t6 = -10.0f;
+        if (t5 <= 12u) {
+            if (((5184ul >> static_cast<unsigned long>(t5 & 31u)) & 1ul) != 0) {
+                s32 t7 = frame168.getS32();
+                return static_cast<float>(t7);
+            }
+        }
+        return t6;
+    }
 }
 
 void uCharacterEdit::setCharacterData(cCharacterData* pData) {
@@ -1159,8 +1229,7 @@ inline uCharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uCharacterEdit::MyDTI uCharacterEdit::DTI("uCharacterEdit", &::uCharacterEditBase::DTI, 5216ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uCharacterEdit::MyDTI::newInstance() const {
-    DDON_STUB("uCharacterEdit::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uCharacterEdit;
 }
 
 uCharacterEdit::cParlorParam::~cParlorParam() {
@@ -1552,10 +1621,6 @@ const MtDTI& uCharacterEditCamera::getDTI() const {
     return uCharacterEditCamera::DTI;
 }
 
-uCharacterEditCamera::~uCharacterEditCamera() {
-    // Approximate from the ELF
-}
-
 inline uCharacterEditCamera::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uCharacterEditCamera::MyDTI uCharacterEditCamera::DTI("uCharacterEditCamera", &::uCharacterEditCameraBase::DTI, 768ul, 0u, 0u);
@@ -1746,6 +1811,10 @@ uCharacterEditCameraBase::cLimit::MyDTI uCharacterEditCameraBase::cLimit::DTI("u
 
 MtObject* uCharacterEditCameraBase::cLimit::MyDTI::newInstance() const {
     return new (16u) uCharacterEditCameraBase::cLimit;
+}
+
+uCharacterEditCamera::~uCharacterEditCamera() {
+    // Approximate from the ELF
 }
 
 template MtTypedArray<cEditParamList>::~MtTypedArray();

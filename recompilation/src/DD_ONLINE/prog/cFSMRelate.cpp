@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cFSMRelate.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,6 +9,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
+#include "../../XFramework/rAIFSM.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

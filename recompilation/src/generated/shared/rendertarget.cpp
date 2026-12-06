@@ -19,8 +19,7 @@ __attribute__((weak)) sce::Gnm::NumFragments sce::Gnm::RenderTarget::getNumFragm
 }
 
 __attribute__((weak)) uint32_t sce::Gnm::RenderTarget::getBaseAddress256ByteBlocks() const {
-    DDON_STUB("sce::Gnm::RenderTarget::getBaseAddress256ByteBlocks")
-    return {};
+    return (m_regs[0] & static_cast<long>(0xFFFFFFFF)) >> 0;
 }
 
 __attribute__((weak)) uint32_t sce::Gnm::RenderTarget::getSliceSizeInBytes() const {

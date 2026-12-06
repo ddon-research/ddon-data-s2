@@ -6,6 +6,7 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtSynchronize.h"
 #include "../../MT/MtThread.h"
 #include "../../XFramework/cResource.h"

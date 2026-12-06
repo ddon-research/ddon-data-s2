@@ -17,20 +17,28 @@ class CDataGatheringItemElement;
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class MtPropertyList;
 class MtString;
+class uBaseModel;
 class uDDOModel;
 class uGUIPick01;
 
 // Declarations
 class ItemGetInfo;
 class cGatherItemList;
+class cpOmFell;
 class cpOmGather;
+class cpOmMine;
+class cpOmOnDesk;
+class cpOmPawnDrop;
+class cpOmTreasureBox;
 
 // Type aliases from DWARF
 using GatheringItemElementVec = MtTypedArray<CDataGatheringItemElement>;
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
+using f32 = float;
 using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
@@ -39,6 +47,7 @@ using u8 = unsigned char;
 class ItemGetInfo : public MtObject
 {
     friend class cGatherItemList;
+    friend class cpOmPawnDrop;
 public:
     class MyDTI;
 public:
@@ -79,6 +88,7 @@ public:
 
 class cGatherItemList : public MtObject
 {
+    friend class cpOmPawnDrop;
 public:
     enum GATHER_TYPE
     {
@@ -225,6 +235,283 @@ public:
     static MyDTI DTI;
 };
 
+class cpOmMine : public cpOmGather
+{
+public:
+    enum
+    {
+        RNO_WAIT = 0,
+        RNO_ITEM_SELECT = 1,
+        RNO_FELL = 2,
+        RNO_FELL_EXEC = 3,
+        RNO_FELL_EXEC_WAIT = 4,
+        RNO_LIST_WAIT = 5,
+        RNO_FELL_WAIT = 6,
+        RNO_GUI_SETUP = 7,
+        RNO_GUI_WAIT = 8,
+        RNO_GET_ITEM = 9,
+        RNO_GET_NO_ITEM = 10,
+        RNO_NO_ITEM = 11,
+        RNO_END = 12,
+        RNO_LEAVE = 13,
+        RNO_LEAVE_WAIT = 14,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cpOmMine();
+    virtual ~cpOmMine();
+    virtual void setup();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void setTouch(uDDOModel* pUnit);  // vtable slot 15
+    virtual void finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type);  // vtable slot 16
+    virtual void cancelTouch();  // vtable slot 17
+public:
+    bool mbFellOK;  // offset: 0x221
+    static MyDTI DTI;
+};
+
+class cpOmOnDesk : public cpOmGather
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cpOmOnDesk();
+    virtual ~cpOmOnDesk();
+    virtual void setTouch(uDDOModel* pUnit);  // vtable slot 15
+    virtual void finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type);  // vtable slot 16
+    virtual void cancelTouch();  // vtable slot 17
+public:
+    static MyDTI DTI;
+};
+
+class cpOmPawnDrop : public cpOmBase
+{
+public:
+    enum
+    {
+        OM_GATHER_WAIT = 0,
+        OM_GATHER_LIST_WAIT = 1,
+        OM_GATHER_GUI_SETUP = 2,
+        OM_GATHER_GUI_WAIT = 3,
+        OM_GATHER_END = 4,
+        OM_GATHER_LEAVE = 5,
+        OM_GATHER_LEAVE_WAIT = 6,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cpOmPawnDrop();
+    virtual ~cpOmPawnDrop();
+    virtual void setup();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void updatePtr();  // vtable slot 9
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    void setItemGetList(const GatheringItemElementVec& list);
+    cGatherItemList* getGatherItemList();
+    void setDropStatus(u32 status);
+    u32 getDropStatus();
+    virtual void setTouch(uDDOModel* pUnit);  // vtable slot 15
+    virtual void finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type);  // vtable slot 16
+    virtual void cancelTouch();  // vtable slot 17
+public:
+    u32 mRno;  // offset: 0xf0
+    cGatherItemList mGatherItem;  // offset: 0xf8
+    s32 mDropGroupId;  // offset: 0x210
+    s32 mDropLayerNo;  // offset: 0x214
+    s32 mDropPosId;  // offset: 0x218
+    u32 mDropBoxId;  // offset: 0x21c
+    bool mAllItemsTaken;  // offset: 0x220
+    uGUIPick01* mpGUIPick;  // offset: 0x228
+    static MyDTI DTI;
+};
+
+class cpOmTreasureBox : public cpOmGather
+{
+public:
+    enum
+    {
+        RNO_WAIT = 0,
+        RNO_ITEM_SELECT = 1,
+        RNO_FELL = 2,
+        RNO_FELL_EXEC = 3,
+        RNO_LIST_WAIT = 4,
+        RNO_FELL_WAIT = 5,
+        RNO_GUI_SETUP = 6,
+        RNO_GUI_WAIT = 7,
+        RNO_GET_ITEM = 8,
+        RNO_GET_NO_ITEM = 9,
+        RNO_NO_ITEM = 10,
+        RNO_FELL_EXEC2 = 11,
+        RNO_LIST_WAIT2 = 12,
+        RNO_SQUAT_WAIT_OPEN = 13,
+        RNO_KEY_SQUAT_WAIT_OPEN = 14,
+        RNO_KEY_GUI = 15,
+        RNO_GUI = 16,
+        RNO_FELLED = 17,
+        RNO_SQUAT_WAIT = 18,
+        RNO_NYORO_WAIT = 19,
+        RNO_NYORO = 20,
+        RNO_END = 21,
+        RNO_LEAVE = 22,
+        RNO_LEAVE_WAIT = 23,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cpOmTreasureBox();
+    virtual ~cpOmTreasureBox();
+    virtual void kill();  // vtable slot 8
+    virtual void setup();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void setTouch(uDDOModel* pUnit);  // vtable slot 15
+    virtual void finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type);  // vtable slot 16
+    virtual void cancelTouch();  // vtable slot 17
+public:
+    bool mbFellOK;  // offset: 0x221
+    bool mbItemOK;  // offset: 0x222
+    f32 mNyoroTimer;  // offset: 0x224
+    bool mbMotOpen;  // offset: 0x228
+    u32 mKeyItemNo;  // offset: 0x22c
+    uBaseModel* mpuBaseModel;  // offset: 0x230
+    static MyDTI DTI;
+};
+
+class cpOmFell : public cpOmGather
+{
+public:
+    enum
+    {
+        RNO_WAIT = 0,
+        RNO_FELL = 1,
+        RNO_FELL_EXEC = 2,
+        RNO_FELL_EXEC_WAIT = 3,
+        RNO_LIST_WAIT = 4,
+        RNO_FELL_WAIT = 5,
+        RNO_GUI_SETUP = 6,
+        RNO_GUI_WAIT = 7,
+        RNO_GET_ITEM = 8,
+        RNO_GET_NO_ITEM = 9,
+        RNO_NO_ITEM = 10,
+        RNO_END = 11,
+        RNO_LEAVE = 12,
+        RNO_LEAVE_WAIT = 13,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cpOmFell();
+    virtual ~cpOmFell();
+    virtual void setup();  // vtable slot 6
+    virtual void move();  // vtable slot 7
+    virtual void setTouch(uDDOModel* pUnit);  // vtable slot 15
+    virtual void finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type);  // vtable slot 16
+    virtual void cancelTouch();  // vtable slot 17
+public:
+    bool mbFellOK;  // offset: 0x221
+    static MyDTI DTI;
+};
+
 inline void* ItemGetInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -251,7 +538,27 @@ inline void* cGatherItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void* cpOmFell::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* cpOmGather::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cpOmMine::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cpOmOnDesk::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cpOmPawnDrop::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cpOmTreasureBox::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
@@ -271,6 +578,42 @@ inline MtAllocator* cGatherItemList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGatherItemList::DTI);
 }
 
+inline MtAllocator* cpOmFell::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cpOmFell::DTI);
+}
+
+inline void cpOmFell::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmFell::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* cpOmGather::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmGather::DTI);
+}
+
+inline MtAllocator* cpOmMine::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cpOmMine::DTI);
+}
+
+inline void cpOmMine::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmMine::DTI)->memFree(p_addr);
+}
+
+inline MtAllocator* cpOmOnDesk::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cpOmOnDesk::DTI);
+}
+
+inline void cpOmOnDesk::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmOnDesk::DTI)->memFree(p_addr);
+}
+
+inline MtAllocator* cpOmPawnDrop::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cpOmPawnDrop::DTI);
+}
+
+inline MtAllocator* cpOmTreasureBox::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cpOmTreasureBox::DTI);
+}
+
+inline void cpOmTreasureBox::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpOmTreasureBox::DTI)->memFree(p_addr);
 }

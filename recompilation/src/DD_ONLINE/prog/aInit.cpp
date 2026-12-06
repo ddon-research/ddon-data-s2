@@ -1,9 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <system_service.h>
 #include "aInit.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "aBase.h"
 #include "../../XFramework/cArea.h"
 #include "cAreaExt.h"

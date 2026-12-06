@@ -4,11 +4,15 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../XFramework/cDraw.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "../../XFramework/rDeformWeightMap.h"
+#include "../../XFramework/rSoundPhysicsSoftBody.h"
 #include "sBakingJointOrder.h"
 #include "../../XFramework/sUnit.h"
 #include "uDDOActorModelPl.h"
@@ -64,8 +68,19 @@ cpSoftBody::cpSoftBody() {
 }
 
 cpSoftBody::~cpSoftBody() {
-    DDON_STUB("cpSoftBody::~cpSoftBody")
-    /* stub */
+    if (mpSimSoftBody != nullptr) {
+        mpSimSoftBody->kill();
+        mpSimSoftBody = nullptr;
+    }
+    if (mprSoundPhysicsSoftBody != nullptr) {
+        mprSoundPhysicsSoftBody->release();
+        mprSoundPhysicsSoftBody = nullptr;
+    }
+    if (mprDeformWeightMap == nullptr) {
+        return;
+    }
+    mprDeformWeightMap->release();
+    mprDeformWeightMap = nullptr;
 }
 
 void cpSoftBody::move() {
@@ -125,18 +140,19 @@ __attribute__((weak)) void cpSoftBody::update() {
 }
 
 void cpSoftBody::release() {
-        if (mpSimSoftBody) {
-            mpSimSoftBody->kill();
-            mpSimSoftBody = nullptr;
-        }
-        if (mprSoundPhysicsSoftBody) {
-            reinterpret_cast<cResource*>(mprSoundPhysicsSoftBody)->release();
-            mprSoundPhysicsSoftBody = nullptr;
-        }
-        if (mprDeformWeightMap) {
-            reinterpret_cast<cResource*>(mprDeformWeightMap)->release();
-            mprDeformWeightMap = nullptr;
-        }
+    if (mpSimSoftBody != nullptr) {
+        mpSimSoftBody->kill();
+        mpSimSoftBody = nullptr;
+    }
+    if (mprSoundPhysicsSoftBody != nullptr) {
+        mprSoundPhysicsSoftBody->release();
+        mprSoundPhysicsSoftBody = nullptr;
+    }
+    if (mprDeformWeightMap == nullptr) {
+        return;
+    }
+    mprDeformWeightMap->release();
+    mprDeformWeightMap = nullptr;
 }
 
 __attribute__((weak)) bool cpSoftBody::setSoftBody(uModel* pOwner, rDeformWeightMap* pDWM, u32 Mode) {
@@ -195,23 +211,20 @@ rDeformWeightMap* cpSoftBody::getSoftBodyResource() {
 }
 
 void cpSoftBody::setSimSoftBody(uSimSoftBody* pUnit) {
-    if (pUnit == nullptr) {
-        return;
+    // Approximate from the ELF
+    if (pUnit != nullptr) {
+        if (mpSimSoftBody == nullptr) {
+            if (pUnit != mpSimSoftBody) {
+                mpSimSoftBody = pUnit;
+                pUnit->setTargetUnit(mpOwnerModel);
+                pUnit->enableColliderCollision();
+                pUnit->mColliderType = 4;
+                if (mprDeformWeightMap != nullptr) {
+                    mpSimSoftBody->setDeformWeightMap(mprDeformWeightMap);
+                }
+            }
+        }
     }
-    if (mpSimSoftBody != nullptr) {
-        return;
-    }
-    if (pUnit == mpSimSoftBody) {
-        return;
-    }
-    mpSimSoftBody = pUnit;
-    pUnit->setTargetUnit(mpOwnerModel);
-    pUnit->enableColliderCollision();
-    pUnit->mColliderType = 4;
-    if (mprDeformWeightMap == nullptr) {
-        return;
-    }
-    mpSimSoftBody->setDeformWeightMap(mprDeformWeightMap);
 }
 
 __attribute__((weak)) void cpSoftBody::setSoftBodyResource(rDeformWeightMap* pRes) {

@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <string.h>
+#include <ymath.h>
 #include "uCharacter.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +13,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
 #include "aStage.h"
@@ -18,6 +22,7 @@
 #include "cActList.h"
 #include "../../XFramework/cArea.h"
 #include "cBlowShrinkDmInfo.h"
+#include "cChildRegionStatus.h"
 #include "cComponentManager.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
@@ -52,6 +57,7 @@
 #include "cpEfcTouchDownSmoke.h"
 #include "cpEfcWeaponAfterimage.h"
 #include "cpEnemyThink.h"
+#include "cpFsmItem.h"
 #include "cpHeadCtrl.h"
 #include "cpHpDamageCtrl.h"
 #include "cpHugeble.h"
@@ -63,6 +69,7 @@
 #include "cpLegCtrl.h"
 #include "cpLockOn.h"
 #include "cpLockOnTargetManager.h"
+#include "cpMotionCamera.h"
 #include "cpMotionHistory.h"
 #include "cpMotionRate.h"
 #include "cpMotionSe.h"
@@ -115,6 +122,7 @@
 #include "sUnitExt.h"
 #include "sWorkRate.h"
 #include "../../XFramework/uBaseModel.h"
+#include "uCameraGame.h"
 #include "uControl.h"
 #include "uControlEnemy.h"
 #include "uControlNpc.h"
@@ -1254,13 +1262,53 @@ cNamedParam* uCharacter::getNamedParam() const {
 }
 
 __attribute__((weak)) bool uCharacter::createEnemyNpcHeadUI() {
-    DDON_STUB("uCharacter::createEnemyNpcHeadUI")
-    return {};
+    bool is_created = false;
+    uControl* const ctrl = getCtrl();
+    if (ctrl != nullptr) {
+        if (ctrl->isNpc()) {
+            uControlNpc* const ctrl_npc = static_cast<uControlNpc*>(ctrl);
+            if (mpGUIGaugeNpc != nullptr) {
+                mpGUIGaugeNpc->kill();
+                mpGUIGaugeNpc = nullptr;
+            }
+            uGUIGaugeNpc* const gauge_npc = new (16u) uGUIGaugeNpc;
+            is_created = true;
+            if (gauge_npc != nullptr) {
+                gauge_npc->setUnit(this);
+                gauge_npc->setObjectName(
+                    // workaround
+                    reinterpret_cast<const MtString*>(reinterpret_cast<const u8*>(ctrl_npc) + 0x288)->ptr()
+                );
+                gauge_npc->setTitleName(ctrl_npc->getClassName());
+                gauge_npc->setMode(ctrl_npc->isAttend() ? uGUIGaugeNpcBase::MODE_DEFENCE : uGUIGaugeNpcBase::MODE_NPC);
+                sUnit::getInstance()->addBottom(LINE_18, gauge_npc, sUnitExt::GPT_UI_SUB);
+                mpGUIGaugeNpc = gauge_npc;
+            }
+        }
+    }
+    return is_created;
 }
 
 __attribute__((weak)) void uCharacter::createEnemyHeadUI() {
-    DDON_STUB("uCharacter::createEnemyHeadUI")
-    /* stub */
+    if (!mIsEnemy && !mIsHumanEnemy) {
+        return;
+    }
+    if (createEnemyNpcHeadUI()) {
+        return;
+    }
+    if (mpGUIGaugeEnemy != nullptr) {
+        mpGUIGaugeEnemy->kill();
+        mpGUIGaugeEnemy = nullptr;
+    }
+    uGUIGaugeEnemy* gauge_enemy = new (16) uGUIGaugeEnemy();
+    if (gauge_enemy != nullptr) {
+        gauge_enemy->setCharacter(this);
+        // workaround
+        constexpr size_t t1 = 0xd6c;
+        *reinterpret_cast<bool*>(reinterpret_cast<u8*>(gauge_enemy) + t1) = true;
+        sUnit::getInstance()->addBottom(LINE_18, gauge_enemy, sUnitExt::GPT_UI_SUB);
+        mpGUIGaugeEnemy = gauge_enemy;
+    }
 }
 
 void uCharacter::startForceDispGaugeEnemy() {
@@ -1270,9 +1318,13 @@ void uCharacter::startForceDispGaugeEnemy() {
     mpGUIGaugeEnemy->startForceDisp();
 }
 
-__attribute__((weak)) bool uCharacter::isRaidBoss() const {
-    DDON_STUB("uCharacter::isRaidBoss")
-    return {};
+bool uCharacter::isRaidBoss() const {
+    // Approximate from the ELF
+    uControl* pCtrl = getCtrl();
+    if ((pCtrl != nullptr) && pCtrl->isKindOf(uControlEnemy::DTI)) {
+        return reinterpret_cast<uControlEnemy*>(pCtrl)->mRaidBossID != 0;
+    }
+    return false;
 }
 
 bool uCharacter::isUseAdvBgmEnemy() const {

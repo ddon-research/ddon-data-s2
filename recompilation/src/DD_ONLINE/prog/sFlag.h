@@ -19,6 +19,7 @@ class aLobby;
 class aStage;
 class cCycleQuestManagerBase;
 class cFSMBase;
+class cFSMOrder;
 class cOpeningMovie;
 class cQuestTask;
 namespace nLayout { class cGameDataCache; }
@@ -47,6 +48,7 @@ class sFlag : public cSystem
     friend class aStage;
     friend class cCycleQuestManagerBase;
     friend class cFSMBase;
+    friend class cFSMOrder;
     friend class cOpeningMovie;
     friend class cQuestTask;
     friend void nDDOUtility::requestOnTutorialFlg(s32 questTarget);

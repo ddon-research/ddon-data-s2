@@ -226,3 +226,11 @@ inline via::module::network::utility::HttpDownloadManager::Listener::Listener() 
 inline void* via::module::network::utility::HttpDownloadManager::UriTbl::Uri::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../../../../MT/MtAllocator.h"
+#include "../../../../../MT/MtMemoryAllocator.h"
+
+inline void via::module::network::utility::HttpDownloadManager::UriTbl::Uri::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::via::module::network::utility::HttpDownloadManager::UriTbl::Uri::DTI)->memFree(p_addr);
+}

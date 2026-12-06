@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "cAreaHit.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollision.h"

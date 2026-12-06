@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "nNetworkQueue.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -7,10 +10,16 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtStream.h"
 #include "../MT/MtSynchronize.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+nNetwork::BlockQueue::~BlockQueue() {
+    DDON_STUB("nNetwork::BlockQueue::~BlockQueue")
+    /* stub */
+}
 
 const MtDTI& nNetwork::BlockBuffer::getDTI() const {
     return nNetwork::BlockBuffer::DTI;
@@ -58,8 +67,14 @@ const MtDTI& nNetwork::BlockPool::getDTI() const {
 }
 
 nNetwork::BlockPool::BlockPool() {
-    DDON_STUB("nNetwork::BlockPool::BlockPool")
-    /* stub */
+    mpPoolAllocator = nullptr;
+    mAutoFree = false;
+    mHead = 0;
+    mTail = 0;
+    mPoolSize = 0;
+    mPoolCount = 0;
+    mpBlock = nullptr;
+    mpPool = nullptr;
 }
 
 nNetwork::BlockPool::~BlockPool() {
@@ -103,9 +118,8 @@ inline nNetwork::BlockPool::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 nNetwork::BlockPool::MyDTI nNetwork::BlockPool::DTI("nNetwork::BlockPool", &::MtObject::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::BlockPool::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::BlockPool::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::BlockPool::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::BlockPool;
 }
 
 const MtDTI& nNetwork::BlockQueue::getDTI() const {
@@ -118,11 +132,6 @@ __attribute__((weak)) void nNetwork::BlockQueue::operator delete(void* p_addr) {
 
 nNetwork::BlockQueue::BlockQueue() {
     DDON_STUB("nNetwork::BlockQueue::BlockQueue")
-    /* stub */
-}
-
-nNetwork::BlockQueue::~BlockQueue() {
-    DDON_STUB("nNetwork::BlockQueue::~BlockQueue")
     /* stub */
 }
 

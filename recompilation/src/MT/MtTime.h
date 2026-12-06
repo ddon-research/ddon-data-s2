@@ -80,3 +80,7 @@ inline bool MtTime::operator<(const MtTime& s) const {
 inline t64 MtTime::getTime() const {
     return this->mTime;
 }
+
+inline MtTime::MtTime(t64 utc_time) {
+    mTime = utc_time;
+}

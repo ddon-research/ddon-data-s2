@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIBazaarItemSearch.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCharSet.h"
@@ -1485,8 +1486,31 @@ __attribute__((weak)) void uGUIBazaarItemSearch::clearItemList() {
 }
 
 __attribute__((weak)) void uGUIBazaarItemSearch::setItem(u32 index, sBazaarManager::cBazaarItemListData* pListData) {
-    DDON_STUB("uGUIBazaarItemSearch::setItem")
-    /* stub */
+    // workaround
+    rItemList::rItemParam* prItemParam = *reinterpret_cast<rItemList::rItemParam**>(reinterpret_cast<u8*>(pListData) + 0x10);
+    if (prItemParam) {
+        setObjectMessage(mItemData[index].mpObjMsgItemName, prItemParam->getItemName(), 0u, false);
+    
+        MtString rStr;
+        // workaround
+        rStr.format("%d", *reinterpret_cast<u16*>(reinterpret_cast<u8*>(pListData) + 0x18));
+        setObjectMessage(mItemData[index].mpObjMsgItemNum, rStr.ptr(), 0u, false);
+    
+        setInstanceVisibleTree(mItemData[index].mpInstItemData, true);
+        mItemData[index].mItemIcon.cReferenceUIIconItem::setIconFromParam(prItemParam);
+    
+        // workaround
+        auto** t1 = reinterpret_cast<cGUIInstAnimation**>(reinterpret_cast<u8*>(&mItemData[index].mItemIcon) + 0x58);
+        if (auto* t2 = t1[cReferenceUIIconItem::TYPE_ICON]) {
+            t2->setVisible(true);
+        }
+        if (auto* t2 = t1[cReferenceUIIconItem::TYPE_BG]) {
+            t2->setVisible(true);
+        }
+        if (auto* t2 = t1[cReferenceUIIconItem::TYPE_INFO]) {
+            t2->setVisible(true);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIBazaarItemSearch::createItemDetail() {

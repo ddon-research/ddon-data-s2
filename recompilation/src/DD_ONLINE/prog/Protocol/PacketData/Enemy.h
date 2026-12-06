@@ -228,8 +228,7 @@ inline void* CDataTraningRoomEnemyHeader::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
-inline CDataTraningRoomEnemyHeader::CDataTraningRoomEnemyHeader() {
-    this->m_unID = 0;
+inline CDataTraningRoomEnemyHeader::CDataTraningRoomEnemyHeader() : m_unID(0u) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -250,4 +249,11 @@ inline MtAllocator* CDataNamedEnemyParamClient::getAllocator() {
 
 inline MtAllocator* CDataTraningRoomEnemyHeader::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataTraningRoomEnemyHeader::DTI);
+}
+
+template <> inline int nPacket::Read<CDataTraningRoomEnemyHeader>(CPacket& packet, CDataTraningRoomEnemyHeader& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        return ::nPacket::Read(packet, d.m_wstrName) != 0;
+    }
+    return 0;
 }

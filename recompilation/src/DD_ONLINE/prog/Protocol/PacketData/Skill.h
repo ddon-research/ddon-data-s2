@@ -517,8 +517,7 @@ inline void* CDataPresetAbilityParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPresetAbilityParam::CDataPresetAbilityParam() {
-    this->m_ucPresetNo = 0;
+inline CDataPresetAbilityParam::CDataPresetAbilityParam() : m_ucPresetNo(static_cast<u8>(0)) {
 }
 
 inline void* CDataReleaseAcquirementParam::operator new(size_t sz, void* p_addr) {
@@ -570,10 +569,7 @@ inline void* CDataSkillParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataSkillParam::CDataSkillParam() {
-    this->m_unSkillNo = 0;
-    this->m_ucJob = 0;
-    this->m_ucType = 0;
+inline CDataSkillParam::CDataSkillParam() : m_unSkillNo(0u), m_ucJob(static_cast<u8>(0)), m_ucType(static_cast<u8>(0)) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -625,4 +621,134 @@ inline MtAllocator* CDataSkillLevelParam::getAllocator() {
 
 inline MtAllocator* CDataSkillParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataSkillParam::DTI);
+}
+
+template <> inline int nPacket::Read<CDataSkillLevelParam>(CPacket& packet, CDataSkillLevelParam& d) {
+    if (::nPacket::Read(packet, d.m_ucLv) != 0) {
+        if (::nPacket::Read(packet, d.m_unRequireJobLevel) != 0) {
+            if (::nPacket::Read(packet, d.m_unRequireJobPoint) != 0) {
+                return ::nPacket::Read(packet, d.m_bIsRelease) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAbilityLevelParam>(CPacket& packet, CDataAbilityLevelParam& d) {
+    if (::nPacket::Read(packet, d.m_ucLv) != 0) {
+        if (::nPacket::Read(packet, d.m_unRequireJobLevel) != 0) {
+            if (::nPacket::Read(packet, d.m_unRequireJobPoint) != 0) {
+                return ::nPacket::Read(packet, d.m_bIsRelease) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataNormalSkillParam>(CPacket& packet, CDataNormalSkillParam& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+        if (::nPacket::Read(packet, d.m_unSkillNo) != 0) {
+            if (::nPacket::Read(packet, d.m_unIndex) != 0) {
+                return ::nPacket::Read(packet, d.m_unPreSkillNo) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataSkillParam>(CPacket& packet, CDataSkillParam& d) {
+    if (::nPacket::Read(packet, d.m_unSkillNo) != 0) {
+        if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+            if (::nPacket::Read(packet, d.m_ucType) != 0) {
+                return ::nPacket::Read(packet, d.m_Param) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataAbilityParam>(CPacket& packet, CDataAbilityParam& d) {
+    if (::nPacket::Read(packet, d.m_unAbilityNo) != 0) {
+        if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+            if (::nPacket::Read(packet, d.m_ucCategory) != 0) {
+                if (::nPacket::Read(packet, d.m_ucSortCategory) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+                        if (::nPacket::Read(packet, d.m_unCost) != 0) {
+                            return ::nPacket::Read(packet, d.m_Param) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataLearnedAcquirementParam>(CPacket& packet, CDataLearnedAcquirementParam& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+        if (::nPacket::Read(packet, d.m_ucType) != 0) {
+            if (::nPacket::Read(packet, d.m_unAcquirementNo) != 0) {
+                if (::nPacket::Read(packet, d.m_ucAcquirementLv) != 0) {
+                    return ::nPacket::Read(packet, d.m_unAcquirementParamID) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataReleaseAcquirementParam>(CPacket& packet, CDataReleaseAcquirementParam& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+        if (::nPacket::Read(packet, d.m_ucType) != 0) {
+            if (::nPacket::Read(packet, d.m_unAcquirementNo) != 0) {
+                if (::nPacket::Read(packet, d.m_ucAcquirementLv) != 0) {
+                    return ::nPacket::Read(packet, d.m_unAcquirementParamID) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataSetAcquirementParam>(CPacket& packet, CDataSetAcquirementParam& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+        if (::nPacket::Read(packet, d.m_ucType) != 0) {
+            if (::nPacket::Read(packet, d.m_ucSlotNo) != 0) {
+                if (::nPacket::Read(packet, d.m_unAcquirementNo) != 0) {
+                    return ::nPacket::Read(packet, d.m_ucAcquirementLv) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataPresetAbilityParam>(CPacket& packet, CDataPresetAbilityParam& d) {
+    if (::nPacket::Read(packet, d.m_ucPresetNo) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrPresetName) != 0) {
+            return ::nPacket::Read(packet, d.m_AbilityList) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataLearnNormalSkillParam>(CPacket& packet, CDataLearnNormalSkillParam& d) {
+    return ::nPacket::Read(packet, d.m_unSkillNo) != 0;
+}
+
+template <> inline int nPacket::Read<CDataSkillLevelBaseParam>(CPacket& packet, CDataSkillLevelBaseParam& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+        if (::nPacket::Read(packet, d.m_unSkillNo) != 0) {
+            return ::nPacket::Read(packet, d.m_ucSkillLv) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAbilityLevelBaseParam>(CPacket& packet, CDataAbilityLevelBaseParam& d) {
+    if (::nPacket::Read(packet, d.m_unAbilityNo) != 0) {
+        return ::nPacket::Read(packet, d.m_ucAbilityLv) != 0;
+    }
+    return 0;
 }

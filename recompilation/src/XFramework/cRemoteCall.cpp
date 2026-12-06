@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cRemoteCall.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -7,6 +8,7 @@
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSerializer.h"
+#include "../MT/MtStream.h"
 #include "nNetworkCoder.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

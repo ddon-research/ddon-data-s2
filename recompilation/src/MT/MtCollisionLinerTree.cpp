@@ -1,11 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "MtCollisionLinerTree.h"
 #include "MtDTI.h"
 #include "MtMath.h"
 #include "MtMemory.h"
 #include "MtMemoryAllocator.h"
 #include "MtObject.h"
+#include "MtPrimitive3D.h"
+#include "MtPropertyList.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

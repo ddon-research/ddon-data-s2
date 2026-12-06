@@ -17,6 +17,7 @@
 #include "sEffectExt.h"
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
+#include "uDDOModel.h"
 #include "uShlBase.h"
 #include "uShlCondition.h"
 #include "uShlCustomCondition.h"

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cCaplinkChatListGet.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCharSet.h"

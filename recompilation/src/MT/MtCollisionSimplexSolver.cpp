@@ -3,6 +3,7 @@
 #include "MtCollisionSimplexSolver.h"
 #include "MtCollision.h"
 #include "MtMath.h"
+#include "MtPrimitive3D.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

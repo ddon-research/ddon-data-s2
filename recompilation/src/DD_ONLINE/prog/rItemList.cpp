@@ -12,6 +12,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../MT/MtStream.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cResource.h"
 #include "nCharacterData.h"

@@ -3222,6 +3222,27 @@ MtObject* nCaplink::cContentTagInfo::MyDTI::newInstance() const {
     return new (16u) ::nCaplink::cContentTagInfo;
 }
 
+const MtDTI& nCaplink::cFreeTagAliveInfo::getDTI() const {
+    return nCaplink::cFreeTagAliveInfo::DTI;
+}
+
+void* nCaplink::cFreeTagAliveInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCaplink::cFreeTagAliveInfo::DTI)->memAlloc(sz, align, ::nCaplink::cFreeTagAliveInfo::DTI.mID);
+}
+
+__attribute__((weak)) void nCaplink::cFreeTagAliveInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nCaplink::cFreeTagAliveInfo::DTI)->memFree(p_addr);
+}
+
+inline nCaplink::cFreeTagAliveInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCaplink::cFreeTagAliveInfo::MyDTI nCaplink::cFreeTagAliveInfo::DTI("cFreeTagAliveInfo", &::MtObject::DTI, 16ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* nCaplink::cFreeTagAliveInfo::MyDTI::newInstance() const {
+    DDON_STUB("nCaplink::cFreeTagAliveInfo::MyDTI::newInstance")
+    return nullptr;
+}
+
 const MtDTI& nCaplink::cFreeTagInfo::getDTI() const {
     return nCaplink::cFreeTagInfo::DTI;
 }

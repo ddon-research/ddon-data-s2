@@ -111,10 +111,7 @@ inline void* CDataRankingData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataRankingData::CDataRankingData() {
-    this->m_llScore = 0;
-    this->m_unRank = 0;
-    this->m_unSerial = 0;
+inline CDataRankingData::CDataRankingData() : m_llScore(0l), m_unRank(0u), m_unSerial(0u) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -126,4 +123,42 @@ inline MtAllocator* CDataRankingBoard::getAllocator() {
 
 inline MtAllocator* CDataRankingData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataRankingData::DTI);
+}
+
+template <>
+inline int nPacket::Read<CDataRankingBoard>(CPacket& packet, CDataRankingBoard& d) {
+    if (::nPacket::Read(packet, d.m_unId) != 0) {
+        if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+            if (::nPacket::Read(packet, d.m_ucState) != 0) {
+                if (::nPacket::Read(packet, d.m_unRegisterdNum) != 0) {
+                    if (::nPacket::Read(packet, d.m_llBegin) != 0) {
+                        if (::nPacket::Read(packet, d.m_llEnd) != 0) {
+                            if (::nPacket::Read(packet, d.m_llExpire) != 0) {
+                                return ::nPacket::Read(packet, d.m_llModified) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataRankingData>(CPacket& packet, CDataRankingData& d) {
+    if (::nPacket::Read(packet, d.m_unRank) != 0) {
+        if (::nPacket::Read(packet, d.m_unSerial) != 0) {
+            if (::nPacket::Read(packet, d.m_llScore) != 0) {
+                if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_unCharacterID) != 0) {
+                    if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+                        if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                            return !(::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_wstrClanName) == 0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

@@ -18,6 +18,7 @@
 #include "../../XFramework/cArea.h"
 #include "cAreaHit.h"
 #include "cComponentManager.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cCycleQuestManagerBase.h"
@@ -27,7 +28,9 @@
 #include "cGUIExtNetMgr.h"
 #include "cGUIUtility.h"
 #include "cHumanAction.h"
+#include "cItemParam.h"
 #include "cLightQuestManager.h"
+#include "cMainQuestManager.h"
 #include "cNetGameServer.h"
 #include "cNetSessionManager.h"
 #include "cPRTManager.h"
@@ -35,6 +38,7 @@
 #include "cPlayPointInfo.h"
 #include "cQuestDeliverManager.h"
 #include "cQuestEventArg.h"
+#include "cQuestEventManager.h"
 #include "cQuestManagerBase.h"
 #include "cQuestMarkerManager.h"
 #include "cQuestMemoryPool.h"
@@ -47,6 +51,7 @@
 #include "cScenario.h"
 #include "cTalkMsgData.h"
 #include "../../XFramework/cUnit.h"
+#include "cWorldSettingQuestManager.h"
 #include "cpComponent.h"
 #include "cpKeyCommand.h"
 #include "cpLayout.h"
@@ -1589,8 +1594,14 @@ void cQuestTask::matchSayMessage() {
 }
 
 __attribute__((weak)) void cQuestTask::addOmTargetData(s32 stageNo, s32 groupNo, s32 setNo, u32 questId) {
-    DDON_STUB("cQuestTask::addOmTargetData")
-    /* stub */
+    cQuestOmTargetData* pOmTarget = new (MtMemoryAllocator::getAllocator(cQuestOmTargetData::DTI)->memAlloc(sizeof(cQuestOmTargetData), 16u, cQuestOmTargetData::DTI.getID())) cQuestOmTargetData();
+    if (pOmTarget != nullptr) {
+        pOmTarget->mStageNo = stageNo;
+        pOmTarget->mGrpNo = groupNo;
+        pOmTarget->mSetNo = setNo;
+        pOmTarget->mQuestId = questId;
+        mOmTarget.add(pOmTarget);
+    }
 }
 
 void cQuestTask::eraseOmTargetData(s32 stageNo, s32 groupNo, s32 setNo, u32 questId) {
@@ -2085,7 +2096,7 @@ void cQuestTask::cQuestProcess::deleteCommandList(nQuest::QuestCommandGroupList&
         MtObject* v3_3;
         for (;;) {
             MtObject* v1_3 = commandListVec.getBuffer()[static_cast<int>(i0_8)];
-            u32 v1_9 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_3) + 8);
+            u32 v1_9 = static_cast<nQuest::QuestCommandList*>(v1_3)->mLength;
             if (v1_9 != 0) {
                 i1_8 = 0;
                 for (;;) {
@@ -2782,7 +2793,7 @@ bool cQuestTask::cQuestProcess::checkOmSetTouch(s32 stageNo, s32 groupNo, s32 se
     if (getQuestTask()->mpTouchOmInfo != nullptr) {
         const u32 t0 = getQuestTask()->mpTouchOmInfo->getLayoutId().mLayoutID;
         u32 t1 = getQuestTask()->mpTouchOmInfo->getSetNo();
-        if (t0 == static_cast<unsigned int>((groupNo * 1024) | (stageNo & 1023))) {
+        if (t0 == static_cast<unsigned int>(static_cast<s32>(static_cast<unsigned int>(groupNo) * 1024) | (stageNo & 1023))) {
             if (setNo == static_cast<int>(t1)) {
                 return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 664)) & 8) >> 3);
             }
@@ -2798,7 +2809,7 @@ bool cQuestTask::cQuestProcess::checkOmReleaseTouch(s32 stageNo, s32 groupNo, s3
     if (getQuestTask()->mpTouchOmInfo != nullptr) {
         const u32 t0 = getQuestTask()->mpTouchOmInfo->getLayoutId().mLayoutID;
         u32 t1 = getQuestTask()->mpTouchOmInfo->getSetNo();
-        if (t0 == static_cast<unsigned int>((groupNo * 1024) | (stageNo & 1023))) {
+        if (t0 == static_cast<unsigned int>(static_cast<s32>(static_cast<unsigned int>(groupNo) * 1024) | (stageNo & 1023))) {
             if (setNo == static_cast<int>(t1)) {
                 return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(getQuestTask()) + 664)) & 16) >> 4);
             }
@@ -2865,8 +2876,14 @@ bool cQuestTask::cQuestProcess::checkIsNotEndTimer(s32 timerNo, s32 param02, s32
 }
 
 __attribute__((weak)) bool cQuestTask::cQuestProcess::checkIsMainQuestClear(s32 questId, s32 param02, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkIsMainQuestClear")
-    return {};
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId != static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
+        if (!getQuestTask()->isSoloQuest()) {
+            if (mIsLeaderOnly) {
+                return false;
+            }
+        }
+    }
+    return sQuestManagerExt::getInstance()->isClearedMainQuest(nQuest::QUEST_ID(static_cast<u32>(questId)));
 }
 
 __attribute__((weak)) bool cQuestTask::cQuestProcess::checkDogmaOrb(s32 param01, s32 param02, s32 param03, s32 param04) {
@@ -2966,8 +2983,33 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkWorldManageQuestFlagO
 }
 
 __attribute__((weak)) bool cQuestTask::cQuestProcess::checkWorldManageQuestFlagOff(s32 flagNo, s32 questId, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkWorldManageQuestFlagOff")
-    return {};
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId !=
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
+        if (!getQuestTask()->isSoloQuest() && mIsLeaderOnly) {
+            return false;
+        }
+    }
+    
+    sQuestManagerExt::getInstance()->csLock();
+    cQuestTask* pTask = sQuestManagerExt::getInstance()
+        ->getQuestManager(nQuest::QUEST_TYPE_WORLD_SETTING)
+        ->getQuestTask(nQuest::QUEST_ID(static_cast<u32>(questId)));
+    if (pTask == nullptr) {
+        sQuestManagerExt::getInstance()->csUnlock();
+        return false;
+    }
+    
+    cQuestPersonalData* pData;
+    if (getQuestTask()->isSoloQuest()) {
+        pData = pTask->getPersonalData(cQuestTask::PERSONAL_DATA_TYPE_MYSELF);
+    } else {
+        pData = pTask->getPersonalData(cQuestTask::PERSONAL_DATA_TYPE_PARTY);
+    }
+    sQuestManagerExt::getInstance()->csUnlock();
+    if (pData != nullptr) {
+        return !pData->isFlag(static_cast<u32>(flagNo));
+    }
+    return false;
 }
 
 bool cQuestTask::cQuestProcess::checkTouchEventBoard(s32 param01, s32 param02, s32 param03, s32 param04) {
@@ -3085,8 +3127,41 @@ bool cQuestTask::cQuestProcess::checkCycleTimer(s32 timeSec, s32 param02, s32 pa
 }
 
 __attribute__((weak)) bool cQuestTask::cQuestProcess::checkQuestNpcTalkAndOrderUi(s32 stageNo, s32 groupNo, s32 setNo, s32 questId) {
-    DDON_STUB("cQuestTask::cQuestProcess::checkQuestNpcTalkAndOrderUi")
-    return {};
+    u32 chkQuestId = static_cast<u32>(questId);
+    if (nQuest::QUEST_ID(chkQuestId) == nQuest::INVALID_QUEST_ID) {
+        chkQuestId = getQuestTask()->getQuestIdU32();
+    }
+    
+    const bool isTalkNpc = checkNewTalkNpc(stageNo, groupNo, setNo, questId);
+    const u32 uniqueId = nLayout::createUniqueIDQuestSet(chkQuestId, stageNo, static_cast<u32>(groupNo), static_cast<u32>(setNo));
+    uControl* pCtrl = sControlManager::getInstance()->getUnitFromUniqueId(uniqueId);
+    if (pCtrl == nullptr) {
+        return false;
+    }
+    
+    const u32 npcId = static_cast<u32>(pCtrl->getNpcId());
+    if (npcId == 0) {
+        return false;
+    }
+    
+    nQuest::cTalkData* pTalkData = getQuestTask()->getTalkData(npcId);
+    if (pTalkData != nullptr) {
+        pTalkData->mIsDispOrderUI = true;
+    }
+    
+    if (!isTalkNpc) {
+        return false;
+    }
+    
+    const bool isUIDecide = sQuestManagerExt::getInstance()->isOrderUIDecide(getQuestTask()->getScheduleId());
+    if (!isUIDecide) {
+        return false;
+    }
+    
+    if (pTalkData != nullptr) {
+        pTalkData->mIsDispOrderUI = false;
+    }
+    return sQuestManagerExt::getInstance()->isBlankLeaderOrder();
 }
 
 __attribute__((weak)) bool cQuestTask::cQuestProcess::checkQuestNpcTouchAndOrderUi(s32 stageNo, s32 groupNo, s32 setNo, s32 questId) {
@@ -3170,7 +3245,7 @@ bool cQuestTask::cQuestProcess::checkIsKilledTargetEmSetGrpNoMarker(s32 flagNo, 
             }
         } else {
             if (static_cast<nQuest::TargetEnemyInfoArray*>(t0)->isValid()) {
-                v2_3 = static_cast<unsigned long>(i0_3 & 0xFFFFFF00u) | static_cast<unsigned long>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8)) == 0);
+                v2_3 = static_cast<unsigned long>(i0_3 & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<nQuest::TargetEnemyInfoArray*>(t0)->mLength == 0);
             } else {
                 v2_3 = 0;
             }
@@ -3568,7 +3643,7 @@ bool cQuestTask::cQuestProcess::checkIsKilledTargetEnemySetGroupGmMain(s32 flagN
             }
         } else {
             if (static_cast<nQuest::TargetEnemyInfoArray*>(t0)->isValid()) {
-                v2_3 = static_cast<unsigned long>(i0_3 & 0xFFFFFF00u) | static_cast<unsigned long>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8)) == 0);
+                v2_3 = static_cast<unsigned long>(i0_3 & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<nQuest::TargetEnemyInfoArray*>(t0)->mLength == 0);
             } else {
                 v2_3 = 0;
             }
@@ -3616,7 +3691,7 @@ bool cQuestTask::cQuestProcess::checkIsKilledTargetEnemySetGroupGmSub(s32 flagNo
             }
         } else {
             if (static_cast<nQuest::TargetEnemyInfoArray*>(t0)->isValid()) {
-                v2_3 = static_cast<unsigned long>(i0_3 & 0xFFFFFF00u) | static_cast<unsigned long>((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8)) == 0);
+                v2_3 = static_cast<unsigned long>(i0_3 & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<nQuest::TargetEnemyInfoArray*>(t0)->mLength == 0);
             } else {
                 v2_3 = 0;
             }
@@ -3975,8 +4050,12 @@ bool cQuestTask::cQuestProcess::checkIsReleaseSecretRoom(s32 param01, s32 param0
 }
 
 __attribute__((weak)) bool cQuestTask::cQuestProcess::resultLotOn(s32 stageNo, s32 lotNo, s32 param03, s32 param04) {
-    DDON_STUB("cQuestTask::cQuestProcess::resultLotOn")
-    return {};
+    MtString error;
+    error.format("LOT\xe7\xab\x8b\xe3\x81\xa6\xe3\x82\x8b\xe3\x82\xb3\xe3\x83\x9e\xe3\x83\xb3\xe3\x83\x89\xe3\x81\x8c\xe6\x9d\xa5\xe3\x81\xa6\xe3\x81\xbe\xe3\x81\x99\xe3\x80\x82"
+                 "\xe3\x82\xaf\xe3\x82\xa8\xe3\x82\xb9\xe3\x83\x88\xe7\x8f\xad\xe3\x81\xab\xe9\x80\xa3\xe7\xb5\xa1\xe3\x82\x92\xe3\x81\x97\xe3\x81\xa6\xe3\x81\x8f\xe3\x81\xa0\xe3\x81\x95\xe3\x81\x84\xe3\x80\x82"
+                 "QUEST_ID:%d\n",
+                 static_cast<s32>(getQuestTask()->getQuestIdU32()));
+    return true;
 }
 
 __attribute__((weak)) bool cQuestTask::cQuestProcess::resultLotOff(s32 stageNo, s32 lotNo, s32 param03, s32 param04) {

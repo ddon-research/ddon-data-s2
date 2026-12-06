@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uShlAlchemy.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -22,6 +23,7 @@
 #include "nShlStick.h"
 #include "rAttackParam.h"
 #include "rCollNode.h"
+#include "rEffectProvider.h"
 #include "rObjCollision.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
@@ -36,6 +38,18 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+__attribute__((noinline)) cShlParamAlchemyCS03::~cShlParamAlchemyCS03() {
+    for (u32 i = 0; i < mArrDamageAlchemyInfo.mLength; i++) {
+        delete mArrDamageAlchemyInfo.mpArray[i];
+    }
+    if (mArrDamageAlchemyInfo.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mArrDamageAlchemyInfo.mpArray));
+    }
+    mArrDamageAlchemyInfo.mpArray = nullptr;
+    mArrDamageAlchemyInfo.mBufsiz = 0;
+    mArrDamageAlchemyInfo.mLength = 0;
+}
 
 const MtDTI& cShlParamAlchemy::getDTI() const {
     return cShlParamAlchemy::DTI;
@@ -93,18 +107,6 @@ const MtDTI& cShlParamAlchemyCS03::getDTI() const {
 
 MtDTI& cShlParamAlchemyCS03::getShlDTI() const {
     return uShlAlchemyCS03::DTI;
-}
-
-__attribute__((noinline)) cShlParamAlchemyCS03::~cShlParamAlchemyCS03() {
-    for (u32 i = 0; i < mArrDamageAlchemyInfo.mLength; i++) {
-        delete mArrDamageAlchemyInfo.mpArray[i];
-    }
-    if (mArrDamageAlchemyInfo.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mArrDamageAlchemyInfo.mpArray));
-    }
-    mArrDamageAlchemyInfo.mpArray = nullptr;
-    mArrDamageAlchemyInfo.mBufsiz = 0;
-    mArrDamageAlchemyInfo.mLength = 0;
 }
 
 __attribute__((weak)) void cShlParamAlchemyCS03::copy(const cShlParamBase* pParamBase) {

@@ -282,6 +282,10 @@ inline bool uControlNpc::isAttend() {
     return this->mIsAttend;
 }
 
+inline bool uControlNpc::isForceListTalk() {
+    return this->mIsForceListTalk;
+}
+
 inline void uControlNpc::setFinger(u8 finger) {
     this->mFinger = finger;
 }

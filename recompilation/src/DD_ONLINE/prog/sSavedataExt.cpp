@@ -167,6 +167,9 @@ void cStorageData::stTutorialGuide::readData(MtDataReader& r, u32 CurrentVersion
     mLatestTutorial[4] = r.readU32();
 }
 
+cStorageDataEdit::~cStorageDataEdit() {
+}
+
 const MtDTI& cStorageDataBase::getDTI() const {
     return cStorageDataBase::DTI;
 }
@@ -204,9 +207,6 @@ __attribute__((noinline)) cStorageDataBase::UserHeader::UserHeader() {
 
 const MtDTI& cStorageDataEdit::getDTI() const {
     return cStorageDataEdit::DTI;
-}
-
-cStorageDataEdit::~cStorageDataEdit() {
 }
 
 void cStorageDataEdit::save(MtDataWriter& w, u32 SaveVersion) {
@@ -508,8 +508,20 @@ void sSavedataExt::settingSaveDataConfig() {
 }
 
 __attribute__((weak)) void sSavedataExt::setLoadData(SAVEDATA_TYPE Type) {
-    DDON_STUB("sSavedataExt::setLoadData")
-    /* stub */
+    u32 t1 = mLoadVersion;
+    if (t1 != DATA_VERSION_NODATA) {
+        cStorageDataBase* t2 = nullptr;
+        if (Type == SAVEDATA_TYPE_MAIN) {
+            t2 = &mStorageData;
+        } else if (Type == SAVEDATA_TYPE_EDIT) {
+            t2 = &mStorageDataEdit;
+        }
+        u32 t3 = mCurrentVersion;
+        MtMemoryStream t4(mpSaveBuff, SAVE_DATA_SIZE, MtMemoryStream::MODE_READ);
+        MtDataReader t5(t4, MtDataReader::DEFAULT_BUFFERSIZE);
+        t2->load(t5, t3, t1);
+        t5.flush();
+    }
 }
 
 bool sSavedataExt::isBusy() {

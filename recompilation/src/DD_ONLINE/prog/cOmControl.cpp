@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
 #include "cOmControl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -7,6 +9,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtSynchronize.h"
 #include "Protocol/PacketData/Stage.h"
 #include "aStage.h"
@@ -32,6 +35,7 @@
 #include "../../XFramework/rGUIMessage.h"
 #include "rLayoutGroupParam.h"
 #include "rOmParam.h"
+#include "../../XFramework/rZone.h"
 #include "res_ptr.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -408,14 +412,26 @@ __attribute__((weak)) void cOmControl::moveLink() {
     /* stub */
 }
 
-__attribute__((weak)) void cOmControl::sendPacket(InsValue packet) {
-    DDON_STUB("cOmControl::sendPacket")
-    /* stub */
+void cOmControl::sendPacket(InsValue packet) {
+    const u32 PacketU32 = reinterpret_cast<const u32&>(packet);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isSessionOnline(0)) {
+        COmData value;
+        value.m_ulKey = mLot.mUniqueId;
+        value.m_ulValue = PacketU32;
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setOmInstantKeyValue(value);
+        mCommunicateData.mbReceive = true;
+        mPacket = packet;
+    }
 }
 
 __attribute__((weak)) void cOmControl::exchangePacket(InsValue packet) {
-    DDON_STUB("cOmControl::exchangePacket")
-    /* stub */
+    const u32 PacketU32 = reinterpret_cast<const u32&>(packet);
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isSessionOnline(0)) {
+        COmData value;
+        value.m_ulKey = mLot.mUniqueId;
+        value.m_ulValue = PacketU32;
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->exchangeOmInstantKeyValue(value);
+    }
 }
 
 cGatherItemList* cOmControl::getGatherItemList() {

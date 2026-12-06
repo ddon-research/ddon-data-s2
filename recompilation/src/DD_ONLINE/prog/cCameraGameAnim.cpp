@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "cCameraGameAnim.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -71,6 +73,10 @@ MtObject* cCamExParamLockCore<cCamExParamAnim>::MyDTI::newInstance() const {
 
 MtObject* cCamExParamAnimTar::MyDTI::newInstance() const {
     return new (16u) cCamExParamAnimTar;
+}
+
+cCamExParamAnim2::~cCamExParamAnim2() {
+    // Approximate from the ELF
 }
 
 const MtDTI& cCamExParamAnim::getDTI() const {
@@ -150,10 +156,6 @@ void cCamExParamAnim2::createProperty(MtPropertyList& s) {
     this->cCamExParamAnim::createProperty(s);
 }
 
-cCamExParamAnim2::~cCamExParamAnim2() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) cCamImpBase* cCamExParamAnim2::createCamImpInstance(uCameraGame* pCamera) const {
     // workaround
     cCamImpBase* pImp = new (::MtMemoryAllocator::getAllocator(::cCamImpAnim::DTI)->memAlloc(sizeof(cCamImpAnim), 16u, ::cCamImpAnim::DTI.getID())) cCamImpAnim();
@@ -180,6 +182,11 @@ cCamExParamLockCore<cCamExParamAnim>::MyDTI cCamExParamLockCore<cCamExParamAnim>
 
 __attribute__((weak)) MtObject* cCamExParamAnim2::MyDTI::newInstance() const {
     return new (16u) cCamExParamAnim2;
+}
+
+cCamImpAnimTar::~cCamImpAnimTar() {
+    DDON_STUB("cCamImpAnimTar::~cCamImpAnimTar")
+    /* stub */
 }
 
 const MtDTI& cCamImpAnim::getDTI() const {
@@ -268,11 +275,6 @@ __attribute__((weak)) MtObject* cCamImpAnim::MyDTI::newInstance() const {
 
 const MtDTI& cCamImpAnimTar::getDTI() const {
     return cCamImpAnimTar::DTI;
-}
-
-cCamImpAnimTar::~cCamImpAnimTar() {
-    DDON_STUB("cCamImpAnimTar::~cCamImpAnimTar")
-    /* stub */
 }
 
 void cCamImpAnimTar::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {

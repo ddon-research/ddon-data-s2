@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cCameraGameLock.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -24,6 +25,7 @@
 #include "sPlayerManager.h"
 #include "sUnitManager.h"
 #include "sWorkRate.h"
+#include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCamera.h"
 #include "uCameraBase.h"
 #include "uCameraGame.h"

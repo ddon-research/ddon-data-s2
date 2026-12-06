@@ -65,9 +65,16 @@ inline void* nDraw::MaterialConstant::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nDraw::MaterialConstant::MaterialConstant() : nDraw::Material(0x56870B2Bu) {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void* nDraw::MaterialConstant::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nDraw::MaterialConstant::DTI)->memAlloc(sz, align, ::nDraw::MaterialConstant::DTI.::MtDTI::mID);
+}
 
 inline void nDraw::MaterialConstant::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::MaterialConstant::DTI)->memFree(p_addr);

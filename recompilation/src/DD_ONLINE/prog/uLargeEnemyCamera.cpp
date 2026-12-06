@@ -21,6 +21,7 @@
 #include "../../XFramework/uBaseModel.h"
 #include "uControl.h"
 #include "uDDOModel.h"
+#include "uEnemy.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

@@ -5,6 +5,7 @@
 
 // Declarations
 class MtCharset;
+struct code_mapper;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -99,6 +100,17 @@ private:
     static u32 fromJIStoSJIS(const char* pJIS, const s32 nJIS, char* pSJIS, const s32 nSJISIn);
     static u32 fromUTF16toUTF8(const u16* pUTF16, const s32 nUTF16, u8* pUTF8, const s32 nUTF8, bool isBEIfNonBOM);
     static u32 fromUTF8toUTF16(const u8* pUTF8, const s32 nUTF8, u16* pUTF16, const s32 nUTF16, const eUTF16Type convTarget);
+};
+
+struct code_mapper
+{
+public:
+    u8 sjis[2];  // offset: 0x0
+    u16 utf16;  // offset: 0x2
+    u8 utf8[4];  // offset: 0x4
+    u32 utf8_length;  // offset: 0x8
+    u8 padding[4];  // offset: 0xc
+    static const u16 VERSION = 1;
 };
 
 inline MtCharset::MtCharset() {

@@ -543,16 +543,14 @@ inline void* CDataBorderSupplyItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataBorderSupplyItem::CDataBorderSupplyItem() {
-    this->m_unMinAreaPoint = 0;
+inline CDataBorderSupplyItem::CDataBorderSupplyItem() : m_unMinAreaPoint(0u) {
 }
 
 inline void* CDataReleaseAreaInfoSet::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataReleaseAreaInfoSet::CDataReleaseAreaInfoSet() {
-    this->m_unAreaID = 0;
+inline CDataReleaseAreaInfoSet::CDataReleaseAreaInfoSet() : m_unAreaID(0u) {
 }
 
 inline void* CDataRewardItemInfo::operator new(size_t sz, void* p_addr) {
@@ -585,6 +583,15 @@ inline CDataSpotEnemyInfo::CDataSpotEnemyInfo() {
 
 inline void* CDataSpotInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataSpotInfo::CDataSpotInfo() {
+    this->m_bIsRelease = false;
+    this->m_bIsNew = false;
+    this->m_unStageID = 0;
+    this->m_unSpotID = 0;
+    this->m_unTextIndex = 0;
+    this->m_unQuickPartyPopularity = 0;
 }
 
 inline void* CDataSpotItemInfo::operator new(size_t sz, void* p_addr) {
@@ -658,4 +665,120 @@ inline MtAllocator* CDataSpotItemInfo::getAllocator() {
 
 inline MtAllocator* CDataSupplyItem::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataSupplyItem::DTI);
+}
+
+template <> inline int nPacket::Read<CDataRewardItemInfo>(CPacket& packet, CDataRewardItemInfo& d) {
+    if (::nPacket::Read(packet, d.m_unIndex) != 0) {
+        if (::nPacket::Read(packet, d.m_ulItemId) != 0) {
+            return ::nPacket::Read(packet, d.m_ucNum) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataReleaseAreaInfoSet>(CPacket& packet, CDataReleaseAreaInfoSet& d) {
+    if (::nPacket::Read(packet, d.m_unAreaID) != 0) {
+        return ::nPacket::Read(packet, d.m_ReleaseList) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAreaQuestHint>(CPacket& packet, CDataAreaQuestHint& d) {
+    if (::nPacket::Read(packet, d.m_unScheduleID) != 0) {
+        if (::nPacket::Read(packet, d.m_unPrice) != 0) {
+            return ::nPacket::Read(packet, d.m_bIsSold) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataSpotEnemyInfo>(CPacket& packet, CDataSpotEnemyInfo& d) {
+    if (::nPacket::Read(packet, d.m_unEnemyID) != 0) {
+        return ::nPacket::Read(packet, d.m_ucEnemyLv) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataSpotItemInfo>(CPacket& packet, CDataSpotItemInfo& d) {
+    if (::nPacket::Read(packet, d.m_unItemId) != 0) {
+        return ::nPacket::Read(packet, d.m_ucPawnTakeRate) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataSpotInfo>(CPacket& packet, CDataSpotInfo& d) {
+    if (::nPacket::Read(packet, d.m_unSpotID) != 0) {
+        if (::nPacket::Read(packet, d.m_unTextIndex) != 0) {
+            if (::nPacket::Read(packet, d.m_unStageID) != 0) {
+                if (::nPacket::Read(packet, d.m_bIsRelease) != 0) {
+                    if (::nPacket::Read(packet, d.m_bIsNew) != 0) {
+                        if (::nPacket::Read(packet, d.m_SpotEnemyInfoList) != 0) {
+                            if (::nPacket::Read(packet, d.m_SpotItemInfoList) != 0) {
+                                return ::nPacket::Read(packet, d.m_unQuickPartyPopularity) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAreaRank>(CPacket& packet, CDataAreaRank& d) {
+    if (::nPacket::Read(packet, d.m_unAreaID) != 0) {
+        return ::nPacket::Read(packet, d.m_unRank) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataAreaBaseInfo>(CPacket& packet, CDataAreaBaseInfo& d) {
+    if (::nPacket::Read(packet, d.m_unAreaID) != 0) {
+        if (::nPacket::Read(packet, d.m_unRank) != 0) {
+            if (::nPacket::Read(packet, d.m_unCurrentPoint) != 0) {
+                if (::nPacket::Read(packet, d.m_unNextPoint) != 0) {
+                    if (::nPacket::Read(packet, d.m_unWeekPoint) != 0) {
+                        if (::nPacket::Read(packet, d.m_bCanRankUp) != 0) {
+                            if (::nPacket::Read(packet, d.m_unClanAreaPoint) != 0) {
+                                if (::nPacket::Read(packet, d.m_unClanAreaPointBorder) != 0) {
+                                    return ::nPacket::Read(packet, d.m_bCanReceiveSupply) != 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAreaSpotSet>(CPacket& packet, CDataAreaSpotSet& d) {
+    if (::nPacket::Read(packet, d.m_unAreaId) != 0) {
+        return ::nPacket::Read(packet, d.m_unSpotId) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataSupplyItem>(CPacket& packet, CDataSupplyItem& d) {
+    if (::nPacket::Read(packet, d.m_unItemID) != 0) {
+        return ::nPacket::Read(packet, d.m_usItemNum) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataBorderSupplyItem>(CPacket& packet, CDataBorderSupplyItem& d) {
+    if (::nPacket::Read(packet, d.m_unMinAreaPoint) != 0) {
+        return ::nPacket::Read(packet, d.m_SupplyItemList) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAreaRankUpQuestInfo>(CPacket& packet, CDataAreaRankUpQuestInfo& d) {
+    if (::nPacket::Read(packet, d.m_unRank) != 0) {
+        return ::nPacket::Read(packet, d.m_unQuestID) != 0;
+    }
+    return 0;
 }

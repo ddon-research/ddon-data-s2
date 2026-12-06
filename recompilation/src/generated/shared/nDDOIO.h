@@ -101,8 +101,8 @@ namespace nDDOIO {
     template <typename T> void readFunc(MtDataReader& r, T* pClass, void(T::*pFunc)(u32));
     template <typename T> void readFunc(MtDataReader& r, T* pClass, void(T::*pFunc)(bool));
     template <typename T> void readFunc(MtDataReader& r, T* pClass, void(T::*pFunc)(s32));
-    template <typename T> void writeFunc(MtDataWriter& w, const T* pClass, u32(T::*pFunc)());
-    template <typename T> void writeFunc(MtDataWriter& w, const T* pClass, s32(T::*pFunc)());
+    template <typename T> void writeFunc(MtDataWriter& w, const T* pClass, u32(T::*pFunc)() const);
+    template <typename T> void writeFunc(MtDataWriter& w, const T* pClass, s32(T::*pFunc)() const);
     template <typename T> void readMtArrayEx(MtDataReader& r, MtTypedArray<T>& ar);
     template <typename T, unsigned int N> void readData(MtDataReader& r, nDDOUtility::cArray<T, N>& val);
 

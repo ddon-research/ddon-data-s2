@@ -11,6 +11,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtSynchronize.h"
 #include "cAreaHit.h"
 #include "../../XFramework/cSystem.h"

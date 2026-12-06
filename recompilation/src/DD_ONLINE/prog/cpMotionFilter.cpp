@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cpMotionFilter.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"

@@ -513,8 +513,7 @@ inline void* CDataArisenProfile::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataArisenProfile::CDataArisenProfile() {
-    this->m_ucBackgroundID = 0;
+inline CDataArisenProfile::CDataArisenProfile() : m_ucBackgroundID(static_cast<u8>(0)) {
     this->m_usMotionID = 0;
     this->m_unMotionFrameNo = 0;
 }
@@ -621,8 +620,7 @@ inline void* CDataOrbElementGroup::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataOrbElementGroup::CDataOrbElementGroup() {
-    this->m_unGroupNo = 0;
+inline CDataOrbElementGroup::CDataOrbElementGroup() : m_unGroupNo(0u) {
 }
 
 inline void* CDataOrbGainExtendParam::operator new(size_t sz, void* p_addr) {
@@ -649,8 +647,7 @@ inline void* CDataOrbPageStatus::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataOrbPageStatus::CDataOrbPageStatus() {
-    this->m_ucPageNo = 0;
+inline CDataOrbPageStatus::CDataOrbPageStatus() : m_ucPageNo(static_cast<u8>(0)) {
 }
 
 inline void* CDataReleaseOrbElement::operator new(size_t sz, void* p_addr) {
@@ -745,4 +742,140 @@ inline MtAllocator* CDataStatusInfo::getAllocator() {
 
 inline void* CDataStatusInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataStatusInfo::DTI)->memAlloc(sz, align, ::CDataStatusInfo::DTI.::MtDTI::getID());
+}
+
+template <>
+inline int nPacket::Read<CDataStatusInfo>(CPacket& packet, CDataStatusInfo& d) {
+    if (::nPacket::Read(packet, d.m_unHp) != 0) {
+        if (::nPacket::Read(packet, d.m_unStamina) != 0) {
+            if (::nPacket::Read(packet, d.m_ucRevivePoint) != 0) {
+                if (::nPacket::Read(packet, d.m_unMaxHp) != 0) {
+                    if (::nPacket::Read(packet, d.m_unMaxStamina) != 0) {
+                        if (::nPacket::Read(packet, d.m_unWhiteHp) != 0) {
+                            if (::nPacket::Read(packet, d.m_unGainHp) != 0) {
+                                if (::nPacket::Read(packet, d.m_unGainStamina) != 0) {
+                                    if (::nPacket::Read(packet, d.m_unGainAttack) != 0) {
+                                        if (::nPacket::Read(packet, d.m_unGainDefense) != 0) {
+                                            if (::nPacket::Read(packet, d.m_unGainMagicAttack) != 0) {
+                                                return ::nPacket::Read(packet, d.m_unGainMagicDefense) != 0;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCharacterEquipData>(CPacket& packet, CDataCharacterEquipData& d) {
+    return ::nPacket::Read(packet, d.m_EquipList) != 0;
+}
+
+template <>
+inline int nPacket::Read<CDataOrbGainExtendParam>(CPacket& packet, CDataOrbGainExtendParam& d) {
+    if (::nPacket::Read(packet, d.m_usHpMax) != 0) {
+        if (::nPacket::Read(packet, d.m_usStaminaMax) != 0) {
+            if (::nPacket::Read(packet, d.m_usAttack) != 0) {
+                if (::nPacket::Read(packet, d.m_usDefence) != 0) {
+                    if (::nPacket::Read(packet, d.m_usMagicAttack) != 0) {
+                        if (::nPacket::Read(packet, d.m_usMagicDefence) != 0) {
+                            if (::nPacket::Read(packet, d.m_usAbilityCost) != 0) {
+                                if (::nPacket::Read(packet, d.m_usJewerlySlot) != 0) {
+                                    if (::nPacket::Read(packet, d.m_usUseItemSlot) != 0) {
+                                        if (::nPacket::Read(packet, d.m_usMaterialItemSlot) != 0) {
+                                            if (::nPacket::Read(packet, d.m_usEquipItemSlot) != 0) {
+                                                if (::nPacket::Read(packet, d.m_usMainPawnSlot) != 0) {
+                                                    return ::nPacket::Read(packet, d.m_usSupportPawnSlot) != 0;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataOrbCategoryStatus>(CPacket& packet, CDataOrbCategoryStatus& d) {
+    if (::nPacket::Read(packet, d.m_ucCategoryID) != 0) {
+        return ::nPacket::Read(packet, d.m_ucReleaseNum) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataOrbPageStatus>(CPacket& packet, CDataOrbPageStatus& d) {
+    if (::nPacket::Read(packet, d.m_ucPageNo) != 0) {
+        return ::nPacket::Read(packet, d.m_CategoryStatusList) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Write<CDataArisenProfile>(CPacket& packet, const CDataArisenProfile& d) {
+    if (::nPacket::Write(packet, d.m_ucBackgroundID) != 0) {
+        if (::nPacket::Write(packet, d.m_Title) != 0) {
+            if (::nPacket::Write(packet, d.m_usMotionID) != 0) {
+                if (::nPacket::Write(packet, d.m_unMotionFrameNo) != 0) {
+                    *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataContextNormalSkillData>(CPacket& packet, CDataContextNormalSkillData& d) {
+    return ::nPacket::Read(packet, d.m_ucSkillNo) != 0;
+}
+
+template <> inline int nPacket::Read<CDataContextAcquirementData>(CPacket& packet, CDataContextAcquirementData& d) {
+    if (::nPacket::Read(packet, d.m_ucSlotNo) != 0) {
+        if (::nPacket::Read(packet, d.m_unAcquirementNo) != 0) {
+            return ::nPacket::Read(packet, d.m_ucAcquirementLv) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataReleaseOrbElement>(CPacket& packet, CDataReleaseOrbElement& d) {
+    if (::nPacket::Read(packet, d.m_unElementID) != 0) {
+        if (::nPacket::Read(packet, d.m_ucPageNo) != 0) {
+            if (::nPacket::Read(packet, d.m_ucGroupNo) != 0) {
+                return ::nPacket::Read(packet, d.m_ucIndex) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataOrbElement>(CPacket& packet, CDataOrbElement& d) {
+    if (::nPacket::Read(packet, d.m_unElementID) != 0) {
+        if (::nPacket::Read(packet, d.m_unParamType) != 0) {
+            if (::nPacket::Read(packet, d.m_unParamID) != 0) {
+                if (::nPacket::Read(packet, d.m_unParamValue) != 0) {
+                    if (::nPacket::Read(packet, d.m_unRequireOrb) != 0) {
+                        return ::nPacket::Read(packet, d.m_unIconNo) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataOrbElementGroup>(CPacket& packet, CDataOrbElementGroup& d) {
+    if (::nPacket::Read(packet, d.m_unGroupNo) != 0) {
+        return ::nPacket::Read(packet, d.m_OrbElementList) != 0;
+    }
+    return 0;
 }

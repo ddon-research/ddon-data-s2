@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUICaplinkTrophyReceive.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtAllocator.h"
@@ -204,8 +205,23 @@ __attribute__((weak)) void uGUICaplinkTrophyReceive::updateConfirm() {
 }
 
 __attribute__((weak)) void uGUICaplinkTrophyReceive::setupNotice() {
-    DDON_STUB("uGUICaplinkTrophyReceive::setupNotice")
-    /* stub */
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+    }
+    mpSystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    
+    mpSystemMsg = new (16u) uGUISystemMsg(0u, 0u, false);
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(mpSystemMsg) + 0x1d64) = 0;
+    mpSystemMsg->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 220u), -1);
+    
+    sUnit* t1 = sUnit::getInstance();
+    MOVE_LINE t2 = static_cast<MOVE_LINE>(t1->getNextMoveLineId(getMoveLine()));
+    t1->addBottom(t2, mpSystemMsg, getUnitGroup());
+    uGUISystemMsg* t3 = mpSystemMsg;
+    t3->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+    setupCompleteNum();
 }
 
 u32 uGUICaplinkTrophyReceive::evCtrlDecide(cControl::Message* msg) {

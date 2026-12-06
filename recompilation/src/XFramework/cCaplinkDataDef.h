@@ -46,6 +46,7 @@ namespace nCaplink { class cContentInfo; }
 namespace nCaplink { class cContentInviteAvailableUserInfo; }
 namespace nCaplink { class cContentInviteUserInfo; }
 namespace nCaplink { class cContentTagInfo; }
+namespace nCaplink { class cFreeTagAliveInfo; }
 namespace nCaplink { class cFreeTagInfo; }
 namespace nCaplink { class cFriendEntryInfo; }
 namespace nCaplink { class cFriendInfo; }
@@ -532,6 +533,44 @@ namespace nCaplink {
 }  // namespace nCaplink
 
 namespace nCaplink {
+    class cFreeTagAliveInfo : public ::MtObject
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        cFreeTagAliveInfo();
+        cFreeTagAliveInfo(s32 tag_id, s8 alive);
+        s32 getTagId() const;
+        s8 getAlive() const;
+    private:
+        s32 mTagId;  // offset: 0x8
+        s8 mAlive;  // offset: 0xc
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace nCaplink
+
+namespace nCaplink {
     class cFreeTagInfo : public ::MtObject
     {
     public:
@@ -678,6 +717,7 @@ namespace nCaplink {
 namespace nCaplink {
     class cResourceInfo : public ::MtObject
     {
+        friend class ::sCaplinkManager;
     public:
         class MyDTI;
     public:
@@ -1267,6 +1307,10 @@ inline void* nCaplink::cContentTagInfo::operator new(size_t sz, void* p_addr) {
 }
 
 inline nCaplink::cContentTagInfo::cContentTagInfo() {
+}
+
+inline void* nCaplink::cFreeTagAliveInfo::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 inline void* nCaplink::cFreeTagInfo::operator new(size_t sz, void* p_addr) {

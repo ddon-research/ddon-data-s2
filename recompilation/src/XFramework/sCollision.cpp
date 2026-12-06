@@ -2,12 +2,14 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include <ymath.h>
 #include "sCollision.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtCollision.h"
 #include "../MT/MtCollisionAllocator.h"
+#include "../MT/MtCollisionDefine.h"
 #include "../MT/MtCollisionGjk.h"
 #include "../MT/MtCollisionMath.h"
 #include "../MT/MtCollisionPrimitive3D.h"
@@ -18,6 +20,7 @@
 #include "../MT/MtGeomCapsule.h"
 #include "../MT/MtGeomLineSegment.h"
 #include "../MT/MtGeomOBB.h"
+#include "../MT/MtGeomRay.h"
 #include "../MT/MtGeomSphere.h"
 #include "../MT/MtGeomTriangle.h"
 #include "../MT/MtGeometry3D.h"
@@ -27,12 +30,14 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtPrimitive3D.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSynchronize.h"
 #include "cBVHCollision.h"
 #include "cColliderParam.h"
 #include "cDynamicBVHCollision.h"
+#include "cGridCollision.h"
 #include "cResource.h"
 #include "cSystem.h"
 #include "nCollision.h"
@@ -40,6 +45,7 @@
 #include "nPhysicsThread.h"
 #include "rCollision.h"
 #include "rCollisionHeightField.h"
+#include "rDynamicSbc.h"
 #include "sMain.h"
 #include "uDynamicSbc.h"
 #include "uGeometry2.h"
@@ -152,8 +158,30 @@ __attribute__((weak)) bool sCollision::isIntersect(const MtSphere& sphere, const
 }
 
 __attribute__((weak)) bool sCollision::isIntersect(const MtLineSegment& ls, const sCollision::Param& param) {
-    DDON_STUB("sCollision::isIntersect")
-    return {};
+    setUseMvFuncForDebugDraw(false);
+    alignas(sCollision::TraverseInfo) unsigned char t1[sizeof(sCollision::TraverseInfo)];
+    sCollision::TraverseInfo& MyTraverseInfo = *reinterpret_cast<sCollision::TraverseInfo*>(t1);
+    MyTraverseInfo.mTraverseConvexAABB.mType = MtGeometry::TYPE_AABB;
+    *reinterpret_cast<f32*>(reinterpret_cast<char*>(&MyTraverseInfo.mTraverseConvexAABB) + 12) = MtGeomConvex::DISTANCE_DEFAULT_MARGIN;
+    // workaround
+    new (&MyTraverseInfo.mTraverseConvexAABB) MtGeomAABB(MyTraverseInfo.mTraverseConvexAABB);
+    MyTraverseInfo.mFlgExtendTraverseGeometry = false;
+    __builtin_memset(&MyTraverseInfo.mCallbackStack[0], 0, sizeof(MyTraverseInfo.mCallbackStack) + sizeof(MyTraverseInfo.mRegistCallbackNum) + sizeof(MyTraverseInfo.mCallbackUseIndex));
+    MyTraverseInfo.mpCollisionInfo = nullptr;
+    MyTraverseInfo.mpSbc = nullptr;
+    MyTraverseInfo.mpDSbc = nullptr;
+    MyTraverseInfo.mpSbcInfo = nullptr;
+    MyTraverseInfo.mpOwnerObj = this;
+    MyTraverseInfo.mpCollisionParam = &param;
+    MyTraverseInfo.mFlgBaseNormal = false;
+    MyTraverseInfo.mCallbackStack[0].mpFuncPairPolygonN = static_cast<CONTACT_CALLBACK_HIT_PAIR_POLYGON>(&sCollision::testLineFuncForPairPolygon);
+    MyTraverseInfo.mCallbackStack[0].mpFuncN = static_cast<CONTACT_CALLBACK_HIT>(&sCollision::testLineSegmentFunc);
+    MyTraverseInfo.mCallbackStack[0].mpMoveFuncN = static_cast<CONTACT_CALLBACK_MV>(&sCollision::testLineSegmentMoveFunc);
+    MyTraverseInfo.mCallbackStack[0].mpResetFuncN = static_cast<CONTACT_CALLBACK_RESET>(&sCollision::testLineSegmentResetFunc);
+    MyTraverseInfo.mCallbackStack[0].mpNodeFunc = reinterpret_cast<CONTACT_CALLBACK_BASIC_SCR>(&sCollision::enumNodeContactIntersect);
+    MyTraverseInfo.mCallbackStack[0].mpHeightFieldFunc = static_cast<CONTACT_CALLBACK_HEIGHTFIELD_SCR>(&sCollision::testLineFuncHeightField);
+    const bool ret = isIntersectCore(ls, MyTraverseInfo);
+    return ret;
 }
 
 __attribute__((weak)) bool sCollision::isIntersect(const MtCapsule& capsule, const sCollision::Param& param) {
@@ -167,8 +195,26 @@ __attribute__((weak)) u32 sCollision::findIntersection(const MtLineSegment& ls, 
 }
 
 __attribute__((weak)) u32 sCollision::findIntersectionCached(const MtLineSegment& ls, sCollision::PreTraverseInfo& TraverseCached, const bool both_sides, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param) {
-    DDON_STUB("sCollision::findIntersectionCached")
-    return {};
+    setUseMvFuncForDebugDraw(false);
+    alignas(16) unsigned char t1[sizeof(sCollision::TraverseInfo)];
+    sCollision::TraverseInfo& MyTraverseInfo = *reinterpret_cast<sCollision::TraverseInfo*>(t1);
+    alignas(16) unsigned char t2[sizeof(MtGeomAABB)];
+    new (&MyTraverseInfo.mTraverseConvexAABB) MtGeomAABB(*reinterpret_cast<const MtGeomAABB*>(t2));
+    MyTraverseInfo.mTraverseConvexAABB.mType = MtGeometry::TYPE_AABB;
+    *reinterpret_cast<f32*>(reinterpret_cast<char*>(&MyTraverseInfo.mTraverseConvexAABB) + 12) = MtGeomConvex::DISTANCE_DEFAULT_MARGIN;
+    MyTraverseInfo.mTraverseConvexAABB.mAABB.minpos.pad_ = 0.0f;
+    MyTraverseInfo.mTraverseConvexAABB.mAABB.maxpos.pad_ = 0.0f;
+    MyTraverseInfo.mFlgExtendTraverseGeometry = false;
+    __builtin_memset(&MyTraverseInfo.mCallbackStack, 0, 0x128);
+    MyTraverseInfo.mpCollisionParam = nullptr;
+    MyTraverseInfo.mpCollisionInfo = nullptr;
+    MyTraverseInfo.mpSbc = nullptr;
+    MyTraverseInfo.mpDSbc = nullptr;
+    MyTraverseInfo.mpSbcInfo = nullptr;
+    findIntersection_BeforeFunc(MyTraverseInfo, param, both_sides);
+    MyTraverseInfo.mpPreTraverseInfo = &TraverseCached;
+    const u32 ret = findIntersectionCore(ls, both_sides, pTriInfo, MyTraverseInfo, static_cast<sCollision::CONTACT_CALLBACK_ENUM>(&::sCollision::enumContactPolygonCached));
+    return ret;
 }
 
 __attribute__((weak)) u32 sCollision::findIntersectionCached(const MtLineSegment& ls, sCollision::TriangleInfo* pHitCache, const bool both_sides, sCollision::TriangleInfo* pTriInfo, const sCollision::Param& param) {
@@ -177,8 +223,23 @@ __attribute__((weak)) u32 sCollision::findIntersectionCached(const MtLineSegment
 }
 
 __attribute__((weak)) u32 sCollision::findIntersection(const MtRayY& rayY, sCollision::TriangleInfo& HirResultOutput, const sCollision::Param& param) {
-    DDON_STUB("sCollision::findIntersection")
-    return {};
+        setUseMvFuncForDebugDraw(false);
+    // workaround
+        alignas(16) unsigned char t1[sizeof(sCollision::TraverseInfo)];
+        sCollision::TraverseInfo& MyTraverseInfo = *reinterpret_cast<sCollision::TraverseInfo*>(t1);
+        MyTraverseInfo.mTraverseConvexAABB.mType = MtGeometry::TYPE_AABB;
+        *reinterpret_cast<f32*>(reinterpret_cast<char*>(&MyTraverseInfo.mTraverseConvexAABB) + 12) = MtGeomConvex::DISTANCE_DEFAULT_MARGIN;
+        new (&MyTraverseInfo.mTraverseConvexAABB) MtGeomAABB(MyTraverseInfo.mTraverseConvexAABB);
+        MyTraverseInfo.mFlgExtendTraverseGeometry = false;
+        __builtin_memset(&MyTraverseInfo.mCallbackStack, 0, 0x128);
+        MyTraverseInfo.mpCollisionParam = nullptr;
+        MyTraverseInfo.mpCollisionInfo = nullptr;
+        MyTraverseInfo.mpSbc = nullptr;
+        MyTraverseInfo.mpDSbc = nullptr;
+        MyTraverseInfo.mpSbcInfo = nullptr;
+        findIntersection_BeforeFuncRayY(MyTraverseInfo, param);
+        const u32 ret = findIntersectionCore(rayY, HirResultOutput, MyTraverseInfo, static_cast<sCollision::CONTACT_CALLBACK_ENUM>(&::sCollision::enumContactPolygonNormal));
+        return ret;
 }
 
 u32 sCollision::castConvex(MtVector3& pos, const MtVector3& old, const MtSphere& sphere, const sCollision::Param& param) {

@@ -137,9 +137,7 @@ inline void rTutorialDialogMessage::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rTutorialDialogMessage::DTI)->memFree(p_addr);
 }
 
-inline rTutorialDialogMessage::rTutorialDialogMessage() {
-    this->mTitleGmdIdx = 0;
-    this->mCategoryGmdIdx = 0;
+inline rTutorialDialogMessage::rTutorialDialogMessage() : mTitleGmdIdx(0u), mCategoryGmdIdx(0u) {
     this->::cResource::setAttribute(22u);
 }
 

@@ -3,6 +3,7 @@
 #include <_kernel.h>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "MtThread.h"
 #include "MtAllocator.h"
 #include "MtDTI.h"

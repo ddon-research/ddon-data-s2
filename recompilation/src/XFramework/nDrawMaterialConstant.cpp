@@ -2,7 +2,7 @@
 #include <new>
 #include "nDrawMaterialConstant.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "nDrawMaterial.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -30,8 +30,7 @@ inline nDraw::MaterialConstant::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 nDraw::MaterialConstant::MyDTI nDraw::MaterialConstant::DTI("nDraw::MaterialConstant", &::nDraw::Material::DTI, 208ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nDraw::MaterialConstant::MyDTI::newInstance() const {
-    DDON_STUB("nDraw::MaterialConstant::MyDTI::newInstance")
-    return nullptr;
+MtObject* nDraw::MaterialConstant::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::MaterialConstant;
 }
 

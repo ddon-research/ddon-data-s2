@@ -1,18 +1,26 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <libnetctl.h>
+#include <libsysmodule.h>
+#include <net.h>
 #include <stdlib.h>
+#include <string.h>
 #include "MtNetCore.h"
 #include "MtNetAchievement.h"
+#include "MtNetContext.h"
 #include "MtNetDevice.h"
 #include "MtNetMediator.h"
 #include "MtNetObject.h"
 #include "MtNetPS4PsnContext.h"
 #include "MtNetPS4PsnSocket.h"
 #include "MtNetRanking.h"
+#include "MtNetSocket.h"
 #include "MtNetUtilityPS4.h"
+#include "MtProfiler.h"
 #include "MtSynchronize.h"
 #include "../generated/shared/np_common.h"
+#include "../generated/shared/np_party.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

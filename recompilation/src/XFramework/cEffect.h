@@ -93,3 +93,9 @@ private:
     MtVector3 mCullingPos;  // offset: 0x20
     BoundaryParam mBoundaryParam;  // offset: 0x30
 };
+
+inline cSynchronization::~cSynchronization() {
+}
+
+inline cSynchronization::BoundaryParam::~BoundaryParam() {
+}

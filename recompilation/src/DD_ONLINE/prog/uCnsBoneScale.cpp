@@ -8,6 +8,8 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../XFramework/cDraw.h"
+#include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "../../XFramework/uConstraint.h"
 #include "../../XFramework/uModel.h"

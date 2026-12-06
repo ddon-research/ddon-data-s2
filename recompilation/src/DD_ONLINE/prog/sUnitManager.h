@@ -9,6 +9,7 @@
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cSystem.h"
 #include "nCastUtility.h"
+#include "nEnemyID.h"
 #include "../../XFramework/uBaseModel.h"
 
 // Forward declarations
@@ -21,13 +22,15 @@ class MtUI;
 class MtVector2;
 class cFSMUnit;
 class cQuestTask;
-class cUseComp;
 namespace nLayout { struct stLayoutID; }
 class uBaseModel;
 class uDDOBaseModel;
 class uDDOModel;
 
 // Declarations
+class cUseComp;
+class cUseCompEnemy;
+class cUseCompNpc;
 class sUnitManager;
 
 // Type aliases from DWARF
@@ -40,6 +43,105 @@ using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
 using u64 = __uint64_t;
+
+class cUseComp : public MtObject
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cUseComp();
+    virtual ~cUseComp() {}
+    virtual bool applyInfo(uDDOModel* unit) const;  // vtable slot 6
+public:
+    static MyDTI DTI;
+};
+
+class cUseCompEnemy : public cUseComp
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cUseCompEnemy();
+    virtual ~cUseCompEnemy() {}
+    virtual bool applyInfo(uDDOModel* unit) const;  // vtable slot 6
+public:
+    nEnemy::ENEMY_ID mEnemyEnumID;  // offset: 0x8
+    static MyDTI DTI;
+};
+
+class cUseCompNpc : public cUseComp
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cUseCompNpc();
+    virtual ~cUseCompNpc() {}
+    virtual bool applyInfo(uDDOModel* unit) const;  // vtable slot 6
+public:
+    bool mIsCreateLightComp;  // offset: 0x8
+    bool mIsPartnerPawn;  // offset: 0x9
+    static MyDTI DTI;
+};
 
 class sUnitManager : public cSystem
 {
@@ -168,6 +270,30 @@ public:
     static MyDTI DTI;
 };
 
+inline void* cUseComp::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cUseComp::cUseComp() {
+}
+
+inline void* cUseCompEnemy::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cUseCompEnemy::cUseCompEnemy() {
+    this->mEnemyEnumID = static_cast<nEnemy::ENEMY_ID>(-1);
+}
+
+inline void* cUseCompNpc::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cUseCompNpc::cUseCompNpc() {
+    this->mIsCreateLightComp = false;
+    this->mIsPartnerPawn = false;
+}
+
 inline void* sUnitManager::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -197,6 +323,22 @@ inline f32 sUnitManager::cLODDistData::getMed() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* cUseCompEnemy::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cUseCompEnemy::DTI)->memAlloc(sz, align, ::cUseCompEnemy::DTI.::MtDTI::getID());
+}
+
+inline void cUseCompEnemy::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cUseCompEnemy::DTI)->memFree(p_addr);
+}
+
+inline void* cUseCompNpc::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cUseCompNpc::DTI)->memAlloc(sz, align, ::cUseCompNpc::DTI.::MtDTI::getID());
+}
+
+inline void cUseCompNpc::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cUseCompNpc::DTI)->memFree(p_addr);
+}
 
 inline void sUnitManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sUnitManager::DTI)->memFree(p_addr);

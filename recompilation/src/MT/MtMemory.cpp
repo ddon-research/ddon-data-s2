@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_fs.h>
+#include <_kernel.h>
+#include <_pthread.h>
+#include <stdlib.h>
 #include <string.h>
 #include "MtMemory.h"
 #include "MtAllocator.h"

@@ -350,6 +350,10 @@ inline const cGroupParam* uControl::getGroupParam() const {
     return this->mLayout.mpGroupParam;
 }
 
+inline u32 uControl::getQuestId() {
+    return this->mLayout.mQuestId;
+}
+
 inline void uControl::setUnitDraw(bool flag) {
     this->mUnitDraw = false;
 }

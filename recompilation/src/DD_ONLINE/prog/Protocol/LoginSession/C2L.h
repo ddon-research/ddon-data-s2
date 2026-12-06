@@ -309,3 +309,133 @@ inline nLoginSession::CPacket_C2L_LOGOUT_REQ::CPacket_C2L_LOGOUT_REQ() {
 
 inline nLoginSession::CPacket_C2L_PING_REQ::CPacket_C2L_PING_REQ() {
 }
+
+inline s32 nLoginSession::CPacket_C2L_DECIDE_CANCEL_CHARACTER_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(12)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nLoginSession::CPacket_C2L_DELETE_CHARACTER_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(14)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nLoginSession::CPacket_C2L_GET_CHARACTER_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(10)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nLoginSession::CPacket_C2L_GET_ERROR_MESSAGE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(7)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nLoginSession::CPacket_C2L_GET_GAME_SESSION_KEY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(5)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nLoginSession::CPacket_C2L_GET_LOGIN_SETTING_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(8)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nLoginSession::CPacket_C2L_GP_COURSE_GET_INFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(9)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nLoginSession::CPacket_C2L_LOGIN_REQ::CPacket_C2L_LOGIN_REQ() {
+    // unproven
+}
+
+inline s32 nLoginSession::CPacket_C2L_LOGIN_REQ::WritePacket(CPacket* pPacket, const char* in_strOnetimeToken, u8 in_Platform) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(2)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_strOnetimeToken) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Platform) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nLoginSession::CPacket_C2L_LOGOUT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(3)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nLoginSession::CPacket_C2L_PING_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(1)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

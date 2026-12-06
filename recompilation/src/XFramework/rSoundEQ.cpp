@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "rSoundEQ.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
@@ -8,6 +9,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "cResource.h"
 #include "sSound.h"

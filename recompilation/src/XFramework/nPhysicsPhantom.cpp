@@ -5,6 +5,7 @@
 #include "nPhysicsList.h"
 #include "nPhysicsMathVector4.h"
 #include "nPhysicsShape.h"
+#include "nPhysicsShapes.h"
 #include "nPhysicsStruct.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

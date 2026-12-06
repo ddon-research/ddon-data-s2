@@ -3,6 +3,7 @@
 #include "cSetInfoCharacter.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "cSetInfo.h"
 #include "cSetInfoCoord.h"
 #include "../../XFramework/cUnit.h"

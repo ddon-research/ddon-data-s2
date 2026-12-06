@@ -1,10 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIGaugeArts.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
 #include "cContextPlayerInfo.h"
@@ -17,6 +19,7 @@
 #include "cpJob03.h"
 #include "cpJob05.h"
 #include "nDDOUtility.h"
+#include "../../XFramework/nGUI.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"

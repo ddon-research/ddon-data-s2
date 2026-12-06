@@ -72,6 +72,7 @@ class uDDOModel;
 class uGUIArisenCard;
 class uGUIBase;
 class uGUIBoughtBox;
+class uGUICharacter;
 class uGUIClanStatus;
 class uGUICommunityList;
 class uGUIDialogTextBox;
@@ -79,6 +80,7 @@ class uGUIEntryBoardRecruit;
 class uGUIFreeGroupChat;
 class uGUIGPShop;
 class uGUIGPShopDialog;
+class uGUIGameMenu;
 class uGUIItemBaggageEx;
 class uGUIKeyConfig;
 class uGUIMail;
@@ -262,6 +264,7 @@ class cMenuBase : public MtObject
     friend class cMenuEditFavoritePawn;
     friend class cMenuKeyConfig;
     friend class cMenuLostPawnRevive;
+    friend class cMenuMyPawnList;
     friend class cMenuPartyMemberList;
     friend class cMenuPawnDelete;
     friend class cMenuPawnSetPartner;
@@ -275,10 +278,12 @@ class cMenuBase : public MtObject
     friend class cNetGameServer;
     friend class sMenu;
     friend class uGUIArisenCard;
+    friend class uGUICharacter;
     friend class uGUIClanStatus;
     friend class uGUICommunityList;
     friend class uGUIEntryBoardRecruit;
     friend class uGUIFreeGroupChat;
+    friend class uGUIGameMenu;
     friend class uGUIMail;
     friend class uGUIMailDetail;
     friend class uGUIMissionInfo;
@@ -2371,6 +2376,7 @@ private:
 
 class cMenuDispStatus : public cMenuBase
 {
+    friend class uGUICharacter;
 public:
     enum
     {
@@ -9293,9 +9299,7 @@ inline void* cMenuCustomize::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cMenuCustomize::cMenuCustomize() {
-    this->mPawnId = 0;
-    this->mSlotNo = 0;
+inline cMenuCustomize::cMenuCustomize() : mPawnId(0u), mSlotNo(0u) {
 }
 
 inline void* cMenuDispStatus::operator new(size_t sz, void* p_addr) {
@@ -9727,8 +9731,7 @@ inline void* cMenuPawnPoint::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cMenuPawnPoint::cMenuPawnPoint() {
-    this->mPawnId = 0;
+inline cMenuPawnPoint::cMenuPawnPoint() : mPawnId(0u) {
     this->mUseSupportPointVec.::MtArray::mAutoDelete = true;
 }
 

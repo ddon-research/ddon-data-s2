@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "uGUIPopTopSel.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/EntryBoard.h"
@@ -12,6 +14,7 @@
 #include "../../MT/MtString.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cControl.h"
@@ -27,6 +30,7 @@
 #include "nDDOUtility.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
+#include "nNet.h"
 #include "nQuest.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"

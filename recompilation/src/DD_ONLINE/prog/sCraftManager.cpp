@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "sCraftManager.h"
 #include "Protocol/PacketData/Character.h"
 #include "Protocol/PacketData/Common.h"
@@ -17,6 +20,7 @@
 #include "Protocol/UserSession/S2C.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cCraftPlusItem.h"
 #include "cCraftRecipe.h"
@@ -32,6 +36,8 @@
 #include "rCraftElementExp.h"
 #include "rCraftQuality.h"
 #include "rCraftRecipe.h"
+#include "rCraftSkillCost.h"
+#include "rCraftSkillSpd.h"
 #include "rCraftUpGradeExp.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rItemList.h"
@@ -377,9 +383,8 @@ __attribute__((weak)) u32 sCraftManager::getPawnRankLimit(u32 pawnId) {
     return {};
 }
 
-__attribute__((weak)) u32 sCraftManager::getCraftRankLimit(u32 myLimit) {
-    DDON_STUB("sCraftManager::getCraftRankLimit")
-    return {};
+u32 sCraftManager::getCraftRankLimit(u32 myLimit) {
+    return (sGame::getInstance()->mLimitCraftLevel < myLimit) ? sGame::getInstance()->mLimitCraftLevel : myLimit;
 }
 
 __attribute__((weak)) u32 sCraftManager::getPawnCraftExp(u32 pawnId) {
@@ -1330,8 +1335,7 @@ sCraftManager* sCraftManager::mpInstance;
 alignas(4) unsigned char sCraftManager_mEquipCategoryTbl_bytes[40] __asm__("_ZN13sCraftManager17mEquipCategoryTblE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00};
 
 __attribute__((weak)) MtObject* sCraftManager::MyDTI::newInstance() const {
-    DDON_STUB("sCraftManager::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sCraftManager;
 }
 
 const MtDTI& sCraftManager::cCraftFinishNotice::getDTI() const {
@@ -1596,9 +1600,34 @@ __attribute__((weak)) bool sCraftManager::cCraftPawnCtrl::isCraftPawn(u32 pawnId
     return {};
 }
 
-__attribute__((weak)) u32 sCraftManager::cCraftPawnCtrl::getProgressStatus(u32 pawnId) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::getProgressStatus")
-    return {};
+u32 sCraftManager::cCraftPawnCtrl::getProgressStatus(u32 pawnId) {
+    // Approximate from the ELF
+    u32 craftProgressNum = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket()->m_CraftProgressList.mLength;
+    u32 b3_11;
+    if (craftProgressNum == 0) {
+        b3_11 = 0;
+    } else {
+        for (u32 i = 0;;) {
+            nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGetCraftProgressListPacket();
+            if (t0->m_CraftProgressList.mpArray[i] != nullptr) {
+                if (static_cast<CDataCraftProgress*>(t0->m_CraftProgressList.mpArray[i])->m_CraftMainPawnInfo.m_unPawnID == pawnId) {
+                    if (static_cast<CDataCraftProgress*>(t0->m_CraftProgressList.mpArray[i])->m_unRemainTime == 0) {
+                        b3_11 = 2;
+                    } else {
+                        b3_11 = 1;
+                    }
+                    return b3_11;
+                }
+            }
+            if ((i + 1u) < craftProgressNum) {
+                i = i + 1u;
+            } else {
+                break;
+            }
+        }
+        b3_11 = 0;
+    }
+    return b3_11;
 }
 
 __attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setContinuePawn(s32 dec_count) {

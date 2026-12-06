@@ -230,9 +230,7 @@ inline void* CDataGachaDrawInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataGachaDrawInfo::CDataGachaDrawInfo() {
-    this->m_unNum = 0;
-    this->m_bIsBonus = false;
+inline CDataGachaDrawInfo::CDataGachaDrawInfo() : m_unNum(0u), m_bIsBonus(false) {
 }
 
 inline void* CDataGachaInfo::operator new(size_t sz, void* p_addr) {
@@ -287,4 +285,81 @@ inline MtAllocator* CDataGachaItemInfo::getAllocator() {
 
 inline MtAllocator* CDataGachaSettlementInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGachaSettlementInfo::DTI);
+}
+
+template <>
+inline int nPacket::Read<CDataGachaSettlementInfo>(CPacket& packet, CDataGachaSettlementInfo& d) {
+    if (::nPacket::Read(packet, d.m_unDrawGroupId) != 0) {
+        if (::nPacket::Read(packet, d.m_unId) != 0) {
+            if (::nPacket::Read(packet, d.m_unPrice) != 0) {
+                if (::nPacket::Read(packet, d.m_unBasePrice) != 0) {
+                    if (::nPacket::Read(packet, d.m_unPurchaseNum) != 0) {
+                        if (::nPacket::Read(packet, d.m_unPurchaseMaxNum) != 0) {
+                            if (::nPacket::Read(packet, d.m_unSpecialPriceNum) != 0) {
+                                return ::nPacket::Read(packet, d.m_unSpecialPriceMaxNum) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGachaItemInfo>(CPacket& packet, CDataGachaItemInfo& d) {
+    if (::nPacket::Read(packet, d.m_unItemId) != 0) {
+        if (::nPacket::Read(packet, d.m_unItemNum) != 0) {
+            if (::nPacket::Read(packet, d.m_unRank) != 0) {
+                if (::nPacket::Read(packet, d.m_unEffect) != 0) {
+                    return ::nPacket::Read(packet, d.m_dProbability) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGachaDrawInfo>(CPacket& packet, CDataGachaDrawInfo& d) {
+    if (::nPacket::Read(packet, d.m_unNum) != 0) {
+        if (::nPacket::Read(packet, d.m_bIsBonus) != 0) {
+            return ::nPacket::Read(packet, d.m_GachaItemInfo) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGachaDrawGroupInfo>(CPacket& packet, CDataGachaDrawGroupInfo& d) {
+    if (::nPacket::Read(packet, d.m_GachaSettlementList) != 0) {
+        return ::nPacket::Read(packet, d.m_GachaDrawList) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataGachaInfo>(CPacket& packet, CDataGachaInfo& d) {
+    if (::nPacket::Read(packet, d.m_unId) != 0) {
+        if (::nPacket::Read(packet, d.m_llBegin) != 0) {
+            if (::nPacket::Read(packet, d.m_llEnd) != 0) {
+                if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+                    if (::nPacket::Read(packet, d.m_wstrDescription) != 0) {
+                        if (::nPacket::Read(packet, d.m_wstrDetail) != 0) {
+                            if (::nPacket::Read(packet, d.m_ucWeightDispType) != 0) {
+                                if (::nPacket::Read(packet, d.m_wstrWeightDispTitle) != 0) {
+                                    if (::nPacket::Read(packet, d.m_wstrWeightDispText) != 0) {
+                                        if (::nPacket::Read(packet, d.m_wstrListAddr) != 0) {
+                                            if (::nPacket::Read(packet, d.m_wstrImageAddr) != 0) {
+                                                return ::nPacket::Read(packet, d.m_DrawGroups) != 0;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sWeatherManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCRC.h"
@@ -1480,8 +1481,7 @@ sWeatherManager::MyDTI sWeatherManager::DTI("sWeatherManager", &::cSystem::DTI, 
 sWeatherManager* sWeatherManager::mpInstance;
 
 __attribute__((weak)) MtObject* sWeatherManager::MyDTI::newInstance() const {
-    DDON_STUB("sWeatherManager::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sWeatherManager;
 }
 
 template MtTypedArray<uSkyCloudModel>::~MtTypedArray();

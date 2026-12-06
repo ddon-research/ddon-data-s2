@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_kernel.h>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "HttpPatchManager.h"
 #include "../../../../../MT/MtAllocator.h"
 #include "../../../../../MT/MtCollisionUtil.h"
@@ -12,6 +16,7 @@
 #include "../../../../../MT/MtSynchronize.h"
 #include "../../../../../MT/MtThread.h"
 #include "../../../../../generated/shared/directory.h"
+#include "../../../../../generated/shared/file.h"
 #include "httpPatch.h"
 #include "httpPatchClient.h"
 #include "httpPatchFileCtrl.h"
@@ -21,15 +26,20 @@
 #include "../network/networkHttpDownloadManager.h"
 #include "../../xvia/path.h"
 #include "utility/requestQueue.h"
+#include "../../../../../generated/shared/thread.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
 MT_CTSTR HDDVersionFilePath = "versionlist";
 
-__attribute__((weak)) bool via::module::http_patch::HttpPatchManager::abort() {
-    DDON_STUB("via::module::http_patch::HttpPatchManager::abort")
-    return {};
+bool via::module::http_patch::HttpPatchManager::abort() {
+    mAbortFlag = true;
+    via::module::network::utility::HttpDownloadManager& man = *::via::module::network::utility::HttpDownloadManager::instance();
+    if (man.isInProgress()) {
+        man.abortAll();
+    }
+    return true;
 }
 
 __attribute__((weak)) via::module::http_patch::RequestParam* via::module::http_patch::HttpPatchManager::createRequestParam() {

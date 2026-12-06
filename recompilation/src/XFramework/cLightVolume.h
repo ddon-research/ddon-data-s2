@@ -8,6 +8,7 @@
 #include "../MT/MtPrimitive3D.h"
 
 // Forward declarations
+class MtFrustum;
 class MtMatrix;
 class MtOBB;
 class MtSphere;
@@ -16,6 +17,7 @@ class cDraw;
 class uLight;
 
 // Declarations
+class cConeVolume;
 class cConvexBoundingVolume;
 class cLightVolume;
 class cSphereVolume;
@@ -71,6 +73,24 @@ private:
     MtSphere mSphere;  // offset: 0x50
 };
 
+class cConeVolume : public cConvexBoundingVolume
+{
+public:
+    cConeVolume();
+    virtual ~cConeVolume() {}
+    virtual const MtMatrix& getMatrix() const;  // vtable slot 0
+    virtual void draw(cDraw* pdraw) const;  // vtable slot 1
+    virtual bool isIntersect(const MtOBB& obb) const;  // vtable slot 2
+    void updateMatrix(const MtVector3& pos, const MtVector3& dir, f32 degCone, f32 distanceEnd);
+    static void* operator new(size_t s);
+    static void operator delete(void* padr);
+    static void* operator new[](size_t s);
+    static void operator delete[](void* padr);
+private:
+    MtMatrix mMat;  // offset: 0x10
+    MtFrustum mFrustum;  // offset: 0x50
+};
+
 inline cLightVolume::cLightVolume() {
 }
 
@@ -79,6 +99,10 @@ inline cLightVolume::cLightVolume() {
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "cUnit.h"
+
+inline void cConeVolume::operator delete(void* padr) {
+    ::MtMemoryAllocator::getAllocator(::cUnit::DTI)->memFree(padr);
+}
 
 inline void cSphereVolume::operator delete(void* padr) {
     ::MtMemoryAllocator::getAllocator(::cUnit::DTI)->memFree(padr);

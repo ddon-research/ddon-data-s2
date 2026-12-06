@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
 #include "nNetworkCallback.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemory.h"

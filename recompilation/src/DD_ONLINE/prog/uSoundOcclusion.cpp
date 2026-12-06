@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uSoundOcclusion.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollision.h"
@@ -12,6 +13,7 @@
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../XFramework/cDraw.h"
 #include "../../XFramework/cZoneContents.h"
 #include "../../XFramework/cZoneLayout.h"
 #include "../../XFramework/cZoneListener.h"
@@ -125,9 +127,6 @@ const MtDTI& nSoundOcclusion::cBaseContents::getDTI() const {
     return nSoundOcclusion::cBaseContents::DTI;
 }
 
-nSoundOcclusion::cBaseContents::~cBaseContents() {
-}
-
 MtUI* nSoundOcclusion::cBaseContents::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
@@ -173,6 +172,9 @@ nSoundOcclusion::cCategory::MyDTI nSoundOcclusion::cCategory::DTI("nSoundOcclusi
 
 MtObject* nSoundOcclusion::cCategory::MyDTI::newInstance() const {
     return nullptr;
+}
+
+nSoundOcclusion::cBaseContents::~cBaseContents() {
 }
 
 const MtDTI& nSoundOcclusion::cFreeWorkContents::getDTI() const {

@@ -29,6 +29,7 @@ namespace cAcquirement { class cSkillDataBase; }
 namespace cEvaluationName { class cEvaluation; }
 class cNetGameServer;
 class cSoundLimitter;
+class cUnitPtrHolder;
 class cZoneMultiStack;
 namespace nNetwork { class VoiceChat; }
 namespace nPhysics { class System; }
@@ -53,6 +54,7 @@ class sEffect;
 class sEffectExt;
 class sGUI;
 class sGUIExt;
+class sGame;
 class sGrass;
 class sInputManager;
 class sItemManager;
@@ -85,6 +87,7 @@ class uGUIMenuComm;
 class uOmSwingInstancing;
 class uSoundSubMixer;
 namespace via { class Request; }
+namespace via { namespace module { namespace http_patch { class FileController; } } }
 namespace via { namespace module { namespace http_patch { class ParallelsListenerManager; } } }
 namespace via { namespace module { namespace network { namespace utility { class HttpDownloadManager; } } } }
 
@@ -170,6 +173,7 @@ class MtCriticalSection
     friend class cEvaluationName::cEvaluation;
     friend class cNetGameServer;
     friend class cSoundLimitter;
+    friend class cUnitPtrHolder;
     friend class cZoneMultiStack;
     friend class nNetwork::VoiceChat;
     friend class nPhysics::System;
@@ -193,6 +197,7 @@ class MtCriticalSection
     friend class sEffectExt;
     friend class sGUI;
     friend class sGUIExt;
+    friend class sGame;
     friend class sGrass;
     friend class sInputManager;
     friend class sItemManager;
@@ -224,6 +229,7 @@ class MtCriticalSection
     friend class uGUIMenuComm;
     friend class uOmSwingInstancing;
     friend class uSoundSubMixer;
+    friend class via::module::http_patch::FileController;
     friend class via::module::http_patch::ParallelsListenerManager;
     friend class via::module::network::utility::HttpDownloadManager;
 public:

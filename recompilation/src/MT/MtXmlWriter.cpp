@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "MtXmlWriter.h"
 #include "MtCharSet.h"
 #include "MtMemory.h"

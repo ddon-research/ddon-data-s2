@@ -836,12 +836,24 @@ inline void* MtCollisionUtil::MtDataBuffer::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtDataBuffer::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtDataBuffer::DTI.::MtDTI::mID);
 }
 
+inline void MtCollisionUtil::MtDataBuffer::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtDataBuffer::DTI)->memFree(p_addr);
+}
+
 inline void* MtCollisionUtil::MtListElement::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtListElement::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtListElement::DTI.::MtDTI::mID);
 }
 
+inline void MtCollisionUtil::MtListElement::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtListElement::DTI)->memFree(p_addr);
+}
+
 inline void* MtCollisionUtil::MtList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtList::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtList::DTI.::MtDTI::mID);
+}
+
+inline void MtCollisionUtil::MtList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtList::DTI)->memFree(p_addr);
 }
 
 inline void* MtCollisionUtil::MtTreeDTI::operator new(size_t sz, u32 align) {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdlib.h>
 #include <string.h>
 #include "uGUICaplinkTopMenu.h"
 #include "../../MT/MtAllocator.h"
@@ -421,18 +422,111 @@ __attribute__((weak)) void uGUICaplinkTopMenu::createProf(MT_CTSTR unique_id, u3
 }
 
 __attribute__((weak)) void uGUICaplinkTopMenu::setupFriend() {
-    DDON_STUB("uGUICaplinkTopMenu::setupFriend")
-    /* stub */
+    if (mpGUICaplinkFriendList != nullptr) {
+        mpGUICaplinkFriendList->kill();
+        mpGUICaplinkFriendList = nullptr;
+    }
+    
+    uGUICaplinkFriendList* t1 = new (16u) uGUICaplinkFriendList;
+    mpGUICaplinkFriendList = t1;
+    constexpr u32 t4 = 0x940;
+    // workaround
+    *reinterpret_cast<uGUICaplinkTopMenu**>(reinterpret_cast<u8*>(t1) + t4) = this;
+    
+    sUnit* t2 = sUnit::getInstance();
+    t2->addBottom(static_cast<MOVE_LINE>(t2->getNextMoveLineId(getMoveLine())),
+                  mpGUICaplinkFriendList, getUnitGroup());
+    
+    uGUICaplinkFriendList* t3 = mpGUICaplinkFriendList;
+    constexpr u32 t5 = 0x69c;
+    constexpr u32 t6 = 0x6a0;
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t3) + t5) =
+        getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(this) + t6);
+    mChatIdType = 0;
+    if (mChatId.mStr != static_cast<MT_CTSTR>("")) {
+        mChatId.mLength = 0;
+        mChatId.mStr[0] = 0;
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkTopMenu::setupTalk() {
-    DDON_STUB("uGUICaplinkTopMenu::setupTalk")
-    /* stub */
+    if (mpGUICaplinkTalk != nullptr) {
+        mpGUICaplinkTalk->kill();
+        mpGUICaplinkTalk = nullptr;
+    }
+    
+    uGUICaplinkTalk* t1 = new (16u) uGUICaplinkTalk;
+    mpGUICaplinkTalk = t1;
+    constexpr u32 t4 = 0x940;
+    // workaround
+    *reinterpret_cast<uGUICaplinkTopMenu**>(reinterpret_cast<u8*>(t1) + t4) = this;
+    
+    constexpr u32 t7 = 0x1e28;
+    constexpr u32 t8 = 0x1e00;
+    // workaround
+    s8 t11 = mChatIdType;
+    MT_CTSTR t12 = mChatId.mStr;
+    *reinterpret_cast<s8*>(reinterpret_cast<u8*>(t1) + t7) = t11;
+    MtStringEx<33>& t9 = *reinterpret_cast<MtStringEx<33>*>(reinterpret_cast<u8*>(t1) + t8);
+    if (t9.mStr != t12) {
+        s32 t10 = static_cast<s32>(strlen(t12));
+        t10 = t10 <= 32 ? t10 : 32;
+        t9.mLength = t10;
+        if (t10 != 0) {
+            memcpy(t9.mStr, t12, static_cast<u32>(t10));
+            t9.mStr[static_cast<u32>(t10)] = 0;
+        } else {
+            t9.mStr[0] = 0;
+        }
+    }
+    
+    sUnit* t2 = sUnit::getInstance();
+    t2->addBottom(static_cast<MOVE_LINE>(t2->getNextMoveLineId(getMoveLine())),
+                  mpGUICaplinkTalk, getUnitGroup());
+    
+    uGUICaplinkTalk* t3 = mpGUICaplinkTalk;
+    constexpr u32 t5 = 0x69c;
+    constexpr u32 t6 = 0x6a0;
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t3) + t5) =
+        getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(this) + t6);
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->setCurrentPos(2, false);
+    }
+    mChatIdType = 0;
+    if (mChatId.mStr != static_cast<MT_CTSTR>("")) {
+        mChatId.mLength = 0;
+        mChatId.mStr[0] = 0;
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkTopMenu::setupChat() {
-    DDON_STUB("uGUICaplinkTopMenu::setupChat")
-    /* stub */
+    if (mpGUICaplinkChat != nullptr) {
+        mpGUICaplinkChat->kill();
+        mpGUICaplinkChat = nullptr;
+    }
+    
+    uGUICaplinkChat* t1 = new (16u) uGUICaplinkChat;
+    mpGUICaplinkChat = t1;
+    constexpr u32 t4 = 0x940;
+    // workaround
+    *reinterpret_cast<uGUICaplinkTopMenu**>(reinterpret_cast<u8*>(t1) + t4) = this;
+    t1->setData(mChatIdType, mChatId.mStr);
+    
+    sUnit* t2 = sUnit::getInstance();
+    t2->addBottom(static_cast<MOVE_LINE>(t2->getNextMoveLineId(getMoveLine())),
+                  mpGUICaplinkChat, getUnitGroup());
+    
+    uGUICaplinkChat* t3 = mpGUICaplinkChat;
+    constexpr u32 t5 = 0x69c;
+    constexpr u32 t6 = 0x6a0;
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t3) + t5) =
+        getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(this) + t6);
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->setCurrentPos(2, false);
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkTopMenu::setupSearch() {

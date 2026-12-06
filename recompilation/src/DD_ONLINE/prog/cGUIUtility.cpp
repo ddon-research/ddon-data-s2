@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "cGUIUtility.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/GP.h"
@@ -17,6 +19,7 @@
 #include "../../MT/MtString.h"
 #include "../../MT/MtTime.h"
 #include "Protocol/PacketData/Server.h"
+#include "Protocol/PacketData/ServerSetting.h"
 #include "aStage.h"
 #include "cAcquirementData.h"
 #include "../../XFramework/cArea.h"
@@ -40,6 +43,7 @@
 #include "nHumanMsg.h"
 #include "../../generated/shared/nKeyCustom.h"
 #include "nQuest.h"
+#include "rAcquirement.h"
 #include "../../XFramework/rGUIFont.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rItemList.h"
@@ -65,17 +69,28 @@
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
 #include "sWeatherManager.h"
+#include "uCharacter.h"
 #include "uControlNpc.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uGUIBase.h"
 #include "uGUIPopCmd01.h"
 #include "uGUISystemMsg.h"
+#include "uHuman.h"
 #include "uPlayer.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+using MT_CHAR = char;
+using MT_CTSTR = const MT_CHAR*;
+using f32 = float;
+using u32 = unsigned int;
+static f32 GetFitStringWidth(MT_CTSTR str, const rGUIFont* font, f32 fontScale, f32 maxWidth, u32* extraOffset) {
+    DDON_STUB("GetFitStringWidth")
+    return {};
+}
 
 static const nGUIExt::JobParam JobParams[10] = {
     {static_cast<nHuman::JOB_ENUM>(1), 1, 1, 1, 2},
@@ -100,8 +115,24 @@ static const nKeyCustom::KB_CUSTOM KEY_CUSTOM_SKILL[4] = {
 }
 
 __attribute__((weak)) void cGUIUtility::makeDateString(u64 time, MtString& rStr) {
-    DDON_STUB("cGUIUtility::makeDateString")
-    /* stub */
+    t64 t1 = static_cast<t64>(time);
+    // workaround
+    MtTime& t2 = reinterpret_cast<MtTime&>(t1);
+    if (MtTime::mTmTime != t2.mTime) {
+        t2.updateDate(t2.mTime);
+    }
+    s32 t3 = *reinterpret_cast<s32*>(
+        reinterpret_cast<char*>(&MtTime::mTm) + 0x14) + 1900;
+    if (MtTime::mTmTime != t2.mTime) {
+        t2.updateDate(t2.mTime);
+    }
+    s32 t4 = *reinterpret_cast<s32*>(
+        reinterpret_cast<char*>(&MtTime::mTm) + 0x10) + 1;
+    if (MtTime::mTmTime != t2.mTime) {
+        t2.updateDate(t2.mTime);
+    }
+    rStr.format("%04d/%02d/%02d", t3, t4,
+        *reinterpret_cast<s32*>(reinterpret_cast<char*>(&MtTime::mTm) + 0xc));
 }
 
 void cGUIUtility::makeDateString(MtTime& rTime, MtString& rStr) {
@@ -125,8 +156,9 @@ void cGUIUtility::makeDateString(MtTime& rTime, MtString& rStr) {
 }
 
 __attribute__((weak)) void cGUIUtility::makeDateTimeString(u64 time, MtString& rStr, u8 uType) {
-    DDON_STUB("cGUIUtility::makeDateTimeString")
-    /* stub */
+    t64 t1 = static_cast<t64>(time);
+    // workaround
+    makeDateTimeString(reinterpret_cast<MtTime&>(t1), rStr, uType);
 }
 
 __attribute__((weak)) void cGUIUtility::makeDateTimeString(MtTime& rTime, MtString& rStr, u8 uType) {
@@ -140,8 +172,15 @@ __attribute__((weak)) void cGUIUtility::makeTimeUnitString(MtStringEx<32>& rStr,
 }
 
 __attribute__((weak)) void cGUIUtility::makePastTime(u64 time, MtString& rStr) {
-    DDON_STUB("cGUIUtility::makePastTime")
-    /* stub */
+    const u64 t1 = static_cast<u64>(reinterpret_cast<const MtTime*>(
+        reinterpret_cast<const char*>(static_cast<const sNetworkExt*>(sNetwork::getInstance())) + 0x1120)->getTime());
+    u64 pastTime = t1 > time ? t1 - time : 0;
+    MtStringEx<32> time_str;
+    makeTimeUnitString(time_str, pastTime, false);
+    sGUIExt* const t2 = static_cast<sGUIExt*>(sGUI::getInstance());
+    rStr.format("%s%s",
+        reinterpret_cast<const char*>(&time_str) + 4,
+        t2->getMsgFromIdxInfo(t2->getMsgCommonMessage(), 0x4c));
 }
 
 __attribute__((weak)) void cGUIUtility::makeFutureTimeLimit(u64 time, MtString& rStr) {
@@ -258,9 +297,40 @@ __attribute__((weak)) MT_CTSTR cGUIUtility::toUpperString(MT_CHAR* pSrc) {
     return {};
 }
 
-__attribute__((weak)) u32 cGUIUtility::getCharNum(MT_CTSTR pSrc) {
-    DDON_STUB("cGUIUtility::getCharNum")
-    return {};
+u32 cGUIUtility::getCharNum(MT_CTSTR pSrc) {
+    // Approximate from the ELF
+    if (pSrc != nullptr) {
+        u32 uLenSrc = strlen(pSrc);
+        if (uLenSrc != 0) {
+            MtCharset::eEncodingType type = MtCharset::estimateCharEncoding(static_cast<const void*>(pSrc), static_cast<s32>(uLenSrc));
+            if (static_cast<unsigned int>(type - 3) > 1) {
+                if (type == MtCharset::ET_SJIS) {
+                    MT_STR msgAlloc = static_cast<MT_STR>(MtMemory::mpAllocatorType[7]->memAlloc((uLenSrc * 4u) + 1u, 16u));
+                    if (msgAlloc != nullptr) {
+                        *msgAlloc = 0;
+                        MtCharset::convertSJIStoUTF8(pSrc, static_cast<s32>(uLenSrc), msgAlloc, static_cast<s32>(uLenSrc * 4u));
+                        u32 uLenRet = MtCharset::lengthUTF8(msgAlloc, -1);
+                        MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(msgAlloc));
+                        return uLenRet;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    if (type == MtCharset::ET_ASCII) {
+                        return MtCharset::lengthUTF8(pSrc, -1);
+                    } else {
+                        return 0;
+                    }
+                }
+            } else {
+                return MtCharset::lengthUTF8(pSrc, -1);
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
 __attribute__((weak)) void cGUIUtility::getStrFromCharNum(MT_STR pDst, MT_CTSTR pSrc, u32 uCharNum, u32 uLenMax) {
@@ -300,8 +370,17 @@ __attribute__((weak)) nGUIExt::NAME_TYPE cGUIUtility::ConvertNameDispToNameType(
 }
 
 __attribute__((weak)) void cGUIUtility::TruncateCharName(MtString& rStr, nGUIExt::NAME_TYPE type, MT_CTSTR firstName, MT_CTSTR lastName, MT_CTSTR clanShortName) {
-    DDON_STUB("cGUIUtility::TruncateCharName")
-    /* stub */
+    MtString fullname;
+    makeCharName(fullname, type, firstName, lastName, clanShortName);
+    const u32 name_char_num_max = 10;
+    const u32 char_num = getCharNum(fullname.ptr());
+    if (char_num > name_char_num_max) {
+        char buffer[128];
+        getStrFromCharNum(buffer, fullname.ptr(), name_char_num_max, sizeof(buffer) - 1);
+        rStr.format("%s...", buffer);
+    } else {
+        rStr = fullname;
+    }
 }
 
 __attribute__((weak)) void cGUIUtility::convertEditNameString(MtString& str, MT_CTSTR name) {
@@ -510,9 +589,17 @@ void cGUIUtility::setCurrentFrameTree(cGUIInstAnimation* pInstAnim, f32 frame, b
     }
 }
 
-__attribute__((weak)) void cGUIUtility::addChildUnit(uGUIBase* pParent, uGUIBase* pChild) {
-    DDON_STUB("cGUIUtility::addChildUnit")
-    /* stub */
+void cGUIUtility::addChildUnit(uGUIBase* pParent, uGUIBase* pChild) {
+    // Approximate from the ELF
+    if (pParent == nullptr) {
+        return;
+    }
+    if (pChild == nullptr) {
+        return;
+    }
+    pChild->mBasePointerPrio = pParent->mBasePointerPrio - pParent->mPointerPrioRange;
+    sUnit* t0 = sUnit::getInstance();
+    t0->addBottom(static_cast<MOVE_LINE>(t0->getNextMoveLineId(pParent->mMoveLine)), static_cast<cUnit*>(pChild), pParent->getUnitGroup());
 }
 
 MT_CTSTR cGUIUtility::GetStageName(s32 stageNo) {
@@ -1078,8 +1165,22 @@ __attribute__((weak)) void cGUIUtility::getPadText(nGUIExt::StringKeyName& outTe
 }
 
 __attribute__((weak)) void cGUIUtility::getKeyText(nGUIExt::StringKeyName& outText, nKeyCustom::KB_CUSTOM keyCustom, cGUIUtility::ICON_TAG_OUT_TYPE outType, cGUIUtility::ICON_TAG_JOINT_TYPE jointType, u32 flags) {
-    DDON_STUB("cGUIUtility::getKeyText")
-    /* stub */
+    nGUIExt::StringKeyName base_name;
+    nGUIExt::StringKeyName modifier_name;
+    const bool is_blank_on = (flags & ICON_TAG_FLAG_BLANK_OFF) == 0;
+    switch (outType) {
+        case ICON_TAG_OUT_TYPE_BASE:
+            getKeyText(&base_name, nullptr, keyCustom, is_blank_on, false);
+            break;
+        case ICON_TAG_OUT_TYPE_MODIFIER:
+            getKeyText(nullptr, &base_name, keyCustom, false, is_blank_on);
+            break;
+        case ICON_TAG_OUT_TYPE_ALL:
+        default:
+            getKeyText(&base_name, &modifier_name, keyCustom, is_blank_on, false);
+            break;
+    }
+    joinKeyCustomText(outText, reinterpret_cast<const char*>(&base_name) + 4, reinterpret_cast<const char*>(&modifier_name) + 4, jointType, (flags & ICON_TAG_FLAG_INVERT) != 0);
 }
 
 s32 cGUIUtility::GetJobParamNum() {

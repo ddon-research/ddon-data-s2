@@ -1,8 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uEffectFilter.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
@@ -10,10 +12,16 @@
 #include "cDraw.h"
 #include "cEffect.h"
 #include "cResource.h"
+#include "rTexture.h"
 #include "uFilter.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+__attribute__((weak)) void nEffect::FilterOrder::sort(u32 EntryNo, nEffect::FilterParam* pParam, f32 Transparency, s32 Order) {
+    DDON_STUB("nEffect::FilterOrder::sort")
+    /* stub */
+}
 
 const MtDTI& uMultiBloomFilter::getDTI() const {
     return uMultiBloomFilter::DTI;
@@ -69,8 +77,14 @@ __attribute__((weak)) s32 uMultiBloomFilter::getFilterOrder(const MtVector4& Vie
 }
 
 __attribute__((weak)) void uMultiBloomFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
-    DDON_STUB("uMultiBloomFilter::drawFilter")
-    /* stub */
+    if (pDraw->getScene()) {
+        // workaround
+        uBloomFilter::drawBloom(
+            pDraw,
+            this,
+            *reinterpret_cast<const uBloomFilter::BloomParam*>(getFilterParam(EntryNo) + 1),
+            Transparency);
+    }
 }
 
 inline uMultiBloomFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -131,8 +145,14 @@ __attribute__((weak)) s32 uMultiBlurFilter::getFilterOrder(const MtVector4& View
 }
 
 __attribute__((weak)) void uMultiBlurFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {
-    DDON_STUB("uMultiBlurFilter::drawFilter")
-    /* stub */
+    if (pDraw->getScene()) {
+        // workaround
+        uRadialBlurFilter::drawRadialBlur(
+            pDraw,
+            this,
+            *reinterpret_cast<const uRadialBlurFilter::RadialBlurParam*>(getFilterParam(EntryNo) + 1),
+            Transparency);
+    }
 }
 
 inline uMultiBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -205,8 +225,13 @@ __attribute__((weak)) f32 uMultiColorCorrectFilter::calcTransparency(cDraw* pdra
 }
 
 __attribute__((weak)) s32 uMultiColorCorrectFilter::getFilterOrder(const MtVector4& ViewVec, u32 No) {
-    DDON_STUB("uMultiColorCorrectFilter::getFilterOrder")
-    return {};
+    // workaround
+    const uColorCorrectFilter::ColorCorrectParam* pParam =
+        reinterpret_cast<const uColorCorrectFilter::ColorCorrectParam*>(getFilterParam(No) + 1);
+    const MtVector4 t1 = ViewVec;
+    return static_cast<s32>(__builtin_fabsf(t1.x * pParam->mPos.x +
+                                           t1.y * pParam->mPos.y +
+                                           t1.z * pParam->mPos.z + ViewVec.w));
 }
 
 __attribute__((weak)) void uMultiColorCorrectFilter::drawFilter(cDraw* pDraw, u32 EntryNo, f32 Transparency) {

@@ -6,6 +6,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
+#include "../../XFramework/cDraw.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"

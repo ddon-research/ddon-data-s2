@@ -5,6 +5,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "cOcdBase.h"
 #include "cOcdCustomReqInfo.h"
 #include "../../generated/shared/nAction.h"

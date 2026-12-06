@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "sCaplinkManager.h"
@@ -1676,20 +1677,20 @@ bool sCaplinkManager::setupProfIcon() {
                         for (u32 i = 0;;) {
                             MtObject* t0 = mResourcePresetListGetAns.mResourceInfoTbl.mpArray[i];
                             if (t0 != nullptr) {
-                                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 355)) != 0) {
+                                if (static_cast<nCaplink::cResourceInfo*>(t0)->mAlive != 0) {
                                     s32 t1 = static_cast<nCaplink::cResourceInfo*>(t0)->getResourceId();
                                     if (static_cast<nCaplink::cResourceInfo*>(t0)->getResourceCategoryId() == 6) {
                                         if (static_cast<nCaplink::cResourceInfo*>(t0)->getResourceType() == 11) {
                                             mProfIconNum = mProfIconNum + 1u;
-                                            addIconUrl(t1, static_cast<s16>(6), static_cast<s16>(11), reinterpret_cast<MT_CTSTR>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 98))));
+                                            addIconUrl(t1, static_cast<s16>(6), static_cast<s16>(11), &static_cast<nCaplink::cResourceInfo*>(t0)->mResourceUrl[0]);
                                         } else {
                                             if (static_cast<nCaplink::cResourceInfo*>(t0)->getResourceType() == 81) {
-                                                addIconUrl(t1, static_cast<short>(static_cast<nCaplink::cResourceInfo*>(t0)->getResourceCategoryId()), static_cast<s16>(81), reinterpret_cast<MT_CTSTR>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 98))));
+                                                addIconUrl(t1, static_cast<short>(static_cast<nCaplink::cResourceInfo*>(t0)->getResourceCategoryId()), static_cast<s16>(81), &static_cast<nCaplink::cResourceInfo*>(t0)->mResourceUrl[0]);
                                             }
                                         }
                                     } else {
                                         if (static_cast<nCaplink::cResourceInfo*>(t0)->getResourceType() == 81) {
-                                            addIconUrl(t1, static_cast<short>(static_cast<nCaplink::cResourceInfo*>(t0)->getResourceCategoryId()), static_cast<s16>(81), reinterpret_cast<MT_CTSTR>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 98))));
+                                            addIconUrl(t1, static_cast<short>(static_cast<nCaplink::cResourceInfo*>(t0)->getResourceCategoryId()), static_cast<s16>(81), &static_cast<nCaplink::cResourceInfo*>(t0)->mResourceUrl[0]);
                                         }
                                     }
                                 }
@@ -1722,9 +1723,69 @@ __attribute__((weak)) u32 sCaplinkManager::getFriendIndex(MT_CTSTR unique_id) {
     return {};
 }
 
-__attribute__((weak)) void sCaplinkManager::setFriendData(const sCaplinkManager::cFriendData& in_data) {
-    DDON_STUB("sCaplinkManager::setFriendData")
-    /* stub */
+void sCaplinkManager::setFriendData(const sCaplinkManager::cFriendData& in_data) {
+    // Approximate from the ELF
+    bool t0 = mThreadSafe;
+    bool t1 = cSystem::mJobSafe;
+    if (t0 || t1) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+        bool t3 = mThreadSafe;
+        bool t4 = cSystem::mJobSafe;
+        if (t3 || t4) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+    }
+    u16 t6 = mFriendNum;
+    unsigned int i0_7 = 8;
+    for (unsigned int i0_9 = 0; i0_9 <= 999u; i0_7 = i0_7 + 176u, i0_9 = i0_9 + 1u) {
+        if (i0_9 < mFriendNum) {
+            cFriendData* t8 = mFriendData;
+            int t9 = strcmp(&(*(reinterpret_cast<char*>(t8) + i0_7)), &in_data.mUniqueId[0]);
+            if (t9 == 0) {
+                snprintf(&(*(reinterpret_cast<char*>(t8) + i0_7)), 33ul, "%s", &in_data.mUniqueId[0]);
+                snprintf(&t8[i0_9].mName[0], 81ul, "%s", &in_data.mName[0]);
+                const u16 t13 = in_data.mAccordAt.mYear;
+                t8[i0_9].mAccordAt.mYear = t13;
+                const u8 t14 = in_data.mAccordAt.mMonth;
+                t8[i0_9].mAccordAt.mMonth = t14;
+                const u8 t15 = in_data.mAccordAt.mDay;
+                t8[i0_9].mAccordAt.mDay = t15;
+                const u8 t16 = in_data.mAccordAt.mHour;
+                t8[i0_9].mAccordAt.mHour = t16;
+                const u8 t17 = in_data.mAccordAt.mMin;
+                t8[i0_9].mAccordAt.mMin = t17;
+                const u8 t18 = in_data.mAccordAt.mSec;
+                t8[i0_9].mAccordAt.mSec = t18;
+                const unsigned int t19 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(&in_data) + 132);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&t8[i0_9]) + 132) = t19;
+                const unsigned int t20 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(&in_data) + 136);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&t8[i0_9]) + 136) = t20;
+                const unsigned int t21 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(&in_data) + 140);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&t8[i0_9]) + 140) = t21;
+                const unsigned int t22 = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(&in_data) + 144);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&t8[i0_9]) + 144) = t22;
+                const u16 t23 = in_data.mFreeTag;
+                t8[i0_9].mFreeTag = t23;
+                const u8 t24 = in_data.mFlag;
+                t8[i0_9].mFlag = t24;
+                const u8 t25 = in_data.mIconIndex;
+                t8[i0_9].mIconIndex = t25;
+                const s8 t26 = in_data.mPrivacy;
+                t8[i0_9].mPrivacy = t26;
+                const s8 t27 = in_data.mAttribute;
+                t8[i0_9].mAttribute = t27;
+                return;
+            }
+        } else {
+            return;
+        }
+    }
 }
 
 __attribute__((weak)) void sCaplinkManager::deleteFriendData(MT_CTSTR unique_id) {
@@ -2014,8 +2075,59 @@ __attribute__((weak)) void sCaplinkManager::addChatList(const nCaplink::Websocke
 }
 
 __attribute__((weak)) void sCaplinkManager::addChatList(s32 chat_id, MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR message, MT_CTSTR date) {
-    DDON_STUB("sCaplinkManager::addChatList")
-    /* stub */
+    // Approximate from the ELF
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+                return;
+            }
+        }
+    }
+    u32 v0_0 = mChatList.mChat.mLength;
+    if (v0_0 != 0) {
+        MtObject* * v0_1 = mChatList.mChat.getBuffer();
+        for (unsigned int i0_2 = 0;;) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 8)) == static_cast<unsigned int>(chat_id)) {
+                return;
+            } else {
+                if ((i0_2 + 1u) < v0_0) {
+                    i0_2 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    cChatInfo* t0 = createChatInfo(chat_id, unique_id, nickname, icon, message, date);
+    u32 t1 = mChatList.mChat.mLength;
+    u32 t2 = mChatList.mChat.mBufsiz;
+    if (t1 < t2) {
+        mChatList.mChat.mLength = t1 + 1u;
+        mChatList.mChat.mpArray[t1] = static_cast<MtObject*>(t0);
+    } else {
+        void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+        memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+        memcpy(t3, static_cast<const void*>(mChatList.mChat.mpArray), static_cast<size_t>(mChatList.mChat.mLength) * 8);
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mChatList.mChat.mpArray));
+        mChatList.mChat.mpArray = static_cast<MtObject* *>(t3);
+        mChatList.mChat.mBufsiz = t2 + 32u;
+        u32 t4 = mChatList.mChat.mLength;
+        mChatList.mChat.mLength = t4 + 1u;
+        mChatList.mChat.mpArray[t4] = static_cast<MtObject*>(t0);
+    }
+    mChatList.mAddCount = mChatList.mAddCount + 1;
+    if (mChatList.mTopId != 0) {
+        mChatList.mTopId = static_cast<s32>((chat_id < mChatList.mTopId) ? static_cast<unsigned int>(chat_id) : mChatList.mTopId);
+        mChatList.mBottomId = static_cast<s32>((mChatList.mBottomId < chat_id) ? static_cast<unsigned int>(chat_id) : mChatList.mBottomId);
+    } else {
+        mChatList.mTopId = chat_id;
+        mChatList.mBottomId = mChatList.mTopId;
+    }
 }
 
 __attribute__((weak)) sCaplinkManager::cChatInfo* sCaplinkManager::createChatInfo(s32 chat_id, MT_CTSTR unique_id, MT_CTSTR nickname, MT_CTSTR icon, MT_CTSTR message, MT_CTSTR date) {
@@ -3310,8 +3422,7 @@ sCaplinkManager::MyDTI sCaplinkManager::DTI("sCaplinkManager", &::cSystem::DTI, 
 sCaplinkManager* sCaplinkManager::mpInstance;
 
 __attribute__((weak)) MtObject* sCaplinkManager::MyDTI::newInstance() const {
-    DDON_STUB("sCaplinkManager::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sCaplinkManager;
 }
 
 const MtDTI& sCaplinkManager::cCaplinkListenerQueue::getDTI() const {
@@ -3517,26 +3628,43 @@ const MtDTI& sCaplinkManager::cContentData::getDTI() const {
     return sCaplinkManager::cContentData::DTI;
 }
 
+inline sCaplinkManager::cContentData::cContentData() {
+    mTagId = 0;
+    mIsDisp = true;
+    memset(static_cast<void*>(&mContentId[0]), 0, 195ul);
+}
+
 inline sCaplinkManager::cContentData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sCaplinkManager::cContentData::MyDTI sCaplinkManager::cContentData::DTI("sCaplinkManager::cContentData", &::cCaplinkObject::DTI, 216ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCaplinkManager::cContentData::MyDTI::newInstance() const {
-    DDON_STUB("sCaplinkManager::cContentData::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCaplinkManager::cContentData::MyDTI::newInstance() const {
+    return new (16u) sCaplinkManager::cContentData;
 }
 
 const MtDTI& sCaplinkManager::cGroupChatData::getDTI() const {
     return sCaplinkManager::cGroupChatData::DTI;
 }
 
+sCaplinkManager::cGroupChatData::cGroupChatData() {
+    mMemberLimit = 0;
+    mReadChatId = 0;
+    mMemberTotal = 0;
+    mGroupSkinId = 0;
+    mLastChatId = 0;
+    mOwnerIconIndex = 0xFF;
+    mIdType = 0;
+    mStatus = 0;
+    memset(static_cast<void*>(&mId[0]), 0, 228ul);
+}
+
 inline sCaplinkManager::cGroupChatData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sCaplinkManager::cGroupChatData::MyDTI sCaplinkManager::cGroupChatData::DTI("sCaplinkManager::cGroupChatData", &::cCaplinkObject::DTI, 272ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCaplinkManager::cGroupChatData::MyDTI::newInstance() const {
-    DDON_STUB("sCaplinkManager::cGroupChatData::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCaplinkManager::cGroupChatData::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) sCaplinkManager::cGroupChatData;
 }
 
 const MtDTI& sCaplinkManager::cChatInfo::getDTI() const {

@@ -15,6 +15,7 @@
 #include "cpComponent.h"
 #include "cpFsmCtrl.h"
 #include "cpPawnThink.h"
+#include "cpRootComponent.h"
 #include "cpStateManager.h"
 #include "nDDOUtility.h"
 #include "../../XFramework/rCollisionHeightField.h"
@@ -24,6 +25,7 @@
 #include "sPlayerManager.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "../../XFramework/uModel.h"
 #include "uNpc.h"
 #ifndef DDON_STUB

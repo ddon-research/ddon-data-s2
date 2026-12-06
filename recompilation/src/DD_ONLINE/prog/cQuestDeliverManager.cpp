@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cQuestDeliverManager.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
@@ -7,6 +8,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "Protocol/PacketData/Quest.h"
 #include "Protocol/UserSession/S2C.h"
@@ -27,6 +29,7 @@
 #include "sNetworkExt.h"
 #include "sQuestManagerExt.h"
 #include "sTalkManager.h"
+#include "uControl.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

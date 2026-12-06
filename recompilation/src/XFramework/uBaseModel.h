@@ -28,12 +28,16 @@ class cDraw;
 class cpBakeJoint;
 class cpEnemyLocalEst;
 class cpEquip;
+class cpOmFell;
 class cpOmGather;
+class cpOmLever;
+class cpOmMine;
 class cpTransparencyCtrl;
 namespace nDraw { class CommandCache; }
 namespace nDraw { class Material; }
 class rMaterial;
 class rModel;
+class sUnitManager;
 class uControl;
 class uCustomSimSoftBody;
 class uDDOModel;
@@ -63,8 +67,12 @@ class uBaseModel : public uCoord
     friend class cpBakeJoint;
     friend class cpEnemyLocalEst;
     friend class cpEquip;
+    friend class cpOmFell;
     friend class cpOmGather;
+    friend class cpOmLever;
+    friend class cpOmMine;
     friend class cpTransparencyCtrl;
+    friend class sUnitManager;
     friend class uControl;
     friend class uCustomSimSoftBody;
     friend class uDDOModel;

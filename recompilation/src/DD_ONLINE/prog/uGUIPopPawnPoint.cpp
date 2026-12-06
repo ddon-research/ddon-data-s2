@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIPopPawnPoint.h"
 #include "Protocol/PacketData/CharacterCommon.h"
 #include "../../MT/MtAllocator.h"
@@ -8,6 +9,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
+#include "Protocol/UserSession/S2C.h"
 #include "Protocol/PacketData/SupportPoint.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -16,6 +18,7 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "nGUIExt.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"

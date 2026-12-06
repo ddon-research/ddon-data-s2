@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIPawnReview.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -7,6 +8,8 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
+#include "Protocol/PacketData/Pawn.h"
+#include "Protocol/UserSession/S2C.h"
 #include "cControl.h"
 #include "cGUIControlMgr.h"
 #include "../../XFramework/cGUIInstance.h"

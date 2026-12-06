@@ -1,12 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdlib.h>
 #include "cGUIMessageAnalyzer.h"
 #include "../MT/MtAllocator.h"
+#include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
+#include "cGUIInstMessage.h"
 #include "cGUIObject.h"
 #include "nGUI.h"
 #include "rGUIFont.h"
@@ -227,39 +230,42 @@ u32 cGUIMessageAnalyzer::getLineCharCount(nGUI::MTAG* pMTag, u32 lineIndex, u32 
                             i4_3 = 0;
                             for (;;) {
                                 if (i4_3 == (lineIndex + 1u)) {
-                                    if (v4_1->type <= 20u) {
-                                        if (v4_1->type != 4) {
-                                            if (v4_1->type == 5) {
-                                                if (i4_3 != (lineIndex + 1u)) {
-                                                    v6_0 = i4_0;
-                                                } else {
-                                                    if (!countIcon) {
-                                                        v6_0 = i4_0;
-                                                    } else {
-                                                        v6_0 = i4_0 + 1u;
-                                                    }
-                                                }
-                                                v6_2 = i4_3;
-                                            } else {
-                                                if (v4_1->type != 11) {
-                                                    v6_0 = i4_0;
-                                                    v6_2 = i4_3;
-                                                } else {
-                                                    v10_0 = i4_0;
-                                                    goto loop_107c210_end;
-                                                }
-                                            }
-                                        } else {
+                                    switch (v4_1->type) {
+                                        case 4:
+                                        {
                                             v6_0 = i4_0 + 1u;
                                             v6_2 = i4_3;
+                                            break;
                                         }
-                                    } else {
-                                        if (v4_1->type == 21) {
+                                        case 5:
+                                        {
+                                            if (i4_3 != (lineIndex + 1u)) {
+                                                v6_0 = i4_0;
+                                            } else {
+                                                if (!countIcon) {
+                                                    v6_0 = i4_0;
+                                                } else {
+                                                    v6_0 = i4_0 + 1u;
+                                                }
+                                            }
+                                            v6_2 = i4_3;
+                                            break;
+                                        }
+                                        case 11:
+                                        {
                                             v10_0 = i4_0;
                                             goto loop_107c210_end;
-                                        } else {
+                                        }
+                                        case 21:
+                                        {
+                                            v10_0 = i4_0;
+                                            goto loop_107c210_end;
+                                        }
+                                        default:
+                                        {
                                             v6_0 = i4_0;
                                             v6_2 = i4_3;
+                                            break;
                                         }
                                     }
                                 } else {

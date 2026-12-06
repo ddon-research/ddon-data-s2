@@ -877,6 +877,10 @@ inline void* rAIConditionTree::VariableNode::VariableInfo::operator new(size_t s
     return ::MtMemoryAllocator::getAllocator(::rAIConditionTree::VariableNode::VariableInfo::DTI)->memAlloc(sz, align, ::rAIConditionTree::VariableNode::VariableInfo::DTI.::MtDTI::mID);
 }
 
+inline void rAIConditionTree::VariableNode::VariableInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rAIConditionTree::VariableNode::VariableInfo::DTI)->memFree(p_addr);
+}
+
 inline void rAIConditionTree::ConstF32Node::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rAIConditionTree::ConstF32Node::DTI)->memFree(p_addr);
 }

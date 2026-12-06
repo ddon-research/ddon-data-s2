@@ -4,6 +4,7 @@
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "nDrawBuffer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -19,10 +20,6 @@ void* nDraw::OcclusionQuery::operator new(size_t sz, u32 align) {
 
 u32 nDraw::OcclusionQuery::get(s32* frame) {
     return 0xFFFFFFFF;
-}
-
-nDraw::OcclusionQuery::~OcclusionQuery() {
-    // Approximate from the ELF
 }
 
 inline nDraw::OcclusionQuery::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -54,5 +51,9 @@ nDraw::Query::MyDTI nDraw::Query::DTI("nDraw::Query", &::nDraw::Buffer::DTI, 120
 __attribute__((weak)) MtObject* nDraw::Query::MyDTI::newInstance() const {
     DDON_STUB("nDraw::Query::MyDTI::newInstance")
     return nullptr;
+}
+
+nDraw::OcclusionQuery::~OcclusionQuery() {
+    // Approximate from the ELF
 }
 

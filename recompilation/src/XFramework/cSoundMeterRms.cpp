@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ymath.h>
 #include "cSoundMeterRms.h"
 #include "../MT/MtSynchronize.h"
 #ifndef DDON_STUB

@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
 #include "uSoundTrigger.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollision.h"
@@ -222,9 +224,6 @@ const MtDTI& nSoundTrigger::cBaseContents::getDTI() const {
     return nSoundTrigger::cBaseContents::DTI;
 }
 
-nSoundTrigger::cBaseContents::~cBaseContents() {
-}
-
 MtUI* nSoundTrigger::cBaseContents::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
@@ -240,6 +239,110 @@ nSoundTrigger::cBaseContents::MyDTI nSoundTrigger::cBaseContents::DTI("nSoundTri
 
 __attribute__((weak)) MtObject* nSoundTrigger::cBaseContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundTrigger::cBaseContents;
+}
+
+nSoundTrigger::cCurveSetContents::~cCurveSetContents() {
+    // Approximate from the ELF
+    if (mpCurveSetA != nullptr) {
+        mpCurveSetA->release();
+        mpCurveSetA = nullptr;
+    }
+    if (mpCurveSetB == nullptr) {
+        return;
+    }
+    mpCurveSetB->release();
+    mpCurveSetB = nullptr;
+}
+
+nSoundTrigger::cDirectionalSetContents::~cDirectionalSetContents() {
+    // Approximate from the ELF
+    if (mpDirectionalSetA != nullptr) {
+        mpDirectionalSetA->release();
+        mpDirectionalSetA = nullptr;
+    }
+    if (mpDirectionalSetB == nullptr) {
+        return;
+    }
+    mpDirectionalSetB->release();
+    mpDirectionalSetB = nullptr;
+}
+
+nSoundTrigger::cEQContents::~cEQContents() {
+    // Approximate from the ELF
+    if (mpEQA != nullptr) {
+        mpEQA->release();
+        mpEQA = nullptr;
+    }
+    if (mpEQB == nullptr) {
+        return;
+    }
+    mpEQB->release();
+    mpEQB = nullptr;
+}
+
+nSoundTrigger::cPlaySeqSeContents::~cPlaySeqSeContents() {
+    // Approximate from the ELF
+    if (mpSequenceSeA != nullptr) {
+        mpSequenceSeA->release();
+        mpSequenceSeA = nullptr;
+    }
+    if (mpSequenceSeB == nullptr) {
+        return;
+    }
+    mpSequenceSeB->release();
+    mpSequenceSeB = nullptr;
+}
+
+nSoundTrigger::cReverbContents::~cReverbContents() {
+    // Approximate from the ELF
+    if (mpReverbA != nullptr) {
+        mpReverbA->release();
+        mpReverbA = nullptr;
+    }
+    if (mpReverbB == nullptr) {
+        return;
+    }
+    mpReverbB->release();
+    mpReverbB = nullptr;
+}
+
+nSoundTrigger::cSeContents::~cSeContents() {
+    // Approximate from the ELF
+    if (mpRequestA != nullptr) {
+        mpRequestA->release();
+        mpRequestA = nullptr;
+    }
+    if (mpRequestB == nullptr) {
+        return;
+    }
+    mpRequestB->release();
+    mpRequestB = nullptr;
+}
+
+nSoundTrigger::cStreamContents::~cStreamContents() {
+    // Approximate from the ELF
+    if (mpStreamRequestA != nullptr) {
+        mpStreamRequestA->release();
+        mpStreamRequestA = nullptr;
+    }
+    if (mpStreamRequestB == nullptr) {
+        return;
+    }
+    mpStreamRequestB->release();
+    mpStreamRequestB = nullptr;
+}
+
+nSoundTrigger::cSubMixerContents::~cSubMixerContents() {
+    // Approximate from the ELF
+    if (mpSubMixerA != nullptr) {
+        mpSubMixerA->release();
+        mpSubMixerA = nullptr;
+    }
+    if (mpSubMixerB == nullptr) {
+        return;
+    }
+    mpSubMixerB->release();
+    mpSubMixerB = nullptr;
 }
 
 const MtDTI& nSoundTrigger::cCategory::getDTI() const {
@@ -272,21 +375,11 @@ MtObject* nSoundTrigger::cCategory::MyDTI::newInstance() const {
     return nullptr;
 }
 
-const MtDTI& nSoundTrigger::cCurveSetContents::getDTI() const {
-    return nSoundTrigger::cCurveSetContents::DTI;
+nSoundTrigger::cBaseContents::~cBaseContents() {
 }
 
-nSoundTrigger::cCurveSetContents::~cCurveSetContents() {
-    // Approximate from the ELF
-    if (mpCurveSetA != nullptr) {
-        mpCurveSetA->release();
-        mpCurveSetA = nullptr;
-    }
-    if (mpCurveSetB == nullptr) {
-        return;
-    }
-    mpCurveSetB->release();
-    mpCurveSetB = nullptr;
+const MtDTI& nSoundTrigger::cCurveSetContents::getDTI() const {
+    return nSoundTrigger::cCurveSetContents::DTI;
 }
 
 MtUI* nSoundTrigger::cCurveSetContents::createUI(MtProperty& prop) {
@@ -324,19 +417,6 @@ const MtDTI& nSoundTrigger::cDirectionalSetContents::getDTI() const {
     return nSoundTrigger::cDirectionalSetContents::DTI;
 }
 
-nSoundTrigger::cDirectionalSetContents::~cDirectionalSetContents() {
-    // Approximate from the ELF
-    if (mpDirectionalSetA != nullptr) {
-        mpDirectionalSetA->release();
-        mpDirectionalSetA = nullptr;
-    }
-    if (mpDirectionalSetB == nullptr) {
-        return;
-    }
-    mpDirectionalSetB->release();
-    mpDirectionalSetB = nullptr;
-}
-
 MtUI* nSoundTrigger::cDirectionalSetContents::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
@@ -370,19 +450,6 @@ __attribute__((weak)) MtObject* nSoundTrigger::cDirectionalSetContents::MyDTI::n
 
 const MtDTI& nSoundTrigger::cEQContents::getDTI() const {
     return nSoundTrigger::cEQContents::DTI;
-}
-
-nSoundTrigger::cEQContents::~cEQContents() {
-    // Approximate from the ELF
-    if (mpEQA != nullptr) {
-        mpEQA->release();
-        mpEQA = nullptr;
-    }
-    if (mpEQB == nullptr) {
-        return;
-    }
-    mpEQB->release();
-    mpEQB = nullptr;
 }
 
 MtUI* nSoundTrigger::cEQContents::createUI(MtProperty& prop) {
@@ -473,19 +540,6 @@ const MtDTI& nSoundTrigger::cPlaySeqSeContents::getDTI() const {
     return nSoundTrigger::cPlaySeqSeContents::DTI;
 }
 
-nSoundTrigger::cPlaySeqSeContents::~cPlaySeqSeContents() {
-    // Approximate from the ELF
-    if (mpSequenceSeA != nullptr) {
-        mpSequenceSeA->release();
-        mpSequenceSeA = nullptr;
-    }
-    if (mpSequenceSeB == nullptr) {
-        return;
-    }
-    mpSequenceSeB->release();
-    mpSequenceSeB = nullptr;
-}
-
 MtUI* nSoundTrigger::cPlaySeqSeContents::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
@@ -519,19 +573,6 @@ __attribute__((weak)) MtObject* nSoundTrigger::cPlaySeqSeContents::MyDTI::newIns
 
 const MtDTI& nSoundTrigger::cReverbContents::getDTI() const {
     return nSoundTrigger::cReverbContents::DTI;
-}
-
-nSoundTrigger::cReverbContents::~cReverbContents() {
-    // Approximate from the ELF
-    if (mpReverbA != nullptr) {
-        mpReverbA->release();
-        mpReverbA = nullptr;
-    }
-    if (mpReverbB == nullptr) {
-        return;
-    }
-    mpReverbB->release();
-    mpReverbB = nullptr;
 }
 
 MtUI* nSoundTrigger::cReverbContents::createUI(MtProperty& prop) {
@@ -572,19 +613,6 @@ __attribute__((weak)) MtObject* nSoundTrigger::cReverbContents::MyDTI::newInstan
 
 const MtDTI& nSoundTrigger::cSeContents::getDTI() const {
     return nSoundTrigger::cSeContents::DTI;
-}
-
-nSoundTrigger::cSeContents::~cSeContents() {
-    // Approximate from the ELF
-    if (mpRequestA != nullptr) {
-        mpRequestA->release();
-        mpRequestA = nullptr;
-    }
-    if (mpRequestB == nullptr) {
-        return;
-    }
-    mpRequestB->release();
-    mpRequestB = nullptr;
 }
 
 MtUI* nSoundTrigger::cSeContents::createUI(MtProperty& prop) {
@@ -666,19 +694,6 @@ const MtDTI& nSoundTrigger::cStreamContents::getDTI() const {
     return nSoundTrigger::cStreamContents::DTI;
 }
 
-nSoundTrigger::cStreamContents::~cStreamContents() {
-    // Approximate from the ELF
-    if (mpStreamRequestA != nullptr) {
-        mpStreamRequestA->release();
-        mpStreamRequestA = nullptr;
-    }
-    if (mpStreamRequestB == nullptr) {
-        return;
-    }
-    mpStreamRequestB->release();
-    mpStreamRequestB = nullptr;
-}
-
 MtUI* nSoundTrigger::cStreamContents::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
@@ -713,19 +728,6 @@ __attribute__((weak)) MtObject* nSoundTrigger::cStreamContents::MyDTI::newInstan
 
 const MtDTI& nSoundTrigger::cSubMixerContents::getDTI() const {
     return nSoundTrigger::cSubMixerContents::DTI;
-}
-
-nSoundTrigger::cSubMixerContents::~cSubMixerContents() {
-    // Approximate from the ELF
-    if (mpSubMixerA != nullptr) {
-        mpSubMixerA->release();
-        mpSubMixerA = nullptr;
-    }
-    if (mpSubMixerB == nullptr) {
-        return;
-    }
-    mpSubMixerB->release();
-    mpSubMixerB = nullptr;
 }
 
 MtUI* nSoundTrigger::cSubMixerContents::createUI(MtProperty& prop) {

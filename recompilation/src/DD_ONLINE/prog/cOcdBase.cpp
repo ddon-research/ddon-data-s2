@@ -40,6 +40,7 @@
 #include "uDDOModel.h"
 #include "uEnemy.h"
 #include "uHuman.h"
+#include "uShlCondition.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

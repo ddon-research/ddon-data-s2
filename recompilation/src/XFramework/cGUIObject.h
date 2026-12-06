@@ -55,6 +55,7 @@ class uGUIBase;
 class uGUIBrowserBG;
 class uGUIClanEditBase;
 class uGUIClanStatusBase;
+class uGUIExHint;
 class uGUIGaugeNpc;
 class uGUIInputText;
 class uGUIKeyConfig;
@@ -389,6 +390,7 @@ class cGUIObjMessage : public cGUIObj2D
     friend class uGUIBase;
     friend class uGUIClanEditBase;
     friend class uGUIClanStatusBase;
+    friend class uGUIExHint;
     friend class uGUIInputText;
     friend class uGUIKeyConfig;
     friend class uGUIMyRoomPopup;

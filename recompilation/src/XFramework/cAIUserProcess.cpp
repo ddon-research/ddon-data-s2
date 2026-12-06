@@ -33,6 +33,11 @@ __attribute__((weak)) MtObject* cAICopiableParameter::MyDTI::newInstance() const
     return new (MtMemoryAllocator::getAllocator(cAICopiableParameter::DTI)->memAlloc(sizeof(cAICopiableParameter), 16u, cAICopiableParameter::DTI.getID())) cAICopiableParameter;
 }
 
+cAIUserProcessCallback::~cAIUserProcessCallback() {
+    DDON_STUB("cAIUserProcessCallback::~cAIUserProcessCallback")
+    /* stub */
+}
+
 const MtDTI& cAIUserProcess::getDTI() const {
     return cAIUserProcess::DTI;
 }
@@ -163,11 +168,6 @@ const MtDTI& cAIUserProcessCallback::getDTI() const {
 
 void* cAIUserProcessCallback::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(cAIUserProcessCallback::DTI)->memAlloc(sz, align, cAIUserProcessCallback::DTI.mID);
-}
-
-cAIUserProcessCallback::~cAIUserProcessCallback() {
-    DDON_STUB("cAIUserProcessCallback::~cAIUserProcessCallback")
-    /* stub */
 }
 
 void cAIUserProcessCallback::createProperty(MtPropertyList& s) {

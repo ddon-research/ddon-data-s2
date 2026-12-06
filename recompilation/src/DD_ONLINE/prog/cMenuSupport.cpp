@@ -167,6 +167,17 @@ MtObject* cMenuDialogFlow::MyDTI::newInstance() const {
     return new (16u) cMenuDialogFlow;
 }
 
+cMenuSupportMenu::~cMenuSupportMenu() {
+    MtMemoryAllocator::getAllocator(cMenuSupportMenu::DTI)->memFree(static_cast<void*>(mpMenuList));
+    MtMemoryAllocator::getAllocator(cMenuSupportMenu::DTI)->memFree(static_cast<void*>(mpMenuParts));
+    mpMenuList = nullptr;
+    mpMenuParts = nullptr;
+    if (mpParentMenu == nullptr) {
+        return;
+    }
+    mpParentMenu->mpMenuList = nullptr;
+}
+
 const MtDTI& cMenuSupport::getDTI() const {
     return cMenuSupport::DTI;
 }
@@ -438,7 +449,7 @@ __attribute__((weak)) u32 cMenuSupportList::getPageNum() {
 
 void cMenuSupportList::addBelowMenu(s32 menuId) {
     // Approximate from the ELF
-    stAddMenu* v0_0 = getEmptyAddMenu();
+    stAddMenu* v0_0 = mpAddMenu;
     if (v0_0 != nullptr) {
         u32 v0_2 = mAddMenuNum;
         if (v0_2 != 0) {
@@ -508,17 +519,6 @@ cMenuSupportMenu::cMenuSupportMenu() {
     mMenuMax = 0;
     mMenuNum = 0;
     mListCursor = 0;
-}
-
-cMenuSupportMenu::~cMenuSupportMenu() {
-    MtMemoryAllocator::getAllocator(cMenuSupportMenu::DTI)->memFree(static_cast<void*>(mpMenuList));
-    MtMemoryAllocator::getAllocator(cMenuSupportMenu::DTI)->memFree(static_cast<void*>(mpMenuParts));
-    mpMenuList = nullptr;
-    mpMenuParts = nullptr;
-    if (mpParentMenu == nullptr) {
-        return;
-    }
-    mpParentMenu->mpMenuList = nullptr;
 }
 
 __attribute__((weak)) void cMenuSupportMenu::initialize(u32 menuMax) {

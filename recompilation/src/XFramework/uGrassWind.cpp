@@ -22,6 +22,16 @@
 #define DDON_STUB(name)
 #endif
 
+uGrassWindDirection::~uGrassWindDirection() {
+    DDON_STUB("uGrassWindDirection::~uGrassWindDirection")
+    /* stub */
+}
+
+uGrassWindPoint::~uGrassWindPoint() {
+    DDON_STUB("uGrassWindPoint::~uGrassWindPoint")
+    /* stub */
+}
+
 __attribute__((weak)) void uGrassWind::usage() {
 }
 
@@ -165,11 +175,6 @@ const MtDTI& uGrassWindDirection::getDTI() const {
     return uGrassWindDirection::DTI;
 }
 
-uGrassWindDirection::~uGrassWindDirection() {
-    DDON_STUB("uGrassWindDirection::~uGrassWindDirection")
-    /* stub */
-}
-
 void uGrassWindDirection::createProperty(MtPropertyList& s) {
     this->uGrassWind::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "mDirection", &mDirection, 0u, 0u);
@@ -258,11 +263,6 @@ __attribute__((weak)) MtObject* uGrassWindDirection::MyDTI::newInstance() const 
 
 const MtDTI& uGrassWindPoint::getDTI() const {
     return uGrassWindPoint::DTI;
-}
-
-uGrassWindPoint::~uGrassWindPoint() {
-    DDON_STUB("uGrassWindPoint::~uGrassWindPoint")
-    /* stub */
 }
 
 void uGrassWindPoint::createProperty(MtPropertyList& s) {

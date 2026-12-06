@@ -957,8 +957,7 @@ inline void* sBazaarManager::cBazaarItemInfoData::operator new(size_t sz, void* 
     return p_addr;
 }
 
-inline sBazaarManager::cBazaarItemInfoData::cBazaarItemInfoData() {
-    this->mItemId = 0;
+inline sBazaarManager::cBazaarItemInfoData::cBazaarItemInfoData() : mItemId(0u) {
     this->mTime = 0;
     this->mSequence = 0;
     this->mNum = 0;

@@ -1,10 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cHumanActionClimb.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "cAction.h"
 #include "cContextPlayerInfo.h"

@@ -4,7 +4,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
@@ -48,9 +47,9 @@ inline CDataUIListElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 CDataUIListElement::MyDTI CDataUIListElement::DTI("CDataUIListElement", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataUIListElement::MyDTI::newInstance() const {
-    DDON_STUB("CDataUIListElement::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataUIListElement::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataUIListElement;
 }
 
 const MtDTI& CDataUIListElementChild::getDTI() const {

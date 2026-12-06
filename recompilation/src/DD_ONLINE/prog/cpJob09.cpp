@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include <string.h>
+#include <ymath.h>
 #include "cpJob09.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -8,6 +10,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPrimitive3D.h"
 #include "cBlowShrinkDmInfo.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
@@ -35,6 +38,7 @@
 #include "cpKeyCommand.h"
 #include "cpMotionSe.h"
 #include "cpObjCollision.h"
+#include "cpRootComponent.h"
 #include "cpSequenceCtrl.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOGame.h"
@@ -59,6 +63,8 @@
 #include "sPlayerManager.h"
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
+#include "../../XFramework/uBaseModel.h"
+#include "uCharacter.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uEffectExt.h"
@@ -779,8 +785,14 @@ __attribute__((weak)) void cpJob09::callBackDamageGoldBody(cHitInfoAfter* pHitIn
 }
 
 __attribute__((weak)) void cpJob09::addShl(uShlBase* pShl, cpJob09::JOB09_SHL_TYPE type) {
-    DDON_STUB("cpJob09::addShl")
-    /* stub */
+    if (pShl != nullptr && type != J09ST_UNDEFINED) {
+        cJob09ShlInfo* pInfo = new(16) cJob09ShlInfo();
+        if (pInfo != nullptr) {
+            pInfo->mJob09ShlType = type;
+            pInfo->mpJob09Shl = pShl;
+            mJob09ShlInfo.add(pInfo);
+        }
+    }
 }
 
 void cpJob09::getJob09ShlArray(const cpJob09::JOB09_SHL_TYPE type, MtTypedArray<uShlBase>* pArray) {

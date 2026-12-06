@@ -7,6 +7,7 @@
 #include "cNetGameServer.h"
 #include "cNetMsgBase.h"
 #include "cNetSessionManager.h"
+#include "../../XFramework/cRemoteCall.h"
 #include "../../XFramework/cRemoteProcedure.h"
 #include "nNetMsgData.h"
 #include "../../XFramework/nNetworkCoder.h"
@@ -16,6 +17,7 @@
 #include "sNetworkExt.h"
 #include "../../XFramework/sRemoteProcedure.h"
 #include "sRemoteProcedureExt.h"
+#include "uControl.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

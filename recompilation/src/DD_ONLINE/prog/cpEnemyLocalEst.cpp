@@ -13,6 +13,7 @@
 #include "cpStatusChange.h"
 #include "rEnemyLocalEst.h"
 #include "uDDOModel.h"
+#include "uEnemy.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

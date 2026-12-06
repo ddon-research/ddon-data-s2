@@ -17,6 +17,7 @@
 #include "../../XFramework/nDrawMaterial.h"
 #include "../../XFramework/nDrawScene.h"
 #include "../../XFramework/nDrawTexture.h"
+#include "../../XFramework/rModel.h"
 #include "../../XFramework/sRender.h"
 #include "sRenderExt.h"
 #include "../../XFramework/sUnit.h"

@@ -26,6 +26,7 @@ class cpObjCollisionBase;
 // Declarations
 class cGeomIterator;
 class cHitGeom;
+class cNodeGeomIterator;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -137,6 +138,45 @@ public:
     static MyDTI DTI;
 };
 
+class cNodeGeomIterator : public MtObject
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cNodeGeomIterator();
+    void begin(const cHitNode* pNode);
+    void next();
+    bool isEnd();
+    const cHitGeom* getGeom();
+private:
+    const cHitNode* mpNode;  // offset: 0x8
+    const cHitGeom* mpGeom;  // offset: 0x10
+    u32 mGeomIndex;  // offset: 0x18
+    bool mIsEnd;  // offset: 0x1c
+public:
+    static MyDTI DTI;
+};
+
 inline void* cGeomIterator::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -152,6 +192,17 @@ inline cGeomIterator::cGeomIterator() {
 
 inline void* cHitGeom::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline void* cNodeGeomIterator::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline cNodeGeomIterator::cNodeGeomIterator() {
+    this->mIsEnd = false;
+    this->mGeomIndex = 0;
+    this->mpGeom = nullptr;
+    this->mpNode = nullptr;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -199,4 +250,12 @@ inline cHitGeom::cHitGeom() {
     this->mRangeCheckMat.m[3].y = ::MtMatrix::Identity.m[3].y;
     this->mRangeCheckMat.m[3].z = ::MtMatrix::Identity.m[3].z;
     this->mRangeCheckMat.m[3].w = ::MtMatrix::Identity.m[3].w;
+}
+
+inline void* cNodeGeomIterator::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cNodeGeomIterator::DTI)->memAlloc(sz, align, ::cNodeGeomIterator::DTI.::MtDTI::getID());
+}
+
+inline void cNodeGeomIterator::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cNodeGeomIterator::DTI)->memFree(p_addr);
 }

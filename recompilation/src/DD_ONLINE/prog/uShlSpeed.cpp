@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uShlSpeed.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,7 @@
 #include "cGeneralPoint.h"
 #include "cGeneralPointPtr.h"
 #include "../../XFramework/cUnit.h"
+#include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nShlBase.h"

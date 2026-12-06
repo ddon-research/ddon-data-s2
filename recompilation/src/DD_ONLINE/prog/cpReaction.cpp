@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpReaction.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -17,10 +18,12 @@
 #include "cpComponent.h"
 #include "cpErosionEnemyBase.h"
 #include "cpHpDamageCtrl.h"
+#include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
 #include "../../generated/shared/nAction.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "../../generated/shared/nErosionEnemy.h"
+#include "rAttackParam.h"
 #include "rReaction.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"

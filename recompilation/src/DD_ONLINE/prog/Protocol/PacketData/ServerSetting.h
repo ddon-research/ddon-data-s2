@@ -150,17 +150,85 @@ inline void* CDataGameSetting::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataGameSetting::CDataGameSetting() {
+    this->m_ucCharacterNumMax = 0;
+    this->m_unClanLeaveIntervalTime = 0;
+    this->m_unClanLvMax = 0;
+    this->m_unClanMemberMax = 0;
+    this->m_unCraftSkillLevelMax = 0;
+    this->m_unUserListMax = 0;
+    this->m_unJobLevelMax = 0;
+    this->m_unCraftLevelMax = 0;
+    this->m_unMainPawnMax = 0;
+    this->m_unSupportPawnMax = 0;
+    this->m_ucEquipColorChangeGrade = 0;
+    this->m_ucPawnCreateItemNum = 0;
+    this->m_bEnableVisualEquip = false;
+    this->m_unPawnCreateItemID = 0;
+    this->m_unLostPawnReviveGP = 0;
+    this->m_unCharacterReviveGP = 0;
+    this->m_unPawnReviveGP = 0;
+    this->m_unBlackListMax = 0;
+    this->m_unHistoryListMax = 0;
+    this->m_unFriendListMax = 0;
+    this->m_unRecentPlayerMax = 0;
+    this->m_unGroupChatMemberMax = 0;
+    this->m_unEventCodeInputLockFailNum = 0;
+    this->m_unEventCodeLockTime = 0;
+    this->m_ucPawnPresentItemNum = 0;
+    this->m_unPawnPresentItemID = 0;
+    this->m_unBazaarSerchCautionTime = 0;
+    this->m_unBazaarSerchCautionCount = 0;
+    this->m_unPlayPointLevelMin = 0;
+    this->m_unBazaarSerchTime = 0;
+    this->m_unJobPointMax = 0;
+    this->m_unPlayPointMax = 0;
+    this->m_unMailCacheExpireTime = 0;
+}
+
 inline void* CDataLoginSetting::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataLoginSetting::CDataLoginSetting() {
+    this->m_unFriendListMax = 0;
+    this->m_ucCharacterNumMax = 0;
+    this->m_bEnableVisualEquip = false;
+    this->m_unJobLevelMax = 0;
+    this->m_unClanMemberMax = 0;
+    this->m_unNoOperationTimeOutTime = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
+#include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
 inline MtAllocator* CDataGameSetting::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGameSetting::DTI);
 }
 
+inline void* CDataGameSetting::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataGameSetting::DTI)->memAlloc(sz, align, ::CDataGameSetting::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataLoginSetting::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataLoginSetting::DTI);
+}
+
+template <>
+inline int nPacket::Read<CDataLoginSetting>(CPacket& packet, CDataLoginSetting& d) {
+    if (::nPacket::Read(packet, d.m_unJobLevelMax) != 0) {
+        if (::nPacket::Read(packet, d.m_unClanMemberMax) != 0) {
+            if (::nPacket::Read(packet, d.m_ucCharacterNumMax) != 0) {
+                if (::nPacket::Read(packet, d.m_bEnableVisualEquip) != 0) {
+                    if (::nPacket::Read(packet, d.m_unFriendListMax) != 0) {
+                        if (::nPacket::Read(packet, d.m_UrlInfoList) != 0) {
+                            return ::nPacket::Read(packet, d.m_unNoOperationTimeOutTime) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

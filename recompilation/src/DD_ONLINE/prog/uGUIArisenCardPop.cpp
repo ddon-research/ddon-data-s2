@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIArisenCardPop.h"
 #include "Protocol/PacketData/Achievement.h"
 #include "Protocol/PacketData/Common.h"
@@ -10,6 +11,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "Protocol/UserSession/S2C.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"

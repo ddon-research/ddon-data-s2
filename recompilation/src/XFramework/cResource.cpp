@@ -6,6 +6,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtString.h"
 #include "../MT/MtTime.h"
 #include "../MT/MtXmlReader.h"
 #include "sResource.h"

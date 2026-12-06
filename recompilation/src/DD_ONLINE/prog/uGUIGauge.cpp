@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "uGUIGauge.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -9,6 +11,8 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
+#include "cAcquirementData.h"
+#include "cCharacterData.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
@@ -21,6 +25,7 @@
 #include "cState.h"
 #include "../../XFramework/cUnit.h"
 #include "cpJob03.h"
+#include "cpJob04.h"
 #include "cpJob05.h"
 #include "cpJob06.h"
 #include "cpJob07.h"
@@ -364,13 +369,78 @@ __attribute__((weak)) bool uGUIGauge::updateLostTimer(uGUIGauge::GaugePtr& gauge
 }
 
 __attribute__((weak)) void uGUIGauge::updateRescueGauge(uGUIGauge::GaugePtr& gaugePtr, const cContextInstHm& contextInstHm) {
-    DDON_STUB("uGUIGauge::updateRescueGauge")
-    /* stub */
+    cGUIObjChildAnimationRoot* const gauge_rescue_obj = gaugePtr.mpRescueObj;
+    if (gauge_rescue_obj == nullptr) {
+        return;
+    }
+    f32 rescue_rate = 0.0f;
+    uHuman* const human = sPlayerManager::getInstance()->getPlayer(&contextInstHm);
+    // workaround
+    if (human != nullptr && ((*reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(human) + 0x10) & 7u) - 1u) <= 1u) {
+        cpStateManager* const state_live = human->getStateLivePtr();
+        if (state_live != nullptr && state_live->getStateNo() == cState::STATE_INJURED) {
+            cStateLiveInjured* const state_injured = static_cast<cStateLiveInjured*>(state_live->mpCurrentState);
+            if (state_injured != nullptr) {
+                // workaround
+                const f32 max_time = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(state_injured) + 0x1c);
+                if (max_time > 0.0f) {
+                    // workaround
+                    const f32 now_time = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(state_injured) + 0x18);
+                    rescue_rate = (max_time - now_time) / max_time;
+                }
+            }
+        }
+    }
+    const bool is_visible = rescue_rate > 0.0f;
+    if (is_visible) {
+        // workaround
+        const f32 frame = static_cast<f32>(*reinterpret_cast<const u16*>(reinterpret_cast<const u8*>(gauge_rescue_obj) + 0x5c));
+        gauge_rescue_obj->setCurrentFrame(rescue_rate * frame, true);
+    }
+    gauge_rescue_obj->setVisible(is_visible);
 }
 
 __attribute__((weak)) void uGUIGauge::updateState(uGUIGauge::GaugePtr& gaugePtr, const cContextInstHm& contextInstHm, bool isDead) {
-    DDON_STUB("uGUIGauge::updateState")
-    /* stub */
+    MT_CTSTR state_str = nullptr;
+    if (cContextInterface::isSessionLost(&contextInstHm)) {
+        state_str = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+            static_cast<sGUIExt*>(sGUI::getInstance())->getMsgHud(), 0x21u);
+    } else if (!isDead) {
+        if (cGUIUtility::IsPartyEntry(&contextInstHm)) {
+            state_str = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                static_cast<sGUIExt*>(sGUI::getInstance())->getMsgHud(), 7u);
+        } else {
+            const u8 online_status = cContextInterface::getOnlineStatus(&contextInstHm);
+            if (online_status < sizeof(OnlineStatusStringIds) / sizeof(*OnlineStatusStringIds)) {
+                const s32 online_status_string_id = OnlineStatusStringIds[online_status];
+                if (online_status_string_id != -1) {
+                    state_str = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                        static_cast<sGUIExt*>(sGUI::getInstance())->getMsgHud(), online_status_string_id);
+                }
+            }
+        }
+    }
+    
+    const bool is_state_visible = state_str != nullptr;
+    if (cGUIObjMessage* const t1 = gaugePtr.mpOBJ_msg_state_m_state) {
+        if (is_state_visible) {
+            t1->setMessage(state_str, strlen(state_str));
+        } else {
+            // workaround
+            void (**t2)(cGUIObjMessage*);
+            memcpy(&t2, t1, sizeof(t2));
+            t2[25](t1);
+        }
+    }
+    if (gaugePtr.mpINST_msg_state) {
+        gaugePtr.mpINST_msg_state->setVisible(is_state_visible);
+    }
+    if (gaugePtr.mpINST_msg_state) {
+        gaugePtr.mpINST_msg_state->setExecute(is_state_visible);
+    }
+    if (gaugePtr.mpHpValueObj) {
+        gaugePtr.mpHpValueObj->setVisible(!is_state_visible);
+    }
 }
 
 __attribute__((weak)) void uGUIGauge::updateJob(uGUIGauge::GaugePtr& gaugePtr, uGUIGauge::cGaugeInfo& gaugeInfo, u8 jobId, u32 seqId) {

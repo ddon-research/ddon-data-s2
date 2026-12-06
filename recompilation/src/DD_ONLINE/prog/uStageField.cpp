@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ymath.h>
 #include "uStageField.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -11,6 +15,7 @@
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "cContextInterface.h"
+#include "../../XFramework/cDraw.h"
 #include "cSplitBase.h"
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOMath.h"

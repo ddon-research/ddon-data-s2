@@ -4,6 +4,7 @@
 #include "nCollisionNode.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
+#include "../MT/MtCollision.h"
 #include "../MT/MtCollisionDefine.h"
 #include "../MT/MtCollisionMath.h"
 #include "../MT/MtCollisionUtil.h"
@@ -27,6 +28,8 @@
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSerializer.h"
+#include "../MT/MtStream.h"
+#include "../MT/MtString.h"
 #include "cDynamicBVHCollision.h"
 #include "../generated/shared/nCollisionDefine.h"
 #include "rConvexHull.h"
@@ -34,6 +37,16 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+__attribute__((noinline)) nCollision::cCollisionNodeObject::~cCollisionNodeObject() {
+    DDON_STUB("nCollision::cCollisionNodeObject::~cCollisionNodeObject")
+    /* stub */
+}
+
+__attribute__((noinline)) nCollision::cGeometryJointGroup::~cGeometryJointGroup() {
+    DDON_STUB("nCollision::cGeometryJointGroup::~cGeometryJointGroup")
+    /* stub */
+}
 
 const MtDTI& nCollision::cCollisionNode::getDTI() const {
     return nCollision::cCollisionNode::DTI;
@@ -375,11 +388,6 @@ const MtDTI& nCollision::cCollisionNodeObject::getDTI() const {
     return nCollision::cCollisionNodeObject::DTI;
 }
 
-__attribute__((noinline)) nCollision::cCollisionNodeObject::~cCollisionNodeObject() {
-    DDON_STUB("nCollision::cCollisionNodeObject::~cCollisionNodeObject")
-    /* stub */
-}
-
 __attribute__((weak)) void nCollision::cCollisionNodeObject::createProperty(MtPropertyList& s) {
     DDON_STUB("nCollision::cCollisionNodeObject::createProperty")
     /* stub */
@@ -509,6 +517,16 @@ __attribute__((weak)) MtObject* nCollision::cCollisionNodeObject::MyDTI::newInst
     return nullptr;
 }
 
+nCollision::cGeometryExpansion::~cGeometryExpansion() {
+    DDON_STUB("nCollision::cGeometryExpansion::~cGeometryExpansion")
+    /* stub */
+}
+
+nCollision::cGeometryJoint::~cGeometryJoint() {
+    DDON_STUB("nCollision::cGeometryJoint::~cGeometryJoint")
+    /* stub */
+}
+
 const MtDTI& nCollision::cGeometry::getDTI() const {
     return nCollision::cGeometry::DTI;
 }
@@ -632,11 +650,6 @@ const MtDTI& nCollision::cGeometryExpansion::getDTI() const {
     return nCollision::cGeometryExpansion::DTI;
 }
 
-nCollision::cGeometryExpansion::~cGeometryExpansion() {
-    DDON_STUB("nCollision::cGeometryExpansion::~cGeometryExpansion")
-    /* stub */
-}
-
 __attribute__((weak)) void nCollision::cGeometryExpansion::createProperty(MtPropertyList& s) {
     DDON_STUB("nCollision::cGeometryExpansion::createProperty")
     /* stub */
@@ -701,13 +714,179 @@ __attribute__((weak)) MtObject* nCollision::cGeometryExpansion::MyDTI::newInstan
     return nullptr;
 }
 
-const MtDTI& nCollision::cGeometryJointGroup::getDTI() const {
-    return nCollision::cGeometryJointGroup::DTI;
+const MtDTI& nCollision::cGeometryJoint::getDTI() const {
+    return nCollision::cGeometryJoint::DTI;
 }
 
-__attribute__((noinline)) nCollision::cGeometryJointGroup::~cGeometryJointGroup() {
-    DDON_STUB("nCollision::cGeometryJointGroup::~cGeometryJointGroup")
+__attribute__((weak)) void nCollision::cGeometryJoint::createProperty(MtPropertyList& s) {
+    DDON_STUB("nCollision::cGeometryJoint::createProperty")
     /* stub */
+}
+
+void nCollision::cGeometryJoint::move() {
+    // Approximate from the ELF
+    if (!(!mFlgActive || (mpGeometry == nullptr))) {
+        updateAttachGeometry();
+        updateBoundingAABB();
+    }
+}
+
+bool nCollision::cGeometryJoint::isActive() const {
+    return mFlgActive;
+}
+
+void nCollision::cGeometryJoint::setActive(bool FlgSetActive) {
+    if (!isActive()) {
+        if (!!FlgSetActive) {
+            updateAttachGeometry();
+        }
+    }
+    mFlgActive = FlgSetActive;
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::updateBoundingAABB() {
+    DDON_STUB("nCollision::cGeometryJoint::updateBoundingAABB")
+    /* stub */
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::evGeometryTypeChange() {
+    DDON_STUB("nCollision::cGeometryJoint::evGeometryTypeChange")
+    /* stub */
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::copy(const nCollision::cObjectBase& src) {
+    DDON_STUB("nCollision::cGeometryJoint::copy")
+    /* stub */
+}
+
+void nCollision::cGeometryJoint::registGeometryByType(u32 GeometryType) {
+    // Approximate from the ELF
+    if (mFlgAllocateGeometry) {
+        if (mpGeometry->mType == GeometryType) {
+            mFlgAllocateGeometry = true;
+        } else {
+            if (mpGeometry != nullptr) {
+                delete mpGeometry;
+                mpGeometry = nullptr;
+            }
+            mFlgAllocateGeometry = false;
+            mpGeometry = static_cast<MtGeomConvex*>(::MtCollisionUtil::allocateGeometryFromGeometryType(GeometryType));
+            mFlgAllocateGeometry = true;
+            evGeometryTypeChange();
+        }
+    } else {
+        mpGeometry = nullptr;
+        mFlgAllocateGeometry = false;
+        mpGeometry = static_cast<MtGeomConvex*>(::MtCollisionUtil::allocateGeometryFromGeometryType(GeometryType));
+        mFlgAllocateGeometry = true;
+        evGeometryTypeChange();
+    }
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::copyEx(const nCollision::cGeometryJoint& src, bool FlgCopyFreeFlag, bool FlgCopyFreeSpace) {
+    DDON_STUB("nCollision::cGeometryJoint::copyEx")
+    /* stub */
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::updateAttachGeometry() {
+    DDON_STUB("nCollision::cGeometryJoint::updateAttachGeometry")
+    /* stub */
+}
+
+u8 nCollision::cGeometryJoint::getAttachMode() const {
+    return mAttachMode;
+}
+
+void nCollision::cGeometryJoint::setAttachMode(u8 NewAttachMode) {
+    mAttachMode = NewAttachMode;
+}
+
+__attribute__((weak)) MtSphere nCollision::cGeometryJoint::getAttachGeometryBySphere() {
+    DDON_STUB("nCollision::cGeometryJoint::getAttachGeometryBySphere")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::setAttachGeometryBySphere(const MtSphere& sphere) {
+    DDON_STUB("nCollision::cGeometryJoint::setAttachGeometryBySphere")
+    /* stub */
+}
+
+__attribute__((weak)) MtCapsule nCollision::cGeometryJoint::getAttachGeometryByCapsule() {
+    DDON_STUB("nCollision::cGeometryJoint::getAttachGeometryByCapsule")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::setAttachGeometryByCapsule(const MtCapsule& capsule) {
+    DDON_STUB("nCollision::cGeometryJoint::setAttachGeometryByCapsule")
+    /* stub */
+}
+
+__attribute__((weak)) MtOBB nCollision::cGeometryJoint::getAttachGeometryByOBB() {
+    DDON_STUB("nCollision::cGeometryJoint::getAttachGeometryByOBB")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::setAttachGeometryByOBB(const MtOBB& obb) {
+    DDON_STUB("nCollision::cGeometryJoint::setAttachGeometryByOBB")
+    /* stub */
+}
+
+__attribute__((weak)) MtCylinder nCollision::cGeometryJoint::getAttachGeometryByCylinder() {
+    DDON_STUB("nCollision::cGeometryJoint::getAttachGeometryByCylinder")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::setAttachGeometryByCylinder(const MtCylinder& cylinder) {
+    DDON_STUB("nCollision::cGeometryJoint::setAttachGeometryByCylinder")
+    /* stub */
+}
+
+__attribute__((weak)) MtCapsule nCollision::cGeometryJoint::getAttachGeometryByLineSweptSphere() {
+    DDON_STUB("nCollision::cGeometryJoint::getAttachGeometryByLineSweptSphere")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::setAttachGeometryByLineSweptSphere(const MtCapsule& capsule) {
+    DDON_STUB("nCollision::cGeometryJoint::setAttachGeometryByLineSweptSphere")
+    /* stub */
+}
+
+__attribute__((weak)) MtSphere nCollision::cGeometryJoint::getAttachGeometryByLineSweptSpherePos1Sphere() {
+    DDON_STUB("nCollision::cGeometryJoint::getAttachGeometryByLineSweptSpherePos1Sphere")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::setAttachGeometryByLineSweptSpherePos1Sphere(const MtSphere& sphere) {
+    DDON_STUB("nCollision::cGeometryJoint::setAttachGeometryByLineSweptSpherePos1Sphere")
+    /* stub */
+}
+
+__attribute__((weak)) MtVector3 nCollision::cGeometryJoint::getWorldCenter() const {
+    DDON_STUB("nCollision::cGeometryJoint::getWorldCenter")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) void nCollision::cGeometryJoint::setWorldCenter(const MtVector3& pos) {
+    DDON_STUB("nCollision::cGeometryJoint::setWorldCenter")
+    /* stub */
+}
+
+__attribute__((weak)) MtMatrix nCollision::cGeometryJoint::getAttachMatrix(s32 JointIndex) const {
+    DDON_STUB("nCollision::cGeometryJoint::getAttachMatrix")
+    __builtin_unreachable();
+}
+
+inline nCollision::cGeometryJoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+nCollision::cGeometryJoint::MyDTI nCollision::cGeometryJoint::DTI("nCollision::cGeometryJoint", &::nCollision::cGeometry::DTI, 144ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* nCollision::cGeometryJoint::MyDTI::newInstance() const {
+    DDON_STUB("nCollision::cGeometryJoint::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& nCollision::cGeometryJointGroup::getDTI() const {
+    return nCollision::cGeometryJointGroup::DTI;
 }
 
 __attribute__((weak)) void nCollision::cGeometryJointGroup::createProperty(MtPropertyList& s) {

@@ -18,6 +18,8 @@ class MtNetSession;
 class MtObject;
 class cNetGameServer;
 class cNetLoginServer;
+class cSeedGameSvConnection;
+class cSeedLoginSvConnection;
 namespace nNetwork { class Member; }
 class sNetwork;
 class sNetworkExt;
@@ -221,6 +223,8 @@ class MtNetTime
 {
     friend class cNetGameServer;
     friend class cNetLoginServer;
+    friend class cSeedGameSvConnection;
+    friend class cSeedLoginSvConnection;
     friend class nNetwork::Member;
     friend class sNetworkExt;
 public:

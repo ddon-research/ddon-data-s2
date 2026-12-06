@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cCycleQuestManagerBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -258,9 +259,17 @@ __attribute__((weak)) void cCycleQuestManagerBase::interruptCycleQuest() {
     /* stub */
 }
 
-__attribute__((weak)) void cCycleQuestManagerBase::failedCycleQuest() {
-    DDON_STUB("cCycleQuestManagerBase::failedCycleQuest")
-    /* stub */
+void cCycleQuestManagerBase::failedCycleQuest() {
+    if (mIsClear) {
+        return;
+    }
+    if (mIsInterrupt) {
+        return;
+    }
+    if (mIsFailed) {
+        return;
+    }
+    mIsFailed = true;
 }
 
 nQuest::CYCLE_CONTENTS_CATEGORY cCycleQuestManagerBase::getCycleContentsCategory() const {
@@ -394,9 +403,29 @@ __attribute__((weak)) cCycleQuestSubCategoryManager* cCycleQuestManagerBase::get
     return nullptr;
 }
 
-__attribute__((weak)) u32 cCycleQuestManagerBase::getQuestNum() const {
-    DDON_STUB("cCycleQuestManagerBase::getQuestNum")
-    return {};
+u32 cCycleQuestManagerBase::getQuestNum() const {
+    // Approximate from the ELF
+    u32 num = mQuestTask.mLength;
+    u32 v0_9 = mSubCategory.mLength;
+    u32 v1_8;
+    if (v0_9 == 0) {
+        v1_8 = num;
+    } else {
+        u32 i = 0;
+        for (u32 v0_8 = num;;) {
+            MtObject* * t0 = mSubCategory.mpArray;
+            MtObject* t1 = t0[i];
+            u32 t2 = static_cast<cCycleQuestSubCategoryManager*>(t1)->getQuestNum();
+            if (v0_9 != (i + 1u)) {
+                i = i + 1u;
+                v0_8 = v0_8 + t2;
+            } else {
+                v1_8 = v0_8 + t2;
+                break;
+            }
+        }
+    }
+    return v1_8;
 }
 
 __attribute__((weak)) cQuestTask* cCycleQuestManagerBase::getQuestTask(u32 index) const {

@@ -751,8 +751,7 @@ inline void* CDataCraftPawnInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataCraftPawnInfo::CDataCraftPawnInfo() {
-    this->m_unPawnID = 0;
+inline CDataCraftPawnInfo::CDataCraftPawnInfo() : m_unPawnID(0u) {
 }
 
 inline void* CDataCraftPawnList::operator new(size_t sz, void* p_addr) {
@@ -898,12 +897,24 @@ inline MtAllocator* CDataCraftColorant::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCraftColorant::DTI);
 }
 
+inline void CDataCraftColorant::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataCraftColorant::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* CDataCraftElement::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCraftElement::DTI);
 }
 
+inline void CDataCraftElement::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataCraftElement::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* CDataCraftMaterial::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCraftMaterial::DTI);
+}
+
+inline void CDataCraftMaterial::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataCraftMaterial::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataCraftPawnInfo::getAllocator() {
@@ -988,4 +999,112 @@ inline MtAllocator* CDataMDataCraftMaterial::getAllocator() {
 
 inline MtAllocator* CDataMDataCraftRecipe::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataMDataCraftRecipe::DTI);
+}
+
+template <> inline int nPacket::Read<CDataCraftPawnInfo>(CPacket& packet, CDataCraftPawnInfo& d) {
+    if (::nPacket::Read(packet, d.m_unPawnID) != 0) {
+        return ::nPacket::Read(packet, d.m_wstrName) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCraftPawnList>(CPacket& packet, CDataCraftPawnList& d) {
+    if (::nPacket::Read(packet, d.m_unPawnID) != 0) {
+        if (::nPacket::Read(packet, d.m_unCraftExp) != 0) {
+            if (::nPacket::Read(packet, d.m_unCraftPoint) != 0) {
+                return ::nPacket::Read(packet, d.m_unCraftRankLimit) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataCraftProgress>(CPacket& packet, CDataCraftProgress& d) {
+    if (::nPacket::Read(packet, d.m_CraftMainPawnInfo.m_unPawnID) != 0) {
+        if (::nPacket::Read(packet, d.m_CraftMainPawnInfo.m_wstrName) != 0) {
+            if (::nPacket::Read(packet, d.m_CraftSupportPawnInfoList) != 0) {
+                if (::nPacket::Read(packet, d.m_unRecipeID) != 0) {
+                    if (::nPacket::Read(packet, d.m_unExp) != 0) {
+                        if (::nPacket::Read(packet, d.m_nNpcActionID) != 0) {
+                            if (::nPacket::Read(packet, d.m_unItemID) != 0) {
+                                if (::nPacket::Read(packet, d.m_unToppingID) != 0) {
+                                    if (::nPacket::Read(packet, d.m_unRemainTime) != 0) {
+                                        if (::nPacket::Read(packet, d.m_bExpBonus) != 0) {
+                                            return ::nPacket::Read(packet, d.m_unCreateCount) != 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataMDataCraftMaterial>(CPacket& packet, CDataMDataCraftMaterial& d) {
+    if (::nPacket::Read(packet, d.m_unItemID) != 0) {
+        if (::nPacket::Read(packet, d.m_unNum) != 0) {
+            return ::nPacket::Read(packet, d.m_unSortNo) != 0;
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataMDataCraftRecipe>(CPacket& packet, CDataMDataCraftRecipe& d) {
+    if (::nPacket::Read(packet, d.m_unRecipeID) != 0) {
+        if (::nPacket::Read(packet, d.m_unItemID) != 0) {
+            if (::nPacket::Read(packet, d.m_unTime) != 0) {
+                if (::nPacket::Read(packet, d.m_unNum) != 0) {
+                    if (::nPacket::Read(packet, d.m_unCost) != 0) {
+                        if (::nPacket::Read(packet, d.m_unExp) != 0) {
+                            if (::nPacket::Read(packet, d.m_unNeedRank) != 0) {
+                                if (::nPacket::Read(packet, d.m_nNpcAct) != 0) {
+                                    if (::nPacket::Read(packet, d.m_bIsHide) != 0) {
+                                        return ::nPacket::Read(packet, d.m_CraftMaterialList) != 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCraftSkillRate>(CPacket& packet, CDataCraftSkillRate& d) {
+    if (::nPacket::Read(packet, d.m_ucPawnType) != 0) {
+        if (::nPacket::Read(packet, d.m_ucSkillType) != 0) {
+            return ::nPacket::Read(packet, d.m_ucRate) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCraftTimeSaveCost>(CPacket& packet, CDataCraftTimeSaveCost& d) {
+    if (::nPacket::Read(packet, d.m_ucID) != 0) {
+        if (::nPacket::Read(packet, d.m_ucType) != 0) {
+            if (::nPacket::Read(packet, d.m_unPrice) != 0) {
+                return ::nPacket::Read(packet, d.m_unSec) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCraftSkillAnalyzeResult>(CPacket& packet, CDataCraftSkillAnalyzeResult& d) {
+    if (::nPacket::Read(packet, d.m_ucSkillType) != 0) {
+        if (::nPacket::Read(packet, d.m_ucRate) != 0) {
+            if (::nPacket::Read(packet, d.m_unValue) != 0) {
+                return ::nPacket::Read(packet, d.m_unValue2) != 0;
+            }
+        }
+    }
+    return 0;
 }

@@ -1,7 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <string.h>
 #include "uStageMyRoom.h"
+#include "Protocol/PacketData/Character.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +16,7 @@
 #include "../../MT/MtTime.h"
 #include "Protocol/PacketData/Pawn.h"
 #include "../../XFramework/cArea.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cEquipData.h"
 #include "cFurniture.h"

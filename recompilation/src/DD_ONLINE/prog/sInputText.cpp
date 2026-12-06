@@ -4,6 +4,8 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cSystem.h"
 #include "nInputText.h"
 #include "../../XFramework/sMain.h"

@@ -11,6 +11,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtTime.h"
+#include "Protocol/UserSession/S2C.h"
 #include "Protocol/PacketData/Warp.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
@@ -1950,8 +1951,22 @@ __attribute__((weak)) const CDataAreaWarpPoint* uGUINewspaper::getWarpInfo() {
 }
 
 __attribute__((weak)) void uGUINewspaper::updateQuestPageNo() {
-    DDON_STUB("uGUINewspaper::updateQuestPageNo")
-    /* stub */
+    if (mpQuestNum == nullptr) {
+        return;
+    }
+    if (mType != 0) {
+        mpQuestNum->setVisible(false);
+        return;
+    }
+    
+    mpQuestNum->setVisible(true);
+    if (mSelectAreaQuestNum > 0) {
+        MtString str;
+        str.format("%d/%d", mSelectAreaQuestNo + 1, mSelectAreaQuestNum);
+        setObjectMessage(mpQuestNum, str.ptr(), 0u, false);
+    } else {
+        setObjectMessage(mpQuestNum, "-/-", 0u, false);
+    }
 }
 
 __attribute__((weak)) void uGUINewspaper::setQuestInfoPopup() {

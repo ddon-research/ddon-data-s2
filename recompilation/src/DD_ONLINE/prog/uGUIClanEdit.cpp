@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <string.h>
 #include "uGUIClanEdit.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -26,6 +27,10 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+uGUIClanEditInputNameBase::~uGUIClanEditInputNameBase() {
+    // Approximate from the ELF
+}
 
 const MtDTI& uGUIClanEditBase::getDTI() const {
     return uGUIClanEditBase::DTI;
@@ -361,12 +366,12 @@ __attribute__((weak)) MtObject* uGUIClanEditInputName::MyDTI::newInstance() cons
     return nullptr;
 }
 
-const MtDTI& uGUIClanEditInputNameBase::getDTI() const {
-    return uGUIClanEditInputNameBase::DTI;
+uGUIClanEditInputNickname::~uGUIClanEditInputNickname() {
+    // Approximate from the ELF
 }
 
-uGUIClanEditInputNameBase::~uGUIClanEditInputNameBase() {
-    // Approximate from the ELF
+const MtDTI& uGUIClanEditInputNameBase::getDTI() const {
+    return uGUIClanEditInputNameBase::DTI;
 }
 
 void uGUIClanEditInputNameBase::initFlow() {
@@ -497,10 +502,6 @@ __attribute__((weak)) MtObject* uGUIClanEditInputNameBase::MyDTI::newInstance() 
 
 const MtDTI& uGUIClanEditInputNickname::getDTI() const {
     return uGUIClanEditInputNickname::DTI;
-}
-
-uGUIClanEditInputNickname::~uGUIClanEditInputNickname() {
-    // Approximate from the ELF
 }
 
 s32 uGUIClanEditInputNickname::getSMenuCursorY() {

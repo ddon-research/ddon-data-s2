@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include <string.h>
 #include "sNpcManager.h"
 #include "Protocol/PacketData/JobMaster.h"
@@ -9,6 +10,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
 #include "aStage.h"
@@ -35,6 +37,9 @@
 #include "nQuest.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "rHumanEnemyParam.h"
+#include "rJobMasterCtrl.h"
+#include "rMsgSet.h"
 #include "rNPCEmoMyRoom.h"
 #include "rNPCMotMyRoom.h"
 #include "rNPCMotionSet.h"
@@ -44,6 +49,7 @@
 #include "rNpcIsUseJobParamEx.h"
 #include "rNpcLedgerList.h"
 #include "rNpcMeetingPlace.h"
+#include "rkThinkData.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -636,7 +642,7 @@ __attribute__((weak)) bool sNpcManager::isHaveFunction(u32 NpcId, u32 FunctionId
                             const MtTypedArray<rNpcLedgerList::cItem::cInstitution>& t8 = pNpcInfo->getInstitutionList();
                             MtObject* * t10 = t8.mpArray;
                             MtObject* t11 = t10[i0_3];
-                            unsigned int t12 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t11) + 40);
+                            u32 t12 = static_cast<rNpcLedgerList::cItem::cInstitution*>(t11)->mInstitutionId;
                             if (t12 == FunctionId) {
                                 return true;
                             }
@@ -1170,9 +1176,36 @@ bool sNpcManager::isFinishLoadCoMotionArc() {
     }
 }
 
-__attribute__((weak)) bool sNpcManager::isUseLiteMotionStage(u32 StageNo) {
-    DDON_STUB("sNpcManager::isUseLiteMotionStage")
-    return {};
+bool sNpcManager::isUseLiteMotionStage(u32 StageNo) {
+    // Approximate from the ELF
+    sGame* t0 = sGame::getInstance();
+    s32 t1 = t0->mStageNo;
+    sArea* t2 = sArea::getInstance();
+    cArea* t3 = t2->mpArea[2];
+    bool t4 = static_cast<aStage*>(t3)->isPartyLargeStage();
+    if (!t4) {
+        sArea* t6 = sArea::getInstance();
+        cArea* t7 = t6->mpArea[2];
+        unsigned char t8 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t7) + 350);
+        if (t8 != 0) {
+            return false;
+        } else {
+            if (static_cast<aStage*>(t7)->isRevivalPawnStage()) {
+                return false;
+            } else {
+                sGame* t10 = sGame::getInstance();
+                if (t10->isPlayPrologue()) {
+                    return false;
+                } else {
+                    sArea* t12 = sArea::getInstance();
+                    bool t13 = static_cast<sAreaExt*>(t12)->isJobActArea(static_cast<s32>((StageNo == 0) ? t1 : StageNo));
+                    return t13;
+                }
+            }
+        }
+    } else {
+        return true;
+    }
 }
 
 bool sNpcManager::isUseLiteMotion() {

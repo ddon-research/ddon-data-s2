@@ -15,6 +15,9 @@ class MtObject;
 class cGameHttpClient;
 namespace nNetwork { class Connect; }
 namespace nNetwork { class Session; }
+namespace nUserSession { class CPacket_S2C_LOBBY_DATA_MSG_NOTICE; }
+namespace nUserSession { class CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE; }
+namespace nUserSession { class CPacket_S2C_RECV_BINARY_MSG_NOTICE; }
 
 // Declarations
 class MtFileStream;
@@ -142,6 +145,9 @@ class MtMemoryStream : public MtStream
     friend class cGameHttpClient;
     friend class nNetwork::Connect;
     friend class nNetwork::Session;
+    friend class nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE;
+    friend class nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE;
+    friend class nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE;
 public:
     enum MODE
     {

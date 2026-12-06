@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "rGUIIconInfo.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -7,6 +8,7 @@
 #include "../MT/MtDataWriter.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtStream.h"
 #include "cResource.h"
 #include "nGUI.h"
 #ifndef DDON_STUB

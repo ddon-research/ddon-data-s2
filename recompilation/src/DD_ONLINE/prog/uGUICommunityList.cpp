@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "uGUICommunityList.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
@@ -109,9 +111,47 @@ void uGUICommunityList::createProperty(MtPropertyList& s) {
     this->uGUI::createProperty(s);
 }
 
-__attribute__((weak)) void uGUICommunityList::moveInput() {
-    DDON_STUB("uGUICommunityList::moveInput")
-    /* stub */
+void uGUICommunityList::moveInput() {
+    // Approximate from the ELF
+    MtObject* t0 = mTabData.mpArray[static_cast<unsigned int>(mTabPos)];
+    if (mRoNo == 1) {
+        if (static_cast<cTabData*>(t0)->getMyMenu()->mBusyFlag) {
+            return;
+        } else {
+            mCloseBtn.execute();
+            static_cast<cTabData*>(t0)->mScrollList.executeCtrl();
+        }
+    } else {
+        if (mRoNo == 0) {
+            if (!static_cast<cTabData*>(t0)->getMyMenu()->mBusyFlag) {
+                if (static_cast<cTabData*>(t0)->isMenuListCompListup()) {
+                    setInputEvent(73u);
+                    return;
+                } else {
+                    const MtDTI& t2 = t0->getDTI();
+                    MT_CTSTR v0_1 = uGUICommunityList::cTabDataActiveList::DTI.mName;
+                    for (const MtDTI* v0_0 = &t2;;) {
+                        if (v0_1 != v0_0->mName) {
+                            if (v0_0->mpParent == nullptr) {
+                                return;
+                            } else {
+                                v0_0 = v0_0->mpParent;
+                            }
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->execute();
+    }
 }
 
 void uGUICommunityList::moveEvent() {
@@ -392,9 +432,37 @@ s32 uGUICommunityList::getSMenuCursorY() {
     return static_cast<cTabData*>(mTabData.mpArray[static_cast<unsigned int>(mTabPos)])->getSMenuCursorY();
 }
 
-__attribute__((weak)) void uGUICommunityList::loop() {
-    DDON_STUB("uGUICommunityList::loop")
-    /* stub */
+void uGUICommunityList::loop() {
+    MtObject* t0 = mTabData.mpArray[static_cast<unsigned int>(mTabPos)];
+    mCloseBtn.uGUIBase::cReferenceUICloseBtn::update();
+    if (mRoNo <= 1u) {
+        nMenu::MENU_RET t2 = static_cast<cTabData*>(t0)->move();
+        if (t2 != nMenu::MENU_RET_SUCCESS) {
+            if (t2 != nMenu::MENU_RET_EXIT) {
+                if (t2 == nMenu::MENU_RET_CANCEL) {
+                    mExEndType = 1;
+                    end();
+                    mRoNo = 2;
+                } else {
+                    if (mReqClose) {
+                        end();
+                        mRoNo = 2;
+                    } else {
+                        if (static_cast<cTabData*>(t0)->getRemakeListFlag()) {
+                            mRoNo = 0;
+                        }
+                    }
+                }
+            } else {
+                end();
+                mRoNo = 2;
+            }
+        } else {
+            mExEndType = 2;
+            end();
+            mRoNo = 2;
+        }
+    }
 }
 
 __attribute__((weak)) MtObject* uGUICommunityList::MyDTI::newInstance() const {

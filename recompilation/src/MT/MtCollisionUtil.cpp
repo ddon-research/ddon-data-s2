@@ -13,6 +13,7 @@
 #include "MtProperty.h"
 #include "MtPropertyList.h"
 #include "MtString.h"
+#include "../DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchClient.h"
 #include "../DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchTypes.h"
 #include "../DD_ONLINE/prog/HttpPatchDL/modules/network/networkHttpDownloadManager.h"
 #include "../XFramework/sCollision.h"

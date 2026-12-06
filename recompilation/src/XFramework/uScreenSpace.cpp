@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uScreenSpace.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
@@ -163,8 +164,20 @@ s32 uScreenSpace::releaseTexture() {
 }
 
 __attribute__((weak)) s32 uScreenSpace::createDepth(rRenderTargetTexture* p_rt) {
-    DDON_STUB("uScreenSpace::createDepth")
-    return {};
+    const nDraw::FORMAT_TYPE dep_tf = nDraw::FORMAT_D24_UNORM_S8_UINT;
+    const nDraw::FORMAT_TYPE col_tf = p_rt->getHandle()->getFormat();
+    u32 d_flag = 0x80;
+    if (mpDepthTarget != nullptr) {
+        mpDepthTarget->release();
+        mpDepthTarget = nullptr;
+    }
+    // workaround
+    mpDepthTarget = new(16) nDraw::Texture(getDTI().getName(), "DepthTarget", *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf0), *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf4), 1, 1, dep_tf, nDraw::USAGE_DEPTHSTENCIL, d_flag, nDraw::TEXMEMORY_VRAM);
+    // workaround
+    mpTempColorTarget = new(16) nDraw::Texture(getDTI().getName(), "TempColor", *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf0), *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf4), 1, 1, col_tf, nDraw::USAGE_RENDERTARGET, 0, nDraw::TEXMEMORY_VRAM);
+    // workaround
+    createDistortion(*reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf0), *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(p_rt) + 0xf4));
+    return 0;
 }
 
 __attribute__((weak)) void uScreenSpace::drawUnit(cDraw* p_draw) {

@@ -6,6 +6,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "cEfcHandle.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "cpEffectStatusManager.h"

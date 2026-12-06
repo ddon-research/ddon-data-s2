@@ -13,6 +13,7 @@
 #include "../MT/MtString.h"
 #include "cCaplink.h"
 #include "cCaplinkContext.h"
+#include "cCaplinkDataDef.h"
 #include "cHttpClient.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

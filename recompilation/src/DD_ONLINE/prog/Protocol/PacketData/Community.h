@@ -245,6 +245,9 @@ inline void* CDataCharacterListElement::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataCharacterListElement::CDataCharacterListElement() : m_ucOnlineStatus(static_cast<u8>(0)), m_usServerID(static_cast<u16>(0)) {
+}
+
 inline void* CDataCharacterName::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -256,8 +259,7 @@ inline void* CDataCommunityCharacterBaseInfo::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
-inline CDataCommunityCharacterBaseInfo::CDataCommunityCharacterBaseInfo() {
-    this->m_unCharacterID = 0;
+inline CDataCommunityCharacterBaseInfo::CDataCommunityCharacterBaseInfo() : m_unCharacterID(0u) {
 }
 
 inline void* CDataFriendInfo::operator new(size_t sz, void* p_addr) {
@@ -283,8 +285,7 @@ inline void* CDataUpdateMatchingProfileInfo::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
-inline CDataUpdateMatchingProfileInfo::CDataUpdateMatchingProfileInfo() {
-    this->m_unCharacterID = 0;
+inline CDataUpdateMatchingProfileInfo::CDataUpdateMatchingProfileInfo() : m_unCharacterID(0u) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -293,14 +294,6 @@ inline CDataUpdateMatchingProfileInfo::CDataUpdateMatchingProfileInfo() {
 
 inline MtAllocator* CDataCharacterListElement::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCharacterListElement::DTI);
-}
-
-inline CDataCharacterListElement::CDataCharacterListElement() {
-    this->m_ucOnlineStatus = 0;
-    this->m_usServerID = 0;
-    this->m_BaseInfo.m_wstrClanName.value = nullptr;
-    this->m_BaseInfo.m_CharacterName.m_wstrLastName.value = nullptr;
-    this->m_BaseInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
 }
 
 inline MtAllocator* CDataCharacterName::getAllocator() {
@@ -325,4 +318,77 @@ inline MtAllocator* CDataJobBaseInfo::getAllocator() {
 
 inline MtAllocator* CDataUpdateMatchingProfileInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataUpdateMatchingProfileInfo::DTI);
+}
+
+template <> inline int nPacket::Write<CDataCharacterName>(CPacket& packet, const CDataCharacterName& d) {
+    if (::nPacket::Write(packet, d.m_wstrFirstName) != 0) {
+        if (::nPacket::Write(packet, d.m_wstrLastName) != 0) {
+            *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+            return 1;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Write<CDataCommunityCharacterBaseInfo>(CPacket& packet, const CDataCommunityCharacterBaseInfo& d) {
+    if (::nPacket::Write(packet, d.m_unCharacterID) != 0) {
+        if (::nPacket::Write(packet, d.m_CharacterName) != 0) {
+            if (::nPacket::Write(packet, d.m_wstrClanName) != 0) {
+                *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCommunityCharacterBaseInfo>(CPacket& packet, CDataCommunityCharacterBaseInfo& d) {
+    if (::nPacket::Read(packet, d.m_unCharacterID) != 0) {
+        if (::nPacket::Read(packet, d.m_CharacterName.m_wstrFirstName) != 0) {
+            if (::nPacket::Read(packet, d.m_CharacterName.m_wstrLastName) != 0) {
+                return ::nPacket::Read(packet, d.m_wstrClanName) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataJobBaseInfo>(CPacket& packet, CDataJobBaseInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+        return ::nPacket::Read(packet, d.m_ucLv) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataCharacterListElement>(CPacket& packet, CDataCharacterListElement& d) {
+    if (::nPacket::Read(packet, d.m_BaseInfo.m_unCharacterID) != 0) {
+        if (::nPacket::Read(packet, d.m_BaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+            if (::nPacket::Read(packet, d.m_BaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                if (::nPacket::Read(packet, d.m_BaseInfo.m_wstrClanName) != 0) {
+                    if (::nPacket::Read(packet, d.m_usServerID) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucOnlineStatus) != 0) {
+                            if (::nPacket::Read(packet, d.m_CurrentJobInfo.m_ucJob) != 0) {
+                                if (::nPacket::Read(packet, d.m_CurrentJobInfo.m_ucLv) != 0) {
+                                    if (::nPacket::Read(packet, d.m_EntryJobInfo.m_ucJob) != 0) {
+                                        if (::nPacket::Read(packet, d.m_EntryJobInfo.m_ucLv) != 0) {
+                                            return ::nPacket::Read(packet, d.m_wstrMatchingPlofile) != 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataUpdateMatchingProfileInfo>(CPacket& packet, CDataUpdateMatchingProfileInfo& d) {
+    if (::nPacket::Read(packet, d.m_unCharacterID) != 0) {
+        return ::nPacket::Read(packet, d.m_wstrComment) != 0;
+    }
+    return 0;
 }

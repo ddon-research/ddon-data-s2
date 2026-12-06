@@ -9,6 +9,7 @@
 #include "cpComponent.h"
 #include "rDDOModelMontageEm.h"
 #include "../../XFramework/sArea.h"
+#include "uDDOModel.h"
 #include "../../XFramework/uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

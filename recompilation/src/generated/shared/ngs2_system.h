@@ -4,14 +4,21 @@
 #include <cstddef>
 
 // Declarations
+struct SceNgs2BufferAllocator;
 struct SceNgs2ContextBufferInfo;
 struct SceNgs2RackOption;
+struct SceNgs2SystemOption;
 struct SceNgs2UserFxProcessContext;
+struct SceNgs2VoiceState;
 struct SceNgs2WaveformBlock;
 struct SceNgs2WaveformFormat;
 struct SceNgs2WaveformInfo;
 
 // Type aliases from DWARF
+using __int32_t = int;
+using int32_t = __int32_t;
+using SceNgs2BufferAllocHandler = int32_t(*)(SceNgs2ContextBufferInfo*);
+using SceNgs2BufferFreeHandler = int32_t(*)(SceNgs2ContextBufferInfo*);
 using _Sizet = long unsigned int;
 using __uint32_t = unsigned int;
 using __uint64_t = long unsigned int;
@@ -19,6 +26,14 @@ using __uintptr_t = __uint64_t;
 using size_t = _Sizet;
 using uint32_t = __uint32_t;
 using uintptr_t = __uintptr_t;
+
+struct SceNgs2BufferAllocator
+{
+public:
+    SceNgs2BufferAllocHandler allocHandler;  // offset: 0x0
+    SceNgs2BufferFreeHandler freeHandler;  // offset: 0x8
+    uintptr_t userData;  // offset: 0x10
+};
 
 struct SceNgs2ContextBufferInfo
 {
@@ -43,6 +58,18 @@ public:
     uint32_t aReserved[20];  // offset: 0x30
 };
 
+struct SceNgs2SystemOption
+{
+public:
+    size_t size;  // offset: 0x0
+    char name[16];  // offset: 0x8
+    uint32_t flags;  // offset: 0x18
+    uint32_t maxGrainSamples;  // offset: 0x1c
+    uint32_t numGrainSamples;  // offset: 0x20
+    uint32_t sampleRate;  // offset: 0x24
+    uint32_t aReserved[6];  // offset: 0x28
+};
+
 struct SceNgs2UserFxProcessContext
 {
 public:
@@ -54,6 +81,12 @@ public:
     uint32_t numChannels;  // offset: 0x24
     uint32_t numGrainSamples;  // offset: 0x28
     uint32_t sampleRate;  // offset: 0x2c
+};
+
+struct SceNgs2VoiceState
+{
+public:
+    uint32_t stateFlags;  // offset: 0x0
 };
 
 struct SceNgs2WaveformBlock

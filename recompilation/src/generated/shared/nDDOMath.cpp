@@ -1,10 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <ymath.h>
 #include "nDDOMath.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtRandom.h"
+#include "../../XFramework/uCoord.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

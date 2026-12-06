@@ -2,11 +2,13 @@
 #include <new>
 #include "uGeometry3.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtGeometry3D.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
 #include "nCollisionNode.h"

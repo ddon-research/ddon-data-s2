@@ -10,6 +10,7 @@
 #include "../MT/MtSerializer.h"
 #include "cResource.h"
 #include "rConstraint.h"
+#include "uConstraint.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

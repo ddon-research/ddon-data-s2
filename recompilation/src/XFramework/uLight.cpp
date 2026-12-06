@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <string.h>
+#include <ymath.h>
 #include "uLight.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -9,16 +12,73 @@
 #include "../MT/MtPrimitive3D.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtSH.h"
+#include "cDraw.h"
 #include "cLightVolume.h"
 #include "cResource.h"
 #include "cUnit.h"
 #include "nDrawResource.h"
+#include "nDrawTexture.h"
 #include "rTexture.h"
+#include "sCamera.h"
 #include "sRender.h"
 #include "sScene.h"
+#include "uCamera.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+__attribute__((weak)) void uInfiniteLight::usage() {
+}
+
+const MtDTI& uInfiniteLight::getDTI() const {
+    return uInfiniteLight::DTI;
+}
+
+void* uInfiniteLight::operator new(size_t sz, u32 align) {
+    return MtMemoryAllocator::getAllocator(uInfiniteLight::DTI)->memAlloc(sz, align, uInfiniteLight::DTI.mID);
+}
+
+uInfiniteLight::uInfiniteLight() {
+    DDON_STUB("uInfiniteLight::uInfiniteLight")
+    /* stub */
+}
+
+__attribute__((weak)) void uInfiniteLight::moveAfter() {
+    DDON_STUB("uInfiniteLight::moveAfter")
+    /* stub */
+}
+
+void uInfiniteLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
+}
+
+MtUI* uInfiniteLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+__attribute__((weak)) bool uInfiniteLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    DDON_STUB("uInfiniteLight::getSHFactor")
+    return {};
+}
+
+void uInfiniteLight::setState(cDraw* pdraw, u32 slot, bool approx_enable) {
+    if (slot <= 1u) {
+        this->uLight::setState(pdraw, slot, approx_enable);
+    }
+}
+
+inline uInfiniteLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uInfiniteLight::MyDTI uInfiniteLight::DTI("uInfiniteLight", &::uLight::DTI, 1008ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* uInfiniteLight::MyDTI::newInstance() const {
+    DDON_STUB("uInfiniteLight::MyDTI::newInstance")
+    return nullptr;
+}
 
 const MtDTI& uLight::getDTI() const {
     return uLight::DTI;
@@ -246,6 +306,10 @@ __attribute__((weak)) MtObject* uLight::cHardwareDispCtrlLight::MyDTI::newInstan
     return nullptr;
 }
 
+uInfiniteLight::~uInfiniteLight() {
+    // Approximate from the ELF
+}
+
 __attribute__((weak)) void uPointLight::usage() {
 }
 
@@ -366,6 +430,129 @@ uPointLight::MyDTI uPointLight::DTI("uPointLight", &::uLight::DTI, 1152ul, 0u, 0
 
 __attribute__((weak)) MtObject* uPointLight::MyDTI::newInstance() const {
     DDON_STUB("uPointLight::MyDTI::newInstance")
+    return nullptr;
+}
+
+__attribute__((weak)) void uSpotLight::usage() {
+}
+
+const MtDTI& uSpotLight::getDTI() const {
+    return uSpotLight::DTI;
+}
+
+uSpotLight::uSpotLight() {
+    DDON_STUB("uSpotLight::uSpotLight")
+    /* stub */
+}
+
+uSpotLight::~uSpotLight() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void uSpotLight::moveAfter() {
+    DDON_STUB("uSpotLight::moveAfter")
+    /* stub */
+}
+
+void uSpotLight::createProperty(MtPropertyList& s) {
+    this->uLight::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup0", &mShadowAtten.x, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "ShadowGroup1", &mShadowAtten.y, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mPos", &mPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mDir", &mDir, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetPos", &mTargetPos, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetMode", &mTargetMode, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpParent", reinterpret_cast<MtObject* *>(&mpParent), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParentNo", &mParentNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpTarget", reinterpret_cast<MtObject* *>(&mpTarget), 16u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTargetNo", &mTargetNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mStart", &mStart, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mEnd", &mEnd, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mCone", &mCone, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpread", &mSpread, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mFalloff", &mFalloff, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mpProjectionTexture", "resource", static_cast<void*>(&mpProjectionTexture), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mProjectionWrap", &mProjectionWrap, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "LimitRangeEnable", reinterpret_cast<MT_MFUNC>(&::uLight::isLimitRangeEnable), reinterpret_cast<MT_MFUNC>(&::uLight::setLimitRangeEnable), 130u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB", &mRangeOBB, 2u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.extent", &mRangeOBB.extent, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mRangeOBB.coord", &mRangeOBB.coord, 0u, 0u);
+}
+
+MtUI* uSpotLight::createUI(MtProperty& prop) {
+    return this->cUnit::createUI(prop);
+}
+
+__attribute__((weak)) void uSpotLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
+    DDON_STUB("uSpotLight::applyWorldOffset")
+    /* stub */
+}
+
+__attribute__((weak)) bool uSpotLight::getSHFactor(cDraw* pdraw, const MtSphere& sphere, uLight::SHFACTOR* pfactor) const {
+    DDON_STUB("uSpotLight::getSHFactor")
+    return {};
+}
+
+bool uSpotLight::getLimitRangeOBB(MtOBB* obb) const {
+    // Approximate from the ELF
+    if ((mAttr & 128u) != 0) {
+        if (obb != nullptr) {
+            obb->extent.x = mRangeOBB.extent.x;
+            obb->extent.y = mRangeOBB.extent.y;
+            obb->extent.z = mRangeOBB.extent.z;
+            obb->extent.pad_ = 0.0f;
+            obb->coord.m[0].x = mRangeOBB.coord.m[0].x;
+            obb->coord.m[0].y = mRangeOBB.coord.m[0].y;
+            obb->coord.m[0].z = mRangeOBB.coord.m[0].z;
+            obb->coord.m[0].w = mRangeOBB.coord.m[0].w;
+            obb->coord.m[1].x = mRangeOBB.coord.m[1].x;
+            obb->coord.m[1].y = mRangeOBB.coord.m[1].y;
+            obb->coord.m[1].z = mRangeOBB.coord.m[1].z;
+            obb->coord.m[1].w = mRangeOBB.coord.m[1].w;
+            obb->coord.m[2].x = mRangeOBB.coord.m[2].x;
+            obb->coord.m[2].y = mRangeOBB.coord.m[2].y;
+            obb->coord.m[2].z = mRangeOBB.coord.m[2].z;
+            obb->coord.m[2].w = mRangeOBB.coord.m[2].w;
+            obb->coord.m[3].x = mRangeOBB.coord.m[3].x;
+            obb->coord.m[3].y = mRangeOBB.coord.m[3].y;
+            obb->coord.m[3].z = mRangeOBB.coord.m[3].z;
+            obb->coord.m[3].w = mRangeOBB.coord.m[3].w;
+            return true;
+        }
+    }
+    return false;
+}
+
+void uSpotLight::setLimitRangeOBB(const MtOBB& obb) {
+    // Approximate from the ELF
+    mRangeOBB.extent.x = obb.extent.x;
+    mRangeOBB.extent.y = obb.extent.y;
+    mRangeOBB.extent.z = obb.extent.z;
+    mRangeOBB.extent.pad_ = 0.0f;
+    mRangeOBB.coord.m[0].x = obb.coord.m[0].x;
+    mRangeOBB.coord.m[0].y = obb.coord.m[0].y;
+    mRangeOBB.coord.m[0].z = obb.coord.m[0].z;
+    mRangeOBB.coord.m[0].w = obb.coord.m[0].w;
+    mRangeOBB.coord.m[1].x = obb.coord.m[1].x;
+    mRangeOBB.coord.m[1].y = obb.coord.m[1].y;
+    mRangeOBB.coord.m[1].z = obb.coord.m[1].z;
+    mRangeOBB.coord.m[1].w = obb.coord.m[1].w;
+    mRangeOBB.coord.m[2].x = obb.coord.m[2].x;
+    mRangeOBB.coord.m[2].y = obb.coord.m[2].y;
+    mRangeOBB.coord.m[2].z = obb.coord.m[2].z;
+    mRangeOBB.coord.m[2].w = obb.coord.m[2].w;
+    mRangeOBB.coord.m[3].x = obb.coord.m[3].x;
+    mRangeOBB.coord.m[3].y = obb.coord.m[3].y;
+    mRangeOBB.coord.m[3].z = obb.coord.m[3].z;
+    mRangeOBB.coord.m[3].w = obb.coord.m[3].w;
+}
+
+inline uSpotLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uSpotLight::MyDTI uSpotLight::DTI("uSpotLight", &::uLight::DTI, 1216ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* uSpotLight::MyDTI::newInstance() const {
+    DDON_STUB("uSpotLight::MyDTI::newInstance")
     return nullptr;
 }
 

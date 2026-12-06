@@ -225,8 +225,7 @@ inline void* CDataGameServerListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataGameServerListInfo::CDataGameServerListInfo() {
-    this->m_usId = 0;
+inline CDataGameServerListInfo::CDataGameServerListInfo() : m_usId(static_cast<u16>(0)) {
     this->m_usPort = 0;
     this->m_bIsHide = false;
     this->m_unLoginNum = 0;
@@ -253,8 +252,7 @@ inline void* CDataURLInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataURLInfo::CDataURLInfo() {
-    this->m_unType = 0;
+inline CDataURLInfo::CDataURLInfo() : m_unType(0u) {
 }
 
 inline void* CDataWeatherForecast::operator new(size_t sz, void* p_addr) {
@@ -310,4 +308,91 @@ inline MtAllocator* CDataWorldInfo::getAllocator() {
 
 inline void* CDataWorldInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataWorldInfo::DTI)->memAlloc(sz, align, ::CDataWorldInfo::DTI.::MtDTI::getID());
+}
+
+template <>
+inline int nPacket::Read<CDataGameServerListInfo>(CPacket& packet, CDataGameServerListInfo& d) {
+    if (::nPacket::Read(packet, d.m_usId) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrBrief) != 0) {
+                if (::nPacket::Read(packet, d.m_wstrTrafficName) != 0) {
+                    if (::nPacket::Read(packet, d.m_unTrafficLevel) != 0) {
+                        if (::nPacket::Read(packet, d.m_unMaxLoginNum) != 0) {
+                            if (::nPacket::Read(packet, d.m_unLoginNum) != 0) {
+                                if (::nPacket::Read(packet, d.m_wstrAddr) != 0) {
+                                    if (::nPacket::Read(packet, d.m_usPort) != 0) {
+                                        return ::nPacket::Read(packet, d.m_bIsHide) != 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataURLInfo>(CPacket& packet, CDataURLInfo& d) {
+    if (::nPacket::Read(packet, d.m_unType) != 0) {
+        return ::nPacket::Read(packet, d.m_wstrUrl) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataWorldInfo>(CPacket& packet, CDataWorldInfo& d) {
+    if (::nPacket::Read(packet, d.m_usId) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrBrief) != 0) {
+                if (::nPacket::Read(packet, d.m_ucDragonType) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucSetType) != 0) {
+                        if (::nPacket::Read(packet, d.m_unTemp0) != 0) {
+                            if (::nPacket::Read(packet, d.m_unTemp1) != 0) {
+                                if (::nPacket::Read(packet, d.m_unTemp2) != 0) {
+                                    if (::nPacket::Read(packet, d.m_unTemp3) != 0) {
+                                        if (::nPacket::Read(packet, d.m_wstrTempStr0) != 0) {
+                                            if (::nPacket::Read(packet, d.m_wstrTempStr1) != 0) {
+                                                if (::nPacket::Read(packet, d.m_wstrTempStr2) != 0) {
+                                                    if (::nPacket::Read(packet, d.m_wstrTempStr3) != 0) {
+                                                        return ::nPacket::Read(packet, d.m_ucCycleContentsState) != 0;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataGameTime>(CPacket& packet, CDataGameTime& d) {
+    if (::nPacket::Read(packet, d.m_ucMoon) != 0) {
+        if (::nPacket::Read(packet, d.m_ucSec) != 0) {
+            if (::nPacket::Read(packet, d.m_ucMin) != 0) {
+                if (::nPacket::Read(packet, d.m_ucHour) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucMDay) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucMon) != 0) {
+                            if (::nPacket::Read(packet, d.m_ucWDay) != 0) {
+                                return ::nPacket::Read(packet, d.m_usYear) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataWeatherForecast>(CPacket& packet, CDataWeatherForecast& d) {
+    return ::nPacket::Read(packet, d.m_unWeather) != 0;
 }

@@ -7,6 +7,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "cEfcHandle.h"
@@ -16,6 +17,7 @@
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "../../XFramework/uCoord.h"
+#include "uDDOModel.h"
 #include "uEffectExt.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB

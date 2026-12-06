@@ -802,6 +802,10 @@ inline void uGUIBoxGachaInfo::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBoxGachaInfo::cListItem::DTI)->memFree(p_addr);
 }
 
+inline void uGUIBoxGachaInfo::cLotInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIBoxGachaInfo::cLotInfo::DTI)->memFree(p_addr);
+}
+
 inline void uGUIBoxGachaInfo::cListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBoxGachaInfo::cListInfo::DTI)->memFree(p_addr);
 }

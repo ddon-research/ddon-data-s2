@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "nZone.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
@@ -20,6 +22,7 @@
 #include "cZoneContents.h"
 #include "cZoneExtendObject.h"
 #include "cZoneLayout.h"
+#include "nCollision.h"
 #include "rZone.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -62,9 +65,6 @@ nZone::ShapeInfoAABB::ShapeInfoAABB() {
     mDecayY = 1.0f;
     mDecayZ = 1.0f;
     mIsEnableExtendedDecay = false;
-}
-
-nZone::ShapeInfoAABB::~ShapeInfoAABB() {
 }
 
 void nZone::ShapeInfoAABB::createProperty(MtPropertyList& s) {
@@ -560,9 +560,6 @@ __attribute__((noinline)) nZone::ShapeInfoArea::ShapeInfoArea() {
     mVertex[2] = MtVector3(-50.0f, 0.0f, -50.0f);
     mVertex[3] = MtVector3(-50.0f, 0.0f, 50.0f);
     mConcaveCrossPos = MtVector3::Zero;
-}
-
-nZone::ShapeInfoArea::~ShapeInfoArea() {
 }
 
 void nZone::ShapeInfoArea::createProperty(MtPropertyList& s) {
@@ -1351,6 +1348,12 @@ __attribute__((weak)) MtObject* nZone::ShapeInfoBase::MyDTI::newInstance() const
     return nullptr;
 }
 
+nZone::ShapeInfoAABB::~ShapeInfoAABB() {
+}
+
+nZone::ShapeInfoArea::~ShapeInfoArea() {
+}
+
 const MtDTI& nZone::ShapeInfoCapsule::getDTI() const {
     return nZone::ShapeInfoCapsule::DTI;
 }
@@ -1798,8 +1801,17 @@ bool nZone::ShapeInfoCylinder::isIntersectAABB(const MtAABB& aabb) const {
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoCylinder::getClosest(const MtVector3& pos, MtContact& contact) const {
-    DDON_STUB("nZone::ShapeInfoCylinder::getClosest")
-    return {};
+    const MtCylinder* t0 = &mCylinder;
+    alignas(MtContact) unsigned char t1[sizeof(MtContact)];
+    MtContact& t2 = *reinterpret_cast<MtContact*>(t1);
+    new (&t2.pos) MtVector3();
+    new (&t2.normal) MtVector3();
+    t2.distance = 3.40282347e+38f;
+    t2.toi = 0.0f;
+    t2.bFind = false;
+    const bool ret = MtCollision::closest(*t0, pos, t2);
+    contact = t2;
+    return ret;
 }
 
 void nZone::ShapeInfoCylinder::loadBinary(MtDataReader& r) {
@@ -2515,8 +2527,13 @@ nZone::ShapeInfoBase::SHAPE_TYPE nZone::ShapeInfoPanel::getShapeType() const {
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoPanel::isHit(const MtVector3& pos) const {
-    DDON_STUB("nZone::ShapeInfoPanel::isHit")
-    return {};
+    const MtTriangle triangle[2] = {
+        MtTriangle(mVertex[3], mVertex[0], mVertex[1]),
+        MtTriangle(mVertex[2], mVertex[3], mVertex[1]),
+        };
+    const bool ret = MtCollision::intersect(triangle[0], pos, true, 0.001f)
+        || MtCollision::intersect(triangle[1], pos, true, 0.001f);
+    return ret;
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoPanel::isHitLineSegment(const MtLineSegment& ls) const {

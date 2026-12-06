@@ -116,11 +116,12 @@ void via::module::http_patch::ClientManager::setParam(const via::module::http_pa
 }
 
 via::module::http_patch::Result via::module::http_patch::ClientManager::request(via::module::http_patch::ParallelsListenerManager* listener_ptr, MT_CTSTR uri_path_str_ptr) {
-    // Approximate from the ELF
     if (listener_ptr != nullptr) {
         setupCommon();
+        via::module::network::utility::HttpDownloadManager& DownloadMng = *::via::module::network::utility::HttpDownloadManager::instance();
         listener_ptr->mPhase = ::via::module::http_patch::FileListener::Phase_Request;
-        return static_cast<via::module::http_patch::Result>((::via::module::network::utility::HttpDownloadManager::instance()->request(*listener_ptr, &mAuthorityURL.mStr[0], uri_path_str_ptr, -1) != ::HttpClient::Error_None) * 5);
+        HttpClient::Error err = DownloadMng.request(*listener_ptr, &mAuthorityURL.mStr[0], uri_path_str_ptr, -1);
+        return static_cast<via::module::http_patch::Result>((err != ::HttpClient::Error_None) * 5);
     } else {
         return ::via::module::http_patch::Result_ErrorRequest;
     }

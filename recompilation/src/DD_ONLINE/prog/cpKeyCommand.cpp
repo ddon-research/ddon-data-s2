@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "cpKeyCommand.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +14,7 @@
 #include "cGeneralPoint.h"
 #include "cGeneralPointPtr.h"
 #include "cHumanAction.h"
+#include "cStateHuman.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
 #include "cpActionSelect.h"
@@ -46,6 +49,7 @@
 #include "sNetworkExt.h"
 #include "sPadExt.h"
 #include "sPlayerManager.h"
+#include "uCharacter.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uHuman.h"

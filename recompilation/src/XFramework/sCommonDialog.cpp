@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <common_dialog.h>
+#include <libsysmodule.h>
+#include <string.h>
 #include "sCommonDialog.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCharSet.h"

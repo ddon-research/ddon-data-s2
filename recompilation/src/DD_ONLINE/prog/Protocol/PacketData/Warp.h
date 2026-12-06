@@ -220,3 +220,28 @@ inline void* CDataJumpLocation::operator new(size_t sz, u32 align) {
 inline MtAllocator* CDataWarpPoint::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataWarpPoint::DTI);
 }
+
+template <> inline int nPacket::Read<CDataWarpPoint>(CPacket& packet, CDataWarpPoint& d) {
+    if (::nPacket::Read(packet, d.m_ulID) != 0) {
+        return ::nPacket::Read(packet, d.m_ulRimPrice) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataFavoriteWarpPoint>(CPacket& packet, CDataFavoriteWarpPoint& d) {
+    if (::nPacket::Read(packet, d.m_ulSlotNo) != 0) {
+        if (::nPacket::Read(packet, d.m_ulWarpPointID) != 0) {
+            return ::nPacket::Read(packet, d.m_unPrice) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAreaWarpPoint>(CPacket& packet, CDataAreaWarpPoint& d) {
+    if (::nPacket::Read(packet, d.m_unAreaID) != 0) {
+        if (::nPacket::Read(packet, d.m_unWarpPointID) != 0) {
+            return ::nPacket::Read(packet, d.m_unPrice) != 0;
+        }
+    }
+    return 0;
+}

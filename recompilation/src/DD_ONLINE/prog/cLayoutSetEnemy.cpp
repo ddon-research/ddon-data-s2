@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "cLayoutSetEnemy.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -7,6 +10,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "Protocol/PacketData/Stage.h"
@@ -23,9 +27,11 @@
 #include "cSetInfoCoord.h"
 #include "cSetInfoEnemy.h"
 #include "../../XFramework/cSystem.h"
+#include "../../XFramework/cUnit.h"
 #include "cpLayout.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nLayout.h"
+#include "nNetMsgData.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "rLayout.h"
 #include "rLayoutGroupParam.h"

@@ -33,8 +33,12 @@ __attribute__((weak)) void nNetwork::Coder::writeU32(u32 n) {
 }
 
 __attribute__((weak)) void nNetwork::Coder::writeU64(u64 n) {
-    DDON_STUB("nNetwork::Coder::writeU64")
-    /* stub */
+    u64 val = MtNetByteOrder::hostToNet64(n);
+    if (!mIsOverflow && mStream.getLength() < mStream.getPosition() + 8) {
+        mIsOverflow = true;
+    } else {
+        mStream.write(&val, 8);
+    }
 }
 
 __attribute__((weak)) void nNetwork::Coder::writeF32(f32 n) {
@@ -96,13 +100,21 @@ __attribute__((weak)) u32 nNetwork::Decoder::readU32() {
 }
 
 __attribute__((weak)) u64 nNetwork::Decoder::readU64() {
-    DDON_STUB("nNetwork::Decoder::readU64")
-    return {};
+    u64 val = 0;
+    if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
+        mIsDrain = true;
+    }
+    return MtNetByteOrder::netToHost64(val);
 }
 
 __attribute__((weak)) f32 nNetwork::Decoder::readF32() {
-    DDON_STUB("nNetwork::Decoder::readF32")
-    return {};
+    u32 val = 0;
+    if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
+        mIsDrain = true;
+    }
+    val = MtNetByteOrder::netToHost32(val);
+    f32 fval = *reinterpret_cast<f32*>(&val);
+    return fval;
 }
 
 __attribute__((weak)) f64 nNetwork::Decoder::readF64() {

@@ -11,8 +11,14 @@
 #include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
+#include "nDrawConstantTable.h"
 #include "nDrawResource.h"
 #include "nDrawTexture.h"
+#include "nDrawVertexBuffer.h"
+#include "nGUI.h"
+#include "rImplicitSurface.h"
+#include "rModel.h"
+#include "rTexture.h"
 #include "sRender.h"
 #include "sScene.h"
 #ifndef DDON_STUB
@@ -31,9 +37,40 @@ uFog::uFog() {
     /* stub */
 }
 
-__attribute__((noinline)) uFog::~uFog() {
-    DDON_STUB("uFog::~uFog")
-    /* stub */
+uFog::~uFog() {
+    if (mpHeightMap != nullptr) {
+        mpHeightMap->release();
+        mpHeightMap = nullptr;
+    }
+    if (mpImplicitSurface != nullptr) {
+        mpImplicitSurface->release();
+        mpImplicitSurface = nullptr;
+    }
+    if (mpModel != nullptr) {
+        mpModel->release();
+        mpModel = nullptr;
+    }
+    if (mpFogFrontDepth != nullptr) {
+        mpFogFrontDepth->release();
+        mpFogFrontDepth = nullptr;
+    }
+    if (mpFogBackDepth != nullptr) {
+        mpFogBackDepth->release();
+        mpFogBackDepth = nullptr;
+    }
+    if (mpFogFrontDepthSmall != nullptr) {
+        mpFogFrontDepthSmall->release();
+        mpFogFrontDepthSmall = nullptr;
+    }
+    if (mpFogBackDepthSmall != nullptr) {
+        mpFogBackDepthSmall->release();
+        mpFogBackDepthSmall = nullptr;
+    }
+    if (mpDummy != nullptr) {
+        mpDummy->release();
+        mpDummy = nullptr;
+    }
+    (sScene::mpInstance)->sScene::detach(static_cast<cUnit*>(this));
 }
 
 __attribute__((weak)) void uFog::move() {

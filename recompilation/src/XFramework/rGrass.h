@@ -442,6 +442,10 @@ inline void rGrass::cCluster::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rGrass::cCluster::DTI)->memFree(p_addr);
 }
 
+inline void rGrass::cSetting::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::rGrass::cSetting::DTI)->memFree(p_addr);
+}
+
 inline void rGrass::cChainGrass::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rGrass::cChainGrass::DTI)->memFree(p_addr);
 }

@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include "uHumanEnemy.h"
 #include "Protocol/PacketData/Enemy.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../XFramework/cAIPathTrace.h"
 #include "cComponentManager.h"
 #include "cContextInterface.h"
@@ -15,6 +17,7 @@
 #include "cHitInfoAfter.h"
 #include "cOcdBase.h"
 #include "cOcdDamageInfo.h"
+#include "cParentRegionStatus.h"
 #include "../../XFramework/cResource.h"
 #include "cThinkMgr.h"
 #include "../../XFramework/cUnit.h"
@@ -49,14 +52,26 @@
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
+#include "rAIPawnEmParam.h"
 #include "rArchiveListArray.h"
 #include "rAttackParam.h"
+#include "rCalcDamage.h"
+#include "rCatchInfoParam.h"
+#include "rCaughtInfoParam.h"
+#include "rCharacterEdit.h"
+#include "rEffectProvider.h"
 #include "rHumanEnemyParam.h"
+#include "rMagicChantParam.h"
 #include "../../XFramework/rMotionList.h"
+#include "rNamedParam.h"
+#include "rObjCollision.h"
+#include "rOcdParam.h"
 #include "rRegionStatusParam.h"
 #include "rShlParamList.h"
+#include "rSoundMotionSe.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "res_ptr.h"
+#include "rkThinkData.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
@@ -244,8 +259,43 @@ cEvaluationName::cEvaluation* uHumanEnemy::getEvaluation() {
 }
 
 __attribute__((weak)) void uHumanEnemy::createComponent() {
-    DDON_STUB("uHumanEnemy::createComponent")
-    /* stub */
+    cpAISensor* p_comp_sensor = new (16u) cpAISensor;
+    if (p_comp_sensor) {
+        p_comp_sensor->setParent(mComponentMgr.getRootComponent());
+        p_comp_sensor->setOwner(this);
+    }
+    
+    cpPawnThink* p_comp_think = new (16u) cpPawnThink;
+    if (p_comp_think) {
+        p_comp_think->setParent(mComponentMgr.getRootComponent());
+        p_comp_think->setOwner(this);
+        p_comp_think->setModeHumanEnemy(nullptr);
+    }
+    
+    cpPathFinding* p_comp_trace = new (16u) cpPathFinding;
+    if (p_comp_trace) {
+        p_comp_trace->setParent(mComponentMgr.getRootComponent());
+        p_comp_trace->setOwner(this);
+    }
+    
+    uHuman::createComponent();
+    
+    cpInput* p_input = static_cast<cpInput*>(mComponentMgr.getRootComponent()->find(cpInput::DTI, true, true));
+    if (p_input) {
+        p_input->mUsePad = false;
+    }
+    
+    cpLayout* p_layout = new (16u) cpLayout;
+    if (p_layout) {
+        p_layout->setParent(mComponentMgr.getRootComponent());
+        p_layout->setOwner(this);
+    }
+    
+    cpReturnTerritory* p_ret_terri = new (16u) cpReturnTerritory;
+    if (p_ret_terri) {
+        p_ret_terri->setParent(mComponentMgr.getRootComponent());
+        p_ret_terri->setOwner(this);
+    }
 }
 
 void uHumanEnemy::setupComponentPtr() {

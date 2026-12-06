@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cCaplinkNotify.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCharSet.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtJsonReader.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "cCaplink.h"

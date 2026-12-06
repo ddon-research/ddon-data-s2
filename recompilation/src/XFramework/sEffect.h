@@ -24,6 +24,7 @@ class MtRangeF;
 class MtSize;
 class MtUI;
 class MtVector3;
+class cParticleGeneratorModel;
 class cParticleManager;
 class cStageEpvCtrl;
 class cWind;
@@ -54,6 +55,7 @@ using uintptr = __uintptr_t;
 
 class sEffect : public cSystem
 {
+    friend class cParticleGeneratorModel;
     friend class cParticleManager;
     friend class cStageEpvCtrl;
     friend class cpErosionSuperEnemy;

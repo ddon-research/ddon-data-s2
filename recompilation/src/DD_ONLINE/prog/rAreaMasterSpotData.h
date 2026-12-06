@@ -357,8 +357,7 @@ inline void* cAreaMasterSpotDetailData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cAreaMasterSpotDetailData::cAreaMasterSpotDetailData() {
-    this->mSpotId = 0;
+inline cAreaMasterSpotDetailData::cAreaMasterSpotDetailData() : mSpotId(0u) {
     this->mItemArray.::MtArray::mAutoDelete = true;
     this->mEnemyArray.::MtArray::mAutoDelete = true;
 }

@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_kernel.h>
+#include <_pthread.h>
 #include <string.h>
 #include "uMovie.h"
 #include "../MT/MtAllocator.h"
@@ -20,11 +21,14 @@
 #include "nDrawBuffer.h"
 #include "nDrawResource.h"
 #include "nDrawTexture.h"
+#include "nGUI.h"
 #include "rMovie.h"
 #include "rRenderTargetTexture.h"
 #include "sRender.h"
 #include "sResource.h"
 #include "sSound.h"
+#include "../generated/shared/sceavplayer.h"
+#include "../generated/shared/sceavplayer_ex.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

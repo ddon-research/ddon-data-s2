@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "uEffectExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollision.h"
@@ -10,10 +13,13 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSynchronize.h"
+#include "../../XFramework/cDraw.h"
 #include "../../XFramework/cEffect.h"
+#include "../../XFramework/cParticle.h"
 #include "../../XFramework/cParticleGenerator.h"
 #include "../../XFramework/cParticleManager.h"
 #include "../../XFramework/cSystem.h"
@@ -25,6 +31,7 @@
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
 #include "../../XFramework/rEffectList.h"
+#include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "../../XFramework/sCamera.h"
@@ -44,11 +51,13 @@
 #include "../../XFramework/sZone.h"
 #include "../../XFramework/uBaseEffect.h"
 #include "../../XFramework/uBaseModel.h"
+#include "../../XFramework/uCamera.h"
 #include "uCameraBase.h"
 #include "uCameraGame.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "../../XFramework/uEffect.h"
+#include "../../XFramework/uEffectLight.h"
 #include "../../XFramework/uLight.h"
 #include "../../XFramework/uModel.h"
 #include "../../XFramework/uSky.h"

@@ -1,11 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "uCnsTurnUpper.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../XFramework/cDraw.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "../../XFramework/uConstraint.h"
 #include "../../XFramework/uCoord.h"

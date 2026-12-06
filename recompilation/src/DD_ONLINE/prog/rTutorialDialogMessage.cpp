@@ -70,8 +70,8 @@ bool rTutorialDialogMessage::save(MtStream& out) {
     if (mPageInfo.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t5 = mPageInfo.getBuffer()[static_cast<int>(i0_3)];
-            (&w)->writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t5) + 8));
-            (&w)->writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t5) + 12));
+            (&w)->writeU32(static_cast<cDialogPage*>(t5)->mTextGmdIdx);
+            (&w)->writeU32(static_cast<cDialogPage*>(t5)->mImageId);
             if ((i0_3 + 1u) < mPageInfo.mLength) {
                 i0_3 += 1u;
             } else {

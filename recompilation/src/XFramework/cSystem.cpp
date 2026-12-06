@@ -1,10 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
 #include "cSystem.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtPropertyList.h"
 #include "../MT/MtSynchronize.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -22,8 +26,7 @@ MtUI* cSystem::createUI(MtProperty& prop) {
 }
 
 cSystem::cSystem() {
-    DDON_STUB("cSystem::cSystem")
-    /* stub */
+    mThreadSafe = true;
 }
 
 cSystem::~cSystem() {

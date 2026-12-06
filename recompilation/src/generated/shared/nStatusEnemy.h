@@ -56,6 +56,16 @@ namespace nStatusEnemy {
 }  // namespace nStatusEnemy
 
 namespace nStatusEnemy {
+    enum STATUS_SOUND_REQUEST_LOOP_INDEX
+    {
+        STATUS_SOUND_LOOP_INDEX_INIT = 0,
+        STATUS_SOUND_LOOP_INDEX_0 = 360,
+        STATUS_SOUND_LOOP_INDEX_1 = 361,
+        STATUS_SOUND_LOOP_INDEX_NUM = 362,
+    };
+}  // namespace nStatusEnemy
+
+namespace nStatusEnemy {
     enum WORKRATE_CHANGE_TYPE
     {
         WORKRATE_CHANGE_TYPE_SETUP = 0,

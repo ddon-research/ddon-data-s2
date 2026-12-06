@@ -16,6 +16,7 @@
 #include "nGUIExt.h"
 #include "nGUIItem.h"
 #include "rItemList.h"
+#include "sItemManager.h"
 #include "uGUIBase.h"
 #include "uGUIPopBase.h"
 
@@ -38,6 +39,7 @@ class rGUI;
 class uGUIArisenCard;
 class uGUIBase;
 class uGUIBazaarItem;
+class uGUICharacter;
 class uGUIGiveAndTake;
 class uGUILoginBonus;
 class uGUIPopCraftDetail;
@@ -45,6 +47,7 @@ class uGUIStorage;
 class uUIMockUp;
 
 // Declarations
+class ItemBagPtr;
 class uGUIPopDetail01;
 
 // Type aliases from DWARF
@@ -56,10 +59,22 @@ using size_t = _Sizet;
 using u32 = unsigned int;
 using u8 = unsigned char;
 
+class ItemBagPtr
+{
+public:
+    ItemBagPtr();
+    ItemBagPtr(sItemManager::cItemBag* ptr);
+    void operator=(sItemManager::cItemBag*);
+    u32 getItemTotalNum(u32 itemId);
+private:
+    sItemManager::cItemBag* mPtr;  // offset: 0x0
+};
+
 class uGUIPopDetail01 : public uGUIPopBase
 {
     friend class uGUIArisenCard;
     friend class uGUIBazaarItem;
+    friend class uGUICharacter;
     friend class uGUIGiveAndTake;
     friend class uGUILoginBonus;
     friend class uGUIStorage;
@@ -728,6 +743,9 @@ public:
     static const u32 DEFAULT_PRIORITY = 11;
     static const SP_ITEM special_item_tbl[];
 };
+
+inline ItemBagPtr::ItemBagPtr() {
+}
 
 inline void* uGUIPopDetail01::operator new(size_t sz, void* p_addr) {
     return p_addr;

@@ -66,9 +66,9 @@ bool rAreaInfo::save(MtStream& out) {
     if (mAreaInfo.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t3 = mAreaInfo.getBuffer()[static_cast<int>(i0_3)];
-            (&w)->writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 8));
-            (&w)->writeS32(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 12)));
-            (&w)->writeS32(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 16)));
+            (&w)->writeU32(static_cast<cAreaInfo*>(t3)->mAreaId);
+            (&w)->writeS32(static_cast<cAreaInfo*>(t3)->mPosX);
+            (&w)->writeS32(static_cast<cAreaInfo*>(t3)->mPosY);
             if ((i0_3 + 1u) < mAreaInfo.mLength) {
                 i0_3 += 1u;
             } else {

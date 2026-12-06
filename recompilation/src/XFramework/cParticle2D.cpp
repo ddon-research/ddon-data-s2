@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cParticle2D.h"
 #include "../MT/MtColor.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtSpline.h"
 #include "cDraw.h"
+#include "cEffect.h"
 #include "cPrim.h"
 #include "cPrimTexHandle.h"
 #include "nEffect.h"

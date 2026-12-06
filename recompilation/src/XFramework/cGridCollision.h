@@ -9,10 +9,10 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
 
+#include <string.h>
+
 #include "../MT/MtAllocator.h"
 #include "nCollision.h"
-
-#include <string.h>
 
 // Forward declarations
 class MtAABB;

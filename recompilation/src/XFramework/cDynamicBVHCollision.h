@@ -214,3 +214,7 @@ inline void* cDynamicBVHCollision::Node::operator new(size_t sz, void* p_addr) {
 inline void cDynamicBVHCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDynamicBVHCollision::DTI)->memFree(p_addr);
 }
+
+inline void cDynamicBVHCollision::Node::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cDynamicBVHCollision::Node::DTI)->memFree(p_addr);
+}

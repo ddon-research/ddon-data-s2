@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
 #include <kernel.h>
+#include <stdlib.h>
 #include "requestQueue.h"
 #include "../HttpPatchManager.h"
 #include "../../../../../../MT/MtObject.h"

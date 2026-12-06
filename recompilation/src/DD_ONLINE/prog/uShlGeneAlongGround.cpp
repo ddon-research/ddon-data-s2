@@ -7,6 +7,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "cpShlShotCtrl.h"
@@ -52,7 +53,6 @@ inline cShlParamGeneAlongGround::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 cShlParamGeneAlongGround::MyDTI cShlParamGeneAlongGround::DTI("cShlParamGeneAlongGround", &::cShlParamGenerator::DTI, 432ul, 0u, 0u);
 
 MtObject* cShlParamGeneAlongGround::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamGeneAlongGround;
 }
 

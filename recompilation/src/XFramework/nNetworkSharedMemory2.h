@@ -418,6 +418,10 @@ inline void* nNetwork::nSharedMemory2::CRecord::operator new(size_t sz, u32 alig
     return ::MtMemoryAllocator::getAllocator(::nNetwork::nSharedMemory2::CRecord::DTI)->memAlloc(sz, align, ::nNetwork::nSharedMemory2::CRecord::DTI.::MtDTI::mID);
 }
 
+inline void nNetwork::nSharedMemory2::CRecord::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::nSharedMemory2::CRecord::DTI)->memFree(p_addr);
+}
+
 inline void nNetwork::nSharedMemory2::Object::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::nSharedMemory2::Object::DTI)->memFree(p_addr);
 }

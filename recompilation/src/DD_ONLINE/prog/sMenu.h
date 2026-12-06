@@ -205,10 +205,13 @@ class cMenuUILargeSetting;
 class cMenuUpdateCommunityList;
 class cNetGameServer;
 class cPlDeadFlow;
+class cpOmKeep;
+class cpOmRim;
 namespace nMenu { struct MENU_PARTS; }
 class sInputManager;
 class uGUIAreaMaster;
 class uGUIArisenCard;
+class uGUICharacter;
 class uGUICharacterEditPopCard;
 class uGUIClanEditInputName;
 class uGUIClanEditInputNickname;
@@ -250,13 +253,17 @@ using u32 = unsigned int;
 class sMenu : public cSystem
 {
     friend class cMenuClanInfoDisp;
+    friend class cMenuMyPawnList;
     friend class cMenuReadyCheck;
     friend class cMenuRentalPawnList;
     friend class cNetGameServer;
     friend class cPlDeadFlow;
+    friend class cpOmKeep;
+    friend class cpOmRim;
     friend class sInputManager;
     friend class uGUIAreaMaster;
     friend class uGUIArisenCard;
+    friend class uGUICharacter;
     friend class uGUICharacterEditPopCard;
     friend class uGUIClanEditInputName;
     friend class uGUIClanEditInputNickname;

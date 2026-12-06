@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "cPlayerLoadManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,8 +12,10 @@
 #include "cArcLoader.h"
 #include "../../XFramework/cArea.h"
 #include "cComponentManager.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
+#include "cEditParam.h"
 #include "cEquipData.h"
 #include "cItemParam.h"
 #include "../../XFramework/cResource.h"
@@ -20,10 +24,12 @@
 #include "cpEffectProvider.h"
 #include "cpEquip.h"
 #include "cpRootComponent.h"
+#include "../../generated/shared/nHumanArchive.h"
 #include "nHumanMsg.h"
 #include "nLayout.h"
 #include "../../generated/shared/nWeapon.h"
 #include "rArchiveListArray.h"
+#include "rCharacterEdit.h"
 #include "rDDOModelMontage.h"
 #include "rEffectProvider.h"
 #include "rItemList.h"

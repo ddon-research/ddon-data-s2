@@ -1,8 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "rFullbodyIKHuman2.h"
-
-#include "uFullbodyIKHuman2.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -11,6 +9,8 @@
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSerializer.h"
 #include "cResource.h"
+#include "uFullbodyIKHuman2.h"
+
 #include "uFullbodyIKHuman2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

@@ -69,8 +69,12 @@ void nCaplink::ChatGroupMemberLeaveReqCtx::JsonParser::fieldName(MT_CTSTR chars,
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupMemberLeaveReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ChatGroupMemberLeaveReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::ChatGroupMemberLeaveReqCtx* t1 = mpParent;
+        char t0[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t0, 256);
+        t1->mDetailMessage = t0;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupMemberLeaveReqCtx::JsonParser::number(u64 value) {

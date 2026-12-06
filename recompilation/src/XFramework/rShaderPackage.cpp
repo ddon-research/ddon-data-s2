@@ -7,8 +7,11 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtStream.h"
 #include "cResource.h"
+#include "nDraw.h"
 #include "nDrawShader.h"
+#include "../PS4ENV/src/nShaderObject.h"
 #include "sShader2.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -93,8 +96,40 @@ void rShaderPackage::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((noinline)) rShaderPackage::~rShaderPackage() {
-    DDON_STUB("rShaderPackage::~rShaderPackage")
-    /* stub */
+    if (mpCore != nullptr) {
+        for (u32 i = 0; i < mHeader.vs_num; ++i) {
+            nDraw::HVertexShader pvs = static_cast<nDraw::HVertexShader>(mpCore->vs_list[i].pcode);
+            if (pvs != nullptr) {
+                (*reinterpret_cast<void (***)(nDraw::HVertexShader)>(pvs))[1](pvs);
+            }
+        }
+    
+        for (u32 i = 0; i < mHeader.ia_num; ++i) {
+            nDraw::HInputLayout pia = static_cast<nDraw::HInputLayout>(mpCore->ia_list[i].playout);
+            if (pia != nullptr) {
+                if (reinterpret_cast<void**>(pia)[1] != nullptr) {
+                    MtMemoryAllocator::getAllocator(sShader2::DTI)->memFree(reinterpret_cast<void**>(pia)[1]);
+                }
+                MtMemoryAllocator::getAllocator(sShader2::DTI)->memFree(pia);
+            }
+        }
+    
+        for (u32 i = 0; i < mHeader.ps_num; ++i) {
+            nDraw::HPixelShader pps = static_cast<nDraw::HPixelShader>(mpCore->ps_list[i].pcode);
+            if (pps != nullptr) {
+                (*reinterpret_cast<void (***)(nDraw::HPixelShader)>(pps))[1](pps);
+            }
+        }
+    
+        for (u32 i = 0; i < mHeader.gs_num; ++i) {
+            nDraw::HGeometryShader pgs = static_cast<nDraw::HGeometryShader>(mpCore->gs_list[i].pcode);
+            if (pgs != nullptr) {
+                (*reinterpret_cast<void (***)(nDraw::HGeometryShader)>(pgs))[1](pgs);
+            }
+        }
+    
+        MtMemoryAllocator::getAllocator(rShaderPackage::DTI)->memFree(mpCore);
+    }
 }
 
 inline rShaderPackage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

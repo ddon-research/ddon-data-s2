@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <time.h>
 #include "MtTime.h"
 #include "MtString.h"
 #ifndef DDON_STUB

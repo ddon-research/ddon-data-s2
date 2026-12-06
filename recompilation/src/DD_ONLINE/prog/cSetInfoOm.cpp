@@ -26,6 +26,9 @@
 #define DDON_STUB(name)
 #endif
 
+cSetInfoOmCtrl::~cSetInfoOmCtrl() {
+}
+
 const MtDTI& cSetInfoOm::getDTI() const {
     return cSetInfoOm::DTI;
 }
@@ -1459,9 +1462,6 @@ cSetInfoOmCtrl::cSetInfoOmCtrl() {
     mQuestId = 0;
     mAddGroupNo = -1;
     mAddSubGroupNo = -1;
-}
-
-cSetInfoOmCtrl::~cSetInfoOmCtrl() {
 }
 
 void cSetInfoOmCtrl::createProperty(MtPropertyList& s) {
@@ -3542,7 +3542,7 @@ void cSetInfoOmTreasureBox::copy(cSetInfo* p) {
         if (v0_1 == v0_0->mName) {
             mItemListID = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 112);
             mGatheringType = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p) + 116);
-            mIsGatherEnemy = static_cast<bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(p) + 120));
+            mIsGatherEnemy = *reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(p) + 120));
             mEnemyGroupNo = static_cast<s16>(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(p) + 122));
             return;
         } else {

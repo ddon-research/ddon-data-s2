@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include <ymath.h>
 #include "uSoundSubMixer.h"
 #include "../../MT/MtAllocator.h"
@@ -9,6 +10,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSynchronize.h"
@@ -765,9 +767,24 @@ __attribute__((weak)) void uSoundSubMixer::createPropertyGroupSubMixer(MtPropert
     /* stub */
 }
 
-__attribute__((weak)) s32 uSoundSubMixer::getFaderID(sSound::VoiceAccessor& va) {
-    DDON_STUB("uSoundSubMixer::getFaderID")
-    return {};
+s32 uSoundSubMixer::getFaderID(sSound::VoiceAccessor& va) {
+    // Approximate from the ELF
+    if (mUseFreeAreaNo > -1) {
+        u32 val = va.getWorkArea(1u);
+        s32 faderId = va.getFreeArea(mUseFreeAreaNo);
+        if (val != 0) {
+            f32 t0 = static_cast<sSoundExt*>(sSound::getInstance())->getParamOfsData(static_cast<s32>(val), 14u);
+            if ((faderId + static_cast<int>(t0)) > -1) {
+                return static_cast<s32>(((faderId + static_cast<int>(t0)) <= 255) ? static_cast<unsigned int>(faderId + static_cast<int>(t0)) : 255u);
+            } else {
+                return 0;
+            }
+        } else {
+            return faderId;
+        }
+    } else {
+        return -1;
+    }
 }
 
 void uSoundSubMixer::applyVol(sSound::VoiceAccessor& va, f32 volume) {
@@ -792,8 +809,12 @@ const MtDTI& uSoundSubMixer::CurrentSubMixer::getDTI() const {
 }
 
 __attribute__((weak)) void uSoundSubMixer::CurrentSubMixer::add(rSoundSubMixer::Fader* pFader) {
-    DDON_STUB("uSoundSubMixer::CurrentSubMixer::add")
-    /* stub */
+    if (mFaders.size() >= 256) {
+        return;
+    }
+    CurrentFader* t1 = new (16) CurrentFader();
+    t1->copyFader(pFader);
+    mFaders.add(t1);
 }
 
 inline uSoundSubMixer::CurrentSubMixer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -949,9 +970,23 @@ s8 uSoundSubMixer::CurrentSubMixer::CurrentFader::getEqNo() {
     return -2;
 }
 
-__attribute__((weak)) void uSoundSubMixer::CurrentSubMixer::CurrentFader::setEqNo(s8 eqNo) {
-    DDON_STUB("uSoundSubMixer::CurrentSubMixer::CurrentFader::setEqNo")
-    /* stub */
+void uSoundSubMixer::CurrentSubMixer::CurrentFader::setEqNo(s8 eqNo) {
+    // Approximate from the ELF
+    uSoundSubMixer* t0 = mpSoundSubMixer;
+    if (t0 == nullptr) {
+        return;
+    }
+    u8 t1 = mSubMixerIndex;
+    if (t1 < t0->mCurrentSubMixerNum) {
+        u8 t2 = mFaderIndex;
+        if (static_cast<unsigned int>(t2) < static_cast<unsigned int>(t0->mFaderNum)) {
+            MtObject* t3 = t0->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t2) >> 5];
+            *static_cast<rSoundSubMixer*>(t3)->mpaEqNo[static_cast<unsigned char>(t1 + (t2 * 8))] = eqNo;
+            static_cast<rSoundSubMixer*>(t3)->mpaEqNo[static_cast<unsigned char>(t2 * 8)][t1] = eqNo;
+            static_cast<rSoundSubMixer*>(t3)->mpCalc[static_cast<unsigned char>(t2 * 8)] = true;
+            t0->mCalcSendSubMixer.mActive = true;
+        }
+    }
 }
 
 s8 uSoundSubMixer::CurrentSubMixer::CurrentFader::getEffectNo() {
@@ -966,9 +1001,23 @@ s8 uSoundSubMixer::CurrentSubMixer::CurrentFader::getEffectNo() {
     return -2;
 }
 
-__attribute__((weak)) void uSoundSubMixer::CurrentSubMixer::CurrentFader::setEffectNo(s8 effectNo) {
-    DDON_STUB("uSoundSubMixer::CurrentSubMixer::CurrentFader::setEffectNo")
-    /* stub */
+void uSoundSubMixer::CurrentSubMixer::CurrentFader::setEffectNo(s8 effectNo) {
+    // Approximate from the ELF
+    uSoundSubMixer* t0 = mpSoundSubMixer;
+    if (t0 == nullptr) {
+        return;
+    }
+    u8 t1 = mSubMixerIndex;
+    if (t1 < t0->mCurrentSubMixerNum) {
+        u8 t2 = mFaderIndex;
+        if (static_cast<unsigned int>(t2) < static_cast<unsigned int>(t0->mFaderNum)) {
+            MtObject* t3 = t0->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(t2) >> 5];
+            *static_cast<rSoundSubMixer*>(t3)->mpaEffectNo[static_cast<unsigned char>(t1 + (t2 * 8))] = effectNo;
+            static_cast<rSoundSubMixer*>(t3)->mpaEffectNo[static_cast<unsigned char>(t2 * 8)][t1] = effectNo;
+            static_cast<rSoundSubMixer*>(t3)->mpCalc[static_cast<unsigned char>(t2 * 8)] = true;
+            t0->mCalcSendSubMixer.mActive = true;
+        }
+    }
 }
 
 inline uSoundSubMixer::CurrentSubMixer::CurrentFader::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

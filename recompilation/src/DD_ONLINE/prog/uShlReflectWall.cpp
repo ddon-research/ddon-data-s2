@@ -8,6 +8,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "cpLockOn.h"
 #include "cpShlShotCtrl.h"
 #include "sEffectExt.h"
 #include "sLockOnManager.h"

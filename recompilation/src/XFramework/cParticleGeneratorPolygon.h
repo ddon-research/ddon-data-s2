@@ -24,12 +24,16 @@ class uSynchroAdhesion;
 
 // Declarations
 class cParticleGeneratorAdhesion;
+class cParticleGeneratorAxisPolygon;
+class cParticleGeneratorClothPolygon;
+class cParticleGeneratorLitePolygon;
 class cParticleGeneratorPolygon;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
+using f32 = float;
 using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
@@ -124,7 +128,144 @@ public:
     static MyDTI DTI;
 };
 
+class cParticleGeneratorAxisPolygon : public cParticleGeneratorPolygon
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cParticleGeneratorAxisPolygon();
+    virtual ~cParticleGeneratorAxisPolygon();
+    virtual bool constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo);  // vtable slot 6
+    virtual void initParam();  // vtable slot 8
+    virtual void draw(cDraw* pDraw, s32 Transparency, u8*);  // vtable slot 21
+protected:
+    virtual bool initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param);  // vtable slot 23
+    virtual bool moveParticleLoop();  // vtable slot 24
+private:
+    bool moveParticleAxisPolygon(cParticle* pParticle);
+    void drawParticleAxisPolygonLoop(cDraw* pDraw, s32 Transparency);
+    void drawParticleCullingAxisPolygonLoop(cDraw* pDraw, s32 Transparency);
+public:
+    static MyDTI DTI;
+};
+
+class cParticleGeneratorClothPolygon : public cParticleGeneratorPolygon
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cParticleGeneratorClothPolygon();
+    virtual ~cParticleGeneratorClothPolygon();
+    virtual bool constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo);  // vtable slot 6
+    virtual void initParam();  // vtable slot 8
+    virtual bool allocMemory();  // vtable slot 15
+    virtual void applyWorldOffset(const MtVector3& Offset);  // vtable slot 17
+    virtual void draw(cDraw* pDraw, s32 Transparency, u8* pDrawBuff);  // vtable slot 21
+protected:
+    virtual bool initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param);  // vtable slot 23
+    virtual bool moveParticleLoop();  // vtable slot 24
+private:
+    bool moveParticleClothPolygon(cParticle* pParticle);
+    void calcClothPolygonVec(MtVector3* pVecArray, const MtMatrix& Wmat, f32 Width, f32 FoldDist);
+    void drawParticleClothPolygonLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff);
+    void drawParticleCullingClothPolygonLoop(cDraw* pDraw, s32 Transparency, u8* pDrawBuff);
+    void setClothPolygonVertex(cPolygon* pPolygon, MtVector3* pPosBuff, const MtMatrix& Wmat);
+public:
+    static MyDTI DTI;
+};
+
+class cParticleGeneratorLitePolygon : public cParticleGeneratorPolygon
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cParticleGeneratorLitePolygon();
+    virtual ~cParticleGeneratorLitePolygon();
+    virtual bool constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo);  // vtable slot 6
+    virtual void initParam();  // vtable slot 8
+    virtual void draw(cDraw* pDraw, s32 Transparency, u8*);  // vtable slot 21
+protected:
+    virtual bool initParticle(cParticle* pParticle, cParticleGenerator::ParticleParam& Param);  // vtable slot 23
+    virtual bool moveParticleLoop();  // vtable slot 24
+private:
+    bool moveParticleLitePolygon(cParticle* pParticle);
+public:
+    static MyDTI DTI;
+};
+
 inline void* cParticleGeneratorAdhesion::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cParticleGeneratorAxisPolygon::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cParticleGeneratorClothPolygon::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cParticleGeneratorLitePolygon::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
@@ -138,6 +279,18 @@ inline void* cParticleGeneratorPolygon::operator new(size_t sz, void* p_addr) {
 
 inline void cParticleGeneratorAdhesion::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cParticleGeneratorAdhesion::DTI)->memFree(p_addr);
+}
+
+inline void cParticleGeneratorAxisPolygon::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cParticleGeneratorAxisPolygon::DTI)->memFree(p_addr);
+}
+
+inline void cParticleGeneratorClothPolygon::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cParticleGeneratorClothPolygon::DTI)->memFree(p_addr);
+}
+
+inline void cParticleGeneratorLitePolygon::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cParticleGeneratorLitePolygon::DTI)->memFree(p_addr);
 }
 
 inline void cParticleGeneratorPolygon::operator delete(void* p_addr) {

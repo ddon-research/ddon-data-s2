@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cCameraGameTps.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -30,10 +31,15 @@
 #include "uCameraGame.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+cCamExParamTps2::~cCamExParamTps2() {
+    // Approximate from the ELF
+}
 
 const MtDTI& cCamExParamTps::getDTI() const {
     return cCamExParamTps::DTI;
@@ -69,8 +75,13 @@ cCamExParamTps::~cCamExParamTps() {
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamTps::createCamImpInstance(uCameraGame* pCamera) const {
-    DDON_STUB("cCamExParamTps::createCamImpInstance")
-    return nullptr;
+    cCamImpBase* pImp = new (16) cCamImpTps();
+    constexpr size_t t1 = 0x20;
+    constexpr size_t t2 = 0x8;
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<u8*>(pImp) + t1) = this;
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<u8*>(pImp) + t2) = pCamera;
+    return pImp;
 }
 
 __attribute__((weak)) void cCamExParamTps::copy(const cCamExParam* pParam) {
@@ -119,13 +130,14 @@ void cCamExParamTps2::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mEnableLargeCorrect", &mEnableLargeCorrect, 0u, 0u);
 }
 
-cCamExParamTps2::~cCamExParamTps2() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) cCamImpBase* cCamExParamTps2::createCamImpInstance(uCameraGame* pCamera) const {
-    DDON_STUB("cCamExParamTps2::createCamImpInstance")
-    return nullptr;
+    cCamImpTps* t1 = new (16) cCamImpTps();
+    constexpr size_t t2 = 0x20;
+    constexpr size_t t3 = 0x8;
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<u8*>(t1) + t2) = this;
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<u8*>(t1) + t3) = pCamera;
+    return t1;
 }
 
 __attribute__((weak)) void cCamExParamTps2::copy(const cCamExParam* pParam) {

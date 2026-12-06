@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "nMenuKeyConfig.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtObject.h"
@@ -94,8 +95,17 @@ __attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::init() {
 }
 
 __attribute__((weak)) void nMenuKeyConfig::KeyCustomManagers::init(const nMenuKeyConfig::KeyCustomManagers& source) {
-    DDON_STUB("nMenuKeyConfig::KeyCustomManagers::init")
-    /* stub */
+    for (u32 i = 0; i < 3; ++i) {
+        cKeyCustomManager* const new_key_custom_manager = new (16u) cKeyCustomManager();
+        if (new_key_custom_manager != nullptr) {
+            mKeyCustomManagers[i] = new_key_custom_manager;
+            cKeyCustomManager* const key_custom_manager = source.mKeyCustomManagers[i];
+            if (key_custom_manager != nullptr) {
+                *new_key_custom_manager = *key_custom_manager;
+                new_key_custom_manager->checkOverlap();
+            }
+        }
+    }
 }
 
 void nMenuKeyConfig::KeyCustomManagers::release() {

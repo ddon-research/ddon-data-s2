@@ -32,44 +32,6 @@ void MtArray::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_CLASSREF, "mpArray", reinterpret_cast<MT_MFUNC>(&::MtArray::getClass), reinterpret_cast<MT_MFUNC>(&::MtArray::setClass), 160u, reinterpret_cast<MT_MFUNC>(&::MtArray::length), reinterpret_cast<MT_MFUNC>(&::MtArray::setCount));
 }
 
-__attribute__((noinline)) MtArray::~MtArray() {
-    // Approximate from the ELF
-    if (mAutoDelete) {
-        if (mLength != 0) {
-            u32 v0_0 = mLength;
-            unsigned int i0_3 = 0;
-            u32 v1_0;
-            for (;;) {
-                if (mpArray[i0_3] == nullptr) {
-                    v1_0 = v0_0;
-                } else {
-                    delete mpArray[i0_3];
-                    v1_0 = mLength;
-                }
-                if ((i0_3 + 1u) < v1_0) {
-                    v0_0 = v1_0;
-                    i0_3 += 1u;
-                } else {
-                    break;
-                }
-            }
-        }
-        if (mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mpArray));
-        }
-        mpArray = nullptr;
-        mLength = 0;
-        mBufsiz = 0;
-    } else {
-        if (mpArray != nullptr) {
-            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mpArray));
-        }
-    }
-    mpArray = nullptr;
-    mLength = 0;
-    mBufsiz = 0;
-}
-
 static auto ddon_emit_0x01be71d0 __attribute__((used)) = &MtArray::setAutoDelete;
 
 static auto ddon_emit_0x01be71c0 __attribute__((used)) = &MtArray::isAutoDelete;

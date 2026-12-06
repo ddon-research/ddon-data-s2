@@ -5,7 +5,10 @@
 
 // Dependencies
 #include "../MT/MtColor.h"
+#include "../MT/MtLogisticMap.h"
 #include "../MT/MtMath.h"
+#include "../MT/MtPrimitive2D.h"
+#include "cPrim.h"
 #include "nEffect.h"
 #include "nPrim.h"
 #include "rEffectAnim.h"
@@ -15,27 +18,48 @@
 class MtColor;
 struct MtFloat2;
 struct MtFloat3;
+class MtLogisticMap;
 class MtMatrix;
+class MtRangeF;
+class MtRangeU16;
 class MtVector3;
+class MtVector4;
 class cClothPolygonDrawParam;
 class cClothZigzag;
 class cEffectAnim;
+class cEffectUnitGenerator;
 class cParticleGenerator;
+class cParticleGeneratorPolygonStrip;
+class cParticleGeneratorTrail;
+class cParticleSpotLight;
 class cPrim;
 class cUnit;
 namespace nEffect { class SimpleCurve; }
 namespace nPrim { struct Material; }
+namespace nPrim { struct Rect; }
 class rEffectAnim;
 
 // Declarations
+class cBillboard;
+class cBillboardStrip;
 class cClothChain;
 class cClothCurve;
 class cClothStraight;
 class cClothVertex;
 class cEffectChain;
+class cEffectClothPolygon;
+class cEffectLineFix;
+class cEffectLineFixEnd;
+class cEffectLineLength;
+class cEffectLineZigzag;
 class cEffectStrip;
+class cFilterParticle;
+class cLightParticle;
+class cLightShaft;
+class cLine;
 class cLineParticle;
 class cMatrixParticle;
+class cModelParticle;
 class cParticle;
 class cParticleAnimParam;
 class cParticleLifeCommon;
@@ -52,6 +76,13 @@ class cParticleMovePathLine;
 class cParticleMovePathStrip;
 class cParticleMoveSpin;
 class cPolygon;
+class cPolygonStrip;
+class cPolyline;
+class cPrimDrawParam;
+class cPrimModel;
+class cSizeBillboard;
+class cTexline;
+class cTrail;
 
 // Type aliases from DWARF
 using f32 = float;
@@ -160,6 +191,80 @@ public:
     MtVector3 mWorldPos;  // offset: 0x80
 };
 
+class cEffectClothPolygon : public cEffectChain
+{
+public:
+    void initClothPolygonVec(const MtVector3& Pos, MtVector3* pVecArray);
+    void moveClothPolygonVec(const MtVector3& Pos, MtVector3* pVecArray, bool ResetFlag);
+    void initClothPolygonChain(rEffectList::EFL_PARAM_CHAIN* pChainParam, f32 Length, const MtVector3& Vec, const MtVector3& ForceVec);
+    void initClothPolygonBlendChain(rEffectList::EFL_PARAM_CHAIN* pChainParam, f32 Length, const MtVector3& Vec0, const MtVector3& Vec1, const MtVector3& ForceVec);
+    void calcClothPolygonChain(MtVector3* pOfs, MtVector3* pSpd, const MtVector3& AccelerationVec, f32 Length, const MtVector3& ForceVec, u32 ChainNo);
+    void calcClothPolygonChainForce(MtVector3* pOfs, MtVector3* pSpd, const MtVector3& AccelerationVec, f32 Length, const MtVector3& ForceVec, u32 ChainNo);
+    void calcClothPolygonBlendChain(MtVector3* pOfs, MtVector3* pSpd, const MtVector3& AccelerationVec0, const MtVector3& AccelerationVec1, f32 Length, const MtVector3& ForceVec, u32 ChainNo);
+    void calcClothPolygonBlendChainForce(MtVector3* pOfs, MtVector3* pSpd, const MtVector3& AccelerationVec0, const MtVector3& AccelerationVec1, f32 Length, const MtVector3& ForceVec, u32 ChainNo);
+    void updateClothPolygonWave();
+    f32 calcClothPolygonChainWaveForce(u32);
+    MtVector3 calcClothPolygonWaveForceVec(u32, f32);
+    void calcClothPolygonChainRestraint();
+    void setBuffSize();
+    MtVector3* getClothPolygonSpd(u32 ChainNo) const;
+    MtVector3* getClothPolygonOfs(u32 ChainNo) const;
+    MtVector3* getClothPolygonWorldPos(u32 ChainNo) const;
+    f32* getChainWaveParamTop() const;
+    f32 getChainWaveParam(u32) const;
+    f32* getVertexWaveParamTop() const;
+    f32 getVertexWaveParam(u32) const;
+    void applyClothPolygonWorldOffset(const MtVector3& Offset);
+public:
+    u32 mChainNum : 8;  // offset: 0x90
+    u32 mWaveFlag : 8;  // offset: 0x90
+    u32 mVertexBuffSize : 16;  // offset: 0x90
+    u32 mChainWaveParamOffset : 16;  // offset: 0x94
+    u32 mVertexWaveParamOffset : 16;  // offset: 0x94
+    f32 mVertexMaxCoef;  // offset: 0x98
+    f32 mFoldDist;  // offset: 0x9c
+    f32 mChainWaveForce;  // offset: 0xa0
+    f32 mVertexWaveForce;  // offset: 0xa4
+    u32 mClothPolygon3298;  // offset: 0xa8
+    u32 mClothPolygon329c;  // offset: 0xac
+    MtRangeF mChainWaveSpeed;  // offset: 0xb0
+    MtRangeF mVertexWaveSpeed;  // offset: 0xb8
+    MtLogisticMap mChainWaveCycle;  // offset: 0xc0
+    MtLogisticMap mVertexWaveCycle;  // offset: 0xc8
+    MtVector3 mNorm;  // offset: 0xd0
+};
+
+class cEffectLineFix
+{
+public:
+    MtVector3 mRot[2];  // offset: 0x0
+    MtVector3 mRotAdd;  // offset: 0x20
+    MtVector3 mModelScale[2];  // offset: 0x30
+    MtVector3 mModelScaleAdd;  // offset: 0x50
+};
+
+class cEffectLineLength
+{
+public:
+    MtVector3 mRot[2];  // offset: 0x0
+    MtVector3 mRotAdd;  // offset: 0x20
+    f32 mLength[2];  // offset: 0x30
+    f32 mLengthAdd;  // offset: 0x38
+    u32 mLineLength323c;  // offset: 0x3c
+};
+
+class cEffectLineZigzag : public cEffectLineLength
+{
+public:
+    MtVector3 mModelScale[2];  // offset: 0x40
+    MtVector3 mModelScaleAdd;  // offset: 0x60
+    MtVector3 mVertexAmplitude;  // offset: 0x70
+    u32 mVertexRandCtr;  // offset: 0x80
+    u32 mVertexUpdateTimer;  // offset: 0x84
+    u32 mLineZigzag3288;  // offset: 0x88
+    u32 mLineZigzag328c;  // offset: 0x8c
+};
+
 class cEffectStrip
 {
 public:
@@ -181,7 +286,10 @@ public:
 
 class cParticle
 {
+    friend class cEffectUnitGenerator;
     friend class cParticleGenerator;
+    friend class cParticleGeneratorPolygonStrip;
+    friend class cParticleGeneratorTrail;
 public:
     enum PTCL_STATUS
     {
@@ -478,6 +586,213 @@ public:
     cEffectStrip mStrip;  // offset: 0x20
 };
 
+class cPrimDrawParam
+{
+public:
+    cPrimDrawParam(s32 OtDepth, s32 Zofs);
+public:
+    MtVector4 mParam;  // offset: 0x0
+    MtColor mColor[2];  // offset: 0x10
+    u32 mIntensity;  // offset: 0x18
+    s32 mOtDepth;  // offset: 0x1c
+    s32 mZofs;  // offset: 0x20
+    u32 mDrawBuffOffset;  // offset: 0x24
+    u32 mSplineDivideNum;  // offset: 0x28
+    u32 mLayerDivideNum;  // offset: 0x2c
+};
+
+class cSizeBillboard : public cParticle
+{
+public:
+    void initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
+    void initSrcColor(const MtColor& Color);
+    void initSrcColorKeyframeRate(u32 Rate);
+    void initColor(const MtColor& Color);
+    void initAngle(f32 Angle, f32 AngleAdd);
+    void initWidth(f32 Width, f32 WidthAdd, f32 Coef);
+    void initHeight(f32 Height, f32 HeightAdd, f32 Coef);
+    cEffectAnim* getAnim();
+    f32 getPatNoKeyframeRate() const;
+    const MtColor& getSrcColor() const;
+    const MtColor& getCurColor() const;
+    MtColor* getCurColorPtr();
+    u32 getSrcColorKeyframeRate() const;
+    f32 getOldAngle() const;
+    f32 getAngleAdd() const;
+    f32 getWidthAdd() const;
+    f32 getHeightAdd() const;
+    f32 getNextWidth() const;
+    f32 getNextHeight() const;
+    void setSrcColor(const MtColor& Color);
+    void setCurColor(const MtColor& Color);
+    void setCurAngle(f32 Angle);
+    void setAngleAdd(f32 AngleAdd);
+    void setCurWidth(f32 Width, f32 Coef);
+    void setCurHeight(f32 Height, f32 Coef);
+    void updatePatNoRate();
+    void updateCurColor();
+    nPrim::Rect getSeqPatRect(rEffectAnim* pAnim, f32 InpRate) const;
+    MtColor interpolateColor(s32 IntInpRate) const;
+    MtVector4 interpolateParam(f32 InpRate) const;
+    f32 interpolateAngle(f32 InpRate) const;
+protected:
+    cEffectAnim mAnim;  // offset: 0x78
+    MtVector4 mParam[2];  // offset: 0x90
+    f32 mPatNoRate[2];  // offset: 0xb0
+    MtColor mColor[2];  // offset: 0xb8
+    f32 mAngle[2];  // offset: 0xc0
+    MtColor mSrcColor;  // offset: 0xc8
+    u32 mSrcColorKeyframeRate : 16;  // offset: 0xcc
+    u32 mSizeBillboard16ae : 16;  // offset: 0xcc
+    f32 mPatNoKeyframeRate;  // offset: 0xd0
+    f32 mAngleAdd;  // offset: 0xd4
+    f32 mWidthAdd;  // offset: 0xd8
+    f32 mHeightAdd;  // offset: 0xdc
+};
+
+class cTrail : public cParticle
+{
+public:
+    void initTrail(rEffectList::EFL_PARTICLE_TRAIL* pTrailParam);
+    void initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
+    void initTexScrollWorkOffset(u32 Offset);
+    void initSrcColor(const MtColor& Color);
+    void initSrcColorKeyframeRate(u32 Rate);
+    void initColor(const MtColor& Color);
+    void initSrcSize(f32 Size);
+    void initSize(f32 Size);
+    void initPatRepeatCoef(f32 Coef);
+    void initVertexSizeAdd(f32 SizeAdd);
+    void initVertexSizeWaitFrame(u32 WaitFrame);
+    void initVertexAppearFrame(u32 AppearFrame);
+    void initVertexKeepFrame(u32 KeepFrame);
+    void initVertexVanishFrame(u32 VanishFrame);
+    void initZigzagScale(f32 Scale);
+    cEffectAnim* getAnim();
+    u32 getTrailOfsNum() const;
+    u32 getSamplingInterval() const;
+    u32 getLastSamplingTimer() const;
+    const MtColor& getSrcColor() const;
+    const MtColor& getCurColor() const;
+    MtColor* getCurColorPtr();
+    f32 getPatNoKeyframeRate() const;
+    u32 getSrcColorKeyframeRate() const;
+    u32 getTexScrollWorkOffset() const;
+    bool isTexScroll() const;
+    f32 getPatRepeatCoef() const;
+    f32 getVanishLength() const;
+    f32 getSrcSize() const;
+    f32 getSrcVtxSizeAdd() const;
+    u32 getVertexSizeWaitFrame() const;
+    u32 getVertexAppearFrame() const;
+    u32 getVertexKeepFrame() const;
+    u32 getVertexVanishFrame() const;
+    f32 getZigzagScale() const;
+    const MtVector3& getZigzagVector() const;
+    bool isSamplingUpdateEnable() const;
+    bool isTrailKeepHold() const;
+    bool isVertexProcessing() const;
+    bool isUpdateSizeOnFinish() const;
+    bool isUpdateLifeOnFinish() const;
+    bool isFollowTailPosition() const;
+    void setSrcColor(const MtColor& Color);
+    void setCurColor(const MtColor& Color);
+    void setSrcSize(f32);
+    void setCurSize(f32 Size);
+    void setLastSamplingTimer(u32 Timer);
+    void addVanishLength(f32 Length);
+    void setZigzagVector(const MtVector3& Zigzag);
+    void setSamplingUpdateEnable(bool EnableFlag);
+    void setTrailKeepHoldEnable(bool EnableFlag);
+    void updatePatNoRate();
+    void updateCurColor();
+    u32 getCurrentSamplingNum() const;
+    rEffectAnim::SEQ_PAT* getSeqPat(rEffectAnim* pAnim, f32 InpRate) const;
+    MtFloat2 interpolateTexScrollOffset(f32 InpRate) const;
+    MtColor interpolateColor(s32 IntInpRate) const;
+    f32 interpolateSize(f32 InpRate) const;
+    MtRangeU16 calcVertexFrameRange(u32 VertexNum, u32 DivNum) const;
+protected:
+    cEffectAnim mAnim;  // offset: 0x78
+    f32 mPatNoRate[2];  // offset: 0x88
+    f32 mSize[2];  // offset: 0x90
+    MtColor mColor[2];  // offset: 0x98
+    MtColor mSrcColor;  // offset: 0xa0
+    f32 mPatNoKeyframeRate;  // offset: 0xa4
+    u32 mSrcColorKeyframeRate : 16;  // offset: 0xa8
+    u32 mTexScrollWorkOffset : 16;  // offset: 0xa8
+    u32 mTrailMaxOfsNum : 16;  // offset: 0xac
+    u32 mTrailSamplingUpdate : 1;  // offset: 0xac
+    u32 mTrailKeepHold : 1;  // offset: 0xac
+    u32 mTrailVtxEnable : 1;  // offset: 0xac
+    u32 mTrailVtxSizeStop : 1;  // offset: 0xac
+    u32 mTrailVtxLifeStop : 1;  // offset: 0xac
+    u32 mTrailFollowTailPos : 1;  // offset: 0xac
+    u32 mTrail0296 : 2;  // offset: 0xac
+    u32 mTrail0897 : 8;  // offset: 0xac
+    u32 mTrail3298;  // offset: 0xb0
+    u32 mTrail329c;  // offset: 0xb4
+    u32 mSamplingInterval : 16;  // offset: 0xb8
+    u32 mSamplingTimer : 16;  // offset: 0xb8
+    u32 mSizeWaitFrame : 16;  // offset: 0xbc
+    u32 mAppearFrame : 16;  // offset: 0xbc
+    u32 mKeepFrame : 16;  // offset: 0xc0
+    u32 mVanishFrame : 16;  // offset: 0xc0
+    f32 mVanishLength;  // offset: 0xc4
+    f32 mRepeatCoef;  // offset: 0xc8
+    f32 mSrcSize;  // offset: 0xcc
+    f32 mSrcVtxSizeAdd;  // offset: 0xd0
+    f32 mZigzagScale;  // offset: 0xd4
+    MtVector3 mZigzagVector;  // offset: 0xe0
+};
+
+class cBillboard : public cParticle
+{
+public:
+    void initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
+    void initSrcColor(const MtColor& Color);
+    void initSrcColorKeyframeRate(u32 Rate);
+    void initColor(const MtColor& Color);
+    void initSize(f32 Size);
+    void initAngle(f32 Angle, f32 AngleAdd);
+    void initAspectRatio(f32 AspectRatio, f32 AspectRatioAdd);
+    cEffectAnim* getAnim();
+    f32 getPatNoKeyframeRate() const;
+    const MtColor& getSrcColor() const;
+    const MtColor& getCurColor() const;
+    MtColor* getCurColorPtr();
+    u32 getSrcColorKeyframeRate() const;
+    f32 getOldAngle() const;
+    f32 getAngleAdd() const;
+    f32 getOldAspectRatio() const;
+    f32 getAspectRatioAdd() const;
+    void setSrcColor(const MtColor& Color);
+    void setCurColor(const MtColor& Color);
+    void setCurSize(f32 Size);
+    void setCurAngle(f32 Angle);
+    void setAngleAdd(f32 AngleAdd);
+    void setCurAspectRatio(f32 AspectRatio);
+    void updatePatNoRate();
+    void updateCurColor();
+    nPrim::Rect getSeqPatRect(rEffectAnim* pAnim, f32 InpRate) const;
+    u32 getSeqPatIndex(f32 InpRate) const;
+    MtColor interpolateColor(s32 IntInpRate) const;
+    MtVector4 interpolateParam(f32 InpRate) const;
+    u32 interpolateSize(f32 InpRate) const;
+    f32 interpolateAngle(f32 InpRate) const;
+protected:
+    cEffectAnim mAnim;  // offset: 0x78
+    MtVector4 mParam[2];  // offset: 0x90
+    MtColor mColor[2];  // offset: 0xb0
+    MtColor mSrcColor;  // offset: 0xb8
+    u32 mSrcColorKeyframeRate : 16;  // offset: 0xbc
+    u32 mBillboard169e : 16;  // offset: 0xbc
+    f32 mPatNoKeyframeRate;  // offset: 0xc0
+    f32 mAngleAdd;  // offset: 0xc4
+    f32 mAspectRatioAdd;  // offset: 0xc8
+    u32 mBillboard32ac;  // offset: 0xcc
+};
+
 class cClothChain : public cClothStraight
 {
 public:
@@ -518,6 +833,93 @@ public:
     u32 mCurveStatus : 16;  // offset: 0x54
     u32 mClothCurve3258;  // offset: 0x58
     u32 mClothCurve325c;  // offset: 0x5c
+};
+
+class cEffectLineFixEnd
+{
+public:
+    cEffectStrip mStrip;  // offset: 0x0
+    f32 mReleaseDist;  // offset: 0x20
+    u32 mLineFixEnd3214;  // offset: 0x24
+    u32 mLineFixEnd3218;  // offset: 0x28
+    u32 mLineFixEnd321c;  // offset: 0x2c
+};
+
+class cFilterParticle : public cParticle
+{
+public:
+    void initRadialBlurFilter(rEffectList::EFL_PARTICLE_RADIAL_BLUR_FILTER* pRadialBlurFilterParam, f32 LifeRate);
+    void initColorCorrectFilter(rEffectList::EFL_PARTICLE_COLOR_CORRECT_FILTER* pColorCorrectFilterParam, f32 LifeRate);
+    void initGodRaysFilter(rEffectList::EFL_PARTICLE_GOD_RAYS_FILTER* pGodRaysFilterParam, f32 LifeRate);
+    void initBloomFilter(rEffectList::EFL_PARTICLE_BLOOM_FILTER* pBloomFilterParam, f32 LifeRate);
+    void initFilterCommon(rEffectList::EFL_PARTICLE_FILTER* pFilterParam, f32 LifeRate);
+    void moveRadialBlurFilter(rEffectList::EFL_PARTICLE_RADIAL_BLUR_FILTER* pRadialBlurFilterParam, f32 LifeRate);
+    void moveColorCorrectFilter(rEffectList::EFL_PARTICLE_COLOR_CORRECT_FILTER* pColorCorrectFilterParam, f32 LifeRate);
+    void moveGodRaysFilter(rEffectList::EFL_PARTICLE_GOD_RAYS_FILTER* pGodRaysFilterParam, f32 LifeRate);
+    void moveBloomFilter(rEffectList::EFL_PARTICLE_BLOOM_FILTER* pBloomFilterParam, f32 LifeRate);
+    void moveFilterCommon(rEffectList::EFL_PARTICLE_FILTER* pFilterParam, f32 LifeRate);
+    MtVector4 calcRadialBlurFilterColor(rEffectList::EFL_PARTICLE_RADIAL_BLUR_FILTER* pRadialBlurFilterParam, f32 LifeRate);
+    MtVector4 calcColorCorrectFilterColor(rEffectList::EFL_PARTICLE_COLOR_CORRECT_FILTER* pColorCorrectFilterParam, f32 LifeRate);
+    MtVector4 calcGodRaysFilterColor(rEffectList::EFL_PARTICLE_GOD_RAYS_FILTER* pGodRaysFilterParam, f32 LifeRate);
+    MtVector4 calcBloomFilterColor(rEffectList::EFL_PARTICLE_BLOOM_FILTER* pBloomFilterParam, f32 LifeRate);
+    void initSrcColor(const MtColor& Color);
+    void initSrcColorKeyframeRate(u32 Rate);
+    const MtColor& getSrcColor() const;
+    u32 getSrcColorKeyframeRate() const;
+    void setSrcColor(const MtColor& Color);
+    MtVector3 calcFilterColor(const MtVector3& FilterColor);
+    MtVector4 calcFilterColor(const MtVector4& FilterColor);
+    MtVector3 calcFilterGamma(const MtVector3& Gamma, f32 LifeRate) const;
+    MtVector4 interpolateParam(f32 InpRate) const;
+    MtVector4 interpolateColor(f32 InpRate) const;
+    f32 interpolateLifeRate(f32 InpRate) const;
+protected:
+    MtVector4 mParam[2];  // offset: 0x80
+    MtVector4 mColor[2];  // offset: 0xa0
+    f32 mLifeRate[2];  // offset: 0xc0
+    MtColor mSrcColor;  // offset: 0xc8
+    u32 mSrcColorKeyframeRate : 16;  // offset: 0xcc
+    u32 mFilter16ae : 16;  // offset: 0xcc
+};
+
+class cLightParticle : public cParticle
+{
+public:
+    void initLight(rEffectList::EFL_PARTICLE_LIGHT* pLightParam);
+    void initSrcColor(const MtColor& Color);
+    void initSrcColorKeyframeRate(u32 Rate);
+    void initColor(const MtColor& Color);
+    void initAttenuate(f32 AttStart, f32 AttStartAdd, f32 AttEnd, f32 AttEndAdd, f32 Scale);
+    u32 getLightType() const;
+    u32 getLightMode() const;
+    u32 getLightAttribute() const;
+    f32 getLightBalance() const;
+    const MtColor& getSrcColor() const;
+    u32 getSrcColorKeyframeRate() const;
+    void setSrcColor(const MtColor& Color);
+    void setCurColor(const MtColor& Color);
+    void updateCurColor();
+    bool updateSrcAttenuate();
+    void updateCurAttenuate(f32 Scale);
+    MtVector3 calcLightColor(const MtColor& Color);
+    MtVector3 interpolateColor(f32 InpRate) const;
+    f32 interpolateAttenuateStart(f32 InpRate) const;
+    f32 interpolateAttenuateEnd(f32 InpRate) const;
+    MtVector4 interpolateSpotLightAttenuate(cParticleSpotLight* pSpotLight, f32 InpRate) const;
+protected:
+    MtVector3 mColor[2];  // offset: 0x80
+    f32 mAttenuateStart[2];  // offset: 0xa0
+    f32 mAttenuateEnd[2];  // offset: 0xa8
+    MtColor mSrcColor;  // offset: 0xb0
+    u32 mSrcColorKeyframeRate : 16;  // offset: 0xb4
+    u32 mLightType : 8;  // offset: 0xb4
+    u32 mLightMode : 8;  // offset: 0xb4
+    u32 mLightAttribute;  // offset: 0xb8
+    f32 mLightBalance;  // offset: 0xbc
+    f32 mSrcAttenuateStart;  // offset: 0xc0
+    f32 mSrcAttenuateEnd;  // offset: 0xc4
+    f32 mSrcAttenuateStartAdd;  // offset: 0xc8
+    f32 mSrcAttenuateEndAdd;  // offset: 0xcc
 };
 
 class cLineParticle : public cParticle
@@ -585,6 +987,75 @@ protected:
     MtVector3 mRot[2];  // offset: 0x80
     MtVector3 mDir[2];  // offset: 0xa0
     MtVector3 mRotAdd;  // offset: 0xc0
+};
+
+class cModelParticle : public cMatrixParticle
+{
+public:
+    bool initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param, u32 PatAnimFlag);
+    void initPartsNo(f32 PartsNo, f32 PartsSpeed, u32 PrimitiveNo);
+    void initSrcColor(const MtColor& Color);
+    void initSrcColorKeyframeRate(u32 Rate);
+    void initColor(const MtColor& Color);
+    void initModelScale(const MtVector3& Scale, const MtVector3& ScaleAdd);
+    void initModelAnimFlag(u32 AnimFlag);
+    void initTexScrollWorkOffset(u32 Offset);
+    void initSubTexScrollWorkOffset(u32 Offset, u32 Num, u32 No);
+    void initShadowCastGroup(u32 ShadowCastGroup);
+    cEffectAnim* getAnim();
+    f32 getPatNoKeyframeRate() const;
+    bool isPatAnim() const;
+    u32 getModelAnimFlag() const;
+    f32 getPartsNo() const;
+    f32 getPartsSpeed() const;
+    u32 getPrimitiveNo() const;
+    const MtColor& getSrcColor() const;
+    const MtColor& getCurColor() const;
+    MtColor* getCurColorPtr();
+    u32 getSrcColorKeyframeRate() const;
+    u32 getTexScrollWorkOffset() const;
+    bool isTexScroll() const;
+    bool isSubTexScroll() const;
+    u32 getSubTexScrollWorkOffset() const;
+    u32 getSubTexScrollWorkNum() const;
+    bool isUVControl() const;
+    MtFloat3 getModelScaleKeyframeRate() const;
+    MtVector3 getCurModelScale() const;
+    f32 getEnvMapPower() const;
+    u32 getShadowCastGroup() const;
+    void setPartsNo(f32 PartsNo, u32 PrimitiveNo);
+    void setSrcColor(const MtColor& Color);
+    void setCurColor(const MtColor& Color);
+    void setCurModelScale(const MtVector3& Scale);
+    void setEnvMapPower(f32 EnvMapPower);
+    void updatePatNoRate();
+    void updateCurColor();
+    void updateModelScale();
+    void updateModelScaleAdd(const MtVector3& ModelScaleAddCoef);
+    void interpolateModelTexUVOffset(cPrim::UVOffset* pOffset, rEffectAnim* pAnim, f32 InpRate);
+    MtVector3 interpolateModelScale(f32 InpRate) const;
+    MtColor interpolateColor(s32 IntInpRate) const;
+protected:
+    cEffectAnim mAnim;  // offset: 0xd0
+    f32 mPatNoRate[2];  // offset: 0xe0
+    f32 mPatNoKeyframeRate;  // offset: 0xe8
+    u32 mPatAnimFlag : 8;  // offset: 0xec
+    u32 mModel08cd : 8;  // offset: 0xec
+    u32 mModelAnimFlag : 16;  // offset: 0xec
+    MtVector3 mModelScale[2];  // offset: 0xf0
+    MtColor mColor[2];  // offset: 0x110
+    f32 mEnvMapPower;  // offset: 0x118
+    u32 mTexScrollWorkOffset : 16;  // offset: 0x11c
+    u32 mSubTexScrollWorkOffset : 16;  // offset: 0x11c
+    u32 mPrimitiveNo : 8;  // offset: 0x120
+    u32 mSubTexScrollWorkNum : 2;  // offset: 0x120
+    u32 mTexScrollKeyframe : 2;  // offset: 0x120
+    u32 mShadowCastGroup : 4;  // offset: 0x120
+    u32 mSrcColorKeyframeRate : 16;  // offset: 0x120
+    MtColor mSrcColor;  // offset: 0x124
+    f32 mPartsNo;  // offset: 0x128
+    f32 mPartsSpeed;  // offset: 0x12c
+    MtVector3 mModelScaleAdd;  // offset: 0x130
 };
 
 class cParticleMoveBase : public cParticleMoveCommon
@@ -755,6 +1226,271 @@ protected:
     f32 mWidthAdd;  // offset: 0x114
     f32 mHeightAdd;  // offset: 0x118
     f32 mPatNoKeyframeRate;  // offset: 0x11c
+};
+
+class cPolygonStrip : public cLineParticle
+{
+public:
+    void initPolygonStrip(rEffectList::EFL_PARTICLE_POLYGON_STRIP* pPolygonStripParam);
+    void initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
+    void initRot(const MtVector3& Rot, const MtVector3& RotAdd);
+    void initWidth(f32 Width, f32 WidthAdd);
+    void initOldStripPos();
+    void initTimer(u32 StripTimer, u32 FollowTimer);
+    cEffectAnim* getAnim();
+    f32 getPatNoKeyframeRate() const;
+    const MtVector3& getOldRot() const;
+    const MtVector3& getCurRot() const;
+    const MtVector3& getRotAdd() const;
+    const MtVector3& getCurStripPos(u32 No) const;
+    f32 getWidthAdd() const;
+    f32 getNextWidth() const;
+    u32 getStripTimer() const;
+    void setCurRot(const MtVector3& Rot);
+    void setRotAdd(const MtVector3& RotAdd);
+    void setCurWidth(f32 Width);
+    void updatePatNoRate();
+    void updateOldStripPos(const MtVector3& AxisVec);
+    void updateCurStripPos(const MtVector3& AxisVec);
+    void updateStripTimer();
+    bool updateFollowTimer();
+    void applyWorldOffsetStripPos(const MtVector3& Offset);
+    rEffectAnim::SEQ_PAT* getSeqPat(rEffectAnim* pAnim, f32 InpRate) const;
+    MtVector3 interpolateStripPos(u32 No, f32 InpRate) const;
+    bool interpolateDrawParam(cPrimDrawParam& DrawParam, s32 IntInpRate, s32 Transparency) const;
+protected:
+    cEffectAnim mAnim;  // offset: 0x98
+    f32 mPatNoRate[2];  // offset: 0xa8
+    f32 mPatNoKeyframeRate;  // offset: 0xb0
+    f32 mWidthPlaceRate;  // offset: 0xb4
+    MtVector3 mStripPos[2][2];  // offset: 0xc0
+    MtVector3 mRot[2];  // offset: 0x100
+    f32 mWidth[2];  // offset: 0x120
+    f32 mWidthAdd;  // offset: 0x128
+    u32 mStripTimer : 16;  // offset: 0x12c
+    u32 mFollowTimer : 16;  // offset: 0x12c
+    MtVector3 mRotAdd;  // offset: 0x130
+};
+
+class cPolyline : public cLineParticle
+{
+public:
+    void initPolyline(rEffectList::EFL_PARTICLE_POLYLINE* pPolylineParam);
+    bool initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
+    void initTexScrollWorkOffset(u32 Offset);
+    void initSrcHeadSize(f32 Size, f32 SizeAdd);
+    void initHeadSize(f32 Size);
+    void initSrcPlaceSize(f32 Size, f32 SizeAdd);
+    void initPlaceSize(f32 Size);
+    void initPatRepeatCoef(f32 Coef);
+    cEffectAnim* getAnim();
+    f32 getPatNoKeyframeRate() const;
+    u32 getTexScrollWorkOffset() const;
+    bool isTexScroll() const;
+    f32 getPatRepeatCoef() const;
+    u32 getSizePlaceNo() const;
+    u32 getSizePlaceType() const;
+    bool isSizePlace() const;
+    f32 getSrcHeadSize() const;
+    f32 getSrcHeadSizeAdd() const;
+    f32 getSrcPlaceSize() const;
+    f32 getSrcPlaceSizeAdd() const;
+    f32 getCurHeadSize() const;
+    f32 getCurPlaceSize() const;
+    void setSrcHeadSize(f32 Size);
+    void setSrcPlaceSize(f32 Size);
+    void setCurHeadSize(f32 Size);
+    void setCurPlaceSize(f32 Size);
+    void updatePatNoRate();
+    nPrim::Rect getSeqPatRect(rEffectAnim* pAnim, f32 InpRate) const;
+    MtFloat2 interpolateTexScrollOffset(f32 InpRate) const;
+    f32 interpolateHeadSize(f32 InpRate) const;
+    f32 interpolatePlaceSize(f32 InpRate) const;
+protected:
+    cEffectAnim mAnim;  // offset: 0x98
+    f32 mPatNoRate[2];  // offset: 0xa8
+    f32 mPatNoKeyframeRate;  // offset: 0xb0
+    u32 mSizePlaceNo : 8;  // offset: 0xb4
+    u32 mSizePlaceType : 4;  // offset: 0xb4
+    u32 mPolyline049c : 4;  // offset: 0xb4
+    u32 mPolyline089d : 8;  // offset: 0xb4
+    u32 mTexScrollWorkOffset : 16;  // offset: 0xb8
+    f32 mHeadSize[2];  // offset: 0xbc
+    f32 mPlaceSize[2];  // offset: 0xc4
+    f32 mSrcHeadSize;  // offset: 0xcc
+    f32 mSrcHeadSizeAdd;  // offset: 0xd0
+    f32 mSrcPlaceSize;  // offset: 0xd4
+    f32 mSrcPlaceSizeAdd;  // offset: 0xd8
+};
+
+class cPrimModel : public cMatrixParticle
+{
+public:
+    void initPrimModel(rEffectList::EFL_PARTICLE_PRIM_MODEL* pPrimModelParam);
+    bool initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
+    void initTexScrollWorkOffset(u32 Offset);
+    void initSrcHeadColor(const MtColor& Color);
+    void initSrcHeadColorKeyframeRate(u32 Rate);
+    void initHeadColor(const MtColor& Color);
+    void initSrcPlaceColor(const MtColor& Color);
+    void initSrcPlaceColorKeyframeRate(u32 Rate);
+    void initPlaceColor(const MtColor& Color);
+    void initModelScale(const MtVector3& Scale, const MtVector3& ScaleAdd);
+    void initUpperRadius(f32 Radius, f32 RadiusAdd);
+    void initLowerRadius(f32 Radius, f32 RadiusAdd);
+    void initUpperHeight(f32 Height, f32 HeightAdd);
+    void initLowerHeight(f32 Height, f32 HeightAdd);
+    cEffectAnim* getAnim();
+    f32 getPatNoKeyframeRate() const;
+    u32 getTexScrollWorkOffset() const;
+    bool isTexScroll() const;
+    s32 getColorPlaceNo() const;
+    u32 getColorPlaceType() const;
+    bool isColorPlace() const;
+    const MtColor& getSrcHeadColor() const;
+    const MtColor& getCurHeadColor() const;
+    u32 getSrcHeadColorKeyframeRate() const;
+    const MtColor& getSrcPlaceColor() const;
+    const MtColor& getCurPlaceColor() const;
+    u32 getSrcPlaceColorKeyframeRate() const;
+    MtColor* getCurColorPtr();
+    MtFloat3 getModelScaleKeyframeRate() const;
+    MtVector3 getCurModelScale() const;
+    f32 getUpperRadiusKeyframeRate() const;
+    f32 getLowerRadiusKeyframeRate() const;
+    f32 getUpperHeightKeyframeRate() const;
+    f32 getLowerHeightKeyframeRate() const;
+    void setSrcHeadColor(const MtColor& Color);
+    void setCurHeadColor(const MtColor& Color);
+    void setSrcPlaceColor(const MtColor& Color);
+    void setCurPlaceColor(const MtColor& Color);
+    void setCurModelScale(const MtVector3& Scale);
+    void setCurUpperRadius(f32 Size);
+    void setCurLowerRadius(f32 Size);
+    void setCurUpperHeight(f32 Size);
+    void setCurLowerHeight(f32 Size);
+    void updatePatNoRate();
+    void updateCurHeadColor();
+    void updateCurPlaceColor();
+    void updateModelScale();
+    void updateUpperRadius();
+    void updateLowerRadius();
+    void updateUpperHeight();
+    void updateLowerHeight();
+    rEffectAnim::SEQ_PAT* getSeqPat(rEffectAnim* pAnim, f32 InpRate) const;
+    MtFloat2 interpolateTexScrollOffset(f32 InpRate) const;
+    MtVector3 interpolateModelScale(f32 InpRate) const;
+    bool interpolateDrawParam(cPrimDrawParam& DrawParam, f32 InpRate, s32 IntInpRate, s32 Transparency) const;
+protected:
+    cEffectAnim mAnim;  // offset: 0xd0
+    MtVector3 mModelScale[2];  // offset: 0xe0
+    MtVector4 mParam[2];  // offset: 0x100
+    MtColor mColor[2][2];  // offset: 0x120
+    f32 mPatNoRate[2];  // offset: 0x130
+    u32 mTexScrollWorkOffset : 16;  // offset: 0x138
+    u32 mColorPlaceNo : 16;  // offset: 0x138
+    u32 mColorPlaceType : 4;  // offset: 0x13c
+    u32 mPrimModel0411c : 4;  // offset: 0x13c
+    u32 mPrimModel0811d : 8;  // offset: 0x13c
+    u32 mPrimModel0811e : 8;  // offset: 0x13c
+    u32 mPrimModel0811f : 8;  // offset: 0x13c
+    MtColor mSrcHeadColor;  // offset: 0x140
+    MtColor mSrcPlaceColor;  // offset: 0x144
+    u32 mSrcHeadColorKeyframeRate : 16;  // offset: 0x148
+    u32 mSrcPlaceColorKeyframeRate : 16;  // offset: 0x148
+    f32 mPatNoKeyframeRate;  // offset: 0x14c
+    MtVector3 mModelScaleAdd;  // offset: 0x150
+    f32 mRadiusAdd[2];  // offset: 0x160
+    f32 mHeightAdd[2];  // offset: 0x168
+};
+
+class cTexline : public cLineParticle
+{
+public:
+    void initTexline(rEffectList::EFL_PARTICLE_TEXLINE* pTexlineParam);
+    void initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
+    cEffectAnim* getAnim();
+    f32 getPatNoKeyframeRate() const;
+    void updatePatNoRate();
+    rEffectAnim::SEQ_PAT* getSeqPat(rEffectAnim* pAnim, f32 InpRate) const;
+protected:
+    cEffectAnim mAnim;  // offset: 0x98
+    f32 mPatNoRate[2];  // offset: 0xa8
+    f32 mPatNoKeyframeRate;  // offset: 0xb0
+    u32 mTexline329c;  // offset: 0xb4
+};
+
+class cBillboardStrip : public cLineParticle
+{
+public:
+    void initBillboardStrip(rEffectList::EFL_PARTICLE_BILLBOARD_STRIP* pBillboardStripParam);
+    void initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
+    void initSize(f32 Size);
+    void initAngle(f32 Angle, f32 AngleAdd);
+    void initAspectRatio(f32 AspectRatio, f32 AspectRatioAdd);
+    cEffectAnim* getAnim();
+    f32 getPatNoKeyframeRate() const;
+    f32 getOldAngle() const;
+    f32 getAngleAdd() const;
+    f32 getOldAspectRatio() const;
+    f32 getAspectRatioAdd() const;
+    u32 getVertexInterpolateNum() const;
+    void setCurSize(f32 Size);
+    void setCurAngle(f32 Angle);
+    void setAngleAdd(f32 AngleAdd);
+    void setCurAspectRatio(f32 AspectRatio);
+    void updatePatNoRate();
+    nPrim::Rect getSeqPatRect(rEffectAnim* pAnim, f32 InpRate) const;
+    bool interpolateDrawParam(cPrimDrawParam& DrawParam, f32 InpRate, s32 IntInpRate, s32 Transparency) const;
+    void draw(cPrim* pPrim, MtVector3* pPos, u32 VertexNum, const nPrim::Rect& Rect, const cPrimDrawParam& DrawParam);
+protected:
+    cEffectAnim mAnim;  // offset: 0x98
+    MtVector4 mParam[2];  // offset: 0xb0
+    f32 mPatNoKeyframeRate;  // offset: 0xd0
+    f32 mAngleAdd;  // offset: 0xd4
+    f32 mAspectRatioAdd;  // offset: 0xd8
+    u32 mVertexInterpolateNum : 8;  // offset: 0xdc
+    u32 mBillboardStrip08bd : 8;  // offset: 0xdc
+    u32 mBillboardStrip08be : 8;  // offset: 0xdc
+    u32 mBillboardStrip08bf : 8;  // offset: 0xdc
+};
+
+class cLightShaft : public cMatrixParticle
+{
+public:
+    void initAnim(rEffectAnim* pAnim, const cParticleAnimParam& Param);
+    void initSrcColor(const MtColor& Color);
+    void initSrcColorKeyframeRate(u32 Rate);
+    void initColor(const MtColor& Color);
+    cEffectAnim* getAnim();
+    f32 getPatNoKeyframeRate() const;
+    const MtColor& getSrcColor() const;
+    const MtColor& getCurColor() const;
+    MtColor* getCurColorPtr();
+    u32 getSrcColorKeyframeRate() const;
+    void setSrcColor(const MtColor& Color);
+    void setCurColor(const MtColor& Color);
+    void updatePatNoRate();
+    void updateCurColor();
+    rEffectAnim::SEQ_PAT* getSeqPat(rEffectAnim* pAnim, f32 InpRate) const;
+    nPrim::Rect getSeqPatRect(rEffectAnim* pAnim, f32 InpRate) const;
+    bool interpolateDrawParam(cPrimDrawParam& DrawParam, f32 InpRate, s32 IntInpRate, s32 Transparency) const;
+    MtVector4 calcLightShaftColor(s32 IntInpRate);
+protected:
+    cEffectAnim mAnim;  // offset: 0xd0
+    f32 mPatNoRate[2];  // offset: 0xe0
+    MtColor mColor[2];  // offset: 0xe8
+    MtColor mSrcColor;  // offset: 0xf0
+    u32 mSrcColorKeyframeRate : 16;  // offset: 0xf4
+    u32 mLightShaft16d6 : 16;  // offset: 0xf4
+    f32 mPatNoKeyframeRate;  // offset: 0xf8
+    u32 mLightShaft32dc;  // offset: 0xfc
+};
+
+class cLine : public cLineParticle
+{
+public:
+    void initLine(rEffectList::EFL_PARTICLE_LINE* pLineParam);
 };
 
 class cParticleMoveAdd : public cParticleMoveBase

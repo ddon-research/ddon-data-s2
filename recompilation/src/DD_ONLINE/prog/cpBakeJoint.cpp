@@ -1,10 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpBakeJoint.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "cBakeModel.h"
 #include "cDDMaterialCtrl.h"
 #include "../../XFramework/cDraw.h"
 #include "../../XFramework/cResource.h"

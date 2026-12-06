@@ -18,6 +18,10 @@ class MtProperty;
 class MtPropertyList;
 class MtStream;
 class MtUI;
+class cBillboard;
+class cBillboardStrip;
+class cLightShaft;
+class cSizeBillboard;
 
 // Declarations
 class cEffectAnim;
@@ -171,6 +175,10 @@ protected:
 
 class cEffectAnim
 {
+    friend class cBillboard;
+    friend class cBillboardStrip;
+    friend class cLightShaft;
+    friend class cSizeBillboard;
 public:
     cEffectAnim();
     void clear();

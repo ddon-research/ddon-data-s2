@@ -1,7 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sSetManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +12,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
@@ -40,6 +43,7 @@
 #include "cpHpDamageCtrl.h"
 #include "cpHugeble.h"
 #include "cpLayout.h"
+#include "cpOmDropItem.h"
 #include "cpOmGather.h"
 #include "ctl_localArray.h"
 #include "nDDOUtility.h"
@@ -69,6 +73,7 @@
 #include "sOmManager.h"
 #include "sPlayerManager.h"
 #include "sQuestManagerExt.h"
+#include "sUnitManager.h"
 #include "sWorkRate.h"
 #include "sWorldOffset.h"
 #include "../../XFramework/uBaseModel.h"
@@ -482,8 +487,12 @@ __attribute__((weak)) void sSetManager::setReleaseMaster(u32 uniqueId) {
 }
 
 __attribute__((weak)) void sSetManager::addRequestCreateContextInfo(u32 Id, u32 UniqueId, s32 EncountArea) {
-    DDON_STUB("sSetManager::addRequestCreateContextInfo")
-    /* stub */
+    CreateContextParam* pParam = new (16u) CreateContextParam;
+    pParam->Id = Id;
+    pParam->UniqueId = UniqueId;
+    pParam->StageNo = sGame::getInstance()->getStageNo();
+    pParam->EncountArea = EncountArea;
+    mRequestCreateContextInfo.add(pParam);
 }
 
 void sSetManager::sendRequestCreateContext() {
@@ -918,8 +927,7 @@ sSetManager::MyDTI sSetManager::DTI("sSetManager", &::cSystem::DTI, 10392ul, 0u,
 sSetManager* sSetManager::mpInstance;
 
 __attribute__((weak)) MtObject* sSetManager::MyDTI::newInstance() const {
-    DDON_STUB("sSetManager::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sSetManager;
 }
 
 const MtDTI& sSetManager::cUnitData::getDTI() const {

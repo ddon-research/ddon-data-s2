@@ -165,9 +165,27 @@ __attribute__((weak)) void cpErosionEnemyBase::setErosionSoundRes(rSoundRequest*
     /* stub */
 }
 
-__attribute__((weak)) void cpErosionEnemyBase::setErosionAttackParam(rAttackParam* pRes, nErosionEnemyBase::EROSION_LEVEL level) {
-    DDON_STUB("cpErosionEnemyBase::setErosionAttackParam")
-    /* stub */
+void cpErosionEnemyBase::setErosionAttackParam(rAttackParam* pRes, nErosionEnemyBase::EROSION_LEVEL level) {
+    if ((mpEnemy->uDDOModel::mUnitId & 1024u) != 0) {
+        return;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (level <= 4) {
+        if (mpErosionAttackParamRes[level] != nullptr) {
+            sObjCollision::getInstance()->releaseAttackParamTable(mpErosionAttackParamRes[level]);
+            if (mpErosionAttackParamRes[level] != nullptr) {
+                mpErosionAttackParamRes[level]->cResource::release();
+                mpErosionAttackParamRes[level] = nullptr;
+            }
+        }
+        mpErosionAttackParamRes[level] = pRes;
+        pRes->addRef();
+        if (mpErosionAttackParamRes[level] != nullptr) {
+            sObjCollision::getInstance()->registAttackParamTable(mpErosionAttackParamRes[level], true);
+        }
+    }
 }
 
 nErosionEnemyBase::EROSION_LEVEL cpErosionEnemyBase::getErosionCurrentLevel() const {

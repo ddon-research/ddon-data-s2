@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "nGUIDraw.h"
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
@@ -11,7 +12,9 @@
 #include "nDraw.h"
 #include "nDrawConstantTable.h"
 #include "nDrawResource.h"
+#include "nDrawTexture.h"
 #include "nGUI.h"
+#include "rTexture.h"
 #include "sGUI.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

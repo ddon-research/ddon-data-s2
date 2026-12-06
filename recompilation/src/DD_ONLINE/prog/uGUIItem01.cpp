@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "uGUIItem01.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
@@ -13,6 +17,7 @@
 #include "../../MT/MtSynchronize.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -259,9 +264,6 @@ const MtDTI& uGUIItem01::getDTI() const {
 
 void* uGUIItem01::operator new(size_t sz, u32 align) {
     return uGUIItem01::getAllocator()->memAlloc(sz, align, uGUIItem01::DTI.getID());
-}
-
-uGUIItem01::~uGUIItem01() {
 }
 
 void uGUIItem01::setup() {
@@ -918,207 +920,515 @@ __attribute__((weak)) u32 uGUIItemBase01::evSendBag(MtObject* pCaller, MtObject*
 
 u32 uGUIItemBase01::evSendsBag(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendsBagFromBox(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_STORAGE;
     mToBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendsBagFromExBox(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
     mToBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendNumBag(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
-        nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
-        p->mToBagType = sItemManager::getInstance()->getItemNetStorageType(nItem::STORAGE_TYPE_GROUP_BAG, p->getResourceParam());
-        _evSend(pCaller, pData, true, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                p->mToBagType = sItemManager::getInstance()->getItemNetStorageType(nItem::STORAGE_TYPE_GROUP_BAG, p->getResourceParam());
+                _evSend(pCaller, pData, true, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendBox(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
-        nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
-        p->mToBagType = nItem::STORAGE_TYPE_STORAGE_ALL;
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                p->mToBagType = nItem::STORAGE_TYPE_STORAGE_ALL;
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendsBox(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendsBoxFromBag(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     mToBagGroup = nItem::STORAGE_TYPE_GROUP_STORAGE;
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendsBoxFromExBox(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
     mToBagGroup = nItem::STORAGE_TYPE_GROUP_STORAGE;
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendNumBox(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
-        nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
-        p->mToBagType = nItem::STORAGE_TYPE_STORAGE_ALL;
-        _evSend(pCaller, pData, true, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                p->mToBagType = nItem::STORAGE_TYPE_STORAGE_ALL;
+                _evSend(pCaller, pData, true, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendEx(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
-        nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
-        p->mToBagType = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                p->mToBagType = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendsExFromBag(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     mToBagGroup = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendsExFromBox(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_STORAGE;
     mToBagGroup = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendNumEx(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
-        nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
-        p->mToBagType = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
-        _evSend(pCaller, pData, true, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                p->mToBagType = nItem::STORAGE_TYPE_STORAGE_EX1_ALL;
+                _evSend(pCaller, pData, true, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendBaggage(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if (pData != nullptr) {
-        if (pData->isKindOf(nGUIItem::cItem::DTI)) {
-            if (mpShareUnit != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpShareUnit) + 3296)) != 7) {
-                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpShareUnit) + 3296)) == 5) {
-                        nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
-                        p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_FREE;
-                    } else {
-                        nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
-                        p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_RENTAL01;
-                    }
-                    _evSend(pCaller, pData, false, true);
-                    return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
                 }
+            } else {
+                if (mpShareUnit == nullptr) {
+                    b2_7 = 1;
+                } else {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpShareUnit) + 3296)) == 7) {
+                        b2_7 = 1;
+                    } else {
+                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpShareUnit) + 3296)) == 5) {
+                            nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                            p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_FREE;
+                        } else {
+                            nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                            p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_RENTAL01;
+                        }
+                        _evSend(pCaller, pData, false, true);
+                        b2_7 = 0;
+                    }
+                }
+                return b2_7;
             }
         }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendsBaggageFreeFromBag(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     mToBagGroup = nItem::STORAGE_TYPE_BAGGAGE_FREE;
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendsBaggageRental00FromBag(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
     mFromBagGroup = nItem::STORAGE_TYPE_GROUP_BAG;
     mToBagGroup = nItem::STORAGE_TYPE_BAGGAGE_RENTAL01;
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItemList::DTI)) {
-        _evSend(pCaller, pData, false, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItemList::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                _evSend(pCaller, pData, false, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendNumBaggageFree(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
-        nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
-        p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_FREE;
-        _evSend(pCaller, pData, true, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_FREE;
+                _evSend(pCaller, pData, true, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 u32 uGUIItemBase01::evSendNumBaggageRental00(MtObject* pCaller, MtObject* pData) {
     // Approximate from the ELF
-    if ((pData != nullptr) && pData->isKindOf(nGUIItem::cItem::DTI)) {
-        nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
-        p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_RENTAL01;
-        _evSend(pCaller, pData, true, true);
-        return 0;
+    u32 b2_7;
+    if (pData == nullptr) {
+        b2_7 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                p->mToBagType = nItem::STORAGE_TYPE_BAGGAGE_RENTAL01;
+                _evSend(pCaller, pData, true, true);
+                b2_7 = 0;
+                return b2_7;
+            }
+        }
+        b2_7 = 1;
     }
-    return 1;
+    return b2_7;
 }
 
 __attribute__((weak)) u32 uGUIItemBase01::evSortMenu(MtObject* pCaller, MtObject* pData) {
@@ -1844,6 +2154,9 @@ uGUIItemBase01::cGUIItem::MyDTI uGUIItemBase01::cGUIItem::DTI("uGUIItemBase01::c
 __attribute__((weak)) MtObject* uGUIItemBase01::cGUIItem::MyDTI::newInstance() const {
     DDON_STUB("uGUIItemBase01::cGUIItem::MyDTI::newInstance")
     return nullptr;
+}
+
+uGUIItem01::~uGUIItem01() {
 }
 
 template MtTypedArray<uGUIItemBase01::cGUIItem>::~MtTypedArray();

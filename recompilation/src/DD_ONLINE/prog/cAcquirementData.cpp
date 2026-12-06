@@ -6,6 +6,7 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "../../XFramework/cResource.h"
@@ -17,6 +18,142 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+const MtDTI& cAcquirement::cCustomSkillData::getDTI() const {
+    return cAcquirement::cCustomSkillData::DTI;
+}
+
+void* cAcquirement::cCustomSkillData::operator new(size_t sz, u32 align) {
+    return ::cAcquirement::cCustomSkillData::getAllocator()->memAlloc(sz, align, ::cAcquirement::cCustomSkillData::DTI.getID());
+}
+
+cAcquirement::cCustomSkillData::cCustomSkillData() {
+    DDON_STUB("cAcquirement::cCustomSkillData::cCustomSkillData")
+    /* stub */
+}
+
+__attribute__((noinline)) cAcquirement::cCustomSkillData::~cCustomSkillData() {
+    DDON_STUB("cAcquirement::cCustomSkillData::~cCustomSkillData")
+    /* stub */
+}
+
+bool cAcquirement::cCustomSkillData::isComplete() const {
+    if (mpData != nullptr) {
+        if (mpMsgInfo != nullptr) {
+            return mpMsgCommand != nullptr;
+        }
+    }
+    return false;
+}
+
+__attribute__((weak)) const rAcquirement::cCustomSkillData* cAcquirement::cCustomSkillData::getDataFromId(u32 skill_id) const {
+    DDON_STUB("cAcquirement::cCustomSkillData::getDataFromId")
+    return nullptr;
+}
+
+const rAcquirement::cCustomSkillData* cAcquirement::cCustomSkillData::getData(u32 index) const {
+    if (mpData != nullptr) {
+        if (index < mpData->getDataNum()) {
+            return mpData->getData(index);
+        }
+    }
+    return nullptr;
+}
+
+u32 cAcquirement::cCustomSkillData::length() const {
+    if (mpData != nullptr) {
+        return mpData->getDataNum();
+    } else {
+        return 0;
+    }
+}
+
+__attribute__((weak)) u32 cAcquirement::cCustomSkillData::getIconId(u32 skill_id) const {
+    DDON_STUB("cAcquirement::cCustomSkillData::getIconId")
+    return {};
+}
+
+__attribute__((weak)) u32 cAcquirement::cCustomSkillData::getNameIndex(u32 skill_id) const {
+    DDON_STUB("cAcquirement::cCustomSkillData::getNameIndex")
+    return {};
+}
+
+__attribute__((weak)) MT_CTSTR cAcquirement::cCustomSkillData::getInfoMsg(u32 skill_id, u32 lv) const {
+    DDON_STUB("cAcquirement::cCustomSkillData::getInfoMsg")
+    return {};
+}
+
+__attribute__((weak)) MT_CTSTR cAcquirement::cCustomSkillData::getCommandMsg(u32 skill_id, u32 lv) const {
+    DDON_STUB("cAcquirement::cCustomSkillData::getCommandMsg")
+    return {};
+}
+
+void cAcquirement::cCustomSkillData::releaseResource() {
+    if (mpData != nullptr) {
+        mpData->release();
+        mpData = nullptr;
+    }
+    if (mpMsgInfo != nullptr) {
+        mpMsgInfo->release();
+        mpMsgInfo = nullptr;
+    }
+    if (mpMsgCommand == nullptr) {
+        return;
+    }
+    mpMsgCommand->release();
+    mpMsgCommand = nullptr;
+}
+
+void cAcquirement::cCustomSkillData::loadResource() {
+    // Approximate from the ELF
+    if (mpData == nullptr) {
+        sArchiveManager* t0 = ::sArchiveManager::getInstance();
+        ARC_TAGID t1 = mTag;
+        mpData = static_cast<rAcquirement::rCustomSkillData*>(t0->createRes(t1, ::rArchiveListArray::convSearchId("RES_ID_COSTOM_SKILL_DATA_CSD"), 129u, false));
+        if (mpMsgInfo == nullptr) {
+            sArchiveManager* t2 = ::sArchiveManager::getInstance();
+            ARC_TAGID t3 = mTag;
+            mpMsgInfo = static_cast<rGUIMessage*>(t2->createRes(t3, ::rArchiveListArray::convSearchId("RES_ID_CUSTOM_SKILL_INFO_GMD"), 129u, false));
+            if (mpMsgCommand == nullptr) {
+                sArchiveManager* t4 = ::sArchiveManager::getInstance();
+                ARC_TAGID t5 = mTag;
+                mpMsgCommand = static_cast<rGUIMessage*>(t4->createRes(t5, ::rArchiveListArray::convSearchId("RES_ID_CUSTOM_SKILL_COMMAND_GMD"), 129u, false));
+            }
+        } else {
+            if (mpMsgCommand == nullptr) {
+                sArchiveManager* t4 = ::sArchiveManager::getInstance();
+                ARC_TAGID t5 = mTag;
+                mpMsgCommand = static_cast<rGUIMessage*>(t4->createRes(t5, ::rArchiveListArray::convSearchId("RES_ID_CUSTOM_SKILL_COMMAND_GMD"), 129u, false));
+            }
+        }
+    } else {
+        if (mpMsgInfo == nullptr) {
+            sArchiveManager* t2 = ::sArchiveManager::getInstance();
+            ARC_TAGID t3 = mTag;
+            mpMsgInfo = static_cast<rGUIMessage*>(t2->createRes(t3, ::rArchiveListArray::convSearchId("RES_ID_CUSTOM_SKILL_INFO_GMD"), 129u, false));
+            if (mpMsgCommand == nullptr) {
+                sArchiveManager* t4 = ::sArchiveManager::getInstance();
+                ARC_TAGID t5 = mTag;
+                mpMsgCommand = static_cast<rGUIMessage*>(t4->createRes(t5, ::rArchiveListArray::convSearchId("RES_ID_CUSTOM_SKILL_COMMAND_GMD"), 129u, false));
+            }
+        } else {
+            if (mpMsgCommand == nullptr) {
+                sArchiveManager* t4 = ::sArchiveManager::getInstance();
+                ARC_TAGID t5 = mTag;
+                mpMsgCommand = static_cast<rGUIMessage*>(t4->createRes(t5, ::rArchiveListArray::convSearchId("RES_ID_CUSTOM_SKILL_COMMAND_GMD"), 129u, false));
+            }
+        }
+    }
+}
+
+inline cAcquirement::cCustomSkillData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAcquirement::cCustomSkillData::MyDTI cAcquirement::cCustomSkillData::DTI("cAcquirement::cCustomSkillData", &::cAcquirement::cSkillDataBase::DTI, 72ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cAcquirement::cCustomSkillData::MyDTI::newInstance() const {
+    DDON_STUB("cAcquirement::cCustomSkillData::MyDTI::newInstance")
+    return nullptr;
+}
 
 const MtDTI& cAcquirement::cNormalSkillData::getDTI() const {
     return cAcquirement::cNormalSkillData::DTI;

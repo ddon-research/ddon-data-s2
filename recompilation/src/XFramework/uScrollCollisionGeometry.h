@@ -260,3 +260,7 @@ inline void* uScrollCollisionGeometry::cGeometryInfo::operator new(size_t sz, vo
 inline void uScrollCollisionGeometry::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uScrollCollisionGeometry::DTI)->memFree(p_addr);
 }
+
+inline void uScrollCollisionGeometry::cGeometryInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uScrollCollisionGeometry::cGeometryInfo::DTI)->memFree(p_addr);
+}

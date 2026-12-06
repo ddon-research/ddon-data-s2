@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "cFurniture.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
@@ -15,6 +17,7 @@
 #include "../../XFramework/cResource.h"
 #include "rFurnitureData.h"
 #include "rFurnitureItem.h"
+#include "rOmParam.h"
 #include "../../XFramework/sArea.h"
 #include "sMyRoom.h"
 #include "../../XFramework/sNetwork.h"
@@ -171,11 +174,11 @@ __attribute__((weak)) void cFurniture::release() {
             if (t0 == nullptr) {
                 v1_0 = v0_0;
             } else {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 24)) == 0) {
+                if (static_cast<Info*>(t0)->mpOmCtrl == nullptr) {
                     v1_0 = v0_0;
                 } else {
-                    sOmManager::getInstance()->releaseOmCtrl(reinterpret_cast<cOmControl*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 24)));
-                    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 24) = 0;
+                    sOmManager::getInstance()->releaseOmCtrl(static_cast<Info*>(t0)->mpOmCtrl);
+                    static_cast<Info*>(t0)->mpOmCtrl = nullptr;
                     v1_0 = mInfoDisp.mLength;
                 }
             }

@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
 #include "sZoneStatus.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"

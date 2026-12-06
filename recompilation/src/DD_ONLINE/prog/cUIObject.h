@@ -165,6 +165,8 @@ inline cUIResource::cUIResource() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cResource.h"
+#include "../../XFramework/rTexture.h"
 
 inline MtAllocator* cTexturePNG::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cTexturePNG::DTI);
@@ -172,6 +174,14 @@ inline MtAllocator* cTexturePNG::getAllocator() {
 
 inline void cTexturePNG::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cTexturePNG::DTI)->memFree(p_addr);
+}
+
+inline void cTexturePNG::releaseTexture() {
+    if (this->mpTex == nullptr) {
+        return;
+    }
+    this->mpTex->::cResource::release();
+    this->mpTex = nullptr;
 }
 
 inline MtAllocator* cUIObject::getAllocator() {

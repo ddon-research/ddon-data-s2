@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uShlArrowRainCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -35,7 +36,7 @@ void cShlParamArrowRainCtrl::createProperty(MtPropertyList& s) {
 void cShlParamArrowRainCtrl::copy(const cShlParamBase* pParamBase) {
     // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
-    isOwnerScaleOffset = static_cast<bool>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pParamBase) + 352));
+    isOwnerScaleOffset = *reinterpret_cast<const bool*>(reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pParamBase) + 352));
     generatorOption = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 392);
     if (shlList.mLength != 0) {
         u32 v0_0 = shlList.mLength;
@@ -75,7 +76,6 @@ inline cShlParamArrowRainCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 cShlParamArrowRainCtrl::MyDTI cShlParamArrowRainCtrl::DTI("cShlParamArrowRainCtrl", &::cShlParamGenerator::DTI, 400ul, 0u, 0u);
 
 MtObject* cShlParamArrowRainCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamArrowRainCtrl;
 }
 

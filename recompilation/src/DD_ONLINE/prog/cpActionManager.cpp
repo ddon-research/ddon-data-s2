@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpActionManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -8,13 +9,16 @@
 #include "cActList.h"
 #include "cAction.h"
 #include "cDelegate.h"
+#include "cHitInfoAfter.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionRequest.h"
 #include "cpCatchCtrl.h"
 #include "cpComponent.h"
 #include "cpHpDamageCtrl.h"
+#include "cpRootComponent.h"
 #include "../../generated/shared/nAction.h"
 #include "nActionManager.h"
+#include "rAttackParam.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "uDDOModel.h"

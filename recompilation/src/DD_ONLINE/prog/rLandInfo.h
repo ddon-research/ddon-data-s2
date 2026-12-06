@@ -147,8 +147,7 @@ inline void* rLandInfo::cLandInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline rLandInfo::cLandInfo::cLandInfo() {
-    this->mLandId = 0;
+inline rLandInfo::cLandInfo::cLandInfo() : mLandId(0u) {
 }
 
 inline void* rLandInfo::cLandInfo::cLandAreaInfo::operator new(size_t sz, void* p_addr) {

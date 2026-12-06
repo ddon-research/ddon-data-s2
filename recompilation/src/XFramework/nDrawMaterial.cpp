@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <string.h>
+#include <ymath.h>
 #include "nDrawMaterial.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCRC.h"
@@ -13,7 +16,12 @@
 #include "../MT/MtPropertyList.h"
 #include "cDraw.h"
 #include "nDraw.h"
+#include "nDrawConstantTable.h"
+#include "nDrawRasterizerState.h"
 #include "nDrawResource.h"
+#include "nDrawSamplerState.h"
+#include "nDrawScene.h"
+#include "nDrawShader.h"
 #include "nDrawTexture.h"
 #include "sRender.h"
 #include "sScene.h"

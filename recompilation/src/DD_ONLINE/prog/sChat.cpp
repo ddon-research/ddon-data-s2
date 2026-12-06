@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "sChat.h"
@@ -226,7 +227,6 @@ sChat::MyDTI sChat::DTI("sChat", &::cSystem::DTI, 0x1E7E8ul, 0u, 0u);
 sChat* sChat::mpInstance;
 
 __attribute__((weak)) MtObject* sChat::MyDTI::newInstance() const {
-    DDON_STUB("sChat::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sChat;
 }
 

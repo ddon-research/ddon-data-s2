@@ -8,6 +8,8 @@
 #include "MtNetDevice.h"
 #include "MtNetObject.h"
 #include "MtNetRequest.h"
+#include "MtNetSession.h"
+#include "MtProfiler.h"
 #include "MtSynchronize.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

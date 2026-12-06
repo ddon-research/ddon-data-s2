@@ -1,12 +1,16 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "nDrawCommandCache.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCRC.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "cDraw.h"
+#include "nDraw.h"
 #include "nDrawResource.h"
+#include "nDrawShader.h"
 #include "sRender.h"
 #include "sShader2.h"
 #ifndef DDON_STUB

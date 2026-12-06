@@ -201,6 +201,7 @@ inline CDataPawnHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 CDataPawnHistory::MyDTI CDataPawnHistory::DTI("CDataPawnHistory", &::CPacketDataBase::DTI, 104ul, 0u, 0u);
 
 MtObject* CDataPawnHistory::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPawnHistory;
 }
 

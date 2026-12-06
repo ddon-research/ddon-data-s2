@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "cpIKCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,7 +14,10 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "cpRootComponent.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../XFramework/rCnsIK.h"
+#include "../../XFramework/rFullbodyIKHuman2.h"
 #include "rIKCtrl.h"
 #include "sArchiveManager.h"
 #include "uCnsDDOIK.h"
@@ -703,7 +708,6 @@ inline cpIKCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 cpIKCtrl::MyDTI cpIKCtrl::DTI("cpIKCtrl", &::cpComponent::DTI, 1104ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpIKCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpIKCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cpIKCtrl;
 }
 

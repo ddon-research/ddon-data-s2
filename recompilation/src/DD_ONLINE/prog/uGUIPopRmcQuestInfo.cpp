@@ -114,8 +114,19 @@ __attribute__((weak)) bool uGUIPopRmcQuestInfo::setupUnknown(uGUIPopRmcQuestInfo
 }
 
 __attribute__((weak)) bool uGUIPopRmcQuestInfo::setupArea(uGUIPopRmcQuestInfo::stBonusItem& bonus) {
-    DDON_STUB("uGUIPopRmcQuestInfo::setupArea")
-    return {};
+    setObjectMessage(bonus.mpObjMsgBonus,
+                     static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 54u),
+                     0u, false);
+    
+    MtString mTempStr;
+    mTempStr.format("%.1f", static_cast<f32>(mData.getAreaBonusRate()) / 100.0f);
+    setMsgAnalyzerWork(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getAreaNameFromId(mData.getAreaId()));
+    setMsgAnalyzerWork(1u, mTempStr.ptr());
+    
+    setObjectMessage(bonus.mpObjMsgExp,
+                     static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 94u),
+                     0u, false);
+    return setupBonusPos(bonus);
 }
 
 __attribute__((weak)) bool uGUIPopRmcQuestInfo::setupParty(uGUIPopRmcQuestInfo::stBonusItem& bonus) {

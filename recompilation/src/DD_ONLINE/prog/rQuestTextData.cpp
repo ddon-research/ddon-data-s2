@@ -66,8 +66,8 @@ bool rQuestTextData::save(MtStream& out) {
     if (mArray.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t3 = mArray.getBuffer()[static_cast<int>(i0_3)];
-            (&w)->writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 8));
-            (&w)->writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 12));
+            (&w)->writeU32(static_cast<cTextData*>(t3)->mType);
+            (&w)->writeU32(static_cast<cTextData*>(t3)->mMsgGmdIdx);
             if ((i0_3 + 1u) < mArray.mLength) {
                 i0_3 += 1u;
             } else {

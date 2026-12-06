@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_kernel.h>
+#include <stdlib.h>
+#include <string.h>
 #include "sScreenShot.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -19,6 +21,7 @@
 #include "cNetGameServer.h"
 #include "../../XFramework/cSystem.h"
 #include "rArchiveListArray.h"
+#include "../../XFramework/rTexture.h"
 #include "../../XFramework/rTextureJpeg.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"

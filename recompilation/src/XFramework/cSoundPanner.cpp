@@ -1,5 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ymath.h>
 #include "cSoundPanner.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtSynchronize.h"

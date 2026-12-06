@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <kernel.h>
+#include <string.h>
 #include "sDDOMain.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -7,8 +10,10 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemory.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtNetCore.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSynchronize.h"
@@ -22,6 +27,7 @@
 #include "../../XFramework/rCnsIK.h"
 #include "../../XFramework/rDeformWeightMap.h"
 #include "../../XFramework/rFullbodyIKHuman2.h"
+#include "../../XFramework/rImplicitSurface.h"
 #include "../../XFramework/rModel.h"
 #include "../../XFramework/rMotionList.h"
 #include "../../XFramework/rMovie.h"
@@ -32,6 +38,9 @@
 #include "../../XFramework/rSoundBank.h"
 #include "../../XFramework/rSoundDirectionalCurve.h"
 #include "../../XFramework/rSoundDirectionalSet.h"
+#include "../../XFramework/rSoundPhysicsJoint.h"
+#include "../../XFramework/rSoundPhysicsRigidBody.h"
+#include "../../XFramework/rSoundPhysicsSoftBody.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "../../XFramework/rSoundStreamRequest.h"
 #include "../../XFramework/rSwingModel.h"

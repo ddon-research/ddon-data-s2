@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIGPShopDialog.h"
 #include "Protocol/PacketData/GP.h"
 #include "../../MT/MtAllocator.h"
@@ -257,9 +258,32 @@ u32 uGUIGPShopDialog::evCtrlEventCodeCursorLR(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIGPShopDialog::evCtrlEventCodeCursorUD(cControl::Message* pMsg) {
-    DDON_STUB("uGUIGPShopDialog::evCtrlEventCodeCursorUD")
-    return {};
+u32 uGUIGPShopDialog::evCtrlEventCodeCursorUD(cControl::Message* pMsg) {
+    if (pMsg != nullptr) {
+        if (pMsg->reason == nGUIExt::TRG_DOWN) {
+            if (mCautionScrollbar.mPosCtrl.getTargetPos() >= (mCautionScrollbar.mBar.mListRange - mCautionScrollbar.mBar.mDispRange)) {
+                return 0;
+            } else {
+                mScrollDir = 1;
+                setInputEvent(76u);
+                return 1;
+            }
+        } else {
+            if (pMsg->reason == nGUIExt::BTN_START) {
+                if (0.0f >= mCautionScrollbar.mPosCtrl.mTargetPos.x) {
+                    return 0;
+                } else {
+                    mScrollDir = -1;
+                    setInputEvent(76u);
+                    return 1;
+                }
+            } else {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
 }
 
 __attribute__((weak)) u32 uGUIGPShopDialog::evCtrlEventCodeMouseClick(cControl::Message* pMsg) {
@@ -1336,8 +1360,31 @@ void uGUIGPShopDialog::setType(u32 Type) {
 }
 
 __attribute__((weak)) void uGUIGPShopDialog::startGPShop() {
-    DDON_STUB("uGUIGPShopDialog::startGPShop")
-    /* stub */
+    if (mpGPShop != nullptr) {
+        mpGPShop->kill();
+        mpGPShop = nullptr;
+    }
+    mpGPShop = new (16u) uGUIGPShop;
+    if (mpGPShop == nullptr) {
+        return;
+    }
+    mpGPShop->setStartType(uGUIGPShop::SHOPMENU_CHARGE);
+    mpGPShop->setGPDialogOpen();
+    sUnit* t1 = sUnit::getInstance();
+    const MOVE_LINE t2 = static_cast<MOVE_LINE>(t1->getNextMoveLineId(getMoveLine()));
+    t1->addBottom(t2, mpGPShop, getUnitGroup());
+    // workaround
+    constexpr u32 t3 = 0x10;
+    u8* const t4 = reinterpret_cast<u8*>(static_cast<cUnit*>(this)) + t3;
+    u32 t5;
+    memcpy(&t5, t4, sizeof(t5));
+    const u32 t6 = t5 & (((UATTR_VISIBLE | UATTR_DRAW) << 10) | 7u);
+    t5 &= ~(UATTR_VISIBLE << 10);
+    memcpy(t4, &t5, sizeof(t5));
+    if (t6 == (((UATTR_VISIBLE | UATTR_DRAW) << 10) | BEFLAG_MOVE)) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    setWindowActive(false);
 }
 
 __attribute__((weak)) bool uGUIGPShopDialog::initEventCodeSend() {

@@ -473,6 +473,10 @@ inline nEquipDataJewelry::cJewelryData::cJewelryData() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cEquipData::setJewelrySlotNum(u8 Num) {
+    mJewelrySlotNum = Num;
+}
+
 inline MtAllocator* cEquipData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cEquipData::DTI);
 }

@@ -4,6 +4,7 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtObject.h"
 #include "cPrimObj.h"
+#include "nPrim.h"
 #include "sPrimitive.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

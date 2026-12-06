@@ -29,10 +29,12 @@ class MtString;
 class MtUI;
 class cMenuApproveInvitedClan;
 class cMenuInviteEntryBoardItem;
+class cMenuMyPawnList;
 class cMenuReadyCheck;
 class cNetGameServer;
 class cPRTManager;
 class cQuestTask;
+class cSeedGameSvConnection;
 namespace nNetwork { class BlockPool; }
 namespace nNetwork { class Context; }
 namespace nNetwork { class Session; }
@@ -71,10 +73,12 @@ class sNetwork : public cSystem
 {
     friend class cMenuApproveInvitedClan;
     friend class cMenuInviteEntryBoardItem;
+    friend class cMenuMyPawnList;
     friend class cMenuReadyCheck;
     friend class cNetGameServer;
     friend class cPRTManager;
     friend class cQuestTask;
+    friend class cSeedGameSvConnection;
     friend class nNetwork::Context;
     friend class nNetwork::Session;
     friend class nNetwork::SessionDriver;

@@ -1,11 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "uGUIDamage.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"

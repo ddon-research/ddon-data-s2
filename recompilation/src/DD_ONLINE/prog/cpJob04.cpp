@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpJob04.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -7,6 +8,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cDelegate.h"
@@ -14,6 +16,7 @@
 #include "cHitNode.h"
 #include "cHumanActId.h"
 #include "cNetGameServer.h"
+#include "cOcdInfo.h"
 #include "cStaminaCtrl.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
@@ -21,6 +24,7 @@
 #include "cpInput.h"
 #include "cpJobBase.h"
 #include "cpKeyCommand.h"
+#include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "cpStateManager.h"
 #include "nDDOUtility.h"

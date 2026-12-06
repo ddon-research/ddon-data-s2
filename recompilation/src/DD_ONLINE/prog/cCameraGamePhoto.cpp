@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cCameraGamePhoto.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -27,6 +28,7 @@
 #include "uCameraBase.h"
 #include "uCameraGame.h"
 #include "../../XFramework/uCoord.h"
+#include "uHuman.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -64,8 +66,13 @@ void cCamExParamPhoto::copy(const cCamExParam* pParam) {
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamPhoto::createCamImpInstance(uCameraGame* pCamera) const {
-    DDON_STUB("cCamExParamPhoto::createCamImpInstance")
-    return nullptr;
+    cCamImpPhoto* t1 = new (16) cCamImpPhoto();
+    constexpr size_t t2 = 0x20;
+    constexpr size_t t3 = 0x8;
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<u8*>(t1) + t2) = this;
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<u8*>(t1) + t3) = pCamera;
+    return t1;
 }
 
 inline cCamExParamPhoto::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

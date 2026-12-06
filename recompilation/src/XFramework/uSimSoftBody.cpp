@@ -1,10 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uSimSoftBody.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollision.h"
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtGeomAABB.h"
+#include "../MT/MtGeomCapsule.h"
+#include "../MT/MtGeomOBB.h"
 #include "../MT/MtGeomSphere.h"
 #include "../MT/MtGeometry3D.h"
 #include "../MT/MtMath.h"
@@ -12,18 +16,23 @@
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "cDraw.h"
 #include "cResource.h"
+#include "cSoundPhysicsSoftBody.h"
 #include "cUnit.h"
 #include "nCollisionNode.h"
+#include "nDrawConstantTable.h"
 #include "nDrawInputLayout.h"
+#include "nDrawMaterial.h"
 #include "nDrawResource.h"
 #include "nDrawTexture.h"
 #include "nDrawVertexBuffer.h"
 #include "rDeformWeightMap.h"
 #include "rModel.h"
+#include "rSoundPhysicsSoftBody.h"
 #include "sCollision.h"
 #include "sMain.h"
 #include "sRender.h"
@@ -55,8 +64,35 @@ uSimSoftBody::uSimSoftBody() {
 }
 
 __attribute__((noinline)) uSimSoftBody::~uSimSoftBody() {
-    DDON_STUB("uSimSoftBody::~uSimSoftBody")
-    /* stub */
+    // Approximate from the ELF
+    clear();
+    if (mpResWeightMap != nullptr) {
+        mpResWeightMap->release();
+        mpResWeightMap = nullptr;
+    }
+    if (mpColliderNode != nullptr) {
+        delete mpColliderNode;
+        mpColliderNode = nullptr;
+    }
+    if (mpResSPS != nullptr) {
+        mpResSPS->release();
+        mpResSPS = nullptr;
+    }
+    if (mpSound != nullptr) {
+        delete mpSound;
+        mpSound = nullptr;
+        MtFloat4* t4 = mpSoundBuffer;
+        if (t4 != nullptr) {
+            MtMemoryAllocator::getAllocator(uSimSoftBody::DTI)->memFree(static_cast<void*>(t4));
+            mpSoundBuffer = nullptr;
+        }
+    } else {
+        MtFloat4* t4 = mpSoundBuffer;
+        if (t4 != nullptr) {
+            MtMemoryAllocator::getAllocator(uSimSoftBody::DTI)->memFree(static_cast<void*>(t4));
+            mpSoundBuffer = nullptr;
+        }
+    }
 }
 
 __attribute__((weak)) void uSimSoftBody::clear() {

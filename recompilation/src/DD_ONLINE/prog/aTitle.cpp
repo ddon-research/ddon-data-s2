@@ -1,13 +1,16 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include "aTitle.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtFile.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
+#include "Protocol/PacketData/ServerSetting.h"
 #include "aBase.h"
 #include "aMenu.h"
 #include "../../XFramework/cArea.h"
@@ -20,6 +23,7 @@
 #include "cStageEpvCtrl.h"
 #include "nNet.h"
 #include "rArchiveListArray.h"
+#include "rEffectProvider.h"
 #include "../../XFramework/rScheduler.h"
 #include "rWeatherInfo.h"
 #include "res_ptr.h"

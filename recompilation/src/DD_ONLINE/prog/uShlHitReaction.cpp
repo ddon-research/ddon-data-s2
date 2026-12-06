@@ -9,6 +9,7 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cUnit.h"
+#include "cpObjCollision.h"
 #include "rEffectProvider.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"

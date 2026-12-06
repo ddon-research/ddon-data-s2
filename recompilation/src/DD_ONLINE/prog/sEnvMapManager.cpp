@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "sEnvMapManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -22,6 +23,7 @@
 #include "../../XFramework/sScene.h"
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
+#include "uResidingCallDraw.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

@@ -53,7 +53,6 @@
 #include "../DD_ONLINE/prog/Protocol/PacketData/SupportPoint.h"
 #include "../DD_ONLINE/prog/Protocol/PacketData/Warp.h"
 #include "../DD_ONLINE/prog/Protocol/PacketData/Weather.h"
-#include "../DD_ONLINE/prog/cEfcHandle.h"
 #include "../DD_ONLINE/prog/cEquipData.h"
 #include "../DD_ONLINE/prog/cNetGameServer.h"
 #include "../DD_ONLINE/prog/nNet.h"
@@ -647,8 +646,6 @@ template MtTypedArray<MtTypedArray<CDataQuestCommand> >::~MtTypedArray();
 
 template MtTypedArray<cCompleteQuest>::~MtTypedArray();
 
-template MtTypedArray<cEfcHandle>::~MtTypedArray();
-
 template MtTypedArray<cNetGameServer::cChatLog>::~MtTypedArray();
 
 template MtTypedArray<cPartyMemberInfo>::~MtTypedArray();
@@ -659,9 +656,9 @@ template MtTypedArray<cPawnVoiceData>::~MtTypedArray();
 
 template MtTypedArray<nEquipAbilityInfo::cEquipAbilityData>::~MtTypedArray();
 
-template MtTypedArray<nEquipDataJewelry::cJewelryData>::~MtTypedArray();
-
 template MtTypedArray<nQuest::SCHEDULE_ID>::~MtTypedArray();
+
+template MtTypedArray<nQuest::cGUIDeliveryData>::~MtTypedArray();
 
 template MtTypedArray<sOmManager::cOmArcLoader>::~MtTypedArray();
 

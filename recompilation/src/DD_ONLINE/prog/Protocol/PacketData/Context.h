@@ -941,6 +941,45 @@ inline void* CDataContextSetAdditional::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataContextSetAdditional::CDataContextSetAdditional() {
+    this->m_nMasterIndex = 0;
+    this->m_bMasterChangeFlag = false;
+    this->m_usActAtkAdjustUniqueID = 0;
+    this->m_unActFreeWork = 0;
+    this->m_usUseRegionBit = 0;
+    this->m_ullHpWhite = 0;
+    this->m_usCommonWork = 0;
+    this->m_usCustomWork = 0;
+    this->m_ucActReqPrio = 0;
+    this->m_fAngleY = 0.0f;
+    this->m_unActNo = 0;
+    this->m_fMoveSpeed = 0.0f;
+    this->m_fMoveAngle = 0.0f;
+    this->m_fEnchantRate = 0.0f;
+    this->m_fAilmentDamage = 0.0f;
+    this->m_unClimbEnemyID = 0;
+    this->m_nJointNo = 0;
+    this->m_usNodeIndex = 0;
+    this->m_usGeomIndex = 0;
+    this->m_unTargetUID = 0;
+    this->m_unEnemyStatusGroupNoNum = 0;
+    this->m_ullEnemyBitCtrlCollision = 0;
+    this->m_ucEnemyCtrlRegionSelectNo = 0;
+    this->m_ullAttackParamUIDForDmVec = 0;
+    this->m_bIsEnemyWaitting = false;
+    this->m_bIsEnemyStartWait = false;
+    this->m_unEnemyBitCtrlSyncBit = 0;
+    this->m_ullEnemyBitCtrlMontage = 0;
+    this->m_ullEnemyBitCtrlScale = 0;
+    this->m_ullEnemyBitCtrlWorkRate = 0;
+    this->m_ullEnemyBitCtrlParts = 0;
+    this->m_unCatchTargetUID = 0;
+    this->m_unQuestID = 0;
+    this->m_ucCatchType = 0;
+    this->m_ucCatchJointNo = 0;
+    this->m_unStateLive = 0;
+}
+
 inline void* CDataContextSetBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1065,6 +1104,10 @@ inline MtAllocator* CDataContextSetAdditional::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataContextSetAdditional::DTI);
 }
 
+inline void* CDataContextSetAdditional::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataContextSetAdditional::DTI)->memAlloc(sz, align, ::CDataContextSetAdditional::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataContextSetBase::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataContextSetBase::DTI);
 }
@@ -1119,4 +1162,56 @@ inline MtAllocator* CDataVector3::getAllocator() {
 
 inline void* CDataVector3::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataVector3::DTI)->memAlloc(sz, align, ::CDataVector3::DTI.::MtDTI::getID());
+}
+
+template <> inline int nPacket::Read<CDataContextCrestData>(CPacket& packet, CDataContextCrestData& d) {
+    return ::nPacket::Read(packet, d.m_usItemID) != 0;
+}
+
+template <> inline int nPacket::Read<CDataContextEquipJobItemData>(CPacket& packet, CDataContextEquipJobItemData& d) {
+    if (::nPacket::Read(packet, d.m_usItemID) != 0) {
+        return ::nPacket::Read(packet, d.m_ucSlotNo) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataContextJobData>(CPacket& packet, CDataContextJobData& d) {
+    if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+        if (::nPacket::Read(packet, d.m_usLv) != 0) {
+            if (::nPacket::Read(packet, d.m_ullExp) != 0) {
+                return ::nPacket::Read(packet, d.m_ullJobPoint) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataOcdActive>(CPacket& packet, CDataOcdActive& d) {
+    if (::nPacket::Read(packet, d.m_ucOcdUID) != 0) {
+        return ::nPacket::Read(packet, d.m_ucOcdActiveLv) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataOcdImmuneLv>(CPacket& packet, CDataOcdImmuneLv& d) {
+    if (::nPacket::Read(packet, d.m_ucIndex) != 0) {
+        return ::nPacket::Read(packet, d.m_ucImmuneLv) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Write<CDataContextSetBase>(CPacket& packet, const CDataContextSetBase& d) {
+    if (::nPacket::Write(packet, d.m_unID) != 0) {
+        if (::nPacket::Write(packet, d.m_unUniqueID) != 0) {
+            if (::nPacket::Write(packet, d.m_nStageNo) != 0) {
+                if (::nPacket::Write(packet, d.m_nEncountArea) != 0) {
+                    if (::nPacket::Write(packet, d.m_nMasterIndex) != 0) {
+                        *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

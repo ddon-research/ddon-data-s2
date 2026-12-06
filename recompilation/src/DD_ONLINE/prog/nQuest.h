@@ -2772,18 +2772,14 @@ inline void* nQuest::cCycleContentsRankingRewardInfo::operator new(size_t sz, vo
     return p_addr;
 }
 
-inline nQuest::cCycleContentsRankingRewardInfo::cCycleContentsRankingRewardInfo() {
-    this->mUnderRank = 0;
-    this->mOverRank = 0;
+inline nQuest::cCycleContentsRankingRewardInfo::cCycleContentsRankingRewardInfo() : mUnderRank(0u), mOverRank(0u) {
 }
 
 inline void* nQuest::cCycleContentsBorderRewardInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline nQuest::cCycleContentsBorderRewardInfo::cCycleContentsBorderRewardInfo() {
-    this->mUnderPoint = 0;
-    this->mOverPoint = 0;
+inline nQuest::cCycleContentsBorderRewardInfo::cCycleContentsBorderRewardInfo() : mUnderPoint(0), mOverPoint(0) {
 }
 
 inline void* nQuest::cQuestCommand::operator new(size_t sz, void* p_addr) {

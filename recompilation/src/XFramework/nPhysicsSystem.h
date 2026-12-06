@@ -62,6 +62,7 @@ namespace nPhysics { namespace IoSPU { struct SORT; } }
 namespace nPhysics { namespace IoSPU { struct SPLIT_CONSTRAINT; } }
 namespace nPhysics { namespace IoSPU { struct SYNC_RIGID_BODY; } }
 namespace nPhysics { namespace IoSPU { struct UPDATE_RIGID_BODY; } }
+namespace nPhysics { namespace Listener { class Collision; } }
 namespace nPhysics { struct MATERIAL; }
 namespace nPhysics { class Material; }
 namespace nPhysics { namespace Math { class Vector3; } }
@@ -79,6 +80,8 @@ namespace nPhysics { class StackMemory; }
 struct pthread;
 class rSoundPhysicsList;
 class uCoord;
+class uRagdoll;
+class uRigidBody;
 
 // Declarations
 namespace nPhysics { class System; }
@@ -108,7 +111,10 @@ namespace nPhysics {
     class System : public ::cSystem
     {
         friend class nPhysics::Constraint::Object;
+        friend class nPhysics::Listener::Collision;
         friend class nPhysics::RigidBody;
+        friend class ::uRagdoll;
+        friend class ::uRigidBody;
     public:
         class MyDTI;
         struct THREAD_INFO;

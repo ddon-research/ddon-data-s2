@@ -9,6 +9,7 @@
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
 #include "aStage.h"
+#include "cArcLoader.h"
 #include "../../XFramework/cArea.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"

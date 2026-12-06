@@ -1,8 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_kernel.h>
 #include <_pthread.h>
 #include <kernel.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sMain.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
@@ -20,6 +22,7 @@
 #include "../MT/MtSynchronize.h"
 #include "cResource.h"
 #include "cSystem.h"
+#include "cUnitPtr.h"
 #include "nSyncPoint.h"
 #include "sApp.h"
 #ifndef DDON_STUB

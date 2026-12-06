@@ -1,11 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "rSoundStreamSourcePackage.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtFile.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
+#include "../MT/MtSynchronize.h"
 #include "rSoundSource.h"
 #include "rSoundSourcePS4_h.h"
 #include "sResource.h"

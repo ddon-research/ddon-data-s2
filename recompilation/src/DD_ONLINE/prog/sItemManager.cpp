@@ -21,9 +21,11 @@
 #include "../../MT/MtTime.h"
 #include "Protocol/UserSession/S2C.h"
 #include "Protocol/PacketData/Shop.h"
+#include "Protocol/PacketData/Stage.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "cCharacterData.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cEquipData.h"
@@ -256,8 +258,10 @@ void sItemManager::releaseGame() {
 }
 
 __attribute__((weak)) void sItemManager::setItemBag(u32 TargetNo) {
-    DDON_STUB("sItemManager::setItemBag")
-    /* stub */
+    cItemBag* pBag = new (MtMemoryAllocator::getAllocator(cItemBag::DTI)->memAlloc(sizeof(cItemBag), 16u, cItemBag::DTI.MtDTI::getID())) cItemBag;
+    pBag->mTargetNo = TargetNo;
+    pBag->mUseItemSlotNum = 0;
+    mBag.add(pBag);
 }
 
 void sItemManager::createItemSlot(u32 TargetNo) {
@@ -271,7 +275,7 @@ void sItemManager::createItemSlot(u32 TargetNo) {
         if (v0_9 == nullptr) {
             return;
         } else {
-            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(v0_9) + 8) = 1;
+            static_cast<cItemBag*>(v0_9)->mIsEffective = true;
             switch (TargetNo) {
                 case 0:
                 {
@@ -281,7 +285,8 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM, sGame::getInstance()->getJobItemSlotLimitByStorage());
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, sGame::getInstance()->getAllItemSlotLimitByStorage());
                     static_cast<sItemManager::cItemBag*>(v0_9)->createList((((sGame::getInstance()->getArmItemSlotLimitByStorage() + sGame::getInstance()->mUseItemSlotLimitByStorage) + sGame::getInstance()->mMaterialItemSlotLimitByStorage) + sGame::getInstance()->mJobItemSlotLimitByStorage) + sGame::getInstance()->mAllItemSlotLimitByStorage);
-                    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(v0_9) + 600) = 257;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
                     for (unsigned int i39_3 = 2;;) {
                         if ((i39_3 - 1u) != 0) {
                             i39_3 += 0xFFFFFFFFu;
@@ -323,10 +328,11 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_KEY_ITEM, sGame::getInstance()->getKeyItemSlotLimitByMyBag());
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM, sGame::getInstance()->getJobItemSlotLimitByMyBag());
                     u32 t0 = mEquipItemSlotNum;
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_9) + 812) = t0 * (static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyPawnMaxNum() + 1u);
+                    static_cast<cItemBag*>(v0_9)->mEquipItemSlotNum = t0 * (static_cast<sNetworkExt*>(sNetwork::getInstance())->getMyPawnMaxNum() + 1u);
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_EQUIP_ITEM, t0 * (sItemManager::getInstance()->getMyPawnSlotNum() + 1u));
-                    static_cast<sItemManager::cItemBag*>(v0_9)->createList(((((sGame::getInstance()->getArmItemSlotLimitByMyBag() + sGame::getInstance()->mUseItemSlotLimitByMyBag) + sGame::getInstance()->mMaterialItemSlotLimitByMyBag) + sGame::getInstance()->mKeyItemSlotLimitByMyBag) + sGame::getInstance()->mJobItemSlotLimitByMyBag) + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_9) + 812)));
-                    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(v0_9) + 600) = 257;
+                    static_cast<sItemManager::cItemBag*>(v0_9)->createList(((((sGame::getInstance()->getArmItemSlotLimitByMyBag() + sGame::getInstance()->mUseItemSlotLimitByMyBag) + sGame::getInstance()->mMaterialItemSlotLimitByMyBag) + sGame::getInstance()->mKeyItemSlotLimitByMyBag) + sGame::getInstance()->mJobItemSlotLimitByMyBag) + static_cast<cItemBag*>(v0_9)->mEquipItemSlotNum);
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
                     for (unsigned int i31_3 = 2;;) {
                         if ((i31_3 - 1u) != 0) {
                             i31_3 += 0xFFFFFFFFu;
@@ -368,7 +374,8 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_JOB_ITEM, sGame::getInstance()->getJobItemSlotLimitByStorageEx());
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, sGame::getInstance()->getAllItemSlotLimitByStorageEx());
                     static_cast<sItemManager::cItemBag*>(v0_9)->createList((((sGame::getInstance()->getArmItemSlotLimitByStorageEx() + sGame::getInstance()->mUseItemSlotLimitByStorageEx) + sGame::getInstance()->mMaterialItemSlotLimitByStorageEx) + sGame::getInstance()->mJobItemSlotLimitByStorageEx) + sGame::getInstance()->mAllItemSlotLimitByStorageEx);
-                    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(v0_9) + 600) = 257;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
                     for (unsigned int i23_3 = 2;;) {
                         if ((i23_3 - 1u) != 0) {
                             i23_3 += 0xFFFFFFFFu;
@@ -406,7 +413,8 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                 {
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_USE_ITEM, static_cast<sItemManager::cItemBag*>(v0_9)->getUseItemSlotNum());
                     static_cast<sItemManager::cItemBag*>(v0_9)->createList(static_cast<sItemManager::cItemBag*>(v0_9)->getUseItemSlotNum());
-                    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(v0_9) + 600) = 257;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
                     for (unsigned int i15_0 = 2;;) {
                         if ((i15_0 - 1u) != 0) {
                             i15_0 += 0xFFFFFFFFu;
@@ -444,7 +452,8 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                 {
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
                     static_cast<sItemManager::cItemBag*>(v0_9)->createList(static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
-                    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(v0_9) + 600) = 257;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
                     for (unsigned int i8_0 = 2;;) {
                         if ((i8_0 - 1u) != 0) {
                             i8_0 += 0xFFFFFFFFu;
@@ -482,7 +491,8 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                 {
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
                     static_cast<sItemManager::cItemBag*>(v0_9)->createList(static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
-                    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(v0_9) + 600) = 257;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
                     i0_0 = 2;
                     break;
                 }
@@ -490,7 +500,8 @@ void sItemManager::createItemSlot(u32 TargetNo) {
                 {
                     static_cast<sItemManager::cItemBag*>(v0_9)->createSlot(sItemManager::cItemBag::ITEM_CATEGORY_ALL_ITEM, static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
                     static_cast<sItemManager::cItemBag*>(v0_9)->createList(static_cast<sItemManager::cItemBag*>(v0_9)->getAllItemSlotNum());
-                    *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(v0_9) + 600) = 257;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortType = 1;
+                    static_cast<cItemBag*>(v0_9)->mSortParam[0].mSortDir = 1;
                     i0_0 = 2;
                     break;
                 }
@@ -1334,8 +1345,7 @@ sItemManager::MyDTI sItemManager::DTI("sItemManager", &::cSystem::DTI, 992ul, 0u
 sItemManager* sItemManager::mpInstance;
 
 __attribute__((weak)) MtObject* sItemManager::MyDTI::newInstance() const {
-    DDON_STUB("sItemManager::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sItemManager;
 }
 
 sItemManager::cShop::~cShop() {
@@ -2350,9 +2360,8 @@ inline sItemManager::cGPDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 sItemManager::cGPDetail::MyDTI sItemManager::cGPDetail::DTI("sItemManager::cGPDetail", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sItemManager::cGPDetail::MyDTI::newInstance() const {
-    DDON_STUB("sItemManager::cGPDetail::MyDTI::newInstance")
-    return nullptr;
+MtObject* sItemManager::cGPDetail::MyDTI::newInstance() const {
+    return new (16u) sItemManager::cGPDetail;
 }
 
 const MtDTI& sItemManager::cHideEquip::getDTI() const {

@@ -451,9 +451,9 @@ public:
     static void operator delete[](void* p_addr, u32 align);
     cpObjCollisionInst();
 public:
-    cObjHitCache mHitCacheInst[64];  // offset: 0x5a0
-    nObjCollision::HIT_CACHE_HANDLE mHitCacheTmpInst[6][8];  // offset: 0x1ba0
-    cObjHitCache mHitCacheTmpMergeInst[48];  // offset: 0x1c60
+    cObjHitCache mHitCacheInst[chachSize];  // offset: 0x5a0
+    nObjCollision::HIT_CACHE_HANDLE mHitCacheTmpInst[6][chachTempSize];  // offset: 0x31a0
+    cObjHitCache mHitCacheTmpMergeInst[6 * chachTempSize];  // offset: 0x37a0
     static MyDTI DTI;
 };
 

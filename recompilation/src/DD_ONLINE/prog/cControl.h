@@ -44,6 +44,7 @@ class uGUIClanSearch;
 class uGUIContentsBoard;
 class uGUICraft;
 class uGUIDialogTextBox;
+class uGUIDogmaOrb;
 class uGUIEntryBoard;
 class uGUIEntryBoardInfo;
 class uGUIEntryBoardRecruit;
@@ -59,7 +60,9 @@ class uGUIOption;
 class uGUIPSStore;
 class uGUIPhotoAlbum;
 class uGUIPopFilter;
+class uGUIPopItemSelect;
 class uGUIPopPawnPoint;
+class uGUIPresetEquip;
 class uGUIQuestBoard;
 class uGUIQuestList;
 class uGUIRimStone;
@@ -109,6 +112,7 @@ class cControl : public MtObject
     friend class uGUIContentsBoard;
     friend class uGUICraft;
     friend class uGUIDialogTextBox;
+    friend class uGUIDogmaOrb;
     friend class uGUIEntryBoard;
     friend class uGUIEntryBoardInfo;
     friend class uGUIEntryBoardRecruit;
@@ -124,7 +128,9 @@ class cControl : public MtObject
     friend class uGUIPSStore;
     friend class uGUIPhotoAlbum;
     friend class uGUIPopFilter;
+    friend class uGUIPopItemSelect;
     friend class uGUIPopPawnPoint;
+    friend class uGUIPresetEquip;
     friend class uGUIQuestBoard;
     friend class uGUIQuestList;
     friend class uGUIRimStone;
@@ -507,6 +513,10 @@ inline void* cControl::operator new(size_t sz, void* p_addr) {
 
 inline void cControl::setSpdUpChk(u32 uValue) {
     this->mSpdUpChk = uValue;
+}
+
+inline void cControl::setCheckKeyExtend() {
+    this->mCheckKeyNum = 21;
 }
 
 inline bool cControl::isExecuteMsgEvent() {

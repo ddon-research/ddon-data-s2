@@ -4,6 +4,7 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
@@ -13,6 +14,11 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+static bool IsEndObjectAnimation(cGUIObject* object) {
+    DDON_STUB("IsEndObjectAnimation")
+    return {};
+}
 
 const MtDTI& uGUIHudJob10Gauge::getDTI() const {
     return uGUIHudJob10Gauge::DTI;

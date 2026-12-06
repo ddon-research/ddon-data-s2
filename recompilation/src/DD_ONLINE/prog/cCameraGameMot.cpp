@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "cCameraGameMot.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -26,6 +28,7 @@
 #include "uCameraBase.h"
 #include "uCameraGame.h"
 #include "../../XFramework/uCoord.h"
+#include "uHuman.h"
 #include "../../XFramework/uMotionCamera.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
@@ -86,6 +89,11 @@ __attribute__((weak)) MtObject* cCamExParamMot::MyDTI::newInstance() const {
     return nullptr;
 }
 
+cCamImpMotTar::~cCamImpMotTar() {
+    DDON_STUB("cCamImpMotTar::~cCamImpMotTar")
+    /* stub */
+}
+
 const MtDTI& cCamImpMot::getDTI() const {
     return cCamImpMot::DTI;
 }
@@ -138,18 +146,13 @@ inline cCamImpMot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cCamImpMot::MyDTI cCamImpMot::DTI("cCamImpMot", &::cCamImpBase::DTI, 704ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCamImpMot::MyDTI::newInstance() const {
-    DDON_STUB("cCamImpMot::MyDTI::newInstance")
-    return nullptr;
+MtObject* cCamImpMot::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cCamImpMot;
 }
 
 const MtDTI& cCamImpMotTar::getDTI() const {
     return cCamImpMotTar::DTI;
-}
-
-cCamImpMotTar::~cCamImpMotTar() {
-    DDON_STUB("cCamImpMotTar::~cCamImpMotTar")
-    /* stub */
 }
 
 void cCamImpMotTar::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -193,8 +196,8 @@ inline cCamImpMotTar::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cCamImpMotTar::MyDTI cCamImpMotTar::DTI("cCamImpMotTar", &::cCamImpMot::DTI, 832ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCamImpMotTar::MyDTI::newInstance() const {
-    DDON_STUB("cCamImpMotTar::MyDTI::newInstance")
-    return nullptr;
+MtObject* cCamImpMotTar::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cCamImpMotTar;
 }
 

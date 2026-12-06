@@ -12,6 +12,7 @@
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "cComponentManager.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cQuestTask.h"
 #include "../../XFramework/cResource.h"
@@ -20,6 +21,8 @@
 #include "cpActionRequest.h"
 #include "cpComponent.h"
 #include "nQuest.h"
+#include "../../XFramework/rGUIMessage.h"
+#include "rMsgSet.h"
 #include "rSituationMsgCtrl.h"
 #include "../../XFramework/rSoundStreamRequest.h"
 #include "sArchiveManager.h"
@@ -37,6 +40,7 @@
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
+#include "uHuman.h"
 #include "uNpc.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -179,14 +183,42 @@ __attribute__((weak)) s32 cpTalk::getSituationTalkIdx() {
     return {};
 }
 
-__attribute__((weak)) u32 cpTalk::getOwnerUnitQuestId() {
-    DDON_STUB("cpTalk::getOwnerUnitQuestId")
-    return {};
+u32 cpTalk::getOwnerUnitQuestId() {
+    // Approximate from the ELF
+    if (mpOwner != nullptr) {
+        if (!mpOwner->isKindOf(uDDOModel::DTI)) {
+            return 0;
+        } else {
+            uDDOModel* pObj = static_cast<uDDOModel*>(mpOwner);
+            uControlNpc* pCtrlNpc = pObj->getCtrlNpc();
+            if (pCtrlNpc != nullptr) {
+                return pCtrlNpc->getQuestId();
+            } else {
+                return 0;
+            }
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) bool cpTalk::isForceListTalk() {
-    DDON_STUB("cpTalk::isForceListTalk")
-    return {};
+bool cpTalk::isForceListTalk() {
+    // Approximate from the ELF
+    if (mpOwner != nullptr) {
+        if (!mpOwner->isKindOf(uDDOModel::DTI)) {
+            return false;
+        } else {
+            uDDOModel* pObj = static_cast<uDDOModel*>(mpOwner);
+            uControlNpc* pCtrlNpc = pObj->getCtrlNpc();
+            if (pCtrlNpc != nullptr) {
+                return pCtrlNpc->isForceListTalk();
+            } else {
+                return true;
+            }
+        }
+    } else {
+        return false;
+    }
 }
 
 __attribute__((weak)) void cpTalk::setTouch(uDDOModel* pUnit) {

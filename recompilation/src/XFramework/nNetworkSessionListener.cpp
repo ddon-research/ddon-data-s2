@@ -4,6 +4,7 @@
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtNetObject.h"
 #include "../MT/MtNetSession.h"
 #include "../MT/MtObject.h"
 #ifndef DDON_STUB

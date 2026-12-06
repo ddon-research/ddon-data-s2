@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIPopDetail01.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cControl.h"
 #include "cEquipData.h"
@@ -22,6 +24,7 @@
 #include "../../XFramework/cUnit.h"
 #include "nCharacterData.h"
 #include "nDDOUtility.h"
+#include "../../XFramework/nGUI.h"
 #include "nGUIExt.h"
 #include "nGUIItem.h"
 #include "rArchiveListArray.h"
@@ -235,8 +238,64 @@ __attribute__((weak)) void uGUIPopDetail01::initMockUp() {
 }
 
 __attribute__((weak)) void uGUIPopDetail01::refreshMockUp() {
-    DDON_STUB("uGUIPopDetail01::refreshMockUp")
-    /* stub */
+    // workaround
+    if (*reinterpret_cast<const u32*>(&reinterpret_cast<const u8*>(&mRefPageDot)[0x70]) !=
+        *reinterpret_cast<const u32*>(&reinterpret_cast<const u8*>(&mRefPageDot)[0x74]) - 1) {
+        return;
+    }
+    
+    if (!mpMockUp) {
+        initMockUp();
+    }
+    
+    if (mpMockUp) {
+        u32 itemNo = 0;
+        s8 colorNo = -1;
+        if (mItem.getItemParam()) {
+            itemNo = mItem.getItemParam()->getItemNo();
+            colorNo = static_cast<s8>(mItem.getItemParam()->mColorNo);
+        } else {
+            rItemList::rItemParam* pParam = mItem.getResourceParam();
+            if (pParam) {
+                itemNo = pParam->getItemId();
+            }
+        }
+    
+        switch (mMockupModel) {
+        case MOCKUP_MODEL_MANNEQUIN:
+            mpMockUp->setMannequinEquip(nullptr, itemNo, colorNo, mItem.getItemParam());
+            break;
+        case MOCKUP_MODEL_PLAYER:
+        case MOCKUP_MODEL_PAWN_CONTEXT:
+            if (mpMockUp->isEquipEnable(mpContext, itemNo)) {
+                mpMockUp->endMannequinMode();
+                if (mMockupModel == MOCKUP_MODEL_PLAYER) {
+                    mpMockUp->setupMyPlayerModel();
+                } else {
+                    mpMockUp->setupPawnModelContext(mpContext);
+                }
+                mpMockUp->changeEquip(itemNo, colorNo, mItem.getItemParam());
+            } else {
+                mpMockUp->setMannequinEquip(mpContext, itemNo, colorNo, mItem.getItemParam());
+            }
+            break;
+        }
+    
+        if (mpMockUp->isComplete()) {
+            return;
+        }
+        if (mDataInst.msg_loadicon) {
+            mDataInst.msg_loadicon->setVisible(true);
+        }
+    } else {
+        if (mDataInst.mockup) {
+            mDataInst.mockup->setVisible(true);
+        }
+    }
+    
+    if (mDataObj.mockup00) {
+        mDataObj.mockup00->setVisible(false);
+    }
 }
 
 void uGUIPopDetail01::setTargetChara(nGUIExt::TARGET target, u32 id, bool isRequestServer) {
@@ -464,8 +523,11 @@ inline uGUIPopDetail01::cPartsParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 uGUIPopDetail01::cPartsParam::MyDTI uGUIPopDetail01::cPartsParam::DTI("uGUIPopDetail01::cPartsParam", &::uGUIPopDetail01::cPartsBase::DTI, 48ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopDetail01::cPartsParam::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopDetail01::cPartsParam::MyDTI::newInstance")
-    return nullptr;
+    uGUIPopDetail01::cPartsParam* t1 = static_cast<uGUIPopDetail01::cPartsParam*>(MtMemoryAllocator::getAllocator(uGUIPopDetail01::cPartsParam::DTI)->memAlloc(sizeof(uGUIPopDetail01::cPartsParam), 16u, uGUIPopDetail01::cPartsParam::DTI.getID()));
+    new (&t1->mInst) uGUIBase::cSupportBase();
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[1] = nullptr;
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[0] = nullptr;
+    return new (t1) uGUIPopDetail01::cPartsParam(*t1);
 }
 
 const MtDTI& uGUIPopDetail01::cPartsItemRank::getDTI() const {
@@ -477,8 +539,11 @@ inline uGUIPopDetail01::cPartsItemRank::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 uGUIPopDetail01::cPartsItemRank::MyDTI uGUIPopDetail01::cPartsItemRank::DTI("uGUIPopDetail01::cPartsItemRank", &::uGUIPopDetail01::cPartsBase::DTI, 48ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopDetail01::cPartsItemRank::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopDetail01::cPartsItemRank::MyDTI::newInstance")
-    return nullptr;
+    uGUIPopDetail01::cPartsItemRank* t1 = static_cast<uGUIPopDetail01::cPartsItemRank*>(MtMemoryAllocator::getAllocator(uGUIPopDetail01::cPartsItemRank::DTI)->memAlloc(sizeof(uGUIPopDetail01::cPartsItemRank), 16u, uGUIPopDetail01::cPartsItemRank::DTI.getID()));
+    new (&t1->mInst) uGUIBase::cSupportBase();
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[1] = nullptr;
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[0] = nullptr;
+    return new (t1) uGUIPopDetail01::cPartsItemRank(*t1);
 }
 
 const MtDTI& uGUIPopDetail01::cPartsStatus::getDTI() const {
@@ -490,8 +555,11 @@ inline uGUIPopDetail01::cPartsStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 uGUIPopDetail01::cPartsStatus::MyDTI uGUIPopDetail01::cPartsStatus::DTI("uGUIPopDetail01::cPartsStatus", &::uGUIPopDetail01::cPartsBase::DTI, 48ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopDetail01::cPartsStatus::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopDetail01::cPartsStatus::MyDTI::newInstance")
-    return nullptr;
+    uGUIPopDetail01::cPartsStatus* t1 = static_cast<uGUIPopDetail01::cPartsStatus*>(MtMemoryAllocator::getAllocator(uGUIPopDetail01::cPartsStatus::DTI)->memAlloc(sizeof(uGUIPopDetail01::cPartsStatus), 16u, uGUIPopDetail01::cPartsStatus::DTI.getID()));
+    new (&t1->mInst) uGUIBase::cSupportBase();
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[1] = nullptr;
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[0] = nullptr;
+    return new (t1) uGUIPopDetail01::cPartsStatus(*t1);
 }
 
 const MtDTI& uGUIPopDetail01::cPartsCaption::getDTI() const {
@@ -503,8 +571,11 @@ inline uGUIPopDetail01::cPartsCaption::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 uGUIPopDetail01::cPartsCaption::MyDTI uGUIPopDetail01::cPartsCaption::DTI("uGUIPopDetail01::cPartsCaption", &::uGUIPopDetail01::cPartsBase::DTI, 48ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopDetail01::cPartsCaption::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopDetail01::cPartsCaption::MyDTI::newInstance")
-    return nullptr;
+    uGUIPopDetail01::cPartsCaption* t1 = static_cast<uGUIPopDetail01::cPartsCaption*>(MtMemoryAllocator::getAllocator(uGUIPopDetail01::cPartsCaption::DTI)->memAlloc(sizeof(uGUIPopDetail01::cPartsCaption), 16u, uGUIPopDetail01::cPartsCaption::DTI.getID()));
+    new (&t1->mInst) uGUIBase::cSupportBase();
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[1] = nullptr;
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[0] = nullptr;
+    return new (t1) uGUIPopDetail01::cPartsCaption(*t1);
 }
 
 const MtDTI& uGUIPopDetail01::cPartsFooter::getDTI() const {
@@ -516,8 +587,11 @@ inline uGUIPopDetail01::cPartsFooter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 uGUIPopDetail01::cPartsFooter::MyDTI uGUIPopDetail01::cPartsFooter::DTI("uGUIPopDetail01::cPartsFooter", &::uGUIPopDetail01::cPartsBase::DTI, 48ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopDetail01::cPartsFooter::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopDetail01::cPartsFooter::MyDTI::newInstance")
-    return nullptr;
+    uGUIPopDetail01::cPartsFooter* t1 = static_cast<uGUIPopDetail01::cPartsFooter*>(MtMemoryAllocator::getAllocator(uGUIPopDetail01::cPartsFooter::DTI)->memAlloc(sizeof(uGUIPopDetail01::cPartsFooter), 16u, uGUIPopDetail01::cPartsFooter::DTI.getID()));
+    new (&t1->mInst) uGUIBase::cSupportBase();
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[1] = nullptr;
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[0] = nullptr;
+    return new (t1) uGUIPopDetail01::cPartsFooter(*t1);
 }
 
 const MtDTI& uGUIPopDetail01::cPartsJob::getDTI() const {
@@ -529,8 +603,11 @@ inline uGUIPopDetail01::cPartsJob::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 uGUIPopDetail01::cPartsJob::MyDTI uGUIPopDetail01::cPartsJob::DTI("uGUIPopDetail01::cPartsJob", &::uGUIPopDetail01::cPartsBase::DTI, 48ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIPopDetail01::cPartsJob::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopDetail01::cPartsJob::MyDTI::newInstance")
-    return nullptr;
+    uGUIPopDetail01::cPartsJob* t1 = static_cast<uGUIPopDetail01::cPartsJob*>(MtMemoryAllocator::getAllocator(uGUIPopDetail01::cPartsJob::DTI)->memAlloc(sizeof(uGUIPopDetail01::cPartsJob), 16u, uGUIPopDetail01::cPartsJob::DTI.getID()));
+    new (&t1->mInst) uGUIBase::cSupportBase();
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[1] = nullptr;
+    reinterpret_cast<cGUIInstNull**>(static_cast<uGUIBase::cSupportBase*>(&t1->mInst) + 1)[0] = nullptr;
+    return new (t1) uGUIPopDetail01::cPartsJob(*t1);
 }
 
 template MtTypedArray<uGUIPopDetail01::cDupCraftParam>::~MtTypedArray();

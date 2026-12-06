@@ -239,3 +239,52 @@ inline MtAllocator* CDataWeatherLoop::getAllocator() {
 inline MtAllocator* CDataWeatherSchedule::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataWeatherSchedule::DTI);
 }
+
+template <>
+inline int nPacket::Read<CDataGameTimeBaseInfo>(CPacket& packet, CDataGameTimeBaseInfo& d) {
+    if (::nPacket::Read(packet, d.m_unGameTimeOneDayMin) != 0) {
+        if (::nPacket::Read(packet, d.m_unGameTimeYearMonth) != 0) {
+            if (::nPacket::Read(packet, d.m_unGameTimeMonthDay) != 0) {
+                if (::nPacket::Read(packet, d.m_unGameTimeDayHour) != 0) {
+                    if (::nPacket::Read(packet, d.m_unGameTimeWeekDay) != 0) {
+                        if (::nPacket::Read(packet, d.m_unGameTimeMoonAge) != 0) {
+                            if (::nPacket::Read(packet, d.m_llOriginalRealTimeSec) != 0) {
+                                if (::nPacket::Read(packet, d.m_llOriginalGameTimeSec) != 0) {
+                                    if (::nPacket::Read(packet, d.m_unOriginalWeek) != 0) {
+                                        return ::nPacket::Read(packet, d.m_unOriginalMoonAge) != 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataWeatherLoop>(CPacket& packet, CDataWeatherLoop& d) {
+    if (::nPacket::Read(packet, d.m_ucWeatherId) != 0) {
+        return ::nPacket::Read(packet, d.m_unTimeSec) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataWeatherSchedule>(CPacket& packet, CDataWeatherSchedule& d) {
+    if (::nPacket::Read(packet, d.m_ucWeatherId) != 0) {
+        if (::nPacket::Read(packet, d.m_llBeginTimeSec) != 0) {
+            return ::nPacket::Read(packet, d.m_llEndTimeSec) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataMoonSchedule>(CPacket& packet, CDataMoonSchedule& d) {
+    if (::nPacket::Read(packet, d.m_ucMoonAge) != 0) {
+        if (::nPacket::Read(packet, d.m_llBeginTimeSec) != 0) {
+            return ::nPacket::Read(packet, d.m_llEndTimeSec) != 0;
+        }
+    }
+    return 0;
+}

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "nNetworkPacket.h"
 #include "../MT/MtCRC.h"
 #include "../MT/MtStream.h"

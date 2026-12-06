@@ -10,6 +10,7 @@
 #include "../../XFramework/cRemoteCall.h"
 #include "../../XFramework/nNetworkCoder.h"
 #include "sContextManager.h"
+#include "uControl.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -92,7 +93,7 @@ void nNetMsg::cNetMsgBase::pushUniqueId(u32 uniqueId) {
         if (pInst != nullptr) {
             if (::sContextManager::getInstance()->isPartyMember(pInst)) {
                 s32 t0 = ::cContextInterface::getMemberIndex(pInst);
-                mCod.mpCod->writeU32(static_cast<u32>(((t0 * 16) & 0xFFFFF0) | -2147483647));
+                mCod.mpCod->writeU32(static_cast<u32>((static_cast<s32>(static_cast<unsigned int>(t0) * 16) & 0xFFFFF0) | -2147483647));
             } else {
                 mCod.mpCod->writeU32(0x80000FF1u);
             }

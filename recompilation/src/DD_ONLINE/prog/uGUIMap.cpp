@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "uGUIMap.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +12,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtString.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
@@ -28,12 +31,15 @@
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "../../XFramework/nGUI.h"
 #include "nMarker.h"
 #include "nQuest.h"
 #include "rArchiveListArray.h"
+#include "rFieldMapData.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rMapSpotData.h"
+#include "../../XFramework/rTexture.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
@@ -581,9 +587,10 @@ __attribute__((weak)) void uGUIMap::evSetFreeMarker() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIMap::evChangeFreeMarker() {
-    DDON_STUB("uGUIMap::evChangeFreeMarker")
-    /* stub */
+void uGUIMap::evChangeFreeMarker() {
+    MtString str;
+    str.format("%d", static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mEditFreeMarkerIdx + 1);
+    setObjectMessage(mpObjMsgMarkerNumber, str.ptr(), 0u, false);
 }
 
 __attribute__((weak)) void uGUIMap::evDirectLink() {

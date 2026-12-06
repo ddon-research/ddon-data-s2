@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIAreaMaster.h"
 #include "Protocol/PacketData/AreaMaster.h"
 #include "Protocol/PacketData/Clan.h"
@@ -9,10 +10,12 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtTime.h"
 #include "Protocol/UserSession/S2C.h"
 #include "cCharacterData.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -602,8 +605,30 @@ __attribute__((weak)) void uGUIAreaMaster::updatePawnExpedition() {
 }
 
 __attribute__((weak)) void uGUIAreaMaster::makeYesNoDialog() {
-    DDON_STUB("uGUIAreaMaster::makeYesNoDialog")
-    /* stub */
+    mpGUISystemMsg = new (16u) uGUISystemMsg(uGUISystemMsg::ERRTYPE_NONE, 0u, false);
+    constexpr u32 t2 = 0x1d64;
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(mpGUISystemMsg) + t2) = uGUISystemMsg::MODE_YON;
+    
+    mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                                      static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u),
+                                  0u, static_cast<nHuman::JOB_ENUM>(255u), -1, true);
+    mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
+                                      static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u),
+                                  0u, static_cast<nHuman::JOB_ENUM>(255u), -1, true);
+    mpGUISystemMsg->setDefaultChoicePos(uGUISystemMsg::INSTYON_NO, -1);
+    mpGUISystemMsg->setCancelChoicePos(uGUISystemMsg::INSTYON_NO, -1);
+    
+    sUnit* t3 = sUnit::getInstance();
+    t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(getMoveLine())),
+                  mpGUISystemMsg, getUnitGroup());
+    
+    uGUISystemMsg* const t1 = mpGUISystemMsg;
+    constexpr u32 t5 = 0x69c;
+    constexpr u32 t6 = 0x6a0;
+    // workaround
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t1) + t5) =
+        getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(this) + t6);
 }
 
 __attribute__((weak)) void uGUIAreaMaster::makeNotice(MT_CTSTR msg) {

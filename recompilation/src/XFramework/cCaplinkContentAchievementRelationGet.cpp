@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include <string.h>
 #include "cCaplinkContentAchievementRelationGet.h"
 #include "../MT/MtAllocator.h"

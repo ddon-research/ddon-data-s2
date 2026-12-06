@@ -34,6 +34,7 @@ using u32 = unsigned int;
 
 class cGUIMessageAnalyzer : public MtObject
 {
+    friend class cGUIInstMessage;
 public:
     enum MODE
     {

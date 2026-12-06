@@ -3,9 +3,13 @@
 #include <cstdint>
 #include <cstddef>
 
+// Dependencies
+#include "nDrawInputLayout.h"
+
 // Forward declarations
+namespace nDraw { struct INPUT_ELEMENT; }
 namespace nDraw { struct InputLayouts; }
-namespace nDraw { struct SHADER_PARAM; }
+namespace nDraw { struct ST_EXPRESSION; }
 namespace nPS4 { class GeometryShaderObject; }
 namespace nPS4 { class PixelShaderObject; }
 namespace nPS4 { class VertexShaderObject; }
@@ -74,15 +78,31 @@ namespace nDraw {
 }  // namespace nDraw
 
 // Declarations
+namespace nDraw { struct CBUFFER; }
+namespace nDraw { struct FUNCTION; }
+namespace nDraw { struct INPUTLAYOUT; }
 namespace nDraw { struct OBJECT; }
+namespace nDraw { struct PASS; }
 namespace nDraw { struct SHADER; }
 namespace nDraw { struct SHADER_CODE; }
 namespace nDraw { struct SHADER_DESC; }
 namespace nDraw { struct SHADER_INPUT; }
 namespace nDraw { struct SHADER_KEY; }
 namespace nDraw { struct SHADER_OBJECT_KEY; }
+namespace nDraw { struct SHADER_PARAM; }
 namespace nDraw { struct SHADER_PARAMINFO; }
 namespace nDraw { struct SQ_BASE; }
+namespace nDraw { struct STRUCT; }
+namespace nDraw { struct ST_BASE; }
+namespace nDraw { struct ST_BLOCK; }
+namespace nDraw { struct ST_DECLARATION; }
+namespace nDraw { struct ST_DO; }
+namespace nDraw { struct ST_FOR; }
+namespace nDraw { struct ST_IF; }
+namespace nDraw { struct ST_RETURN; }
+namespace nDraw { struct ST_SWITCH; }
+namespace nDraw { struct ST_WHILE; }
+namespace nDraw { struct TECHNIQUE; }
 namespace nDraw { struct VARIABLE; }
 
 // Type aliases from DWARF
@@ -115,6 +135,35 @@ namespace nDraw {
         u32 hash;  // offset: 0x18
         u32 padding1;  // offset: 0x1c
         nDraw::VARIABLE* annotations;  // offset: 0x20
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct PASS
+    {
+    public:
+        SO_HANDLE vs_handle;  // offset: 0x0
+        SO_HANDLE ps_handle;  // offset: 0x4
+        SO_HANDLE gs_handle;  // offset: 0x8
+        SO_HANDLE hs_handle;  // offset: 0xc
+        SO_HANDLE ds_handle;  // offset: 0x10
+        SO_HANDLE cs_handle;  // offset: 0x14
+        union
+        {
+        public:
+            struct
+            {
+            public:
+                u32 blend : 10;  // offset: 0x0
+                u32 rasterizer : 10;  // offset: 0x0
+                u32 depthstencil : 12;  // offset: 0x0
+            };  // offset: 0x0
+            u32 states;  // offset: 0x0
+        };  // offset: 0x18
+        u32 technique : 16;  // offset: 0x1c
+        u32 annotation_num : 16;  // offset: 0x1c
+        MT_CTSTR name;  // offset: 0x20
+        nDraw::VARIABLE* annotations;  // offset: 0x28
     };
 }  // namespace nDraw
 
@@ -171,6 +220,38 @@ namespace nDraw {
 }  // namespace nDraw
 
 namespace nDraw {
+    struct SHADER_PARAM
+    {
+    public:
+        union
+        {
+        public:
+            struct
+            {
+            public:
+                u32 slot : 6;  // offset: 0x0
+                u32 index : 10;  // offset: 0x0
+                u32 size : 16;  // offset: 0x0
+            } constant;  // offset: 0x0
+            struct
+            {
+            public:
+                u32 slot : 6;  // offset: 0x0
+                u32 index : 10;  // offset: 0x0
+                u32 reserve : 16;  // offset: 0x0
+            } sampler;  // offset: 0x0
+            struct
+            {
+            public:
+                u32 slot : 6;  // offset: 0x0
+                u32 index : 10;  // offset: 0x0
+                u32 reserve : 16;  // offset: 0x0
+            } texture;  // offset: 0x0
+        };  // offset: 0x0
+    };
+}  // namespace nDraw
+
+namespace nDraw {
     struct SHADER_PARAMINFO
     {
     public:
@@ -187,6 +268,148 @@ namespace nDraw {
     public:
         u32 type : 4;  // offset: 0x0
         u32 reserved : 28;  // offset: 0x0
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct STRUCT : public nDraw::OBJECT
+    {
+    public:
+        u32 size : 10;  // offset: 0x28
+        u32 member_num : 12;  // offset: 0x28
+        u32 rcount : 10;  // offset: 0x28
+        u32 padding1;  // offset: 0x2c
+        nDraw::VARIABLE* members;  // offset: 0x30
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct ST_BASE
+    {
+    public:
+        u32 type : 4;  // offset: 0x0
+        u32 reserved : 28;  // offset: 0x0
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct ST_BLOCK
+    {
+    public:
+        u32 type : 4;  // offset: 0x0
+        u32 attrtype : 4;  // offset: 0x0
+        u32 attrcount : 8;  // offset: 0x0
+        u32 statement_num : 16;  // offset: 0x0
+        u32 padding1;  // offset: 0x4
+        nDraw::ST_BASE* statements[1];  // offset: 0x8
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct ST_DECLARATION
+    {
+    public:
+        u32 type : 4;  // offset: 0x0
+        u32 variable : 14;  // offset: 0x0
+        u32 reserved : 14;  // offset: 0x0
+        u32 padding1;  // offset: 0x4
+        nDraw::ST_EXPRESSION* pinitializer;  // offset: 0x8
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct ST_DO
+    {
+    public:
+        u32 type : 4;  // offset: 0x0
+        u32 attrtype : 4;  // offset: 0x0
+        u32 attrcount : 8;  // offset: 0x0
+        u32 reserved : 16;  // offset: 0x0
+        u32 padding1;  // offset: 0x4
+        nDraw::ST_EXPRESSION* pcondition;  // offset: 0x8
+        nDraw::ST_BASE* pstatement;  // offset: 0x10
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct ST_FOR
+    {
+    public:
+        u32 type : 4;  // offset: 0x0
+        u32 attrtype : 4;  // offset: 0x0
+        u32 attrcount : 8;  // offset: 0x0
+        u32 initializer_num : 8;  // offset: 0x0
+        u32 iterator_num : 8;  // offset: 0x0
+        u32 padding1;  // offset: 0x4
+        nDraw::ST_EXPRESSION* pcondition;  // offset: 0x8
+        nDraw::ST_BASE* pstatement;  // offset: 0x10
+        nDraw::ST_BASE* psubstatement[1];  // offset: 0x18
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct ST_IF
+    {
+    public:
+        u32 type : 4;  // offset: 0x0
+        u32 attrtype : 4;  // offset: 0x0
+        u32 attrcount : 8;  // offset: 0x0
+        u32 reserved : 16;  // offset: 0x0
+        u32 padding1;  // offset: 0x4
+        nDraw::ST_EXPRESSION* pcondition;  // offset: 0x8
+        nDraw::ST_BASE* pthen;  // offset: 0x10
+        nDraw::ST_BASE* pelse;  // offset: 0x18
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct ST_RETURN
+    {
+    public:
+        u32 type : 4;  // offset: 0x0
+        u32 reserved : 28;  // offset: 0x0
+        u32 padding1;  // offset: 0x4
+        nDraw::ST_EXPRESSION* pstatement;  // offset: 0x8
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct ST_SWITCH
+    {
+    public:
+        u32 type : 4;  // offset: 0x0
+        u32 attrtype : 4;  // offset: 0x0
+        u32 attrcount : 8;  // offset: 0x0
+        u32 reserved : 16;  // offset: 0x0
+        u32 padding1;  // offset: 0x4
+        nDraw::ST_EXPRESSION* pselector;  // offset: 0x8
+        nDraw::ST_BASE* pstatement;  // offset: 0x10
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct ST_WHILE
+    {
+    public:
+        u32 type : 4;  // offset: 0x0
+        u32 attrtype : 4;  // offset: 0x0
+        u32 attrcount : 8;  // offset: 0x0
+        u32 reserved : 16;  // offset: 0x0
+        u32 padding1;  // offset: 0x4
+        nDraw::ST_EXPRESSION* pcondition;  // offset: 0x8
+        nDraw::ST_BASE* pstatement;  // offset: 0x10
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct TECHNIQUE : public nDraw::OBJECT
+    {
+    public:
+        u32 pass_num : 16;  // offset: 0x28
+        u32 segmentation : 1;  // offset: 0x28
+        u32 reserved2 : 15;  // offset: 0x28
+        u32 padding1;  // offset: 0x2c
+        nDraw::PASS passes[1];  // offset: 0x30
     };
 }  // namespace nDraw
 
@@ -234,6 +457,57 @@ namespace nDraw {
         u32 padding1;  // offset: 0x1c
         nDraw::VARIABLE* annotations;  // offset: 0x20
         void* pinitvalues;  // offset: 0x28
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct CBUFFER : public nDraw::OBJECT
+    {
+    public:
+        u32 size : 16;  // offset: 0x28
+        u32 variable_num : 16;  // offset: 0x28
+        u32 crc;  // offset: 0x2c
+        nDraw::VARIABLE* variables;  // offset: 0x30
+        void* pinitvalues;  // offset: 0x38
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct FUNCTION : public nDraw::OBJECT
+    {
+    public:
+        u32 argument_num : 8;  // offset: 0x28
+        u32 local_num : 12;  // offset: 0x28
+        u32 immediate_num : 12;  // offset: 0x28
+        u32 object_num : 10;  // offset: 0x2c
+        u32 depend_num : 9;  // offset: 0x2c
+        u32 direct_call : 1;  // offset: 0x2c
+        u32 attrtype : 4;  // offset: 0x2c
+        u32 attrcount : 8;  // offset: 0x2c
+        u32 domain : 2;  // offset: 0x30
+        u32 partitioning : 3;  // offset: 0x30
+        u32 output_topology : 2;  // offset: 0x30
+        u32 maxtessfactor : 13;  // offset: 0x30
+        u32 patchconstant_func : 12;  // offset: 0x30
+        u32 padding1;  // offset: 0x34
+        nDraw::VARIABLE* locals;  // offset: 0x38
+        u32* immediates;  // offset: 0x40
+        nDraw::ST_BASE* pstatement;  // offset: 0x48
+        u16* objects;  // offset: 0x50
+        u16* depends;  // offset: 0x58
+        nDraw::VARIABLE ret;  // offset: 0x60
+    };
+}  // namespace nDraw
+
+namespace nDraw {
+    struct INPUTLAYOUT : public nDraw::OBJECT
+    {
+    public:
+        u32 element_num : 16;  // offset: 0x28
+        u32 stride : 16;  // offset: 0x28
+        u32 padding1;  // offset: 0x2c
+        void* pdefaultvalues;  // offset: 0x30
+        nDraw::INPUT_ELEMENT elements[1];  // offset: 0x38
     };
 }  // namespace nDraw
 

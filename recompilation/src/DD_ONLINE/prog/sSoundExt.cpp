@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sSoundExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +11,7 @@
 #include "../../generated/shared/MtMathUtil.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
@@ -28,8 +30,12 @@
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
 #include "../../XFramework/rCollisionHeightField.h"
+#include "rSndPitchLimit.h"
 #include "rSoundAreaInfo.h"
 #include "rSoundAttributeSe.h"
+#include "../../XFramework/rSoundCurveSet.h"
+#include "../../XFramework/rSoundDirectionalSet.h"
+#include "../../XFramework/rSoundEQ.h"
 #include "rSoundHitInfo.h"
 #include "rSoundOptData.h"
 #include "rSoundParamOfs.h"
@@ -1256,23 +1262,50 @@ __attribute__((weak)) rSoundStreamRequest* sSoundExt::loadChatVoiceStreamResourc
 }
 
 __attribute__((weak)) rSoundStreamRequest* sSoundExt::loadPawnVoiceStreamResource(u32 type, u32 no, u32 personality) {
-    DDON_STUB("sSoundExt::loadPawnVoiceStreamResource")
-    return nullptr;
+    ARC_TAGID tag_id;
+    {
+        MtString tag_name;
+        u32 t1 = no != 0 ? no : 1u;
+        if (type != 0) {
+            tag_name.format("pw_f%02d_%02d", t1, personality);
+        } else {
+            tag_name.format("pw_m%02d_%02d", t1, personality);
+        }
+        tag_id = rArchiveListArray::convTagId(tag_name.ptr());
+    }
+    rSoundStreamRequest* pSrq = static_cast<rSoundStreamRequest*>(sArchiveManager::getInstance()->createRes(tag_id, rArchiveListArray::convSearchId("RES_ID_PWVO"), 1u, false));
+    return pSrq;
 }
 
-__attribute__((weak)) ARC_TAGID sSoundExt::createPawnVoiceArcTag(u32 type, u32 no, u32 personality) {
-    DDON_STUB("sSoundExt::createPawnVoiceArcTag")
-    return {};
+ARC_TAGID sSoundExt::createPawnVoiceArcTag(u32 type, u32 no, u32 personality) {
+    MtString tag_name;
+    u32 t1 = no != 0 ? no : 1u;
+    if (type != 0) {
+        tag_name.format("pw_f%02d_%02d", t1, personality);
+    } else {
+        tag_name.format("pw_m%02d_%02d", t1, personality);
+    }
+    return rArchiveListArray::convTagId(tag_name.ptr());
 }
 
-__attribute__((weak)) ARC_TAGID sSoundExt::createPlVoiceArcTag(u32 type, u32 no) {
-    DDON_STUB("sSoundExt::createPlVoiceArcTag")
-    return {};
+ARC_TAGID sSoundExt::createPlVoiceArcTag(u32 type, u32 no) {
+    MtString tag_name;
+    if (type != 0) {
+        tag_name.format("snd_common_pl_voice_f%02d", (no == 0) ? 1u : no);
+    } else {
+        tag_name.format("snd_common_pl_voice_m%02d", (no == 0) ? 1u : no);
+    }
+    return rArchiveListArray::convTagId(tag_name.ptr());
 }
 
 __attribute__((weak)) ARC_TAGID sSoundExt::createPawnTalkVoiceArcTag(u32 type, u32 no) {
-    DDON_STUB("sSoundExt::createPawnTalkVoiceArcTag")
-    return {};
+    MtString tag_name;
+    if (type != 0) {
+        tag_name.format("pw_f%02d", no);
+    } else {
+        tag_name.format("pw_m%02d", no);
+    }
+    return rArchiveListArray::convTagId(tag_name.ptr());
 }
 
 void sSoundExt::createPlVoiceArcStr(MtString& rStr, u32 type, u32 no) {

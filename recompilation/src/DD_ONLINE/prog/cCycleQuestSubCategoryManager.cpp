@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cCycleQuestSubCategoryManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "Protocol/PacketData/Quest.h"
 #include "cCycleQuestManagerBase.h"
 #include "cQuestManagerBase.h"
@@ -169,8 +171,14 @@ cQuestTask* cCycleQuestSubCategoryManager::getMainTask() const {
 }
 
 __attribute__((weak)) void cCycleQuestSubCategoryManager::addTaskInfo(cQuestTask* pTask, nQuest::CYCLE_CONTENTS_NOTICE_TYPE noticeType) {
-    DDON_STUB("cCycleQuestSubCategoryManager::addTaskInfo")
-    /* stub */
+    cCycleContentsTaskInfo* pInfo = new(16) cCycleContentsTaskInfo();
+    // workaround
+    *reinterpret_cast<cQuestTask**>(reinterpret_cast<u8*>(pInfo) + 0x8) = pTask;
+    // workaround
+    *reinterpret_cast<nQuest::CYCLE_CONTENTS_NOTICE_TYPE*>(reinterpret_cast<u8*>(pInfo) + 0x10) = noticeType;
+    if (pInfo != nullptr) {
+        mTaskInfo.add(pInfo);
+    }
 }
 
 cCycleQuestSubCategoryManager::cCycleQuestSubCategoryManager() : cQuestManagerBase("SubCategory"), mpMainTask(static_cast<cQuestTask*>(nullptr)), mpParent(static_cast<cCycleQuestManagerBase*>(nullptr)) {

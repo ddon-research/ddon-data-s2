@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ymath.h>
 #include "uCameraGame.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -57,6 +61,7 @@
 #include "sUnitExt.h"
 #include "sUnitManager.h"
 #include "sWorkRate.h"
+#include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCamera.h"
 #include "uCameraBase.h"
 #include "../../XFramework/uCoord.h"
@@ -70,6 +75,14 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+cCamExParamSdr::~cCamExParamSdr() {
+    // Approximate from the ELF
+}
+
+cCamExParamTarget::~cCamExParamTarget() {
+    // Approximate from the ELF
+}
 
 const MtDTI& cCamExParam::getDTI() const {
     return cCamExParam::DTI;
@@ -205,13 +218,12 @@ void cCamExParamSdr::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSdrParamArray", static_cast<MtObject*>(&mSdrParamArray), 0u, 0u);
 }
 
-cCamExParamSdr::~cCamExParamSdr() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) cCamImpBase* cCamExParamSdr::createCamImpInstance(uCameraGame* pCamera) const {
-    DDON_STUB("cCamExParamSdr::createCamImpInstance")
-    return nullptr;
+    cCamImpBase* pImp = new (16u) cCamImpSdr;
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<u8*>(pImp) + 0x20) = this;
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<u8*>(pImp) + 0x8) = pCamera;
+    return pImp;
 }
 
 __attribute__((weak)) void cCamExParamSdr::copy(const cCamExParam* pParam) {
@@ -274,10 +286,6 @@ void cCamExParamTarget::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOptionFlag", &mOptionFlag, 0u, 0u);
 }
 
-cCamExParamTarget::~cCamExParamTarget() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) cCamImpBase* cCamExParamTarget::createCamImpInstance(uCameraGame* pCamera) const {
     DDON_STUB("cCamExParamTarget::createCamImpInstance")
     return nullptr;
@@ -294,6 +302,19 @@ cCamExParamTarget::MyDTI cCamExParamTarget::DTI("cCamExParamTarget", &::cCamExPa
 
 __attribute__((weak)) MtObject* cCamExParamTarget::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cCamExParamTarget::DTI)->memAlloc(sizeof(cCamExParamTarget), 16u, cCamExParamTarget::DTI.getID())) cCamExParamTarget;
+}
+
+cCamImpSdr::~cCamImpSdr() {
+    if (mpImple == nullptr) {
+        return;
+    }
+    delete mpImple;
+    mpImple = nullptr;
+}
+
+cCamImpTarget::~cCamImpTarget() {
+    DDON_STUB("cCamImpTarget::~cCamImpTarget")
+    /* stub */
 }
 
 const MtDTI& cCamImpBase::getDTI() const {
@@ -431,14 +452,6 @@ const MtDTI& cCamImpSdr::getDTI() const {
     return cCamImpSdr::DTI;
 }
 
-cCamImpSdr::~cCamImpSdr() {
-    if (mpImple == nullptr) {
-        return;
-    }
-    delete mpImple;
-    mpImple = nullptr;
-}
-
 __attribute__((weak)) void cCamImpSdr::initSub(MtVector3& cameraPos, MtVector3& targetPos, f32& angX, f32& angY) {
     DDON_STUB("cCamImpSdr::initSub")
     /* stub */
@@ -501,11 +514,6 @@ MtObject* cCamImpSdr::MyDTI::newInstance() const {
 
 const MtDTI& cCamImpTarget::getDTI() const {
     return cCamImpTarget::DTI;
-}
-
-cCamImpTarget::~cCamImpTarget() {
-    DDON_STUB("cCamImpTarget::~cCamImpTarget")
-    /* stub */
 }
 
 void cCamImpTarget::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
@@ -1004,7 +1012,6 @@ inline uCameraGame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 uCameraGame::MyDTI uCameraGame::DTI("uCameraGame", &::uCameraBase::DTI, 4320ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uCameraGame::MyDTI::newInstance() const {
-    DDON_STUB("uCameraGame::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uCameraGame;
 }
 

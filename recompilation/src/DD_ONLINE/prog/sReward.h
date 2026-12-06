@@ -273,6 +273,14 @@ inline sReward::cReleaseRewardEdit::cReleaseRewardEdit() {
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 
+inline sReward* sReward::getInstance() {
+    return mpInstance;
+}
+
+inline void sReward::setAvailableAchieve(bool isAvailableAchieve) {
+    mIsAvailableAchieve = isAvailableAchieve;
+}
+
 inline MtAllocator* sReward::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sReward::DTI);
 }

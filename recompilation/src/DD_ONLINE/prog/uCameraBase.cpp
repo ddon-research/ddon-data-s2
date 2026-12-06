@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <ymath.h>
 #include "uCameraBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -12,6 +13,7 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
+#include "../../XFramework/cDraw.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"

@@ -1,7 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <ymath.h>
 #include "aStage.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtAllocator.h"
@@ -54,6 +57,7 @@
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "nLayout.h"
+#include "nObjCondition.h"
 #include "../../XFramework/nPhysicsSystem.h"
 #include "nStage.h"
 #include "rArchiveListArray.h"
@@ -147,6 +151,7 @@
 #include "sWorldOffset.h"
 #include "sZoneStatus.h"
 #include "sZoneUnitCtrl.h"
+#include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCamera.h"
 #include "uControl.h"
 #include "uControlEnemy.h"
@@ -157,6 +162,7 @@
 #include "uFSMTask.h"
 #include "../../XFramework/uFilter.h"
 #include "uGUIBase.h"
+#include "uGUIClock.h"
 #include "uGUICredit.h"
 #include "uGUIMapMini.h"
 #include "uGUIQuickParty.h"

@@ -5,13 +5,16 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
+#include "../../MT/MtGeomCapsule.h"
 #include "../../MT/MtGeomOBB.h"
+#include "../../MT/MtGeomSphere.h"
 #include "../../MT/MtGeometry3D.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "cHitNode.h"
 #include "cpObjCollision.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "rCollGeom.h"
@@ -141,5 +144,56 @@ cHitGeom::MyDTI cHitGeom::DTI("cHitGeom", &::MtObject::DTI, 128ul, 0u, 0u);
 MtObject* cHitGeom::MyDTI::newInstance() const {
     // Approximate from the ELF
     return new (16u) cHitGeom;
+}
+
+const MtDTI& cNodeGeomIterator::getDTI() const {
+    return cNodeGeomIterator::DTI;
+}
+
+void cNodeGeomIterator::begin(const cHitNode* pNode) {
+    mpNode = pNode;
+    if (pNode != nullptr) {
+        mGeomIndex = 0;
+        mIsEnd = false;
+        if (pNode->mGeomArray.mLength != 0) {
+            mpGeom = static_cast<const cHitGeom*>(*pNode->mGeomArray.mpArray);
+        } else {
+            mIsEnd = true;
+        }
+    } else {
+        mIsEnd = true;
+    }
+}
+
+void cNodeGeomIterator::next() {
+    if (mpNode != nullptr) {
+        if (!mIsEnd) {
+            if ((mGeomIndex + 1u) < mpNode->mGeomArray.mLength) {
+                mpGeom = static_cast<const cHitGeom*>(mpNode->mGeomArray.mpArray[mGeomIndex + 1u]);
+            } else {
+                mIsEnd = true;
+                mpGeom = nullptr;
+            }
+            mGeomIndex = mGeomIndex + 1u;
+        }
+    } else {
+        mIsEnd = true;
+    }
+}
+
+bool cNodeGeomIterator::isEnd() {
+    return mIsEnd;
+}
+
+const cHitGeom* cNodeGeomIterator::getGeom() {
+    return mpGeom;
+}
+
+inline cNodeGeomIterator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cNodeGeomIterator::MyDTI cNodeGeomIterator::DTI("cNodeGeomIterator", &::MtObject::DTI, 32ul, 0u, 0u);
+
+MtObject* cNodeGeomIterator::MyDTI::newInstance() const {
+    return new (16u) cNodeGeomIterator;
 }
 

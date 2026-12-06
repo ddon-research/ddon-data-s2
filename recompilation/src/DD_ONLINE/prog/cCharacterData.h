@@ -32,6 +32,7 @@ class MtUI;
 class aStage;
 class cEquipData;
 class cGUIUtility;
+class cSeedGameSvConnection;
 class cpJob02;
 namespace nCharacterData { struct stCharacterName; }
 namespace nCharacterData { struct stChatCstmCh; }
@@ -76,6 +77,7 @@ class cCharacterData : public MtObject
 {
     friend class aStage;
     friend class cGUIUtility;
+    friend class cSeedGameSvConnection;
     friend class cpJob02;
     friend class nSessionManager::cNetSessionManager;
     friend class sCameraExt;

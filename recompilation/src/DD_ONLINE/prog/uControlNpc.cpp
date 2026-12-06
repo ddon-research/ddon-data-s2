@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uControlNpc.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtCollection.h"
@@ -32,6 +33,7 @@
 #include "nJobParam.h"
 #include "nQuest.h"
 #include "rCharacterEdit.h"
+#include "rNpcCustomSkill.h"
 #include "rNpcEditData.h"
 #include "rNpcLedgerList.h"
 #include "sArchiveManager.h"
@@ -48,6 +50,7 @@
 #include "sPlayerManager.h"
 #include "sQuestManagerExt.h"
 #include "sReward.h"
+#include "uCharacter.h"
 #include "uControl.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
@@ -55,6 +58,7 @@
 #include "uNpc.h"
 #include "uPlayer.h"
 #include "uStageMyRoom.h"
+#include "uWeapon.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

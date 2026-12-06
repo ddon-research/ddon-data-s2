@@ -196,9 +196,7 @@ inline void* CDataPartyListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPartyListInfo::CDataPartyListInfo() {
-    this->m_unServerId = 0;
-    this->m_unPartyId = 0;
+inline CDataPartyListInfo::CDataPartyListInfo() : m_unServerId(0u), m_unPartyId(0u) {
     this->m_unSequence = 0;
     this->m_ullContentNumber = 0;
 }
@@ -239,9 +237,16 @@ inline void* CDataPartyMemberMinimum::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataPartyMemberMinimum::CDataPartyMemberMinimum() {
+    this->m_ucMemberType = 0;
+    this->m_bIsLeader = false;
+    this->m_bIsPawn = false;
+    this->m_nMemberIndex = 0;
+    this->m_unPawnId = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtMemoryAllocator.h"
-#include "../../../../MT/MtString.h"
 
 inline MtAllocator* CDataPartyListInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPartyListInfo::DTI);
@@ -259,13 +264,44 @@ inline MtAllocator* CDataPartyMemberMinimum::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPartyMemberMinimum::DTI);
 }
 
-inline CDataPartyMemberMinimum::CDataPartyMemberMinimum() {
-    this->m_ucMemberType = 0;
-    this->m_CommunityCharacterBaseInfo.m_wstrClanName.value = nullptr;
-    this->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName.value = nullptr;
-    this->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
-    this->m_bIsLeader = false;
-    this->m_bIsPawn = false;
-    this->m_nMemberIndex = 0;
-    this->m_unPawnId = 0;
+template <> inline int nPacket::Read<CDataPartyListInfo>(CPacket& packet, CDataPartyListInfo& d) {
+    if (::nPacket::Read(packet, d.m_unServerId) != 0) {
+        if (::nPacket::Read(packet, d.m_unPartyId) != 0) {
+            if (::nPacket::Read(packet, d.m_MemberList) != 0) {
+                if (::nPacket::Read(packet, d.m_unSequence) != 0) {
+                    return ::nPacket::Read(packet, d.m_ullContentNumber) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataPartyMemberMinimum>(CPacket& packet, CDataPartyMemberMinimum& d) {
+    if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_unCharacterID) != 0) {
+        if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+            if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_wstrClanName) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucMemberType) != 0) {
+                        if (::nPacket::Read(packet, d.m_nMemberIndex) != 0) {
+                            if (::nPacket::Read(packet, d.m_unPawnId) != 0) {
+                                if (::nPacket::Read(packet, d.m_bIsLeader) != 0) {
+                                    return ::nPacket::Read(packet, d.m_bIsPawn) != 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataPartyMemberMaxNum>(CPacket& packet, CDataPartyMemberMaxNum& d) {
+    if (::nPacket::Read(packet, d.m_unContentType) != 0) {
+        return ::nPacket::Read(packet, d.m_unNum) != 0;
+    }
+    return 0;
 }

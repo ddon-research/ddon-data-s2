@@ -479,6 +479,8 @@ inline void* cInstancingFromMatrices::operator new(size_t sz, void* p_addr) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtAllocator.h"
+#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "uSwingModel.h"
@@ -504,4 +506,16 @@ template <typename _T, typename _I>
 void uInstancing<_T, _I>::setup() {
     this->_T::setup();
     (&this->mInstance)->setup();
+}
+
+inline void cInstancingCulling::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cInstancingCulling::DTI)->memFree(p_addr);
+}
+
+inline void cInstancingDynamic::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cInstancingDynamic::DTI)->memFree(p_addr);
+}
+
+inline void cInstancingFromMatrices::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cInstancingFromMatrices::DTI)->memFree(p_addr);
 }

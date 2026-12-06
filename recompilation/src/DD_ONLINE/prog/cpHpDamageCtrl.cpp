@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include <stdio.h>
+#include <string.h>
 #include "cpHpDamageCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -8,14 +10,17 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "cBlowShrinkDmInfo.h"
 #include "cBlowShrinkInfo.h"
+#include "cCharParamEnemy.h"
 #include "cChildRegionStatus.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cDamageMsg.h"
 #include "cDelegate.h"
 #include "cGUIUtility.h"
+#include "cGuardInfo.h"
 #include "cHitInfoAfter.h"
 #include "cHitInfoAfterLocal.h"
 #include "cOcdBase.h"
@@ -30,6 +35,7 @@
 #include "cpMotionSe.h"
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
+#include "cpRootComponent.h"
 #include "../../generated/shared/nDDOGame.h"
 #include "nDDOUtility.h"
 #include "nEnemyID.h"
@@ -39,7 +45,9 @@
 #include "nOcdMsg.h"
 #include "nRegionStatus.h"
 #include "rAttackParam.h"
+#include "rCalcDamage.h"
 #include "rCollNode.h"
+#include "rRegionBreakInfo.h"
 #include "rRegionStatusParam.h"
 #include "rSoundHitInfo.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -62,6 +70,8 @@
 #include "uEnemy.h"
 #include "uHuman.h"
 #include "../../XFramework/uModel.h"
+#include "uOmModel.h"
+#include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -493,8 +503,15 @@ cChildRegionStatus* cpHpDamageCtrl::findChildRegionFromNo(u32 no) const {
 }
 
 __attribute__((weak)) void cpHpDamageCtrl::addChildRegion(cChildRegionStatusParam* pRegionRes) {
-    DDON_STUB("cpHpDamageCtrl::addChildRegion")
-    /* stub */
+    if (pRegionRes == nullptr) {
+        return;
+    }
+    cChildRegionStatus* pRegion = new (16u) cChildRegionStatus();
+    if (pRegion == nullptr) {
+        return;
+    }
+    pRegion->setParamFromRes(pRegionRes);
+    mChildRegionStatusArray.add(pRegion);
 }
 
 void cpHpDamageCtrl::regionRegenerateAll() {
@@ -1346,8 +1363,7 @@ inline cpHpDamageCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 cpHpDamageCtrl::MyDTI cpHpDamageCtrl::DTI("cpHpDamageCtrl", &::cpComponent::DTI, 728ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpHpDamageCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpHpDamageCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cpHpDamageCtrl;
 }
 
 template MtTypedArray<cChildRegionStatus>::~MtTypedArray();

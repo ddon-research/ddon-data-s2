@@ -661,10 +661,7 @@ inline void* CDataCAPtoGPChangeElement::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataCAPtoGPChangeElement::CDataCAPtoGPChangeElement() {
-    this->m_unID = 0;
-    this->m_unCAP = 0;
-    this->m_unGP = 0;
+inline CDataCAPtoGPChangeElement::CDataCAPtoGPChangeElement() : m_unID(0u), m_unCAP(0u), m_unGP(0u) {
     this->m_unBackIconID = 0;
     this->m_unFrameIconID = 0;
 }
@@ -673,8 +670,7 @@ inline void* CDataGPCourseAvailable::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataGPCourseAvailable::CDataGPCourseAvailable() {
-    this->m_unID = 0;
+inline CDataGPCourseAvailable::CDataGPCourseAvailable() : m_unID(0u) {
     this->m_unBackIconID = 0;
     this->m_unFrameIconID = 0;
     this->m_unCourseID = 0;
@@ -697,8 +693,7 @@ inline void* CDataGPCourseInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataGPCourseInfo::CDataGPCourseInfo() {
-    this->m_unCourseID = 0;
+inline CDataGPCourseInfo::CDataGPCourseInfo() : m_unCourseID(0u) {
     this->m_bDoubleCourseTarget = false;
     this->m_ucPrioGroup = 0;
     this->m_ucPrioSameTime = 0;
@@ -725,8 +720,7 @@ inline void* CDataGPEditVoiceBuyHistory::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataGPEditVoiceBuyHistory::CDataGPEditVoiceBuyHistory() {
-    this->m_unVoiceID = 0;
+inline CDataGPEditVoiceBuyHistory::CDataGPEditVoiceBuyHistory() : m_unVoiceID(0u) {
     this->m_ullAcquisitionTime = 0;
 }
 
@@ -744,8 +738,7 @@ inline void* CDataGPShopBuyHistoryElement::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
-inline CDataGPShopBuyHistoryElement::CDataGPShopBuyHistoryElement() {
-    this->m_unID = 0;
+inline CDataGPShopBuyHistoryElement::CDataGPShopBuyHistoryElement() : m_unID(0u) {
     this->m_unPrice = 0;
     this->m_ullAcquisitionTime = 0;
 }
@@ -758,8 +751,7 @@ inline void* CDataGPShopDisplayType::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataGPShopDisplayType::CDataGPShopDisplayType() {
-    this->m_unID = 0;
+inline CDataGPShopDisplayType::CDataGPShopDisplayType() : m_unID(0u) {
     this->m_unInGameUrlID = 0;
 }
 
@@ -890,6 +882,189 @@ inline void* CDataGPShopLineupElementPawnVoice::operator new(size_t sz, u32 alig
     return ::MtMemoryAllocator::getAllocator(::CDataGPShopLineupElementPawnVoice::DTI)->memAlloc(sz, align, ::CDataGPShopLineupElementPawnVoice::DTI.::MtDTI::getID());
 }
 
+inline void CDataGPShopLineupElementPawnVoice::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataGPShopLineupElementPawnVoice::DTI)->memFree(p_addr);
+}
+
 inline void* CDataGPShopPickupElement::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataGPShopPickupElement::DTI)->memAlloc(sz, align, ::CDataGPShopPickupElement::DTI.::MtDTI::getID());
+}
+
+inline void CDataGPShopPickupElement::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataGPShopPickupElement::DTI)->memFree(p_addr);
+}
+
+template <> inline int nPacket::Read<CDataCAPtoGPChangeElement>(CPacket& packet, CDataCAPtoGPChangeElement& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_unCAP) != 0) {
+            if (::nPacket::Read(packet, d.m_unGP) != 0) {
+                if (::nPacket::Read(packet, d.m_wstrComment) != 0) {
+                    if (::nPacket::Read(packet, d.m_unBackIconID) != 0) {
+                        return ::nPacket::Read(packet, d.m_unFrameIconID) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGPPeriod>(CPacket& packet, CDataGPPeriod& d) {
+    if (::nPacket::Read(packet, d.m_unGP) != 0) {
+        if (::nPacket::Read(packet, d.m_bIsFreeGP) != 0) {
+            return ::nPacket::Read(packet, d.m_ullPeriod) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGPShopDisplayType>(CPacket& packet, CDataGPShopDisplayType& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            return ::nPacket::Read(packet, d.m_unInGameUrlID) != 0;
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataGPShopLineupElementBase>(CPacket& packet, CDataGPShopLineupElementBase& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_unGP) != 0) {
+            if (::nPacket::Read(packet, d.m_unInitialGP) != 0) {
+                if (::nPacket::Read(packet, d.m_unDiscountGP) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucIconId) != 0) {
+                        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+                            if (::nPacket::Read(packet, d.m_wstrComment) != 0) {
+                                return ::nPacket::Read(packet, d.m_bIsInitialPrice) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataGPShopDisplayLineup>(CPacket& packet, CDataGPShopDisplayLineup& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_unCategory) != 0) {
+            if (::nPacket::Read(packet, d.m_ucIconId) != 0) {
+                if (::nPacket::Read(packet, d.m_unGP) != 0) {
+                    if (::nPacket::Read(packet, d.m_unDiscountType) != 0) {
+                        if (::nPacket::Read(packet, d.m_unDiscountGP) != 0) {
+                            if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+                                if (::nPacket::Read(packet, d.m_wstrComment) != 0) {
+                                    if (::nPacket::Read(packet, d.m_unLineupID) != 0) {
+                                        if (::nPacket::Read(packet, d.m_unBackIconID) != 0) {
+                                            if (::nPacket::Read(packet, d.m_unFrameIconID) != 0) {
+                                                return ::nPacket::Read(packet, d.m_unBehaviorAfterBuyingType) != 0;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGPShopLineupElementCourse>(CPacket& packet, CDataGPShopLineupElementCourse& d) {
+    return ::nPacket::Read(packet, d.m_Base) != 0;
+}
+
+template <> inline int nPacket::Read<CDataGPShopLineupElementItem>(CPacket& packet, CDataGPShopLineupElementItem& d) {
+    return ::nPacket::Read(packet, d.m_Base) != 0;
+}
+
+template <> inline int nPacket::Read<CDataGPShopLineupElementPawn>(CPacket& packet, CDataGPShopLineupElementPawn& d) {
+    return ::nPacket::Read(packet, d.m_Base) != 0;
+}
+
+template <> inline int nPacket::Read<CDataGPShopBuyHistoryElement>(CPacket& packet, CDataGPShopBuyHistoryElement& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            if (::nPacket::Read(packet, d.m_unPrice) != 0) {
+                return ::nPacket::Read(packet, d.m_ullAcquisitionTime) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataGPCourseAvailable>(CPacket& packet, CDataGPCourseAvailable& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            if (::nPacket::Read(packet, d.m_ullUseLimitTime) != 0) {
+                if (::nPacket::Read(packet, d.m_unCourseID) != 0) {
+                    if (::nPacket::Read(packet, d.m_unLineupID) != 0) {
+                        if (::nPacket::Read(packet, d.m_unBackIconID) != 0) {
+                            return ::nPacket::Read(packet, d.m_unFrameIconID) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGPCourseValid>(CPacket& packet, CDataGPCourseValid& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_unCourseID) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+                if (::nPacket::Read(packet, d.m_unIconID) != 0) {
+                    if (::nPacket::Read(packet, d.m_ullStartTime) != 0) {
+                        return ::nPacket::Read(packet, d.m_ullEndTime) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGPEditVoiceBuyHistory>(CPacket& packet, CDataGPEditVoiceBuyHistory& d) {
+    if (::nPacket::Read(packet, d.m_unVoiceID) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            return ::nPacket::Read(packet, d.m_ullAcquisitionTime) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGPCourseEffectParam>(CPacket& packet, CDataGPCourseEffectParam& d) {
+    if (::nPacket::Read(packet, d.m_unEffectUID) != 0) {
+        if (::nPacket::Read(packet, d.m_unEffectID) != 0) {
+            if (::nPacket::Read(packet, d.m_unParam0) != 0) {
+                return ::nPacket::Read(packet, d.m_unParam1) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataGPCourseInfo>(CPacket& packet, CDataGPCourseInfo& d) {
+    if (::nPacket::Read(packet, d.m_unCourseID) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrCourseName) != 0) {
+            if (::nPacket::Read(packet, d.m_bDoubleCourseTarget) != 0) {
+                if (::nPacket::Read(packet, d.m_ucPrioGroup) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucPrioSameTime) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucAnnounceType) != 0) {
+                            return ::nPacket::Read(packet, d.m_EffectUIDList) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

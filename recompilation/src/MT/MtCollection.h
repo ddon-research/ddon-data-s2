@@ -44,6 +44,7 @@ class cDynamicBVHCollision;
 class cEffectCycleCtrl;
 class cEndContentsManager;
 class cEnemyGroup;
+class cFSMOrder;
 class cFSMOrderParamCallEvent;
 class cFSMOrderParamSetEnemy;
 class cFSMTaskCtrl;
@@ -60,6 +61,7 @@ class cLayoutSetEnemy;
 class cLayoutSetNpc;
 class cLightQuestManager;
 class cMagicCommandList;
+class cMainQuestManager;
 class cMenuBase;
 class cMenuBlackList;
 class cMenuCharacterList;
@@ -72,6 +74,7 @@ class cMenuGetItemListToServer;
 class cMenuGroupChatMemberList;
 class cMenuLostPawnRevive;
 class cMenuMail;
+class cMenuMyPawnList;
 class cMenuPartyList;
 class cMenuPawnDelete;
 class cMenuPawnHistory;
@@ -85,6 +88,7 @@ class cMenuSimplePartyReq;
 class cModelList;
 class cNetGameServer;
 class cNetLoginServer;
+class cNodeGeomIterator;
 class cOmControl;
 class cOmLoadList;
 class cOnceRequestEffectType;
@@ -97,8 +101,10 @@ class cPlayPointInfo;
 class cPrioThkCmdIsTarget;
 class cPrioThkIO;
 class cQuestDeliverManager;
+class cQuestEventManager;
 class cQuestManagerBase;
 class cQuestMarkerManager;
+class cQuestPartyManager;
 class cQuestPersonalData;
 class cQuestPhaseEvent;
 class cQuestPhaseManager;
@@ -114,6 +120,7 @@ class cQuestTaskParam;
 class cQuestUnitGroup;
 class cQuestUnitManager;
 class cScenarioArg_BootFSM;
+class cSeedGameSvConnection;
 class cServerUIClientControl;
 class cShlGroupParam;
 class cShlParamAlchemyCS03;
@@ -157,6 +164,7 @@ class cpOcdCtrl;
 class cpPathFinding;
 class cpPawnThink;
 class cpReaction;
+class cpRigidBody;
 class cpShakeCtrl;
 class cpStateManager;
 class cpStatusChange;
@@ -194,6 +202,7 @@ namespace nHumanBow { class cBowActParam; }
 namespace nMarker { class cMarkerInfo; }
 namespace nMarker { class cWarpMarkerInfo; }
 namespace nMarker { class cWarpMarkerInfoStage; }
+namespace nMenuClanHistory { class ListItems; }
 namespace nMenuKeyConfig { class KeyListItems; }
 namespace nNet { struct stEntryBoardItemInfo; }
 namespace nNetwork { namespace nSharedMemory2 { class CSessionListener; } }
@@ -209,6 +218,43 @@ namespace nQuest { class cGUINewspaperSetQuestInfo; }
 namespace nQuest { class cQuestDeliverRequestInfo; }
 namespace nQuest { class cQuestMarker; }
 namespace nSessionManager { class cNetSessionManager; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_BAZAAR_PROCEEDS_REQ; }
+namespace nUserSession { class CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ; }
+namespace nUserSession { class CPacket_C2S_DELIVER_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_AREA_SUPPLY_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_DROP_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_GATHERING_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_REWARD_BOX_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_MAIL_SEND_REQ; }
+namespace nUserSession { class CPacket_C2S_MOVE_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ; }
+namespace nUserSession { class CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ; }
+namespace nUserSession { class CPacket_C2S_RESERVE_SERVER_REQ; }
+namespace nUserSession { class CPacket_C2S_SEND_BINARY_MSG_NOTICE; }
+namespace nUserSession { class CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_MESSAGE_SET_REQ; }
+namespace nUserSession { class CPacket_C2S_SET_SHORTCUT_LIST_REQ; }
+namespace nUserSession { class CPacket_C2S_START_ATTACH_ELEMENT_REQ; }
+namespace nUserSession { class CPacket_C2S_START_CRAFT_REQ; }
+namespace nUserSession { class CPacket_C2S_START_DETACH_ELEMENT_REQ; }
+namespace nUserSession { class CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ; }
+namespace nUserSession { class CPacket_C2S_START_EQUIP_GRADE_UP_REQ; }
+namespace nUserSession { class CPacket_C2S_STAY_INN_REQ; }
+namespace nUserSession { class CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ; }
+namespace nUserSession { class CPacket_C2S_SUPPORT_POINT_USE_REQ; }
+namespace nUserSession { class CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ; }
 namespace nZone { class cContentsPool; }
 namespace nZone { class cLayoutElement; }
 class rAIPawnAutoMotionTbl;
@@ -332,6 +378,7 @@ class uGUICaplinkTalk;
 class uGUICaplinkTopMenu;
 class uGUICaplinkTrophyReceive;
 class uGUICharaEditPartsWrap;
+class uGUICharacter;
 class uGUICharacterEdit;
 class uGUIClanEditInputNameBase;
 class uGUIClanScout;
@@ -351,6 +398,7 @@ class uGUIItem01;
 class uGUIItemBase01;
 class uGUIMap;
 class uGUIMapMini;
+class uGUIMissionInfo;
 class uGUIMissionResult;
 class uGUIMouseOverCursor;
 class uGUIMyRoom;
@@ -364,10 +412,12 @@ class uGUIPhotoUpload;
 class uGUIPick01;
 class uGUIPopCmd01;
 class uGUIPopFilter;
+class uGUIPopItemSelect;
 class uGUIPopListDialog;
 class uGUIPopNumber01;
 class uGUIPopPawnPoint;
 class uGUIPopProfile;
+class uGUIPresetEquip;
 class uGUIQuestBoard;
 class uGUIQuestDelivery;
 class uGUIRankingBoard;
@@ -376,6 +426,7 @@ class uGUIServerUIBase;
 class uGUIShopBuy;
 class uGUISkill;
 class uGUISystemMsg;
+class uGUIWarehouseSelect;
 class uGUIsMenuBase;
 class uGeometry2;
 class uGeometry2Group;
@@ -456,6 +507,7 @@ class MtArray : public MtObject
     friend class cEffectCycleCtrl;
     friend class cEndContentsManager;
     friend class cEnemyGroup;
+    friend class cFSMOrder;
     friend class cFSMOrderParamCallEvent;
     friend class cFSMOrderParamSetEnemy;
     friend class cFSMTaskCtrl;
@@ -472,6 +524,7 @@ class MtArray : public MtObject
     friend class cLayoutSetNpc;
     friend class cLightQuestManager;
     friend class cMagicCommandList;
+    friend class cMainQuestManager;
     friend class cMenuBase;
     friend class cMenuBlackList;
     friend class cMenuCharacterList;
@@ -484,6 +537,7 @@ class MtArray : public MtObject
     friend class cMenuGroupChatMemberList;
     friend class cMenuLostPawnRevive;
     friend class cMenuMail;
+    friend class cMenuMyPawnList;
     friend class cMenuPartyList;
     friend class cMenuPawnDelete;
     friend class cMenuPawnHistory;
@@ -497,6 +551,7 @@ class MtArray : public MtObject
     friend class cModelList;
     friend class cNetGameServer;
     friend class cNetLoginServer;
+    friend class cNodeGeomIterator;
     friend class cOmControl;
     friend class cOmLoadList;
     friend class cOnceRequestEffectType;
@@ -509,8 +564,10 @@ class MtArray : public MtObject
     friend class cPrioThkCmdIsTarget;
     friend class cPrioThkIO;
     friend class cQuestDeliverManager;
+    friend class cQuestEventManager;
     friend class cQuestManagerBase;
     friend class cQuestMarkerManager;
+    friend class cQuestPartyManager;
     friend class cQuestPersonalData;
     friend class cQuestPhaseEvent;
     friend class cQuestPhaseManager;
@@ -526,6 +583,7 @@ class MtArray : public MtObject
     friend class cQuestUnitGroup;
     friend class cQuestUnitManager;
     friend class cScenarioArg_BootFSM;
+    friend class cSeedGameSvConnection;
     friend class cServerUIClientControl;
     friend class cShlGroupParam;
     friend class cShlParamAlchemyCS03;
@@ -569,6 +627,7 @@ class MtArray : public MtObject
     friend class cpPathFinding;
     friend class cpPawnThink;
     friend class cpReaction;
+    friend class cpRigidBody;
     friend class cpShakeCtrl;
     friend class cpStateManager;
     friend class cpStatusChange;
@@ -606,6 +665,7 @@ class MtArray : public MtObject
     friend class nMarker::cMarkerInfo;
     friend class nMarker::cWarpMarkerInfo;
     friend class nMarker::cWarpMarkerInfoStage;
+    friend class nMenuClanHistory::ListItems;
     friend class nMenuKeyConfig::KeyListItems;
     friend const CEntryMemberData* nNet::getMemberInfo(nNet::stEntryBoardItemInfo& info, u32 characterId);
     friend class nQuest::cCycleContentsBorderRewardInfo;
@@ -619,6 +679,43 @@ class MtArray : public MtObject
     friend class nQuest::cQuestDeliverRequestInfo;
     friend class nQuest::cQuestMarker;
     friend class nSessionManager::cNetSessionManager;
+    friend class nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ;
+    friend class nUserSession::CPacket_C2S_BAZAAR_PROCEEDS_REQ;
+    friend class nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ;
+    friend class nUserSession::CPacket_C2S_CRAFT_SKILL_ANALYZE_REQ;
+    friend class nUserSession::CPacket_C2S_DELIVER_ITEM_REQ;
+    friend class nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INVITE_REQ;
+    friend class nUserSession::CPacket_C2S_GET_AREA_SUPPLY_REQ;
+    friend class nUserSession::CPacket_C2S_GET_CAPLINK_ACHIEVE_REWARD_REQ;
+    friend class nUserSession::CPacket_C2S_GET_CRAFT_GRADEUP_RECIPE_REQ;
+    friend class nUserSession::CPacket_C2S_GET_CRAFT_RECIPE_DESIGNATE_REQ;
+    friend class nUserSession::CPacket_C2S_GET_DROP_ITEM_REQ;
+    friend class nUserSession::CPacket_C2S_GET_GATHERING_ITEM_REQ;
+    friend class nUserSession::CPacket_C2S_GET_ITEM_SORTDATA_BIN_REQ;
+    friend class nUserSession::CPacket_C2S_GET_ITEM_STORAGE_INFO_REQ;
+    friend class nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_REQ;
+    friend class nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_REQ;
+    friend class nUserSession::CPacket_C2S_GET_REWARD_BOX_ITEM_REQ;
+    friend class nUserSession::CPacket_C2S_GET_STORAGE_ITEM_LIST_REQ;
+    friend class nUserSession::CPacket_C2S_MAIL_SEND_REQ;
+    friend class nUserSession::CPacket_C2S_MOVE_ITEM_REQ;
+    friend class nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ;
+    friend class nUserSession::CPacket_C2S_RANKING_DATA_CHARACTER_ID_REQ;
+    friend class nUserSession::CPacket_C2S_RESERVE_SERVER_REQ;
+    friend class nUserSession::CPacket_C2S_SEND_BINARY_MSG_NOTICE;
+    friend class nUserSession::CPacket_C2S_SEND_LEADER_WAIT_ORDER_QUEST_LIST_REQ;
+    friend class nUserSession::CPacket_C2S_SET_COMMUNICATION_SHORTCUT_LIST_REQ;
+    friend class nUserSession::CPacket_C2S_SET_MESSAGE_SET_REQ;
+    friend class nUserSession::CPacket_C2S_SET_SHORTCUT_LIST_REQ;
+    friend class nUserSession::CPacket_C2S_START_ATTACH_ELEMENT_REQ;
+    friend class nUserSession::CPacket_C2S_START_CRAFT_REQ;
+    friend class nUserSession::CPacket_C2S_START_DETACH_ELEMENT_REQ;
+    friend class nUserSession::CPacket_C2S_START_EQUIP_COLOR_CHANGE_REQ;
+    friend class nUserSession::CPacket_C2S_START_EQUIP_GRADE_UP_REQ;
+    friend class nUserSession::CPacket_C2S_STAY_INN_REQ;
+    friend class nUserSession::CPacket_C2S_STAY_PENALTY_HEAL_INN_REQ;
+    friend class nUserSession::CPacket_C2S_SUPPORT_POINT_USE_REQ;
+    friend class nUserSession::CPacket_C2S_UPDATE_PAWN_REACTION_LIST_REQ;
     friend class nZone::cContentsPool;
     friend class nZone::cLayoutElement;
     friend class rAIPawnAutoMotionTbl;
@@ -741,6 +838,7 @@ class MtArray : public MtObject
     friend class uGUICaplinkTopMenu;
     friend class uGUICaplinkTrophyReceive;
     friend class uGUICharaEditPartsWrap;
+    friend class uGUICharacter;
     friend class uGUICharacterEdit;
     friend class uGUIClanEditInputNameBase;
     friend class uGUIClanScout;
@@ -760,6 +858,7 @@ class MtArray : public MtObject
     friend class uGUIItemBase01;
     friend class uGUIMap;
     friend class uGUIMapMini;
+    friend class uGUIMissionInfo;
     friend class uGUIMissionResult;
     friend class uGUIMouseOverCursor;
     friend class uGUIMyRoom;
@@ -773,10 +872,12 @@ class MtArray : public MtObject
     friend class uGUIPick01;
     friend class uGUIPopCmd01;
     friend class uGUIPopFilter;
+    friend class uGUIPopItemSelect;
     friend class uGUIPopListDialog;
     friend class uGUIPopNumber01;
     friend class uGUIPopPawnPoint;
     friend class uGUIPopProfile;
+    friend class uGUIPresetEquip;
     friend class uGUIQuestBoard;
     friend class uGUIQuestDelivery;
     friend class uGUIRankingBoard;
@@ -785,6 +886,7 @@ class MtArray : public MtObject
     friend class uGUIShopBuy;
     friend class uGUISkill;
     friend class uGUISystemMsg;
+    friend class uGUIWarehouseSelect;
     friend class uGUIsMenuBase;
     friend class uGeometry2;
     friend class uGeometry2Group;
@@ -836,7 +938,15 @@ public:
     MtArray(const MtArray& a);
     MtArray& operator=(const MtArray& a);
     void operator+=(const MtArray& add_array);
-    virtual ~MtArray();
+    virtual ~MtArray() {
+        if (mAutoDelete) {
+            for (u32 i = 0; i < mLength; i++) {
+                delete mpArray[i];
+            }
+            clear(true);
+        }
+        clear(true);
+    }
     void setAutoDelete(bool f);
     bool isAutoDelete() const;
     void reserve(u32 siz);
@@ -1284,4 +1394,12 @@ inline void MtMap::operator delete(void* p_addr) {
 
 inline void* MtTree::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::MtTree::DTI)->memAlloc(sz, align, ::MtTree::DTI.::MtDTI::mID);
+}
+
+inline void MtTree::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtTree::DTI)->memFree(p_addr);
+}
+
+inline void MtTree::Node::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::MtTree::Node::DTI)->memFree(p_addr);
 }

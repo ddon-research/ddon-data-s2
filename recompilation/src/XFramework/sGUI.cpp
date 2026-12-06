@@ -10,11 +10,14 @@
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSynchronize.h"
+#include "cDraw.h"
 #include "cGUIFontFilter.h"
 #include "cGUIInstance.h"
+#include "cGUIMessageAnalyzer.h"
 #include "cGUIObject.h"
 #include "cResource.h"
 #include "cSystem.h"
@@ -28,6 +31,7 @@
 #include "rGUIFont.h"
 #include "rGUIIconInfo.h"
 #include "sRender.h"
+#include "uGUI.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

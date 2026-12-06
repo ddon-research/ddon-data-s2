@@ -12,6 +12,7 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "cpEquip.h"
+#include "cpSequenceCtrl.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "../../XFramework/sSound.h"

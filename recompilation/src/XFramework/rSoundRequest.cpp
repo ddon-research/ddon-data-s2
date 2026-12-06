@@ -7,6 +7,8 @@
 #include "../MT/MtDataReader.h"
 #include "../MT/MtDataWriter.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
+#include "../MT/MtStream.h"
 #include "cResource.h"
 #include "rSoundBank.h"
 #include "rSoundSpeakerSet.h"

@@ -15,6 +15,7 @@ class MtObject;
 class MtPropertyList;
 class MtVector3;
 class cQuestTask;
+class cpOmDoor;
 
 // Declarations
 class cPRTManager;
@@ -33,6 +34,7 @@ using u8 = unsigned char;
 class cPRTManager : public cQuestFunctionManagerBase
 {
     friend class cQuestTask;
+    friend class cpOmDoor;
 public:
     enum
     {

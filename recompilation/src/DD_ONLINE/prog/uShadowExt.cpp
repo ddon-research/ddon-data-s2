@@ -1,0 +1,78 @@
+// Reconstructed from the game's DWARF debug information.
+#include <new>
+#include "uShadowExt.h"
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtDTI.h"
+#include "../../MT/MtMath.h"
+#include "../../MT/MtObject.h"
+#include "../../MT/MtProperty.h"
+#include "../../MT/MtPropertyList.h"
+#include "../../XFramework/cUnit.h"
+#include "../../XFramework/uCoord.h"
+#include "../../XFramework/uLight.h"
+#include "uLightExt.h"
+#include "../../XFramework/uShadow.h"
+#ifndef DDON_STUB
+#define DDON_STUB(name)
+#endif
+
+const MtDTI& uPointShadowExt::getDTI() const {
+    return uPointShadowExt::DTI;
+}
+
+void* uPointShadowExt::operator new(size_t sz, u32 align) {
+    return uPointShadowExt::getAllocator()->memAlloc(sz, align, uPointShadowExt::DTI.getID());
+}
+
+uPointShadowExt::uPointShadowExt() {
+    // Approximate from the ELF
+    mDisableZone = false;
+    mLightOffset = MtVector3::Zero;
+}
+
+uPointShadowExt::~uPointShadowExt() {
+}
+
+__attribute__((weak)) void uPointShadowExt::move() {
+    DDON_STUB("uPointShadowExt::move")
+    /* stub */
+}
+
+void uPointShadowExt::setup() {
+    this->uShadow::setup();
+}
+
+void uPointShadowExt::moveAfter() {
+    this->uPointShadow::moveAfter();
+}
+
+__attribute__((weak)) void uPointShadowExt::sync() {
+}
+
+void uPointShadowExt::draw(cDraw* pDraw) {
+    if (!isPossibleDrawFromDrawBuffer()) {
+        return;
+    }
+    this->uShadow::draw(pDraw);
+}
+
+void uPointShadowExt::createProperty(MtPropertyList& s) {
+    this->uPointShadow::createProperty(s);
+    s << MtProperty(static_cast<MtObject*>(this), "mDisableZone", &mDisableZone, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mLightOffset", &mLightOffset, 0u, 0u);
+}
+
+__attribute__((weak)) MtVector3 uPointShadowExt::getLightPos(uPointLight* pLight) {
+    DDON_STUB("uPointShadowExt::getLightPos")
+    __builtin_unreachable();
+}
+
+inline uPointShadowExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uPointShadowExt::MyDTI uPointShadowExt::DTI("uPointShadowExt", &::uPointShadow::DTI, 784ul, 0u, 0u);
+
+MtObject* uPointShadowExt::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uPointShadowExt;
+}
+

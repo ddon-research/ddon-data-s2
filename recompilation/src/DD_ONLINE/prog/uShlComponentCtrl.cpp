@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uShlComponentCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -252,8 +253,7 @@ inline uShlComponentCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 uShlComponentCtrl::MyDTI uShlComponentCtrl::DTI("uShlComponentCtrl", &::uShlBase::DTI, 10960ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uShlComponentCtrl::MyDTI::newInstance() const {
-    DDON_STUB("uShlComponentCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(uShlComponentCtrl::DTI)->memAlloc(sizeof(uShlComponentCtrl), 16u, uShlComponentCtrl::DTI.getID())) uShlComponentCtrl;
 }
 
 template MtTypedArray<cpShlBase>::~MtTypedArray();

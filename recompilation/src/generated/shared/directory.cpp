@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "directory.h"
 #include "../../MT/MtFile.h"
 #include "../../MT/MtString.h"

@@ -2,6 +2,7 @@
 #include <new>
 #include "uGUIGainInfo.h"
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"

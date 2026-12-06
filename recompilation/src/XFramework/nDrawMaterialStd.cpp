@@ -6,9 +6,11 @@
 #include "../MT/MtObject.h"
 #include "cDraw.h"
 #include "nDraw.h"
+#include "nDrawConstantTable.h"
 #include "nDrawMaterial.h"
 #include "nDrawResource.h"
 #include "nDrawScene.h"
+#include "nDrawTexture.h"
 #include "sRender.h"
 #include "sScene.h"
 #ifndef DDON_STUB

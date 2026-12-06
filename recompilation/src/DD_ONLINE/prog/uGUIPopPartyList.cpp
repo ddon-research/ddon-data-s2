@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIPopPartyList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -8,6 +9,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
+#include "Protocol/PacketData/QuickParty.h"
 #include "cCharacterData.h"
 #include "cControl.h"
 #include "cGUIControlMgr.h"
@@ -176,7 +178,7 @@ void uGUIPopPartyList::moveInput() {
     }
     cReferenceUINumBox::MODE t1 = mRefNumBoxs.elems[0].getMode();
     mRefNumBoxs.elems[0].moveInput();
-    cReferenceUINumBox::MODE t2 = mRefNumBoxs.elems[1].getMode();
+    cReferenceUINumBox::MODE t2 = mRefNumBoxs.elems[1].mMode;
     mRefNumBoxs.elems[1].moveInput();
     if (t2 == uGUIBase::cReferenceUINumBox::MODE_EDIT) {
         return;

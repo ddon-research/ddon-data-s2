@@ -21,6 +21,7 @@ class MtUI;
 class cTalkMsgData;
 class cTalkState;
 class cpTalk;
+class cpTalkPartnerPawn;
 class cpTalkPawn;
 namespace nCharacterData { struct stCharacterName; }
 namespace nQuest { class QUEST_ID; }
@@ -52,6 +53,7 @@ using u8 = unsigned char;
 
 class sTalkManager : public cSystem
 {
+    friend class cpTalkPartnerPawn;
     friend class cpTalkPawn;
 public:
     enum

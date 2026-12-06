@@ -16,6 +16,7 @@ namespace MtCollisionUtil { class MtListElement; }
 namespace MtCollisionUtil { class MtTreeDTI; }
 class MtDataWriter;
 class MtDtiSelecter;
+class MtExHeapAllocator;
 class MtFile;
 class MtFileStream;
 class MtGeomAABB;
@@ -44,6 +45,7 @@ class MtNetServiceError;
 class MtObject;
 class MtPerformance;
 class MtPerformanceCounter;
+class MtRegistry;
 class MtScalableAllocator;
 class MtStream;
 class MtThread;
@@ -82,8 +84,12 @@ class cColliderNodeParam;
 class cContextInterface;
 class cDDMaterialCtrl;
 class cDynamicBVHCollision;
+class cEffectUnitGenerator;
 class cFSMBase;
+class cFSMOrder;
 class cFSMUnit;
+class cGUIFontFilterGradationOverlay;
+class cGUIFontFilterTextureBlend;
 class cGUIInstAnimation;
 class cGUIInstRoot;
 class cGUIUtility;
@@ -95,10 +101,37 @@ class cHumanActEmotionBase;
 class cLayoutSetEnemy;
 class cLayoutSetOm;
 class cMenuBase;
+class cMenuMyPawnList;
 class cMenuRentalPawnList;
 class cOmControl;
 class cParticleGeneratorAdhesion;
+class cParticleGeneratorAxisPolygon;
+class cParticleGeneratorBillboard;
+class cParticleGeneratorBillboardStrip;
+class cParticleGeneratorClothPolygon;
+class cParticleGeneratorCustom;
+class cParticleGeneratorFilter;
+class cParticleGeneratorForce;
+class cParticleGeneratorHit;
+class cParticleGeneratorLensFlare;
+class cParticleGeneratorLight;
+class cParticleGeneratorLightShaft;
+class cParticleGeneratorLine;
+class cParticleGeneratorLiteBillboard;
+class cParticleGeneratorLitePolygon;
+class cParticleGeneratorLitePolyline;
+class cParticleGeneratorMassBillboard;
+class cParticleGeneratorModel;
+class cParticleGeneratorPoint;
 class cParticleGeneratorPolygon;
+class cParticleGeneratorPolygonStrip;
+class cParticleGeneratorPolyline;
+class cParticleGeneratorPrimModel;
+class cParticleGeneratorSizeBillboard;
+class cParticleGeneratorTexline;
+class cParticleGeneratorTrail;
+class cParticleNode;
+class cParticleNodeInfinite;
 class cPlActWpnBow;
 class cPrim;
 class cPrimBuffer;
@@ -151,14 +184,21 @@ class cpBakeJoint;
 class cpCharacterEdit;
 class cpDDMrlMgr;
 class cpEquip;
+class cpFlightCtrl;
+class cpFsmItem;
 class cpHmHeadCtrl;
 class cpHumanWarpCtrl;
 class cpIKCtrl;
 class cpJob09;
 class cpJobBase;
 class cpOmBase;
+class cpOmDoor;
+class cpOmFeed;
+class cpOmPRT;
+class cpOmText;
 class cpShlSelectorJob10Cs08;
 class cpSoftBody;
+class cpTalkPartnerPawn;
 class cpTalkPawn;
 namespace nAI { class EnumProp; }
 
@@ -229,6 +269,7 @@ namespace nCaplink { class cContentInfo; }
 namespace nCaplink { class cContentInviteAvailableUserInfo; }
 namespace nCaplink { class cContentInviteUserInfo; }
 namespace nCaplink { class cContentTagInfo; }
+namespace nCaplink { class cFreeTagAliveInfo; }
 namespace nCaplink { class cFreeTagInfo; }
 namespace nCaplink { class cFriendEntryInfo; }
 namespace nCaplink { class cFriendInfo; }
@@ -246,9 +287,12 @@ namespace nCollision { class cScrCommonFilter; }
 namespace nCollisionUtil { class cOwnerSystem; }
 namespace nDraw { class Animation; }
 namespace nDraw { class BlendState; }
+namespace nDraw { class DepthStencilState; }
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { class InputLayout; }
+namespace nDraw { class MaterialConstant; }
 namespace nDraw { class MaterialNull; }
+namespace nDraw { class MaterialSSS; }
 namespace nDraw { class MaterialStd; }
 namespace nDraw { class MaterialStdDM; }
 namespace nDraw { class MaterialStdEst; }
@@ -261,6 +305,7 @@ namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
 namespace nNetBase { class cNetBase; }
 namespace nNetwork { class BlockBuffer; }
+namespace nNetwork { class BlockPool; }
 namespace nNetwork { class Callback; }
 namespace nNetwork { class Connect; }
 namespace nNetwork { class Match; }
@@ -315,6 +360,7 @@ class rGUIIconInfo;
 class rGUIMessage;
 class rGeometry2;
 class rGrassWind;
+class rImplicitSurface;
 class rMaterial;
 class rModel;
 class rMotionList;
@@ -328,12 +374,17 @@ class rShaderPackage;
 class rSoundBank;
 class rSoundCurveSet;
 class rSoundDirectionalSet;
+class rSoundPhysicsJoint;
+class rSoundPhysicsList;
+class rSoundPhysicsRigidBody;
+class rSoundPhysicsSoftBody;
 class rSoundSourceStreamAT9;
 class rSoundStreamSourcePackage;
 class rStarCatalog;
 class rSwingModel;
 class rTexture;
 class rTextureMemory;
+class rTexturePNG;
 class rVertices;
 class rVibration;
 class rZone;
@@ -392,7 +443,9 @@ class uFullbodyIKHuman2;
 class uGUI;
 class uGUIBase;
 class uGUICaplinkMenuBase;
+class uGUICharacter;
 class uGUICharacterEdit;
+class uGUICommunityList;
 class uGUIItem01;
 class uGUIItemBase01;
 class uGUIMap;
@@ -405,6 +458,7 @@ class uGeometry2Collider;
 class uGeometry2Group;
 class uGeometry2GroupCollider;
 class uHuman;
+class uInfiniteLight;
 class uLight;
 class uModel;
 class uMotionBlurFilter;
@@ -415,8 +469,11 @@ class uMultiBlurFilter;
 class uMultiColorCorrectFilter;
 class uMultiGodRaysFilter;
 class uNpc;
+class uRagdoll;
+class uRigidBody;
 class uScheduler;
 class uScrBaseModel;
+class uScrModel;
 class uScreenSpace;
 class uScrollCollisionGeometry;
 class uScrollCollisionGeometryGroupModel;
@@ -427,6 +484,9 @@ class uShlRenmadanCtrl;
 class uSimSoftBody;
 class uSimpleEffect;
 class uSoundMotionSe;
+class uSynchroGrassWindDirection;
+class uSynchroPointLight;
+class uSynchroSpotLight;
 
 // Declarations
 class MtDTI;
@@ -457,6 +517,7 @@ class MtDTI
     friend class MtCollisionUtil::MtTreeDTI;
     friend bool MtCollisionUtil::saveDTI(MtDataWriter& w, const MtDTI* pSaveDTI);
     friend class MtDtiSelecter;
+    friend class MtExHeapAllocator;
     friend class MtFile;
     friend class MtFileStream;
     friend class MtGeomAABB;
@@ -485,6 +546,7 @@ class MtDTI
     friend class MtNetServiceError;
     friend class MtPerformance;
     friend class MtPerformanceCounter;
+    friend class MtRegistry;
     friend class MtScalableAllocator;
     friend class MtStream;
     friend class MtThread;
@@ -523,8 +585,12 @@ class MtDTI
     friend class cContextInterface;
     friend class cDDMaterialCtrl;
     friend class cDynamicBVHCollision;
+    friend class cEffectUnitGenerator;
     friend class cFSMBase;
+    friend class cFSMOrder;
     friend class cFSMUnit;
+    friend class cGUIFontFilterGradationOverlay;
+    friend class cGUIFontFilterTextureBlend;
     friend class cGUIInstAnimation;
     friend class cGUIInstRoot;
     friend class cGUIUtility;
@@ -536,10 +602,37 @@ class MtDTI
     friend class cLayoutSetEnemy;
     friend class cLayoutSetOm;
     friend class cMenuBase;
+    friend class cMenuMyPawnList;
     friend class cMenuRentalPawnList;
     friend class cOmControl;
     friend class cParticleGeneratorAdhesion;
+    friend class cParticleGeneratorAxisPolygon;
+    friend class cParticleGeneratorBillboard;
+    friend class cParticleGeneratorBillboardStrip;
+    friend class cParticleGeneratorClothPolygon;
+    friend class cParticleGeneratorCustom;
+    friend class cParticleGeneratorFilter;
+    friend class cParticleGeneratorForce;
+    friend class cParticleGeneratorHit;
+    friend class cParticleGeneratorLensFlare;
+    friend class cParticleGeneratorLight;
+    friend class cParticleGeneratorLightShaft;
+    friend class cParticleGeneratorLine;
+    friend class cParticleGeneratorLiteBillboard;
+    friend class cParticleGeneratorLitePolygon;
+    friend class cParticleGeneratorLitePolyline;
+    friend class cParticleGeneratorMassBillboard;
+    friend class cParticleGeneratorModel;
+    friend class cParticleGeneratorPoint;
     friend class cParticleGeneratorPolygon;
+    friend class cParticleGeneratorPolygonStrip;
+    friend class cParticleGeneratorPolyline;
+    friend class cParticleGeneratorPrimModel;
+    friend class cParticleGeneratorSizeBillboard;
+    friend class cParticleGeneratorTexline;
+    friend class cParticleGeneratorTrail;
+    friend class cParticleNode;
+    friend class cParticleNodeInfinite;
     friend class cPlActWpnBow;
     friend class cPrim;
     friend class cPrimBuffer;
@@ -592,16 +685,23 @@ class MtDTI
     friend class cpCharacterEdit;
     friend class cpDDMrlMgr;
     friend class cpEquip;
+    friend class cpFlightCtrl;
+    friend class cpFsmItem;
     friend class cpHmHeadCtrl;
     friend class cpHumanWarpCtrl;
     friend class cpIKCtrl;
     friend class cpJob09;
     friend class cpJobBase;
     friend class cpOmBase;
+    friend class cpOmDoor;
+    friend class cpOmFeed;
+    friend class cpOmPRT;
+    friend class cpOmText;
     friend class cpShlSelectorJob10Cs08;
     friend class cpSoftBody;
 
     friend class nAI::EnumProp;
+    friend class cpTalkPartnerPawn;
     friend class cpTalkPawn;
     friend class nAI::TaskPerformanceInfo;
     friend class nCaplink::ChatGroupCreateReqCtx;
@@ -670,6 +770,7 @@ class MtDTI
     friend class nCaplink::cContentInviteAvailableUserInfo;
     friend class nCaplink::cContentInviteUserInfo;
     friend class nCaplink::cContentTagInfo;
+    friend class nCaplink::cFreeTagAliveInfo;
     friend class nCaplink::cFreeTagInfo;
     friend class nCaplink::cFriendEntryInfo;
     friend class nCaplink::cFriendInfo;
@@ -687,9 +788,12 @@ class MtDTI
     friend class nCollisionUtil::cOwnerSystem;
     friend class nDraw::Animation;
     friend class nDraw::BlendState;
+    friend class nDraw::DepthStencilState;
     friend class nDraw::IndexBuffer;
     friend class nDraw::InputLayout;
+    friend class nDraw::MaterialConstant;
     friend class nDraw::MaterialNull;
+    friend class nDraw::MaterialSSS;
     friend class nDraw::MaterialStd;
     friend class nDraw::MaterialStdDM;
     friend class nDraw::MaterialStdEst;
@@ -702,6 +806,7 @@ class MtDTI
     friend class nDraw::VertexBuffer;
     friend class nNetBase::cNetBase;
     friend class nNetwork::BlockBuffer;
+    friend class nNetwork::BlockPool;
     friend class nNetwork::Callback;
     friend class nNetwork::Connect;
     friend class nNetwork::Match;
@@ -756,6 +861,7 @@ class MtDTI
     friend class rGUIMessage;
     friend class rGeometry2;
     friend class rGrassWind;
+    friend class rImplicitSurface;
     friend class rMaterial;
     friend class rModel;
     friend class rMotionList;
@@ -776,12 +882,17 @@ class MtDTI
     friend class rZone;
 
     friend class rSoundReverb;
+    friend class rSoundPhysicsJoint;
+    friend class rSoundPhysicsList;
+    friend class rSoundPhysicsRigidBody;
+    friend class rSoundPhysicsSoftBody;
     friend class rSoundSourceStreamAT9;
     friend class rSoundStreamSourcePackage;
     friend class rStarCatalog;
     friend class rSwingModel;
     friend class rTexture;
     friend class rTextureMemory;
+    friend class rTexturePNG;
     friend class rVertices;
     friend class rVibration;
     friend class rZone;
@@ -840,7 +951,9 @@ class MtDTI
     friend class uGUI;
     friend class uGUIBase;
     friend class uGUICaplinkMenuBase;
+    friend class uGUICharacter;
     friend class uGUICharacterEdit;
+    friend class uGUICommunityList;
     friend class uGUIItem01;
     friend class uGUIItemBase01;
     friend class uGUIMap;
@@ -853,6 +966,7 @@ class MtDTI
     friend class uGeometry2Group;
     friend class uGeometry2GroupCollider;
     friend class uHuman;
+    friend class uInfiniteLight;
     friend class uLight;
     friend class uModel;
     friend class uMotionBlurFilter;
@@ -863,8 +977,11 @@ class MtDTI
     friend class uMultiColorCorrectFilter;
     friend class uMultiGodRaysFilter;
     friend class uNpc;
+    friend class uRagdoll;
+    friend class uRigidBody;
     friend class uScheduler;
     friend class uScrBaseModel;
+    friend class uScrModel;
     friend class uScreenSpace;
     friend class uScrollCollisionGeometry;
     friend class uScrollCollisionGeometryGroupModel;
@@ -875,6 +992,9 @@ class MtDTI
     friend class uSimSoftBody;
     friend class uSimpleEffect;
     friend class uSoundMotionSe;
+    friend class uSynchroGrassWindDirection;
+    friend class uSynchroPointLight;
+    friend class uSynchroSpotLight;
 public:
     enum ATTR
     {

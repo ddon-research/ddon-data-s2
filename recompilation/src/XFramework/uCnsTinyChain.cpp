@@ -1,9 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "uCnsTinyChain.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollision.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtGeomAABB.h"
 #include "../MT/MtGeomCapsule.h"
 #include "../MT/MtGeomSphere.h"
 #include "../MT/MtGeometry3D.h"
@@ -11,16 +13,20 @@
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "cDraw.h"
 #include "cResource.h"
 #include "nCollisionNode.h"
+#include "nJointAnimator.h"
 #include "rCnsTinyChain.h"
 #include "sCollision.h"
 #include "sMain.h"
 #include "sScene.h"
 #include "uCnsGroup.h"
 #include "uConstraint.h"
+#include "uCoord.h"
 #include "uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

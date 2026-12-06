@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cServerUIClientControl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "Protocol/UserSession/S2C.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cUnit.h"
 #include "../../XFramework/sGUI.h"

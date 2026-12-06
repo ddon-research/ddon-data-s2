@@ -10,10 +10,12 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../XFramework/cAIObject.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nPawn.h"
 #include "sWorldOffset.h"
+#include "uDDOModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

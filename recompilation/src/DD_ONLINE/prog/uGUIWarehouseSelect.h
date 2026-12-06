@@ -1,0 +1,173 @@
+#pragma once
+
+#include <cstdint>
+#include <cstddef>
+
+// Dependencies
+#include "../../MT/MtDTI.h"
+#include "../../MT/MtMath.h"
+#include "cControl.h"
+#include "uGUIBase.h"
+
+// Forward declarations
+class MtAllocator;
+class MtDTI;
+class MtObject;
+class MtPropertyList;
+class MtVector2;
+class cControl;
+class cGUIInstAnimation;
+class cGUIInstNull;
+class cGUIObjMessage;
+class cGUIObjNull;
+class cGUIObjPolygon;
+class rGUI;
+class rGUIMessage;
+class uGUISystemMsg;
+
+// Declarations
+class uGUIWarehouseSelect;
+
+// Type aliases from DWARF
+using MT_CHAR = char;
+using MT_CTSTR = const MT_CHAR*;
+using _Sizet = long unsigned int;
+using size_t = _Sizet;
+using u32 = unsigned int;
+
+class uGUIWarehouseSelect : public uGUIBase
+{
+public:
+    enum
+    {
+        FLOW_NONE = 0,
+        FLOW_LIST = 1,
+        FLOW_CHARA_SELECT_WAIT = 2,
+        FLOW_CHARA_SELECT = 3,
+        FLOW_MENU = 4,
+        FLOW_END = 5,
+    };
+    enum
+    {
+        SEL_WAREHOUSE = 0,
+        SEL_REWARD = 1,
+        SEL_GM_REWARD = 2,
+        SEL_EQUIP = 3,
+        SEL_NUM = 4,
+    };
+    enum
+    {
+        INPUTEVENT_DECIDE = 66,
+        INPUTEVENT_CANCEL = 67,
+        INPUTEVENT_ADJUST_CURSOR = 68,
+    };
+public:
+    class MyDTI;
+    struct stMain;
+    struct stButton;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    struct stButton
+    {
+    public:
+        stButton();
+    public:
+        cGUIInstAnimation* mpInstAnim;  // offset: 0x0
+        cGUIObjMessage* mpObjMsg;  // offset: 0x8
+        cGUIObjPolygon* mpObjPolyMouseCollision;  // offset: 0x10
+        cGUIObjNull* mpObjNullPointer;  // offset: 0x18
+        bool mIsEnable;  // offset: 0x20
+    };
+public:
+    struct stMain
+    {
+    public:
+        stMain();
+    public:
+        cGUIObjMessage* mpObjMsgTitle;  // offset: 0x0
+        cGUIObjMessage* mpObjMsgTitleSub;  // offset: 0x8
+        uGUIWarehouseSelect::stButton mButton[4];  // offset: 0x10
+        uGUIBase::cReferenceUICloseBtn mClose;  // offset: 0xb0
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIWarehouseSelect();
+    virtual ~uGUIWarehouseSelect();
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual bool loadResource();  // vtable slot 76
+    virtual void setup();  // vtable slot 6
+    virtual void kill();  // vtable slot 16
+    virtual void move();  // vtable slot 9
+    virtual void updatePtr();  // vtable slot 17
+private:
+    void setFlowId(u32 flow_id);
+    void setupWindowActive();
+    virtual void moveInput();  // vtable slot 87
+    virtual void moveEvent();  // vtable slot 88
+    void updateMove();
+    void updateExit();
+    void setupList();
+    void decideList();
+    void adjustCursor();
+    void setBtnFocus(u32 index);
+    void updateCharaSelectWait();
+    void setupCharaSelect();
+    void updateCharaSelect();
+    void setupMenu();
+    void updateMenu();
+    void eventDecide();
+    void eventCancel();
+    void eventAdjustCursor();
+    u32 evCtrlDecide(cControl::Message* msg);
+    u32 evCtrlCancel(cControl::Message* msg);
+    u32 evCtrlAdjustCursor(cControl::Message* msg);
+    u32 evCtrlMouseClick(cControl::Message* msg);
+    MT_CTSTR getMsg(u32 index);
+private:
+    rGUI* mpGUIRes;  // offset: 0x8c8
+    rGUIMessage* mpGMDRes;  // offset: 0x8d0
+    cGUIInstNull* mpInstNull;  // offset: 0x8d8
+    uGUIBase::cReferenceUICloseBtn mClose;  // offset: 0x8e0
+    uGUIBase::cReferenceUIBtnGuide mGuide;  // offset: 0x938
+    MtVector2 mPointerPos;  // offset: 0x9d0
+    u32 mFlowId;  // offset: 0x9d8
+    stMain mMain;  // offset: 0x9e0
+    cControl* mpDecideCtrl;  // offset: 0xae8
+    cControl* mpCancelCtrl;  // offset: 0xaf0
+    uGUIBase::cVerticalList* mpListCtrl;  // offset: 0xaf8
+    uGUIBase* mpMenu;  // offset: 0xb00
+    uGUISystemMsg* mpSystemMsg;  // offset: 0xb08
+    u32 mPawnId;  // offset: 0xb10
+public:
+    static MyDTI DTI;
+};
+
+inline void* uGUIWarehouseSelect::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtMemoryAllocator.h"
+
+inline void uGUIWarehouseSelect::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIWarehouseSelect::DTI)->memFree(p_addr);
+}

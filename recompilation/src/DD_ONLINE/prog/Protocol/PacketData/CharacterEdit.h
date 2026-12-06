@@ -364,3 +364,25 @@ inline void* CDataEditParamPalette::operator new(size_t sz, u32 align) {
 inline MtAllocator* CDataUnlockEditParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataUnlockEditParam::DTI);
 }
+
+template <> inline int nPacket::Read<CDataEditParam>(CPacket& packet, CDataEditParam& d) {
+    if (::nPacket::Read(packet, d.m_EditParamPalette.m_unParamTypeId) != 0) {
+        if (::nPacket::Read(packet, d.m_EditParamPalette.m_unUID) != 0) {
+            if (::nPacket::Read(packet, d.m_bIsValid) != 0) {
+                if (::nPacket::Read(packet, d.m_bIsGp) != 0) {
+                    return ::nPacket::Read(packet, d.m_bIsPitchEnable) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataUnlockEditParam>(CPacket& packet, CDataUnlockEditParam& d) {
+    if (::nPacket::Read(packet, d.m_EditParamPalette.m_unParamTypeId) != 0) {
+        if (::nPacket::Read(packet, d.m_EditParamPalette.m_unUID) != 0) {
+            return ::nPacket::Read(packet, d.m_ucUnlockType) != 0;
+        }
+    }
+    return 0;
+}

@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "sAreaExt.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtAllocator.h"
@@ -7,11 +9,13 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtFile.h"
 #include "../../MT/MtFilePath.h"
+#include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
+#include "Protocol/PacketData/ServerSetting.h"
 #include "aCharacterEdit.h"
 #include "aLobby.h"
 #include "aStage.h"
@@ -22,6 +26,7 @@
 #include "../../XFramework/rArchive.h"
 #include "rStageInfo.h"
 #include "rStageList.h"
+#include "rStageToSpot.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sGame.h"
@@ -31,6 +36,7 @@
 #include "../../XFramework/sResource.h"
 #include "../../XFramework/sShader2.h"
 #include "sWorldOffset.h"
+#include "uSoundOcclusion.h"
 #include "uStageJoint.h"
 #include "uStageParts.h"
 #ifndef DDON_STUB

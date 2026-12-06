@@ -1,10 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIInputText.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -268,8 +270,31 @@ __attribute__((weak)) void uGUIInputText::setProperty(const MtFloat2& pos, const
 }
 
 __attribute__((weak)) void uGUIInputText::setProperty(const cGUIObjMessage* objMessage, const MtVector3& unitPos, f32 instNullScale, f32 inputModeIconWidth, const cGUIObjPolygon* objMask) {
-    DDON_STUB("uGUIInputText::setProperty")
-    /* stub */
+    if (objMessage == nullptr) {
+        return;
+    }
+    
+    __m128 t1;
+    __builtin_memcpy(&t1, &objMessage->mMat.m[3], sizeof(t1));
+    const auto t2 = decltype(t1){unitPos.x, unitPos.y} + t1;
+    MtFloat2 pos;
+    __builtin_memcpy(&pos, &t2, sizeof(pos));
+    
+    const MtSize font_size = objMessage->mFontSize;
+    const MtFloat2 message_size = objMessage->getSize();
+    const u32 auto_wrap = objMessage->getAutoWrap();
+    const u32 layout = objMessage->getLayout();
+    const u32 control_point = objMessage->getControlPoint();
+    
+    const MtFloat2* mask_size_ptr = nullptr;
+    MtFloat2 mask_size;
+    if (objMask != nullptr) {
+        mask_size = objMask->getSize();
+        mask_size_ptr = &mask_size;
+    }
+    
+    setProperty(pos, font_size, message_size, auto_wrap, layout, control_point,
+                instNullScale, inputModeIconWidth, false, mask_size_ptr);
 }
 
 __attribute__((weak)) const MtRectF& uGUIInputText::applyInputTextContext(const nInputText::Context& inputTextContext) {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "uAnimal.h"
 #include "Protocol/PacketData/Enemy.h"
 #include "../../MT/MtDTI.h"
@@ -20,7 +21,11 @@
 #include "cpScrCollision.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "rArchiveListArray.h"
+#include "rDDOModelMontageEm.h"
 #include "rEffectProvider.h"
+#include "../../XFramework/rMaterial.h"
+#include "../../XFramework/rModel.h"
+#include "../../XFramework/rMotionList.h"
 #include "rSoundMotionSe.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "sArchiveManager.h"

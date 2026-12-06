@@ -129,3 +129,16 @@ inline MtAllocator* CDataLoadingInfoSchedules::getAllocator() {
 inline void* CDataLoadingInfoSchedules::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataLoadingInfoSchedules::DTI)->memAlloc(sz, align, ::CDataLoadingInfoSchedules::DTI.::MtDTI::getID());
 }
+
+template <> inline int nPacket::Read<CDataLoadingInfoSchedule>(CPacket& packet, CDataLoadingInfoSchedule& d) {
+    if (::nPacket::Read(packet, d.m_wstrText) != 0) {
+        if (::nPacket::Read(packet, d.m_unImageId) != 0) {
+            if (::nPacket::Read(packet, d.m_unPriority) != 0) {
+                if (::nPacket::Read(packet, d.m_llBeginDateTime) != 0) {
+                    return ::nPacket::Read(packet, d.m_llEndDateTime) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}

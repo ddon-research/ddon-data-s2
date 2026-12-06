@@ -5,6 +5,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPrimitive3D.h"
 #include "cComponentManager.h"
 #include "cDelegate.h"
 #include "cHitNode.h"
@@ -15,6 +16,7 @@
 #include "../../generated/shared/nDDOMath.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
+#include "uCameraGame.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
 #ifndef DDON_STUB

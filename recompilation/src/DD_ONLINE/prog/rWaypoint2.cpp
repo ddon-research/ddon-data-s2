@@ -10,6 +10,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../MT/MtStream.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "rWaypoint.h"
 #ifndef DDON_STUB

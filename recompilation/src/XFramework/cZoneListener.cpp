@@ -8,6 +8,7 @@
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "cZoneLayout.h"
+#include "nZone.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

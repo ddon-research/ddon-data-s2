@@ -518,3 +518,11 @@ inline void uGUICaplinkChat::cMessageItem::operator delete(void* p_addr) {
 inline void uGUICaplinkChat::cDateInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::cDateInfo::DTI)->memFree(p_addr);
 }
+
+inline void uGUICaplinkChat::cSystemInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::cSystemInfo::DTI)->memFree(p_addr);
+}
+
+inline void uGUICaplinkChat::cMessageInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::cMessageInfo::DTI)->memFree(p_addr);
+}

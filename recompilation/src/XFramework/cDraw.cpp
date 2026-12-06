@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include <string.h>
+#include <ymath.h>
 #include "cDraw.h"
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
@@ -8,11 +10,21 @@
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
+#include "../MT/MtPrimitive3D.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "nDraw.h"
+#include "nDrawBlendState.h"
+#include "nDrawConstantTable.h"
+#include "nDrawDepthStencilState.h"
 #include "nDrawMaterial.h"
+#include "nDrawQuery.h"
 #include "nDrawResource.h"
+#include "nDrawScene.h"
+#include "nDrawShader.h"
+#include "nDrawTexture.h"
+#include "nGUI.h"
 #include "sMain.h"
 #include "sOccluder.h"
 #include "sRender.h"
@@ -213,8 +225,12 @@ __attribute__((weak)) void cDraw::clearOutside(u32 clear_flags, const MtColorF& 
 }
 
 __attribute__((weak)) void cDraw::resolve(nDraw::Texture* ptarget, u32 resolve_flags, u32 subresource) {
-    DDON_STUB("cDraw::resolve")
-    /* stub */
+    u32 t1;
+    const u8* t2 = reinterpret_cast<const u8*>(ptarget);
+    // workaround
+    memcpy(&t1, &t2[0x2a], sizeof(t1));
+    MtRect r(0, 0, static_cast<u16>(t1), (t1 >> 16) & 0x3fff);
+    resolve(r, MtPoint(0, 0), ptarget, resolve_flags, subresource);
 }
 
 __attribute__((weak)) void cDraw::resolve(const MtRect& src, const MtPoint& dest, nDraw::Texture* ptarget, u32 resolve_flags, u32 subresource) {

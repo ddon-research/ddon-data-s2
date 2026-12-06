@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
 #include <string.h>
 #include "uGUIGameMenu.h"
 #include "Protocol/PacketData/Clan.h"
@@ -268,8 +270,14 @@ void uGUIGameMenu::evSelectQuest() {
 }
 
 __attribute__((weak)) void uGUIGameMenu::evSelectRimWarp() {
-    DDON_STUB("uGUIGameMenu::evSelectRimWarp")
-    /* stub */
+    uGUIRimWarp* pRimWarp = new (16) uGUIRimWarp();
+    // workaround
+    constexpr size_t t1 = 0x8f0;
+    constexpr size_t t2 = 0x90c;
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(pRimWarp) + t1) = 0;
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(pRimWarp) + t2) = 0;
+    mUnitWatcher.addUnit(pRimWarp, 18, sUnitExt::GPT_UI_SUB);
+    mIsRimWarp = true;
 }
 
 __attribute__((weak)) void uGUIGameMenu::evSelectReturnExitGame() {
@@ -290,8 +298,26 @@ void uGUIGameMenu::evSelectTutorial() {
 }
 
 __attribute__((weak)) void uGUIGameMenu::evSelectManual() {
-    DDON_STUB("uGUIGameMenu::evSelectManual")
-    /* stub */
+    MtString str;
+    cGUIUtility::setURL(str, 1u, nullptr);
+    MT_CTSTR t1 = str.ptr();
+    mIsBrowser = true;
+    mIsInitBrowser = false;
+    mBrowserSize.w = 480;
+    mBrowserSize.h = 500;
+    if (mBrowserUrl.mStr != t1) {
+        s32 t2 = static_cast<s32>(strlen(t1));
+        u32 t3 = t2 <= 255 ? static_cast<u32>(t2) : 255u;
+        mBrowserUrl.mLength = t3;
+        if (t3 != 0u) {
+            memcpy(mBrowserUrl.mStr, t1, t3);
+            mBrowserUrl.mStr[t3] = 0;
+        } else {
+            mBrowserUrl.mStr[0] = 0;
+        }
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 38u);
 }
 
 void uGUIGameMenu::evSelectSupport() {
@@ -326,8 +352,11 @@ void uGUIGameMenu::evSelectShopGP() {
 }
 
 __attribute__((weak)) void uGUIGameMenu::evSelectShopStatus() {
-    DDON_STUB("uGUIGameMenu::evSelectShopStatus")
-    /* stub */
+    uGUIGPShop* pshop = new (16u) uGUIGPShop;
+    if (pshop != nullptr) {
+        pshop->setStartType(uGUIGPShop::SHOPMENU_USED);
+    }
+    mUnitWatcher.addUnit(pshop, 18u, sUnitExt::GPT_UI_SUB);
 }
 
 void uGUIGameMenu::evSelectShopCharge() {
@@ -335,8 +364,11 @@ void uGUIGameMenu::evSelectShopCharge() {
 }
 
 __attribute__((weak)) void uGUIGameMenu::evSelectInputCode() {
-    DDON_STUB("uGUIGameMenu::evSelectInputCode")
-    /* stub */
+    uGUIGPShopDialog* pcode = new (16u) uGUIGPShopDialog;
+    if (pcode) {
+        pcode->setStartType();
+    }
+    mUnitWatcher.addUnit(pcode, 18u, sUnitExt::GPT_UI_SUB);
 }
 
 void uGUIGameMenu::evSelectPSStore() {
@@ -431,6 +463,7 @@ __attribute__((weak)) void uGUIGameMenu::setup() {
 }
 
 void uGUIGameMenu::kill() {
+    // Approximate from the ELF
     if (mpGUISystemMsg != nullptr) {
         mpGUISystemMsg->kill();
         mpGUISystemMsg = nullptr;
@@ -442,19 +475,13 @@ void uGUIGameMenu::kill() {
     if (sGUI::getInstance() != nullptr) {
         static_cast<sGUIExt*>(sGUI::getInstance())->deleteShopTitle();
     }
-    if (mpGUIClanExecutor == nullptr) {
-        if (static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo() != nullptr) {
-            if (static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo()->mFlowId != 1) {
-                static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo()->setFlowId(0u);
-            }
-        }
-    } else {
+    if (mpGUIClanExecutor != nullptr) {
         delete mpGUIClanExecutor;
         mpGUIClanExecutor = nullptr;
-        if (static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo() != nullptr) {
-            if (static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo()->mFlowId != 1) {
-                static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo()->setFlowId(0u);
-            }
+    }
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo() != nullptr) {
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo()->mFlowId != 1) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->getGUIInfo()->setFlowId(0u);
         }
     }
     if (mIsDispBanner) {
@@ -482,9 +509,28 @@ void uGUIGameMenu::updatePtr() {
     mpGUICaplinkMenu = nullptr;
 }
 
-__attribute__((weak)) bool uGUIGameMenu::isGameMenuCreate(uGUIBase* pGUI) {
-    DDON_STUB("uGUIGameMenu::isGameMenuCreate")
-    return {};
+bool uGUIGameMenu::isGameMenuCreate(uGUIBase* pGUI) {
+    if (mUnitWatcher.getUnit() == nullptr) {
+        if (mIsMenuSystem) {
+            if (mpMoveSMenu != nullptr) {
+                if (sMenu::getInstance()->checkMoveMenu(mpMoveSMenu, false)) {
+                    if (mpMoveSMenu->mpGUIMenu == nullptr) {
+                        return pGUI == mpMoveSMenu->mpRefGUI;
+                    } else {
+                        return pGUI == mpMoveSMenu->mpGUIMenu;
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    } else {
+        return pGUI == mUnitWatcher.getUnit();
+    }
 }
 
 __attribute__((weak)) void uGUIGameMenu::wakeupPrivate(bool changeFunc) {
@@ -730,8 +776,26 @@ __attribute__((weak)) void uGUIGameMenu::updateContentsFocus(u32 categoryNo) {
 }
 
 __attribute__((weak)) void uGUIGameMenu::updateContentsFocus(uGUIGameMenu::stContentsItem& Contents, bool IsFocus) {
-    DDON_STUB("uGUIGameMenu::updateContentsFocus")
-    /* stub */
+    if (Contents.mpInstAnim != nullptr) {
+        const bool isEnable = Contents.mIsEnable && Contents.mIsEnableRT;
+        const u32 seq_id = isEnable ? (IsFocus ? 4u : 6u) : (IsFocus ? 1000012u : 1000013u);
+        Contents.mpInstAnim->setSequenceId(seq_id);
+    
+        if (Contents.mpParam != nullptr && Contents.mpParam->msgIndex == 50u) {
+            const MtColor color = isEnable
+                ? (IsFocus ? MtColor(0xff64aabcu) : MtColor(0xff508c9eu))
+                : (IsFocus ? MtColor(0xff468294u) : MtColor(0xff326476u));
+            setMessageColor(getObjectFromId(Contents.mpInstAnim, 2u), color);
+        }
+    }
+    
+    if (Contents.mpParam != nullptr) {
+        const bool t1 = static_cast<sGUIExt*>(sGUI::getInstance())->mSCM.isSCMDataEnable(
+            cCharacterData::SCM::EXECTYPE_MENU, Contents.mpParam->msgIndex, 0u, 0.0f);
+        if (Contents.mIconSCM.mpInstance != nullptr) {
+            Contents.mIconSCM.mpInstance->setVisible(t1);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGameMenu::initList() {

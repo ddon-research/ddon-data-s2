@@ -6,6 +6,7 @@
 #include "MtObject.h"
 #include "MtProperty.h"
 #include "MtPropertyList.h"
+#include "MtString.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

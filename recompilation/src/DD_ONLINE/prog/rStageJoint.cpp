@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <stdio.h>
+#include <string.h>
 #include "rStageJoint.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -12,6 +13,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtStlAllocator.h"
 #include "../../MT/MtStlCustom.h"
+#include "../../MT/MtStream.h"
 #include "../../MT/MtString.h"
 #include "cResPath.h"
 #include "../../XFramework/cResource.h"

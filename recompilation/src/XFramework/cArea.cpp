@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "cArea.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtFile.h"

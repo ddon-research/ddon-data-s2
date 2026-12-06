@@ -47,6 +47,7 @@ class cArcLoaderBase;
 class cContextInstHm;
 class cCraftParam;
 class cItemParam;
+class cSeedGameSvConnection;
 class cShopGoods;
 namespace nCharacterData { struct stEquipData; }
 class rGUIMessage;
@@ -93,6 +94,7 @@ using u8 = unsigned char;
 
 class sItemManager : public cSystem
 {
+    friend class cSeedGameSvConnection;
     friend class sCraftManager;
 public:
     enum SortType
@@ -1468,6 +1470,10 @@ inline sItemManager::cShop* sItemManager::getActiveShop() {
     return this->mActiveShop;
 }
 
+inline u64 sItemManager::getDogma() {
+    return this->mPoint[3];
+}
+
 inline void sItemManager::setGold(u64 Gold) {
     this->mPoint[1] = Gold;
 }
@@ -1596,17 +1602,14 @@ inline void* sItemManager::cItemBag::cCraftUpGradeData::operator new(size_t sz, 
     return p_addr;
 }
 
-inline sItemManager::cItemBag::cCraftUpGradeData::cCraftUpGradeData() {
-    this->mMainPawnId = 0;
+inline sItemManager::cItemBag::cCraftUpGradeData::cCraftUpGradeData() : mMainPawnId(0u) {
 }
 
 inline void* sItemManager::cItemBag::cCraftColorChange::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline sItemManager::cItemBag::cCraftColorChange::cCraftColorChange() {
-    this->mMainPawnId = 0;
-    this->mColor = 0;
+inline sItemManager::cItemBag::cCraftColorChange::cCraftColorChange() : mMainPawnId(0u), mColor(static_cast<u8>(0)) {
 }
 
 inline void* sItemManager::cItemBag::cAreaMasterSuppyData::operator new(size_t sz, void* p_addr) {
@@ -1676,6 +1679,12 @@ inline void* sItemManager::cGPDetail::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sItemManager::cGPDetail::cGPDetail() {
+    this->mUseLimit = 0;
+    this->mRepeatWaitTime = 0.0f;
+    this->mServerResult = 0;
+}
+
 inline void* sItemManager::cHideEquip::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1699,6 +1708,10 @@ inline sItemManager::cItemList::cItemList() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/cResource.h"
+
+inline void sItemManager::setGp(u64 Gp) {
+    mPoint[nCharacter::WALLET_POINT_TYPE_GP] = Gp;
+}
 
 inline MtAllocator* sItemManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sItemManager::DTI);
@@ -1810,6 +1823,10 @@ inline void* sItemManager::cChangeJob::operator new(size_t sz, u32 align) {
 
 inline void sItemManager::cChangeJob::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sItemManager::cChangeJob::DTI)->memFree(p_addr);
+}
+
+inline void* sItemManager::cGPDetail::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sItemManager::cGPDetail::DTI)->memAlloc(sz, align, ::sItemManager::cGPDetail::DTI.::MtDTI::getID());
 }
 
 inline void sItemManager::cGPDetail::operator delete(void* p_addr) {

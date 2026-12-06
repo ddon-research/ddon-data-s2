@@ -5,8 +5,11 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtStream.h"
 #include "cRemoteCall.h"
 #include "nNetworkCoder.h"
+#include "nNetworkDatabase.h"
+#include "nNetworkRoute.h"
 #include "nNetworkTransport.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -109,8 +112,16 @@ __attribute__((weak)) void nNetwork::RpcNetSystem_HealthCheck::serialize(MtStrea
 }
 
 __attribute__((weak)) void nNetwork::RpcNetSystem_HealthCheck::deserialize(MtStream& stream) {
-    DDON_STUB("nNetwork::RpcNetSystem_HealthCheck::deserialize")
-    /* stub */
+    u8 t1;
+    nNetwork::Decoder dec(stream);
+    t1 = 0;
+    // workaround
+    MtStream& t2 = **reinterpret_cast<MtStream**>(&dec);
+    bool& t3 = *reinterpret_cast<bool*>(&reinterpret_cast<u8*>(&dec)[0x35]);
+    if (t2.read(&t1, sizeof(t1)) != sizeof(t1)) {
+        t3 = true;
+    }
+    mLossRate = static_cast<f32>(t1) / 255.0f;
 }
 
 inline nNetwork::RpcNetSystem_HealthCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

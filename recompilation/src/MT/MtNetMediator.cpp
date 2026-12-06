@@ -2,7 +2,9 @@
 #include <new>
 #include <_pthread.h>
 #include <kernel.h>
+#include <libsysmodule.h>
 #include <stdlib.h>
+#include <string.h>
 #include "MtNetMediator.h"
 #include "MtNetBuffer.h"
 #include "MtNetCom.h"
@@ -15,7 +17,9 @@
 #include "../generated/shared/_rtc.h"
 #include "../generated/shared/np_auth.h"
 #include "../generated/shared/np_common.h"
+#include "../generated/shared/np_matching2.h"
 #include "../generated/shared/np_npid.h"
+#include "../generated/shared/np_party.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

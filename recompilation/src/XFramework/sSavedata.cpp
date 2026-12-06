@@ -1,7 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_fs.h>
+#include <_kernel.h>
+#include <common_dialog.h>
 #include <kernel.h>
+#include <libsysmodule.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "sSavedata.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtCRC.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtDataReader.h"
@@ -9,6 +17,7 @@
 #include "../MT/MtFile.h"
 #include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "../MT/MtThread.h"
@@ -52,9 +61,31 @@ sSavedata::RESULT sSavedata::beginSave() {
     }
 }
 
-__attribute__((weak)) sSavedata::RESULT sSavedata::beginLoad() {
-    DDON_STUB("sSavedata::beginLoad")
-    return {};
+sSavedata::RESULT sSavedata::beginLoad() {
+    // Approximate from the ELF
+    RESULT b3_0;
+    if (mState != 0) {
+        b3_0 = 8;
+    } else {
+        if (mThroughRunning) {
+            mResult = 0;
+        } else {
+            mState = 1;
+            mResult = 0;
+            for (;;) {
+                if (mStorageThread.mTask == 0) {
+                    break;
+                } else {
+                    sceKernelUsleep(1000u);
+                }
+            }
+            mStorageThread.mTask = 1;
+            sceKernelSignalSema(mStorageThread.mEvent, 1);
+            mOpMode = 3;
+        }
+        b3_0 = 0;
+    }
+    return b3_0;
 }
 
 __attribute__((weak)) sSavedata::RESULT sSavedata::setDataU32(u32* data, MT_CTSTR key) {
@@ -99,19 +130,123 @@ __attribute__((weak)) void sSavedata::resetFingerprint() {
     /* stub */
 }
 
-__attribute__((weak)) sSavedata::RESULT sSavedata::beginListLoad() {
-    DDON_STUB("sSavedata::beginListLoad")
-    return {};
+sSavedata::RESULT sSavedata::beginListLoad() {
+    // Approximate from the ELF
+    RESULT b3_0;
+    if (mState != 0) {
+        b3_0 = 8;
+    } else {
+        if (mThroughRunning) {
+            mResult = 0;
+        } else {
+            mState = 1;
+            mResult = 0;
+            for (;;) {
+                if (mStorageThread.mTask == 0) {
+                    break;
+                } else {
+                    sceKernelUsleep(1000u);
+                }
+            }
+            mStorageThread.mTask = 4;
+            sceKernelSignalSema(mStorageThread.mEvent, 1);
+            mOpMode = 3;
+        }
+        b3_0 = 0;
+    }
+    return b3_0;
 }
 
-__attribute__((weak)) sSavedata::RESULT sSavedata::beginListSave() {
-    DDON_STUB("sSavedata::beginListSave")
-    return {};
+sSavedata::RESULT sSavedata::beginListSave() {
+    // Approximate from the ELF
+    RESULT b5_7;
+    if (mState != 0) {
+        b5_7 = 8;
+    } else {
+        if (mThroughRunning) {
+            mResult = 0;
+            b5_7 = 0;
+        } else {
+            if (mNewItemIcon.buf == nullptr) {
+                b5_7 = 8;
+            } else {
+                mState = 1;
+                mResult = 0;
+                mHdr.labelSize = static_cast<u32>(mKeyTableNum * 8);
+                unsigned int v2_0;
+                if (mKeyTableNum == 0) {
+                    v2_0 = (mKeyTableNum * 8) + 16;
+                } else {
+                    unsigned int v0_0 = (mKeyTableNum * 8) + 16;
+                    s32 v0_1 = mKeyTableNum;
+                    KEYTABLE* p0_2 = &mKeyTable[0];
+                    unsigned int v1_0;
+                    for (;;) {
+                        if (p0_2->type != 12) {
+                            v1_0 = v0_0 + 16u;
+                        } else {
+                            v1_0 = (v0_0 + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p0_2) + 8))) + 16u;
+                        }
+                        if ((v0_1 - 1) != 0) {
+                            v0_0 = v1_0;
+                            v0_1 += -1;
+                            p0_2 += 1;
+                        } else {
+                            v2_0 = v1_0;
+                            break;
+                        }
+                    }
+                }
+                mDataSize = v2_0;
+                void* t0 = MtMemory::mpAllocatorType[7]->memAlloc((sSavedata::mpInstance)->mDataSize, 16u);
+                if ((mpData = t0) != nullptr) {
+                    memset(t0, 0, mDataSize);
+                    for (;;) {
+                        if (mStorageThread.mTask == 0) {
+                            break;
+                        } else {
+                            sceKernelUsleep(1000u);
+                        }
+                    }
+                    mStorageThread.mTask = 5;
+                    sceKernelSignalSema(mStorageThread.mEvent, 1);
+                    mOpMode = 2;
+                    b5_7 = 0;
+                } else {
+                    mDataSize = 0;
+                    b5_7 = 8;
+                }
+            }
+        }
+    }
+    return b5_7;
 }
 
-__attribute__((weak)) sSavedata::RESULT sSavedata::beginExistCheck() {
-    DDON_STUB("sSavedata::beginExistCheck")
-    return {};
+sSavedata::RESULT sSavedata::beginExistCheck() {
+    // Approximate from the ELF
+    RESULT b3_0;
+    if (mState != 0) {
+        b3_0 = 8;
+    } else {
+        if (mThroughRunning) {
+            mResult = 0;
+        } else {
+            mState = 1;
+            mResult = 0;
+            for (;;) {
+                if (mStorageThread.mTask == 0) {
+                    break;
+                } else {
+                    sceKernelUsleep(1000u);
+                }
+            }
+            mStorageThread.mTask = 7;
+            sceKernelSignalSema(mStorageThread.mEvent, 1);
+            mOpMode = 3;
+        }
+        b3_0 = 0;
+    }
+    return b3_0;
 }
 
 void sSavedata::initUserId() {
@@ -217,8 +352,60 @@ __attribute__((weak)) s32 sSavedata::openDialogProgress(SceSaveDataDialogType ty
 }
 
 __attribute__((weak)) sSavedata::RESULT sSavedata::beginSaveMain(sSavedata::cStorageThread::PROCESS_TASK task) {
-    DDON_STUB("sSavedata::beginSaveMain")
-    return {};
+    // Approximate from the ELF
+    RESULT b5_7;
+    if (mThroughRunning) {
+        mResult = 0;
+        b5_7 = 0;
+    } else {
+        mState = 1;
+        mResult = 0;
+        mHdr.labelSize = static_cast<u32>(mKeyTableNum * 8);
+        unsigned int v2_0;
+        if (mKeyTableNum == 0) {
+            v2_0 = (mKeyTableNum * 8) + 16;
+        } else {
+            unsigned int v0_0 = (mKeyTableNum * 8) + 16;
+            s32 v0_1 = mKeyTableNum;
+            KEYTABLE* p0_2 = &mKeyTable[0];
+            unsigned int v1_0;
+            for (;;) {
+                if (p0_2->type != 12) {
+                    v1_0 = v0_0 + 16u;
+                } else {
+                    v1_0 = (v0_0 + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(p0_2) + 8))) + 16u;
+                }
+                if ((v0_1 - 1) != 0) {
+                    v0_0 = v1_0;
+                    v0_1 += -1;
+                    p0_2 += 1;
+                } else {
+                    v2_0 = v1_0;
+                    break;
+                }
+            }
+        }
+        mDataSize = v2_0;
+        void* t0 = MtMemory::mpAllocatorType[7]->memAlloc((sSavedata::mpInstance)->mDataSize, 16u);
+        if ((mpData = t0) != nullptr) {
+            memset(t0, 0, mDataSize);
+            for (;;) {
+                if (mStorageThread.mTask == 0) {
+                    break;
+                } else {
+                    sceKernelUsleep(1000u);
+                }
+            }
+            mStorageThread.mTask = static_cast<u32>(task);
+            sceKernelSignalSema(mStorageThread.mEvent, 1);
+            mOpMode = 2;
+            b5_7 = 0;
+        } else {
+            mDataSize = 0;
+            b5_7 = 8;
+        }
+    }
+    return b5_7;
 }
 
 inline sSavedata::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

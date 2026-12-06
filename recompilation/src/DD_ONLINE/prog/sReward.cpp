@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sReward.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"

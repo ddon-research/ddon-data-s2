@@ -10,6 +10,7 @@
 #include "../../XFramework/cResource.h"
 #include "cThinkMgr.h"
 #include "cpComponent.h"
+#include "cpRootComponent.h"
 #include "cpShlShotCtrl.h"
 #include "cpStatusCheck.h"
 #include "rEnemyLocalShelTable.h"

@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "cpCharacterEdit.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -26,7 +28,17 @@
 #include "../../XFramework/nDrawTexture.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
+#include "rCharacterEditColorDef.h"
+#include "rCharacterEditModelPalette.h"
+#include "rCharacterEditMuscle.h"
+#include "rCharacterEditPresetPalette.h"
+#include "rCharacterEditTexturePalette.h"
+#include "rCharacterEditVoicePalette.h"
+#include "../../XFramework/rCnsTinyChain.h"
+#include "../../XFramework/rDeformWeightMap.h"
+#include "rFacialEditJointPreset.h"
 #include "rFatAdjust.h"
+#include "../../XFramework/rModel.h"
 #include "../../XFramework/rTexture.h"
 #include "sArchiveManager.h"
 #include "sBakingJointOrder.h"
@@ -556,19 +568,145 @@ __attribute__((weak)) void cpCharacterEdit::calcMe() {
     /* stub */
 }
 
-__attribute__((weak)) void cpCharacterEdit::calcMimi() {
-    DDON_STUB("cpCharacterEdit::calcMimi")
-    /* stub */
+void cpCharacterEdit::calcMimi() {
+    // Approximate from the ELF
+    cEditParam& EditParam = *mpResource->mpEditParam;
+    f32 Ookisa = EditParam.mMimiookisa.mValue;
+    f32 Muki = EditParam.mMimimuki.mValue;
+    f32 Elf = EditParam.mElfmimi.mValue;
+    uCnsEdit* t0 = mpCnsEdit[112];
+    if (t0 != nullptr) {
+        t0->mQuat.w = _FSin(0.5f * (0.017453294f * (Muki * 35.0f)), 1u, 0);
+        float t1 = _FSin(0.5f * (0.017453294f * (Muki * 35.0f)), 0u, 0);
+        t0->mQuat.x = MtVector3::AxisY.x * t1;
+        t0->mQuat.y = MtVector3::AxisY.y * t1;
+        t0->mQuat.z = MtVector3::AxisY.z * t1;
+        t0->mScl.x = t0->mScl.x + (Ookisa * 0.3f);
+        t0->mScl.y = t0->mScl.y + (Ookisa * 0.3f);
+        t0->mScl.z = t0->mScl.z + (Ookisa * 0.3f);
+        uCnsEdit* t2 = mpCnsEdit[113];
+        if (t2 != nullptr) {
+            t2->mQuat.w = _FSin(0.5f * (0.017453294f * (Muki * -35.0f)), 1u, 0);
+            float t3 = _FSin(0.5f * (0.017453294f * (Muki * -35.0f)), 0u, 0);
+            t2->mQuat.x = MtVector3::AxisY.x * t3;
+            t2->mQuat.y = MtVector3::AxisY.y * t3;
+            t2->mQuat.z = MtVector3::AxisY.z * t3;
+            t2->mScl.x = t2->mScl.x + (Ookisa * 0.3f);
+            t2->mScl.y = t2->mScl.y + (Ookisa * 0.3f);
+            t2->mScl.z = t2->mScl.z + (Ookisa * 0.3f);
+            if (mpCnsEdit[114] != nullptr) {
+                mpCnsEdit[114]->mTrans.x = mpCnsEdit[114]->mTrans.x + (Elf * -3.05f);
+                mpCnsEdit[114]->mTrans.y = mpCnsEdit[114]->mTrans.y + (Elf * 2.83f);
+                mpCnsEdit[114]->mTrans.z = mpCnsEdit[114]->mTrans.z + (Elf * -3.98f);
+            }
+            if (mpCnsEdit[115] != nullptr) {
+                mpCnsEdit[115]->mTrans.x = mpCnsEdit[115]->mTrans.x + (Elf * 3.05f);
+                mpCnsEdit[115]->mTrans.y = mpCnsEdit[115]->mTrans.y + (Elf * 2.83f);
+                mpCnsEdit[115]->mTrans.z = mpCnsEdit[115]->mTrans.z + (Elf * -3.98f);
+            }
+        } else {
+            if (mpCnsEdit[114] != nullptr) {
+                mpCnsEdit[114]->mTrans.x = mpCnsEdit[114]->mTrans.x + (Elf * -3.05f);
+                mpCnsEdit[114]->mTrans.y = mpCnsEdit[114]->mTrans.y + (Elf * 2.83f);
+                mpCnsEdit[114]->mTrans.z = mpCnsEdit[114]->mTrans.z + (Elf * -3.98f);
+            }
+            if (mpCnsEdit[115] != nullptr) {
+                mpCnsEdit[115]->mTrans.x = mpCnsEdit[115]->mTrans.x + (Elf * 3.05f);
+                mpCnsEdit[115]->mTrans.y = mpCnsEdit[115]->mTrans.y + (Elf * 2.83f);
+                mpCnsEdit[115]->mTrans.z = mpCnsEdit[115]->mTrans.z + (Elf * -3.98f);
+            }
+        }
+    } else {
+        uCnsEdit* t2 = mpCnsEdit[113];
+        if (t2 != nullptr) {
+            t2->mQuat.w = _FSin(0.5f * (0.017453294f * (Muki * -35.0f)), 1u, 0);
+            float t3 = _FSin(0.5f * (0.017453294f * (Muki * -35.0f)), 0u, 0);
+            t2->mQuat.x = MtVector3::AxisY.x * t3;
+            t2->mQuat.y = MtVector3::AxisY.y * t3;
+            t2->mQuat.z = MtVector3::AxisY.z * t3;
+            t2->mScl.x = t2->mScl.x + (Ookisa * 0.3f);
+            t2->mScl.y = t2->mScl.y + (Ookisa * 0.3f);
+            t2->mScl.z = t2->mScl.z + (Ookisa * 0.3f);
+            if (mpCnsEdit[114] != nullptr) {
+                mpCnsEdit[114]->mTrans.x = mpCnsEdit[114]->mTrans.x + (Elf * -3.05f);
+                mpCnsEdit[114]->mTrans.y = mpCnsEdit[114]->mTrans.y + (Elf * 2.83f);
+                mpCnsEdit[114]->mTrans.z = mpCnsEdit[114]->mTrans.z + (Elf * -3.98f);
+            }
+            if (mpCnsEdit[115] != nullptr) {
+                mpCnsEdit[115]->mTrans.x = mpCnsEdit[115]->mTrans.x + (Elf * 3.05f);
+                mpCnsEdit[115]->mTrans.y = mpCnsEdit[115]->mTrans.y + (Elf * 2.83f);
+                mpCnsEdit[115]->mTrans.z = mpCnsEdit[115]->mTrans.z + (Elf * -3.98f);
+            }
+        } else {
+            if (mpCnsEdit[114] != nullptr) {
+                mpCnsEdit[114]->mTrans.x = mpCnsEdit[114]->mTrans.x + (Elf * -3.05f);
+                mpCnsEdit[114]->mTrans.y = mpCnsEdit[114]->mTrans.y + (Elf * 2.83f);
+                mpCnsEdit[114]->mTrans.z = mpCnsEdit[114]->mTrans.z + (Elf * -3.98f);
+            }
+            if (mpCnsEdit[115] != nullptr) {
+                mpCnsEdit[115]->mTrans.x = mpCnsEdit[115]->mTrans.x + (Elf * 3.05f);
+                mpCnsEdit[115]->mTrans.y = mpCnsEdit[115]->mTrans.y + (Elf * 2.83f);
+                mpCnsEdit[115]->mTrans.z = mpCnsEdit[115]->mTrans.z + (Elf * -3.98f);
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void cpCharacterEdit::calcUehoho() {
-    DDON_STUB("cpCharacterEdit::calcUehoho")
-    /* stub */
+void cpCharacterEdit::calcUehoho() {
+    cEditParam& EditParam = *mpResource->mpEditParam;
+    f32 Ryou = EditParam.mHohoboneryou.mValue;
+    f32 Jyouge = EditParam.mHohobonejyouge.mValue;
+    if (mpCnsEdit[92] != nullptr) {
+        mpCnsEdit[92]->mTrans.x = mpCnsEdit[92]->mTrans.x + (Ryou * -2.71f);
+        mpCnsEdit[92]->mTrans.y = mpCnsEdit[92]->mTrans.y + (Jyouge * -1.24f);
+        mpCnsEdit[92]->mTrans.z = mpCnsEdit[92]->mTrans.z + (Ryou * 1.22f);
+    }
+    if (mpCnsEdit[93] != nullptr) {
+        mpCnsEdit[93]->mTrans.x = mpCnsEdit[93]->mTrans.x + (Ryou * 2.71f);
+        mpCnsEdit[93]->mTrans.y = mpCnsEdit[93]->mTrans.y + (Jyouge * -1.24f);
+        mpCnsEdit[93]->mTrans.z = mpCnsEdit[93]->mTrans.z + (Ryou * 1.22f);
+    }
+    if (mpCnsEdit[124] != nullptr) {
+        mpCnsEdit[124]->mTrans.y = mpCnsEdit[124]->mTrans.y + (Jyouge * -0.556f);
+        mpCnsEdit[124]->mTrans.z = mpCnsEdit[124]->mTrans.z + (Ryou * 0.39f);
+    }
+    if (mpCnsEdit[125] == nullptr) {
+        return;
+    }
+    mpCnsEdit[125]->mTrans.y = mpCnsEdit[125]->mTrans.y + (Jyouge * -0.556f);
+    mpCnsEdit[125]->mTrans.z = mpCnsEdit[125]->mTrans.z + (Ryou * 0.39f);
 }
 
-__attribute__((weak)) void cpCharacterEdit::calcShitahoho() {
-    DDON_STUB("cpCharacterEdit::calcShitahoho")
-    /* stub */
+void cpCharacterEdit::calcShitahoho() {
+    cEditParam& EditParam = *mpResource->mpEditParam;
+    f32 Niku = EditParam.mHohoniku.mValue;
+    f32 Jyouge = EditParam.mErahonejyouge.mValue;
+    f32 haba = EditParam.mErahonehaba.mValue;
+    if (mpCnsEdit[126] != nullptr) {
+        mpCnsEdit[126]->mTrans.x = mpCnsEdit[126]->mTrans.x + (Niku * -0.6f);
+        mpCnsEdit[126]->mTrans.y = (mpCnsEdit[126]->mTrans.y + (Niku * -0.24f)) + (Jyouge * -0.4f);
+        mpCnsEdit[126]->mTrans.z = mpCnsEdit[126]->mTrans.z + (Niku + Niku);
+    }
+    if (mpCnsEdit[127] != nullptr) {
+        mpCnsEdit[127]->mTrans.x = mpCnsEdit[127]->mTrans.x + (Niku * 0.6f);
+        mpCnsEdit[127]->mTrans.y = (mpCnsEdit[127]->mTrans.y + (Niku * -0.24f)) + (Jyouge * -0.4f);
+        mpCnsEdit[127]->mTrans.z = mpCnsEdit[127]->mTrans.z + (Niku + Niku);
+    }
+    if (mpCnsEdit[128] != nullptr) {
+        mpCnsEdit[128]->mTrans.x = mpCnsEdit[128]->mTrans.x + (Niku * -3.17f);
+        mpCnsEdit[128]->mTrans.y = (mpCnsEdit[128]->mTrans.y + (Niku * -1.95f)) + (Jyouge * -0.4f);
+        mpCnsEdit[128]->mTrans.z = mpCnsEdit[128]->mTrans.z + (Niku * 1.8f);
+    }
+    if (mpCnsEdit[129] != nullptr) {
+        mpCnsEdit[129]->mTrans.x = mpCnsEdit[129]->mTrans.x + (Niku * 3.17f);
+        mpCnsEdit[129]->mTrans.y = (mpCnsEdit[129]->mTrans.y + (Niku * -1.95f)) + (Jyouge * -0.4f);
+        mpCnsEdit[129]->mTrans.z = mpCnsEdit[129]->mTrans.z + (Niku * 1.8f);
+    }
+    if (mpCnsEdit[130] == nullptr) {
+        return;
+    }
+    mpCnsEdit[130]->mTrans.y = mpCnsEdit[130]->mTrans.y + (Jyouge * -2.85f);
+    mpCnsEdit[130]->mScl.x = mpCnsEdit[130]->mScl.x + (haba * 0.4f);
 }
 
 __attribute__((weak)) void cpCharacterEdit::calcHana() {

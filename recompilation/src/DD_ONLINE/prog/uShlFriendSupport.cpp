@@ -9,10 +9,12 @@
 #include "cEfcHandle.h"
 #include "../../XFramework/cUnit.h"
 #include "cpEffectProvider.h"
+#include "rEffectProvider.h"
 #include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

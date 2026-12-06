@@ -10,6 +10,7 @@
 #include "../MT/MtStlCustom.h"
 #include "../MT/MtString.h"
 #include "../MT/MtSynchronize.h"
+#include "cRemoteCall.h"
 #include "sRemoteProcedure.h"
 #include "sUnit.h"
 #ifndef DDON_STUB

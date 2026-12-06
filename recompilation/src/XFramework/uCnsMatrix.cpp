@@ -7,6 +7,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
 #include "uConstraint.h"

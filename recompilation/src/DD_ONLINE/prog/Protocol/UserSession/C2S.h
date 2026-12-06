@@ -11031,3 +11031,5033 @@ inline nUserSession::CPacket_C2S_WARP_END_NTC::CPacket_C2S_WARP_END_NTC() {
 
 inline nUserSession::CPacket_C2S_WEATHER_FORECAST_GET_REQ::CPacket_C2S_WEATHER_FORECAST_GET_REQ() {
 }
+
+inline s32 nUserSession::CPacket_C2S_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(272)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_ACHIEVEMENT_GET_PROGRESS_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(270)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(273)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_ACHIEVEMENT_GET_REWARD_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(271)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_ADD_BLACK_LIST_REQ::CPacket_C2S_ADD_BLACK_LIST_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_ADD_BLACK_LIST_REQ::WritePacket(CPacket* pPacket, const CCommunityCharacterBaseInfo& in_CharacterInfo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(181)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterInfo) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_APPLY_FRIEND_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(174)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_APPROVE_FRIEND_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID, u8 in_IsApproved) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(175)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_IsApproved) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_AREA_CHANGE_REQ::WritePacket(CPacket* pPacket, u32 in_StageId, u32 in_JumpType) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(138)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_StageId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_JumpType) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_AREA_RANK_UP_REQ::WritePacket(CPacket* pPacket, u32 in_AreaID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(239)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_AreaID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BAZAAR_CANCEL_REQ::WritePacket(CPacket* pPacket, u64 in_BazaarId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(435)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_BazaarId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BAZAAR_GET_CHARACTER_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(429)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(440)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_HISTORY_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_ItemId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(432)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ItemId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_ItemId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(431)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ItemId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_PRICE_LIMIT_REQ::WritePacket(CPacket* pPacket, u32 in_ItemId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(438)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ItemId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BAZAAR_RECEIVE_PROCEEDS_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(437)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BAZAAR_RE_EXHIBIT_REQ::WritePacket(CPacket* pPacket, u64 in_BazaarId, u32 in_Price) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(434)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_BazaarId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BOX_GACHA_DRAW_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_Id) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(547)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BOX_GACHA_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(544)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BOX_GACHA_RESET_REQ::WritePacket(CPacket* pPacket, u32 in_Id) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(546)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_BUY_AREA_QUEST_HINT_REQ::WritePacket(CPacket* pPacket, u32 in_AreaID, u32 in_QuestScheduleID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(247)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_AreaID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_QuestScheduleID) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CANCEL_CRAFT_REQ::WritePacket(CPacket* pPacket, u32 in_CraftMainPawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(346)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CraftMainPawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CANCEL_FRIEND_APPLICATION_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(178)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CANCEL_PRIORITY_QUEST_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(107)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHANGE_CAP_TO_GP_REQ::WritePacket(CPacket* pPacket, u32 in_ChangeListID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(286)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ChangeListID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CHANGE_CHARACTER_EQUIP_REQ::CPacket_C2S_CHANGE_CHARACTER_EQUIP_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CHANGE_CHARACTER_EQUIP_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(308)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ChangeCharacterEquipList) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CHANGE_CHARACTER_STORAGE_EQUIP_REQ::CPacket_C2S_CHANGE_CHARACTER_STORAGE_EQUIP_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CHANGE_CHARACTER_STORAGE_EQUIP_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(309)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ChangeCharacterEquipList) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHANGE_JOB_REQ::WritePacket(CPacket* pPacket, u8 in_JobID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(403)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_JobID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_REQ::CPacket_C2S_CHANGE_PAWN_EQUIP_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CHANGE_PAWN_EQUIP_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(311)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_ChangeCharacterEquipList) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHANGE_PAWN_JOB_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_JobID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(404)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_JobID) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CHANGE_PAWN_STORAGE_EQUIP_REQ::CPacket_C2S_CHANGE_PAWN_STORAGE_EQUIP_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CHANGE_PAWN_STORAGE_EQUIP_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, const MtTypedArray<CDataC2SChangeCharacterEquipInfo>& in_ChangeCharacterEquipList) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(312)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_ChangeCharacterEquipList) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHARACTER_DEAD_NOTICE::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(466)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHARACTER_DOWN_CANCEL_NOTICE::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(465)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHARACTER_DOWN_NOTICE::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(464)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHARACTER_GOLDEN_REVIVE_REQ::WritePacket(CPacket* pPacket, u32 in_HpMax) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(468)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_HpMax) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHARACTER_PENALTY_REVIVE_REQ::WritePacket(CPacket* pPacket, u32 in_HpMax) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(469)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_HpMax) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHARACTER_POINT_REVIVE_REQ::WritePacket(CPacket* pPacket, u32 in_HpMax) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(467)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_HpMax) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CHARACTER_SEARCH_REQ::CPacket_C2S_CHARACTER_SEARCH_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CHARACTER_SEARCH_REQ::WritePacket(CPacket* pPacket, const CCharacterSearchParam& in_SearchParam) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(519)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SearchParam.m_wstrFirstName) != 0) {
+                    if (::nPacket::Write(*pPacket, in_SearchParam.m_wstrLastName) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHARACTER_START_BAD_STATUS_NOTICE::WritePacket(CPacket* pPacket, u32 in_StatusID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(423)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_StatusID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHARGE_REVIVE_POINT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(476)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CHECK_QUEST_DISTRIBUTION_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(100)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_APPROVE_JOIN_REQ::WritePacket(CPacket* pPacket, u32 in_RequestID, b8 in_IsApprove) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(374)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_RequestID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_IsApprove) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_BASE_GET_INFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(394)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_BASE_RELEASE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(395)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_CANCEL_JOIN_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(371)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_CONCIERGE_GET_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(550)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_CONCIERGE_UPDATE_REQ::WritePacket(CPacket* pPacket, u32 in_NpcId, u32 in_Price) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(549)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_NpcId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CLAN_CREATE_REQ::CPacket_C2S_CLAN_CREATE_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_CREATE_REQ::WritePacket(CPacket* pPacket, const CClanUserParam& in_CreateParam) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(364)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CreateParam) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_EXPEL_MEMBER_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(376)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_GET_HISTORY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(393)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_GET_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_ClanID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(369)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ClanID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_GET_JOIN_REQUESTED_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(372)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_GET_MEMBER_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_ClanID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(366)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ClanID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_GET_MY_INFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(392)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_GET_MY_JOIN_REQUEST_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(373)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_GET_MY_MEMBER_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(367)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_INVITE_ACCEPT_REQ::WritePacket(CPacket* pPacket, u32 in_ClanId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(382)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ClanId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_INVITE_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(381)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_LEAVE_MEMBER_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(375)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_NEGOTIATE_MASTER_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(377)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_REGISTER_JOIN_REQ::WritePacket(CPacket* pPacket, u32 in_ClanID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(370)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ClanID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_APPROVE_INVITED_REQ::WritePacket(CPacket* pPacket, u32 in_InviteID, b8 in_IsApprove) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(391)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_InviteID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_IsApprove) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_INVITE_REQ::WritePacket(CPacket* pPacket, u32 in_InviteID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(389)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_InviteID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_CANCEL_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(384)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(390)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(388)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_GET_MY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(385)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_INVITE_REQ::WritePacket(CPacket* pPacket, u32 in_ScoutEntryID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(387)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ScoutEntryID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_REGISTER_REQ::CPacket_C2S_CLAN_SCOUT_ENTRY_REGISTER_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_REGISTER_REQ::WritePacket(CPacket* pPacket, const CClanScoutEntryParam& in_Param) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(383)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Param) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_SEARCH_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(386)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CLAN_SEARCH_REQ::CPacket_C2S_CLAN_SEARCH_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SEARCH_REQ::WritePacket(CPacket* pPacket, const CClanSearchParam& in_SearchParam) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(368)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SearchParam) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SETTING_UPDATE_REQ::WritePacket(CPacket* pPacket, b8 in_IsMemberNotice) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(380)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_IsMemberNotice) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ::WritePacket(CPacket* pPacket, u32 in_LineupId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(399)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_LineupId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SHOP_BUY_FUNCTION_ITEM_REQ::WritePacket(CPacket* pPacket, u32 in_LineupId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(398)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_LineupId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SHOP_GET_BUFF_ITEM_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(397)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(396)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CLAN_UPDATE_REQ::CPacket_C2S_CLAN_UPDATE_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CLAN_UPDATE_REQ::WritePacket(CPacket* pPacket, const CClanUserParam& in_CreateParam) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(365)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CreateParam) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_COG_GET_ID_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(287)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_COG_GET_SESSION_KEY_REQ::WritePacket(CPacket* pPacket, b8 in_Update) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(501)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Update) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_COMMUNITY_CHARACTER_STATUS_GET_REQ::WritePacket(CPacket* pPacket, u32 in_Type) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(502)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Type) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_CONSUME_STORAGE_ITEM_REQ::CPacket_C2S_CONSUME_STORAGE_ITEM_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_CONSUME_STORAGE_ITEM_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataStorageItemUIDList>& in_ConsumeItemList) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(79)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ConsumeItemList) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CYCLE_CONTENTS_PLAY_END_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(121)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_CYCLE_CONTENTS_PLAY_START_REQ::WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(120)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CycleContentsScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DEBUG_MAIN_QUEST_JUMP_REQ::WritePacket(CPacket* pPacket, u32 in_QuestId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(332)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DEBUG_QUEST_RESET_ALL_REQ::WritePacket(CPacket* pPacket, u8 in_QuestType) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(334)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestType) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DEBUG_QUEST_RESET_REQ::WritePacket(CPacket* pPacket, u32 in_QuestId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(333)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DECIDE_CHARACTER_ID_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(12)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DECIDE_DELIVERY_ITEM_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId, u16 in_ProcessNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(329)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_ProcessNo) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DELETE_FAVORITE_PAWN_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(58)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DELETE_MYPAWN_REQ::WritePacket(CPacket* pPacket, u8 in_SlotNo, b8 in_IsKeepEquip) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(43)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                    if (::nPacket::Write(*pPacket, in_IsKeepEquip) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DLC_GET_BOUGHT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(495)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DLC_GET_HISTORY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(497)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_DLC_USE_REQ::WritePacket(CPacket* pPacket, u32 in_UseDLCLineupID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(496)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_UseDLCLineupID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_END_DISTRIBUTION_QUEST_CANCEL_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(102)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_END_RETURN_PREPARE_NOTICE::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(498)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(414)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_FORCE_START_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(411)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_MYSELF_REQ::WritePacket(CPacket* pPacket, b8 in_IsNotice) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(413)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_IsNotice) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_INFO_REQ::WritePacket(CPacket* pPacket, u64 in_BoardID, u32 in_EntryID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(412)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_BoardID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_EntryID) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_LEAVE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(409)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_READY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(410)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_EVENT_CODE_INPUT_REQ::CPacket_C2S_EVENT_CODE_INPUT_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_EVENT_CODE_INPUT_REQ::WritePacket(CPacket* pPacket, const char* in_strCode) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(493)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_strCode) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_EVENT_END_NTC::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(172)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_EVENT_START_NTC::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(171)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_EXCHANGE_DISPEL_ITEM_REQ::CPacket_C2S_EXCHANGE_DISPEL_ITEM_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_EXCHANGE_DISPEL_ITEM_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataGetDispelItem>& in_GetDispelItemList) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(511)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_GetDispelItemList) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_EXCHANGE_OM_INSTANT_KEY_VALUE_REQ::CPacket_C2S_EXCHANGE_OM_INSTANT_KEY_VALUE_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_EXCHANGE_OM_INSTANT_KEY_VALUE_REQ::WritePacket(CPacket* pPacket, const COmData& in_Data) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(158)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Data.m_ulKey) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Data.m_ulValue) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_FURNITURE_LIST_GET_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(521)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GACHA_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(458)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GAME_TIME_GET_BASEINFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(503)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_ABILITY_COST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(225)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_ACQUIRABLE_ABILITY_LIST_REQ::WritePacket(CPacket* pPacket, u8 in_Job) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(189)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_ACQUIRABLE_SKILL_LIST_REQ::WritePacket(CPacket* pPacket, u8 in_Job) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(188)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_ALL_JOB_ORB_ELEMENT_LIST_REQ::WritePacket(CPacket* pPacket, u8 in_JobID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(539)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_JobID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_AREA_BASE_INFO_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(249)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_AREA_BONUS_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(95)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_AREA_INFO_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(131)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_AREA_MASTER_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_AreaID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(237)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_AreaID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_AREA_QUEST_HINT_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_AreaID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(246)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_AreaID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_AREA_SUPPLY_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_AreaID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(240)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_AreaID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_AREA_WARP_POINT_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_CurrentAreaID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(167)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CurrentAreaID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_AVAILABLE_BACKGROUND_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(262)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_BLACK_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(180)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CAP_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(284)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CAP_TO_GP_CHANGE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(285)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CHARACTER_EQUIP_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(307)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CHARACTER_PROFILE_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(260)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_GET_CHEAT_INFO_RES::CPacket_C2S_GET_CHEAT_INFO_RES() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CHEAT_INFO_RES::WritePacket(CPacket* pPacket, s32 in_Result, const MtTypedArray<CDataCheatInfo>& in_Info) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(514)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Result) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Info) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CRAFT_IR_COLLECTION_VALUE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(518)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CRAFT_LOCKED_ELEMENT_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(548)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CRAFT_PRODUCT_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_CraftMainPawnID, u8 in_DebugFlag) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(344)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CraftMainPawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_DebugFlag) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(342)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CRAFT_SETTING_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(515)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CURRENT_SET_SKILL_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(214)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(124)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CycleContentsScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_NEWS_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(94)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_NOW_POINT_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(123)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CycleContentsScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_POINT_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(122)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CycleContentsScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(125)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CycleContentsScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_CycleContentsScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(112)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CycleContentsScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_CYCLE_CONTENTS_STATE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(111)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_DISPEL_ITEM_LIST_REQ::WritePacket(CPacket* pPacket, u8 in_Category) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(510)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Category) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(543)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_END_CONTENTS_GROUP_REQ::WritePacket(CPacket* pPacket, u32 in_GroupID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(89)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_GroupID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_EQUIP_PRESET_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(319)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_FAVORITE_PAWN_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(56)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_FAVORITE_WARP_POINT_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_AreaID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(163)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_AreaID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_FREE_RENTAL_PAWN_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(73)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_FRIEND_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(173)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_GAME_SETTING_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(8)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_GP_DETAIL_REQ::WritePacket(CPacket* pPacket, b8 in_IsAll) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(282)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_IsAll) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_GP_PERIOD_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(283)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_GP_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(281)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_JOB_CHANGE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(402)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_JOB_MASTER_ORDER_PROGRESS_REQ::WritePacket(CPacket* pPacket, u8 in_JobID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(250)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_JobID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_JOB_ORB_TREE_STATUS_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(538)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_LEADER_AREA_RELEASE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(245)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_LEARNED_ABILITY_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(198)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_LEARNED_NORMAL_SKILL_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(196)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_LEARNED_SKILL_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(197)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_LEGEND_PAWN_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(60)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_LIGHT_QUEST_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_BaseID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(82)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_BaseID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_LOGIN_ANNOUNCEMENT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(4)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_LOST_PAWN_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(62)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_LOT_QUEST_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_LotQuestType) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(86)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_LotQuestType) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_MAIN_QUEST_COMPLETE_INFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(91)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_MAIN_QUEST_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(84)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_MYPAWN_DATA_REQ::WritePacket(CPacket* pPacket, u8 in_SlotNo, s32 in_PawnId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(45)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                    if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_MYPAWN_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(44)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_MY_CHARACTER_PROFILE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(261)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_NORA_PAWN_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(72)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(325)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_OFFICIAL_PAWN_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(59)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_OM_INSTANT_KEY_VALUE_ALL_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(157)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_ORB_GAIN_EXTEND_PARAM_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(259)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PARTY_QUEST_PROGRESS_INFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(330)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_ABILITY_COST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(226)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_EQUIP_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(310)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_HISTORY_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(70)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_LEARNED_ABILITY_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(201)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(199)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_LEARNED_SKILL_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(200)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(257)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_SET_ABILITY_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(213)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_SET_SKILL_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_Job) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(212)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PAWN_TOTAL_SCORE_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(71)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PENALTY_HEAL_STAY_PRICE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(235)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PLAY_POINT_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(566)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_POST_ITEM_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(80)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PRESET_ABILITY_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(222)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_PRIORITY_QUEST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(108)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_QUEST_COMPLETE_LIST_REQ::WritePacket(CPacket* pPacket, u8 in_QuestType) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(105)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestType) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_QUEST_DETAIL_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(104)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_QUEST_LAYOUT_FLAG_REQ::WritePacket(CPacket* pPacket, u32 in_FlagNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(110)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_FlagNo) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_QUEST_PARTY_BONUS_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(132)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_QUEST_SCHEDULE_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(90)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_REAL_TIME_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(11)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_RECENT_CHARACTER_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(179)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_RECOMMENDED_QUEST_INFO_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(92)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_REGISTERED_PAWN_DATA_REQ::WritePacket(CPacket* pPacket, s32 in_PawnId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(48)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_RELEASE_ABILITY_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(219)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_RELEASE_ORB_ELEMENT_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(255)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_RELEASE_SKILL_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(218)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_RELEASE_WARP_POINT_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(160)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_RENTED_PAWN_DATA_REQ::WritePacket(CPacket* pPacket, u8 in_SlotNo, s32 in_PawnId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(51)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                    if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_RENTED_PAWN_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(50)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_RETURN_LOCATION_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(269)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_REVIVE_CHARGEABLE_TIME_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(475)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_REWARD_BOX_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(322)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SCREEN_SHOT_CATEGORY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(508)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SERVER_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(7)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SET_ABILITY_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(211)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_GET_SET_CONTEXT_REQ::CPacket_C2S_GET_SET_CONTEXT_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SET_CONTEXT_REQ::WritePacket(CPacket* pPacket, const CContextSetBase& in_ContextBase) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(425)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ContextBase) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SET_QUEST_INFO_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_DistributeID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(93)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_DistributeID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SET_QUEST_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_DistributeID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(83)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_DistributeID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SET_QUEST_OPEN_DATE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(109)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SET_SKILL_LIST_REQ::WritePacket(CPacket* pPacket, u8 in_Job) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(210)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SHOP_GOODS_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_ShopID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(227)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ShopID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_SPOT_INFO_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_AreaID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(248)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_AreaID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_STAGE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(137)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_STAY_PRICE_REQ::WritePacket(CPacket* pPacket, u32 in_InnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(230)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_InnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_TIME_LIMITED_QUEST_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(87)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_TUTORIAL_QUEST_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_StageNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(85)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_StageNo) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_WARP_POINT_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_CurrentPointID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(161)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CurrentPointID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_WORLD_INFO_REQ::WritePacket(CPacket* pPacket, u32 in_WorldID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(9)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_WorldID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GET_WORLD_MANAGE_QUEST_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(88)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_COURSE_GET_AVAILABLE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(298)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_COURSE_GET_VALID_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(299)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_COURSE_USE_FROM_AVAILABLE_REQ::WritePacket(CPacket* pPacket, u32 in_AvailableId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(300)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_AvailableId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_EDIT_GET_GP_PRICE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(304)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_EDIT_GET_VOICE_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(303)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_REQ::WritePacket(CPacket* pPacket, u32 in_LineupId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(305)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_LineupId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_SHOP_CAN_BUY_PAWN_VOICE_REQ::WritePacket(CPacket* pPacket, u32 in_LineupId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(306)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_LineupId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_SHOP_DISPLAY_BUY_REQ::WritePacket(CPacket* pPacket, u32 in_DisplayLineupId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(290)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_DisplayLineupId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_SHOP_DISPLAY_GET_LINEUP_REQ::WritePacket(CPacket* pPacket, u32 in_DisplayID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(289)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_DisplayID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_SHOP_DISPLAY_GET_TYPE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(288)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_SHOP_GET_BUY_HISTORY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(296)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GP_SHOP_GET_CAP_CHARGE_URL_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(297)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GROUP_CHAT_GET_MEMBER_LIST_REQ::WritePacket(CPacket* pPacket, u64 in_GroupID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(183)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_GroupID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GROUP_CHAT_INVITE_CHARACTER_REQ::WritePacket(CPacket* pPacket, u64 in_GroupID, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(184)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_GroupID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GROUP_CHAT_KICK_CHARACTER_REQ::WritePacket(CPacket* pPacket, u64 in_GroupID, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(186)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_GroupID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_GROUP_CHAT_LEAVE_CHARACTER_REQ::WritePacket(CPacket* pPacket, u64 in_GroupID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(185)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_GroupID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_HP_RECOVERY_COMPLETE_NOTICE::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(232)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_JOB_VALUE_SHOP_GET_LINEUP_REQ::WritePacket(CPacket* pPacket, u8 in_JobId, u8 in_JobValueType) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(567)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_JobId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_JobValueType) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_JOIN_PARTY_MYPAWN_REQ::WritePacket(CPacket* pPacket, u8 in_SlotNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(54)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ::WritePacket(CPacket* pPacket, u8 in_SlotNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(55)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_LEARN_NORMAL_SKILL_REQ::WritePacket(CPacket* pPacket, u8 in_Job, u32 in_SkillNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(190)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                    if (::nPacket::Write(*pPacket, in_SkillNo) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ::WritePacket(CPacket* pPacket, u32 in_BaseID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(99)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_BaseID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_LOADING_GET_INFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(484)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_LOBBY_JOIN_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID, u32 in_UserListMaxNum) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(13)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_UserListMaxNum) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_LOBBY_LEAVE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(14)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_LOGOUT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(3)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_LOST_PAWN_GOLDEN_REVIVE_REQ::WritePacket(CPacket* pPacket, u32 in_PawnId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(65)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_LOST_PAWN_POINT_REVIVE_REQ::WritePacket(CPacket* pPacket, u32 in_PawnId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(64)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_LOST_PAWN_REVIVE_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(63)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_MAIL_DELETE_REQ::WritePacket(CPacket* pPacket, u64 in_Id) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(445)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_MAIL_GET_LIST_DATA_REQ::WritePacket(CPacket* pPacket, u32 in_Offset, u32 in_Num) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(442)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Offset) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_MAIL_GET_LIST_FOOT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(443)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_MAIL_GET_LIST_HEAD_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(441)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_MAIL_GET_TEXT_REQ::WritePacket(CPacket* pPacket, u64 in_Id) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(444)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_MOVE_OUT_SERVER_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(6)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_MY_ROOM_BGM_UPDATE_REQ::WritePacket(CPacket* pPacket, u32 in_BgmAcquirementNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(523)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_BgmAcquirementNo) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_MY_ROOM_RELEASE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(520)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(533)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTNER_PAWN_SET_REQ::WritePacket(CPacket* pPacket, u32 in_PawnId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(526)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_BREAKUP_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(33)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_CHANGE_LEADER_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(34)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_CREATE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(21)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_INVITE_CANCEL_REQ::WritePacket(CPacket* pPacket, u16 in_ServerId, u32 in_PartyId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(24)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ServerId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_PartyId) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_INVITE_CHARACTER_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(23)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_INVITE_ENTRY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(27)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_INVITE_PREPARE_ACCEPT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(26)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_INVITE_REFUSE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(25)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_JOIN_REQ::WritePacket(CPacket* pPacket, u32 in_PartyId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(29)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PartyId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_LEAVE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(31)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_MEMBER_KICK_REQ::WritePacket(CPacket* pPacket, u8 in_MemberIndex) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(32)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_MemberIndex) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_MEMBER_SET_VALUE_REQ::WritePacket(CPacket* pPacket, u8 in_Index, u8 in_Value) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(36)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Index) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Value) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PARTY_WARP_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(166)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_DEAD_NOTICE::WritePacket(CPacket* pPacket, u32 in_PawnId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(472)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_DOWN_CANCEL_NOTICE::WritePacket(CPacket* pPacket, u32 in_PawnId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(471)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_DOWN_NOTICE::WritePacket(CPacket* pPacket, u32 in_PawnId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(470)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_CANCEL_SALLY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(560)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_REQ::WritePacket(CPacket* pPacket, u8 in_Price) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(558)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_REQ::WritePacket(CPacket* pPacket, u8 in_Price) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(556)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Price) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_MY_SALLY_INFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(555)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnRewardBoxId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(562)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnRewardBoxId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_REWARD_DROP_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(561)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_INFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(554)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_GET_SALLY_REWARD_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(559)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_EXPEDITION_SALLY_REQ::WritePacket(CPacket* pPacket, u32 in_AreaId, u32 in_SpotId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(557)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_AreaId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_SpotId) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_GOLDEN_REVIVE_REQ::WritePacket(CPacket* pPacket, u32 in_PawnId, u32 in_HpMax) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(474)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_HpMax) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(532)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_PAWN_LIKABILITY_REWARD_GET_REQ::CPacket_C2S_PAWN_LIKABILITY_REWARD_GET_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_LIKABILITY_REWARD_GET_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataPartnerPawnReward>& in_RewardUidList, u64 in_UpdateHairUid) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(531)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_RewardUidList) != 0) {
+                    if (::nPacket::Write(*pPacket, in_UpdateHairUid) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_LIKABILITY_REWARD_LIST_GET_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(530)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_LOST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(61)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PAWN_POINT_REVIVE_REQ::WritePacket(CPacket* pPacket, u32 in_PawnId, u32 in_HpMax) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(473)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_HpMax) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PHOTO_GET_AUTH_ADDRESS_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(483)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PHOTO_TAKE_NTC::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(482)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_PING_REQ::CPacket_C2S_PING_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_PING_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataCheatInfo>& in_Info) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(1)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Info) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PLAY_END_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(119)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PLAY_ENTRY_CANCEL_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(114)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PLAY_ENTRY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(113)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PLAY_INTERRUPT_ANSWER_REQ::WritePacket(CPacket* pPacket, b8 in_IsInterrupt) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(118)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_IsInterrupt) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PLAY_INTERRUPT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(117)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PLAY_START_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(115)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PLAY_START_TIMER_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(116)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_PRT_READY_SET_RETURN_SESSION::WritePacket(CPacket* pPacket, b8 in_IsReturnSession) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(135)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_IsReturnSession) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_QUEST_CANCEL_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(101)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_QUEST_COMPLETE_FLAG_CLEAR_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(103)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_QUEST_LOG_INFO_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(136)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_QUEST_ORDER_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(96)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_QUICK_PARTY_CANCEL_NTC::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(39)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_QUICK_PARTY_ENTRY_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(40)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_QUICK_PARTY_REFUSE_NTC::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(41)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_QUICK_PARTY_REGISTER_QUEST_REQ::CPacket_C2S_QUICK_PARTY_REGISTER_QUEST_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_QUICK_PARTY_REGISTER_QUEST_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId, const CQuickPartyMatching& in_QuickPartyMatching) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(38)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_QuickPartyMatching) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_RANKING_BOARD_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(454)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ::WritePacket(CPacket* pPacket, u32 in_FriendNo, b8 in_IsFavorite) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(177)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_FriendNo) != 0) {
+                    if (::nPacket::Write(*pPacket, in_IsFavorite) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_REGISTER_FAVORITE_WARP_REQ::WritePacket(CPacket* pPacket, u32 in_SlotNo, u32 in_WarpPointID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(165)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                    if (::nPacket::Write(*pPacket, in_WarpPointID) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_REGISTER_PRESET_ABILITY_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_PresetNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(220)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_PresetNo) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_RELEASE_JOB_ORB_ELEMENT_REQ::WritePacket(CPacket* pPacket, u32 in_ElementID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(540)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ElementID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_RELEASE_ORB_ELEMENT_REQ::WritePacket(CPacket* pPacket, u32 in_ElementID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(256)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ElementID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_RELEASE_PAWN_ORB_ELEMENT_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, u32 in_ElementID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(258)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_ElementID) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_RELEASE_WARP_POINT_REQ::WritePacket(CPacket* pPacket, u32 in_WarpPointID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(159)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_WarpPointID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_REMOVE_BLACK_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_CharacterId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(182)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_REMOVE_FRIEND_REQ::WritePacket(CPacket* pPacket, u32 in_FriendNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(176)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_FriendNo) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_RENTAL_PAWN_LOST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(67)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_REPORT_JOB_ORDER_PROGRESS_REQ::WritePacket(CPacket* pPacket, u8 in_JobID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(251)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_JobID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(491)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_RESET_CRAFTPOINT_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(513)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_SELL_ITEM_REQ::CPacket_C2S_SELL_ITEM_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_SELL_ITEM_REQ::WritePacket(CPacket* pPacket, const MtTypedArray<CDataStorageItemUIDList>& in_SellItemList) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(229)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SellItemList) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_ARISEN_PROFILE_REQ::CPacket_C2S_SET_ARISEN_PROFILE_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_ARISEN_PROFILE_REQ::WritePacket(CPacket* pPacket, const CArisenProfile& in_ArisenProfile) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(263)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ArisenProfile) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_CONTEXT_BASE_NOTICE::CPacket_C2S_SET_CONTEXT_BASE_NOTICE() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_CONTEXT_BASE_NOTICE::WritePacket(CPacket* pPacket, const CContextSetBase& in_ContextBase) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(426)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ContextBase) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_FAVORITE_PAWN_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(57)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_MATCHING_PROFILE_REQ::CPacket_C2S_SET_MATCHING_PROFILE_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_MATCHING_PROFILE_REQ::WritePacket(CPacket* pPacket, const CMatchingProfile& in_MatchingProfile) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(355)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_MatchingProfile) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_OFF_ABILITY_REQ::WritePacket(CPacket* pPacket, u8 in_SlotNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(207)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_OFF_PAWN_ABILITY_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_SlotNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(209)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_OFF_SKILL_REQ::WritePacket(CPacket* pPacket, u8 in_Job, u8 in_SlotNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(206)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Job) != 0) {
+                    if (::nPacket::Write(*pPacket, in_SlotNo) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_OM_INSTANT_KEY_VALUE_REQ::CPacket_C2S_SET_OM_INSTANT_KEY_VALUE_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_OM_INSTANT_KEY_VALUE_REQ::WritePacket(CPacket* pPacket, const COmData& in_Data) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(155)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Data.m_ulKey) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Data.m_ulValue) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_ONLINE_STATUS_REQ::WritePacket(CPacket* pPacket, u8 in_StatusID, b8 in_IsSaveSetting) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(170)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_StatusID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_IsSaveSetting) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ::CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_PAWN_PROFILE_COMMENT_REQ::WritePacket(CPacket* pPacket, u32 in_PawnId, const char* in_strComment) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(266)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnId) != 0) {
+                    if (::nPacket::Write(*pPacket, in_strComment) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_PRESET_ABILITY_LIST_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_PresetNo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(223)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_PresetNo) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_SET_PRESET_ABILITY_NAME_REQ::CPacket_C2S_SET_PRESET_ABILITY_NAME_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_PRESET_ABILITY_NAME_REQ::WritePacket(CPacket* pPacket, u8 in_PresetNo, const char* in_strPresetName) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(221)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PresetNo) != 0) {
+                    if (::nPacket::Write(*pPacket, in_strPresetName) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SET_PRIORITY_QUEST_REQ::WritePacket(CPacket* pPacket, u32 in_QuestScheduleId) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(106)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_QuestScheduleId) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_STAMP_BONUS_ADD_TOTAL_NUM_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(489)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_STAMP_BONUS_CHECK_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(487)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_STAMP_BONUS_GET_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(486)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_STAMP_BONUS_RECIEVE_REQ::WritePacket(CPacket* pPacket, u8 in_BonusType) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(488)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_BonusType) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SUPPORT_POINT_GET_RATE_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(504)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SYSTEM_MAIL_DELETE_REQ::WritePacket(CPacket* pPacket, u64 in_Id) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(453)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_ALL_ITEM_REQ::WritePacket(CPacket* pPacket, u64 in_Id) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(452)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_LIST_DATA_REQ::WritePacket(CPacket* pPacket, u32 in_Offset, u32 in_Num) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(448)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Offset) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_LIST_FOOT_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(449)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_LIST_HEAD_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(447)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_SYSTEM_MAIL_GET_TEXT_REQ::WritePacket(CPacket* pPacket, u64 in_Id) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(450)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Id) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_TRANING_ROOM_GET_ENEMY_LIST_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(152)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_TRANING_ROOM_SET_ENEMY_REQ::WritePacket(CPacket* pPacket, u32 in_ID, u32 in_LV) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(153)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_ID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_LV) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_UPDATE_ARISEN_PROFILE_SHARE_RANGE_REQ::WritePacket(CPacket* pPacket, u8 in_CharacterShareRange, u8 in_PawnShareRange) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(267)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_CharacterShareRange) != 0) {
+                    if (::nPacket::Write(*pPacket, in_PawnShareRange) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_CHARACTER_EDIT_PARAM_REQ::CPacket_C2S_UPDATE_CHARACTER_EDIT_PARAM_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_UPDATE_CHARACTER_EDIT_PARAM_REQ::WritePacket(CPacket* pPacket, u8 in_UpdateType, const CEditInfo& in_EditInfo) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(480)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_UpdateType) != 0) {
+                    if (::nPacket::Write(*pPacket, in_EditInfo) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_UPDATE_EQUIP_PRESET_NAME_REQ::CPacket_C2S_UPDATE_EQUIP_PRESET_NAME_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_UPDATE_EQUIP_PRESET_NAME_REQ::WritePacket(CPacket* pPacket, u32 in_PresetNo, const char* in_strPresetName) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(321)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PresetNo) != 0) {
+                    if (::nPacket::Write(*pPacket, in_strPresetName) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_REQ::WritePacket(CPacket* pPacket, b8 in_Hide) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(315)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Hide) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_UPDATE_HIDE_CHARACTER_LANTERN_REQ::WritePacket(CPacket* pPacket, b8 in_Hide) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(317)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Hide) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_UPDATE_HIDE_PAWN_HEAD_ARMOR_REQ::WritePacket(CPacket* pPacket, b8 in_Hide) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(316)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Hide) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_UPDATE_HIDE_PAWN_LANTERN_REQ::WritePacket(CPacket* pPacket, b8 in_Hide) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(318)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_Hide) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_UPDATE_LAST_BASE_NTC::WritePacket(CPacket* pPacket, u32 in_BaseID) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(268)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_BaseID) != 0) {
+                    *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_UPDATE_PAWN_SHARE_RANGE_REQ::WritePacket(CPacket* pPacket, u32 in_PawnID, u8 in_ShareRange) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(69)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_PawnID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_ShareRange) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline nUserSession::CPacket_C2S_USE_BAG_ITEM_REQ::CPacket_C2S_USE_BAG_ITEM_REQ() {
+    // unproven
+}
+
+inline s32 nUserSession::CPacket_C2S_USE_BAG_ITEM_REQ::WritePacket(CPacket* pPacket, const char* in_strUID, u32 in_Num) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(76)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                if (::nPacket::Write(*pPacket, in_strUID) != 0) {
+                    if (::nPacket::Write(*pPacket, in_Num) != 0) {
+                        *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_WARP_END_NTC::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(169)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+inline s32 nUserSession::CPacket_C2S_WEATHER_FORECAST_GET_REQ::WritePacket(CPacket* pPacket) {
+    if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+        if (::nPacket::Write(*pPacket, static_cast<u16>(463)) != 0) {
+            if (::nPacket::Write(*pPacket, static_cast<u16>(0)) != 0) {
+                *reinterpret_cast<u16*>(pPacket->m_pReader) = __builtin_bswap16(static_cast<u16>(pPacket->m_pWriter - pPacket->m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

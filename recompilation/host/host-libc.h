@@ -49,3 +49,12 @@ static inline size_t ddon_wcslen16(const wchar_t* s) {
 }
 #define wcslen ddon_wcslen16
 #endif
+
+// The C math library the game links, declared in every unit as the PS4's
+// headers do. The SDK's Dinkumware `<memory>` includes `<xmemory0>`, then
+// `<limits>`, then `<ymath.h>` and `<cmath>` (and through it `<math.h>`), so a
+// unit that includes `MtStlAllocator.h` sees `sinf` and `cosf` at global scope
+// (`cPawnActInterBase::setResultAngle`'s record calls both). libstdc++'s
+// `<memory>` includes no math header, so the host declares the same functions
+// from its own `<math.h>`: libm's are the same C functions.
+#include <math.h>

@@ -1,10 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cStateMachineBase.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "cRemoteCall.h"
 #include "cRemoteProcedure.h"
 #include "sMain.h"
 #ifndef DDON_STUB

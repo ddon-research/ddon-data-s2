@@ -8,14 +8,17 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cArea.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cDelegate.h"
 #include "cEfcHandle.h"
+#include "cHitInfoAfter.h"
 #include "cHitNode.h"
 #include "cHumanAction.h"
 #include "cJob10Action.h"
 #include "cNetGameServer.h"
+#include "cStateHuman.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
 #include "cpChargeCtrl.h"
@@ -29,6 +32,7 @@
 #include "cpMotionSe.h"
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
+#include "cpRootComponent.h"
 #include "cpShlShotCtrl.h"
 #include "cpStateManager.h"
 #include "cpVibration.h"
@@ -61,6 +65,8 @@
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
 #include "sUnitManager.h"
+#include "../../XFramework/uBaseModel.h"
+#include "uCameraGame.h"
 #include "uCharacter.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
@@ -402,8 +408,38 @@ __attribute__((weak)) void cpJob10::callbackDamageTest(cHitInfo* pHitInfo) {
 }
 
 __attribute__((weak)) void cpJob10::callbackCaughtTest(cHitInfo* pHitInfo) {
-    DDON_STUB("cpJob10::callbackCaughtTest")
-    /* stub */
+    cpStateManager* t1 = mpHuman->getStateActionPtr();
+    if (t1->mpCurrentState == nullptr || t1->getStateNo() != 283) {
+        return;
+    }
+    
+    const cAttackParam* t2 = pHitInfo->getAttackParam();
+    if (t2 == nullptr || t2->mGuardAngle == 2 || t2->mAttackID == 70) {
+        return;
+    }
+    
+    cState* pDodgeState = mpHuman->getStateActionPtr()->mpCurrentState;
+    if (reinterpret_cast<u8*>(pDodgeState)[0x4c] != 0) {
+        return;
+    }
+    reinterpret_cast<u8*>(pDodgeState)[0x4c] = 1;
+    mpSpiritMgr->dodge();
+    
+    const cContextPlayerInfo* t3 = mpHuman->getContextPlayerInfo();
+    if (t3 != nullptr) {
+        s32 level = 0;
+        s32 param = 0;
+        const bool isEnableAbility0409 = t3->checkAbility(static_cast<nAbility::ABILITY_ID>(409), level, param, 0);
+        if (isEnableAbility0409) {
+            mpHuman->requestStaminaUpdate(static_cast<nHuman::STMN_TBL_BANK>(1), 12, level, false);
+        }
+    }
+    
+    uHuman* t4 = mpHuman;
+    if (t4->isMaster() && t4->mIsPlayer) {
+        mpHuman->requestOutline(12);
+        nDDOUtility::requestOnTutorialFlg(101);
+    }
 }
 
 __attribute__((weak)) void cpJob10::makeShlDamageAttackInfo(cHitInfoAfter* pHitInfo) {
@@ -1085,8 +1121,37 @@ __attribute__((weak)) void cpJob10::cSpiritManager::decreaseSpirit() {
 }
 
 __attribute__((weak)) bool cpJob10::cSpiritManager::boostEndCheck() {
-    DDON_STUB("cpJob10::cSpiritManager::boostEndCheck")
-    return {};
+    u32 nowAct = nHumanActUtility::getActionNo(*getHuman());
+    bool ret = false;
+    
+    if (getSpirit() <= 0.0f && mpStateNow->getSpiritState() == SPIRIT_STATE_BOOST) {
+        if (nHumanActUtility::cheakSequence(*getHuman(), 0u, 1u, MOT_BASE) ||
+            nHumanActUtility::cheakSequence(*getHuman(), 1u, 1u, MOT_BASE) ||
+            nHumanActUtility::cheakSequence(*getHuman(), 5u, 1u, MOT_BASE) ||
+            (getHuman()->mObjStatus & 8192ul) == 0 ||
+            (getHuman()->mpKeyCommand && getHuman()->mpKeyCommand->mIsCanceled) ||
+            getHuman()->mpJob10->isJob10ActionEnd) {
+            ret = true;
+        }
+    }
+    
+    if (getSpirit() <= 0.0f && mpStateNow->getSpiritState() == SPIRIT_STATE_BOOST) {
+        switch (nowAct) {
+        case 4105:
+        case 4110:
+            ret = true;
+            break;
+        case 4124:
+            ret = false;
+            break;
+        case 8206:
+            if (nHumanActUtility::cheakSequence(*getHuman(), 16u, 1u, MOT_BASE)) {
+                ret = true;
+            }
+            break;
+        }
+    }
+    return ret;
 }
 
 inline cpJob10::cSpiritManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

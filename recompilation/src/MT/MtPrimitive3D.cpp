@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include "MtPrimitive3D.h"
 #include "MtCollision.h"
 #include "MtCollisionMath.h"

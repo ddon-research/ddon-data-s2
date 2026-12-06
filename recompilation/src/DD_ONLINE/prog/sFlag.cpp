@@ -5,6 +5,7 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../XFramework/cSystem.h"
 #include "nDDOUtility.h"
 #ifndef DDON_STUB

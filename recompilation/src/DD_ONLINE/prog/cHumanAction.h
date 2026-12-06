@@ -27,8 +27,10 @@ class cHumanActEmotionBase;
 class cHumanActEmotionLoop;
 class cHumanActEmotionLoopEnd;
 class cHumanActEmotionLoopEndNoIK;
+class cHumanActEmotionRabbitJump;
 class cHumanActSetNpcMotMyRoom;
 class cHumanActSetNpcMotion;
+class cHumanCustomBase;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -266,6 +268,43 @@ public:
     static MyDTI DTI;
 };
 
+class cHumanActEmotionRabbitJump : public cHumanActEmotionBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    virtual void init();  // vtable slot 7
+    virtual void move();  // vtable slot 8
+    virtual void final();  // vtable slot 9
+    bool isCanJump();
+private:
+    bool mISCanJump;  // offset: 0x48
+    bool mIsBeginCharge;  // offset: 0x49
+    bool mIsCalledSe;  // offset: 0x4a
+public:
+    static MyDTI DTI;
+};
+
 class cHumanActSetNpcMotMyRoom : public cHumanActBase
 {
 public:
@@ -360,6 +399,43 @@ public:
     static MyDTI DTI;
 };
 
+class cHumanCustomBase : public cHumanActBase
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    virtual void init();  // vtable slot 7
+    virtual void move();  // vtable slot 8
+    cpInput::unBtnInfo getAllocatedBtnInfo(nHuman::CUSTOM_SKILL_ENUM skillID);
+    cpInput::unBtnInfo getSpecifiedCustomBtnInfo(nHuman::CUSTOM_SKILL_ENUM skillID);
+    f32 getSequenceCountFrame(u32 seqCnt, u32 bit, MOT_TYPE blend, u32 seqPage);
+    void setCstmResource(nHuman::CUSTOM_SKILL_ENUM skillID);
+    void resetCstmResource();
+    void staminaRequestExternalUpdate(u32 bank, s32 index, bool isDeltaTime);
+public:
+    static MyDTI DTI;
+};
+
 inline void* cHumanActBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -388,6 +464,10 @@ inline void* cHumanActEmotionLoopEndNoIK::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
+inline void* cHumanActEmotionRabbitJump::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* cHumanActSetNpcMotMyRoom::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -402,6 +482,10 @@ inline void* cHumanActSetNpcMotion::operator new(size_t sz, void* p_addr) {
 
 inline s32 cHumanActSetNpcMotion::getMotIndex() const {
     return this->mNPCMotIndex;
+}
+
+inline void* cHumanCustomBase::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -434,6 +518,10 @@ inline void cHumanActEmotionLoopEnd::operator delete(void* p_addr) {
 
 inline void cHumanActEmotionLoopEndNoIK::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cHumanActEmotionLoopEndNoIK::DTI)->memFree(p_addr);
+}
+
+inline void cHumanActEmotionRabbitJump::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cHumanActEmotionRabbitJump::DTI)->memFree(p_addr);
 }
 
 inline void* cHumanActSetNpcMotMyRoom::operator new(size_t sz, u32 align) {

@@ -160,6 +160,10 @@ inline rPlantTree::Tree::Tree() {
     this->mPointListNum = 0;
 }
 
+inline s32 rPlantTree::Tree::getOmId() {
+    return static_cast<s32>(this->mOmId);
+}
+
 inline void* rPlantTree::Tree::Point::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

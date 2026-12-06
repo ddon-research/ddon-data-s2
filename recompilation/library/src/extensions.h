@@ -40,8 +40,17 @@
 #include "rPriorityThink.h"
 #define DDON_HOST_PRIORITY_THINK 1
 #endif
+// The parameters' header sits in rShlParamList/ while that root alone uses it
+// and in shared/ once another root does, so both spellings are tried; their
+// `createProperty` writes through MtPropertyList, included for itself.
 #if __has_include("uShlDamageSync.h")
-#include "uShlDamageSync.h"
+#define DDON_SHL_DAMAGE_SYNC_H "uShlDamageSync.h"
+#elif __has_include("../rShlParamList/uShlDamageSync.h")
+#define DDON_SHL_DAMAGE_SYNC_H "../rShlParamList/uShlDamageSync.h"
+#endif
+#ifdef DDON_SHL_DAMAGE_SYNC_H
+#include DDON_SHL_DAMAGE_SYNC_H
+#include "MtPropertyList.h"
 #define DDON_HOST_SHL_PARAM 1
 #endif
 #if defined(DDON_HOST_PRIORITY_THINK) || defined(DDON_HOST_SHL_PARAM)

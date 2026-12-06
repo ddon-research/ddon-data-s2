@@ -204,6 +204,11 @@ inline void* cCamImpMotTar::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cCamImpMotTar::cCamImpMotTar() {
+    this->mpParamMotTar = nullptr;
+    this->mIsInitMarginInter = false;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -212,8 +217,16 @@ inline MtAllocator* cCamExParamMot::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCamExParamMot::DTI);
 }
 
+inline void* cCamImpMot::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamImpMot::DTI)->memAlloc(sz, align, ::cCamImpMot::DTI.::MtDTI::getID());
+}
+
 inline void cCamImpMot::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCamImpMot::DTI)->memFree(p_addr);
+}
+
+inline void* cCamImpMotTar::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCamImpMotTar::DTI)->memAlloc(sz, align, ::cCamImpMotTar::DTI.::MtDTI::getID());
 }
 
 inline void cCamImpMotTar::operator delete(void* p_addr) {

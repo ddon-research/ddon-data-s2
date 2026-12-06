@@ -15,7 +15,9 @@ class cAction;
 class cHumanActBase;
 class cNetGameServer;
 class cPlActWpnBow;
+class cStateActEnemyClimb;
 class cpOmBase;
+class cpOmBath;
 class cpOmSpa;
 namespace nSessionManager { class cNetSessionManager; }
 class uCharacter;
@@ -41,7 +43,9 @@ class cpActionRequest : public cpComponent
     friend class cHumanActBase;
     friend class cNetGameServer;
     friend class cPlActWpnBow;
+    friend class cStateActEnemyClimb;
     friend class cpOmBase;
+    friend class cpOmBath;
     friend class cpOmSpa;
     friend class nSessionManager::cNetSessionManager;
     friend class uCharacter;

@@ -18,18 +18,24 @@
 class MtAABB;
 class MtAllocator;
 class MtArray;
+class MtCapsule;
 namespace MtCollisionUtil { class MtArrayEx; }
 namespace MtCollisionUtil { class MtDtiObject; }
 class MtColor;
 struct MtContact;
+class MtCylinder;
 class MtDTI;
 class MtDataReader;
 class MtDataWriter;
 class MtGeomConvex;
+class MtMatrix;
+class MtOBB;
 class MtObject;
 class MtPropertyList;
+class MtSphere;
 class MtStream;
 class MtString;
+class MtTriangle;
 class MtVector3;
 class rGeometry2;
 class uGeometry2;
@@ -42,6 +48,7 @@ namespace nCollision { class cCollisionNodeGroup; }
 namespace nCollision { class cCollisionNodeObject; }
 namespace nCollision { class cGeometry; }
 namespace nCollision { class cGeometryExpansion; }
+namespace nCollision { class cGeometryJoint; }
 namespace nCollision { class cGeometryJointGroup; }
 namespace nCollision { class cMotionSequenceSupport; }
 namespace nCollision { class cObjectBase; }
@@ -64,6 +71,7 @@ namespace nCollision { using OBJ_HIT_FUNC_PASSIVE = void(MtObject::*)(nCollision
 using s32 = int;
 using size_t = _Sizet;
 using u16 = unsigned short;
+using u8 = unsigned char;
 using uintptr = __uintptr_t;
 
 namespace nCollision {
@@ -647,6 +655,126 @@ namespace nCollision {
 }  // namespace nCollision
 
 namespace nCollision {
+    class cGeometryJoint : public nCollision::cGeometry
+    {
+    public:
+        enum ATTACH_TYPE
+        {
+            ATTACH_TYPE_NULL = 0,
+            ATTACH_TYPE_JOINT_POS = 1,
+            ATTACH_TYPE_JOINT_LOCAL = 2,
+            ATTACH_TYPE_JOINT_FIX = 3,
+            ATTACH_TYPE_JOINT_FIT = 4,
+        };
+        enum JOINT
+        {
+            JOINT_0 = 0,
+            JOINT_1 = 1,
+            JOINT_NUM = 2,
+        };
+        enum
+        {
+            FREE_PARAM_0 = 0,
+            FREE_PARAM_1 = 1,
+            FREE_PARAM_2 = 2,
+            FREE_PARAM_3 = 3,
+            FREE_PARAM_MAX = 4,
+        };
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        cGeometryJoint();
+        virtual ~cGeometryJoint();
+        virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+        virtual void move();  // vtable slot 8
+        virtual bool isActive() const;  // vtable slot 10
+        virtual void setActive(bool FlgSetActive);  // vtable slot 11
+        virtual void updateBoundingAABB();  // vtable slot 12
+        virtual void evGeometryTypeChange();  // vtable slot 13
+        virtual void copy(const nCollision::cObjectBase& src);  // vtable slot 9
+        virtual void registGeometryByType(u32 GeometryType);  // vtable slot 14
+        virtual void copyEx(const nCollision::cGeometryJoint& src, bool FlgCopyFreeFlag, bool FlgCopyFreeSpace);  // vtable slot 15
+        void updateAttachGeometry();
+        void restoreSweptSphere();
+        u8 getAttachMode() const;
+        void setAttachMode(u8 NewAttachMode);
+        u32 getJointNo(u32 TargetIndex) const;
+        void setJointNo(u32 NewJointIndex, s32 TargetIndex);
+        bool isEnableScale() const;
+        void setEnableScale(bool);
+        void setAttachModel(uModel* pModel);
+        MtGeomConvex* getAttachGeometry() const;
+        MtSphere getAttachGeometryBySphere();
+        void setAttachGeometryBySphere(const MtSphere& sphere);
+        MtCapsule getAttachGeometryByCapsule();
+        void setAttachGeometryByCapsule(const MtCapsule& capsule);
+        MtOBB getAttachGeometryByOBB();
+        void setAttachGeometryByOBB(const MtOBB& obb);
+        MtCylinder getAttachGeometryByCylinder();
+        void setAttachGeometryByCylinder(const MtCylinder& cylinder);
+        MtCapsule getAttachGeometryByLineSweptSphere();
+        void setAttachGeometryByLineSweptSphere(const MtCapsule& capsule);
+        MtSphere getAttachGeometryByLineSweptSpherePos1Sphere();
+        void setAttachGeometryByLineSweptSpherePos1Sphere(const MtSphere& sphere);
+        MtTriangle getAttachGeometryByTriangle();
+        void setAttachGeometryByTriangle(const MtTriangle& triangle);
+        u32 getUniqueID() const;
+        MtVector3 getWorldCenter() const;
+        void setWorldCenter(const MtVector3& pos);
+        u32 getFreeParameter(u32 FreeParameterIndex) const;
+        void setFreeParameter(u32 SetParam, u32 FreeParameterIndex);
+        MtObject* getFreeObject() const;
+        void setFreeObject(MtObject* pObj);
+        void setFreeObjectByDTI(const MtDTI* pDti);
+        void* memAlloc(size_t);
+        void memFree(void*);
+        size_t memSize(void*);
+    protected:
+        MtMatrix getAttachMatrixByAttachJointNo(s32 TargetIndex) const;
+        MtMatrix getAttachMatrix(s32 JointIndex) const;
+        MtVector3 getAttachScale();
+        f32 getAttachScaleMaxElement();
+    protected:
+        MtGeomConvex* mpAttachGeometry;  // offset: 0x40
+        u8 mAttachMode;  // offset: 0x48
+        u32 mJointNo[2];  // offset: 0x4c
+        bool mFlgEnableScale;  // offset: 0x54
+        u32 mFreeParam[4];  // offset: 0x58
+        MtObject* mpFreeObject;  // offset: 0x68
+        MtVector3 mBeforeAttachPos0;  // offset: 0x70
+        uModel* mpAttachModel;  // offset: 0x80
+        u32 mUniqueID;  // offset: 0x88
+    public:
+        static MyDTI DTI;
+        static const u32 INVALID_ID = 4294967295;
+        static const u8 INVALID_ID_U8 = 255;
+        static const s32 INVALID_ID_S32 = -2147483648;
+        static const u32 JOINT_ID_NULL = 4294967294;
+        static const u32 JOINT_ID_NOSET = 4294967295;
+    };
+}  // namespace nCollision
+
+namespace nCollision {
     class cGeometryJointGroup : public nCollision::cCollisionNode
     {
     public:
@@ -787,6 +915,10 @@ inline void* nCollision::cGeometryExpansion::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
+inline void* nCollision::cGeometryJoint::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* nCollision::cGeometryJointGroup::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -832,6 +964,10 @@ inline void nCollision::cGeometry::operator delete(void* p_addr) {
 
 inline void nCollision::cGeometryExpansion::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cGeometryExpansion::DTI)->memFree(p_addr);
+}
+
+inline void nCollision::cGeometryJoint::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nCollision::cGeometryJoint::DTI)->memFree(p_addr);
 }
 
 inline void nCollision::cGeometryJointGroup::operator delete(void* p_addr) {

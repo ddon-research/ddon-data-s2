@@ -182,8 +182,19 @@ __attribute__((weak)) MtObject* uGUIMyRoom::MyDTI::newInstance() const {
 }
 
 __attribute__((weak)) void uGUIMyRoom::cPartnerPawnInfo::setup(uGUIMyRoom& owner) {
-    DDON_STUB("uGUIMyRoom::cPartnerPawnInfo::setup")
-    /* stub */
+    mpOBJ_window_m_membername = static_cast<cGUIObjMessage*>(owner.getObjectFromId(2u, 0x15u));
+    mpOBJ_window_m_lvnum00 = static_cast<cGUIObjMessage*>(owner.getObjectFromId(2u, 0x17u));
+    mpOBJ_window_m_lvnum01 = static_cast<cGUIObjMessage*>(owner.getObjectFromId(2u, 0x2eu));
+    
+    cGUIInstAnimation* inst_fix_job = static_cast<cGUIInstAnimation*>(owner.getInstance(0x15au, false));
+    if (inst_fix_job != nullptr) {
+        mIconJob.setup(&owner, inst_fix_job);
+    }
+    
+    cGUIInstAnimation* inst_fix_craftlv = static_cast<cGUIInstAnimation*>(owner.getInstance(0x159u, false));
+    if (inst_fix_craftlv != nullptr) {
+        mIconCraftLv.setup(&owner, inst_fix_craftlv);
+    }
 }
 
 uGUIMyRoom::cList::cList() {
@@ -254,6 +265,10 @@ uGUIMyRoom::cList::cInfo::MyDTI uGUIMyRoom::cList::cInfo::DTI("uGUIMyRoom::cList
 __attribute__((weak)) MtObject* uGUIMyRoom::cList::cInfo::MyDTI::newInstance() const {
     DDON_STUB("uGUIMyRoom::cList::cInfo::MyDTI::newInstance")
     return nullptr;
+}
+
+__attribute__((noinline)) uGUIMyRoomPopup::~uGUIMyRoomPopup() {
+    // Approximate from the ELF
 }
 
 const MtDTI& uGUIMyRoomBase::getDTI() const {
@@ -335,10 +350,6 @@ void* uGUIMyRoomPopup::operator new(size_t sz, u32 align) {
 uGUIMyRoomPopup::uGUIMyRoomPopup() {
     DDON_STUB("uGUIMyRoomPopup::uGUIMyRoomPopup")
     /* stub */
-}
-
-__attribute__((noinline)) uGUIMyRoomPopup::~uGUIMyRoomPopup() {
-    // Approximate from the ELF
 }
 
 void uGUIMyRoomPopup::setTitle(MT_CTSTR title) {
@@ -548,8 +559,16 @@ __attribute__((weak)) void uGUIMyRoomPopup::showListItem(uGUIBase::cScrollListIt
 }
 
 __attribute__((weak)) void uGUIMyRoomPopup::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    DDON_STUB("uGUIMyRoomPopup::hideListItem")
-    /* stub */
+    if (pItemBase != nullptr) {
+        pItemBase->mpRefUIFocus = nullptr;
+        // workaround
+        auto* const t1 = reinterpret_cast<u8*>(pItemBase);
+        reinterpret_cast<cReferenceUIPullDown*>(t1 + 0xe0)->deleteMsgList();
+        auto* const t2 = *reinterpret_cast<cGUIInstNull**>(t1 + 0x60);
+        if (t2 != nullptr) {
+            t2->setVisible(false);
+        }
+    }
 }
 
 inline uGUIMyRoomPopup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -22,6 +22,7 @@
 #include "sSoundExt.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

@@ -21,6 +21,7 @@
 #include "rEffectAnim.h"
 #include "rEffectList.h"
 #include "rEffectStrip.h"
+#include "rTexture.h"
 #include "rVertices.h"
 #include "sApp.h"
 #include "sCollision.h"

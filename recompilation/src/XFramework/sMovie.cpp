@@ -5,6 +5,7 @@
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "cSystem.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

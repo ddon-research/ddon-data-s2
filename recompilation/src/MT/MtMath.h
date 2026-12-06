@@ -70,9 +70,11 @@ class cGroupParam;
 class cHitInfo;
 class cHitInfoAfter;
 class cHitInfoAfterLocal;
+class cHumanActEmotionRabbitJump;
 class cHumanActEnemyClimb;
 class cIKHandle;
 class cJumpParamCtrl;
+class cLanternParam;
 class cMenuEntryBoardItemList;
 class cPRTManager;
 class cParticleGenerator;
@@ -98,6 +100,7 @@ class cShotReqInfo;
 class cSoundTriggerLayoutInfo;
 class cStageMap;
 class cStartPos;
+class cStateActCliff;
 namespace cThinkMgrName { class cThinkMgrTargetData; }
 class cWeaponOffset;
 class cWeatherFogInfo;
@@ -200,6 +203,8 @@ class uOmModel;
 class uPointLight;
 class uPointLightExt;
 class uPointShadow;
+class uRagdoll;
+class uRigidBody;
 class uShlArrowInc;
 class uShlBase;
 class uShlEmMultiLock;
@@ -214,9 +219,13 @@ class uShlSpeed;
 class uSimSoftBody;
 class uSky;
 class uSoundSequenceSe;
+class uSpotLight;
+class uSpotLightExt;
+class uSpotShadow;
 class uWeapon;
 
 // Declarations
+struct MT_IF;
 struct MtFloat2;
 struct MtFloat3;
 struct MtFloat3A;
@@ -242,6 +251,17 @@ using s16 = short;
 using s32 = int;
 using u32 = unsigned int;
 using u64 = __uint64_t;
+
+struct MT_IF
+{
+public:
+    union
+    {
+    public:
+        s32 i;  // offset: 0x0
+        f32 f;  // offset: 0x0
+    };  // offset: 0x0
+};
 
 struct MtFloat2
 {
@@ -672,9 +692,11 @@ class alignas(16) MtVector3
     friend class cHitInfo;
     friend class cHitInfoAfter;
     friend class cHitInfoAfterLocal;
+    friend class cHumanActEmotionRabbitJump;
     friend class cHumanActEnemyClimb;
     friend class cIKHandle;
     friend class cJumpParamCtrl;
+    friend class cLanternParam;
     friend class cMenuEntryBoardItemList;
     friend class cPRTManager;
     friend class cParticleGenerator;
@@ -700,6 +722,7 @@ class alignas(16) MtVector3
     friend class cSoundTriggerLayoutInfo;
     friend class cStageMap;
     friend class cStartPos;
+    friend class cStateActCliff;
     friend class cThinkMgrName::cThinkMgrTargetData;
     friend class cWeaponOffset;
     friend class cWeatherFogInfo;
@@ -802,6 +825,8 @@ class alignas(16) MtVector3
     friend class uPointLight;
     friend class uPointLightExt;
     friend class uPointShadow;
+    friend class uRagdoll;
+    friend class uRigidBody;
     friend class uShlArrowInc;
     friend class uShlBase;
     friend class uShlEmMultiLock;
@@ -816,6 +841,9 @@ class alignas(16) MtVector3
     friend class uSimSoftBody;
     friend class uSky;
     friend class uSoundSequenceSe;
+    friend class uSpotLight;
+    friend class uSpotLightExt;
+    friend class uSpotShadow;
     friend class uWeapon;
 public:
     MtVector3();
@@ -1244,6 +1272,27 @@ inline MtVector4::MtVector4(const MtVector4& v) {
     this->y = v.y;
     this->z = v.z;
     this->w = v.w;
+}
+
+#include <math.h>
+inline MtMath::MtMath() {
+    // unproven
+    for (u32 i = 0; i < 4096u; i++) {
+        mTfsin[i] = sinf((f32)i * 6.28318548f / 4096.0f);
+    }
+    for (u32 i = 0; i < 4096u; i++) {
+        MT_IF n;
+        n.f = 0.015625f;
+        mTfsqrt[i] = n.i;
+    }
+}
+
+inline f32 MtMath::cosI(u32 i) {
+    return mTfsin[(i + 1024u) & 4095ul];
+}
+
+inline f32 MtMath::sinI(u32 i) {
+    return mTfsin[i & 4095ul];
 }
 
 inline MtVector3::MtVector3(const MtVector3& v) {

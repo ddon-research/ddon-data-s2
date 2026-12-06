@@ -1,11 +1,18 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <jpeg_dec.h>
+#include <libsysmodule.h>
+#include <stdio.h>
+#include <string.h>
 #include "rTextureJpeg.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtDataReader.h"
 #include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
+#include "../MT/MtPrimitive2D.h"
 #include "../MT/MtStream.h"
+#include "nDrawBuffer.h"
 #include "nDrawTexture.h"
 #include "rTexture.h"
 #include "sMain.h"

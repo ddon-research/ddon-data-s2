@@ -254,12 +254,7 @@ inline void* cShlParamRenmadanCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cShlParamRenmadanCtrl::cShlParamRenmadanCtrl() {
-    this->renmaMainShotNo = -1;
-    this->renmaHitHomingNo = -1;
-    this->renmaNoHitShlNo = -1;
-    this->renmaSubWaitTime = 0.0f;
-    this->renmaSubInterval = 0.0f;
+inline cShlParamRenmadanCtrl::cShlParamRenmadanCtrl() : renmaMainShotNo(-1), renmaHitHomingNo(-1), renmaNoHitShlNo(-1), renmaSubWaitTime(0.0f), renmaSubInterval(0.0f) {
     this->renmaSubList.mAutoDelete = true;
 }
 

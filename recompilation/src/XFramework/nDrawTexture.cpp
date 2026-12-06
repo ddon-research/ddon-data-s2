@@ -1,16 +1,20 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
 #include <string.h>
 #include "nDrawTexture.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtPropertyList.h"
 #include "cSystem.h"
 #include "../generated/shared/dataformats.h"
 #include "../generated/shared/depthrendertarget.h"
+#include "../generated/shared/gpumem.h"
 #include "nDrawBuffer.h"
 #include "nDrawResource.h"
 #include "../generated/shared/rendertarget.h"
@@ -710,8 +714,7 @@ inline nDraw::Texture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 nDraw::Texture::MyDTI nDraw::Texture::DTI("nDraw::Texture", &::nDraw::Buffer::DTI, 144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nDraw::Texture::MyDTI::newInstance() const {
-    DDON_STUB("nDraw::Texture::MyDTI::newInstance")
-    return nullptr;
+MtObject* nDraw::Texture::MyDTI::newInstance() const {
+    return new (16u) ::nDraw::Texture;
 }
 

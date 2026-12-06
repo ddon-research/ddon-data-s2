@@ -2,9 +2,12 @@
 #include <new>
 #include <_kernel.h>
 #include <_pthread.h>
+#include <libsysmodule.h>
 #include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <system_service.h>
 #include <ymath.h>
 #include "sSound.h"
 #include "../MT/MtAllocator.h"
@@ -15,6 +18,7 @@
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPerformance.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtRandom.h"
@@ -30,7 +34,10 @@
 #include "cSoundSilentDetectFilter.h"
 #include "cSystem.h"
 #include "../generated/shared/nSound.h"
+#include "../generated/shared/ngs2_sce_mastering.h"
 #include "../generated/shared/ngs2_sce_reverb.h"
+#include "../generated/shared/ngs2_sce_sampler.h"
+#include "../generated/shared/ngs2_sce_submixer.h"
 #include "../generated/shared/ngs2_system.h"
 #include "rSoundBank.h"
 #include "rSoundCurveSet.h"
@@ -42,8 +49,11 @@
 #include "rSoundSourcePS4_h.h"
 #include "rSoundSpeakerSet.h"
 #include "rSoundStreamRequest.h"
+#include "rSoundStreamSourcePackage.h"
 #include "sMain.h"
 #include "sResource.h"
+#include "uCoord.h"
+#include "../generated/shared/user_service_api.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -541,8 +551,7 @@ __attribute__((weak)) void sSound::setSeEffectVolumeRatio(rSoundRequest* pReques
 }
 
 __attribute__((weak)) void sSound::setSeVolumeOfAllRatio(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, f32 volume, bool isLink) {
-    DDON_STUB("sSound::setSeVolumeOfAllRatio")
-    /* stub */
+    setSeEntry(pRequest, reqNo, thisId, reinterpret_cast<ControlParam&>(volume), isLink, ENTRY_COMMAND_CONTROL, CONTROL_TYPE_SET_VOLUME_RATIO, nullptr, nullptr, nullptr);
 }
 
 __attribute__((weak)) void sSound::setSePitchAbs(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, s32 pitch, bool isLink) {
@@ -610,8 +619,7 @@ __attribute__((weak)) void sSound::setSeLFEVolumeRel(rSoundRequest* pRequest, co
 }
 
 __attribute__((weak)) void sSound::setSeLFEVolumeRatio(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, f32 volume, bool isLink) {
-    DDON_STUB("sSound::setSeLFEVolumeRatio")
-    /* stub */
+    setSeEntry(pRequest, reqNo, thisId, reinterpret_cast<ControlParam&>(volume), isLink, ENTRY_COMMAND_CONTROL, CONTROL_TYPE_LFE_VOLUME_RATIO, nullptr, nullptr, nullptr);
 }
 
 __attribute__((weak)) void sSound::setSeLFECurveID(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, s32 index, bool isLink) {
@@ -758,8 +766,7 @@ __attribute__((weak)) void sSound::setStreamVolumeRatio(rSoundStreamRequest* pRe
 }
 
 __attribute__((weak)) void sSound::setStreamEffectVolumeRatio(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, f32 volume, bool isLink) {
-    DDON_STUB("sSound::setStreamEffectVolumeRatio")
-    /* stub */
+    setStreamEntry(pRequest, reqNo, thisId, reinterpret_cast<ControlParam&>(volume), isLink, ENTRY_COMMAND_CONTROL, CONTROL_TYPE_EFFECT_VOLUME_RATIO, nullptr, nullptr, nullptr);
 }
 
 __attribute__((weak)) void sSound::setStreamFadeIn(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, u32 fadeInTime, f32 volume, f32 efcSend, f32 lfeSend, bool isLink, u32 volMode) {
@@ -768,8 +775,8 @@ __attribute__((weak)) void sSound::setStreamFadeIn(rSoundStreamRequest* pRequest
 }
 
 __attribute__((weak)) void sSound::setStreamPitchRel(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, s32 pitch, bool isLink) {
-    DDON_STUB("sSound::setStreamPitchRel")
-    /* stub */
+    setStreamEntry(pRequest, reqNo, thisId, reinterpret_cast<ControlParam&>(pitch),
+        isLink, static_cast<ENTRY_COMMAND>(6), 11, nullptr, nullptr, nullptr);
 }
 
 __attribute__((weak)) void sSound::setStreamPlayPosition(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, u32 playPositionSample, bool isLink) {
@@ -793,8 +800,7 @@ __attribute__((weak)) void sSound::setStreamPositionOffset(rSoundStreamRequest* 
 }
 
 __attribute__((weak)) void sSound::setStreamLFEVolumeRatio(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId, f32 volume, bool isLink) {
-    DDON_STUB("sSound::setStreamLFEVolumeRatio")
-    /* stub */
+    setStreamEntry(pRequest, reqNo, thisId, reinterpret_cast<ControlParam&>(volume), isLink, ENTRY_COMMAND_CONTROL, CONTROL_TYPE_LFE_VOLUME_RATIO, nullptr, nullptr, nullptr);
 }
 
 __attribute__((weak)) u32 sSound::getStreamStatus(rSoundStreamRequest* pRequest, const u32 reqNo, const uintptr thisId) {
@@ -1144,8 +1150,7 @@ sSound::SeVoice* sSound::getAvailableSeVoice(u8 playPriority, u8 playPrioMode) {
 }
 
 __attribute__((weak)) bool sSound::extractPlaySeCallback(const rSoundBank::Element* pBankElement, void* p, const u32 count) {
-    DDON_STUB("sSound::extractPlaySeCallback")
-    return {};
+    return mpInstance->executeExtractPlaySe(pBankElement, static_cast<SeExtractParam*>(p), count);
 }
 
 __attribute__((weak)) bool sSound::executeExtractPlaySe(const rSoundBank::Element* pBankElement, sSound::SeExtractParam* pParam, const u32 count) {
@@ -2015,8 +2020,26 @@ __attribute__((weak)) void sSound::Voice::init() {
 }
 
 __attribute__((weak)) void sSound::Voice::play() {
-    DDON_STUB("sSound::Voice::play")
-    /* stub */
+    if (mStatus == sSound::VOICE_STATUS_STOP) {
+        if (mpNativeVoice != nullptr) {
+            mpNativeVoice->applyVolume();
+        }
+        if (mpNativeVoice != nullptr) {
+            mpNativeVoice->applyPitch();
+        }
+        mStatus = sSound::VOICE_STATUS_PLAY;
+        if (mPauseStatus != 0) {
+            mStatus = sSound::VOICE_STATUS_PAUSE;
+            if (mpNativeVoice != nullptr) {
+                mpNativeVoice->pause();
+            }
+            alignas(MtPerformanceTimer) char t1[sizeof(MtPerformanceTimer)];
+            // workaround
+            (new (t1) MtPerformanceTimer(*reinterpret_cast<const MtPerformanceTimer*>(t1)))->start();
+            mPauseStartTime = *reinterpret_cast<u32*>(t1 + 0xc);
+        }
+        mStartTime = sSound::mpInstance->mUpdateTime;
+    }
 }
 
 void sSound::Voice::stop() {
@@ -2034,8 +2057,27 @@ __attribute__((weak)) void sSound::Voice::pause() {
 }
 
 __attribute__((weak)) void sSound::Voice::resume() {
-    DDON_STUB("sSound::Voice::resume")
-    /* stub */
+    if (mStatus == sSound::VOICE_STATUS_PAUSE) {
+        if (mpNativeVoice != nullptr) {
+            mpNativeVoice->applyVolume();
+        }
+        if (mpNativeVoice != nullptr) {
+            mpNativeVoice->applyPitch();
+        }
+        if (mpNativeVoice != nullptr) {
+            mpNativeVoice->applyFilter();
+        }
+        mStatus = sSound::VOICE_STATUS_PLAY;
+        if (mpNativeVoice != nullptr) {
+            mpNativeVoice->resume();
+        }
+        // workaround
+        MtPerformanceTimer pfTimer(pfTimer);
+        pfTimer.start();
+        // workaround
+        mStartTime += reinterpret_cast<const MtPerformanceTimer::PerfTime*>(
+            reinterpret_cast<const unsigned char*>(&pfTimer) + sizeof(MtObject))->app_ticks - mPauseStartTime;
+    }
 }
 
 __attribute__((weak)) void sSound::Voice::update() {
@@ -2766,8 +2808,18 @@ void sSound::StreamVoice::setup() {
 }
 
 __attribute__((weak)) void sSound::StreamVoice::freeVoice() {
-    DDON_STUB("sSound::StreamVoice::freeVoice")
-    /* stub */
+    if (mpNativeVoice != nullptr) {
+        mpNativeVoice->stop();
+        mpNativeVoice->freeVoice();
+        mpNativeVoice->init();
+    }
+    if (mpSource != nullptr) {
+        Voice* t1 = this;
+        mpSource->releaseSource(static_cast<void*>(&t1));
+    }
+    mPlay = 0;
+    mpNativeVoice = nullptr;
+    this->sSound::Voice::init();
 }
 
 sSound::SeVoice::~SeVoice() {
@@ -2805,8 +2857,54 @@ __attribute__((weak)) void sSound::SeVoice::applyEnvelope() {
 }
 
 __attribute__((weak)) void sSound::SeVoice::executeCommand() {
-    DDON_STUB("sSound::SeVoice::executeCommand")
-    /* stub */
+    switch (mVoiceCommand) {
+    case VOICE_COMMAND_REQUEST:
+        play();
+        break;
+    case VOICE_COMMAND_STOP:
+        stop();
+        break;
+    case VOICE_COMMAND_RESUME:
+        if (mStatus == VOICE_STATUS_PAUSE) {
+            if (mpNativeVoice != nullptr) {
+                mpNativeVoice->applyVolume();
+                if (mpNativeVoice != nullptr) {
+                    mpNativeVoice->applyPitch();
+                    if (mpNativeVoice != nullptr) {
+                        mpNativeVoice->applyFilter();
+                    }
+                }
+            }
+            mStatus = VOICE_STATUS_PLAY;
+            if (mpNativeVoice != nullptr) {
+                mpNativeVoice->resume();
+            }
+            // workaround
+            MtPerformanceTimer t2(t2);
+            t2.start();
+            // workaround
+            mStartTime += reinterpret_cast<const MtPerformanceTimer::PerfTime*>(
+                reinterpret_cast<const unsigned char*>(&t2) + sizeof(MtObject))->app_ticks - mPauseStartTime;
+        }
+        break;
+    case VOICE_COMMAND_PAUSE:
+        if (mStatus == VOICE_STATUS_PLAY) {
+            mStatus = VOICE_STATUS_PAUSE;
+            if (mpNativeVoice != nullptr) {
+                mpNativeVoice->pause();
+            }
+            // workaround
+            MtPerformanceTimer t1(t1);
+            t1.start();
+            // workaround
+            mPauseStartTime = reinterpret_cast<const MtPerformanceTimer::PerfTime*>(
+                reinterpret_cast<const unsigned char*>(&t1) + sizeof(MtObject))->app_ticks;
+        }
+        break;
+    default:
+        break;
+    }
+    mVoiceCommand = VOICE_COMMAND_INIT;
 }
 
 __attribute__((weak)) void sSound::SeVoice::freeVoice() {
@@ -3745,8 +3843,11 @@ sSound::NativeVoiceSePS4::~NativeVoiceSePS4() {
 }
 
 __attribute__((weak)) void sSound::NativeVoiceSePS4::init() {
-    DDON_STUB("sSound::NativeVoiceSePS4::init")
-    /* stub */
+    memset(static_cast<void*>(mMatrixLevels), 0, sizeof(mMatrixLevels) + sizeof(mEffectSendLevel) + sizeof(mChannelNum));
+    mPitch = 1.0f;
+    memset(static_cast<void*>(&mVoiceSampler.mVoiceHandle), 0, 216ul);
+    mpVoice = nullptr;
+    mAudioOutPort = AudioOut::AUDIO_OUT_PORT_MAIN;
 }
 
 __attribute__((weak)) void sSound::NativeVoiceSePS4::setupVoice(sSound::Voice* pVoice) {
@@ -3808,9 +3909,9 @@ void sSound::NativeVoiceStreamPS4::setupVoice(sSound::Voice* pVoice) {
                             mPicolaPitchShiftNo = -1;
                         }
                     }
-                    mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
+                    mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
                 } else {
-                    mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
+                    mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
                 }
             }
         } else {
@@ -3829,9 +3930,9 @@ void sSound::NativeVoiceStreamPS4::setupVoice(sSound::Voice* pVoice) {
                             mPicolaPitchShiftNo = -1;
                         }
                     }
-                    mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
+                    mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
                 } else {
-                    mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
+                    mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
                 }
             }
         }
@@ -3852,9 +3953,9 @@ void sSound::NativeVoiceStreamPS4::setupVoice(sSound::Voice* pVoice) {
                             mPicolaPitchShiftNo = -1;
                         }
                     }
-                    mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
+                    mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
                 } else {
-                    mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
+                    mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
                 }
             } else {
                 mAudioOutPort = sSound::AudioOut::AUDIO_OUT_PORT_MAIN;
@@ -3871,9 +3972,9 @@ void sSound::NativeVoiceStreamPS4::setupVoice(sSound::Voice* pVoice) {
                             mPicolaPitchShiftNo = -1;
                         }
                     }
-                    mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
+                    mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
                 } else {
-                    mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
+                    mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
                 }
             }
         } else {
@@ -3891,9 +3992,9 @@ void sSound::NativeVoiceStreamPS4::setupVoice(sSound::Voice* pVoice) {
                         mPicolaPitchShiftNo = -1;
                     }
                 }
-                mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
+                mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), mChannelNum);
             } else {
-                mSilentDetectFilter.init(static_cast<const bool>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
+                mSilentDetectFilter.init(*reinterpret_cast<const bool*>(reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpVoice) + 2732)), t1);
             }
         }
     }
@@ -3990,8 +4091,24 @@ sSound::NativeVoiceExternalPS4::~NativeVoiceExternalPS4() {
 }
 
 __attribute__((weak)) void sSound::NativeVoiceExternalPS4::init() {
-    DDON_STUB("sSound::NativeVoiceExternalPS4::init")
-    /* stub */
+    mIsRestricted = false;
+    mDecodedDataSizeBlock = 0;
+    mDecodedDataSize = 0;
+    mRemainSize = 0;
+    mReadPosition = 0;
+    mWritePosition = 0;
+    memset(mpBuffer, 0, EXTERNAL_BUFFER_SIZE);
+    
+    memset(static_cast<void*>(mMatrixLevels), 0, sizeof(mMatrixLevels) + sizeof(mEffectSendLevel) + sizeof(mChannelNum));
+    mPitch = 1.0f;
+    memset(static_cast<void*>(&mVoiceSampler.mVoiceHandle), 0, 216ul);
+    NativeVoicePS4::mpVoice = nullptr;
+    mAudioOutPort = AudioOut::AUDIO_OUT_PORT_MAIN;
+    
+    if (mpVoice != nullptr) {
+        mpVoice->init();
+        mpVoice = nullptr;
+    }
 }
 
 void sSound::NativeVoiceExternalPS4::setupVoice(sSound::Voice* pVoice) {

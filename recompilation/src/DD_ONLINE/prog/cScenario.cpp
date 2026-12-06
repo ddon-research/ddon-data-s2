@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include "cScenario.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -122,9 +123,42 @@ AreaHitShape* cScenario::getAreaShape() {
     }
 }
 
-__attribute__((weak)) void cScenario::setName(const MtString& name) {
-    DDON_STUB("cScenario::setName")
-    /* stub */
+void cScenario::setName(const MtString& name) {
+    // Approximate from the ELF
+    if (getArea() == nullptr) {
+        return;
+    }
+    AreaHitShape* pShape = getArea()->getShapePtr();
+    if (pShape == nullptr) {
+        return;
+    }
+    MtString::STRING* t0 = name.value;
+    if (t0 != nullptr) {
+        sceAtomicAdd32Relaxed(&t0->ref, 1);
+        if (t0 != pShape->mName.value) {
+            if (pShape->mName.value != nullptr) {
+                if (sceAtomicAdd32Relaxed(&pShape->mName.value->ref, -1) == 1) {
+                    (MtString::mpAllocator)->memFree(static_cast<void*>(pShape->mName.value));
+                }
+                pShape->mName.value = nullptr;
+            }
+            pShape->mName.value = t0;
+            sceAtomicAdd32Relaxed(&t0->ref, 1);
+        }
+        if (sceAtomicAdd32Relaxed(&t0->ref, -1) == 1) {
+            (MtString::mpAllocator)->memFree(static_cast<void*>(t0));
+        }
+    } else {
+        if (t0 != pShape->mName.value) {
+            if (pShape->mName.value != nullptr) {
+                if (sceAtomicAdd32Relaxed(&pShape->mName.value->ref, -1) == 1) {
+                    (MtString::mpAllocator)->memFree(static_cast<void*>(pShape->mName.value));
+                }
+                pShape->mName.value = nullptr;
+            }
+            pShape->mName.value = t0;
+        }
+    }
 }
 
 MT_CTSTR cScenario::getName() {

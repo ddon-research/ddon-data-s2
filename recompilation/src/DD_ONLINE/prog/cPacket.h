@@ -160,6 +160,22 @@ inline CPacketDataBase::CPacketDataBase() {
 #include "../../MT/MtMemory.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+template <typename T>
+int nPacket::Read(CPacket& packet, MtTypedArray<T>& ar) {
+    ar.setAutoDelete(true);
+    u32 num = 0;
+    int ret = ::nPacket::Read(packet, num);
+    if (ret > 0) {
+        ar.reserve(num);
+        for (u32 i = 0; i < num; i++) {
+            T* pData = new (16) T;
+            ret = ::nPacket::Read(packet, *pData);
+            ar.add(pData);
+        }
+    }
+    return ret;
+}
+
 inline CPacket::CPacket() {
     // unproven
 }

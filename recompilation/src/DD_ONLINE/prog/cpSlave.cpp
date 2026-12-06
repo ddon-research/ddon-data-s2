@@ -5,6 +5,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
+#include "cActList.h"
 #include "cContextInterface.h"
 #include "cDelegate.h"
 #include "../../XFramework/cUnit.h"

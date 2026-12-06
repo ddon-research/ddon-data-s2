@@ -6,7 +6,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
@@ -30,9 +29,9 @@ inline CDataDispelBaseItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 CDataDispelBaseItem::MyDTI CDataDispelBaseItem::DTI("CDataDispelBaseItem", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataDispelBaseItem::MyDTI::newInstance() const {
-    DDON_STUB("CDataDispelBaseItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataDispelBaseItem::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataDispelBaseItem;
 }
 
 const MtDTI& CDataDispelBaseItemData::getDTI() const {

@@ -9,6 +9,7 @@
 #include "cpComponent.h"
 #include "cpEffectProvider.h"
 #include "cpEffectStatusManager.h"
+#include "rEffectProvider.h"
 #include "rEmEffectTable.h"
 #include "rTable.h"
 #include "../../XFramework/sEffect.h"

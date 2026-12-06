@@ -1,11 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <string.h>
+#include <ymath.h>
 #include "cThinkMgr.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
@@ -109,9 +113,16 @@ __attribute__((weak)) s32 cThinkMgrName::cThinkMgr::SetThinkTimer(s32 num, f32 t
     return {};
 }
 
-__attribute__((weak)) void cThinkMgrName::cThinkMgr::firsttimeOrderCount(bool& loopscript) {
-    DDON_STUB("cThinkMgrName::cThinkMgr::firsttimeOrderCount")
-    /* stub */
+void cThinkMgrName::cThinkMgr::firsttimeOrderCount(bool& loopscript) {
+    if (loopscript)
+        return;
+    loopscript = true;
+    
+    u8* t1 = reinterpret_cast<u8*>(&mTargetMgr);
+    *reinterpret_cast<u32*>(t1 + 0xdd4) = 0;
+    u32* t2 = reinterpret_cast<u32*>(t1 + 0xd74);
+    for (u32 t3 = 0; t3 < 23; ++t3)
+        t2[t3] = 23;
 }
 
 bool cThinkMgrName::cThinkMgr::setOrder(u32 targetDataIdx, bool setSelectNewTargetEnable) {

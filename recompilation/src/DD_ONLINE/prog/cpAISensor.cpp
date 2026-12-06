@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpAISensor.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -20,6 +21,7 @@
 #include "../../XFramework/sCollision.h"
 #include "sCollisionExt.h"
 #include "sGeneralPoint.h"
+#include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uOmModel.h"
 #ifndef DDON_STUB

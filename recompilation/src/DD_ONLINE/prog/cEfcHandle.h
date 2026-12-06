@@ -10,18 +10,24 @@
 // Forward declarations
 class MtAllocator;
 class MtDTI;
+class cEffectCycleCtrl;
 class cOmComponent;
 class cPlActWpnBow;
 class cUnit;
+class cWeatherScriptIO;
 class cpChantCommand;
+class cpCorePointCtrl;
 class cpJob06;
 class cpJob08;
 class cpJob09;
 class cpJob10;
+class cpOmDoor;
+class cpOmPRT;
 class sEffectExt;
 class uCharacterEditBase;
 class uHuman;
 class uHumanEnemy;
+class uLantern;
 class uPlayer;
 class uShlAlchemy;
 class uShlAlchemyObj;
@@ -54,17 +60,23 @@ using u64 = __uint64_t;
 
 class cEfcHandle : public MtObject
 {
+    friend class cEffectCycleCtrl;
     friend class cOmComponent;
     friend class cPlActWpnBow;
+    friend class cWeatherScriptIO;
     friend class cpChantCommand;
+    friend class cpCorePointCtrl;
     friend class cpJob06;
     friend class cpJob08;
     friend class cpJob09;
     friend class cpJob10;
+    friend class cpOmDoor;
+    friend class cpOmPRT;
     friend class sEffectExt;
     friend class uCharacterEditBase;
     friend class uHuman;
     friend class uHumanEnemy;
+    friend class uLantern;
     friend class uPlayer;
     friend class uShlAlchemy;
     friend class uShlAlchemyObj;

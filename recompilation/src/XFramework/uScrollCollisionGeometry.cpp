@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uScrollCollisionGeometry.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
@@ -16,9 +17,11 @@
 #include "../MT/MtPrimitive3D.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
 #include "nCollision.h"
+#include "nCollisionNode.h"
 #include "rCollision.h"
 #include "rGeometry2.h"
 #include "rGeometry3.h"

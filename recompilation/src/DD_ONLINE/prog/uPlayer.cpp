@@ -4,6 +4,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
+#include "cCharacterData.h"
 #include "cComponentManager.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"

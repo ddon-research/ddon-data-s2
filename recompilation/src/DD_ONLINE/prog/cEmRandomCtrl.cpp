@@ -1,7 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "cEmRandomCtrl.h"
+#include "nObjCollision.h"
 #include "sObjCollision.h"
+#include "uCharacter.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

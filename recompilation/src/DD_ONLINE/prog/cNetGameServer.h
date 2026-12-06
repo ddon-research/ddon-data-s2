@@ -189,6 +189,7 @@ class cContextInterface;
 class cEditChargeInfoUpdator;
 class cEditParam;
 class cItemParam;
+class cMainQuestManager;
 class cMenuBlackList;
 class cMenuCancelClanScoutEntry;
 class cMenuClanInfoDisp;
@@ -202,6 +203,7 @@ class cMenuGetMyScoutEntry;
 class cMenuLeaveGroupChat;
 class cMenuLostPawnRevive;
 class cMenuMail;
+class cMenuMyPawnList;
 class cMenuPartyList;
 class cMenuPawnDelete;
 class cMenuPawnHistory;
@@ -213,8 +215,10 @@ class cMenuReadyEntryBoardItem;
 class cMenuRecentList;
 class cMenuRentalPawnList;
 class cMenuSimplePartyReq;
+class cQuestPartyManager;
 class cQuestSvRequestManager;
 class cQuestTask;
+class cSeedLoginSvConnection;
 namespace nJobParam { class cHumanBaseInfo; }
 namespace nJobParam { class cJobInfo; }
 namespace nNet { struct stPawnFeedback; }
@@ -506,6 +510,7 @@ class sQuestManagerExt;
 class sReward;
 class uCharacterEdit;
 class uGUIAnnounce;
+class uGUICharacter;
 class uGUIClanEmblem;
 class uGUIClanStatus;
 class uGUICraft;
@@ -513,6 +518,7 @@ class uGUIEntryBoardInfo;
 class uGUILoginBonus;
 class uGUIPartyList;
 class uGUIRimWarp;
+class uGUIWarehouseSelect;
 class uStageCraftPawnCtrl;
 class uStageRevivalPawn;
 
@@ -712,6 +718,7 @@ public:
 
 class cEditSalonInfo : public MtObject
 {
+    friend class cSeedGameSvConnection;
 public:
     class MyDTI;
 public:
@@ -2505,6 +2512,7 @@ class cNetGameServer : public MtObject
     friend class cContextInterface;
     friend class cEditChargeInfoUpdator;
     friend class cItemParam;
+    friend class cMainQuestManager;
     friend class cMenuBlackList;
     friend class cMenuCancelClanScoutEntry;
     friend class cMenuClanInfoDisp;
@@ -2518,6 +2526,7 @@ class cNetGameServer : public MtObject
     friend class cMenuLeaveGroupChat;
     friend class cMenuLostPawnRevive;
     friend class cMenuMail;
+    friend class cMenuMyPawnList;
     friend class cMenuPartyList;
     friend class cMenuPawnDelete;
     friend class cMenuPawnHistory;
@@ -2529,8 +2538,11 @@ class cNetGameServer : public MtObject
     friend class cMenuRecentList;
     friend class cMenuRentalPawnList;
     friend class cMenuSimplePartyReq;
+    friend class cQuestPartyManager;
     friend class cQuestSvRequestManager;
     friend class cQuestTask;
+    friend class cSeedGameSvConnection;
+    friend class cSeedLoginSvConnection;
     friend class nSessionManager::cNetSessionManager;
     friend class sBazaarManager;
     friend class sClanKyoten;
@@ -2543,6 +2555,7 @@ class cNetGameServer : public MtObject
     friend class sReward;
     friend class uCharacterEdit;
     friend class uGUIAnnounce;
+    friend class uGUICharacter;
     friend class uGUIClanEmblem;
     friend class uGUIClanStatus;
     friend class uGUICraft;
@@ -2550,6 +2563,7 @@ class cNetGameServer : public MtObject
     friend class uGUILoginBonus;
     friend class uGUIPartyList;
     friend class uGUIRimWarp;
+    friend class uGUIWarehouseSelect;
     friend class uStageCraftPawnCtrl;
     friend class uStageRevivalPawn;
 public:
@@ -5224,6 +5238,10 @@ inline void cNetGameServer::setSelectServerNo(u32 serverNo) {
     this->mLoginData.mSelectServerNo = serverNo;
 }
 
+inline bool cNetGameServer::isReturnPrepare() {
+    return this->mLoginData.mIsReturnPrepare;
+}
+
 inline bool cNetGameServer::isCOGLogin() const {
     return this->mIsCOGLogin;
 }
@@ -5246,6 +5264,10 @@ inline u32 cNetGameServer::getCharacterId() {
 
 inline void cNetGameServer::setJoinPartyId(u32 partyId) {
     this->mJoinPartyId = partyId;
+}
+
+inline bool cNetGameServer::isJoinParty() {
+    return this->mIsJoinParty;
 }
 
 inline s32 cNetGameServer::getLeaderMemberIndex() {
@@ -5523,6 +5545,10 @@ inline bool cSeedGameSvConnection::isLoginSuccess() const {
     return this->mGuardData.mIsLoginSuccess;
 }
 
+inline cNetGameServer* cSeedGameSvConnection::getManager() {
+    return this->mpManager;
+}
+
 inline void cSeedGameSvConnection::setLoginWithSessionKeyPrivate(bool NewValue) {
     this->mGuardData.mIsLoginWithSessionKey = false;
     this->mGuardData.mIsLoginSuccess = false;
@@ -5534,6 +5560,16 @@ inline void cSeedGameSvConnection::setLoginWithSessionKeyPrivate(bool NewValue) 
 #include "Protocol/UserSession/S2C.h"
 #include "../../XFramework/sMain.h"
 #include "../../XFramework/sNetwork.h"
+
+inline void cNetGameServer::OnPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES(nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES& packet) {
+    if (mGroupChatMemberList.length() == 0) {
+        static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGroupChatMemberList();
+    }
+}
+
+inline void cNetGameServer::setQuestProcessStateList(QuestProcessStateVec* ptr) {
+    mpQuestProcessStateList = ptr;
+}
 
 inline void* cCompleteQuest::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cCompleteQuest::DTI)->memAlloc(sz, align, ::cCompleteQuest::DTI.::MtDTI::getID());
@@ -5615,6 +5651,10 @@ inline void cNetGameServer::cCtrlFlow::operator delete(void* p_addr) {
 
 inline void* cNetGameServer::cChatLog::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cNetGameServer::cChatLog::DTI)->memAlloc(sz, align, ::cNetGameServer::cChatLog::DTI.::MtDTI::getID());
+}
+
+inline void cNetGameServer::cChatLog::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cNetGameServer::cChatLog::DTI)->memFree(p_addr);
 }
 
 inline void cPartyMemberInfo::operator delete(void* p_addr) {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUICaplinkMenuBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,6 +14,7 @@
 #include "../../XFramework/cCaplinkChatGroupCreate.h"
 #include "../../XFramework/cCaplinkContext.h"
 #include "../../XFramework/cCaplinkDataDef.h"
+#include "../../XFramework/cCaplinkReport.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
@@ -255,14 +257,46 @@ __attribute__((weak)) bool uGUICaplinkMenuBase::updateDelete() {
     return {};
 }
 
-__attribute__((weak)) void uGUICaplinkMenuBase::reqNotice(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1) {
-    DDON_STUB("uGUICaplinkMenuBase::reqNotice")
-    /* stub */
+void uGUICaplinkMenuBase::reqNotice(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1) {
+    // Approximate from the ELF
+    if (msg == nullptr) {
+        return;
+    }
+    if ((*msg) == 0) {
+        return;
+    }
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+    }
+    mpGUISystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+    if ((mpGUISystemMsg = new (16u) uGUISystemMsg(0u, 0u, false)) == nullptr) {
+        return;
+    }
+    setSystemMsgText(msg, analyze0, analyze1);
+    sUnit* t1 = sUnit::getInstance();
+    t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+    mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 __attribute__((weak)) void uGUICaplinkMenuBase::setSystemMsgText(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1) {
-    DDON_STUB("uGUICaplinkMenuBase::setSystemMsgText")
-    /* stub */
+    if (mpGUISystemMsg == nullptr) {
+        return;
+    }
+    // workaround
+    *reinterpret_cast<bool*>(reinterpret_cast<u8*>(mpGUISystemMsg) + 0x226b) = false;
+    if (analyze0 != nullptr && analyze1 != nullptr) {
+        MtString temp;
+        temp.format(msg, analyze0, analyze1);
+        mpGUISystemMsg->setText(temp.ptr(), -1);
+    } else if (analyze0 != nullptr) {
+        MtString temp;
+        temp.format(msg, analyze0);
+        mpGUISystemMsg->setText(temp.ptr(), -1);
+    } else {
+        mpGUISystemMsg->setText(msg, -1);
+    }
 }
 
 __attribute__((weak)) bool uGUICaplinkMenuBase::isEndNotice() {

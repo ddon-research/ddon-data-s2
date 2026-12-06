@@ -34,10 +34,6 @@ void* cGUIInstAnimControl::operator new(size_t sz, void* p_addr) {
 cGUIInstAnimControl::cGUIInstAnimControl() : mAnimSectionNum(0), mNowValue(-1), mSectionCurrentFrame(0.0f), mUseSequence(false), mpAnimSection(nullptr), mpNowAnimSection(nullptr) {
 }
 
-cGUIInstAnimControl::~cGUIInstAnimControl() {
-    // Approximate from the ELF
-}
-
 MtUI* cGUIInstAnimControl::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
@@ -126,10 +122,6 @@ void* cGUIInstAnimVariable::operator new(size_t sz, void* p_addr) {
 cGUIInstAnimVariable::cGUIInstAnimVariable() : mVariableId(0xffffffff), mpVariable(nullptr) {
 }
 
-cGUIInstAnimVariable::~cGUIInstAnimVariable() {
-    // Approximate from the ELF
-}
-
 MtUI* cGUIInstAnimVariable::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
@@ -171,6 +163,10 @@ cGUIInstAnimVariable::MyDTI cGUIInstAnimVariable::DTI("cGUIInstAnimVariable", &:
 __attribute__((weak)) MtObject* cGUIInstAnimVariable::MyDTI::newInstance() const {
     // workaround
     return new (MtMemoryAllocator::getAllocator(cGUIInstAnimVariable::DTI)->memAlloc(sizeof(cGUIInstAnimVariable), 16u, cGUIInstAnimVariable::DTI.getID())) cGUIInstAnimVariable;
+}
+
+cGUIInstAnimControl::~cGUIInstAnimControl() {
+    // Approximate from the ELF
 }
 
 const MtDTI& cGUIInstAnimation::getDTI() const {
@@ -630,6 +626,15 @@ __attribute__((weak)) MtObject* cGUIInstAnimation::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cGUIInstAnimation::DTI)->memAlloc(sizeof(cGUIInstAnimation), 16u, cGUIInstAnimation::DTI.getID())) cGUIInstAnimation;
 }
 
+cGUIInstAnimVariable::~cGUIInstAnimVariable() {
+    // Approximate from the ELF
+}
+
+cGUIInstScissorMask::~cGUIInstScissorMask() {
+    DDON_STUB("cGUIInstScissorMask::~cGUIInstScissorMask")
+    /* stub */
+}
+
 const MtDTI& cGUIInstNull::getDTI() const {
     return cGUIInstNull::DTI;
 }
@@ -664,10 +669,6 @@ cGUIInstNull::cGUIInstNull() {
     mRotation.y = 0.0f;
     mRotation.z = 0.0f;
     mRotation.w = 0.0f;
-}
-
-cGUIInstNull::~cGUIInstNull() {
-    // Approximate from the ELF
 }
 
 MtUI* cGUIInstNull::createUI(MtProperty& prop) {
@@ -1130,11 +1131,6 @@ cGUIInstScissorMask::cGUIInstScissorMask() : mSize(128, 128) {
     *reinterpret_cast<volatile u32*>(reinterpret_cast<u8*>(this) + 0xe0) |= 3u;
 }
 
-cGUIInstScissorMask::~cGUIInstScissorMask() {
-    DDON_STUB("cGUIInstScissorMask::~cGUIInstScissorMask")
-    /* stub */
-}
-
 MtUI* cGUIInstScissorMask::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
@@ -1443,6 +1439,10 @@ cGUIInstance::MyDTI cGUIInstance::DTI("cGUIInstance", &::MtObject::DTI, 144ul, 0
 
 MtObject* cGUIInstance::MyDTI::newInstance() const {
     return nullptr;
+}
+
+cGUIInstNull::~cGUIInstNull() {
+    // Approximate from the ELF
 }
 
 inline cGUIInstance::cGUIInstance() {

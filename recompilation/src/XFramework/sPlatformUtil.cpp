@@ -1,10 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <kernel.h>
+#include <system_service.h>
 #include "sPlatformUtil.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "cPlatformUtilCommon.h"

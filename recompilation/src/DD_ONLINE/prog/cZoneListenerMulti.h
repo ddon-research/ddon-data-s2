@@ -410,6 +410,10 @@ inline void* cZoneMultiStack::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cZoneMultiStack::cZoneMultiStack() {
+    this->mNotifiedStack.::MtArray::mAutoDelete = true;
+}
+
 inline void* cZoneMultiStackNode::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -446,6 +450,10 @@ inline void cZoneListenerMulti::operator delete(void* p_addr) {
 
 inline void cZoneMultiListener::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cZoneMultiListener::DTI)->memFree(p_addr);
+}
+
+inline void* cZoneMultiStack::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cZoneMultiStack::DTI)->memAlloc(sz, align, ::cZoneMultiStack::DTI.::MtDTI::getID());
 }
 
 inline void cZoneMultiStack::operator delete(void* p_addr) {

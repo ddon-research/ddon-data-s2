@@ -475,6 +475,9 @@ inline void* nDraw::Texture::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nDraw::Texture::Texture() : nDraw::Buffer(static_cast<nDraw::USAGE_TYPE>(0)) {
+}
+
 inline u32 nDraw::Texture::getWidth() const {
     return this->mWidth;
 }
@@ -522,6 +525,14 @@ inline bool nDraw::Texture::isSRGBFormat(nDraw::FORMAT_TYPE fmt) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void nDraw::DepthStencilView::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nDraw::DepthStencilView::DTI)->memFree(p_addr);
+}
+
+inline void nDraw::RenderTargetView::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nDraw::RenderTargetView::DTI)->memFree(p_addr);
+}
 
 inline void nDraw::Texture::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nDraw::Texture::DTI)->memFree(p_addr);

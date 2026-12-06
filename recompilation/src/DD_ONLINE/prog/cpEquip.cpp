@@ -16,6 +16,7 @@
 #include "cDDMaterialCtrl.h"
 #include "cDelegate.h"
 #include "cEquipData.h"
+#include "cItemParam.h"
 #include "cPlayerLoadManager.h"
 #include "cResPath.h"
 #include "../../XFramework/cResource.h"
@@ -23,9 +24,11 @@
 #include "cpCharacterEdit.h"
 #include "cpComponent.h"
 #include "cpDDMrlMgr.h"
+#include "cpRootComponent.h"
 #include "cpSoftBody.h"
 #include "cpTinyChain.h"
 #include "nCharacterData.h"
+#include "../../XFramework/nDrawMaterial.h"
 #include "../../generated/shared/nWeapon.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
@@ -1185,8 +1188,7 @@ inline cpEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 cpEquip::MyDTI cpEquip::DTI("cpEquip", &::cpComponent::DTI, 2536ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpEquip::MyDTI::newInstance() const {
-    DDON_STUB("cpEquip::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cpEquip;
 }
 
 const MtDTI& cpEquip::cEquipInfo::getDTI() const {

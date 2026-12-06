@@ -16,6 +16,7 @@ class MtObject;
 class MtPropertyList;
 class cQuestSvNotice;
 class cQuestSvNoticeCallback;
+class cSeedGameSvConnection;
 
 // Declarations
 class cQuestSvNoticeManager;
@@ -29,6 +30,7 @@ using u32 = unsigned int;
 
 class cQuestSvNoticeManager : public cQuestFunctionManagerBase
 {
+    friend class cSeedGameSvConnection;
 public:
     class MyDTI;
 public:

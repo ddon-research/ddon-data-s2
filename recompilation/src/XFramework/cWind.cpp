@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cWind.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtLogisticMap.h"

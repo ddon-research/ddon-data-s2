@@ -515,3 +515,11 @@ inline u32 cParticleManager::getJointNo() const {
 inline rEffectList::EFL_PARTICLE_COMMON* cParticleManager::getParticleParam() const {
     return this->mpParticleParam;
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtAllocator.h"
+#include "../MT/MtMemoryAllocator.h"
+
+inline void cParticleManager::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cParticleManager::DTI)->memFree(p_addr);
+}

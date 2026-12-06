@@ -38,6 +38,7 @@ class rGUIMessage;
 class rGeometry2;
 class rGrass;
 class rGrassWind;
+class rImplicitSurface;
 class rMaterial;
 class rModel;
 class rMotionList;
@@ -55,6 +56,7 @@ class rSoundAttributeSe;
 class rSoundBank;
 class rSoundCurveSet;
 class rSoundDirectionalSet;
+class rSoundPhysicsList;
 class rStageCustomParts;
 class rStarCatalog;
 class rSwingModel;
@@ -118,6 +120,7 @@ class cResource : public MtObject
     friend class rGeometry2;
     friend class rGrass;
     friend class rGrassWind;
+    friend class rImplicitSurface;
     friend class rMaterial;
     friend class rModel;
     friend class rMotionList;
@@ -144,6 +147,7 @@ class cResource : public MtObject
     friend class rZone;
 
     friend class rSoundReverb;
+    friend class rSoundPhysicsList;
     friend class rStageCustomParts;
     friend class rStarCatalog;
     friend class rSwingModel;

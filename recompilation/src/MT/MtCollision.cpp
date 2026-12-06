@@ -4,6 +4,7 @@
 #include "MtCollisionDefine.h"
 #include "MtCollisionGjk.h"
 #include "MtCollisionMath.h"
+#include "MtCollisionPrimitive3D.h"
 #include "MtMath.h"
 #include "MtPrimitive3D.h"
 #ifndef DDON_STUB
@@ -80,8 +81,14 @@ bool MtCollision::intersect(const MtRay& ray, const MtPlane& plane) {
 }
 
 __attribute__((weak)) bool MtCollision::intersect(const MtRay& ray, const MtPlane& plane, f32& t) {
-    DDON_STUB("MtCollision::intersect")
-    return {};
+    const f32 epsilon = 1e-5f;
+    const f32 a = (plane.normal.x * ray.dir.x + plane.normal.y * ray.dir.y) + plane.normal.z * ray.dir.z;
+    if (a > -epsilon && epsilon > a) {
+        t = 3.4028235e38f;
+        return false;
+    }
+    t = -((plane.normal.x * ray.from.x + plane.normal.y * ray.from.y) + plane.normal.z * ray.from.z + plane.dist) / a;
+    return t >= 0.0f;
 }
 
 bool MtCollision::intersect(const MtRayY& rayY, const MtPlane& plane) {
@@ -222,8 +229,37 @@ __attribute__((weak)) bool MtCollision::intersect(const MtAABB& aabb, const MtSp
 }
 
 __attribute__((weak)) bool MtCollision::intersect(const MtAABB& aabb, const MtOBB& obb) {
-    DDON_STUB("MtCollision::intersect")
-    return {};
+    MtOBB aabbOBB;
+    const MtVector3 t1 = aabb.maxpos + aabb.minpos;
+    const MtVector3 t6(t1.x * 0.5f, t1.y * 0.5f, t1.z * 0.5f);
+    aabbOBB.extent = aabb.maxpos - t6;
+    aabbOBB.coord.m[0].x = 1.0f;
+    new (&aabbOBB.coord.m[0].y) MtFloat4(0.0f, 0.0f, 0.0f, 0.0f);
+    aabbOBB.coord.m[1].y = 1.0f;
+    new (&aabbOBB.coord.m[1].z) MtFloat4(0.0f, 0.0f, 0.0f, 0.0f);
+    aabbOBB.coord.m[2].z = 1.0f;
+    aabbOBB.coord.m[2].w = 0.0f;
+    aabbOBB.coord.m[3].x = t6.x;
+    aabbOBB.coord.m[3].y = t6.y;
+    aabbOBB.coord.m[3].z = t6.z;
+    aabbOBB.coord.m[3].w = 1.0f;
+    
+    alignas(MtContact) unsigned char t2[sizeof(MtContact)];
+    MtContact& t3 = *reinterpret_cast<MtContact*>(t2);
+    new (&t3.pos) MtVector3();
+    new (&t3.normal) MtVector3();
+    t3.distance = 3.40282347e+38f;
+    t3.toi = 0.0f;
+    t3.bFind = false;
+    
+    alignas(MtContact) unsigned char t4[sizeof(MtContact)];
+    MtContact& t5 = *reinterpret_cast<MtContact*>(t4);
+    new (&t5.pos) MtVector3();
+    new (&t5.normal) MtVector3();
+    t5.distance = 3.40282347e+38f;
+    t5.toi = 0.0f;
+    t5.bFind = false;
+    return MtCollision::closestCore(aabbOBB, obb, t3, t5, true, false);
 }
 
 bool MtCollision::intersect(const MtAABB& aabb, const MtPlane& plane) {
@@ -281,8 +317,23 @@ __attribute__((weak)) bool MtCollision::intersect(const MtOBB& obb, const MtAABB
 }
 
 __attribute__((weak)) bool MtCollision::intersect(const MtOBB& obb0, const MtOBB& obb1) {
-    DDON_STUB("MtCollision::intersect")
-    return {};
+    alignas(MtContact) unsigned char t1[sizeof(MtContact)];
+    MtContact& contact0 = *reinterpret_cast<MtContact*>(t1);
+    new (&contact0.pos) MtVector3();
+    new (&contact0.normal) MtVector3();
+    contact0.distance = 3.40282347e+38f;
+    contact0.toi = 0.0f;
+    contact0.bFind = false;
+    
+    alignas(MtContact) unsigned char t2[sizeof(MtContact)];
+    MtContact& contact1 = *reinterpret_cast<MtContact*>(t2);
+    new (&contact1.pos) MtVector3();
+    new (&contact1.normal) MtVector3();
+    contact1.distance = 3.40282347e+38f;
+    contact1.toi = 0.0f;
+    contact1.bFind = false;
+    
+    return MtCollision::closestCore(obb0, obb1, contact0, contact1, true, false);
 }
 
 __attribute__((weak)) bool MtCollision::intersect(const MtOBB& obb, const MtPlane& plane) {
@@ -586,8 +637,18 @@ f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtLineSegment& ls) {
 }
 
 __attribute__((weak)) f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtLine& line, f32* pLine_t) {
-    DDON_STUB("MtCollision::sqrDistance")
-    return {};
+    if (intersect(aabb, line, pLine_t)) {
+        return 0.0f;
+    }
+    
+    const MtAABB aabb_o(MtVector3::Zero, MtVector3::Zero);
+    const MtVector3 to(-line.dir.x, -line.dir.y, -line.dir.z);
+    const u32 vid0 = getVoronoiId(aabb_o, to);
+    const u32 vid1 = getVoronoiId(aabb_o, line.dir);
+    const u32 vid = vid0 | vid1;
+    const f32 dist = getMinimumDistSq(aabb, line, static_cast<MtCollisionUtil::AABB_VORONOI_ID>(vid), pLine_t);
+    const f32 dist_min = 3.40282347e+38f;
+    return dist < dist_min ? dist : dist_min;
 }
 
 __attribute__((weak)) f32 MtCollision::sqrDistance(const MtAABB& aabb, const MtRay& ray, f32* pRay_t) {
@@ -1048,13 +1109,110 @@ __attribute__((weak)) bool MtCollision::find(const MtRay& ray, const MtOBB& obb,
 }
 
 __attribute__((weak)) bool MtCollision::find(const MtRay& ray, const MtPlane& plane, f32* pRay_t, MtContact* pRayContact, MtContact* pPlaneContact) {
-    DDON_STUB("MtCollision::find")
-    return {};
+    const f32 epsilon = 1e-5f;
+    f32 t1 = plane.normal.x;
+    f32 t2 = plane.normal.y;
+    f32 t3 = plane.normal.z;
+    const f32 a = (t1 * ray.dir.x + t2 * ray.dir.y) + t3 * ray.dir.z;
+    if (a > -epsilon && epsilon > a) {
+        return false;
+    }
+    const f32 dist = ((t1 * ray.from.x + t2 * ray.from.y) + t3 * ray.from.z) + plane.dist;
+    const f32 t = -dist / a;
+    if (0.0f > t) {
+        return false;
+    }
+    
+    const bool FlgFrontStart = dist >= 0.0f;
+    if (!FlgFrontStart) {
+        t1 = -t1;
+        t2 = -t2;
+        t3 = -t3;
+    }
+    if (pRay_t) {
+        *pRay_t = t;
+    }
+    if (pRayContact) {
+        f32 t4 = t * ray.dir.x;
+        f32 t5 = t * ray.dir.y;
+        f32 t6 = t * ray.dir.z;
+        t4 += ray.from.x;
+        t5 += ray.from.y;
+        t6 += ray.from.z;
+        const f32 t7 = -t1;
+        const f32 t8 = -t2;
+        const f32 t9 = -t3;
+        pRayContact->pos.x = t4;
+        pRayContact->pos.y = t5;
+        pRayContact->pos.z = t6;
+        pRayContact->pos.pad_ = 0.0f;
+        pRayContact->normal.x = t7;
+        pRayContact->normal.y = t8;
+        pRayContact->normal.z = t9;
+        pRayContact->normal.pad_ = 0.0f;
+        pRayContact->distance = 0.0f;
+        pRayContact->toi = t;
+        pRayContact->bFind = true;
+    }
+    if (pPlaneContact) {
+        f32 t10 = t * ray.dir.x;
+        f32 t11 = t * ray.dir.y;
+        f32 t12 = t * ray.dir.z;
+        t10 += ray.from.x;
+        t11 += ray.from.y;
+        t12 += ray.from.z;
+        pPlaneContact->pos.x = t10;
+        pPlaneContact->pos.y = t11;
+        pPlaneContact->pos.z = t12;
+        pPlaneContact->pos.pad_ = 0.0f;
+        pPlaneContact->normal.x = t1;
+        pPlaneContact->normal.y = t2;
+        pPlaneContact->normal.z = t3;
+        pPlaneContact->normal.pad_ = 0.0f;
+        pPlaneContact->distance = 0.0f;
+        pPlaneContact->toi = t;
+        pPlaneContact->bFind = true;
+    }
+    return true;
 }
 
 __attribute__((weak)) bool MtCollision::find(const MtRay& ray, const MtPlaneXZ& planeXZ, f32* pRay_t, MtContact* pRayContact, MtContact* pPlaneContact) {
-    DDON_STUB("MtCollision::find")
-    return {};
+    const MtVector3 rayDir = ray.dir;
+    const f32 dot = rayDir.y;
+    const f32 dotA = __builtin_fabsf(dot);
+    if (0.001f > dotA) {
+        return false;
+    }
+    const f32 dist0 = ray.from.y + planeXZ.dist;
+    const f32 t = -dist0 / dot;
+    if (0.0f > t) {
+        return false;
+    }
+    const f32 SetToi = t;
+    const bool FlgFrontStart = dist0 >= 0.0f;
+    const MtVector3 hpos = MtVector3(rayDir.x * t, rayDir.y * t, rayDir.z * t) + ray.from;
+    const MtVector3 hnormal = FlgFrontStart
+        ? MtVector3::AxisY
+        : MtVector3(-MtVector3::AxisY.x, -MtVector3::AxisY.y, -MtVector3::AxisY.z);
+    if (pRay_t) {
+        *pRay_t = t;
+    }
+    if (pRayContact) {
+        const MtVector3 t1(-hnormal.x, -hnormal.y, -hnormal.z);
+        pRayContact->pos = hpos;
+        pRayContact->normal = t1;
+        pRayContact->distance = 0.0f;
+        pRayContact->toi = SetToi;
+        pRayContact->bFind = true;
+    }
+    if (pPlaneContact) {
+        pPlaneContact->pos = hpos;
+        pPlaneContact->normal = hnormal;
+        pPlaneContact->distance = 0.0f;
+        pPlaneContact->toi = SetToi;
+        pPlaneContact->bFind = true;
+    }
+    return true;
 }
 
 __attribute__((weak)) bool MtCollision::find(const MtRay& ray, const MtTriangle& tri, f32* pRay_t, MtContact* pRayContact, MtContact* pTriangleContact) {
@@ -1329,8 +1487,16 @@ bool MtCollision::find(const MtLine& line, const MtPlane& plane, const MtVector3
 }
 
 __attribute__((weak)) bool MtCollision::find(const MtRay& ray, const MtPlane& plane, const MtVector3& CircleCenter, const f32 CircleRadius) {
-    DDON_STUB("MtCollision::find")
-    return {};
+        f32 t1 = 0.0f;
+        if (!intersect(ray, plane, t1)) {
+            return false;
+        }
+    
+        MtVector3 tmp;
+        tmp.z = t1 * ray.dir.z + ray.from.z;
+        tmp.y = t1 * ray.dir.y + ray.from.y;
+        tmp.x = t1 * ray.dir.x + ray.from.x;
+        return CircleRadius * CircleRadius > (tmp - CircleCenter).lengthSq();
 }
 
 bool MtCollision::find(const MtRay& ray, const MtPlane& plane, const MtVector3& CircleCenter, const f32 CircleRadius, f32& t, MtVector3& HitPosOut) {

@@ -36,6 +36,7 @@ class MtUI;
 class MtVector3;
 class MtVector4;
 class cEffectJoint;
+class cParticleGeneratorModel;
 class cParticleManager;
 namespace nEffect { struct KEYFRAME_INDEX; }
 namespace nEffect { class SimpleCurve; }
@@ -744,6 +745,7 @@ public:
 public:
     class ResourceInfo
     {
+        friend class cParticleGeneratorModel;
         friend class cParticleManager;
     public:
         enum STATUS

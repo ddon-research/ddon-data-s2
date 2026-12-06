@@ -169,3 +169,28 @@ inline MtAllocator* CDataStampBonusDaily::getAllocator() {
 inline MtAllocator* CDataStampBonusTotal::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataStampBonusTotal::DTI);
 }
+
+template <> inline int nPacket::Read<CDataStampBonus>(CPacket& packet, CDataStampBonus& d) {
+    if (::nPacket::Read(packet, d.m_unBonusType) != 0) {
+        return ::nPacket::Read(packet, d.m_unBonusValue) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataStampBonusDaily>(CPacket& packet, CDataStampBonusDaily& d) {
+    if (::nPacket::Read(packet, d.m_StampBonus) != 0) {
+        if (::nPacket::Read(packet, d.m_usStampNum) != 0) {
+            return ::nPacket::Read(packet, d.m_ucRecieveState) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataStampBonusTotal>(CPacket& packet, CDataStampBonusTotal& d) {
+    if (::nPacket::Read(packet, d.m_StampBonus) != 0) {
+        if (::nPacket::Read(packet, d.m_usStampNum) != 0) {
+            return ::nPacket::Read(packet, d.m_ucRecieveState) != 0;
+        }
+    }
+    return 0;
+}

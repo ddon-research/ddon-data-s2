@@ -32,6 +32,7 @@ namespace nDraw { class MaterialStd; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
 class rTexture;
+class uFog;
 class uGrassWind;
 class uLight;
 class uShadow;
@@ -68,6 +69,7 @@ class sScene : public cSystem
 {
     friend class cSwing;
     friend class nDraw::MaterialStd;
+    friend class uFog;
     friend class uGrassWind;
     friend class uLight;
     friend class uShadow;

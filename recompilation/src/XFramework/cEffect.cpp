@@ -6,6 +6,7 @@
 #include "cUnit.h"
 #include "sCamera.h"
 #include "sUnit.h"
+#include "uCamera.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

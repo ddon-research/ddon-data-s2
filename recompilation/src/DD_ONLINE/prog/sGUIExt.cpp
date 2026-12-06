@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <math.h>
 #include <sce_atomic.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -21,10 +22,12 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
+#include "../../MT/MtTime.h"
 #include "Protocol/PacketData/Quest.h"
 #include "Protocol/UserSession/S2C.h"
 #include "Protocol/PacketData/Skill.h"
@@ -71,16 +74,20 @@
 #include "../../generated/shared/nDDOModel.h"
 #include "nDDOUtility.h"
 #include "../../generated/shared/nErosionEnemyBase.h"
+#include "../../XFramework/nGUI.h"
 #include "../../generated/shared/nGUIAim.h"
 #include "nGUIExt.h"
 #include "../../generated/shared/nGUIHudJob10.h"
 #include "nGUIItem.h"
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
+#include "nInputText.h"
 #include "../../generated/shared/nKeyCustom.h"
 #include "nMarker.h"
+#include "nNet.h"
 #include "nQuest.h"
 #include "rAchievement.h"
+#include "rAcquirement.h"
 #include "rArchiveListArray.h"
 #include "rEmblemColorTable.h"
 #include "rFieldAreaList.h"
@@ -97,8 +104,11 @@
 #include "../../XFramework/rSoundRequest.h"
 #include "rStageInfo.h"
 #include "rStageMap.h"
+#include "rStartPosArea.h"
+#include "rTargetCursorOffset.h"
 #include "rTbl2ChatMacro.h"
 #include "rTblMenuComm.h"
+#include "../../XFramework/rTexture.h"
 #include "../../XFramework/rTextureJpeg.h"
 #include "rWarpLocation.h"
 #include "sAIPawnSys.h"
@@ -151,6 +161,7 @@
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
+#include "../../XFramework/uGUI.h"
 #include "uGUIActionPalette.h"
 #include "uGUIAim.h"
 #include "uGUIAnnounce.h"
@@ -162,6 +173,7 @@
 #include "uGUICommunityList.h"
 #include "uGUIDamage.h"
 #include "uGUIEngageInfo.h"
+#include "uGUIExHint.h"
 #include "uGUIFKeyPalette.h"
 #include "uGUIGainInfo.h"
 #include "uGUIGameMenu.h"
@@ -423,8 +435,12 @@ cUnit* sGUIExt::getSendItemUnit() {
 }
 
 __attribute__((weak)) void sGUIExt::createAimUnit() {
-    DDON_STUB("sGUIExt::createAimUnit")
-    /* stub */
+    if (mpAimUnit != nullptr) {
+        mpAimUnit->kill();
+        mpAimUnit = nullptr;
+    }
+    mpAimUnit = new (16u) uGUIAim;
+    sUnit::getInstance()->addBottom(LINE_18, mpAimUnit, sUnitExt::GPT_UI_SUB);
 }
 
 void sGUIExt::killAimUnit() {
@@ -1037,8 +1053,20 @@ void sGUIExt::killResidentUnit() {
 }
 
 __attribute__((weak)) MT_CTSTR sGUIExt::getNormalSkillName(u32 job_id, u32 index) {
-    DDON_STUB("sGUIExt::getNormalSkillName")
-    return {};
+    sGUIExt* const t1 = static_cast<sGUIExt*>(sGUI::getInstance());
+    const cAcquirement::cNormalSkillData* pData = static_cast<cAcquirement::cNormalSkillData*>(t1->getSkillDataBase(t1->mpNormalSkillData, job_id));
+    if (pData != nullptr) {
+        const u32 t2 = pData->getMsgIndex(index);
+        const u32 t3 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(job_id));
+        if (t3 <= 9u) {
+            if (mpMsgNormalSkill[t3] != nullptr) {
+                if (mpMsgNormalSkill[t3]->mMessageNum > t2) {
+                    return mpMsgNormalSkill[t3]->rGUIMessage::getMessage(t2);
+                }
+            }
+        }
+    }
+    return "";
 }
 
 MT_CTSTR sGUIExt::getNormalSkillNameFromMsgIndex(u32 job_id, u32 msg_index) {
@@ -1220,9 +1248,8 @@ const cAchievementData* sGUIExt::getAchievementData(u32 achievement_id) {
     return v2_0;
 }
 
-__attribute__((weak)) void sGUIExt::loadCustomSkillData(u32 job_id) {
-    DDON_STUB("sGUIExt::loadCustomSkillData")
-    /* stub */
+void sGUIExt::loadCustomSkillData(u32 job_id) {
+    mpNowJobCustomSkillData->load(job_id);
 }
 
 __attribute__((weak)) cAcquirement::cCustomSkillData* sGUIExt::getCustomSkillData(u32 job_id) {
@@ -1235,9 +1262,14 @@ __attribute__((weak)) cAcquirement::cNormalSkillData* sGUIExt::getNormalSkillDat
     return nullptr;
 }
 
-__attribute__((weak)) void sGUIExt::releaseSkillData() {
-    DDON_STUB("sGUIExt::releaseSkillData")
-    /* stub */
+void sGUIExt::releaseSkillData() {
+    mpNowJobCustomSkillData->release();
+    mpCustomSkillData[0]->cAcquirement::cSkillDataBase::release();
+    mpNormalSkillData[0]->cAcquirement::cSkillDataBase::release();
+    mpCustomSkillData[1]->cAcquirement::cSkillDataBase::release();
+    mpNormalSkillData[1]->cAcquirement::cSkillDataBase::release();
+    mpCustomSkillData[2]->cAcquirement::cSkillDataBase::release();
+    mpNormalSkillData[2]->cAcquirement::cSkillDataBase::release();
 }
 
 __attribute__((weak)) cAcquirement::cSkillDataBase* sGUIExt::getSkillDataBase(cAcquirement::cSkillDataBase* (&Array)[3], u32 job_id) {
@@ -1698,8 +1730,33 @@ __attribute__((weak)) void sGUIExt::callbackMoveItemReq(void* param) {
 }
 
 __attribute__((weak)) void sGUIExt::callbackGetItemFromOmReq(void* param) {
-    DDON_STUB("sGUIExt::callbackGetItemFromOmReq")
-    /* stub */
+    if (param != nullptr) {
+        const s32 err_code = static_cast<sItemManager::stRequest*>(param)->mErrCode;
+        if (err_code < 0) {
+            MT_CTSTR t1 = "";
+            rGUIMessage* t2 = mpMsgSystemLog;
+            if (t2 != nullptr) {
+                const rGUIMessage::INDEX* t3 = t2->getIndex(0x8eu);
+                if (t3 != nullptr) {
+                    t1 = t2->getMessage(t3->index);
+                }
+            }
+            requestAnnounce(t1, uGUIAnnounce::COLOR_RED, nullptr, nullptr, 0, 0, true);
+    
+            sChat* t4 = sChat::getInstance();
+            MT_CTSTR t5 = "";
+            rGUIMessage* t6 = mpMsgSystemLog;
+            if (t6 != nullptr) {
+                const rGUIMessage::INDEX* t7 = t6->getIndex(0x8eu);
+                if (t7 != nullptr) {
+                    t5 = t6->getMessage(t7->index);
+                }
+            }
+            t4->addMessage(t5, sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true,
+                           nullptr, nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+        }
+    }
+    mItemCBF &= ~ITEMCBF_GET;
 }
 
 __attribute__((weak)) void sGUIExt::callbackExchangeItemReq(void* param) {
@@ -1713,13 +1770,115 @@ __attribute__((weak)) void sGUIExt::callbackRewardReceive(void* param) {
 }
 
 __attribute__((weak)) void sGUIExt::callbackSuppliesReceive(void* param) {
-    DDON_STUB("sGUIExt::callbackSuppliesReceive")
-    /* stub */
+    sItemManager::stRequest* pParam = static_cast<sItemManager::stRequest*>(param);
+    if (pParam != nullptr && pParam->mErrCode < 0) {
+        MT_CTSTR t1 = "";
+        rGUIMessage* t2 = mpMsgSystemLog;
+        if (t2 != nullptr) {
+            const rGUIMessage::INDEX* t3 = t2->getIndex(0x8eu);
+            if (t3 != nullptr) {
+                t1 = t2->getMessage(t3->index);
+            }
+        }
+        requestAnnounce(t1, uGUIAnnounce::COLOR_RED, nullptr, nullptr, 0, 0, true);
+    
+        sChat* t4 = sChat::getInstance();
+        MT_CTSTR t5 = "";
+        rGUIMessage* t6 = mpMsgSystemLog;
+        if (t6 != nullptr) {
+            const rGUIMessage::INDEX* t7 = t6->getIndex(0x8eu);
+            if (t7 != nullptr) {
+                t5 = t6->getMessage(t7->index);
+            }
+        }
+        t4->addMessage(t5, sChat::CHAT_FILTER_GROUP_LOCAL_SYSTEM, nullptr, true,
+                       nullptr, nullptr, 0, 0, 0, 0, nullptr, nullptr, nullptr, 0);
+    }
+    mItemCBF &= ~ITEMCBF_SUPPLIES;
 }
 
 __attribute__((weak)) void sGUIExt::setChangeEquipParam(u32 slot, cItemParam* pParam) {
-    DDON_STUB("sGUIExt::setChangeEquipParam")
-    /* stub */
+    if (slot - 17u < 2u) {
+        return;
+    }
+    const u32 index = cEquipData::convEquipCateToIndex(static_cast<nCharacterData::EQUIP_SLOT_TYPE>(slot));
+    if (index > 14) {
+        return;
+    }
+    sGUIExt::stChangeEquipInfo& info = mChangeEquip[index];
+    info.mpItemParam = nullptr;
+    info.mIsRemove = false;
+    if (pParam == nullptr) {
+        info.mIsRemove = true;
+        return;
+    }
+    u32 t1 = 13;
+    const u32 t3 = pParam->getItemNo();
+    const rItemList::rItemParam* t2 = sItemManager::getInstance()->getItemParam(t3);
+    if (t2 != nullptr) {
+        t1 = t2->getEquipCategory();
+    }
+    switch (slot) {
+    case nCharacterData::EQUIP_SLOT_WEP_MAIN:
+        if (t1 == 1) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_WEP_SUB:
+        if (t1 == 2) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_ARMOR_HELM:
+        if (t1 == 3) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_ARMOR_BODY:
+        if (t1 == 4) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_WEAR_BODY:
+        if (t1 == 5) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_ARMOR_ARM:
+        if (t1 == 6) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_ARMOR_LEG:
+        if (t1 == 7) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_WEAR_LEG:
+        if (t1 == 8) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_ACCESSORY:
+        if (t1 == 9) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_JEWELRY1:
+    case nCharacterData::EQUIP_SLOT_JEWELRY2:
+    case nCharacterData::EQUIP_SLOT_JEWELRY3:
+    case nCharacterData::EQUIP_SLOT_JEWELRY4:
+    case nCharacterData::EQUIP_SLOT_JEWELRY5:
+        if (t1 == 10) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    case nCharacterData::EQUIP_SLOT_LANTERN:
+        if (t1 == 11) {
+            info.mpItemParam = pParam;
+        }
+        break;
+    }
 }
 
 __attribute__((weak)) void sGUIExt::requestChangeEquip(u32 bagType, nCharacterData::EQUIP_TYPE equipType, u32 pawnId) {
@@ -1728,8 +1887,14 @@ __attribute__((weak)) void sGUIExt::requestChangeEquip(u32 bagType, nCharacterDa
 }
 
 __attribute__((weak)) void sGUIExt::callbackEquipChange(void* param) {
-    DDON_STUB("sGUIExt::callbackEquipChange")
-    /* stub */
+    sGUIExt* t1 = static_cast<sGUIExt*>(sGUI::getInstance());
+    
+    if (t1->mpEquipList != nullptr) {
+        delete t1->mpEquipList;
+        t1->mpEquipList = nullptr;
+    }
+    
+    memset(static_cast<void*>(t1->mChangeEquip), 0, sizeof(t1->mChangeEquip));
 }
 
 __attribute__((weak)) u32 sGUIExt::getEquipSlotTableIndexFromEquipSlotType(u32 equip_slot_type) {
@@ -3008,7 +3173,7 @@ __attribute__((weak)) void sGUIExt::setReqTutorialAnnounce(sGUIExt::ANNOUNCE_TYP
 }
 
 sGUIExt::ANNOUNCE_TYPE sGUIExt::getReqTutorialAnnounceType() const {
-    if (isReqTutorialAnnouce()) {
+    if (mIsReqTutorialAnnouce) {
         if (mpGUITutorialAnnounce != nullptr) {
             return mpGUITutorialAnnounce->getAnnounceType();
         }
@@ -3022,8 +3187,22 @@ __attribute__((weak)) void sGUIExt::moveTutorialPopFromTA() {
 }
 
 __attribute__((weak)) void sGUIExt::bootupChat() {
-    DDON_STUB("sGUIExt::bootupChat")
-    /* stub */
+    if (mThreadSafe | cSystem::mJobSafe) {
+        mCS.lock();
+    }
+    
+    if (mChat.mpGUIChat != nullptr) {
+        mChat.mpGUIChat->kill();
+        mChat.mpGUIChat = nullptr;
+    }
+    if ((mChat.mpGUIChat = new (16u) uGUIChat()) != nullptr) {
+        sUnit::getInstance()->addBottom(LINE_17, mChat.mpGUIChat, sUnitExt::GPT_UI_NOSTOP);
+    }
+    mChat.bootup();
+    
+    if (mThreadSafe | cSystem::mJobSafe) {
+        mCS.unlock();
+    }
 }
 
 __attribute__((weak)) void sGUIExt::finishChat() {
@@ -4085,8 +4264,25 @@ __attribute__((weak)) void sGUIExt::createGaugeArtsV01_03() {
 }
 
 __attribute__((weak)) void sGUIExt::createHudJob10Gauge() {
-    DDON_STUB("sGUIExt::createHudJob10Gauge")
-    /* stub */
+    if (mThreadSafe || cSystem::mJobSafe) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIHudJob10Gauge != nullptr) {
+        mpGUIHudJob10Gauge->kill();
+        mpGUIHudJob10Gauge = nullptr;
+    }
+    if ((mpGUIHudJob10Gauge = new (16u) uGUIHudJob10Gauge) != nullptr) {
+        mpGUIHudJob10Gauge->setAutoShow(true);
+        sUnit::getInstance()->addBottom(LINE_18, mpGUIHudJob10Gauge, sUnitExt::GPT_UI_SUB);
+    }
+    if (!(mThreadSafe || cSystem::mJobSafe)) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
 }
 
 void sGUIExt::deleteHudJob10Gauge() {
@@ -5376,8 +5572,40 @@ void sGUIExt::createQuestBoard() {
 }
 
 __attribute__((weak)) void sGUIExt::deleteQuestBoard() {
-    DDON_STUB("sGUIExt::deleteQuestBoard")
-    /* stub */
+    sGUIExt* t1 = static_cast<sGUIExt*>(sGUI::getInstance());
+    
+    if (t1->mThreadSafe || cSystem::mJobSafe) {
+        if (scePthreadMutexLock(&t1->mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (t1->mpGUIShopTitle != nullptr) {
+        t1->mpGUIShopTitle->kill();
+        t1->mpGUIShopTitle = nullptr;
+    }
+    if (t1->mThreadSafe || cSystem::mJobSafe) {
+        if (scePthreadMutexUnlock(&t1->mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    
+    if (mpGUIQuestBoard == mpSingletonMenu) {
+        if (mThreadSafe || cSystem::mJobSafe) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+        if (mpSingletonMenu != nullptr) {
+            mpSingletonMenu->kill();
+            mpSingletonMenu = nullptr;
+        }
+        if (mThreadSafe || cSystem::mJobSafe) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+        mpGUIQuestBoard = nullptr;
+    }
 }
 
 bool sGUIExt::isExecuteQuestBoard() {
@@ -5399,8 +5627,39 @@ void sGUIExt::createClanQuestBoard() {
 }
 
 __attribute__((weak)) void sGUIExt::deleteClanQuestBoard() {
-    DDON_STUB("sGUIExt::deleteClanQuestBoard")
-    /* stub */
+    sGUIExt* t1 = static_cast<sGUIExt*>(sGUI::getInstance());
+    if (t1->mThreadSafe || cSystem::mJobSafe) {
+        if (scePthreadMutexLock(&t1->mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (t1->mpGUIShopTitle != nullptr) {
+        t1->mpGUIShopTitle->kill();
+        t1->mpGUIShopTitle = nullptr;
+    }
+    if (t1->mThreadSafe || cSystem::mJobSafe) {
+        if (scePthreadMutexUnlock(&t1->mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    
+    if (mpGUIClanQuestBoard == mpSingletonMenu) {
+        if (mThreadSafe || cSystem::mJobSafe) {
+            if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+        if (mpSingletonMenu != nullptr) {
+            mpSingletonMenu->kill();
+            mpSingletonMenu = nullptr;
+        }
+        if (mThreadSafe || cSystem::mJobSafe) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+        mpGUIClanQuestBoard = nullptr;
+    }
 }
 
 bool sGUIExt::isExecuteClanQuestBoard() {
@@ -5692,8 +5951,28 @@ void sGUIExt::dispSpotName(u32 spotId) {
 }
 
 __attribute__((weak)) void sGUIExt::createInputText() {
-    DDON_STUB("sGUIExt::createInputText")
-    /* stub */
+    if (mpGUIInputText != nullptr) {
+        mpGUIInputText->kill();
+        mpGUIInputText = nullptr;
+    }
+    {
+        uGUIInputText* const unit = new (16u) uGUIInputText();
+        if (unit != nullptr) {
+            sUnit::getInstance()->addBottom(LINE_17, unit, sUnitExt::GPT_UI_NOSTOP);
+            mpGUIInputText = unit;
+        }
+    }
+    if (mpGUIPopCnvWnd != nullptr) {
+        mpGUIPopCnvWnd->kill();
+        mpGUIPopCnvWnd = nullptr;
+    }
+    {
+        uGUIPopCnvWnd* const unit = new (16u) uGUIPopCnvWnd();
+        if (unit != nullptr) {
+            sUnit::getInstance()->addBottom(LINE_17, unit, sUnitExt::GPT_UI_NOSTOP);
+            mpGUIPopCnvWnd = unit;
+        }
+    }
 }
 
 bool sGUIExt::isInputTextVisible() {
@@ -6657,8 +6936,23 @@ __attribute__((weak)) void sGUIExt::cMousePointer::move() {
 }
 
 __attribute__((weak)) void sGUIExt::cMousePointer::createGUI() {
-    DDON_STUB("sGUIExt::cMousePointer::createGUI")
-    /* stub */
+    if (mpGUI != nullptr) {
+        mpGUI->kill();
+        mpGUI = nullptr;
+    }
+    mpGUI = new (16u) uGUIMousePointer();
+    if (mpGUI != nullptr) {
+        sUnit::getInstance()->addBottom(LINE_17, mpGUI, sUnitExt::GPT_UI_NOSTOP);
+    }
+    
+    if (mpGUIMOC != nullptr) {
+        mpGUIMOC->kill();
+        mpGUIMOC = nullptr;
+    }
+    mpGUIMOC = new (16u) uGUIMouseOverCursor();
+    if (mpGUIMOC != nullptr) {
+        sUnit::getInstance()->addBottom(LINE_17, mpGUIMOC, sUnitExt::GPT_UI_NOSTOP);
+    }
 }
 
 __attribute__((weak)) s32 sGUIExt::cMousePointer::getAxisZ() {
@@ -7289,8 +7583,18 @@ bool sGUIExt::cMap::isThereLeader(u32 idx) {
 }
 
 __attribute__((weak)) bool sGUIExt::cMap::isQuestHintIcon(u32 scheduleId, s32 questStageNo) {
-    DDON_STUB("sGUIExt::cMap::isQuestHintIcon")
-    return {};
+    if (sQuestManagerExt::getInstance()->getQuestType(nQuest::SCHEDULE_ID(scheduleId)) == nQuest::QUEST_TYPE_SET) {
+        if (!sQuestManagerExt::getInstance()->isOrderQuest(nQuest::SCHEDULE_ID(scheduleId))) {
+            if (!sQuestManagerExt::getInstance()->isClearedQuest(nQuest::SCHEDULE_ID(scheduleId))) {
+                if (sQuestManagerExt::getInstance()->buysHint(nQuest::SCHEDULE_ID(scheduleId))) {
+                    if (!sQuestManagerExt::getInstance()->isDiscoverdQuest(nQuest::SCHEDULE_ID(scheduleId))) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) bool sGUIExt::cMap::isEnableQuestHintIcon(u32 scheduleId, s32 questStageNo) {
@@ -7360,8 +7664,80 @@ s32 sGUIExt::cMap::getMarkerSaveIndex(u32 uID, s32 type) {
 }
 
 __attribute__((weak)) void sGUIExt::cMap::deleteMapGrid() {
-    DDON_STUB("sGUIExt::cMap::deleteMapGrid")
-    /* stub */
+    // Approximate from the ELF
+    if (mMapGrid.mLength == 0) {
+        if (mMapGrid.mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mMapGrid.mpArray));
+        }
+        mMapGrid.mpArray = nullptr;
+        mMapGrid.mBufsiz = 0;
+        mMapGrid.mLength = 0;
+        return;
+    } else {
+        cArcLoaderBase* v0_9 = sArchiveManager::INVALID_TICKET;
+        unsigned int i0_3 = 0;
+        u32 v2_0;
+        for (;;) {
+            MtObject* t0 = mMapGrid.mpArray[i0_3];
+            if (t0 != nullptr) {
+                if (v0_9 != static_cast<cMapGrid*>(t0)->mArcTicketTex) {
+                    sArchiveManager::getInstance()->annulmentTicketArchive(static_cast<cMapGrid*>(t0)->mArcTicketTex);
+                    if (v0_9 != static_cast<cMapGrid*>(t0)->mArcTicketTex) {
+                        sArchiveManager::getInstance()->returnTicket(static_cast<cMapGrid*>(t0)->mArcTicketTex);
+                        static_cast<cMapGrid*>(t0)->mArcTicketTex = v0_9;
+                    }
+                }
+                if (static_cast<cMapGrid*>(t0)->mpTexture != nullptr) {
+                    static_cast<cMapGrid*>(t0)->mpTexture->release();
+                    static_cast<cMapGrid*>(t0)->mpTexture = nullptr;
+                }
+                if (static_cast<cMapGrid*>(t0)->mpFmd != nullptr) {
+                    static_cast<cMapGrid*>(t0)->mpFmd->release();
+                    static_cast<cMapGrid*>(t0)->mpFmd = nullptr;
+                }
+            }
+            v2_0 = mMapGrid.mLength;
+            if ((i0_3 + 1u) < v2_0) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        if (v2_0 == 0) {
+            if (mMapGrid.mpArray != nullptr) {
+                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mMapGrid.mpArray));
+            }
+            mMapGrid.mpArray = nullptr;
+            mMapGrid.mBufsiz = 0;
+            mMapGrid.mLength = 0;
+            return;
+        } else {
+            u32 v3_0 = v2_0;
+            unsigned int i3_3 = 0;
+            u32 v4_0;
+            for (;;) {
+                if (mMapGrid.mpArray[i3_3] == nullptr) {
+                    v4_0 = v3_0;
+                } else {
+                    delete mMapGrid.mpArray[i3_3];
+                    v4_0 = mMapGrid.mLength;
+                }
+                if ((i3_3 + 1u) < v4_0) {
+                    v3_0 = v4_0;
+                    i3_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            if (mMapGrid.mpArray != nullptr) {
+                MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mMapGrid.mpArray));
+            }
+            mMapGrid.mpArray = nullptr;
+            mMapGrid.mBufsiz = 0;
+            mMapGrid.mLength = 0;
+            return;
+        }
+    }
 }
 
 __attribute__((weak)) bool sGUIExt::cMap::createFloorNormal() {
@@ -7702,8 +8078,7 @@ sGUIExt::cChatMacro::cChatMacro() {
 }
 
 __attribute__((noinline)) sGUIExt::cChatMacro::~cChatMacro() {
-    DDON_STUB("sGUIExt::cChatMacro::~cChatMacro")
-    /* stub */
+    mTblData.deleteAll(true);
 }
 
 __attribute__((weak)) bool sGUIExt::cChatMacro::exec(MT_CTSTR pMsgSrc) {

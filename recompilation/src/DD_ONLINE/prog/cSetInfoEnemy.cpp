@@ -10,6 +10,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "cSetInfo.h"
 #include "cSetInfoCharacter.h"
+#include "../../XFramework/cUnit.h"
 #include "sWorldOffset.h"
 #include "uCharacter.h"
 #include "uControl.h"

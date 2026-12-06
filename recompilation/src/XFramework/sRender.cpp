@@ -3,6 +3,7 @@
 #include <_kernel.h>
 #include <_pthread.h>
 #include <content_export.h>
+#include <jpeg_enc.h>
 #include <kernel.h>
 #include <libsysmodule.h>
 #include <stdio.h>
@@ -17,25 +18,34 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtPerformance.h"
 #include "../MT/MtPrimitive2D.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSynchronize.h"
 #include "../MT/MtThread.h"
 #include "../MT/MtType.h"
 #include "../generated/shared/basegfxcontext.h"
+#include "../generated/shared/buffer.h"
 #include "cDraw.h"
 #include "cSystem.h"
 #include "../generated/shared/depthrendertarget.h"
 #include "../generated/shared/lwgfxcontext.h"
 #include "nDraw.h"
+#include "nDrawBlendState.h"
 #include "nDrawBuffer.h"
+#include "nDrawConstantTable.h"
+#include "nDrawDepthStencilState.h"
 #include "nDrawIndexBuffer.h"
+#include "nDrawRasterizerState.h"
 #include "nDrawResource.h"
 #include "nDrawSamplerState.h"
 #include "nDrawScene.h"
+#include "nDrawShader.h"
 #include "nDrawTexture.h"
 #include "nDrawVertexBuffer.h"
+#include "nGUI.h"
 #include "nPrim.h"
+#include "../PS4ENV/src/nShaderObject.h"
 #include "nSyncPoint.h"
 #include "../generated/shared/regs.h"
 #include "../generated/shared/rendertarget.h"
@@ -578,8 +588,29 @@ __attribute__((weak)) void sRender::setGeomState(sRender::RENDER_STATE& rs, cDra
 }
 
 __attribute__((weak)) void sRender::initRenderState(sRender::RENDER_STATE& rs, u32 parallelNo) {
-    DDON_STUB("sRender::initRenderState")
-    /* stub */
+        memset(static_cast<void*>(&rs), 0, sizeof(rs));
+    
+        rs.pdevice = &mParallelExecuteContext[parallelNo].mpRenderContext->context;
+        rs.cs[0].ptag = mParallelExecuteContext[parallelNo].mpTag;
+        rs.cs[0].ptag_end = rs.cs[0].ptag + mParallelExecuteContext[parallelNo].mTagNum;
+    
+        const bool is_first = parallelNo == 0;
+        if (is_first) {
+            rs.pdevice->m_dcb.setPrimitiveResetIndexEnable(true);
+            rs.pdevice->m_dcb.setPrimitiveResetIndex(0xffffu);
+            rs.pdevice->m_dcb.setClipControl(mClipControl);
+        }
+    
+        rs.index_offset = 0;
+        rs.pdevice->m_dcb.setIndexOffset(0);
+    
+        rs.index_offset = 0;
+        rs.wait_addr_pt = 0;
+        rs.wait_addr[3] = 0;
+        rs.wait_addr[2] = 0;
+        rs.wait_addr[1] = 0;
+        rs.wait_addr[0] = 0;
+        rs.pdevice->m_dcb.setIndexOffset(0);
 }
 
 __attribute__((weak)) void sRender::setViewports(sRender::RENDER_STATE& rs, u32 num, const MtRect* prects) {

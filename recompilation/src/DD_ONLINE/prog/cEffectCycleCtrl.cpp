@@ -8,6 +8,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "cEfcHandle.h"
 #include "../../XFramework/cUnit.h"
 #include "../../XFramework/sEffect.h"
@@ -33,8 +34,42 @@ __attribute__((weak)) void cCyclePartInfo::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void cCyclePartInfo::partInit() {
-    DDON_STUB("cCyclePartInfo::partInit")
-    /* stub */
+    mEffLoopTimer = mEffLoopTimerMax;
+    if (mPartType == nEffectCycle::PART_TYPE_EFFCT_CALL) {
+        if (mIsEffect) {
+            // workaround
+            alignas(sEffectExt::EfcParam) unsigned char t1[sizeof(sEffectExt::EfcParam)];
+            sEffectExt::EfcParam& t2 = *reinterpret_cast<sEffectExt::EfcParam*>(t1);
+            new (&t2.mPosition) MtVector3(MtVector3::Zero);
+            new (&t2.mDirection) MtVector3(MtVector3::Zero);
+            t2.mMaterialFlag = 0;
+            new (&t2.mScale) MtVector3(MtVector3::One);
+            t2.mOptionFlag = 0;
+            t2.mMoveLine = static_cast<decltype(t2.mMoveLine)>(0x15);
+            memset(&t2.mCorrectColor, 0, sizeof(t2.mCorrectColor));
+            t2.mLoopFrame = -1;
+            t2.mAxisType = 6;
+            t2.mOrder = 4;
+            t2.mExclusionTraits = 0;
+            t2.mMotSync = 0;
+            t2.mMotSyncLeave = 0;
+            t2.mMotSyncFreeSpeed = 0;
+            t2.__Reserve__ = 0;
+            t2.mMotSyncStartFrame = 0.0f;
+            t2.mMotSyncEndFrame = 0.0f;
+            t2.mMotSyncMotionNo = 0xffff;
+            t2.mMotSyncBlendIndex = 0xff;
+            t2.mDispCtrlFlag = 0;
+            t2.mpParent = mpModel;
+            t2.mJointNo = 0;
+            mpEfcHandle = static_cast<sEffectExt*>(sEffect::getInstance())->setCommonEffect(
+                mEpvIndex, mEpvElement, t2, nullptr, 0u);
+        }
+        if (mIsOutLine) {
+            callOutLine();
+        }
+    }
+    mPartPhase = nEffectCycle::PART_PAHSE_LOOP;
 }
 
 __attribute__((weak)) void cCyclePartInfo::partEnd() {
@@ -145,10 +180,10 @@ void cEffectCycleCtrl::updateEfcHandle() {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t0 = mEffectPartArray.getBuffer()[static_cast<int>(i0_3)];
             if (t0 != nullptr) {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 48)) != 0) {
-                    if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(reinterpret_cast<cEfcHandle*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 48)))) {
-                        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 48)) + 96) = 0;
-                        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 48) = 0;
+                if (static_cast<cCyclePartInfo*>(t0)->mpEfcHandle != nullptr) {
+                    if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(static_cast<cCyclePartInfo*>(t0)->mpEfcHandle)) {
+                        static_cast<cCyclePartInfo*>(t0)->mpEfcHandle->mpOwner = nullptr;
+                        static_cast<cCyclePartInfo*>(t0)->mpEfcHandle = nullptr;
                     }
                 }
             }
@@ -177,11 +212,11 @@ void cEffectCycleCtrl::kill() {
             if (t0 == nullptr) {
                 v1_0 = v0_0;
             } else {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 48)) == 0) {
+                if (static_cast<cCyclePartInfo*>(t0)->mpEfcHandle == nullptr) {
                     v1_0 = v0_0;
                 } else {
-                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(reinterpret_cast<cEfcHandle*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 48)), 1u);
-                    *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 48) = 0;
+                    static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(static_cast<cCyclePartInfo*>(t0)->mpEfcHandle, 1u);
+                    static_cast<cCyclePartInfo*>(t0)->mpEfcHandle = nullptr;
                     v1_0 = mEffectPartArray.mLength;
                 }
             }

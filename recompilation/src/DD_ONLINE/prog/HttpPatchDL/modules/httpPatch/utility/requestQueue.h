@@ -15,6 +15,7 @@ class MtSemaphore;
 class MtThread;
 
 // Declarations
+namespace via { class AutoPerfCounter; }
 namespace via { class Request; }
 namespace via { template <typename T> class RequestList; }
 
@@ -23,6 +24,15 @@ using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using s32 = int;
 using u32 = unsigned int;
+
+namespace via {
+    class AutoPerfCounter
+    {
+    public:
+        AutoPerfCounter(MT_CTSTR mes);
+        ~AutoPerfCounter();
+    };
+}  // namespace via
 
 namespace via {
     class Request : public ::MtObject

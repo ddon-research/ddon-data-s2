@@ -79,7 +79,7 @@ __attribute__((weak)) u32 nLayout::createUniqueIDQuestSet(u32 QuestNo, s32 Stage
 
 u32 nLayout::createUniqueIDQuestSetSeq(u32 QuestSeq, s32 StageNo, u32 LayoutGroup, u32 LayoutId) {
     // Approximate from the ELF
-    return static_cast<unsigned int>(((static_cast<unsigned long>(((LayoutGroup & 15u) * 0x800000u) + ((QuestSeq * 4096u) & 0x7FF000u)) | static_cast<unsigned long>(LayoutId * 0x8000000u)) | static_cast<unsigned long>((static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(StageNo) * 8) & 0xFF8)) | 0x80000007ul);
+    return static_cast<unsigned int>(((static_cast<unsigned long>(((LayoutGroup & 15u) * 0x800000u) + ((QuestSeq * 4096u) & 0x7FF000u)) | static_cast<unsigned long>(LayoutId * 0x8000000u)) | static_cast<unsigned long>(static_cast<s32>(static_cast<unsigned int>(static_cast<sAreaExt*>(sArea::getInstance())->convertStageId(StageNo)) * 8) & 0xFF8)) | 0x80000007ul);
 }
 
 u32 nLayout::getUniqueIDStageId(u32 uniqueId) {

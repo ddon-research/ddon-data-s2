@@ -18,18 +18,25 @@
 #include "cpActionManager.h"
 #include "cpActionRequest.h"
 #include "cpActionSelect.h"
+#include "cpChargeCtrl.h"
 #include "cpComponent.h"
 #include "cpEffectProvider.h"
 #include "cpEffectStatusManager.h"
 #include "cpEquip.h"
+#include "cpFsmItem.h"
 #include "cpInput.h"
 #include "cpKeyCommand.h"
+#include "cpLockOn.h"
+#include "cpMotionSe.h"
 #include "cpOcdCtrl.h"
+#include "cpPartnerPawn.h"
 #include "cpRotateCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "../../generated/shared/nHuman.h"
 #include "nHumanMsg.h"
+#include "nKeyCommand.h"
 #include "nShlBase.h"
+#include "rEffectProvider.h"
 #include "../../XFramework/rMotionList.h"
 #include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
@@ -39,17 +46,38 @@
 #include "../../XFramework/sMain.h"
 #include "sNpcManager.h"
 #include "sShlManager.h"
+#include "../../XFramework/sSound.h"
+#include "sSoundExt.h"
 #include "sWorldOffset.h"
 #include "uCameraBase.h"
+#include "uCameraGame.h"
 #include "uControl.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
 #include "../../XFramework/uModel.h"
+#include "uNpc.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+nKeyCommand::stKeyCommand HohukuCommand[14] = {
+    {351, 350, 10, 1, 0, 1, 0, 65535, 65535, 0, 0, 0, 255, false},
+    {297, 291, 10, 1, 0, 1, 0, 3, 4, 0, 0, 0, 255, false},
+    {297, 292, 10, 1, 0, 1, 0, 3, 4, 0, 0, 0, 255, false},
+    {297, 293, 10, 1, 0, 1, 0, 3, 4, 0, 0, 0, 255, false},
+    {294, 291, 13, 3, 0, 1, 0, 3, 4, 2, 51, 0, 255, false},
+    {296, 291, 13, 3, 0, 1, 0, 3, 4, 2, 54, 0, 255, false},
+    {295, 291, 13, 3, 0, 1, 0, 3, 4, 2, 52, 0, 255, false},
+    {294, 292, 13, 3, 0, 1, 0, 3, 4, 2, 51, 0, 255, false},
+    {296, 292, 13, 3, 0, 1, 0, 3, 4, 2, 54, 0, 255, false},
+    {295, 292, 13, 3, 0, 1, 0, 3, 4, 2, 52, 0, 255, false},
+    {294, 293, 13, 3, 0, 1, 0, 3, 4, 2, 51, 0, 255, false},
+    {296, 293, 13, 3, 0, 1, 0, 3, 4, 2, 54, 0, 255, false},
+    {295, 293, 13, 3, 0, 1, 0, 3, 4, 2, 52, 0, 255, false},
+    {4294967295, 4294967295, 0, 0, 0, 0, 0, 65535, 65535, 0, 0, 0, 255, false},
+};
 
 const MtDTI& cHumanActBase::getDTI() const {
     return cHumanActBase::DTI;
@@ -121,7 +149,7 @@ __attribute__((weak)) void cHumanActBase::changeJobCommonMotion(u32& motNo) {
     /* stub */
 }
 
-void cHumanActBase::getCustomSkillIDAndLevelFromActNo(u32 ActionNo) {
+__attribute__((weak)) void cHumanActBase::getCustomSkillIDAndLevelFromActNo(u32 ActionNo) {
     // Approximate from the ELF
     if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376)) != 0) {
         nHuman::CUSTOM_SKILL_ENUM t0 = cHumanActId::getCustomSkillId(ActionNo, static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpHuman) + 13376)) + 40)));
@@ -367,8 +395,7 @@ inline cHumanActEmotionLoop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cHumanActEmotionLoop::MyDTI cHumanActEmotionLoop::DTI("cHumanActEmotionLoop", &::cHumanActEmotionBase::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cHumanActEmotionLoop::MyDTI::newInstance() const {
-    DDON_STUB("cHumanActEmotionLoop::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cHumanActEmotionLoop::DTI)->memAlloc(sizeof(cHumanActEmotionLoop), 16u, cHumanActEmotionLoop::DTI.getID())) cHumanActEmotionLoop;
 }
 
 const MtDTI& cHumanActEmotionLoopEnd::getDTI() const {
@@ -401,8 +428,7 @@ inline cHumanActEmotionLoopEnd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cHumanActEmotionLoopEnd::MyDTI cHumanActEmotionLoopEnd::DTI("cHumanActEmotionLoopEnd", &::cHumanActEmotionBase::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cHumanActEmotionLoopEnd::MyDTI::newInstance() const {
-    DDON_STUB("cHumanActEmotionLoopEnd::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cHumanActEmotionLoopEnd::DTI)->memAlloc(sizeof(cHumanActEmotionLoopEnd), 16u, cHumanActEmotionLoopEnd::DTI.getID())) cHumanActEmotionLoopEnd;
 }
 
 const MtDTI& cHumanActEmotionLoopEndNoIK::getDTI() const {
@@ -449,7 +475,89 @@ inline cHumanActEmotionLoopEndNoIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 cHumanActEmotionLoopEndNoIK::MyDTI cHumanActEmotionLoopEndNoIK::DTI("cHumanActEmotionLoopEndNoIK", &::cHumanActEmotionBase::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cHumanActEmotionLoopEndNoIK::MyDTI::newInstance() const {
-    DDON_STUB("cHumanActEmotionLoopEndNoIK::MyDTI::newInstance")
+    return new (MtMemoryAllocator::getAllocator(cHumanActEmotionLoopEndNoIK::DTI)->memAlloc(sizeof(cHumanActEmotionLoopEndNoIK), 16u, cHumanActEmotionLoopEndNoIK::DTI.getID())) cHumanActEmotionLoopEndNoIK;
+}
+
+const MtDTI& cHumanActEmotionRabbitJump::getDTI() const {
+    return cHumanActEmotionRabbitJump::DTI;
+}
+
+void cHumanActEmotionRabbitJump::init() {
+    // Approximate from the ELF
+    this->cHumanActBase::init();
+    mIntervalTime = 60.0f;
+    mpModel->mVelocity.x = MtVector3::Zero.x;
+    mpModel->mVelocity.y = MtVector3::Zero.y;
+    mpModel->mVelocity.z = MtVector3::Zero.z;
+    mpModel->mVelocity.pad_ = 0.0f;
+    const f32 t0 = MtVector3::AxisY.y;
+    const f32 t1 = MtVector3::AxisY.z;
+    mpModel->mAcceleration.x = -10.0f * MtVector3::AxisY.x;
+    mpModel->mAcceleration.y = -10.0f * t0;
+    mpModel->mAcceleration.z = -10.0f * t1;
+    mpModel->mAcceleration.pad_ = 0.0f;
+    if (mpHuman->getActMgrPtr() != nullptr) {
+        u32 nowAct = mpHuman->getActMgrPtr()->getActionNo();
+        this->cAction::mRno0 = 1;
+        if (nowAct == 291) {
+            mpHuman->backupCommandTblList();
+            if (mpHuman->isBattleModel()) {
+                mpHuman->mpKeyCommand->setCommandTbl(1, static_cast<nKeyCommand::stKeyCommand*>(nullptr));
+                mpHuman->mpKeyCommand->setCommandTbl(2, static_cast<nKeyCommand::stKeyCommand*>(nullptr));
+                mpHuman->setDDOMotion(MOT_BASE, 1025u, true, 0u, -1.0f, 0.0f, 1.0f);
+                this->cAction::mRno0 = 0;
+            } else {
+                this->cAction::mRno0 = 1;
+                mpHuman->mpKeyCommand->setCommandTbl(2, HohukuCommand);
+                mpModel->setDDOMotion(MOT_BASE, 1617u, false, 0u, 10.0f, 0.0f, 1.0f);
+                setEmotionFingerMot();
+            }
+            mpHuman->mpKeyCommand->setCommandTbl(3, static_cast<nKeyCommand::stKeyCommand*>(nullptr));
+        } else {
+            mpModel->setDDOMotion(MOT_BASE, 1618u, true, 0u, 7.0f, 0.0f, 1.0f);
+            mpHuman->backupCommandTblList();
+            mpHuman->mpKeyCommand->setCommandTbl(1, static_cast<nKeyCommand::stKeyCommand*>(nullptr));
+            mpHuman->mpKeyCommand->setCommandTbl(2, HohukuCommand);
+            mpHuman->mpKeyCommand->setCommandTbl(3, static_cast<nKeyCommand::stKeyCommand*>(nullptr));
+            setEmotionFingerMot();
+            this->cAction::mRno0 = 1;
+        }
+        mISCanJump = false;
+        mIsBeginCharge = false;
+        mIsCalledSe = false;
+        mpHuman->mEmotionTimer = 30.0f;
+    } else {
+        this->cAction::mRno0 = 1;
+        mpModel->setDDOMotion(MOT_BASE, 1618u, true, 0u, 7.0f, 0.0f, 1.0f);
+        mpHuman->backupCommandTblList();
+        mpHuman->mpKeyCommand->setCommandTbl(1, static_cast<nKeyCommand::stKeyCommand*>(nullptr));
+        mpHuman->mpKeyCommand->setCommandTbl(2, HohukuCommand);
+        mpHuman->mpKeyCommand->setCommandTbl(3, static_cast<nKeyCommand::stKeyCommand*>(nullptr));
+        setEmotionFingerMot();
+        this->cAction::mRno0 = 1;
+        mISCanJump = false;
+        mIsBeginCharge = false;
+        mIsCalledSe = false;
+        mpHuman->mEmotionTimer = 30.0f;
+    }
+}
+
+__attribute__((weak)) void cHumanActEmotionRabbitJump::move() {
+    DDON_STUB("cHumanActEmotionRabbitJump::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cHumanActEmotionRabbitJump::final() {
+    DDON_STUB("cHumanActEmotionRabbitJump::final")
+    /* stub */
+}
+
+inline cHumanActEmotionRabbitJump::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHumanActEmotionRabbitJump::MyDTI cHumanActEmotionRabbitJump::DTI("cHumanActEmotionRabbitJump", &::cHumanActEmotionBase::DTI, 80ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cHumanActEmotionRabbitJump::MyDTI::newInstance() const {
+    DDON_STUB("cHumanActEmotionRabbitJump::MyDTI::newInstance")
     return nullptr;
 }
 
@@ -552,19 +660,119 @@ __attribute__((weak)) MtObject* cHumanActSetNpcMotion::MyDTI::newInstance() cons
     return nullptr;
 }
 
+void cHumanCustomBase::init() {
+    this->cHumanActBase::init();
+    if (mpHuman->getActMgrPtr() == nullptr) {
+        return;
+    }
+    getCustomSkillIDAndLevelFromActNo(mpHuman->getActMgrPtr()->getActionNo());
+}
+
+void cHumanCustomBase::move() {
+    // Approximate from the ELF
+    mpHuman->mIsOmTiming = false;
+    this->cAction::move();
+    if (0.0f >= mpHuman->mEmotionTimer) {
+        if (mpHuman->isEventBusy()) {
+            mpHuman->mIsCanSetEmotion = false;
+        } else {
+            u32 t0 = mpHuman->getActMgrPtr()->getActionNo();
+            if ((t0 - 3u) > 1u) {
+                if (!mpHuman->isFootWork()) {
+                    if (t0 != 382) {
+                        if ((t0 - 242u) > 130u) {
+                            mpHuman->mIsCanSetEmotion = false;
+                        } else {
+                            mpHuman->mIsCanSetEmotion = true;
+                        }
+                    } else {
+                        mpHuman->mIsCanSetEmotion = true;
+                    }
+                } else {
+                    mpHuman->mIsCanSetEmotion = true;
+                }
+            } else {
+                mpHuman->mIsCanSetEmotion = true;
+            }
+        }
+    } else {
+        mpHuman->mIsCanSetEmotion = false;
+    }
+}
+
+__attribute__((weak)) cpInput::unBtnInfo cHumanCustomBase::getAllocatedBtnInfo(nHuman::CUSTOM_SKILL_ENUM skillID) {
+    DDON_STUB("cHumanCustomBase::getAllocatedBtnInfo")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) cpInput::unBtnInfo cHumanCustomBase::getSpecifiedCustomBtnInfo(nHuman::CUSTOM_SKILL_ENUM skillID) {
+    DDON_STUB("cHumanCustomBase::getSpecifiedCustomBtnInfo")
+    __builtin_unreachable();
+}
+
+void cHumanCustomBase::setCstmResource(nHuman::CUSTOM_SKILL_ENUM skillID) {
+    uHuman* t0 = mpHuman;
+    t0->setCstmMotionList(skillID);
+    t0->setCstmCollision(skillID);
+    t0->setCstmMotionSe(skillID);
+}
+
+void cHumanCustomBase::resetCstmResource() {
+    uHuman* t0 = mpHuman;
+    t0->resetCstmMotionList();
+    t0->resetCstmCollision();
+    t0->resetCstmMotionSe();
+}
+
+void cHumanCustomBase::staminaRequestExternalUpdate(u32 bank, s32 index, bool isDeltaTime) {
+    mpHuman->requestStaminaUpdate(static_cast<nHuman::STMN_TBL_BANK>(bank), static_cast<u32>(index), static_cast<u32>(mSkillLv), isDeltaTime);
+}
+
+inline cHumanCustomBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cHumanCustomBase::MyDTI cHumanCustomBase::DTI("cHumanCustomBase", &::cHumanActBase::DTI, 72ul, 0u, 1u);
+
+MtObject* cHumanCustomBase::MyDTI::newInstance() const {
+    return nullptr;
+}
+
 __attribute__((weak)) u32 nHumanActUtility::getSequenceCountNum(uHuman& human, u32 bit, MOT_TYPE blend, u32 seqPage) {
     DDON_STUB("nHumanActUtility::getSequenceCountNum")
     return {};
 }
 
 __attribute__((weak)) f32 nHumanActUtility::getAttackAngleY(uHuman& human, f32 range) {
-    DDON_STUB("nHumanActUtility::getAttackAngleY")
-    return {};
+    if (human.getInputPtr()->mMoveInfo.type != cpInput::MV_NONE) {
+        return human.getInputPtr()->mMoveInfo.angle;
+    }
+    f32 dist = human.getComAdjustParam(4u);
+    f32 angle = range;
+    if (range < 0.0f) {
+        angle = human.getComAdjustParam(3u);
+    }
+    angle *= 0.017453294f;
+    cpLockOn::cLockOnTarget* pLock = sLockOnManager::mpInstance->searchLockOnTarget(&human, cpLockOn::MODE_NEAREST, dist, angle, 0, 0.0f, nullptr);
+    if (pLock != nullptr) {
+        return nDDOMath::getTargetRadianY(pLock->mPos, human.mPos);
+    }
+    return human.mpRotateCtrl->getFinalAngleY();
 }
 
 __attribute__((weak)) f32 nHumanActUtility::getAttackAngleY2(uHuman& human, f32 range) {
-    DDON_STUB("nHumanActUtility::getAttackAngleY2")
-    return {};
+    if (human.getInputPtr()->mMoveInfo.type != cpInput::MV_NONE) {
+        f32 dist = human.getComAdjustParam(4u);
+        f32 angle = range;
+        if (range < 0.0f) {
+            angle = human.getComAdjustParam(3u);
+        }
+        angle *= 0.017453294f;
+        cpLockOn::cLockOnTarget* pLock = sLockOnManager::mpInstance->searchLockOnTarget(&human, cpLockOn::MODE_NEAREST, dist, angle, 0, 0.0f, nullptr);
+        if (pLock != nullptr) {
+            return nDDOMath::getTargetRadianY(pLock->mPos, human.mPos);
+        }
+        return human.getInputPtr()->mMoveInfo.angle;
+    }
+    return human.mpRotateCtrl->getFinalAngleY();
 }
 
 __attribute__((weak)) f32 nHumanActUtility::getAttackAngleY3(uHuman& human, f32 range) {

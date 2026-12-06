@@ -8,6 +8,8 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
+#include "cCharacterData.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -122,8 +124,29 @@ void uGUIGaugeExp::updateInit() {
 }
 
 __attribute__((weak)) void uGUIGaugeExp::updateWait() {
-    DDON_STUB("uGUIGaugeExp::updateWait")
-    /* stub */
+    updateGaugeType();
+    if (mGaugeType == GAUGE_TYPE_NONE) {
+        return setInstanceVisible(mpINST_PL_gauge00, false);
+    }
+    
+    setInstanceVisible(mpINST_PL_gauge00, true);
+    switch (mGaugeType) {
+    case GAUGE_TYPE_EXP_DISABLE_PP:
+        updateExpGauge();
+        break;
+    case GAUGE_TYPE_EXP_ENABLE_PP:
+        updateExpGauge();
+        break;
+    case GAUGE_TYPE_PP:
+        updatePp();
+        break;
+    }
+    
+    MtVector4 color_scale(1.0f, 1.0f, 1.0f,
+        static_cast<f32>(reinterpret_cast<const u8*>(sGame::getInstance())[0x2388]) / 100.0f);
+    if (mpInstNull != nullptr) {
+        mpInstNull->setColorScale(color_scale);
+    }
 }
 
 void uGUIGaugeExp::setupExpEnablePP() {

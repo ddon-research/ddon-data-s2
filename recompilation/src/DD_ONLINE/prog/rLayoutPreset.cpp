@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "rLayoutPreset.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"

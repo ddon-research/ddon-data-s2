@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <string.h>
 #include "cGUIObject.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtColor.h"
@@ -11,19 +13,43 @@
 #include "../MT/MtPrimitive3D.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtString.h"
 #include "cDraw.h"
+#include "cGUIFontFilter.h"
 #include "cGUIInstance.h"
 #include "cGUIMessageAnalyzer.h"
 #include "nDrawResource.h"
+#include "nDrawTexture.h"
 #include "nGUI.h"
 #include "nGUIDraw.h"
 #include "rGUI.h"
+#include "rGUIFont.h"
 #include "rGUIMessage.h"
 #include "sGUI.h"
 #include "uGUI.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+__attribute__((noinline)) cGUIObjMessage::~cGUIObjMessage() {
+    DDON_STUB("cGUIObjMessage::~cGUIObjMessage")
+    /* stub */
+}
+
+cGUIObjNull::~cGUIObjNull() {
+    DDON_STUB("cGUIObjNull::~cGUIObjNull")
+    /* stub */
+}
+
+cGUIObjPolygon::~cGUIObjPolygon() {
+    DDON_STUB("cGUIObjPolygon::~cGUIObjPolygon")
+    /* stub */
+}
+
+cGUIObjScissorMask::~cGUIObjScissorMask() {
+    DDON_STUB("cGUIObjScissorMask::~cGUIObjScissorMask")
+    /* stub */
+}
 
 const MtDTI& cGUIObj2D::getDTI() const {
     return cGUIObj2D::DTI;
@@ -466,10 +492,6 @@ cGUIObjColorAdjust::cGUIObjColorAdjust() {
     /* stub */
 }
 
-cGUIObjColorAdjust::~cGUIObjColorAdjust() {
-    // Approximate from the ELF
-}
-
 MtUI* cGUIObjColorAdjust::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
@@ -553,11 +575,6 @@ void* cGUIObjMessage::operator new(size_t sz, void* p_addr) {
 
 cGUIObjMessage::cGUIObjMessage() {
     DDON_STUB("cGUIObjMessage::cGUIObjMessage")
-    /* stub */
-}
-
-__attribute__((noinline)) cGUIObjMessage::~cGUIObjMessage() {
-    DDON_STUB("cGUIObjMessage::~cGUIObjMessage")
     /* stub */
 }
 
@@ -1052,11 +1069,6 @@ cGUIObjNull::cGUIObjNull() {
     /* stub */
 }
 
-cGUIObjNull::~cGUIObjNull() {
-    DDON_STUB("cGUIObjNull::~cGUIObjNull")
-    /* stub */
-}
-
 MtUI* cGUIObjNull::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
@@ -1115,6 +1127,11 @@ __attribute__((weak)) MtObject* cGUIObjNull::MyDTI::newInstance() const {
     return nullptr;
 }
 
+cGUIObjTexture::~cGUIObjTexture() {
+    DDON_STUB("cGUIObjTexture::~cGUIObjTexture")
+    /* stub */
+}
+
 const MtDTI& cGUIObjPolygon::getDTI() const {
     return cGUIObjPolygon::DTI;
 }
@@ -1125,11 +1142,6 @@ void* cGUIObjPolygon::operator new(size_t sz, void* p_addr) {
 
 cGUIObjPolygon::cGUIObjPolygon() {
     DDON_STUB("cGUIObjPolygon::cGUIObjPolygon")
-    /* stub */
-}
-
-cGUIObjPolygon::~cGUIObjPolygon() {
-    DDON_STUB("cGUIObjPolygon::~cGUIObjPolygon")
     /* stub */
 }
 
@@ -1489,9 +1501,30 @@ __attribute__((weak)) void cGUIObjRoot::setSequenceId(u32 id) {
     /* stub */
 }
 
-__attribute__((weak)) cGUIObject* cGUIObjRoot::getObjectFromName(MT_CTSTR name) const {
-    DDON_STUB("cGUIObjRoot::getObjectFromName")
-    return nullptr;
+cGUIObject* cGUIObjRoot::getObjectFromName(MT_CTSTR name) const {
+    // Approximate from the ELF
+    u32 v0_7 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpAnimation) + 4);
+    cGUIObject* v1_3;
+    if ((mpAnimation->objectNum & 0xFFFEu) == 0) {
+        v1_3 = nullptr;
+    } else {
+        cGUIObject* * v0_9 = mpObject;
+        for (u32 i = 1;;) {
+            cGUIObject* pObject = v0_9[i];
+            if (strcmp(pObject->mpObjectInfo->pName, name) == 0) {
+                v1_3 = pObject;
+                break;
+            } else {
+                if ((i + 1u) < v0_7) {
+                    i = i + 1u;
+                } else {
+                    v1_3 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v1_3;
 }
 
 __attribute__((weak)) void cGUIObjRoot::setParentResolutionAdjust(u32 type) {
@@ -1551,11 +1584,6 @@ void* cGUIObjScissorMask::operator new(size_t sz, void* p_addr) {
 
 cGUIObjScissorMask::cGUIObjScissorMask() {
     DDON_STUB("cGUIObjScissorMask::cGUIObjScissorMask")
-    /* stub */
-}
-
-cGUIObjScissorMask::~cGUIObjScissorMask() {
-    DDON_STUB("cGUIObjScissorMask::~cGUIObjScissorMask")
     /* stub */
 }
 
@@ -1727,11 +1755,6 @@ void* cGUIObjTexture::operator new(size_t sz, void* p_addr) {
 
 cGUIObjTexture::cGUIObjTexture() {
     DDON_STUB("cGUIObjTexture::cGUIObjTexture")
-    /* stub */
-}
-
-cGUIObjTexture::~cGUIObjTexture() {
-    DDON_STUB("cGUIObjTexture::~cGUIObjTexture")
     /* stub */
 }
 
@@ -2255,5 +2278,9 @@ cGUIObject::MyDTI cGUIObject::DTI("cGUIObject", &::MtObject::DTI, 160ul, 0u, 1u)
 
 MtObject* cGUIObject::MyDTI::newInstance() const {
     return nullptr;
+}
+
+cGUIObjColorAdjust::~cGUIObjColorAdjust() {
+    // Approximate from the ELF
 }
 

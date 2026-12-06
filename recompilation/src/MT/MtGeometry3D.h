@@ -39,6 +39,7 @@ class MtSphere;
 class MtTriangle;
 class MtVector3;
 namespace nCollision { class cGeometry; }
+namespace nCollision { class cGeometryJoint; }
 class rGeometry2;
 class sCollision;
 class uScrollCollisionGeometry;
@@ -58,6 +59,7 @@ using u32 = unsigned int;
 class MtGeometry : public MtObject
 {
     friend class nCollision::cGeometry;
+    friend class nCollision::cGeometryJoint;
     friend class rGeometry2;
     friend class sCollision;
     friend class uScrollCollisionGeometry;

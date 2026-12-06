@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include "nAutomation.h"
 #include "../MT/MtSynchronize.h"
 #ifndef DDON_STUB

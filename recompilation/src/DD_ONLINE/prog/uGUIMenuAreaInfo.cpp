@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIMenuAreaInfo.h"
 #include "Protocol/PacketData/AreaMaster.h"
 #include "../../MT/MtAllocator.h"

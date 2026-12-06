@@ -170,3 +170,27 @@ inline MtAllocator* CDataNGWordInfo::getAllocator() {
 inline MtAllocator* CDataSameLetterInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataSameLetterInfo::DTI);
 }
+
+template <> inline int nPacket::Read<CDataErrorMessage>(CPacket& packet, CDataErrorMessage& d) {
+    if (::nPacket::Read(packet, d.m_unMessageID) != 0) {
+        if (::nPacket::Read(packet, d.m_unErrorID) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrMessage) != 0) {
+                return ::nPacket::Read(packet, d.m_wstrDevelopMessage) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataNGWordInfo>(CPacket& packet, CDataNGWordInfo& d) {
+    if (::nPacket::Read(packet, d.m_wstrText) != 0) {
+        if (::nPacket::Read(packet, d.m_bIsName) != 0) {
+            return ::nPacket::Read(packet, d.m_bIsChat) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataSameLetterInfo>(CPacket& packet, CDataSameLetterInfo& d) {
+    return ::nPacket::Read(packet, d.m_SameLetterList) != 0;
+}

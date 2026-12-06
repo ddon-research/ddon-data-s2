@@ -139,8 +139,7 @@ inline cCharParamEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cCharParamEnemy::MyDTI cCharParamEnemy::DTI("cCharParamEnemy", &::cCharParam::DTI, 480ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cCharParamEnemy::MyDTI::newInstance() const {
-    DDON_STUB("cCharParamEnemy::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cCharParamEnemy;
 }
 
 const MtDTI& cCharParamEnemy::cJumpAttackSpeed::getDTI() const {

@@ -207,6 +207,10 @@ inline void* nNetwork::TagChecker::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::TagChecker::DTI)->memAlloc(sz, align, ::nNetwork::TagChecker::DTI.::MtDTI::mID);
 }
 
+inline void nNetwork::TagChecker::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nNetwork::TagChecker::DTI)->memFree(p_addr);
+}
+
 inline void* nNetwork::TagChecker::RpcSyncReq::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::TagChecker::RpcSyncReq::DTI)->memAlloc(sz, align, ::nNetwork::TagChecker::RpcSyncReq::DTI.::MtDTI::mID);
 }

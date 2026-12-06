@@ -8,6 +8,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "Protocol/PacketData/Quest.h"
 #include "cQuestMarkerManager.h"
 #include "cQuestSvRequestManager.h"
 #include "cQuestTask.h"
@@ -175,9 +176,8 @@ void cQuestManagerBase::initStage() {
     }
 }
 
-__attribute__((weak)) cQuestTask* cQuestManagerBase::newInstanceTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 keyId) {
-    DDON_STUB("cQuestManagerBase::newInstanceTask")
-    return nullptr;
+cQuestTask* cQuestManagerBase::newInstanceTask(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 keyId) {
+    return new (16) cQuestTask(this, getQuestManagerType(), questId, scheduleId, keyId);
 }
 
 void cQuestManagerBase::addTask(cQuestTask* pTask) {

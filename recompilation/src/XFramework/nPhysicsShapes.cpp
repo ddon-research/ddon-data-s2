@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "nPhysicsShapes.h"
+#include "nPhysicsMathMatrix.h"
 #include "nPhysicsMathVector3.h"
 #include "nPhysicsShape.h"
 #include "nPhysicsStruct.h"

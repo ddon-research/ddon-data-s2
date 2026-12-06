@@ -12,8 +12,10 @@
 #include "cMenuBase.h"
 #include "nMenu.h"
 #include "nNet.h"
+#include "uGUIClanStatus.h"
 
 // Forward declarations
+class CDataClanHistoryElement;
 class CDataClanMemberInfo;
 class CDataClanParam;
 class CDataClanScoutEntryParam;
@@ -77,18 +79,24 @@ class cMenuInviteClan;
 class cMenuQuitClan;
 class cMenuSetClanName;
 class cMenuSetClanNickName;
+namespace nMenuClanHistory { class ListItems; }
 
 // Type aliases from DWARF
+using CClanHistoryElement = CDataClanHistoryElement;
 using CClanParam = CDataClanParam;
 using CClanScoutEntryParam = CDataClanScoutEntryParam;
+using ClanHistoryElementVec = MtTypedArray<CDataClanHistoryElement>;
 using ClanMemberInfoVec = MtTypedArray<CDataClanMemberInfo>;
 using CommunityCharacterBaseInfoVec = MtTypedArray<CDataCommunityCharacterBaseInfo>;
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using _Sizet = long unsigned int;
+using __uint64_t = long unsigned int;
 using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
+using u64 = __uint64_t;
+using u8 = unsigned char;
 
 class cMenuApplyClan : public cMenuBase
 {
@@ -2474,6 +2482,29 @@ private:
 public:
     static MyDTI DTI;
 };
+
+namespace nMenuClanHistory {
+    class ListItems : public uGUIClanStatus::cHistoryListItems
+    {
+    public:
+        ListItems(const ClanHistoryElementVec& clanHistoryList);
+        virtual ~ListItems();
+        virtual u32 getItemNum() const;  // vtable slot 2
+        virtual u64 getDate(u32 itemIndex) const;  // vtable slot 3
+        virtual u8 getHistoryType(u32 itemIndex) const;  // vtable slot 4
+        virtual MT_CTSTR getFirstName(u32 itemIndex) const;  // vtable slot 5
+        virtual MT_CTSTR getLastName(u32 itemIndex) const;  // vtable slot 6
+        virtual u32 getParam1(u32 itemIndex) const;  // vtable slot 7
+        virtual u32 getParam2(u32 itemIndex) const;  // vtable slot 8
+        virtual u32 getParam3(u32 itemIndex) const;  // vtable slot 9
+        virtual MT_CTSTR getFreeText(u32 itemIndex) const;  // vtable slot 10
+    private:
+        const CClanHistoryElement& getElement(u32 itemIndex) const;
+    private:
+        const ClanHistoryElementVec& mClanHistoryList;  // offset: 0x8
+        CClanHistoryElement mDummyElement;  // offset: 0x10
+    };
+}  // namespace nMenuClanHistory
 
 inline void* cMenuApplyClan::operator new(size_t sz, void* p_addr) {
     return p_addr;

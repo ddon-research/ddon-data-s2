@@ -510,10 +510,7 @@ inline void* rStageCustomPartsEx::Pattern::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
-inline rStageCustomPartsEx::Pattern::Pattern() {
-    this->mColorFogNo = -1;
-    this->mHemiSphLightNo = -1;
-    this->mInfiLightNo = -1;
+inline rStageCustomPartsEx::Pattern::Pattern() : mColorFogNo(-1), mHemiSphLightNo(-1), mInfiLightNo(-1) {
 }
 
 inline void* rStageCustomPartsEx::ColorFog::operator new(size_t sz, void* p_addr) {
@@ -532,10 +529,7 @@ inline void* rStageCustomPartsEx::AreaParam::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
-inline rStageCustomPartsEx::AreaParam::AreaParam() {
-    this->mUseAllFilter = true;
-    this->mFilterNo = 0;
-    this->mPatternNo = -1;
+inline rStageCustomPartsEx::AreaParam::AreaParam() : mUseAllFilter(true), mFilterNo(0), mPatternNo(-1) {
     this->mAreaHitShapeList.::MtArray::mAutoDelete = true;
 }
 
@@ -543,8 +537,7 @@ inline void* rStageCustomPartsEx::InfoEx::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
-inline rStageCustomPartsEx::InfoEx::InfoEx() {
-    this->mAddVersion = 256;
+inline rStageCustomPartsEx::InfoEx::InfoEx() : mAddVersion(256u) {
     this->mAreaParamList.::MtArray::mAutoDelete = true;
 }
 
@@ -552,8 +545,7 @@ inline void* rStageCustomPartsEx::FilterEx::operator new(size_t sz, void* p_addr
     return p_addr;
 }
 
-inline rStageCustomPartsEx::FilterEx::FilterEx() {
-    this->mAddVersion = 512;
+inline rStageCustomPartsEx::FilterEx::FilterEx() : mAddVersion(512u) {
 }
 
 // Included after the classes: the generic bodies below need these complete.

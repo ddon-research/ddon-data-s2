@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uEnemy.h"
 #include "Protocol/PacketData/Enemy.h"
 #include "../../MT/MtAllocator.h"
@@ -14,8 +15,10 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
+#include "Protocol/PacketData/Stage.h"
 #include "aStage.h"
 #include "../../XFramework/cAIPathTrace.h"
+#include "cAction.h"
 #include "../../XFramework/cArea.h"
 #include "cBlowShrinkDmInfo.h"
 #include "cBlowShrinkInfo.h"
@@ -40,6 +43,7 @@
 #include "cState.h"
 #include "cThinkMgr.h"
 #include "../../XFramework/cUnit.h"
+#include "cUnitDieInfo.h"
 #include "cpAIPawnEmChecker.h"
 #include "cpAISensor.h"
 #include "cpActionManager.h"
@@ -47,13 +51,16 @@
 #include "cpAltitudeFallCtrl.h"
 #include "cpCatchCtrl.h"
 #include "cpComponent.h"
+#include "cpContentsEnemy.h"
 #include "cpCorePointCtrl.h"
 #include "cpDDMrlMgr.h"
 #include "cpEffectProvider.h"
 #include "cpEffectStatusManager.h"
+#include "cpEmDmgTimer.h"
 #include "cpEmLvUpCtrl.h"
 #include "cpEmMontageCtrl.h"
 #include "cpEmParamCtrl.h"
+#include "cpEmWarpCtrl.h"
 #include "cpEnemyBloodStain.h"
 #include "cpEnemyEffect.h"
 #include "cpEnemyLocalEst.h"
@@ -65,6 +72,7 @@
 #include "cpErosionEnemy.h"
 #include "cpErosionEnemyBase.h"
 #include "cpErosionEnemySmall.h"
+#include "cpFlightCtrl.h"
 #include "cpFsmCtrl.h"
 #include "cpHeadCtrl.h"
 #include "cpHpDamageCtrl.h"
@@ -77,6 +85,7 @@
 #include "cpLegCtrl.h"
 #include "cpLockOn.h"
 #include "cpModelConst.h"
+#include "cpMotionCamera.h"
 #include "cpMotionHistory.h"
 #include "cpMotionSe.h"
 #include "cpNpc.h"
@@ -97,6 +106,7 @@
 #include "cpSoftBody.h"
 #include "cpStateManager.h"
 #include "cpStatusChange.h"
+#include "cpStatusChangeEx.h"
 #include "cpStatusCheck.h"
 #include "cpTalk.h"
 #include "cpTinyChain.h"
@@ -113,18 +123,68 @@
 #include "nLayout.h"
 #include "nObjCollision.h"
 #include "nRegionStatus.h"
+#include "rAIPawnEmParam.h"
+#include "rAISensor.h"
 #include "rArchiveListArray.h"
 #include "rAttackParam.h"
+#include "rBitTable.h"
+#include "rCameraParamList.h"
+#include "rCatchInfoParam.h"
+#include "rCaughtInfoParam.h"
 #include "rCharParamEnemy.h"
+#include "../../XFramework/rCnsTinyChain.h"
 #include "rCollNode.h"
+#include "rDDOModelMontageEm.h"
+#include "../../XFramework/rDeformWeightMap.h"
+#include "rEffectProvider.h"
 #include "rEmDamageDirInfo.h"
+#include "rEmDmgTimerTbl.h"
+#include "rEmEffectTable.h"
+#include "rEmLvUpParam.h"
+#include "rEmScaleTable.h"
+#include "rEmScrAdjust.h"
+#include "rEmSoundTable.h"
 #include "rEmStatusAdj.h"
+#include "rEmWarpParam.h"
+#include "rEmWeakSafe.h"
+#include "rEmWorkRateTable.h"
+#include "rEnemyBloodStain.h"
+#include "rEnemyLocalEst.h"
+#include "rEnemyLocalShelTable.h"
+#include "rEnemyMaterialTable.h"
+#include "rEnemyReactResEx.h"
+#include "rEnemyStatusChange.h"
+#include "rErosionRegion.h"
+#include "rErosionRegionScaleChange.h"
+#include "rEvaluationTable.h"
+#include "rHeadCtrl.h"
+#include "rIKCtrl.h"
+#include "rJointEx2.h"
+#include "rJointInfo.h"
 #include "rJointOrder.h"
 #include "rLayoutGroupParam.h"
+#include "rLegCtrl.h"
+#include "../../XFramework/rMaterial.h"
+#include "../../XFramework/rModel.h"
+#include "../../XFramework/rMotionList.h"
 #include "rMotionParam.h"
+#include "rObjCollision.h"
+#include "rOcdElectricParam.h"
+#include "rOcdParam.h"
+#include "rPartsCtrlTable.h"
+#include "rReaction.h"
+#include "rRegionStatusParam.h"
+#include "rShakeCtrl.h"
+#include "rShlParamList.h"
+#include "rShotReqInfo.h"
+#include "rShotReqInfo2.h"
 #include "rSoundAttributeSe.h"
+#include "rSoundMotionSe.h"
 #include "../../XFramework/rSoundRequest.h"
+#include "rStatusCheck.h"
+#include "../../XFramework/rVibration.h"
 #include "res_ptr.h"
+#include "rkThinkData.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sContextManager.h"
@@ -180,9 +240,44 @@ __attribute__((weak)) void uEnemy::createComponent() {
     /* stub */
 }
 
-__attribute__((weak)) void uEnemy::setupComponentPtr() {
-    DDON_STUB("uEnemy::setupComponentPtr")
-    /* stub */
+void uEnemy::setupComponentPtr() {
+    this->uCharacter::setupComponentPtr();
+    mpEnemyThink = static_cast<cpEnemyThink*>(mComponentMgr.getRootComponent()->find(cpEnemyThink::DTI, true, true));
+    mGuardComponent.mpObjCollision = static_cast<cpObjCollisionBase*>(mComponentMgr.find(cpObjCollisionBase::DTI, true));
+    mpEnemyLocalEst = static_cast<cpEnemyLocalEst*>(mComponentMgr.getRootComponent()->find(cpEnemyLocalEst::DTI, true, true));
+    mpEnemySound = static_cast<cpEnemySound*>(mComponentMgr.getRootComponent()->find(cpEnemySound::DTI, true, true));
+    mpEnemyEffect = static_cast<cpEnemyEffect*>(mComponentMgr.getRootComponent()->find(cpEnemyEffect::DTI, true, true));
+    mpEnemyMaterial = static_cast<cpEnemyMaterial*>(mComponentMgr.getRootComponent()->find(cpEnemyMaterial::DTI, true, true));
+    mpEnemyLocalShel = static_cast<cpEnemyLocalShel*>(mComponentMgr.getRootComponent()->find(cpEnemyLocalShel::DTI, true, true));
+    mpTransparencyCtrl = static_cast<cpTransparencyCtrl*>(mComponentMgr.getRootComponent()->find(cpTransparencyCtrl::DTI, true, true));
+    mpFlightCtrl = static_cast<cpFlightCtrl*>(mComponentMgr.getRootComponent()->find(cpFlightCtrl::DTI, true, true));
+    mpEmLvUpCtrl = static_cast<cpEmLvUpCtrl*>(mComponentMgr.getRootComponent()->find(cpEmLvUpCtrl::DTI, true, true));
+    mpEmDmgTimer = static_cast<cpEmDmgTimer*>(mComponentMgr.getRootComponent()->find(cpEmDmgTimer::DTI, true, true));
+    mpReaction = static_cast<cpReaction*>(mComponentMgr.getRootComponent()->find(cpReaction::DTI, true, true));
+    mpEmWarpCtrl = static_cast<cpEmWarpCtrl*>(mComponentMgr.getRootComponent()->find(cpEmWarpCtrl::DTI, true, true));
+    mpEmParamCtrl = static_cast<cpEmParamCtrl*>(mComponentMgr.getRootComponent()->find(cpEmParamCtrl::DTI, true, true));
+    mpMontageCtrl = static_cast<cpEmMontageCtrl*>(mComponentMgr.getRootComponent()->find(cpEmMontageCtrl::DTI, true, true));
+    mpShakeCtrl = static_cast<cpShakeCtrl*>(mComponentMgr.getRootComponent()->find("CnsShakeDamage", true));
+    mpShakeCtrl2 = static_cast<cpShakeCtrl*>(mComponentMgr.getRootComponent()->find("CnsShakeShake", true));
+    mpVibration = static_cast<cpVibration*>(mComponentMgr.getRootComponent()->find(cpVibration::DTI, true, true));
+    mpCorePointCtrl = static_cast<cpCorePointCtrl*>(mComponentMgr.getRootComponent()->find(cpCorePointCtrl::DTI, true, true));
+    mpEnemyReact = static_cast<cpEnemyReact*>(mComponentMgr.getRootComponent()->find(cpEnemyReact::DTI, true, true));
+    mpStatusCheck = static_cast<cpStatusCheck*>(mComponentMgr.getRootComponent()->find(cpStatusCheck::DTI, true, true));
+    if (mpShakeCtrl != nullptr) {
+        if (mpIKCtrl != nullptr) {
+            mpShakeCtrl->mpIKCtrl = mpIKCtrl;
+        }
+    }
+    if (mpShakeCtrl2 != nullptr) {
+        if (mpIKCtrl != nullptr) {
+            mpShakeCtrl2->mpIKCtrl = mpIKCtrl;
+        }
+    }
+    mpEnemyBloodStain = static_cast<cpEnemyBloodStain*>(mComponentMgr.getRootComponent()->find(cpEnemyBloodStain::DTI, true, true));
+    if ((mpErosionEnemy = static_cast<cpErosionEnemyBase*>(mComponentMgr.getRootComponent()->find(cpErosionEnemy::DTI, true, true))) == nullptr) {
+        mpErosionEnemy = static_cast<cpErosionEnemyBase*>(mComponentMgr.getRootComponent()->find(cpErosionEnemySmall::DTI, true, true));
+    }
+    mpWallMaria = static_cast<cpWallMaria*>(mComponentMgr.getRootComponent()->find(cpWallMaria::DTI, true, true));
 }
 
 void uEnemy::sync() {
@@ -439,8 +534,37 @@ cpErosionSuperEnemy* uEnemy::getErosionEnemySuper() const {
 }
 
 __attribute__((weak)) void uEnemy::callbackFall() {
-    DDON_STUB("uEnemy::callbackFall")
-    /* stub */
+    if (isDead()) {
+        getActionRequestPtr()->mFallAction = static_cast<u32>(-1);
+    }
+    if (isMaster() && (mObjStatus & 0x4ul) != 0) {
+        u32 actNo = getOcdCtrlPtr() != nullptr ? getOcdCtrlPtr()->getFallReaction() : static_cast<u32>(-1);
+        if (actNo != static_cast<u32>(-1)) {
+            getActionRequestPtr()->mFallAction = 0x2067u;
+            getActionRequestPtr()->mLandAction = actNo;
+        } else if ((mObjStatus & 0x80000000ul) != 0) {
+            getActionRequestPtr()->mFallAction = 0x2067u;
+            actNo = mpReaction != nullptr ? mpReaction->callbackDown(nullptr) : static_cast<u32>(-1);
+            if (actNo == static_cast<u32>(-1)) {
+                actNo = subActSelectDmgChanceDown(nullptr);
+            // workaround
+            } else if ((reinterpret_cast<const u8*>(mpReaction)[0x70] & cpReaction::FLG_TURN_TO_ATTAKER) != 0) {
+                decideDamageReactionOnlyFront(nullptr, actNo, true);
+            }
+            getActionRequestPtr()->mLandAction = actNo;
+        } else if ((mObjStatus & 0x20000ul) != 0) {
+            getActionRequestPtr()->mFallAction = 0x2067u;
+            actNo = mpReaction != nullptr ? mpReaction->callbackShake(nullptr) : static_cast<u32>(-1);
+            if (actNo == static_cast<u32>(-1)) {
+                actNo = subActSelectDmgShake(nullptr);
+            }
+            getActionRequestPtr()->mLandAction = actNo;
+        }
+    }
+    uCharacter::callbackFall();
+    if (mpEnemyThink != nullptr) {
+        mpEnemyThink->mcThink.startMainThinkTbl();
+    }
 }
 
 void uEnemy::callbackAltitudeFall() {

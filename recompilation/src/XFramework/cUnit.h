@@ -20,6 +20,7 @@ class cCamImpBase;
 class cContextPlayerInfo;
 class cDamageMsg;
 class cDraw;
+class cGUIUtility;
 class cParticle;
 class cParticleGenerator;
 class cQuestPersonalData;
@@ -30,6 +31,7 @@ class cpErosionSuperEnemy;
 class cpIKCtrl;
 class cpJob02;
 class cpJob06;
+class cpOmHakuryuu;
 class sCamera;
 class sCollision;
 class sControlManager;
@@ -63,21 +65,29 @@ class uGUI;
 class uGUIArisenCard;
 class uGUIBase;
 class uGUIBazaar;
+class uGUICaplinkMenuBase;
 class uGUICharacterEdit;
+class uGUICraft;
+class uGUIDogmaOrb;
+class uGUIGPShop;
 class uGUIPawnReview;
 class uGUIPopRmcQuestInfo;
 class uGUIRankUp;
 class uGUISkill;
 class uGUISkillLvUp;
+class uGUIWarehouseSelect;
 class uGrassWindDirection;
 class uGrassWindPoint;
 class uHuman;
 class uHumanEnemy;
+class uLantern;
 class uLight;
 class uModel;
 class uMovie;
 class uOmShell;
 class uOmSwingModel;
+class uResidingCallDraw;
+class uRigidBody;
 class uScheduler;
 class uScrollCollisionGeometry;
 class uScrollCollisionGeometryGroupModel;
@@ -120,6 +130,7 @@ class cUnit : public MtObject
     friend class cCamImpBase;
     friend class cContextPlayerInfo;
     friend class cDamageMsg;
+    friend class cGUIUtility;
     friend class cParticle;
     friend class cParticleGenerator;
     friend class cQuestPersonalData;
@@ -130,6 +141,7 @@ class cUnit : public MtObject
     friend class cpIKCtrl;
     friend class cpJob02;
     friend class cpJob06;
+    friend class cpOmHakuryuu;
     friend class sCamera;
     friend class sCollision;
     friend class sControlManager;
@@ -163,21 +175,29 @@ class cUnit : public MtObject
     friend class uGUIArisenCard;
     friend class uGUIBase;
     friend class uGUIBazaar;
+    friend class uGUICaplinkMenuBase;
     friend class uGUICharacterEdit;
+    friend class uGUICraft;
+    friend class uGUIDogmaOrb;
+    friend class uGUIGPShop;
     friend class uGUIPawnReview;
     friend class uGUIPopRmcQuestInfo;
     friend class uGUIRankUp;
     friend class uGUISkill;
     friend class uGUISkillLvUp;
+    friend class uGUIWarehouseSelect;
     friend class uGrassWindDirection;
     friend class uGrassWindPoint;
     friend class uHuman;
     friend class uHumanEnemy;
+    friend class uLantern;
     friend class uLight;
     friend class uModel;
     friend class uMovie;
     friend class uOmShell;
     friend class uOmSwingModel;
+    friend class uResidingCallDraw;
+    friend class uRigidBody;
     friend class uScheduler;
     friend class uScrollCollisionGeometry;
     friend class uScrollCollisionGeometryGroupModel;
@@ -492,6 +512,10 @@ inline void* cUnit::cHardwareDispCtrl::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void cUnit::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cUnit::DTI)->memFree(p_addr);
+}
 
 inline void cUnit::cHardwareDispCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cUnit::cHardwareDispCtrl::DTI)->memFree(p_addr);

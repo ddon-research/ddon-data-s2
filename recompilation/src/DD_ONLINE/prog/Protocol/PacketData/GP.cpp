@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "GP.h"
 #include "Common.h"
 #include "../../../../MT/MtAllocator.h"
@@ -30,7 +31,6 @@ inline CDataCAPtoGPChangeElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 CDataCAPtoGPChangeElement::MyDTI CDataCAPtoGPChangeElement::DTI("CDataCAPtoGPChangeElement", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 MtObject* CDataCAPtoGPChangeElement::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataCAPtoGPChangeElement;
 }
 
@@ -51,7 +51,6 @@ inline CDataGPCourseAvailable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 CDataGPCourseAvailable::MyDTI CDataGPCourseAvailable::DTI("CDataGPCourseAvailable", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataGPCourseAvailable::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataGPCourseAvailable;
 }
 
@@ -163,7 +162,6 @@ inline CDataGPEditVoiceBuyHistory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 CDataGPEditVoiceBuyHistory::MyDTI CDataGPEditVoiceBuyHistory::DTI("CDataGPEditVoiceBuyHistory", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
 
 MtObject* CDataGPEditVoiceBuyHistory::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataGPEditVoiceBuyHistory;
 }
 

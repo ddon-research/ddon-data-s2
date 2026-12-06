@@ -32,6 +32,7 @@ class MtSphere;
 class MtUI;
 class MtVector3;
 class MtVector4;
+class cConeVolume;
 class cConvexBoundingVolume;
 class cDraw;
 class cSphereVolume;
@@ -45,6 +46,7 @@ class uPointLight;
 // Declarations
 class uPointShadow;
 class uShadow;
+class uSpotShadow;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -63,6 +65,7 @@ class uShadow : public cUnit
 {
     friend class sShadow;
     friend class uPointShadow;
+    friend class uSpotShadow;
 public:
     enum SHADOW_MAP_TYPE
     {
@@ -408,6 +411,80 @@ public:
     static MyDTI DTI;
 };
 
+class uSpotShadow : public uShadow
+{
+public:
+    class MyDTI;
+    struct DynamicState;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    struct DynamicState
+    {
+    public:
+        MtVector3 mLightPos;  // offset: 0x0
+        MtVector3 mLightDir;  // offset: 0x10
+        f32 mLightCone;  // offset: 0x20
+        f32 mLightSpread;  // offset: 0x24
+        MtOBB mRangeOBB;  // offset: 0x30
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uSpotShadow();
+    virtual ~uSpotShadow();
+    virtual void moveAfter();  // vtable slot 10
+    virtual void createProperty(MtPropertyList& s);  // vtable slot 4
+    virtual MtUI* createUI(MtProperty& prop);  // vtable slot 2
+    virtual void applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset);  // vtable slot 15
+    virtual bool isShadowed(const MtSphere& boundary) const;  // vtable slot 24
+    virtual bool getLimitRangeOBB(MtOBB* obb) const;  // vtable slot 25
+    virtual void setLimitRangeOBB(const MtOBB& obb);  // vtable slot 26
+    virtual MtSphere getBoundingSphere() const;  // vtable slot 27
+private:
+    static void allocateShadowMap(u32 shadowMapType, u32 mapSize, nDraw::Texture* * depthMap, nDraw::Texture* * tempMap, nDraw::Texture* * depthStencil, bool cache, sShadow::SharedTexture& sharedTexture, u32& rt_offset, u32& ds_offset, bool scratch, u32& rtOffsetScratch, u32& dsOffsetScratch);
+    static void allocateSharedTexture(u32 mapNum, sShadow::SharedTexture& sharedTexture, u32 shadowMapType, u32 mapSize, bool cache, u32 cachedViewNum, bool scratch, u32& rtOffsetScratch, u32& dsOffsetScratch);
+    void drawSpot(cDraw* pdraw);
+    void restoreShadowMapFromCache(cDraw* pdraw);
+    virtual void createShadowMap();  // vtable slot 28
+    virtual void releaseShadowMapSub();  // vtable slot 29
+    virtual void drawSub(cDraw* pdraw);  // vtable slot 30
+    virtual void setupCasterDrawContext(cDraw* pdraw);  // vtable slot 31
+    virtual void makeMipMap(cDraw* pdraw, nDraw::Texture* pdepth, nDraw::Texture* ptemp);  // vtable slot 32
+    virtual bool getBoundingVolume(cConvexBoundingVolume* * volume) const;  // vtable slot 33
+    virtual void beginBranchCaster(cDraw* pdraw, uShadow::ShadowMap& shadowMap);  // vtable slot 35
+    virtual bool checkValidShadowMapCacheSub();  // vtable slot 36
+    virtual void setupViewIndependentReceiveState(uShadow::ShadowViewIndependentReceiveState& state) const;  // vtable slot 37
+    virtual void setupViewDependentReceiveState(cDraw* pdraw, uShadow::ShadowReceiveParam& param, bool enableFrustum);  // vtable slot 38
+private:
+    MtVector3 mLightPos;  // offset: 0x1b0
+    MtVector3 mLightDir;  // offset: 0x1c0
+    f32 mLightCone;  // offset: 0x1d0
+    f32 mLightSpread;  // offset: 0x1d4
+    MtOBB mRangeOBB;  // offset: 0x1e0
+    cConeVolume mVolume;  // offset: 0x230
+    DynamicState mStateCache;  // offset: 0x2f0
+    sShadow::SharedTexture mSharedTexture;  // offset: 0x370
+public:
+    static MyDTI DTI;
+};
+
 class uPointShadow : public uShadow
 {
 public:
@@ -552,6 +629,10 @@ inline void* uShadow::cHardwareDispCtrlShadow::operator new(size_t sz, void* p_a
     return p_addr;
 }
 
+inline void* uSpotShadow::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -566,4 +647,8 @@ inline void uShadow::operator delete(void* p_addr) {
 
 inline void uShadow::cHardwareDispCtrlShadow::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uShadow::cHardwareDispCtrlShadow::DTI)->memFree(p_addr);
+}
+
+inline void uSpotShadow::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uSpotShadow::DTI)->memFree(p_addr);
 }

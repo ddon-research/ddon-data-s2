@@ -10,6 +10,7 @@
 #include "cpActionSelect.h"
 #include "cpInput.h"
 #include "../../generated/shared/nDDOMath.h"
+#include "rJumpParamTbl.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
 #ifndef DDON_STUB

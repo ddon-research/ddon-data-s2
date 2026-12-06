@@ -3,6 +3,7 @@
 #include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 #include "MtString.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

@@ -6,6 +6,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cUnit.h"
+#include "cWallHitInfo.h"
 #include "cpComponent.h"
 #include "sWorkRate.h"
 #include "uDDOModel.h"

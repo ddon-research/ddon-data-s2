@@ -1,7 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIMissionResult.h"
 #include "Protocol/PacketData/Common.h"
+#include "Protocol/PacketData/GP.h"
 #include "../../generated/shared/GpCourseEffect.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -21,6 +23,7 @@
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "rItemList.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sGame.h"
@@ -488,7 +491,7 @@ void uGUIMissionResult::setRewardTab() {
         for (unsigned int i4_3 = 0;;) {
             MtObject* t15 = mChargeEffectEnableList.getBuffer()[static_cast<int>(i4_3)];
             mResultData.mIsCharge = true;
-            mCharge.addData(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t15) + 12), 96u, static_cast<MT_CTSTR>(nullptr));
+            mCharge.addData(static_cast<cChargeEffectInfo*>(t15)->mEffectId, 96u, static_cast<MT_CTSTR>(nullptr));
             if (enableEffectNum != (i4_3 + 1u)) {
                 i4_3 += 1u;
             } else {

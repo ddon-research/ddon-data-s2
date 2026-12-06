@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "sClanKyoten.h"
+#include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,6 +14,8 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "cTalkMsgData.h"
+#include "../../XFramework/rGUIMessage.h"
+#include "rMsgSet.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"

@@ -146,12 +146,18 @@ inline void* CDataUIListElement::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataUIListElement::CDataUIListElement() {
+    this->m_ullTime = 0;
+    this->m_unArgNum3 = 0;
+    this->m_unArgNum1 = 0;
+    this->m_unArgNum2 = 0;
+}
+
 inline void* CDataUIListElementChild::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataUIListElementChild::CDataUIListElementChild() {
-    this->m_unArgNum1 = 0;
+inline CDataUIListElementChild::CDataUIListElementChild() : m_unArgNum1(0u) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -167,4 +173,36 @@ inline MtAllocator* CDataUIListElement::getAllocator() {
 
 inline MtAllocator* CDataUIListElementChild::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataUIListElementChild::DTI);
+}
+
+template <> inline int nPacket::Read<CDataUIListCommand>(CPacket& packet, CDataUIListCommand& d) {
+    if (::nPacket::Read(packet, d.m_unCommand) != 0) {
+        return ::nPacket::Read(packet, d.m_unCommandResult) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataUIListElementChild>(CPacket& packet, CDataUIListElementChild& d) {
+    if (::nPacket::Read(packet, d.m_unArgNum1) != 0) {
+        return ::nPacket::Read(packet, d.m_wstrText1) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataUIListElement>(CPacket& packet, CDataUIListElement& d) {
+    if (::nPacket::Read(packet, d.m_wstrText1) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrText2) != 0) {
+            if (::nPacket::Read(packet, d.m_unArgNum1) != 0) {
+                if (::nPacket::Read(packet, d.m_unArgNum2) != 0) {
+                    if (::nPacket::Read(packet, d.m_unArgNum3) != 0) {
+                        if (::nPacket::Read(packet, d.m_ullTime) != 0) {
+                            return ::nPacket::Read(packet, d.m_List) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

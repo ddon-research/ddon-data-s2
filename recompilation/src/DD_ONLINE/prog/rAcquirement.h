@@ -418,9 +418,7 @@ inline void* rAcquirement::cAbilityAddData::operator new(size_t sz, void* p_addr
     return p_addr;
 }
 
-inline rAcquirement::cAbilityAddData::cAbilityAddData() {
-    this->mId = 0;
-    this->mSortCategory = 0;
+inline rAcquirement::cAbilityAddData::cAbilityAddData() : mId(static_cast<u16>(0)), mSortCategory(static_cast<u8>(0)) {
     this->mLvArray.::MtArray::mAutoDelete = true;
 }
 
@@ -451,10 +449,7 @@ inline void* rAcquirement::cCustomSkillData::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
-inline rAcquirement::cCustomSkillData::cCustomSkillData() {
-    this->mId = 0;
-    this->mMsgNameIndex = 0;
-    this->mIconId = 0;
+inline rAcquirement::cCustomSkillData::cCustomSkillData() : mId(static_cast<u16>(0)), mMsgNameIndex(static_cast<u16>(0)), mIconId(static_cast<u16>(0)) {
     this->mLvArray.::MtArray::mAutoDelete = true;
 }
 

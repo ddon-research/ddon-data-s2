@@ -1,7 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_kernel.h>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "MtNetRanking.h"
 #include "MtAllocator.h"
 #include "MtDTI.h"
@@ -14,6 +16,7 @@
 #include "MtNetObject.h"
 #include "MtNetRequest.h"
 #include "MtObject.h"
+#include "MtProfiler.h"
 #include "MtProperty.h"
 #include "MtPropertyList.h"
 #include "MtSynchronize.h"

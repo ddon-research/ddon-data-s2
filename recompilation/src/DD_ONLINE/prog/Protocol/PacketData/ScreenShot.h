@@ -61,8 +61,7 @@ inline void* CDataScreenShotCategory::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataScreenShotCategory::CDataScreenShotCategory() {
-    this->m_unId = 0;
+inline CDataScreenShotCategory::CDataScreenShotCategory() : m_unId(0u) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -70,4 +69,11 @@ inline CDataScreenShotCategory::CDataScreenShotCategory() {
 
 inline MtAllocator* CDataScreenShotCategory::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataScreenShotCategory::DTI);
+}
+
+template <> inline int nPacket::Read<CDataScreenShotCategory>(CPacket& packet, CDataScreenShotCategory& d) {
+    if (::nPacket::Read(packet, d.m_unId) != 0) {
+        return ::nPacket::Read(packet, d.m_wstrName) != 0;
+    }
+    return 0;
 }

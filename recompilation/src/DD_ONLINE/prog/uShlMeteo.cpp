@@ -106,7 +106,7 @@ void cShlParamMeteoCtrl::createPropertySE(MtPropertyList& s) {
 void cShlParamMeteoCtrl::copy(const cShlParamBase* pParamBase) {
     // Approximate from the ELF
     this->cShlParamBase::copy(pParamBase);
-    isOwnerScaleOffset = static_cast<bool>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pParamBase) + 352));
+    isOwnerScaleOffset = *reinterpret_cast<const bool*>(reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(pParamBase) + 352));
     generatorOption = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pParamBase) + 392);
     if (shlList.mLength != 0) {
         u32 v0_0 = shlList.mLength;
@@ -141,7 +141,6 @@ inline cShlParamMeteoCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cShlParamMeteoCtrl::MyDTI cShlParamMeteoCtrl::DTI("cShlParamMeteoCtrl", &::cShlParamGenerator::DTI, 400ul, 0u, 0u);
 
 MtObject* cShlParamMeteoCtrl::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamMeteoCtrl;
 }
 

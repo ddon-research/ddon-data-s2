@@ -1,10 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "cNetLoginServer.h"
 #include "Protocol/LoginSession/C2L.h"
 #include "Protocol/PacketData/Character.h"
 #include "Protocol/PacketData/CharacterParam.h"
 #include "../../generated/shared/Error.h"
+#include "Protocol/PacketData/GP.h"
 #include "Protocol/PacketData/Item.h"
 #include "Protocol/LoginSession/L2C.h"
 #include "Protocol/PacketData/Message.h"
@@ -30,6 +33,7 @@
 #include "cPacket.h"
 #include "cSeedServerConnection.h"
 #include "nCharacterData.h"
+#include "nDDOUtility.h"
 #include "nDialog.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
@@ -633,28 +637,124 @@ BOOL cSeedLoginSvConnection::OnPacket_L2C_NONE(CPacket* pPacket) {
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_PING_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_PING_RES")
-    return {};
+    nLoginSession::CPacket_L2C_PING_RES packet;
+    if (packet.ReadPacket(pPacket) == 0) {
+        return 0;
+    }
+    s32 tmpErr = packet.Error() ? packet.Error() : packet.Result();
+    cNetLoginServer* t1 = getManager();
+    t1->mErrorCode[cNetLoginServer::COM_PING] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        t1->mStatus[cNetLoginServer::COM_PING] = sNetworkExt::NET_STAT_ERROR;
+        if (!t1->mIsNgErrorDialog[cNetLoginServer::COM_PING]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        t1->mStatus[cNetLoginServer::COM_PING] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    t1 = getManager();
+    if (packet.Result() == 0) {
+        MtNetTime::Total t2 = MtNetTime::mInstance.getTotalTime() - t1->mLastSendPingTime;
+        t1->mAverageRTT = (t1->mAverageRTT + t2) >> 1;
+        if (t2 > t1->mMaxRTT) {
+            t1->mMaxRTT = t2;
+        }
+    }
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_LOGIN_RES")
-    return {};
+    nLoginSession::CPacket_L2C_LOGIN_RES packet;
+    if (packet.ReadPacket(pPacket) == 0) {
+        return 0;
+    }
+    s32 tmpErr = packet.Error() ? packet.Error() : packet.m_nResult;
+    cNetLoginServer* t1 = getManager();
+    t1->mErrorCode[cNetLoginServer::COM_LOGIN] = static_cast<nError::ERROR_CODE>(tmpErr);
+    t1->mStatus[cNetLoginServer::COM_LOGIN] = tmpErr != 0 ? sNetworkExt::NET_STAT_ERROR : sNetworkExt::NET_STAT_SUCCESS;
+    if (packet.m_nResult == 0) {
+        // workaround
+        mGuardData.mIsLoginSuccess = true;
+        memset(mGuardData.mSessionKey, 0, sizeof(mGuardData.mSessionKey));
+        // workaround
+        memcpy(static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->mGuardData.mReqLogin_OneTimeToken, packet.OnetimeToken(), sizeof(cNetLoginServer::cGuardData::mReqLogin_OneTimeToken));
+    }
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGOUT_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_LOGOUT_RES")
-    return {};
+    nLoginSession::CPacket_L2C_LOGOUT_RES packet;
+    
+    if (!packet.ReadPacket(pPacket)) {
+        return 0;
+    }
+    
+    s32 tmpErr = packet.Error() ? packet.Error() : packet.Result();
+    getManager()->mErrorCode[cNetLoginServer::COM_LOGOUT] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        getManager()->mStatus[cNetLoginServer::COM_LOGOUT] = sNetworkExt::NET_STAT_ERROR;
+        if (!getManager()->mIsNgErrorDialog[cNetLoginServer::COM_LOGOUT]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        getManager()->mStatus[cNetLoginServer::COM_LOGOUT] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    
+    if (packet.Result() == 0) {
+        mGuardData.mIsLoginSuccess = false;
+        __builtin_memset(mGuardData.mSessionKey, 0, sizeof(mGuardData.mSessionKey));
+        getManager()->mStatus[cNetLoginServer::COM_LOGIN] = sNetworkExt::NET_STAT_NONE;
+    }
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_GAME_SERVER_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_GET_GAME_SERVER_LIST_RES")
-    return {};
+    if (mpGetGameServerListPacket != nullptr) {
+        delete mpGetGameServerListPacket;
+        mpGetGameServerListPacket = nullptr;
+    }
+    nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES& packet = *new (16u) nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES;
+    mpGetGameServerListPacket = &packet;
+    if (packet.ReadPacket(pPacket) == 0) {
+        if (mpGetGameServerListPacket != nullptr) {
+            delete mpGetGameServerListPacket;
+            mpGetGameServerListPacket = nullptr;
+        }
+        return 0;
+    }
+    s32 tmpErr = packet.Error() ? packet.Error() : packet.Result();
+    cNetLoginServer* t1 = getManager();
+    t1->mErrorCode[cNetLoginServer::COM_GET_GAME_SERVER_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        t1->mStatus[cNetLoginServer::COM_GET_GAME_SERVER_LIST] = sNetworkExt::NET_STAT_ERROR;
+        if (!t1->mIsNgErrorDialog[cNetLoginServer::COM_GET_GAME_SERVER_LIST]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        t1->mStatus[cNetLoginServer::COM_GET_GAME_SERVER_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_GAME_SESSION_KEY_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_GET_GAME_SESSION_KEY_RES")
-    return {};
+    nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES packet;
+    if (packet.ReadPacket(pPacket) == 0) {
+        return 0;
+    }
+    s32 tmpErr = packet.Error() ? packet.Error() : packet.m_nResult;
+    cNetLoginServer* t1 = getManager();
+    t1->mErrorCode[cNetLoginServer::COM_GET_GAME_SESSION_KEY] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        t1->mStatus[cNetLoginServer::COM_GET_GAME_SESSION_KEY] = sNetworkExt::NET_STAT_ERROR;
+        if (!t1->mIsNgErrorDialog[cNetLoginServer::COM_GET_GAME_SESSION_KEY]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        t1->mStatus[cNetLoginServer::COM_GET_GAME_SESSION_KEY] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    // workaround
+    memcpy(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLoginData.mSessionKey, packet.SessionKey(), sizeof(cNetGameServer::LoginData::mSessionKey));
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_SERVER_CERT_NOTICE(CPacket* pPacket) {
@@ -668,8 +768,24 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_CLIENT_CHALLENGE
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_RES")
-    return {};
+    nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES packet;
+    s32& t2 = reinterpret_cast<s32&>(reinterpret_cast<char*>(&packet)[0xc]);
+    
+    if (!packet.ReadPacket(pPacket)) {
+        return 0;
+    }
+    
+    s32 tmpErr = packet.Error() ? packet.Error() : t2;
+    getManager()->mErrorCode[cNetLoginServer::COM_GET_ERROR_MESSAGE_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        getManager()->mStatus[cNetLoginServer::COM_GET_ERROR_MESSAGE_LIST] = sNetworkExt::NET_STAT_ERROR;
+        if (!getManager()->mIsNgErrorDialog[cNetLoginServer::COM_GET_ERROR_MESSAGE_LIST]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        getManager()->mStatus[cNetLoginServer::COM_GET_ERROR_MESSAGE_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    return 1;
 }
 
 BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC(CPacket* pPacket) {
@@ -683,8 +799,30 @@ BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC(CPacket* pP
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_LOGIN_SETTING_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_GET_LOGIN_SETTING_RES")
-    return {};
+    if (mpGetGameSettingPacket != nullptr) {
+        delete mpGetGameSettingPacket;
+        mpGetGameSettingPacket = nullptr;
+    }
+    nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES& packet = *new (16u) nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES;
+    mpGetGameSettingPacket = &packet;
+    if (packet.ReadPacket(pPacket) == 0) {
+        if (mpGetGameSettingPacket != nullptr) {
+            delete mpGetGameSettingPacket;
+            mpGetGameSettingPacket = nullptr;
+        }
+        return 0;
+    }
+    s32 tmpErr = packet.Error() ? packet.Error() : packet.Result();
+    getManager()->mErrorCode[cNetLoginServer::COM_GET_GAME_SETTING] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        getManager()->mStatus[cNetLoginServer::COM_GET_GAME_SETTING] = sNetworkExt::NET_STAT_ERROR;
+        if (!getManager()->mIsNgErrorDialog[cNetLoginServer::COM_GET_GAME_SETTING]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        getManager()->mStatus[cNetLoginServer::COM_GET_GAME_SETTING] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    return 1;
 }
 
 BOOL cSeedLoginSvConnection::OnPacket_L2C_GP_COURSE_GET_INFO_RES(CPacket* pPacket) {
@@ -717,31 +855,84 @@ BOOL cSeedLoginSvConnection::OnPacket_L2C_GP_COURSE_GET_INFO_RES(CPacket* pPacke
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_CHARACTER_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_GET_CHARACTER_LIST_RES")
-    return {};
+    if (mpGetCharacterListPacket != nullptr) {
+        delete mpGetCharacterListPacket;
+        mpGetCharacterListPacket = nullptr;
+    }
+    
+    nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES& packet =
+        *new (16u) nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES;
+    // workaround
+    auto* t1 = reinterpret_cast<unsigned char*>(&packet);
+    alignas(nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES) unsigned char t2[sizeof(packet)];
+    new (static_cast<void*>(t2)) nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES;
+    reinterpret_cast<u16&>(t1[0x8]) = 0;
+    reinterpret_cast<s32&>(t1[0xc]) = 0;
+    reinterpret_cast<u32&>(t1[0x18]) = 0;
+    reinterpret_cast<u32&>(t1[0x1c]) = 0;
+    reinterpret_cast<bool&>(t1[0x20]) = false;
+    reinterpret_cast<MtObject**&>(t1[0x28]) = nullptr;
+    __builtin_memcpy(t1 + 0x10, t2 + 0x10, sizeof(void*));
+    reinterpret_cast<bool&>(t1[0x30]) = false;
+    mpGetCharacterListPacket = &packet;
+    
+    if (packet.ReadPacket(pPacket)) {
+        s32 tmpErr = packet.Error() ? packet.Error() : packet.Result();
+        getManager()->mErrorCode[cNetLoginServer::COM_GET_CHAR_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr != 0) {
+            getManager()->mStatus[cNetLoginServer::COM_GET_CHAR_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!getManager()->mIsNgErrorDialog[cNetLoginServer::COM_GET_CHAR_LIST]) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+            }
+        } else {
+            getManager()->mStatus[cNetLoginServer::COM_GET_CHAR_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        }
+    
+        if (packet.Result() == 0) {
+            // workaround
+            auto& t3 = reinterpret_cast<MtTypedArray<CDataCharacterListInfo>&>(t1[0x10]);
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->setCharacterList(t3);
+        }
+        return 1;
+    }
+    
+    if (mpGetCharacterListPacket != nullptr) {
+        delete mpGetCharacterListPacket;
+        mpGetCharacterListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CHARACTER_ID_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CHARACTER_ID_RES")
-    return {};
+    nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES packet;
+    if (packet.ReadPacket(pPacket) == 0) {
+        return 0;
+    }
+    s32 tmpErr = packet.Error() ? packet.Error() : packet.m_nResult;
+    cNetLoginServer* t6 = getManager();
+    t6->mErrorCode[cNetLoginServer::COM_DECIDE_CHAR_ID] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        t6->mStatus[cNetLoginServer::COM_DECIDE_CHAR_ID] = sNetworkExt::NET_STAT_ERROR;
+        if (!t6->mIsNgErrorDialog[cNetLoginServer::COM_DECIDE_CHAR_ID]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        t6->mStatus[cNetLoginServer::COM_DECIDE_CHAR_ID] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    getManager()->mLoginWaitNum = packet.WaitNum();
+    getManager()->mStatus[cNetLoginServer::COM_DECIDE_CHAR_WAIT] = sNetworkExt::NET_STAT_NONE;
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CANCEL_CHARACTER_RES(CPacket* pPacket) {
     nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES packet;
-    u16& t1 = reinterpret_cast<u16&>(reinterpret_cast<char*>(&packet)[0x8]);
     s32& t2 = reinterpret_cast<s32&>(reinterpret_cast<char*>(&packet)[0xc]);
-    bool& t3 = reinterpret_cast<bool&>(reinterpret_cast<char*>(&packet)[0x10]);
     
-    if (!nPacket::Read(*pPacket, t1)) {
-        return 0;
-    }
-    if (nPacket::Read(*pPacket, t2)) {
-        t3 = true;
-    } else if (!t1) {
+    if (!packet.ReadPacket(pPacket)) {
         return 0;
     }
     
-    s32 tmpErr = t1 ? t1 : t2;
+    s32 tmpErr = packet.Error() ? packet.Error() : t2;
     getManager()->mErrorCode[cNetLoginServer::COM_DECIDE_CANCEL_CHAR] = static_cast<nError::ERROR_CODE>(tmpErr);
     if (tmpErr != 0) {
         getManager()->mStatus[cNetLoginServer::COM_DECIDE_CANCEL_CHAR] = sNetworkExt::NET_STAT_ERROR;
@@ -755,33 +946,130 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DECIDE_CANCEL_CH
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_LOGIN_WAIT_NUM_NTC(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_LOGIN_WAIT_NUM_NTC")
-    return {};
+    nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC packet;
+    if (packet.ReadPacket(pPacket) == 0) {
+        return 0;
+    }
+    getManager()->mLoginWaitNum = packet.WaitNum();
+    cNetLoginServer* t1 = getManager();
+    t1->mCreateCharacterUpdateTime = MtNetTime::mInstance.getTotalTime();
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER_DATA_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER_DATA_RES")
-    return {};
+    nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES packet;
+    if (packet.ReadPacket(pPacket) == 0) {
+        return 0;
+    }
+    s32 tmpErr = packet.Error() ? packet.Error() : packet.m_nResult;
+    cNetLoginServer* t6 = getManager();
+    t6->mErrorCode[cNetLoginServer::COM_CREATE_CHAR] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        t6->mStatus[cNetLoginServer::COM_CREATE_CHAR] = sNetworkExt::NET_STAT_ERROR;
+        if (!t6->mIsNgErrorDialog[cNetLoginServer::COM_CREATE_CHAR]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        t6->mStatus[cNetLoginServer::COM_CREATE_CHAR] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    cNetLoginServer* t7 = getManager();
+    t7->mLoginWaitNum = packet.WaitNum();
+    t7->mCreateCharacterUpdateTime = MtNetTime::mInstance.getTotalTime();
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER_DATA_NTC(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_CREATE_CHARACTER_DATA_NTC")
-    return {};
+    nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC packet;
+    if (packet.ReadPacket(pPacket) == 0) {
+        return 0;
+    }
+    if (packet.Result() != 0) {
+        getManager()->mStatus[cNetLoginServer::COM_CREATE_CHAR] = sNetworkExt::NET_STAT_ERROR;
+        getManager()->mErrorCode[cNetLoginServer::COM_CREATE_CHAR] = static_cast<nError::ERROR_CODE>(packet.Result());
+        getManager()->reqErrorDialog(cNetLoginServer::COM_CREATE_CHAR, packet.Result());
+    }
+    cNetLoginServer* t1 = getManager();
+    t1->mLoginWaitNum = 0;
+    t1->mIsWaitCreateCharacter = false;
+    t1->setNewCharacterId(packet.CharacterID());
+    t1->mCreateCharacterUpdateTime = MtNetTime::mInstance.getTotalTime();
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_DELETE_CHARACTER_INFO_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_DELETE_CHARACTER_INFO_RES")
-    return {};
+    nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES packet;
+    if (!packet.ReadPacket(pPacket)) {
+        return 0;
+    }
+    
+    // workaround
+    s32 tmpErr = packet.Error() ? packet.Error() : *static_cast<const s32*>(static_cast<const void*>(&static_cast<const char*>(static_cast<const void*>(&packet))[0xc]));
+    getManager()->mErrorCode[cNetLoginServer::COM_DELETE_CHAR] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        getManager()->mStatus[cNetLoginServer::COM_DELETE_CHAR] = sNetworkExt::NET_STAT_ERROR;
+        if (!getManager()->mIsNgErrorDialog[cNetLoginServer::COM_DELETE_CHAR]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        getManager()->mStatus[cNetLoginServer::COM_DELETE_CHAR] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_NEXT_CONNECT_SERVER_NTC(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_NEXT_CONNECT_SERVER_NTC")
-    return {};
+    nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC* ptr = new (16u) nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC;
+    nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC& packet = *ptr;
+    if (packet.ReadPacket(pPacket) == 0) {
+        delete ptr;
+        return 0;
+    }
+    if (packet.Result() != 0) {
+        s32 tmpErr = packet.Error() ? packet.Error() : packet.Result();
+        cNetLoginServer* t1 = getManager();
+        t1->mErrorCode[cNetLoginServer::COM_DECIDE_CHAR_WAIT] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr != 0) {
+            t1->mStatus[cNetLoginServer::COM_DECIDE_CHAR_WAIT] = sNetworkExt::NET_STAT_ERROR;
+            if (!t1->mIsNgErrorDialog[cNetLoginServer::COM_DECIDE_CHAR_WAIT]) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+            }
+        } else {
+            t1->mStatus[cNetLoginServer::COM_DECIDE_CHAR_WAIT] = sNetworkExt::NET_STAT_SUCCESS;
+        }
+        delete ptr;
+        return 1;
+    }
+    if (packet.m_ucCounter != getManager()->mDecideCharReqHandle) {
+        delete ptr;
+        return 1;
+    }
+    if (mpNextConnectServerPacket != nullptr) {
+        delete mpNextConnectServerPacket;
+        mpNextConnectServerPacket = nullptr;
+    }
+    mpNextConnectServerPacket = ptr;
+    cNetLoginServer* t2 = getManager();
+    t2->setIsWaitDecideCharacter(false);
+    s32 tmpErr = packet.Error() ? packet.Error() : packet.Result();
+    t2->mErrorCode[cNetLoginServer::COM_DECIDE_CHAR_WAIT] = static_cast<nError::ERROR_CODE>(tmpErr);
+    if (tmpErr != 0) {
+        t2->mStatus[cNetLoginServer::COM_DECIDE_CHAR_WAIT] = sNetworkExt::NET_STAT_ERROR;
+        if (!t2->mIsNgErrorDialog[cNetLoginServer::COM_DECIDE_CHAR_WAIT]) {
+            static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+        }
+    } else {
+        t2->mStatus[cNetLoginServer::COM_DECIDE_CHAR_WAIT] = sNetworkExt::NET_STAT_SUCCESS;
+    }
+    return 1;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_EJECTION_NTC(CPacket* pPacket) {
-    DDON_STUB("cSeedLoginSvConnection::OnPacket_L2C_EJECTION_NTC")
-    return {};
+    nLoginSession::CPacket_L2C_EJECTION_NTC packet;
+    BOOL ret = 0;
+    if (packet.ReadPacket(pPacket) != 0) {
+        getManager()->reqSpecialFreeMsg(packet.Message(), true, false);
+        ret = 1;
+    }
+    return ret;
 }
 
 __attribute__((weak)) BOOL cSeedLoginSvConnection::callOnPacketFunc(u32 index, CPacket* pPacket) {
@@ -794,140 +1082,91 @@ u32 cSeedLoginSvConnection::getOnPacketFuncNum() {
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_PING_REQ() {
-    // Approximate from the ELF
+    nLoginSession::CPacket_C2L_PING_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(1)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                return 1;
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
 
-s32 cSeedLoginSvConnection::Send_C2L_LOGIN_REQ(const char* in_strOnetimeToken, u8 in_Platform) {
-    // Approximate from the ELF
+__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_LOGIN_REQ(const char* in_strOnetimeToken, u8 in_Platform) {
+    nLoginSession::CPacket_C2L_LOGIN_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(2)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                if (nPacket::Write(sendPacket, in_strOnetimeToken) != 0) {
-                    if (nPacket::Write(sendPacket, in_Platform) != 0) {
-                        [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                        return 1;
-                    }
-                }
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket, in_strOnetimeToken, in_Platform) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
 
-s32 cSeedLoginSvConnection::Send_C2L_LOGOUT_REQ() {
-    // Approximate from the ELF
+__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_LOGOUT_REQ() {
+    nLoginSession::CPacket_C2L_LOGOUT_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(3)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                return 1;
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_GAME_SESSION_KEY_REQ() {
-    // Approximate from the ELF
+    nLoginSession::CPacket_C2L_GET_GAME_SESSION_KEY_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(5)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                return 1;
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
 
-s32 cSeedLoginSvConnection::Send_C2L_GET_ERROR_MESSAGE_LIST_REQ() {
-    // Approximate from the ELF
+__attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_ERROR_MESSAGE_LIST_REQ() {
+    nLoginSession::CPacket_C2L_GET_ERROR_MESSAGE_LIST_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(7)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                return 1;
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_LOGIN_SETTING_REQ() {
-    // Approximate from the ELF
+    nLoginSession::CPacket_C2L_GET_LOGIN_SETTING_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(8)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                return 1;
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GP_COURSE_GET_INFO_REQ() {
-    // Approximate from the ELF
+    nLoginSession::CPacket_C2L_GP_COURSE_GET_INFO_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(9)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                return 1;
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_GET_CHARACTER_LIST_REQ() {
-    // Approximate from the ELF
+    nLoginSession::CPacket_C2L_GET_CHARACTER_LIST_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(10)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                return 1;
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_DECIDE_CANCEL_CHARACTER_REQ() {
-    // Approximate from the ELF
+    nLoginSession::CPacket_C2L_DECIDE_CANCEL_CHARACTER_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(12)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                return 1;
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
@@ -938,18 +1177,11 @@ __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_CREATE_CHARACTER_DATA
 }
 
 __attribute__((weak)) s32 cSeedLoginSvConnection::Send_C2L_DELETE_CHARACTER_INFO_REQ(u32 in_CharacterID) {
-    // Approximate from the ELF
+    nLoginSession::CPacket_C2L_DELETE_CHARACTER_INFO_REQ sendStream;
     CPacket sendPacket;
-    if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-        if (nPacket::Write(sendPacket, static_cast<u16>(14)) != 0) {
-            if (nPacket::Write(sendPacket, static_cast<u16>(0)) != 0) {
-                if (nPacket::Write(sendPacket, in_CharacterID) != 0) {
-                    [](unsigned short v, void* p) { typedef unsigned short t __attribute__((aligned(1))); *static_cast<t*>(p) = v; }(__builtin_bswap16(static_cast<unsigned short>(sendPacket.m_pWriter - sendPacket.m_pReader)), &(*sendPacket.m_pReader));
-                    Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
-                    return 1;
-                }
-            }
-        }
+    if (sendStream.WritePacket(&sendPacket, in_CharacterID) != 0) {
+        Send(reinterpret_cast<char*>(sendPacket.m_pReader), static_cast<DWORD>(sendPacket.m_pWriter - sendPacket.m_pReader));
+        return 1;
     }
     return 0;
 }
@@ -964,4 +1196,16 @@ __attribute__((weak)) MtObject* cSeedLoginSvConnection::MyDTI::newInstance() con
 }
 
 template MtTypedArray<CDataErrorMessage>::~MtTypedArray();
+
+static auto ddon_emit_0x01a3f460 __attribute__((used)) = static_cast<auto (*)(CPacket&, CDataGPCourseInfo&) -> int>(&nPacket::Read<CDataGPCourseInfo>);
+
+static auto ddon_emit_0x01a3f630 __attribute__((used)) = static_cast<auto (*)(CPacket&, CDataLoginSetting&) -> int>(&nPacket::Read<CDataLoginSetting>);
+
+template int nPacket::Read(CPacket&, MtTypedArray<CDataCharacterListInfo>&);
+
+template int nPacket::Read(CPacket&, MtTypedArray<CDataGPCourseInfo>&);
+
+template int nPacket::Read(CPacket&, MtTypedArray<CDataGPCourseEffectParam>&);
+
+template int nPacket::Read(CPacket&, MtTypedArray<CDataErrorMessage>&);
 

@@ -13,6 +13,7 @@
 #include "sEffectExt.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uShlBase.h"
 #include "uShlCustomSpline.h"
 #include "uShlSpline.h"

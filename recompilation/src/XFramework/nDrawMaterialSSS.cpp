@@ -4,15 +4,16 @@
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "cDraw.h"
 #include "nDraw.h"
+#include "nDrawConstantTable.h"
 #include "nDrawMaterial.h"
 #include "nDrawResource.h"
 #include "nDrawTexture.h"
+#include "nGUI.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -132,8 +133,8 @@ inline nDraw::MaterialSSS::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 nDraw::MaterialSSS::MyDTI nDraw::MaterialSSS::DTI("nDraw::MaterialSSS", &::nDraw::Material::DTI, 384ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nDraw::MaterialSSS::MyDTI::newInstance() const {
-    DDON_STUB("nDraw::MaterialSSS::MyDTI::newInstance")
-    return nullptr;
+MtObject* nDraw::MaterialSSS::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nDraw::MaterialSSS;
 }
 

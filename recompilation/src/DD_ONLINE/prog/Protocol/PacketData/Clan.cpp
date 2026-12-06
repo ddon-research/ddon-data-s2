@@ -136,6 +136,7 @@ inline CDataClanJoinRequest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataClanJoinRequest::MyDTI CDataClanJoinRequest::DTI("CDataClanJoinRequest", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* CDataClanJoinRequest::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClanJoinRequest;
 }
 
@@ -260,6 +261,7 @@ inline CDataClanScoutEntrySearchResult::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 CDataClanScoutEntrySearchResult::MyDTI CDataClanScoutEntrySearchResult::DTI("CDataClanScoutEntrySearchResult", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* CDataClanScoutEntrySearchResult::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataClanScoutEntrySearchResult;
 }
 
@@ -276,7 +278,6 @@ inline CDataClanSearchParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataClanSearchParam::MyDTI CDataClanSearchParam::DTI("CDataClanSearchParam", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataClanSearchParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanSearchParam;
 }
 

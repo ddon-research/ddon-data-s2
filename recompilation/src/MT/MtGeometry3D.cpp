@@ -1,8 +1,11 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "MtGeometry3D.h"
+#include "MtCollision.h"
 #include "MtCollisionGjk.h"
 #include "MtDTI.h"
+#include "MtDataReader.h"
+#include "MtDataWriter.h"
 #include "MtMath.h"
 #include "MtObject.h"
 #include "MtPrimitive3D.h"

@@ -4,6 +4,8 @@
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
+#include "../MT/MtPrimitive2D.h"
+#include "../MT/MtPrimitive3D.h"
 #include "cDraw.h"
 #include "cEffect.h"
 #include "cResource.h"
@@ -14,6 +16,7 @@
 #include "sCamera.h"
 #include "sEffect.h"
 #include "sMain.h"
+#include "uCamera.h"
 #include "uCoord.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

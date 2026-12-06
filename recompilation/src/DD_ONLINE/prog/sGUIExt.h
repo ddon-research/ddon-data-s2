@@ -93,13 +93,30 @@ class cGUIObjPolygon;
 class cItemParam;
 class cMenuMatchingProfile;
 class cPcTouchAction;
+class cSeedGameSvConnection;
 class cServerUIClientControl;
 class cTbl2ChatMacro;
 class cTexturePNG;
 class cUnit;
 class cWarpLocation;
 class cpJob02;
+class cpOmAloneWarp;
 class cpOmBase;
+class cpOmBaseEx;
+class cpOmDoor;
+class cpOmFeed;
+class cpOmFell;
+class cpOmJukeBox;
+class cpOmMine;
+class cpOmNoticeBorad;
+class cpOmOneWay;
+class cpOmRanking;
+class cpOmTegakariChk;
+class cpOmText;
+class cpOmTreasureBox;
+class cpOmWarehouse;
+class cpOmWarp;
+class cpOmWeatherNews;
 namespace nGUI { struct ICON_INFO; }
 namespace nGUIExt { struct stMsgAnalyzerWork; }
 namespace nGUIExt { struct stWindowActive; }
@@ -137,6 +154,7 @@ class uGUIAreaMaster;
 class uGUIBase;
 class uGUIBrowserBG;
 class uGUICaplinkImageSelect;
+class uGUICharacter;
 class uGUIChargesHUD;
 class uGUIChat;
 class uGUICommunityList;
@@ -241,8 +259,25 @@ class sGUIExt : public sGUI
     friend class aStage;
     friend class cGUIContentsExecutor;
     friend class cMenuMatchingProfile;
+    friend class cSeedGameSvConnection;
     friend class cpJob02;
+    friend class cpOmAloneWarp;
     friend class cpOmBase;
+    friend class cpOmBaseEx;
+    friend class cpOmDoor;
+    friend class cpOmFeed;
+    friend class cpOmFell;
+    friend class cpOmJukeBox;
+    friend class cpOmMine;
+    friend class cpOmNoticeBorad;
+    friend class cpOmOneWay;
+    friend class cpOmRanking;
+    friend class cpOmTegakariChk;
+    friend class cpOmText;
+    friend class cpOmTreasureBox;
+    friend class cpOmWarehouse;
+    friend class cpOmWarp;
+    friend class cpOmWeatherNews;
     friend class nGUIItem::cItem;
     friend class sGame;
     friend class sScenario;
@@ -253,6 +288,7 @@ class sGUIExt : public sGUI
     friend class uGUIBase;
     friend class uGUIBrowserBG;
     friend class uGUICaplinkImageSelect;
+    friend class uGUICharacter;
     friend class uGUIChat;
     friend class uGUICommunityList;
     friend class uGUIGPShop;
@@ -3414,10 +3450,6 @@ inline const cGUIExtNetMgr::DogmaOrbInfo* sGUIExt::getPawnDogmaOrbInfo() {
 
 inline u32 sGUIExt::getSCMReqMenuIdSCM() {
     return this->mSCM.::sGUIExt::cSCM::getReqMenuIdSCM();
-}
-
-inline bool sGUIExt::isReqTutorialAnnouce() const {
-    return this->mIsReqTutorialAnnouce;
 }
 
 inline s32 sGUIExt::getChatArea() {

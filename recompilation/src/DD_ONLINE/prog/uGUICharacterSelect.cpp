@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUICharacterSelect.h"
 #include "Protocol/PacketData/Character.h"
 #include "Protocol/PacketData/GP.h"

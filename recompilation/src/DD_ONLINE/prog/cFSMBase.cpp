@@ -258,8 +258,11 @@ u32 cFSMBase::getGGFlagNum() const {
 }
 
 __attribute__((weak)) bool cFSMBase::getMyQuestFlag(u32 flagNo) const {
-    DDON_STUB("cFSMBase::getMyQuestFlag")
-    return {};
+    cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(nQuest::QUEST_ID(mQuestId));
+    if (pTask == nullptr) {
+        return false;
+    }
+    return sQuestManagerExt::getInstance()->isQuestFlag(flagNo, pTask->getQuestId());
 }
 
 u32 cFSMBase::getMyQuestFlagNum() {

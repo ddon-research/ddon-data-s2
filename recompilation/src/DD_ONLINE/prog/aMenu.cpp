@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "aMenu.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/Item.h"
@@ -11,11 +13,13 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
+#include "Protocol/PacketData/ServerSetting.h"
 #include "aBase.h"
 #include "aTitle.h"
 #include "../../XFramework/cArea.h"
 #include "cAreaExt.h"
 #include "cCharacterData.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cMenuBase.h"
 #include "cNetGameServer.h"

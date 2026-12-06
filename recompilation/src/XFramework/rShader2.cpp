@@ -5,6 +5,7 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtStream.h"
 #include "cResource.h"
 #include "nDrawShader.h"
 #ifndef DDON_STUB
@@ -65,8 +66,30 @@ __attribute__((weak)) void rShader2::freeStatement(void* pstt) {
 }
 
 __attribute__((weak)) void rShader2::mapVariables(nDraw::VARIABLE* vals, u32 num) {
-    DDON_STUB("rShader2::mapVariables")
-    /* stub */
+    if (vals == nullptr) {
+        return;
+    }
+    
+    nDraw::VARIABLE* pval = vals;
+    for (u32 i = 0; i < num; ++i, ++pval) {
+        pval->annotations = pval->annotations
+            ? reinterpret_cast<nDraw::VARIABLE*>(reinterpret_cast<size_t>(mpHeader) + reinterpret_cast<size_t>(pval->annotations))
+            : nullptr;
+        pval->name = pval->name
+            ? reinterpret_cast<MT_CTSTR>(reinterpret_cast<size_t>(mpHeader->string_pool) + reinterpret_cast<size_t>(pval->name))
+            : nullptr;
+        pval->sname = pval->sname
+            ? reinterpret_cast<MT_CTSTR>(reinterpret_cast<size_t>(mpHeader->string_pool) + reinterpret_cast<size_t>(pval->sname))
+            : nullptr;
+    
+        pval->pinitvalues = pval->pinitvalues
+            ? reinterpret_cast<void*>(reinterpret_cast<size_t>(mpHeader) + reinterpret_cast<size_t>(pval->pinitvalues))
+            : nullptr;
+        if (pval->pinitvalues) {
+            mapInitValues(static_cast<u32*>(pval->pinitvalues), pval);
+        }
+        mapVariables(pval->annotations, pval->annotation_num);
+    }
 }
 
 __attribute__((weak)) void rShader2::mapStatement(void* pstt) {

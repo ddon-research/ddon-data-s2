@@ -14,6 +14,8 @@
 #include "../MT/MtSpline.h"
 #include "../MT/MtStream.h"
 #include "cResource.h"
+#include "rModel.h"
+#include "uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

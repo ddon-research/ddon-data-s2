@@ -10,6 +10,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
+#include "cEfcHandle.h"
 #include "cResPath.h"
 #include "../../XFramework/cResource.h"
 #include "../../generated/shared/nDDOIO.h"
@@ -143,8 +144,33 @@ void cWSCSound::setupCmd(cWeatherScriptIO& io) const {
 }
 
 __attribute__((weak)) bool cWSCSound::updateCmd(cWeatherScriptIO& io) const {
-    DDON_STUB("cWSCSound::updateCmd")
-    return {};
+    cWSCParam* p_param = io.getWSCParam(this);
+    if (p_param == nullptr) {
+        return false;
+    }
+    rSoundRequest* p_res = static_cast<rSoundRequest*>(p_param->mpRes.mpPtr);
+    if (p_res == nullptr || !p_res->isUsage()) {
+        return false;
+    }
+    u32 req_no = mReqNo;
+    if (!sGame::getInstance()->isFadeOut() && p_param->mFree.elems[FREE_IDX_REQ_SE] == REQ_SE_NONE) {
+        static_cast<sSoundExt*>(sSound::getInstance())->requestSe(p_res, req_no, reinterpret_cast<uintptr>(&io), 0u, nullptr, nullptr);
+        if (mReqType == REQ_TYPE_DEF) {
+            return true;
+        }
+        p_param->mFree.elems[FREE_IDX_REQ_SE] = REQ_SE_END;
+    }
+    if (sSound::getInstance()->getSeFreeArea(p_res, req_no, 9u) == 4) {
+        f32 add_vol = io.mReqSoundVolumeAdd - p_param->mFreeF32;
+        if (__builtin_fabsf(add_vol) > (static_cast<f32>(1) / (1u << (sizeof(f32) * 8u - 9u)))) {
+            u32 id = static_cast<u32>(reinterpret_cast<uintptr>(&io));
+            sSound::getInstance()->setSeVolumeRel(p_res, req_no, id, add_vol, true, sSound::VOLUME_MODE_DECIBEL);
+            sSound::getInstance()->setSeEffectVolumeRel(p_res, req_no, id, add_vol, true, sSound::VOLUME_MODE_DECIBEL);
+            sSound::getInstance()->setSeLFEVolumeRel(p_res, req_no, id, add_vol, true, sSound::VOLUME_MODE_DECIBEL);
+            p_param->mFreeF32 = io.mReqSoundVolumeAdd;
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) void cWSCSound::endCmd(cWeatherScriptIO& io) const {
@@ -356,10 +382,10 @@ void cWeatherScriptIO::updatePtr() {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t0 = mWSCParams.getBuffer()[static_cast<int>(i0_3)];
             if (t0 != nullptr) {
-                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 16)) != 0) {
-                    if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(reinterpret_cast<cEfcHandle*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 16)))) {
-                        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 16)) + 96) = 0;
-                        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 16) = 0;
+                if (static_cast<cWSCParam*>(t0)->mpEfcHandle != nullptr) {
+                    if (static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(static_cast<cWSCParam*>(t0)->mpEfcHandle)) {
+                        static_cast<cWSCParam*>(t0)->mpEfcHandle->mpOwner = nullptr;
+                        static_cast<cWSCParam*>(t0)->mpEfcHandle = nullptr;
                     }
                 }
             }

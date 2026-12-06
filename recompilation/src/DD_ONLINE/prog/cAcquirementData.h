@@ -16,11 +16,14 @@ class MtDTI;
 class MtObject;
 class MtString;
 class cArcLoaderBase;
+namespace rAcquirement { class cCustomSkillData; }
 namespace rAcquirement { class cNormalSkillData; }
+namespace rAcquirement { class rCustomSkillData; }
 namespace rAcquirement { class rNormalSkillData; }
 class rGUIMessage;
 
 // Declarations
+namespace cAcquirement { class cCustomSkillData; }
 namespace cAcquirement { class cNormalSkillData; }
 namespace cAcquirement { class cSkillDataBase; }
 
@@ -83,6 +86,56 @@ namespace cAcquirement {
 }  // namespace cAcquirement
 
 namespace cAcquirement {
+    class cCustomSkillData : public cAcquirement::cSkillDataBase
+    {
+    public:
+        class MyDTI;
+    public:
+        class MyDTI : public ::MtDTI
+        {
+        public:
+            MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+            virtual MtObject* newInstance() const;  // vtable slot 2
+        };
+    public:
+        static MtDTI* getMyDTIPtr();
+        static void usage();
+        virtual const MtDTI& getDTI() const;  // vtable slot 5
+        static MtAllocator* getAllocator();
+        static void setAllocator(u32);
+        static void* operator new(size_t sz, u32 align);
+        static void* operator new[](size_t sz, u32 align);
+        static void* operator new(size_t sz, void* p_addr);
+        static void* operator new[](size_t sz, void* p_addr);
+        static void operator delete(void* p_addr);
+        static void operator delete[](void* p_addr);
+        static void operator delete(void* p_addr, u32 align);
+        static void operator delete[](void* p_addr, u32 align);
+        cCustomSkillData();
+        virtual ~cCustomSkillData();
+        virtual bool isComplete() const;  // vtable slot 6
+        const rAcquirement::cCustomSkillData* getDataFromId(u32 skill_id) const;
+        const rAcquirement::cCustomSkillData* getData(u32 index) const;
+        u32 length() const;
+        u32 getIconId(u32 skill_id) const;
+        u32 getNameIndex(u32 skill_id) const;
+        MT_CTSTR getInfoMsg(u32 skill_id, u32 lv) const;
+        MT_CTSTR getCommandMsg(u32 skill_id, u32 lv) const;
+        MT_CTSTR getInfo(u32 index) const;
+        MT_CTSTR getCommand(u32 index) const;
+    private:
+        virtual void releaseResource();  // vtable slot 7
+        virtual void loadResource();  // vtable slot 8
+    private:
+        rAcquirement::rCustomSkillData* mpData;  // offset: 0x30
+        rGUIMessage* mpMsgInfo;  // offset: 0x38
+        rGUIMessage* mpMsgCommand;  // offset: 0x40
+    public:
+        static MyDTI DTI;
+    };
+}  // namespace cAcquirement
+
+namespace cAcquirement {
     class cNormalSkillData : public cAcquirement::cSkillDataBase
     {
     public:
@@ -134,6 +187,10 @@ namespace cAcquirement {
     };
 }  // namespace cAcquirement
 
+inline void* cAcquirement::cCustomSkillData::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* cAcquirement::cNormalSkillData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -145,6 +202,14 @@ inline void* cAcquirement::cSkillDataBase::operator new(size_t sz, void* p_addr)
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline MtAllocator* cAcquirement::cCustomSkillData::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cAcquirement::cCustomSkillData::DTI);
+}
+
+inline void cAcquirement::cCustomSkillData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cAcquirement::cCustomSkillData::DTI)->memFree(p_addr);
+}
 
 inline MtAllocator* cAcquirement::cNormalSkillData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cAcquirement::cNormalSkillData::DTI);

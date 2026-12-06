@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "httpPatchListener.h"
 #include "HttpPatchManager.h"
 #include "../../../../../MT/MtCollisionUtil.h"
@@ -12,12 +13,14 @@
 #include "../../xvia/atomic.h"
 #include "../../xXFramework/cHttpClient_C.h"
 #include "../../../../../generated/shared/directory.h"
+#include "../../../../../generated/shared/file.h"
 #include "utility/hash.h"
 #include "httpPatch.h"
 #include "httpPatchFileCtrl.h"
 #include "httpPatchTypes.h"
 #include "../network/networkHttpDownloadManager.h"
 #include "../../xvia/path.h"
+#include "../../../../../generated/shared/thread.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

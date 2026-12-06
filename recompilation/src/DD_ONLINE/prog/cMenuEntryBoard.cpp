@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cMenuEntryBoard.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/EntryBoard.h"
@@ -393,9 +394,39 @@ const MtDTI& cMenuEntryBoardRecruit::getDTI() const {
     return cMenuEntryBoardRecruit::DTI;
 }
 
-__attribute__((weak)) void cMenuEntryBoardRecruit::initEntryBoardRecruit(MtTypedArray<CDataEntryRecruitData>& RecruitList, u32 num, s32 start) {
-    DDON_STUB("cMenuEntryBoardRecruit::initEntryBoardRecruit")
-    /* stub */
+void cMenuEntryBoardRecruit::initEntryBoardRecruit(MtTypedArray<CDataEntryRecruitData>& RecruitList, u32 num, s32 start) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mNum = (num <= 10u) ? num : 10u;
+    mpDstRecruitData = &RecruitList;
+    static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->copyEntryRecruitList(mRecruitData, RecruitList);
+    setupSupportMenu(13u, false, true);
+    if (mNum != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            addMenuList(static_cast<s32>(i0_3));
+            if ((i0_3 + 1u) < mNum) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    addMenuList(11);
+    addMenuList(12);
+    uGUIBase* t0 = registerGUI(uGUIEntryBoardPopRecruit::DTI, cMenuBase::DEFAULT_GUI_LINE, cMenuBase::DEFAULT_GUI_GROUP);
+    if ((mpGUIMenu = t0) != nullptr) {
+        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 4700) = 0;
+        static_cast<uGUIEntryBoardPopRecruit*>(t0)->clearCtrl();
+        if (mpGUIMenu == nullptr) {
+            mpRefGUI->setGUIMove(false);
+        } else {
+            mpGUIMenu->setGUIMove(false);
+        }
+    } else {
+        mpRefGUI->setGUIMove(false);
+    }
+    mStartIndex = start;
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuEntryBoardRecruit::moveEntryBoardRecruit() {

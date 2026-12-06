@@ -257,3 +257,19 @@ inline MtAllocator* CDataCommonU8::getAllocator() {
 inline MtAllocator* CDataQuestId::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataQuestId::DTI);
 }
+
+template <> inline int nPacket::Read<CDataCommonU32>(CPacket& packet, CDataCommonU32& d) {
+    return ::nPacket::Read(packet, d.m_unvalue) != 0;
+}
+
+template <> inline int nPacket::Read<CDataCommonU8>(CPacket& packet, CDataCommonU8& d) {
+    return ::nPacket::Read(packet, d.m_ucvalue) != 0;
+}
+
+template <> inline int nPacket::Read<CDataCommonString>(CPacket& packet, CDataCommonString& d) {
+    return ::nPacket::Read(packet, d.m_wstrValue) != 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestId>(CPacket& packet, CDataQuestId& d) {
+    return ::nPacket::Read(packet, d.m_unQuestId) != 0;
+}

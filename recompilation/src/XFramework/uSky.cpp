@@ -1,21 +1,26 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "uSky.h"
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtPrimitive2D.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtRandom.h"
 #include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
+#include "nDrawConstantTable.h"
 #include "nDrawIndexBuffer.h"
 #include "nDrawResource.h"
 #include "nDrawTexture.h"
 #include "nDrawVertexBuffer.h"
+#include "nGUI.h"
 #include "rSky.h"
 #include "rTexture.h"
 #include "sRender.h"

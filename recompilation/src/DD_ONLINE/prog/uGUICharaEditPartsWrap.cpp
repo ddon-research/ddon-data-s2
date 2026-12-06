@@ -11,6 +11,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "cControl.h"
+#include "cEditParam.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
@@ -2096,8 +2097,19 @@ __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::evInputPartsClo
 }
 
 __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::evInputNameInputCancel() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMyName::evInputNameInputCancel")
-    /* stub */
+    mTextFirst.closeKeyboard(true);
+    mTextLast.closeKeyboard(true);
+    MtString str;
+    cGUIUtility::convertEditNameString(str, mTextFirst.mMsg.ptr());
+    mTextFirst.setMessage(str.ptr());
+    cGUIUtility::convertEditNameString(str, mTextLast.mMsg.ptr());
+    mTextLast.setMessage(str.ptr());
+    uGUICharacterEdit* pEdit = mpGuiCharacterEdit;
+    if (pEdit != nullptr) {
+        pEdit->setFirstName(mTextFirst.mMsg.ptr());
+        pEdit->setLastName(mTextLast.mMsg.ptr());
+    }
+    checkNameInvalid();
 }
 
 __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::callbackApplyUndoRedo(cUndoData& undoData) {

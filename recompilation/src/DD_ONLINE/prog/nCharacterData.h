@@ -274,3 +274,7 @@ namespace nCharacterData {
 inline void nCharacterData::stEquipData::setPresetNum(u8 num) {
     this->mPresetNum = num;
 }
+
+inline void nCharacterData::stEquipData::setJewelrySlotNum(u8 num) {
+    mJewelrySlotNum = num;
+}

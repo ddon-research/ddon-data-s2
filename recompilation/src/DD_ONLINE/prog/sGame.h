@@ -47,6 +47,7 @@ class cPlayPointInfo;
 class cPlayerExpTable;
 class cQuestSvRequestManager;
 class cQuestTask;
+class cSeedGameSvConnection;
 class cSeedLoginSvConnection;
 class cStageCtrl;
 class cStageToSpot;
@@ -54,8 +55,16 @@ class cTalkMsgData;
 class cWeaponResTable;
 class cWepCateResTbl;
 class cpJob02;
+class cpOmClanQuestBoard;
+class cpOmDelivery;
+class cpOmKeep;
+class cpOmNoticeBorad;
+class cpOmOutPost;
+class cpOmWarehouse;
+class cpOmWarp;
 namespace nJobParam { class cHumanBaseInfo; }
 namespace nLoginSession { class CPacket_L2C_GP_COURSE_GET_INFO_RES; }
+namespace nNet { struct stEntryBoardItemInfo; }
 namespace nNetBase { class cNetBase; }
 namespace nSessionManager { class cNetSessionManager; }
 class rAbilityList;
@@ -76,9 +85,11 @@ class sAreaExt;
 class sCameraExt;
 class sChat;
 class sContextManager;
+class sCraftManager;
 class sGUIExt;
 class sItemManager;
 class sNetworkExt;
+class sNpcManager;
 class sPlayerManager;
 class sSetManager;
 class sTutorialGuide;
@@ -114,6 +125,9 @@ using u16 = unsigned short;
 using u32 = unsigned int;
 using u64 = __uint64_t;
 using u8 = unsigned char;
+
+// Functions the classes below befriend, declared first
+namespace nNet { void setBoardItemInfoRecommend(stEntryBoardItemInfo& info); }
 
 class cChargeEffectUID : public MtObject
 {
@@ -175,18 +189,29 @@ class sGame : public cSystem
     friend class cNetGameServer;
     friend class cQuestSvRequestManager;
     friend class cQuestTask;
+    friend class cSeedGameSvConnection;
     friend class cSeedLoginSvConnection;
     friend class cpJob02;
+    friend class cpOmClanQuestBoard;
+    friend class cpOmDelivery;
+    friend class cpOmKeep;
+    friend class cpOmNoticeBorad;
+    friend class cpOmOutPost;
+    friend class cpOmWarehouse;
+    friend class cpOmWarp;
     friend class nJobParam::cHumanBaseInfo;
+    friend void nNet::setBoardItemInfoRecommend(nNet::stEntryBoardItemInfo& info);
     friend class nNetBase::cNetBase;
     friend class nSessionManager::cNetSessionManager;
     friend class sAreaExt;
     friend class sCameraExt;
     friend class sChat;
     friend class sContextManager;
+    friend class sCraftManager;
     friend class sGUIExt;
     friend class sItemManager;
     friend class sNetworkExt;
+    friend class sNpcManager;
     friend class sPlayerManager;
     friend class sSetManager;
     friend class sTutorialGuide;

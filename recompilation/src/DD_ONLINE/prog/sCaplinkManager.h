@@ -1419,12 +1419,24 @@ inline void sCaplinkManager::cProfIconLoader::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cProfIconLoader::DTI)->memFree(p_addr);
 }
 
+inline void* sCaplinkManager::cContentData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cContentData::DTI)->memAlloc(sz, align, ::sCaplinkManager::cContentData::DTI.::MtDTI::getID());
+}
+
 inline void sCaplinkManager::cContentData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cContentData::DTI)->memFree(p_addr);
 }
 
+inline void* sCaplinkManager::cGroupChatData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cGroupChatData::DTI)->memAlloc(sz, align, ::sCaplinkManager::cGroupChatData::DTI.::MtDTI::getID());
+}
+
 inline void sCaplinkManager::cGroupChatData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cGroupChatData::DTI)->memFree(p_addr);
+}
+
+inline void sCaplinkManager::cChatInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::sCaplinkManager::cChatInfo::DTI)->memFree(p_addr);
 }
 
 inline void* sCaplinkManager::cChatJoin::operator new(size_t sz, u32 align) {

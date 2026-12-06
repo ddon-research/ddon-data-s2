@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cParticleGenerator.h"
 #include "../MT/MtCollision.h"
 #include "../MT/MtColor.h"
@@ -8,14 +9,18 @@
 #include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtPrimitive2D.h"
+#include "../MT/MtPrimitive3D.h"
 #include "../MT/MtSpline.h"
 #include "cDraw.h"
 #include "cEffect.h"
 #include "cParticle.h"
 #include "cParticleManager.h"
+#include "cPrim.h"
 #include "cPrimTexHandle.h"
 #include "cUnit.h"
+#include "nEffect.h"
 #include "nPrim.h"
+#include "rEffectAnim.h"
 #include "rEffectList.h"
 #include "rEffectStrip.h"
 #include "sCollision.h"
@@ -25,6 +30,7 @@
 #include "sUnit.h"
 #include "uBaseEffect.h"
 #include "uEffect.h"
+#include "uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -264,8 +270,18 @@ __attribute__((weak)) bool cParticleGenerator::constructParticleMapping(u32 Part
 }
 
 __attribute__((weak)) bool cParticleGenerator::initCullingParam() {
-    DDON_STUB("cParticleGenerator::initCullingParam")
-    return {};
+    if (!(mpParticleParam->CullingFlag & rEffectList::CULLING_FLAG_ON)) {
+        return false;
+    }
+    
+    if ((mpParticleParam->CullingFlag & rEffectList::CULLING_FLAG_GENERATOR) && mpCulling) {
+        const u32 t1 = mpParticleParam->CullingParamOffset;
+        // workaround
+        mpCulling->init(t1 ? reinterpret_cast<rEffectList::EFL_PARAM_CULLING*>(reinterpret_cast<u8*>(mpParticleParam) + t1) : nullptr,
+                        *reinterpret_cast<const MtMatrix*>(mpJoint));
+    }
+    
+    return true;
 }
 
 __attribute__((weak)) bool cParticleGenerator::initParticleMoveParam(u32 OriginalBuffSize) {
@@ -1107,8 +1123,49 @@ __attribute__((weak)) u32 cParticleGenerator::calcParticleMovePathStripPos(cPart
 }
 
 __attribute__((weak)) void cParticleGenerator::updateParticleMovePathStripDistance(cParticleMovePathStrip* pParticleMove, u32 DataIndex) {
-    DDON_STUB("cParticleGenerator::updateParticleMovePathStripDistance")
-    /* stub */
+    if (pParticleMove->mMoveStatus & cParticle::PTCL_MOVE_STATUS_CALC_PATH_REACH_CONTROL) {
+        rEffectList::EFL_MOVE_PATH_STRIP* pMovePathStripParam =
+            static_cast<rEffectList::EFL_MOVE_PATH_STRIP*>(mpMoveParam);
+        s32 frame = pParticleMove->mReachFrame;
+        s32 timer = pParticleMove->mReachTimer;
+        if (pMovePathStripParam->PathStripFlag & rEffectStrip::STRIP_FLAG_PATH_LOOP) {
+            if (pParticleMove->mMoveStatus & cParticle::PTCL_MOVE_STATUS_CALC_PATH_REACH) {
+                ++timer;
+                if (static_cast<u32>(timer) >= static_cast<u32>(frame))
+                    timer = 0;
+            } else {
+                --timer;
+                if (timer <= 0)
+                    timer = frame;
+            }
+        } else {
+            if (pParticleMove->mMoveStatus & cParticle::PTCL_MOVE_STATUS_CALC_PATH_REACH) {
+                ++timer;
+                if (static_cast<u32>(timer) > static_cast<u32>(frame))
+                    timer = frame;
+            } else {
+                --timer;
+                if (timer < 0)
+                    timer = 0;
+            }
+        }
+    
+        // workaround
+        rEffectStrip* t1 = *reinterpret_cast<rEffectStrip**>(reinterpret_cast<u8*>(mpResourceInfo) + 0x38);
+        u32 t2 = pMovePathStripParam->PathStripPartsNo;
+        // workaround
+        u8* t3 = *reinterpret_cast<u8**>(reinterpret_cast<u8*>(t1) + 0x70);
+        u32 t4 = reinterpret_cast<rEffectStrip::PARTS_PARAM*>(
+            t3 + reinterpret_cast<u32*>(t3)[t2])->VertexNum
+            + ((pMovePathStripParam->PathStripFlag & rEffectStrip::STRIP_FLAG_PATH_LOOP) != 0) - 1;
+        pParticleMove->mDistance[DataIndex] =
+            reinterpret_cast<f32*>(mpPath + 1)[t4 * pMovePathStripParam->PathCurveDivideNum - 1]
+            * pMovePathStripParam->ReachCurve.easeIn(static_cast<f32>(timer) / static_cast<f32>(frame));
+        pParticleMove->mReachTimer = timer;
+    } else {
+        pParticleMove->mDistance[DataIndex] =
+            pParticleMove->mDistance[DataIndex ^ 1] + pParticleMove->mSpeed;
+    }
 }
 
 __attribute__((weak)) u32 cParticleGenerator::calcParticleMovePathChainPos(cParticleMovePathChain* pParticleMove, MtVector3& Pos, u32 DataIndex, u32 PathDataIndex) {

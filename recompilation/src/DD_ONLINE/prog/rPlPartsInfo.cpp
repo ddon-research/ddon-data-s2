@@ -6,6 +6,7 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtStream.h"
+#include "cEditParam.h"
 #include "../../XFramework/cResource.h"
 #include "cpCharacterEdit.h"
 #include "cpEquip.h"
@@ -14,6 +15,7 @@
 #include "uDDOActorModelPl.h"
 #include "uHuman.h"
 #include "uMockUpModel.h"
+#include "../../XFramework/uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

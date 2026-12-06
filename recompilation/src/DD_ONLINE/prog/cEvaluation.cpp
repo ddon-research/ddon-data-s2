@@ -4,10 +4,12 @@
 #include <stdlib.h>
 #include "cEvaluation.h"
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSynchronize.h"
 #include "cCharParamEnemy.h"
 #include "cContextInterface.h"
@@ -27,6 +29,23 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+const MtDTI& cEvaluationName::cCalcEvaluation::getDTI() const {
+    return cEvaluationName::cCalcEvaluation::DTI;
+}
+
+__attribute__((weak)) void cEvaluationName::cCalcEvaluation::calcDistEvaluation(cEvaluationName::cEvaluation* pEva, const MtVector3& pos, MtArray* pList, bool evaCorpse) {
+    DDON_STUB("cEvaluationName::cCalcEvaluation::calcDistEvaluation")
+    /* stub */
+}
+
+inline cEvaluationName::cCalcEvaluation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cEvaluationName::cCalcEvaluation::MyDTI cEvaluationName::cCalcEvaluation::DTI("cCalcEvaluation", &::MtObject::DTI, 8ul, 0u, 0u);
+
+MtObject* cEvaluationName::cCalcEvaluation::MyDTI::newInstance() const {
+    return new (16u) ::cEvaluationName::cCalcEvaluation;
+}
 
 const MtDTI& cEvaluationName::cEvaluation::getDTI() const {
     return cEvaluationName::cEvaluation::DTI;

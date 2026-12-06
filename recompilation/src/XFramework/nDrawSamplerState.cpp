@@ -4,6 +4,7 @@
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "nDrawResource.h"
 #include "../generated/shared/sampler.h"
 #ifndef DDON_STUB

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cZoneContents.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtObject.h"

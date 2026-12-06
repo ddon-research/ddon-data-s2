@@ -1348,8 +1348,7 @@ inline void* cQuestTask::cLayoutFlagInfo::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
-inline cQuestTask::cLayoutFlagInfo::cLayoutFlagInfo() {
-    this->mFlagNo = 0;
+inline cQuestTask::cLayoutFlagInfo::cLayoutFlagInfo() : mFlagNo(0u) {
 }
 
 inline void* cQuestTask::cLayoutFlagInfo::cSetInfo::operator new(size_t sz, void* p_addr) {

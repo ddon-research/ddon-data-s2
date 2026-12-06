@@ -6,6 +6,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "cpjob10.h"
 #include "../../XFramework/uCoord.h"

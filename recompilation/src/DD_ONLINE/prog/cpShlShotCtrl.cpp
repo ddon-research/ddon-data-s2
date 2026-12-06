@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ymath.h>
 #include "cpShlShotCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -7,6 +11,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSynchronize.h"
 #include "../../XFramework/cArea.h"
 #include "cContextInterface.h"
@@ -16,9 +21,12 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "cpErosionEnemyBase.h"
+#include "cpLockOn.h"
 #include "cpObjCollision.h"
 #include "nDDOUtility.h"
 #include "nHumanMsg.h"
+#include "rShlParamList.h"
+#include "rShotReqInfo.h"
 #include "rShotReqInfo2.h"
 #include "../../XFramework/sArea.h"
 #include "sLockOnManager.h"
@@ -157,8 +165,7 @@ inline cpShlShotCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 cpShlShotCtrl::MyDTI cpShlShotCtrl::DTI("cpShlShotCtrl", &::cpComponent::DTI, 352ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpShlShotCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpShlShotCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cpShlShotCtrl;
 }
 
 const MtDTI& cpShlShotCtrl::cShlShotReqInfo::getDTI() const {

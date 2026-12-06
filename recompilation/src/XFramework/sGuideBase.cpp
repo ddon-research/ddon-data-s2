@@ -6,6 +6,7 @@
 #include "cPlatformUtilCommon.h"
 #include "cSystem.h"
 #include "cUserManagerListener.h"
+#include "../generated/shared/np_npid.h"
 #include "sPlatformUtil.h"
 #include "sUserManager.h"
 #ifndef DDON_STUB

@@ -49,6 +49,7 @@ inline CDataRankingData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 CDataRankingData::MyDTI CDataRankingData::DTI("CDataRankingData", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataRankingData::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataRankingData;
 }
 

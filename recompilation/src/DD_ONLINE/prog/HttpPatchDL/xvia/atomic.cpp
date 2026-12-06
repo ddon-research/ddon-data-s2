@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
 #include <sce_atomic.h>
+#include <stdlib.h>
 #include "atomic.h"
 #include "../../../../MT/MtSynchronize.h"
 #ifndef DDON_STUB

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <net.h>
 #include <string.h>
 #include "MtNetResolver.h"
 #include "MtNetDevice.h"

@@ -299,6 +299,10 @@ inline nDDOGame::ELEMENT_TYPE cpJob05::getElementType() const {
     return this->mEnchantType;
 }
 
+inline nDDOGame::ELEMENT_TYPE cpJob05::getTmpElementType() const {
+    return this->mTmpEnchantType;
+}
+
 inline void cpJob05::resetTmpElementType() {
     this->mTmpEnchantType = static_cast<nDDOGame::ELEMENT_TYPE>(1);
 }

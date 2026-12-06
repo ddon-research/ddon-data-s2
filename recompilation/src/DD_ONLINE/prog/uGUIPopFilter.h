@@ -416,6 +416,10 @@ inline void uGUIPopFilter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopFilter::DTI)->memFree(p_addr);
 }
 
+inline void uGUIPopFilter::cData::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIPopFilter::cData::DTI)->memFree(p_addr);
+}
+
 inline void uGUIPopFilter::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopFilter::cListItem::DTI)->memFree(p_addr);
 }

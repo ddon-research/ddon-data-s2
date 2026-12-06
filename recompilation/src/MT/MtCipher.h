@@ -33,7 +33,7 @@ public:
         nk = 4,
     };
 public:
-    template <typename TC, void(MtCipher::*TE)(const u8*, u8*), void(MtCipher::*TD)(const u8*, u8*), int bSize, int kSize> class CBC;
+    template <typename TC, void(TC::*TE)(const u8*, u8*) const, void(TC::*TD)(const u8*, u8*) const, int bSize, int kSize> class CBC;
     union half_block;
 public:
     union half_block

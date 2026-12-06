@@ -78,3 +78,18 @@ inline CDataGoodsParam::CDataGoodsParam() {
 inline MtAllocator* CDataGoodsParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGoodsParam::DTI);
 }
+
+template <> inline int nPacket::Read<CDataGoodsParam>(CPacket& packet, CDataGoodsParam& d) {
+    if (::nPacket::Read(packet, d.m_unIndex) != 0) {
+        if (::nPacket::Read(packet, d.m_unPrice) != 0) {
+            if (::nPacket::Read(packet, d.m_unStock) != 0) {
+                if (::nPacket::Read(packet, d.m_unMaxStock) != 0) {
+                    if (::nPacket::Read(packet, d.m_unRequireFavorite) != 0) {
+                        return ::nPacket::Read(packet, d.m_unItemID) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}

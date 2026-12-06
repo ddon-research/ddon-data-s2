@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sPrimitive.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtColor.h"
@@ -22,8 +23,12 @@
 #include "cPrimTagManager.h"
 #include "cPrimTexHandleManager.h"
 #include "cSystem.h"
+#include "cUnit.h"
 #include "nDraw.h"
+#include "nDrawConstantTable.h"
 #include "nDrawResource.h"
+#include "nDrawScene.h"
+#include "nDrawTexture.h"
 #include "nPrim.h"
 #include "sMain.h"
 #include "sScene.h"
@@ -431,7 +436,6 @@ sPrimitive::MyDTI sPrimitive::DTI("sPrimitive", &::cSystem::DTI, 528ul, 0u, 0u);
 sPrimitive* sPrimitive::mpInstance;
 
 __attribute__((weak)) MtObject* sPrimitive::MyDTI::newInstance() const {
-    DDON_STUB("sPrimitive::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sPrimitive(u32{}, u32{});
 }
 

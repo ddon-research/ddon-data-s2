@@ -20,6 +20,7 @@ class rErosionSmallInfoRes;
 
 // Declarations
 class cpErosionEnemySmall;
+class cpErosionSuperEnemySmall;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -107,6 +108,36 @@ public:
     static MyDTI DTI;
 };
 
+class cpErosionSuperEnemySmall : public cpErosionEnemySmall
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    cpErosionSuperEnemySmall();
+public:
+    static MyDTI DTI;
+};
+
 inline void* cpErosionEnemySmall::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -121,6 +152,10 @@ inline nErosionEnemySmall::EROSION_SMALL_MODE cpErosionEnemySmall::getErosionSma
 
 inline nErosionEnemySmall::EROSION_SMALL_STATUS cpErosionEnemySmall::getErosionCancelStatus() const {
     return this->mErosionCancelStatus;
+}
+
+inline void* cpErosionSuperEnemySmall::operator new(size_t sz, void* p_addr) {
+    return p_addr;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -156,4 +191,12 @@ inline void cpErosionEnemySmall::killErosionCheckedNode() {
         this->::cpErosionEnemyBase::mpEnemy->::uDDOModel::mGuardComponent.mpObjCollision->::cpObjCollisionBase::killNode(this->mpErosionCheckedNode);
     }
     this->mpErosionCheckedNode = nullptr;
+}
+
+inline MtAllocator* cpErosionSuperEnemySmall::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::cpErosionSuperEnemySmall::DTI);
+}
+
+inline void cpErosionSuperEnemySmall::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cpErosionSuperEnemySmall::DTI)->memFree(p_addr);
 }

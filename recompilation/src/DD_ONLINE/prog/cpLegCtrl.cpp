@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "cpLegCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -20,6 +22,7 @@
 #include "sCameraExt.h"
 #include "../../XFramework/sCollision.h"
 #include "sCollisionExt.h"
+#include "uCameraGame.h"
 #include "uCharacter.h"
 #include "uCnsLegCtrl.h"
 #include "../../XFramework/uCoord.h"

@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "uUIMockUp.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
@@ -13,6 +15,7 @@
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "cCharacterData.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cEditParam.h"
 #include "cEquipData.h"
@@ -41,6 +44,7 @@
 #include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCoord.h"
 #include "../../XFramework/uLight.h"
+#include "uLightExt.h"
 #include "uMockUpModel.h"
 #include "../../XFramework/uModel.h"
 #include "uPlayer.h"
@@ -147,8 +151,33 @@ __attribute__((weak)) void uUIMockUp::setupMyPlayerModel() {
 }
 
 __attribute__((weak)) void uUIMockUp::setupPawnModel() {
-    DDON_STUB("uUIMockUp::setupPawnModel")
-    /* stub */
+    // workaround
+    mCS.lock();
+    mLocalInfo.mMode = MODE_PAWN;
+    mLocalInfo.mpData = nullptr;
+    createModel(false);
+    
+    if (mpModel != nullptr) {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer != nullptr) {
+            // workaround
+            constexpr size_t t1 = 0x57d8;
+            cCharacterData::stPawnData& data = *reinterpret_cast<cCharacterData::stPawnData*>(
+                reinterpret_cast<u8*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()) + t1);
+            mpModel->setupEdit(&data.mCharacterEdit);
+            // workaround
+            constexpr size_t t2 = 0x1e58;
+            mpModel->setMotionList(*reinterpret_cast<rMotionList* const*>(
+                reinterpret_cast<const u8*>(static_cast<const uModel*>(pPlayer)) + t2), 0u);
+            mpModel->setMotion(0u, 0.0f, 0.0f, 1.0f, 0u);
+            mpModel->setAngle(0.0f);
+            setupCameraDist(data.mCharacterEdit.mHeight);
+            resetEquip();
+        }
+    }
+    
+    updateVertices();
+    mCS.unlock();
 }
 
 __attribute__((weak)) void uUIMockUp::setupFromSaveData(cCharacterData* pEdit, rMotionList* pmot) {
@@ -221,8 +250,21 @@ void uUIMockUp::changeEquip(const cItemParam* pItemParam) {
 }
 
 __attribute__((weak)) void uUIMockUp::changeEquip(u32 itemId, s32 color, const cItemParam* pItemParam) {
-    DDON_STUB("uUIMockUp::changeEquip")
-    /* stub */
+    rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(itemId);
+    if (pParam == nullptr || pParam->mCategory != rItemList::CATEGORY_ARMS) {
+        return;
+    }
+    
+    // workaround
+    mCS.lock();
+    if (mpModel != nullptr && mIsActive) {
+        mpModel->initEquipData();
+        mpModel->requestLoadEquip(itemId, color, pItemParam);
+        mModelInfo.setItem(itemId, color, pItemParam);
+        setupCostume(itemId);
+    }
+    mLocalInfo.setItem(itemId, color, pItemParam);
+    mCS.unlock();
 }
 
 __attribute__((weak)) void uUIMockUp::resetEquip() {
@@ -256,8 +298,17 @@ __attribute__((weak)) void uUIMockUp::removeEquip(u8 category) {
 }
 
 __attribute__((weak)) bool uUIMockUp::isComplete() {
-    DDON_STUB("uUIMockUp::isComplete")
-    return {};
+    // workaround
+    mCS.lock();
+    bool ret = false;
+    if (mIsActive) {
+        ret = true;
+        if (mpModel != nullptr) {
+            ret = mpModel->isComplete();
+        }
+    }
+    mCS.unlock();
+    return ret;
 }
 
 void uUIMockUp::setDisp(bool isDisp) {
@@ -403,8 +454,37 @@ __attribute__((weak)) void uUIMockUp::createModel(bool isForceCreate) {
 }
 
 __attribute__((weak)) void uUIMockUp::setupModelContext(const cContextInstHm* pContextHm, u32 Mode) {
-    DDON_STUB("uUIMockUp::setupModelContext")
-    /* stub */
+    if (pContextHm == nullptr) {
+        return;
+    }
+    
+    // workaround
+    mCS.lock();
+    mLocalInfo.mMode = Mode;
+    mLocalInfo.mpData = const_cast<cContextInstHm*>(pContextHm);
+    mpContext = pContextHm;
+    createModel(false);
+    
+    if (mpModel != nullptr) {
+        uPlayer* pPlayer = sPlayerManager::getInstance()->getMyPlayer();
+        if (pPlayer != nullptr) {
+            rCharacterEdit* pRes = cContextInterface::getCharacterEdit(pContextHm);
+            mpModel->setupEdit(pRes);
+            constexpr size_t t1 = 0x1e58;
+            // workaround
+            mpModel->setMotionList(*reinterpret_cast<rMotionList* const*>(
+                reinterpret_cast<const u8*>(static_cast<const uModel*>(pPlayer)) + t1), 0u);
+            mpModel->setMotion(0u, 0.0f, 0.0f, 1.0f, 0u);
+            mpModel->setAngle(0.0f);
+            if (pRes != nullptr && pRes->mpEditParam != nullptr) {
+                setupCameraDist(pRes->mpEditParam->mHeight.getValue());
+            }
+            resetEquip();
+        }
+    }
+    
+    updateVertices();
+    mCS.unlock();
 }
 
 __attribute__((weak)) void uUIMockUp::setupCostume(u32 item_id) {
@@ -451,8 +531,27 @@ __attribute__((weak)) void uUIMockUp::updateVertices() {
 }
 
 __attribute__((weak)) void uUIMockUp::setActive(bool isActive) {
-    DDON_STUB("uUIMockUp::setActive")
-    /* stub */
+    // workaround
+    mCS.lock();
+    if (mIsActive != isActive) {
+        mIsActive = isActive;
+    
+        u32& t1 = reinterpret_cast<u32*>(this)[0x10 / sizeof(u32)];
+        const u32 t2 = !isActive ? t1 & ~(UATTR_MOVE << 10) : t1 | (UATTR_MOVE << 10);
+        const u32 t3 = !isActive ? t2 & ~(UATTR_DRAW << 10) : t2 | (UATTR_DRAW << 10);
+        const u32 t4 = ((UATTR_DRAW | UATTR_VISIBLE) << 10) | 7u;
+        const u32 t5 = ((UATTR_DRAW | UATTR_VISIBLE) << 10) | BEFLAG_MOVE;
+        const u32 t6 = t2 & t4;
+        t1 = t3;
+    
+        if (t6 == t5 && (t3 & t4) != t5) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        if (mIsActive) {
+            resetModel();
+        }
+    }
+    mCS.unlock();
 }
 
 __attribute__((weak)) void uUIMockUp::setupActive() {

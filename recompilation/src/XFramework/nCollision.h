@@ -5,9 +5,9 @@
 
 // Dependencies
 #include "../MT/MtDTI.h"
+#include "../MT/MtObject.h"
 
 #include "../MT/MtAllocator.h"
-#include "../MT/MtObject.h"
 
 // Forward declarations
 class MtAllocator;
@@ -443,6 +443,10 @@ inline void* nCollisionUtil::cOwnerSystem::operator new(size_t sz, void* p_addr)
 
 inline void nCollision::cAllocaterIntermediate::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cAllocaterIntermediate::DTI)->memFree(p_addr);
+}
+
+inline void nCollision::cScrCollisionMoveMatrix::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nCollision::cScrCollisionMoveMatrix::DTI)->memFree(p_addr);
 }
 
 inline void* nCollision::cScrCommonFilter::operator new(size_t sz, u32 align) {

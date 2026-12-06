@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_kernel.h>
 #include <_pthread.h>
 #include <stdlib.h>
 #include "MtNetDevice.h"
@@ -7,6 +8,7 @@
 #include "MtDTI.h"
 #include "MtMemoryAllocator.h"
 #include "MtNetObject.h"
+#include "MtObject.h"
 #include "MtSynchronize.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

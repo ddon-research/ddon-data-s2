@@ -3,6 +3,7 @@
 #include <string.h>
 #include "MtMemoryAllocator.h"
 #include "MtAllocator.h"
+#include "MtAllocatorEx.h"
 #include "MtDTI.h"
 #include "MtMemory.h"
 #include "MtObject.h"
@@ -104,8 +105,18 @@ MtMemoryAllocator::Initializer::~Initializer() {
 }
 
 __attribute__((weak)) s32 MtMemoryAllocator::Initializer::createAllocatorInfo(u32 length, u32 alloc_id) {
-    DDON_STUB("MtMemoryAllocator::Initializer::createAllocatorInfo")
-    return {};
+    if (mEntryNum == mMaxEntryNum) {
+        return -1;
+    }
+    // workaround
+    Entry* p_entry = static_cast<Entry*>((*::MtMemory::mpAllocatorType)->memAlloc(sizeof(Entry), 16u));
+    p_entry->len = length;
+    p_entry->alloc_id = alloc_id;
+    p_entry->obj_name = static_cast<MT_STR>((*::MtMemory::mpAllocatorType)->memAlloc(p_entry->len + 1, 16u));
+    p_entry->obj_name[p_entry->len] = '\0';
+    u32 ret = mEntryNum++;
+    mAllocIdTable[ret] = p_entry;
+    return ret;
 }
 
 __attribute__((weak)) s32 MtMemoryAllocator::Initializer::addAllocatorInfo(MT_CTSTR name, u32 alloc_id) {

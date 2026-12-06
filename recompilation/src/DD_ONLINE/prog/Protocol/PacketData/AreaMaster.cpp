@@ -5,7 +5,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../cPacket.h"
 #ifndef DDON_STUB
@@ -229,9 +228,9 @@ inline CDataSpotInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 CDataSpotInfo::MyDTI CDataSpotInfo::DTI("CDataSpotInfo", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataSpotInfo::MyDTI::newInstance() const {
-    DDON_STUB("CDataSpotInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataSpotInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataSpotInfo;
 }
 
 const MtDTI& CDataSpotItemInfo::getDTI() const {

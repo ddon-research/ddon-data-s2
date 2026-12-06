@@ -267,8 +267,12 @@ std::vector<std::unique_ptr<InnerFile>> g_inner_files;
 
 // `<archive dir>/<path>.<ext>` (the ELF's `sResource::loadBlocking`,
 // 0x126dfb0: `<root>\<path>.<ext>`), backslashes as slashes; null when the
-// entry has no archive directory or the file is not there.
-MtStream* ddon_inner_file(const char* path, const char* ext, bool*) {
+// entry has no archive directory or the file is not there. The file is as
+// the PC client wrote it: never staged.
+MtStream* ddon_inner_file(const char* path, const char* ext, bool* staged) {
+    if (staged != nullptr) {
+        *staged = false;
+    }
     if (g_entry == nullptr || g_entry->archive_dir.empty() || path == nullptr || ext == nullptr ||
         *ext == 0) {
         return nullptr;
@@ -285,9 +289,37 @@ MtStream* ddon_inner_file(const char* path, const char* ext, bool*) {
     return &g_inner_files.back()->stream;
 }
 
-// The library translates no file: an archive's entry is read as it is.
-bool ddon_entry_translated(const char*) { return false; }
-MtStream* ddon_entry_image(const void*, std::size_t, const char*) { return nullptr; }
+// The classes whose files the PC client wrote in its 32-bit layout, which a
+// PS4 class's load would read as its own (rCollision's 0x50-byte parts as
+// 0x60-byte ones, rkThinkData's lists past their allocation): the format
+// census's, as the export writes them (`entry_classes.inc`). The list ends at
+// its `nullptr`, so an empty one is still an array.
+bool ddon_entry_translated(const char* class_name) {
+    static const char* const classes[] = {
+#include "entry_classes.inc"
+        nullptr,
+    };
+    if (class_name == nullptr) {
+        return false;
+    }
+    for (const char* const* listed = classes; *listed != nullptr; ++listed) {
+        if (std::strcmp(*listed, class_name) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// The library translates no file to the PS4 layout, so such an entry is its
+// load's wall, never read as the other layout.
+MtStream* ddon_entry_image(const void*, std::size_t, const char* ext) {
+    static char text[160];
+    std::snprintf(text, sizeof text,
+                  ".%s in the PC client's 32-bit layout (the library translates no file to the "
+                  "PS4's)",
+                  ext != nullptr ? ext : "");
+    ddon_trap(text);
+}
 
 void ddon_inner_file_close(MtStream* stream) {
     auto at = std::find_if(

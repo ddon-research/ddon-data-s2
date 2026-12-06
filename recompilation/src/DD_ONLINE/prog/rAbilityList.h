@@ -36,6 +36,7 @@ using u8 = unsigned char;
 
 class cAbilityParam : public MtObject
 {
+    friend class cAbilityData;
 public:
     enum
     {

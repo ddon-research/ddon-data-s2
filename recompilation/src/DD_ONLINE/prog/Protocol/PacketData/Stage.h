@@ -517,8 +517,7 @@ inline void* CDataLayoutEnemyData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataLayoutEnemyData::CDataLayoutEnemyData() {
-    this->m_ucPositionIndex = 0;
+inline CDataLayoutEnemyData::CDataLayoutEnemyData() : m_ucPositionIndex(static_cast<u8>(0)) {
 }
 
 inline void* CDataLayoutItemData::operator new(size_t sz, void* p_addr) {
@@ -680,4 +679,89 @@ inline MtAllocator* CDataStageLayoutID::getAllocator() {
 
 inline void* CDataStageLayoutID::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataStageLayoutID::DTI)->memAlloc(sz, align, ::CDataStageLayoutID::DTI.::MtDTI::getID());
+}
+
+template <>
+inline int nPacket::Read<CDataStageAttribute>(CPacket& packet, CDataStageAttribute& d) {
+    if (::nPacket::Read(packet, d.m_bIsSolo) != 0) {
+        if (::nPacket::Read(packet, d.m_bIsEnablePartyFunc) != 0) {
+            if (::nPacket::Read(packet, d.m_bIsAdventureCountKeep) != 0) {
+                if (::nPacket::Read(packet, d.m_bIsEnableCraft) != 0) {
+                    if (::nPacket::Read(packet, d.m_bIsEnableStorage) != 0) {
+                        if (::nPacket::Read(packet, d.m_bIsEnableStorageInCharge) != 0) {
+                            if (::nPacket::Read(packet, d.m_bIsNotSessionReturn) != 0) {
+                                if (::nPacket::Read(packet, d.m_bIsEnableBaggage) != 0) {
+                                    return ::nPacket::Read(packet, d.m_bIsClanBase) != 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataLayoutEnemyData>(CPacket& packet, CDataLayoutEnemyData& d) {
+    if (::nPacket::Read(packet, d.m_ucPositionIndex) != 0) {
+        return ::nPacket::Read(packet, d.m_EnemyInfo) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataLayoutItemData>(CPacket& packet, CDataLayoutItemData& d) {
+    if (::nPacket::Read(packet, d.m_ucPosID) != 0) {
+        if (::nPacket::Read(packet, d.m_bIsEmpty) != 0) {
+            if (::nPacket::Read(packet, d.m_bIsGathered) != 0) {
+                if (::nPacket::Read(packet, d.m_bIsAppearEnemy) != 0) {
+                    return ::nPacket::Read(packet, d.m_bIsTreasurePoint) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGatheringItemElement>(CPacket& packet, CDataGatheringItemElement& d) {
+    if (::nPacket::Read(packet, d.m_ulID) != 0) {
+        if (::nPacket::Read(packet, d.m_ulItemId) != 0) {
+            return ::nPacket::Read(packet, d.m_ulNum) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGatheringItemGetRequest>(CPacket& packet, CDataGatheringItemGetRequest& d) {
+    if (::nPacket::Read(packet, d.m_ulID) != 0) {
+        return ::nPacket::Read(packet, d.m_ulNum) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataOmData>(CPacket& packet, CDataOmData& d) {
+    if (::nPacket::Read(packet, d.m_ulKey) != 0) {
+        return ::nPacket::Read(packet, d.m_ulValue) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataDropItemSetInfo>(CPacket& packet, CDataDropItemSetInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucID) != 0) {
+        if (::nPacket::Read(packet, d.m_ucMdlType) != 0) {
+            if (::nPacket::Read(packet, d.m_dX) != 0) {
+                if (::nPacket::Read(packet, d.m_fY) != 0) {
+                    return ::nPacket::Read(packet, d.m_dZ) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataRandomStageInfo>(CPacket& packet, CDataRandomStageInfo& d) {
+    if (::nPacket::Read(packet, d.m_unLayerNo) != 0) {
+        return ::nPacket::Read(packet, d.m_unPartNo) != 0;
+    }
+    return 0;
 }

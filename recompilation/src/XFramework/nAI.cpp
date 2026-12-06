@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "nAI.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemoryAllocator.h"

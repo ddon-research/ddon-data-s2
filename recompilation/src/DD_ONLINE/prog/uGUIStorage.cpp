@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "uGUIStorage.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,6 +14,7 @@
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "cControl.h"
+#include "../../XFramework/cGUIInstance.h"
 #include "cGUIUtility.h"
 #include "cItemParam.h"
 #include "../../XFramework/cSystem.h"

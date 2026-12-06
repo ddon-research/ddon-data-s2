@@ -1,13 +1,18 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "uMockUpModel.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "cCharacterData.h"
 #include "cComponentManager.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cDelegate.h"
 #include "cEditParam.h"
@@ -30,7 +35,9 @@
 #include "../../XFramework/nMotion.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
+#include "rIKCtrl.h"
 #include "rItemList.h"
+#include "rJointEx2.h"
 #include "rMotionFilter.h"
 #include "../../XFramework/rMotionList.h"
 #include "rMotionParam.h"
@@ -130,8 +137,23 @@ void uMockUpModel::move() {
 }
 
 __attribute__((weak)) void uMockUpModel::after() {
-    DDON_STUB("uMockUpModel::after")
-    /* stub */
+    if (mpEquip != nullptr) {
+        uWeapon* pWpn;
+        for (u32 i = 0; i < 4; i++) {
+            pWpn = mpEquip->getWeapon(i);
+            if (pWpn != nullptr) {
+                pWpn->callbackUpdateMatrix();
+            }
+        }
+        pWpn = mpEquip->getLantern();
+        if (pWpn != nullptr) {
+            pWpn->callbackUpdateMatrix();
+        }
+    }
+    // workaround
+    if ((mDDOModelFlag & 1) != 0) {
+        setDisp(true);
+    }
 }
 
 __attribute__((weak)) void uMockUpModel::updateBody(bool SetInitAction) {
@@ -212,8 +234,27 @@ void uMockUpModel::setupEdit(rCharacterEdit* pRes) {
 }
 
 __attribute__((weak)) void uMockUpModel::setupEdit(cCharacterData::stCharacterEdit* pStCharacterEdit) {
-    DDON_STUB("uMockUpModel::setupEdit")
-    /* stub */
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+    
+    mpResource = new (16u) rCharacterEdit;
+    if (mpResource == nullptr || mpResource->mpEditParam == nullptr) {
+        return;
+    }
+    mpResource->mpEditParam->copyFromCharacterData(pStCharacterEdit);
+    
+    if (mpCharacterEdit == nullptr) {
+        return;
+    }
+    rCharacterEdit* t1 = mpResource;
+    mpCharacterEdit->setResource(t1);
+    mpCharacterEdit->updateBody(true);
+    if (t1 != nullptr && t1->mpEditParam != nullptr) {
+        mSex = static_cast<u32>(t1->mpEditParam->mBodyType != 0);
+    }
+    mFrameCount = 0;
 }
 
 __attribute__((weak)) void uMockUpModel::requestLoadEquip(u32 itemId, s32 color, const cItemParam* pItemParam) {

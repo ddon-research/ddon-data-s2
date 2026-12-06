@@ -46,7 +46,9 @@ class cCraftSkill;
 class cItemParam;
 class cMenuCraftMenu;
 class cMenuGetCraftRecipeToServer;
+class cMenuMyPawnList;
 class cPawnListParam;
+class cSeedGameSvConnection;
 class rCraftCapPass;
 class rCraftElementExp;
 class rCraftUpGradeExp;
@@ -77,6 +79,8 @@ using u8 = unsigned char;
 class sCraftManager : public cSystem
 {
     friend class cMenuCraftMenu;
+    friend class cMenuMyPawnList;
+    friend class cSeedGameSvConnection;
     friend class uGUICraft;
     friend class uStageCraftPawnCtrl;
 public:

@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "cAISvDynamicPathFinding.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -13,6 +14,7 @@
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtSynchronize.h"
+#include "cAIPathTrace.h"
 #include "cAIService.h"
 #include "cResource.h"
 #include "sCollision.h"
@@ -204,9 +206,12 @@ const MtDTI& cAISvDynamicPathFinding::UnitManagement::getDTI() const {
     return cAISvDynamicPathFinding::UnitManagement::DTI;
 }
 
-cAISvDynamicPathFinding::UnitManagement::~UnitManagement() {
-    DDON_STUB("cAISvDynamicPathFinding::UnitManagement::~UnitManagement")
-    /* stub */
+__attribute__((noinline)) cAISvDynamicPathFinding::UnitManagement::~UnitManagement() {
+    Unit* t1 = mpUnits;
+    if (t1 != nullptr) {
+        void* t2 = reinterpret_cast<char*>(t1) - 16;
+        MtMemoryAllocator::getAllocator(cAISvDynamicPathFinding::UnitManagement::Unit::DTI)->memFree(t2);
+    }
 }
 
 inline cAISvDynamicPathFinding::UnitManagement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

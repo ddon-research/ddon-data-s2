@@ -1,11 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cQuestResourceManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtTime.h"
 #include "cCycleQuestManagerBase.h"
@@ -19,6 +21,7 @@
 #include "../../XFramework/rGUIMessage.h"
 #include "rJobMasterCtrl.h"
 #include "rJobTutorialQuestList.h"
+#include "rMsgSet.h"
 #include "rPawnQuestTalk.h"
 #include "rQuestSequenceList.h"
 #include "rQuestTextData.h"

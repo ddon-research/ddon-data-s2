@@ -34,6 +34,7 @@ class cJob10ExecuteBoost;
 class cNetGameServer;
 class cOcdStatusParamRes;
 class cPlActWpnBow;
+class cSeedGameSvConnection;
 namespace nJobParam { class cHumanBaseInfo; }
 namespace nJobParam { class cJobInfo; }
 class sPlayerManager;
@@ -66,6 +67,7 @@ class cContextPlayerInfo : public cContext
     friend class cJob10ExecuteBoost;
     friend class cNetGameServer;
     friend class cPlActWpnBow;
+    friend class cSeedGameSvConnection;
     friend class sPlayerManager;
     friend class uGUIArisenCard;
     friend class uHuman;
@@ -424,6 +426,10 @@ inline uHuman* cContextPlayerInfo::getOwner() const {
 
 inline nHuman::CUSTOM_SKILL_GROUP cContextPlayerInfo::getNowCustomSkillGroup() const {
     return this->mCurrentSkillPallet;
+}
+
+inline void cContextPlayerInfo::resetNowCustomSkillGroup() {
+    this->mCurrentSkillPallet = static_cast<nHuman::CUSTOM_SKILL_GROUP>(0);
 }
 
 inline void* cContextPlayerInfo::cAbility::operator new(size_t sz, void* p_addr) {

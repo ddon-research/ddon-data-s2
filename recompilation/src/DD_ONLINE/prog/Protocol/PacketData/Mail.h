@@ -349,10 +349,7 @@ inline void* CDataMailInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataMailInfo::CDataMailInfo() {
-    this->m_ullId = 0;
-    this->m_ucState = 0;
-    this->m_ucItemState = 0;
+inline CDataMailInfo::CDataMailInfo() : m_ullId(0ul), m_ucState(static_cast<u8>(0)), m_ucItemState(static_cast<u8>(0)) {
     this->m_llSenderDate = 0;
 }
 
@@ -369,8 +366,7 @@ inline void* CDataMailLegendPawnInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataMailLegendPawnInfo::CDataMailLegendPawnInfo() {
-    this->m_unPawnId = 0;
+inline CDataMailLegendPawnInfo::CDataMailLegendPawnInfo() : m_unPawnId(0u) {
 }
 
 inline void* CDataMailOptionCourseInfo::operator new(size_t sz, void* p_addr) {
@@ -432,4 +428,81 @@ inline MtAllocator* CDataMailTextInfo::getAllocator() {
 
 inline void* CDataMailTextInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataMailTextInfo::DTI)->memAlloc(sz, align, ::CDataMailTextInfo::DTI.::MtDTI::getID());
+}
+
+template <>
+inline int nPacket::Read<CDataMailInfo>(CPacket& packet, CDataMailInfo& d) {
+    if (::nPacket::Read(packet, d.m_ullId) != 0) {
+        if (::nPacket::Read(packet, d.m_ucState) != 0) {
+            if (::nPacket::Read(packet, d.m_ucItemState) != 0) {
+                if (::nPacket::Read(packet, d.m_BaseInfo.m_unCharacterID) != 0) {
+                    if (::nPacket::Read(packet, d.m_BaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+                        if (::nPacket::Read(packet, d.m_BaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                            if (::nPacket::Read(packet, d.m_BaseInfo.m_wstrClanName) != 0) {
+                                if (::nPacket::Read(packet, d.m_wstrSenderName) != 0) {
+                                    if (::nPacket::Read(packet, d.m_wstrMailText) != 0) {
+                                        return ::nPacket::Read(packet, d.m_llSenderDate) != 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataMailAttachmentInfo>(CPacket& packet, CDataMailAttachmentInfo& d) {
+    if (::nPacket::Read(packet, d.m_ullAttachmentId) != 0) {
+        return ::nPacket::Read(packet, d.m_bIsReceived) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataMailItemInfo>(CPacket& packet, CDataMailItemInfo& d) {
+    if (::nPacket::Read(packet, d.m_AttachmentInfo.m_ullAttachmentId) != 0) {
+        if (::nPacket::Read(packet, d.m_AttachmentInfo.m_bIsReceived) != 0) {
+            if (::nPacket::Read(packet, d.m_unItemId) != 0) {
+                return ::nPacket::Read(packet, d.m_usNum) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataMailGPInfo>(CPacket& packet, CDataMailGPInfo& d) {
+    if (::nPacket::Read(packet, d.m_AttachmentInfo.m_ullAttachmentId) != 0) {
+        if (::nPacket::Read(packet, d.m_AttachmentInfo.m_bIsReceived) != 0) {
+            if (::nPacket::Read(packet, d.m_unNum) != 0) {
+                return ::nPacket::Read(packet, d.m_unType) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataMailOptionCourseInfo>(CPacket& packet, CDataMailOptionCourseInfo& d) {
+    if (::nPacket::Read(packet, d.m_AttachmentInfo.m_ullAttachmentId) != 0) {
+        if (::nPacket::Read(packet, d.m_AttachmentInfo.m_bIsReceived) != 0) {
+            if (::nPacket::Read(packet, d.m_unOptionCourseId) != 0) {
+                if (::nPacket::Read(packet, d.m_unOptionCourseLineupId) != 0) {
+                    return ::nPacket::Read(packet, d.m_unTime) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataMailLegendPawnInfo>(CPacket& packet, CDataMailLegendPawnInfo& d) {
+    if (::nPacket::Read(packet, d.m_AttachmentInfo.m_ullAttachmentId) != 0) {
+        if (::nPacket::Read(packet, d.m_AttachmentInfo.m_bIsReceived) != 0) {
+            if (::nPacket::Read(packet, d.m_unPawnId) != 0) {
+                return ::nPacket::Read(packet, d.m_wstrName) != 0;
+            }
+        }
+    }
+    return 0;
 }

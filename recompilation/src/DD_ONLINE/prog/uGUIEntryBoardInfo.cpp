@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIEntryBoardInfo.h"
 #include "Protocol/PacketData/EntryBoard.h"
 #include "../../MT/MtAllocator.h"

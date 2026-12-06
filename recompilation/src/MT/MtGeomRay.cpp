@@ -235,18 +235,63 @@ bool MtGeomRay::getClosest(const MtLineSegment& ls, MtContact* pContact) const {
 }
 
 __attribute__((weak)) bool MtGeomRay::getClosest(const MtSphere& sphere, MtContact* pContact) const {
-    DDON_STUB("MtGeomRay::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(sphere, mRay, static_cast<MtContact*>(nullptr), &t);
+    if (pContact != nullptr) {
+        const f32 t1 = t;
+        pContact->pos.x = MtVector3::Zero.x;
+        pContact->pos.y = MtVector3::Zero.y;
+        pContact->pos.z = MtVector3::Zero.z;
+        pContact->pos.pad_ = 0.0f;
+        pContact->normal.x = MtVector3::Zero.x;
+        pContact->normal.y = MtVector3::Zero.y;
+        pContact->normal.z = MtVector3::Zero.z;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t1;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool MtGeomRay::getClosest(const MtCapsule& capsule, MtContact* pContact) const {
-    DDON_STUB("MtGeomRay::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(capsule, mRay, static_cast<MtContact*>(nullptr), &t);
+    if (pContact != nullptr) {
+        const f32 t1 = t;
+        pContact->pos.x = MtVector3::Zero.x;
+        pContact->pos.y = MtVector3::Zero.y;
+        pContact->pos.z = MtVector3::Zero.z;
+        pContact->pos.pad_ = 0.0f;
+        pContact->normal.x = MtVector3::Zero.x;
+        pContact->normal.y = MtVector3::Zero.y;
+        pContact->normal.z = MtVector3::Zero.z;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t1;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool MtGeomRay::getClosest(const MtAABB& aabb, MtContact* pContact) const {
-    DDON_STUB("MtGeomRay::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(aabb, mRay, static_cast<MtContact*>(nullptr), &t);
+    if (pContact != nullptr) {
+        const f32 t1 = t;
+        pContact->pos.x = MtVector3::Zero.x;
+        pContact->pos.y = MtVector3::Zero.y;
+        pContact->pos.z = MtVector3::Zero.z;
+        pContact->pos.pad_ = 0.0f;
+        pContact->normal.x = MtVector3::Zero.x;
+        pContact->normal.y = MtVector3::Zero.y;
+        pContact->normal.z = MtVector3::Zero.z;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t1;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool MtGeomRay::getClosest(const MtOBB& obb, MtContact* pContact) const {
@@ -303,8 +348,23 @@ bool MtGeomRay::getClosest(const MtPlaneXZ& planeXZ, MtContact* pContact) const 
 }
 
 __attribute__((weak)) bool MtGeomRay::getClosest(const MtTriangle& tri, MtContact* pContact) const {
-    DDON_STUB("MtGeomRay::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(tri, mRay, static_cast<MtContact*>(nullptr), &t);
+    if (pContact != nullptr) {
+        const f32 t1 = t;
+        pContact->pos.x = MtVector3::Zero.x;
+        pContact->pos.y = MtVector3::Zero.y;
+        pContact->pos.z = MtVector3::Zero.z;
+        pContact->pos.pad_ = 0.0f;
+        pContact->normal.x = MtVector3::Zero.x;
+        pContact->normal.y = MtVector3::Zero.y;
+        pContact->normal.z = MtVector3::Zero.z;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t1;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 bool MtGeomRay::isFind(const MtSphere& sphere, const MtVector3& v, MtContact* pContact) const {

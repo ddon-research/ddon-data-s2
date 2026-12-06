@@ -1,18 +1,27 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "MtSerializer.h"
 #include "MtCollisionPrimitive3D.h"
+#include "MtColor.h"
 #include "MtDTI.h"
 #include "MtDataReader.h"
 #include "MtDataWriter.h"
+#include "MtEaseCurve.h"
 #include "MtMath.h"
 #include "MtMemory.h"
+#include "MtObject.h"
+#include "MtOscillator.h"
+#include "MtPrimitive2D.h"
 #include "MtPrimitive3D.h"
 #include "MtProperty.h"
 #include "MtPropertyList.h"
 #include "MtStream.h"
 #include "MtString.h"
 #include "MtTime.h"
+#include "MtVariable.h"
 #include "MtXmlReader.h"
 #include "MtXmlWriter.h"
 #ifndef DDON_STUB

@@ -866,9 +866,7 @@ inline void* CDataNoraPawnInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataNoraPawnInfo::CDataNoraPawnInfo() {
-    this->m_unVersion = 0;
-    this->m_ucJob = 0;
+inline CDataNoraPawnInfo::CDataNoraPawnInfo() : m_unVersion(0u), m_ucJob(static_cast<u8>(0)) {
 }
 
 inline void* CDataPartnerPawnData::operator new(size_t sz, void* p_addr) {
@@ -885,8 +883,7 @@ inline void* CDataPartnerPawnReward::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPartnerPawnReward::CDataPartnerPawnReward() {
-    this->m_ucType = 0;
+inline CDataPartnerPawnReward::CDataPartnerPawnReward() : m_ucType(static_cast<u8>(0)) {
 }
 
 inline void* CDataPartnerPawnRewardParam::operator new(size_t sz, void* p_addr) {
@@ -925,6 +922,9 @@ inline void* CDataPawnHistory::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataPawnHistory::CDataPawnHistory() : m_unPawnID(0u), m_unKillEnemyNum(0u), m_ucAdventureCount(static_cast<u8>(0)), m_ucCraftCount(static_cast<u8>(0)), m_ullAdventureTime(0ul), m_ullReturnDate(0ul) {
+}
+
 inline void* CDataPawnHp::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -954,10 +954,7 @@ inline void* CDataPawnListData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPawnListData::CDataPawnListData() {
-    this->m_ucJob = 0;
-    this->m_unLevel = 0;
-    this->m_unCraftRank = 0;
+inline CDataPawnListData::CDataPawnListData() : m_ucJob(static_cast<u8>(0)), m_unLevel(0u), m_unCraftRank(0u) {
     this->m_unCommentSize = 0;
     this->m_ullLatestReturnDate = 0;
 }
@@ -989,21 +986,14 @@ inline void* CDataPawnTotalScore::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPawnTotalScore::CDataPawnTotalScore() {
-    this->m_unRentalCount = 0;
-    this->m_unBattleCount = 0;
-    this->m_unCraftCount = 0;
+inline CDataPawnTotalScore::CDataPawnTotalScore() : m_unRentalCount(0u), m_unBattleCount(0u), m_unCraftCount(0u) {
 }
 
 inline void* CDataRegisterdPawnList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataRegisterdPawnList::CDataRegisterdPawnList() {
-    this->m_nPawnId = 0;
-    this->m_ucSex = 0;
-    this->m_unRentalCost = 0;
-    this->m_ullUpdated = 0;
+inline CDataRegisterdPawnList::CDataRegisterdPawnList() : m_nPawnId(0), m_ucSex(static_cast<u8>(0)), m_unRentalCost(0u), m_ullUpdated(0ul) {
 }
 
 inline void* CDataRentedPawnList::operator new(size_t sz, void* p_addr) {
@@ -1085,18 +1075,6 @@ inline MtAllocator* CDataPawnHistory::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPawnHistory::DTI);
 }
 
-inline CDataPawnHistory::CDataPawnHistory() {
-    this->m_unPawnID = 0;
-    this->m_unKillEnemyNum = 0;
-    this->m_ucAdventureCount = 0;
-    this->m_ucCraftCount = 0;
-    this->m_ullAdventureTime = 0;
-    this->m_ullReturnDate = 0;
-    this->m_DebtorBaseInfo.m_wstrClanName.value = nullptr;
-    this->m_DebtorBaseInfo.m_CharacterName.m_wstrLastName.value = nullptr;
-    this->m_DebtorBaseInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
-}
-
 inline MtAllocator* CDataPawnHp::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPawnHp::DTI);
 }
@@ -1155,4 +1133,221 @@ inline MtAllocator* CDataRentedPawnList::getAllocator() {
 
 inline MtAllocator* CDataUnlockPawnTalk::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataUnlockPawnTalk::DTI);
+}
+
+template <> inline int nPacket::Read<CDataPawnCraftSkill>(CPacket& packet, CDataPawnCraftSkill& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        return ::nPacket::Read(packet, d.m_unLevel) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataPawnReaction>(CPacket& packet, CDataPawnReaction& d) {
+    if (::nPacket::Read(packet, d.m_ucReactionType) != 0) {
+        return ::nPacket::Read(packet, d.m_unMotionNo) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataPawnFeedback>(CPacket& packet, CDataPawnFeedback& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        if (::nPacket::Read(packet, d.m_ucValue) != 0) {
+            return ::nPacket::Read(packet, d.m_ucCommentNo) != 0;
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataPawnHistory>(CPacket& packet, CDataPawnHistory& d) {
+    if (::nPacket::Read(packet, d.m_unPawnID) != 0) {
+        if (::nPacket::Read(packet, d.m_DebtorBaseInfo.m_unCharacterID) != 0) {
+            if (::nPacket::Read(packet, d.m_DebtorBaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+                if (::nPacket::Read(packet, d.m_DebtorBaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                    if (::nPacket::Read(packet, d.m_DebtorBaseInfo.m_wstrClanName) != 0) {
+                        if (::nPacket::Read(packet, d.m_ullReturnDate) != 0) {
+                            if (::nPacket::Read(packet, d.m_ullAdventureTime) != 0) {
+                                if (::nPacket::Read(packet, d.m_ucAdventureCount) != 0) {
+                                    if (::nPacket::Read(packet, d.m_ucCraftCount) != 0) {
+                                        if (::nPacket::Read(packet, d.m_unKillEnemyNum) != 0) {
+                                            if (::nPacket::Read(packet, d.m_PawnFeedback.m_ucType) != 0) {
+                                                if (::nPacket::Read(packet, d.m_PawnFeedback.m_ucValue) != 0) {
+                                                    return !(::nPacket::Read(packet, d.m_PawnFeedback.m_ucCommentNo) == 0);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataPawnProfile>(CPacket& packet, CDataPawnProfile& d) {
+    if (::nPacket::Read(packet, d.m_OwnerBaseInfo.m_unCharacterID) != 0) {
+        if (::nPacket::Read(packet, d.m_OwnerBaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+            if (::nPacket::Read(packet, d.m_OwnerBaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                if (::nPacket::Read(packet, d.m_OwnerBaseInfo.m_wstrClanName) != 0) {
+                    if (::nPacket::Read(packet, d.m_ProfileInfo.m_ucBackgroundID) != 0) {
+                        if (::nPacket::Read(packet, d.m_ProfileInfo.m_Title.m_unUid) != 0) {
+                            if (::nPacket::Read(packet, d.m_ProfileInfo.m_Title.m_unIndex) != 0) {
+                                if (::nPacket::Read(packet, d.m_ProfileInfo.m_usMotionID) != 0) {
+                                    if (::nPacket::Read(packet, d.m_ProfileInfo.m_unMotionFrameNo) != 0) {
+                                        if (::nPacket::Read(packet, d.m_wstrComment) != 0) {
+                                            return ::nPacket::Read(packet, d.m_unRentalCost) != 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataPawnList>(CPacket& packet, CDataPawnList& d) {
+    if (::nPacket::Read(packet, d.m_nPawnId) != 0) {
+        if (::nPacket::Read(packet, d.m_unSlotNo) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+                if (::nPacket::Read(packet, d.m_ucSex) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucPawnState) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucShareRange) != 0) {
+                            if (::nPacket::Read(packet, d.m_PawnListData.m_ucJob) != 0) {
+                                if (::nPacket::Read(packet, d.m_PawnListData.m_unLevel) != 0) {
+                                    if (::nPacket::Read(packet, d.m_PawnListData.m_unCraftRank) != 0) {
+                                        if (::nPacket::Read(packet, d.m_PawnListData.m_PawnCraftSkillList) != 0) {
+                                            if (::nPacket::Read(packet, d.m_PawnListData.m_unCommentSize) != 0) {
+                                                return !(::nPacket::Read(packet, d.m_PawnListData.m_ullLatestReturnDate) == 0);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataRegisterdPawnList>(CPacket& packet, CDataRegisterdPawnList& d) {
+    if (::nPacket::Read(packet, d.m_nPawnId) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            if (::nPacket::Read(packet, d.m_ucSex) != 0) {
+                if (::nPacket::Read(packet, d.m_unRentalCost) != 0) {
+                    if (::nPacket::Read(packet, d.m_ullUpdated) != 0) {
+                        if (::nPacket::Read(packet, d.m_PawnListData.m_ucJob) != 0) {
+                            if (::nPacket::Read(packet, d.m_PawnListData.m_unLevel) != 0) {
+                                if (::nPacket::Read(packet, d.m_PawnListData.m_unCraftRank) != 0) {
+                                    if (::nPacket::Read(packet, d.m_PawnListData.m_PawnCraftSkillList) != 0) {
+                                        if (::nPacket::Read(packet, d.m_PawnListData.m_unCommentSize) != 0) {
+                                            return !(::nPacket::Read(packet, d.m_PawnListData.m_ullLatestReturnDate) == 0);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataRentedPawnList>(CPacket& packet, CDataRentedPawnList& d) {
+    if (::nPacket::Read(packet, d.m_nPawnId) != 0) {
+        if (::nPacket::Read(packet, d.m_unSlotNo) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+                if (::nPacket::Read(packet, d.m_ucSex) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucPawnState) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucCraftCount) != 0) {
+                            if (::nPacket::Read(packet, d.m_ucAdventureCount) != 0) {
+                                if (::nPacket::Read(packet, d.m_PawnListData.m_ucJob) != 0) {
+                                    if (::nPacket::Read(packet, d.m_PawnListData.m_unLevel) != 0) {
+                                        if (::nPacket::Read(packet, d.m_PawnListData.m_unCraftRank) != 0) {
+                                            if (::nPacket::Read(packet, d.m_PawnListData.m_PawnCraftSkillList) != 0) {
+                                                if (::nPacket::Read(packet, d.m_PawnListData.m_unCommentSize) != 0) {
+                                                    if (::nPacket::Read(packet, d.m_PawnListData.m_ullLatestReturnDate) != 0) {
+                                                        return ::nPacket::Read(packet, d.m_ucPawnType) != 0;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataLostPawnList>(CPacket& packet, CDataLostPawnList& d) {
+    if (::nPacket::Read(packet, d.m_nPawnId) != 0) {
+        if (::nPacket::Read(packet, d.m_unSlotNo) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+                if (::nPacket::Read(packet, d.m_ucSex) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucPawnState) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucShareRange) != 0) {
+                            if (::nPacket::Read(packet, d.m_unReviveCost) != 0) {
+                                if (::nPacket::Read(packet, d.m_PawnListData.m_ucJob) != 0) {
+                                    if (::nPacket::Read(packet, d.m_PawnListData.m_unLevel) != 0) {
+                                        if (::nPacket::Read(packet, d.m_PawnListData.m_unCraftRank) != 0) {
+                                            if (::nPacket::Read(packet, d.m_PawnListData.m_PawnCraftSkillList) != 0) {
+                                                if (::nPacket::Read(packet, d.m_PawnListData.m_unCommentSize) != 0) {
+                                                    return !(::nPacket::Read(packet, d.m_PawnListData.m_ullLatestReturnDate) == 0);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataFreeRentalPawnList>(CPacket& packet, CDataFreeRentalPawnList& d) {
+    if (::nPacket::Read(packet, d.m_unPawnId) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            if (::nPacket::Read(packet, d.m_unFrameIconId) != 0) {
+                if (::nPacket::Read(packet, d.m_unBackIconId) != 0) {
+                    if (::nPacket::Read(packet, d.m_unLineupId) != 0) {
+                        return ::nPacket::Read(packet, d.m_ullExpireDateTime) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataUnlockPawnTalk>(CPacket& packet, CDataUnlockPawnTalk& d) {
+    if (::nPacket::Read(packet, d.m_unPawnTalkId) != 0) {
+        return ::nPacket::Read(packet, d.m_ucUnlockType) != 0;
+    }
+    return 0;
 }

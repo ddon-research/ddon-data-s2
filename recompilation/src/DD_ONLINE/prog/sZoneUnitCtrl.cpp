@@ -8,6 +8,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtSynchronize.h"
 #include "aStage.h"
 #include "../../XFramework/cAIObject.h"
@@ -17,6 +18,7 @@
 #include "cZoneUnitCtrl.h"
 #include "nDDOUtility.h"
 #include "../../generated/shared/nZoneUnitCtrl.h"
+#include "../../XFramework/rZone.h"
 #include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #ifndef DDON_STUB

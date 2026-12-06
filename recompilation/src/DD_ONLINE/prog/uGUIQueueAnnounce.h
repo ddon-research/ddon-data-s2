@@ -6,17 +6,30 @@
 // Dependencies
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtString.h"
+#include "sGUIExt.h"
 #include "uGUIBase.h"
 
 // Forward declarations
 class MtAllocator;
 class MtDTI;
 class MtObject;
+class MtVector3;
 class cDraw;
+class cGUIInstAnimation;
+class cGUIInstNull;
+class cGUIObjChildAnimationRoot;
+class cGUIObjColorAdjust;
+class cGUIObjMessage;
+class cGUIObjNull;
+class cGUIObjTexture;
 class rGUI;
 
 // Declarations
 class uGUIQueueAnnounce;
+class uGUIQueueAnnounceCaution;
+class uGUIQueueAnnouncePawn;
+class uGUIQueueAnnounceQuest;
+class uGUIQueueAnnounceQuestAllClear;
 
 // Type aliases from DWARF
 using MT_CHAR = char;
@@ -124,7 +137,274 @@ public:
     static MyDTI DTI;
 };
 
+class uGUIQueueAnnounceCaution : public uGUIQueueAnnounce
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIQueueAnnounceCaution();
+    virtual ~uGUIQueueAnnounceCaution();
+    virtual bool loadResource();  // vtable slot 76
+    virtual void setup();  // vtable slot 6
+private:
+    void updateInit();
+    void updateIn();
+    void updateWait();
+    void updateOut();
+    void updateDisp();
+private:
+    f32 mFadeCount;  // offset: 0xaf4
+    f32 mFadeCountChk;  // offset: 0xaf8
+    cGUIInstNull* mpINST_Null_all;  // offset: 0xb00
+    cGUIInstAnimation* mpINST_anim;  // offset: 0xb08
+    cGUIObjMessage* mpOBJ_msg_announce_m_announce;  // offset: 0xb10
+public:
+    static MyDTI DTI;
+};
+
+class uGUIQueueAnnouncePawn : public uGUIQueueAnnounce
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIQueueAnnouncePawn();
+    virtual ~uGUIQueueAnnouncePawn();
+    virtual bool loadResource();  // vtable slot 76
+    virtual void setup();  // vtable slot 6
+protected:
+    virtual void moveAfter();  // vtable slot 10
+private:
+    void updateInit();
+    void updateIn();
+    void updateWait();
+    void updateOut();
+    void setFixFrame();
+private:
+    f32 mFrameCount;  // offset: 0xaf4
+    f32 mFrameCountMax;  // offset: 0xaf8
+    cGUIInstNull* mpINST_Null_all;  // offset: 0xb00
+    cGUIInstAnimation* mpINST_fix_pawn;  // offset: 0xb08
+    cGUIInstAnimation* mpINST_msg_fix_anounce;  // offset: 0xb10
+    cGUIObjMessage* mpOBJ_msg_fix_anounce_m_anounce;  // offset: 0xb18
+    cGUIObjNull* mpOBJ_msg_fix_anounce_f_Null;  // offset: 0xb20
+    cGUIObjColorAdjust* mpOBJ_msg_fix_anounce_f_ColorAdjust00;  // offset: 0xb28
+    cGUIObjColorAdjust* mpOBJ_msg_fix_anounce_f_ColorAdjust01;  // offset: 0xb30
+    cGUIObjColorAdjust* mpOBJ_fix_pawn_f_ColorAdjust00;  // offset: 0xb38
+    cGUIObjChildAnimationRoot* mpOBJ_fix_pawn_f_pawnfont00;  // offset: 0xb40
+    cGUIObjChildAnimationRoot* mpOBJ_fix_pawn_f_pawnfont01;  // offset: 0xb48
+    cGUIObjChildAnimationRoot* mpOBJ_fix_pawn_f_pawnfont02;  // offset: 0xb50
+    cGUIObjTexture* mpOBJ_fix_pawn_f_pawnfont00_f_num;  // offset: 0xb58
+    cGUIObjTexture* mpOBJ_fix_pawn_f_pawnfont01_f_num;  // offset: 0xb60
+    cGUIObjTexture* mpOBJ_fix_pawn_f_pawnfont02_f_num;  // offset: 0xb68
+    cGUIObjMessage* mpOBJ_fix_pawn_f_pawnfont00_m_num;  // offset: 0xb70
+    cGUIObjMessage* mpOBJ_fix_pawn_f_pawnfont01_m_num;  // offset: 0xb78
+public:
+    static MyDTI DTI;
+};
+
+class uGUIQueueAnnounceQuest : public uGUIQueueAnnounce
+{
+public:
+    class MyDTI;
+    struct stIconItem;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    struct stIconItem
+    {
+    public:
+        cGUIInstNull* pInstNull;  // offset: 0x0
+        uGUIBase::cReferenceUIIconItemCharges mIconItem;  // offset: 0x10
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIQueueAnnounceQuest();
+    virtual ~uGUIQueueAnnounceQuest();
+    virtual bool loadResource();  // vtable slot 76
+    virtual void setup();  // vtable slot 6
+    void setPos(MtVector3&);
+    MtVector3 getPos();
+    void setQueueAnnoucneData(sGUIExt::stQueueAnnounce* pData);
+private:
+    void updateInit();
+    void updateIn();
+    void updateWait();
+    void updateOut();
+    void updateDisp();
+    virtual void evEnd();  // vtable slot 48
+    void setupReward();
+    void setupItem(u32 uItemNo, bool bIsClose, bool bIsCharges);
+private:
+    cGUIInstNull* mpINST_Null_questanounce;  // offset: 0xaf8
+    cGUIInstAnimation* mpINST_msg_fix_quest;  // offset: 0xb00
+    cGUIObjMessage* mpOBJ_msg_quest_m_questname;  // offset: 0xb08
+    cGUIObjMessage* mpOBJ_msg_quest_m_questlog;  // offset: 0xb10
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_local00;  // offset: 0xb18
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_local01;  // offset: 0xb20
+    cGUIObjColorAdjust* mpOBJ_msg_fix_quest_ColorAdjust_font;  // offset: 0xb28
+    cGUIObjNull* mpOBJ_msg_fix_quest_Null_ef;  // offset: 0xb30
+    cGUIObjNull* mpOBJ_msg_fix_quest_Null_crest;  // offset: 0xb38
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_bg02;  // offset: 0xb40
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_bg04;  // offset: 0xb48
+    cGUIObjNull* mpOBJ_msg_fix_quest_Null_reward;  // offset: 0xb50
+    cGUIInstNull* mpInstNullItems;  // offset: 0xb58
+    cGUIInstNull* mpInstNullIconItem;  // offset: 0xb60
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_base01;  // offset: 0xb68
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_base03;  // offset: 0xb70
+    u32 mItemNum;  // offset: 0xb78
+    f32 mIconItemOfsX;  // offset: 0xb7c
+    stIconItem mIconItem[5];  // offset: 0xb80
+    sGUIExt::stQueueAnnounce mQueueAnnounceData;  // offset: 0x19e0
+public:
+    static MyDTI DTI;
+    static const u32 ITEM_MAX = 5;
+};
+
+class uGUIQueueAnnounceQuestAllClear : public uGUIQueueAnnounce
+{
+public:
+    enum
+    {
+        QUEST_DISP_MAX = 4,
+        QUEST_INFO_MAX = 16,
+    };
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    uGUIQueueAnnounceQuestAllClear();
+    virtual ~uGUIQueueAnnounceQuestAllClear();
+    virtual bool loadResource();  // vtable slot 76
+    virtual void setup();  // vtable slot 6
+    void setQueueAnnoucneData(sGUIExt::stQueueAnnounce* pData);
+private:
+    void updateInit();
+    void updateIn();
+    void updateWait();
+    void updateOut();
+    void updateQuestIn();
+    void updateQuestOut();
+    void updateDisp();
+    virtual void evEnd();  // vtable slot 48
+    void setQuestName();
+    bool isAnsetQueueAnnoucneData();
+    void claerAnsetQueueAnnoucneData();
+private:
+    cGUIInstNull* mpINST_Null_questanounce;  // offset: 0xaf8
+    cGUIInstAnimation* mpINST_msg_fix_quest;  // offset: 0xb00
+    cGUIObjMessage* mpOBJ_msg_quest_m_questname[4];  // offset: 0xb08
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_local00;  // offset: 0xb28
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_local01;  // offset: 0xb30
+    cGUIObjColorAdjust* mpOBJ_msg_fix_quest_ColorAdjust_font;  // offset: 0xb38
+    cGUIObjNull* mpOBJ_msg_fix_quest_Null_ef;  // offset: 0xb40
+    cGUIObjNull* mpOBJ_msg_fix_quest_Null_crest;  // offset: 0xb48
+    cGUIObjNull* mpOBJ_msg_fix_quest_Null_reward;  // offset: 0xb50
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_bg02;  // offset: 0xb58
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_bg04;  // offset: 0xb60
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_base01;  // offset: 0xb68
+    cGUIObjTexture* mpOBJ_msg_fix_quest_f_base03;  // offset: 0xb70
+    sGUIExt::stQueueAnnounce mQueueAnnounceData[16];  // offset: 0xb78
+public:
+    static MyDTI DTI;
+};
+
 inline void* uGUIQueueAnnounce::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void uGUIQueueAnnounce::setScheduleId(u32 ScheduleId) {
+    this->mScheduleId = ScheduleId;
+}
+
+inline void* uGUIQueueAnnounceCaution::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uGUIQueueAnnouncePawn::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uGUIQueueAnnounceQuest::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* uGUIQueueAnnounceQuestAllClear::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
@@ -134,4 +414,36 @@ inline void* uGUIQueueAnnounce::operator new(size_t sz, void* p_addr) {
 
 inline void uGUIQueueAnnounce::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnounce::DTI)->memFree(p_addr);
+}
+
+inline MtAllocator* uGUIQueueAnnounceCaution::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnounceCaution::DTI);
+}
+
+inline void uGUIQueueAnnounceCaution::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnounceCaution::DTI)->memFree(p_addr);
+}
+
+inline MtAllocator* uGUIQueueAnnouncePawn::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnouncePawn::DTI);
+}
+
+inline void uGUIQueueAnnouncePawn::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnouncePawn::DTI)->memFree(p_addr);
+}
+
+inline MtAllocator* uGUIQueueAnnounceQuest::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnounceQuest::DTI);
+}
+
+inline void uGUIQueueAnnounceQuest::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnounceQuest::DTI)->memFree(p_addr);
+}
+
+inline MtAllocator* uGUIQueueAnnounceQuestAllClear::getAllocator() {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnounceQuestAllClear::DTI);
+}
+
+inline void uGUIQueueAnnounceQuestAllClear::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIQueueAnnounceQuestAllClear::DTI)->memFree(p_addr);
 }

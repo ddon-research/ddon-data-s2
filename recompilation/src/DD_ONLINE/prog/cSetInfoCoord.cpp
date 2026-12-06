@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "cSetInfoCoord.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtDataReader.h"
@@ -10,6 +12,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "cSetInfo.h"
+#include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "sWorldOffset.h"
 #include "uControl.h"

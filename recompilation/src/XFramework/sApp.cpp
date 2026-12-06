@@ -1,7 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <libsysmodule.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <system_service.h>
 #include "sApp.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -11,6 +14,7 @@
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "../MT/MtRegistry.h"
 #include "../MT/MtString.h"
 #include "../MT/MtType.h"
 #include "cSystem.h"

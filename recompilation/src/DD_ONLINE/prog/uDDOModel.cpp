@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uDDOModel.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -7,6 +8,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
@@ -19,6 +21,7 @@
 #include "cDDMaterialCtrl.h"
 #include "cDamageMsg.h"
 #include "cDelegate.h"
+#include "../../XFramework/cDraw.h"
 #include "cGeneralPoint.h"
 #include "cGuardInfo.h"
 #include "cHitInfoAfter.h"
@@ -27,9 +30,12 @@
 #include "cNetGameServer.h"
 #include "cOcdCustomReqInfo.h"
 #include "cOcdDamageInfo.h"
+#include "cOcdInfo.h"
 #include "cParentRegionStatus.h"
 #include "../../XFramework/cResource.h"
+#include "cShlNotifyInfo.h"
 #include "../../XFramework/cUnit.h"
+#include "cUnitDieInfo.h"
 #include "cpAISensor.h"
 #include "cpActionManager.h"
 #include "cpActionRequest.h"
@@ -53,6 +59,7 @@
 #include "cpModelConst.h"
 #include "cpMotionHistory.h"
 #include "cpMotionSe.h"
+#include "cpMrlChangeRequest.h"
 #include "cpNpc.h"
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
@@ -82,7 +89,9 @@
 #include "nLayout.h"
 #include "nObjCollision.h"
 #include "nObjCondition.h"
+#include "../../XFramework/rArchive.h"
 #include "rAttackParam.h"
+#include "rCalcDamage.h"
 #include "rCollNode.h"
 #include "../../XFramework/rMotionList.h"
 #include "rObjCollision.h"
@@ -2086,8 +2095,45 @@ cState* uDDOModel::getActionState() const {
 }
 
 __attribute__((weak)) void uDDOModel::catchAbnormalCondition(u32 condition, f32 activeTime, nObjCondition::OCD_REASON reason, f32 cacheTime, bool isItem, nObjCondition::IMMUNE_BOOST_LV boostLv) {
-    DDON_STUB("uDDOModel::catchAbnormalCondition")
-    /* stub */
+    cpOcdCtrl* pOcdCtrl = getOcdCtrlPtr();
+    if (!pOcdCtrl) {
+        return;
+    }
+    
+    cOcdCustomReqInfo reqInfo;
+    reqInfo.mActiveTime = activeTime;
+    reqInfo.mImmuneBoostLv = boostLv;
+    
+    if (isHuman()) {
+        uHuman* pHm = static_cast<uHuman*>(this);
+        if (isItem) {
+            bool isUseAbility = false;
+            f32 useParam = 0.0f;
+            s32 level = 0;
+            s32 param = 0;
+            if (pHm->getContextPlayerInfo() &&
+                pHm->getContextPlayerInfo()->checkAbility(static_cast<nAbility::ABILITY_ID>(0xed), level, param, 0)) {
+                useParam = static_cast<f32>(param) / 100.0f;
+                isUseAbility = true;
+            }
+    
+            s32 level2 = 0;
+            s32 param2 = 0;
+            if (pHm->getContextPlayerInfo() &&
+                pHm->getContextPlayerInfo()->checkAbility(static_cast<nAbility::ABILITY_ID>(0x1c6), level2, param2, 0) &&
+                level < level2) {
+                useParam = static_cast<f32>(param2) / 100.0f;
+                isUseAbility = true;
+            }
+            if (isUseAbility) {
+                reqInfo.mActiveTime *= useParam;
+            }
+        }
+        if (!pHm->cheackCanReqOcd(condition)) {
+            return;
+        }
+    }
+    pOcdCtrl->reqOcdApplyCustom(condition, reqInfo, reason, cacheTime, 0);
 }
 
 __attribute__((weak)) void uDDOModel::catchAbnormalCondition(u32 condition, nObjCondition::OCD_REASON reason, f32 cacheTime, bool isForce) {

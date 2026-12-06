@@ -10,6 +10,7 @@
 #include "../../MT/MtPropertyList.h"
 #include "cShlNotifyInfo.h"
 #include "../../XFramework/cUnit.h"
+#include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"

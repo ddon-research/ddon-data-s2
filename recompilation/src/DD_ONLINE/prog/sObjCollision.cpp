@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sObjCollision.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -1398,8 +1399,7 @@ sObjCollision::MyDTI sObjCollision::DTI("sObjCollision", &::cSystem::DTI, 0x8412
 sObjCollision* sObjCollision::mpInstance;
 
 __attribute__((weak)) MtObject* sObjCollision::MyDTI::newInstance() const {
-    DDON_STUB("sObjCollision::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sObjCollision;
 }
 
 template MtTypedArray<sObjCollision::cParamInfo<rAttackParam> >::~MtTypedArray();

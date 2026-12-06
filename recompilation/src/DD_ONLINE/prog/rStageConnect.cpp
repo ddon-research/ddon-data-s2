@@ -9,6 +9,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../MT/MtStream.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "../../XFramework/cResource.h"

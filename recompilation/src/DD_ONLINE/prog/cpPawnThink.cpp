@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include <string.h>
 #include "cpPawnThink.h"
 #include "../../MT/MtAllocator.h"
@@ -9,12 +10,14 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtRandom.h"
 #include "aStage.h"
 #include "cAIGrid.h"
 #include "../../XFramework/cAIObject.h"
 #include "cAITargetInfo.h"
 #include "../../XFramework/cArea.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cDelegate.h"
@@ -35,26 +38,31 @@
 #include "cpHugeble.h"
 #include "cpInput.h"
 #include "cpJob05.h"
+#include "cpJob09.h"
 #include "cpMotionSe.h"
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
 #include "cpPathFinding.h"
+#include "cpRootComponent.h"
 #include "cpScrCollision.h"
 #include "cpStateManager.h"
 #include "cpjob10.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "nEnemyID.h"
 #include "nHumanMsg.h"
 #include "nPawn.h"
 #include "rAIPawnActNoSwitch.h"
 #include "rAIPawnOrder.h"
 #include "rCollNode.h"
+#include "rEvaluationTable.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rMsgSet.h"
 #include "rPawnAI.h"
 #include "rPriorityThink.h"
 #include "../../XFramework/rSoundStreamRequest.h"
 #include "res_ptr.h"
+#include "rkThinkData.h"
 #include "sAIPawnNotice.h"
 #include "sAIPawnSys.h"
 #include "sAIPawnTalkMgr.h"
@@ -79,11 +87,14 @@
 #include "sUnitManager.h"
 #include "sWorldOffset.h"
 #include "../../XFramework/uBaseModel.h"
+#include "../../XFramework/uCamera.h"
 #include "uCharacter.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
 #include "uHuman.h"
+#include "uHumanEnemy.h"
+#include "../../XFramework/uModel.h"
 #include "uNpc.h"
 #include "uPlayer.h"
 #include "uShlBase.h"
@@ -795,8 +806,7 @@ inline cpPawnThink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cpPawnThink::MyDTI cpPawnThink::DTI("cpPawnThink", &::cpComponent::DTI, 22016ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpPawnThink::MyDTI::newInstance() const {
-    DDON_STUB("cpPawnThink::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cpPawnThink;
 }
 
 template MtTypedArray<cPawnAIAction>::~MtTypedArray();

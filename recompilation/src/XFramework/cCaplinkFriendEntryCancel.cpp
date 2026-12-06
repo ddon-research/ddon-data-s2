@@ -69,8 +69,12 @@ void nCaplink::FriendEntryCancelReqCtx::JsonParser::fieldName(MT_CTSTR chars, co
 }
 
 __attribute__((weak)) void nCaplink::FriendEntryCancelReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::FriendEntryCancelReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::FriendEntryCancelReqCtx* t1 = mpParent;
+        char t0[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t0, 256);
+        t1->mDetailMessage = t0;
+    }
 }
 
 __attribute__((weak)) void nCaplink::FriendEntryCancelReqCtx::JsonParser::number(u64 value) {

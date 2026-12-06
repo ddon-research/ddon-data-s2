@@ -169,9 +169,6 @@ const MtDTI& nSoundGenerator::cBaseContents::getDTI() const {
     return nSoundGenerator::cBaseContents::DTI;
 }
 
-nSoundGenerator::cBaseContents::~cBaseContents() {
-}
-
 MtUI* nSoundGenerator::cBaseContents::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
@@ -191,6 +188,33 @@ nSoundGenerator::cBaseContents::MyDTI nSoundGenerator::cBaseContents::DTI("nSoun
 
 __attribute__((weak)) MtObject* nSoundGenerator::cBaseContents::MyDTI::newInstance() const {
     return new (16u) ::nSoundGenerator::cBaseContents;
+}
+
+nSoundGenerator::cSeContents::~cSeContents() {
+    // Approximate from the ELF
+    if (mpRequest == nullptr) {
+        return;
+    }
+    mpRequest->release();
+    mpRequest = nullptr;
+}
+
+nSoundGenerator::cSeqSeContents::~cSeqSeContents() {
+    // Approximate from the ELF
+    if (mpSequenceSe == nullptr) {
+        return;
+    }
+    mpSequenceSe->release();
+    mpSequenceSe = nullptr;
+}
+
+nSoundGenerator::cStreamContents::~cStreamContents() {
+    // Approximate from the ELF
+    if (mpStreamRequest == nullptr) {
+        return;
+    }
+    mpStreamRequest->release();
+    mpStreamRequest = nullptr;
 }
 
 const MtDTI& nSoundGenerator::cCategory::getDTI() const {
@@ -214,6 +238,9 @@ nSoundGenerator::cCategory::MyDTI nSoundGenerator::cCategory::DTI("nSoundGenerat
 
 MtObject* nSoundGenerator::cCategory::MyDTI::newInstance() const {
     return nullptr;
+}
+
+nSoundGenerator::cBaseContents::~cBaseContents() {
 }
 
 const MtDTI& nSoundGenerator::cFreeWorkContents::getDTI() const {
@@ -251,15 +278,6 @@ const MtDTI& nSoundGenerator::cSeContents::getDTI() const {
     return nSoundGenerator::cSeContents::DTI;
 }
 
-nSoundGenerator::cSeContents::~cSeContents() {
-    // Approximate from the ELF
-    if (mpRequest == nullptr) {
-        return;
-    }
-    mpRequest->release();
-    mpRequest = nullptr;
-}
-
 MtUI* nSoundGenerator::cSeContents::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
@@ -286,15 +304,6 @@ const MtDTI& nSoundGenerator::cSeqSeContents::getDTI() const {
     return nSoundGenerator::cSeqSeContents::DTI;
 }
 
-nSoundGenerator::cSeqSeContents::~cSeqSeContents() {
-    // Approximate from the ELF
-    if (mpSequenceSe == nullptr) {
-        return;
-    }
-    mpSequenceSe->release();
-    mpSequenceSe = nullptr;
-}
-
 MtUI* nSoundGenerator::cSeqSeContents::createUI(MtProperty& prop) {
     return this->::MtObject::createUI(prop);
 }
@@ -318,15 +327,6 @@ __attribute__((weak)) MtObject* nSoundGenerator::cSeqSeContents::MyDTI::newInsta
 
 const MtDTI& nSoundGenerator::cStreamContents::getDTI() const {
     return nSoundGenerator::cStreamContents::DTI;
-}
-
-nSoundGenerator::cStreamContents::~cStreamContents() {
-    // Approximate from the ELF
-    if (mpStreamRequest == nullptr) {
-        return;
-    }
-    mpStreamRequest->release();
-    mpStreamRequest = nullptr;
 }
 
 MtUI* nSoundGenerator::cStreamContents::createUI(MtProperty& prop) {

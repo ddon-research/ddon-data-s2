@@ -11,6 +11,7 @@
 // Forward declarations
 class MtCriticalSection;
 class MtDTI;
+class MtExHeapAllocator;
 class MtObject;
 class MtProperty;
 class MtPropertyList;
@@ -36,6 +37,7 @@ using uintptr = __uintptr_t;
 
 class MtAllocator : public MtObject
 {
+    friend class MtExHeapAllocator;
     friend class MtScalableAllocator;
     friend class cSystem;
     friend class sMain;

@@ -12,6 +12,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtTime.h"
+#include "cAcquirementData.h"
 #include "cCharacterData.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
@@ -29,14 +30,17 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../XFramework/nGUI.h"
 #include "nGUIExt.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "rAchievement.h"
+#include "rAcquirement.h"
 #include "rArchiveListArray.h"
 #include "rCharacterEdit.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "rItemList.h"
 #include "sContextManager.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -471,8 +475,32 @@ u32 uGUIArisenCard::evCtrlOrbPage(cControl::Message* pMsg) {
 }
 
 __attribute__((weak)) void uGUIArisenCard::initMockup() {
-    DDON_STUB("uGUIArisenCard::initMockup")
-    /* stub */
+    mpMockup = new (16u) uUIMockUp();
+    if (mpMockup == nullptr) {
+        return;
+    }
+    
+    // workaround
+    *reinterpret_cast<bool*>(reinterpret_cast<u8*>(mpMockup) + 0x1cac) = mIsChatSubMenu;
+    mpMockup->setEnableRotate();
+    mpMockup->useEmotion();
+    mpMockup->setDisp(false);
+    
+    sUnit* t1 = sUnit::getInstance();
+    u32 t2 = t1->getNextMoveLineId(getMoveLine());
+    uUIMockUp* t3 = mpMockup;
+    u64 t4 = getUnitGroup();
+    t1->addBottom(static_cast<MOVE_LINE>(t2), t3, t4);
+    
+    if (getResource() != nullptr) {
+        nGUI::TEXTURE* ptex = getResource()->getTextureFromId(0x48u);
+        if (ptex != nullptr) {
+            // workaround
+            mpMockup->setRenderTargetTexture(*reinterpret_cast<rRenderTargetTexture* const*>(reinterpret_cast<const u8*>(ptex) + 0x28));
+        }
+    }
+    // workaround
+    *reinterpret_cast<bool*>(reinterpret_cast<u8*>(mpMockup) + 0x1cae) = true;
 }
 
 void uGUIArisenCard::initItemDetail() {
@@ -604,8 +632,35 @@ __attribute__((weak)) void uGUIArisenCard::updateSkillAbility() {
 }
 
 __attribute__((weak)) void uGUIArisenCard::setElementIcon(cGUIInstAnimation* pIcon, f32 PosX, const cContextPlayerInfo* pPlInfo, s32 Id) {
-    DDON_STUB("uGUIArisenCard::setElementIcon")
-    /* stub */
+    setInstanceVisibleTree(pIcon, true);
+    setInstanceExecuteTree(pIcon, true);
+    pIcon->setPositionX(PosX);
+    pIcon->setCurrentFrame(static_cast<f32>(Id), true);
+    MtString str;
+    switch (Id) {
+        case 0:
+            str.format("%d", pPlInfo->getFireResistTotal());
+            break;
+        case 1:
+            str.format("%d", pPlInfo->getIceResistTotal());
+            break;
+        case 2:
+            str.format("%d", pPlInfo->getThunderResistTotal());
+            break;
+        case 3:
+            str.format("%d", pPlInfo->getHolyResistTotal());
+            break;
+        case 4:
+            str.format("%d", pPlInfo->getDarkResistTotal());
+            break;
+        default:
+            str.format("%d", 0);
+            break;
+    }
+    cGUIObjMessage* pmsg = static_cast<cGUIObjMessage*>(getObjectFromId(pIcon, 37u));
+    if (pmsg != nullptr) {
+        setObjectMessage(pmsg, str.ptr(), 0u, false);
+    }
 }
 
 void uGUIArisenCard::setupCustomSkillIcon(u32 Index, cGUIInstance* pInst) {
@@ -974,14 +1029,43 @@ __attribute__((weak)) void uGUIArisenCard::updateHistoryPawnHide(uGUIBase::cScro
     /* stub */
 }
 
-__attribute__((weak)) u32 uGUIArisenCard::startEditProfile(MtObject* pDummy, MtObject* pUnit) {
-    DDON_STUB("uGUIArisenCard::startEditProfile")
-    return {};
+u32 uGUIArisenCard::startEditProfile(MtObject* pDummy, MtObject* pUnit) {
+    sMenu::getInstance()->mMatchingProfile.initMatchingProfile(true, mBasePointerPrio - mPointerPrioRange);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIArisenCard::updateMatching);
+    mIsMoveMatchingProfile = true;
+    if (mpItemDetail != nullptr) {
+        mpItemDetail->mIsDraw = false;
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 uGUIArisenCard::startEditPawnProfile(MtObject* pDummy, MtObject* pUnit) {
-    DDON_STUB("uGUIArisenCard::startEditPawnProfile")
-    return {};
+    if (mpPawnProfile != nullptr) {
+        constexpr u32 t1 = 0x530;
+        // workaround
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(mpPawnProfile) + t1) = 0;
+        mpPawnProfile->end();
+    }
+    mpPawnProfile = nullptr;
+    mpPawnProfile = new (16u) uGUIArisenCardPopPawn;
+    if (mpPawnProfile != nullptr) {
+        uGUIArisenCardPopPawn* t2 = mpPawnProfile;
+        constexpr u32 t5 = 0x69c;
+        constexpr u32 t6 = 0x6a0;
+        // workaround
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t2) + t5) =
+            getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(this) + t6);
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t2) + t6) = 1;
+        t2->setInitComment(mPawnComment.ptr());
+    
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(getMoveLine())),
+                      mpPawnProfile, getUnitGroup());
+        if (mpItemDetail != nullptr) {
+            mpItemDetail->mIsDraw = false;
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 uGUIArisenCard::startEditBG(MtObject* pDummy, MtObject* pUnit) {

@@ -227,3 +227,7 @@ inline void cCraftParam::operator delete(void* p_addr) {
 inline MtAllocator* cItemParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cItemParam::DTI);
 }
+
+inline void cItemParam::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cItemParam::DTI)->memFree(p_addr);
+}

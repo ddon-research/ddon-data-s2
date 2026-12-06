@@ -26,6 +26,7 @@ class MtSize;
 class MtUI;
 class MtVector3;
 class MtVector4;
+class cGUIInstMessage;
 class cGUIObjRoot;
 class cGUIObject;
 class cGUIUtility;
@@ -42,7 +43,9 @@ class uGUIBase;
 class uGUIBazaar;
 class uGUIBoxGachaInfo;
 class uGUIClanSearch;
+class uGUIClock;
 class uGUICommunityList;
+class uGUIDogmaOrb;
 class uGUIFKeyPalette;
 class uGUIGauge;
 class uGUIGaugeNpc;
@@ -79,6 +82,7 @@ class cGUIInstance : public MtObject
 {
     friend class cGUIInstAnimVariable;
     friend class cGUIInstAnimation;
+    friend class cGUIInstMessage;
     friend class cGUIInstRoot;
     friend class cGUIUtility;
     friend class uGUI;
@@ -250,7 +254,9 @@ class cGUIInstNull : public cGUIInstance
     friend class uGUIBase;
     friend class uGUIBazaar;
     friend class uGUIClanSearch;
+    friend class uGUIClock;
     friend class uGUICommunityList;
+    friend class uGUIDogmaOrb;
     friend class uGUIFKeyPalette;
     friend class uGUIGauge;
     friend class uGUIGaugeNpc;

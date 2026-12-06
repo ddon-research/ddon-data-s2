@@ -6,6 +6,7 @@
 // Dependencies
 #include "../MT/MtColor.h"
 #include "../MT/MtMath.h"
+#include "nEffect.h"
 #include "nPrim.h"
 #include "rEffect2D.h"
 #include "rEffectAnim.h"
@@ -23,6 +24,7 @@ class cEffectAnim;
 class cEffectValueU32;
 class cPrim;
 namespace nEffect { struct KEYFRAME_INDEX; }
+namespace nEffect { class SimpleCurve; }
 namespace nPrim { struct Material; }
 namespace nPrim { struct Rect; }
 namespace nPrim { struct Vertex; }
@@ -31,12 +33,19 @@ class uEffect2D;
 
 // Declarations
 class cAnimParticle2D;
+class cEffectLineFix2D;
+class cEffectLineLength2D;
 class cLine2D;
 class cModel2D;
 class cParticle2D;
 class cParticle2DGenerator;
+class cParticle2DLifeCurveframe;
+class cParticle2DLifeFrame;
+class cParticle2DLifeKeyframe;
+class cParticle2DMoveAdd;
 class cParticle2DMoveCommon;
 class cParticle2DMoveCustom;
+class cParticle2DMoveMul;
 class cPolyline2D;
 class cTexline2D;
 
@@ -45,6 +54,26 @@ using f32 = float;
 using s32 = int;
 using u32 = unsigned int;
 using u8 = unsigned char;
+
+class cEffectLineFix2D
+{
+public:
+    MtFloat2 mBaseScaleXY;  // offset: 0x0
+    MtFloat2 mBaseScaleXYAdd;  // offset: 0x8
+    f32 mBaseAngle;  // offset: 0x10
+    f32 mBaseAngleAdd;  // offset: 0x14
+    u32 mLineFix3218;  // offset: 0x18
+    u32 mLineFix321c;  // offset: 0x1c
+};
+
+class cEffectLineLength2D
+{
+public:
+    f32 mBaseLength;  // offset: 0x0
+    f32 mBaseLengthAdd;  // offset: 0x4
+    f32 mBaseAngle;  // offset: 0x8
+    f32 mBaseAngleAdd;  // offset: 0xc
+};
 
 class cParticle2D
 {
@@ -428,6 +457,47 @@ private:
     u32 mGenerator32ec;  // offset: 0x134
 };
 
+class cParticle2DLifeCurveframe
+{
+public:
+    f32 mLifeRate;  // offset: 0x0
+    u32 mLifeTimer : 16;  // offset: 0x4
+    u32 mLifeRno : 8;  // offset: 0x4
+    u32 mLifeCurveframe0807 : 8;  // offset: 0x4
+    u32 mLifeCurveframe1608 : 16;  // offset: 0x8
+    u32 mVanishFrame : 16;  // offset: 0x8
+    u32 mCurveFrame : 16;  // offset: 0xc
+    u32 mCurveTimer : 16;  // offset: 0xc
+    nEffect::SimpleCurve mLifeRateCurve;  // offset: 0x10
+};
+
+class cParticle2DLifeFrame
+{
+public:
+    u32 mAppearFrame : 16;  // offset: 0x0
+    u32 mKeepFrame : 16;  // offset: 0x0
+    u32 mVanishFrame : 16;  // offset: 0x4
+    u32 mLifeTimer : 16;  // offset: 0x4
+    u32 mKeepHoldTimer : 16;  // offset: 0x8
+    u32 mLifeRno : 8;  // offset: 0x8
+    u32 mKeepHoldFlag : 1;  // offset: 0x8
+    u32 mLifeFrame070b : 7;  // offset: 0x8
+    f32 mLifeRate;  // offset: 0xc
+};
+
+class cParticle2DLifeKeyframe
+{
+public:
+    f32 mLifeRate;  // offset: 0x0
+    f32 mLifeRateKeyframeRate;  // offset: 0x4
+    u32 mVanishFrame : 16;  // offset: 0x8
+    u32 mLifeTimer : 16;  // offset: 0x8
+    u32 mLifeRno : 8;  // offset: 0xc
+    u32 mLifeKeyframe080d : 8;  // offset: 0xc
+    u32 mLifeKeyframe080e : 8;  // offset: 0xc
+    u32 mLifeKeyframe080f : 8;  // offset: 0xc
+};
+
 class cParticle2DMoveCommon
 {
 public:
@@ -444,6 +514,21 @@ public:
     void setOfs(const MtFloat2& Ofs);
 protected:
     MtFloat2 mOfs;  // offset: 0x8
+};
+
+class cParticle2DMoveMul : public cParticle2DMoveCommon
+{
+public:
+    f32 mSpeed;  // offset: 0x8
+    f32 mSpeedCoef;  // offset: 0xc
+    MtFloat2 mGravity;  // offset: 0x10
+    MtFloat2 mSpeedVec;  // offset: 0x18
+    MtFloat2 mGravitySpeed;  // offset: 0x20
+    f32 mRotKeyframeRate;  // offset: 0x28
+    f32 mSpeedKeyframeRate;  // offset: 0x2c
+    MtFloat2 mGravitySpeedKeyframeRate;  // offset: 0x30
+    u32 mMoveMul3238;  // offset: 0x38
+    u32 mMoveMul323c;  // offset: 0x3c
 };
 
 class cAnimParticle2D : public cParticle2D
@@ -560,6 +645,20 @@ protected:
     u32 mModel04d9 : 4;  // offset: 0xe8
     u32 mModelAnimFlag : 16;  // offset: 0xe8
     f32 mEnvMapPower;  // offset: 0xec
+};
+
+class cParticle2DMoveAdd : public cParticle2DMoveCommon
+{
+public:
+    f32 mSpeed;  // offset: 0x8
+    f32 mAcceleration;  // offset: 0xc
+    MtFloat2 mGravity;  // offset: 0x10
+    MtFloat2 mSpeedVec;  // offset: 0x18
+    MtFloat2 mAccelerationVec;  // offset: 0x20
+    MtFloat2 mGravitySpeed;  // offset: 0x28
+    f32 mRotKeyframeRate;  // offset: 0x30
+    f32 mSpeedKeyframeRate;  // offset: 0x34
+    MtFloat2 mGravitySpeedKeyframeRate;  // offset: 0x38
 };
 
 class cPolyline2D : public cAnimParticle2D

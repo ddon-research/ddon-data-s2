@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ymath.h>
 #include "sEffectExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -15,6 +16,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
@@ -39,6 +41,7 @@
 #include "cpComponent.h"
 #include "cpEffectProvider.h"
 #include "cpEquip.h"
+#include "cpHpDamageCtrl.h"
 #include "cpOcdCtrl.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "../../generated/shared/nDDOMath.h"
@@ -52,6 +55,7 @@
 #include "rTbl2.h"
 #include "../../XFramework/rTexture.h"
 #include "rWepCateResTbl.h"
+#include "../../XFramework/rZone.h"
 #include "res_ptr.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -68,6 +72,8 @@
 #include "sUnitExt.h"
 #include "../../XFramework/sZone.h"
 #include "../../XFramework/uBaseEffect.h"
+#include "../../XFramework/uCamera.h"
+#include "uCharacter.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uEfCam.h"
@@ -75,6 +81,7 @@
 #include "../../XFramework/uEffect2D.h"
 #include "uEffect2DExt.h"
 #include "uEffectExt.h"
+#include "uEnemy.h"
 #include "uHuman.h"
 #include "../../XFramework/uModel.h"
 #include "uPlayer.h"
@@ -765,16 +772,16 @@ void sEffectExt::endEffect(MtTypedArray<cEfcHandle>* pEffects, u32 endType) {
                     if (static_cast<cEfcHandle*>(t0)->getUnitType() != 3) {
                         if (static_cast<cEfcHandle*>(t0)->getUnitType() == 1) {
                             removeEffect2D(static_cast<cEfcHandle*>(t0), 0u, endType);
-                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 96) = 0;
+                            static_cast<cEfcHandle*>(t0)->mpOwner = nullptr;
                         } else {
                             if (static_cast<cEfcHandle*>(t0)->getUnitType() == 0) {
                                 removeEffect(static_cast<cEfcHandle*>(t0), endType);
-                                *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 96) = 0;
+                                static_cast<cEfcHandle*>(t0)->mpOwner = nullptr;
                             }
                         }
                     } else {
                         removeCameraEffect(static_cast<cEfcHandle*>(t0), endType);
-                        *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 96) = 0;
+                        static_cast<cEfcHandle*>(t0)->mpOwner = nullptr;
                     }
                 }
             }
@@ -1457,8 +1464,7 @@ inline sEffectExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 sEffectExt::MyDTI sEffectExt::DTI("sEffectExt", &::sEffect::DTI, 2672ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* sEffectExt::MyDTI::newInstance() const {
-    DDON_STUB("sEffectExt::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sEffectExt;
 }
 
 __attribute__((weak)) void sEffectExt::cStatusAilmentsTexture::createMap(const char* numPath) {
@@ -1467,8 +1473,18 @@ __attribute__((weak)) void sEffectExt::cStatusAilmentsTexture::createMap(const c
 }
 
 __attribute__((weak)) void sEffectExt::cStatusAilmentsTexture::createSpecularMap(char* defPath) {
-    DDON_STUB("sEffectExt::cStatusAilmentsTexture::createSpecularMap")
-    /* stub */
+    alignas(32) char path[256] = {};
+    static const char t1[] = {0x5f, 0x4d, 0x4d, 0};
+    strcat(path, defPath);
+    memcpy(path + strlen(path), t1, sizeof(t1));
+    if (strstr(path, "_03_") != nullptr) {
+        rTexture* pTex = static_cast<rTexture*>(sArchiveManager::getInstance()->createRes(
+            rTexture::DTI, path, sArchiveManager::ARC_LOAD_MODE_ONCE, false));
+        if (pTex != nullptr) {
+            setSpecularMap(pTex);
+            pTex->release();
+        }
+    }
 }
 
 const MtDTI& sEffectExt::cZoneEpvStack::getDTI() const {

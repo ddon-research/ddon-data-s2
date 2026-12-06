@@ -53,6 +53,7 @@ class cNetGameServer;
 class cNetLoginServer;
 class cNetStorage;
 class cQuestTaskParam;
+class cSeedGameSvConnection;
 namespace nNet { class cProgress; }
 namespace nNet { struct stClanEmblem; }
 namespace nNet { struct stEntryBoardItemInfo; }
@@ -64,6 +65,7 @@ class sQuestManagerExt;
 class sReward;
 class sSavedataExt;
 class uGUIAnnounce;
+class uGUICharacter;
 class uGUIClanEmblem;
 class uGUIClanStatus;
 class uGUICommunityList;
@@ -110,6 +112,7 @@ class sNetworkExt : public sNetwork
     friend class cMenuRecentList;
     friend class cNetGameServer;
     friend class cQuestTaskParam;
+    friend class cSeedGameSvConnection;
     friend class nSessionManager::cNetSessionManager;
     friend class sBazaarManager;
     friend class sClanKyoten;
@@ -118,6 +121,7 @@ class sNetworkExt : public sNetwork
     friend class sReward;
     friend class sSavedataExt;
     friend class uGUIAnnounce;
+    friend class uGUICharacter;
     friend class uGUIClanEmblem;
     friend class uGUIClanStatus;
     friend class uGUICommunityList;
@@ -704,6 +708,14 @@ inline void sNetworkExt::setLeaveOnTheWayTimer(f32 timer) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/sMain.h"
+
+inline void sNetworkExt::setClanInvitedNum(u32 num) {
+    mClanInvitedNum = num;
+}
+
+inline void sNetworkExt::setIsApplyClan(bool flag) {
+    mIsApplyClan = flag;
+}
 
 inline MtAllocator* sNetworkExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sNetworkExt::DTI);

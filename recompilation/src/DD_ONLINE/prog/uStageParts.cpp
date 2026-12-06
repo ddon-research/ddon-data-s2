@@ -1,10 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "uStageParts.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtFilePath.h"
+#include "../../MT/MtGeomAABB.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
@@ -12,6 +17,7 @@
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "cContextInterface.h"
+#include "../../XFramework/cDraw.h"
 #include "cPartsGroupList.h"
 #include "cResPath.h"
 #include "../../XFramework/cResource.h"
@@ -362,13 +368,13 @@ s32 uStagePartsCtrl::getPartsIndexNo(cAISvNavPathFinding* pNavPath) {
             MtObject* * t0 = mPartsDataAry.getBuffer();
             MtObject* t1 = t0[i];
             if (t1 != nullptr) {
-                unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 544);
-                if (t2 != 0) {
+                rNavigationMesh* t2 = static_cast<uStagePartsMdl*>(t1)->mpNaviMesh;
+                if (t2 != nullptr) {
                     sAI* t3 = sAI::getInstance();
                     s32 t4 = static_cast<uStagePartsMdl*>(t1)->getNaviMeshHandle();
                     cAISvNavPathFinding* p_mdl_nav_path = static_cast<sAIExt*>(t3)->getNavigationMeshService(static_cast<void*>(t1), t4);
                     if (pNavPath == p_mdl_nav_path) {
-                        return static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 512));
+                        return static_cast<uStagePartsMdl*>(t1)->mAreaIdx;
                     }
                 }
             }
@@ -441,8 +447,23 @@ void uStagePartsCtrl::stopMoveUnitLight(bool sleep) {
 }
 
 __attribute__((weak)) void uStagePartsCtrl::updateXZ() {
-    DDON_STUB("uStagePartsCtrl::updateXZ")
-    /* stub */
+    s32& t1 = mNowX;
+    mOldX = t1;
+    s32& t2 = mNowZ;
+    mOldZ = t2;
+    
+    MtVector4 t3;
+    MtVector3 pos = MtVector3::Zero;
+    if (uPlayer* t4 = sPlayerManager::getInstance()->getMyPlayer()) {
+        const auto t5 = _mm_loadu_ps(&t4->mWmat.m[3].x);
+        pos = MtVector3(t5[0], t5[1], t5[2]);
+    } else {
+        if (cContextInstHm* t6 = sContextManager::getInstance()->getContextMyPlayer()) {
+            // workaround
+            pos = *::new (&t3) MtVector3(cContextInterface::getNetPos(static_cast<const cContextInstance*>(t6), nullptr));
+        }
+    }
+    calcPartsArea(pos, t1, t2);
 }
 
 __attribute__((weak)) void uStagePartsCtrl::uStageCustomCtrlSetup() {

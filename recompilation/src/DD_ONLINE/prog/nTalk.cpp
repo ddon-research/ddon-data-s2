@@ -5,6 +5,7 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "cTalkState.h"
 #include "nCharacterData.h"
 #include "nQuest.h"

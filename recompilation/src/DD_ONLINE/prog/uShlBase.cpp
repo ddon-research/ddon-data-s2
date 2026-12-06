@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "uShlBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -18,6 +20,7 @@
 #include "cEfcHandle.h"
 #include "cGeneralPoint.h"
 #include "cGeneralPointPtr.h"
+#include "cHitGeom.h"
 #include "cHitNode.h"
 #include "cObjHitCache.h"
 #include "../../XFramework/cResource.h"
@@ -63,6 +66,7 @@
 #include "sSoundExt.h"
 #include "sWorkRate.h"
 #include "../../XFramework/uBaseModel.h"
+#include "uCharacter.h"
 #include "uControl.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
@@ -889,8 +893,47 @@ __attribute__((weak)) void uShlBase::requestSE(rSoundRequest* pRes, s32 reqNo, c
 }
 
 __attribute__((weak)) cEfcHandle* uShlBase::setEffect(s32 epvNo) {
-    DDON_STUB("uShlBase::setEffect")
-    return nullptr;
+    if (epvNo < 0) {
+        return nullptr;
+    }
+    
+    uDDOModel* pOrigin = mpOwner;
+    if (pOrigin != nullptr && !pOrigin->mIsPlayer &&
+        (mpShlParam2->efOption & cShlParamBase::EO_PL_ONLY) != 0) {
+        return nullptr;
+    }
+    
+    alignas(sEffectExt::EfcParam) u8 t1[sizeof(sEffectExt::EfcParam)];
+    // workaround
+    sEffectExt::EfcParam& param = *reinterpret_cast<sEffectExt::EfcParam*>(t1);
+    param.mPosition = MtVector3::Zero;
+    param.mDirection = MtVector3::Zero;
+    *static_cast<volatile u32*>(&param.mMaterialFlag) = 0;
+    param.mScale = MtVector3::One;
+    *static_cast<volatile u32*>(&param.mOptionFlag) = 0;
+    param.mMoveLine = static_cast<MOVE_LINE>(21);
+    *reinterpret_cast<u32*>(&param.mCorrectColor) = 0;
+    param.mLoopFrame = -1;
+    param.mAxisType = 6;
+    param.mOrder = 4;
+    param.mExclusionTraits = 0;
+    param.mMotSync = 0;
+    param.mMotSyncLeave = 0;
+    param.mMotSyncFreeSpeed = 0;
+    param.__Reserve__ = 0;
+    param.mMotSyncStartFrame = 0.0f;
+    param.mMotSyncEndFrame = 0.0f;
+    param.mMotSyncMotionNo = 0xffff;
+    param.mMotSyncBlendIndex = 0xff;
+    param.mDispCtrlFlag = 0;
+    
+    param.mpParent = this;
+    param.mJointNo = -1;
+    pOrigin = (mpShlParam2->efOption & cShlParamBase::EO_ORIGIN_ONER) != 0 ? pOrigin : this;
+    param.mMaterialFlag = mMaterialFlag;
+    param.mOptionFlag = sEffectExt::EfcParam::EFC_OPTION_EVENT_OFF;
+    return static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(
+        mprEpv, mpShlParam2->epvIndex, epvNo, param, pOrigin);
 }
 
 __attribute__((weak)) cEfcHandle* uShlBase::setEffect(s32 epvNo, const MtVector3& pos) {

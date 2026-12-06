@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "uEffect2D.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtColor.h"
@@ -8,16 +10,22 @@
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "cDraw.h"
+#include "cEffect.h"
 #include "cParticle2D.h"
+#include "cPrim.h"
 #include "cResource.h"
 #include "cUnit.h"
+#include "nDrawConstantTable.h"
 #include "nDrawResource.h"
 #include "nDrawTexture.h"
 #include "nPrim.h"
 #include "rEffect2D.h"
+#include "rRenderTargetTexture.h"
+#include "rTexture.h"
 #include "sEffect.h"
 #include "sMain.h"
 #include "sPrimitive.h"

@@ -12,6 +12,7 @@
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
 #include "../../XFramework/uCnsTinyChain.h"
+#include "../../XFramework/uModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

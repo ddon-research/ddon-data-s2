@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUICharacterEdit.h"
 #include "Protocol/PacketData/Character.h"
 #include "../../MT/MtAllocator.h"
@@ -1430,8 +1431,8 @@ void uGUICharacterEdit::evInputCloseEquipList(bool isCancel) {
             MtObject* * t1 = mListEquipArray.getBuffer();
             MtObject* t2 = t1[static_cast<int>(i0_3)];
             if (t2 != nullptr) {
-                unsigned char t3 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 121);
-                if (t3 == 0) {
+                bool t3 = static_cast<cListEquip*>(t2)->mIsNonLeft;
+                if (!t3) {
                     v0_9->eraseMouseTouchListPosVol(static_cast<s32>(i0_3), 0);
                     v0_9->eraseMouseTouchListPosVol(static_cast<s32>(i0_3), 1);
                 }
@@ -1456,7 +1457,7 @@ void uGUICharacterEdit::evInputCloseEquipList(bool isCancel) {
                 MtObject* t13 = t12[t11];
                 if (t13 != nullptr) {
                     bool t14 = mLastEquipIsLeft;
-                    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t13) + 120) = static_cast<unsigned char>(t14);
+                    static_cast<cListEquip*>(t13)->mIsLeft = t14;
                 }
                 sGUI* t15 = sGUI::getInstance();
                 static_cast<sGUIExt*>(t15)->requestSE(0u, 11u);
@@ -1467,13 +1468,13 @@ void uGUICharacterEdit::evInputCloseEquipList(bool isCancel) {
                     MtObject* * t18 = mListEquipArray.getBuffer();
                     MtObject* t19 = t18[t16];
                     if (t19 != nullptr) {
-                        unsigned int t20 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t19) + 124);
+                        u32 t20 = static_cast<cListEquip*>(t19)->mPresetTagID;
                         t7->mNeedCoordinateTagID = t20;
                         MtObject* t21 = t18[t16];
                         unsigned char t22 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t21) + 120);
                         t7->mIsNeedEquipHead = static_cast<bool>(t22);
-                        unsigned char t23 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t19) + 122);
-                        t7->mIsNeedCoordinateOriginal = static_cast<bool>(t23);
+                        bool t23 = static_cast<cListEquip*>(t19)->mIsOriginal;
+                        t7->mIsNeedCoordinateOriginal = t23;
                         t7->changeCoordinate(true);
                         uCharacterEdit* t25 = mpCharacterEdit;
                     }

@@ -13,6 +13,7 @@
 #include "cUnit.h"
 #include "rGeometry2Group.h"
 #include "sUnit.h"
+#include "uGeometry2.h"
 #include "uGeometry2Group.h"
 #include "uModel.h"
 #include "uScrollCollision.h"

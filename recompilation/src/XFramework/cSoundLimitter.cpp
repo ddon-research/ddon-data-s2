@@ -6,6 +6,7 @@
 #include "cSoundLimitter.h"
 #include "../MT/MtSynchronize.h"
 #include "cSoundEffect.h"
+#include "../generated/shared/vectormath_aos.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

@@ -175,8 +175,7 @@ inline void* cShlParamGenerator::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cShlParamGenerator::cShlParamGenerator() {
-    this->isOwnerScaleOffset = false;
+inline cShlParamGenerator::cShlParamGenerator() : isOwnerScaleOffset(false) {
     this->generatorOption = 0;
     this->shlList.mAutoDelete = true;
 }

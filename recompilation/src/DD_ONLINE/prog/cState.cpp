@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include "cState.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -29,6 +30,7 @@
 #include "sQuestManagerExt.h"
 #include "sSetManager.h"
 #include "../../XFramework/uBaseModel.h"
+#include "uCharacter.h"
 #include "uDDOModel.h"
 #include "uHuman.h"
 #ifndef DDON_STUB

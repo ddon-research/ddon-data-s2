@@ -24,6 +24,7 @@ class rShakeCtrl;
 class uCharacter;
 class uCnsShakeCtrl;
 class uDDOModel;
+class uEnemy;
 
 // Declarations
 class cpShakeCtrl;
@@ -42,6 +43,7 @@ class cpShakeCtrl : public cpComponent
 {
     friend class uCharacter;
     friend class uCnsShakeCtrl;
+    friend class uEnemy;
 public:
     enum
     {

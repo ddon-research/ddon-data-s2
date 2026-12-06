@@ -5,6 +5,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "cGeneralPointPtr.h"
 #include "../../XFramework/cResource.h"
 #include "cpComponent.h"
@@ -35,9 +36,23 @@ void* cpLockOnTargetManager::operator new(size_t sz, u32 align) {
     return cpLockOnTargetManager::getAllocator()->memAlloc(sz, align, cpLockOnTargetManager::DTI.getID());
 }
 
-cpLockOnTargetManager::cpLockOnTargetManager() {
-    DDON_STUB("cpLockOnTargetManager::cpLockOnTargetManager")
-    /* stub */
+__attribute__((noinline)) cpLockOnTargetManager::cpLockOnTargetManager() {
+    mMaxNum = 0;
+    mNextIndex = 0;
+    for (u32 i = 0; i < 8; ++i) {
+        mTargetMarkerIds.elems[i] = 0xffffffff;
+    }
+    mTargetMarkerIdNow = 0xffffffff;
+    mpLockOnLast = nullptr;
+    mTargetMarkerType = nGUIAim::TARGET_MARKER_TYPE_MAGIC;
+    mLockOnType = nDDOModel::TYPE_COMMON;
+    mprSE = nullptr;
+    mSENoLockOn = -1;
+    mIsInit = false;
+    mIsSameMulti = false;
+    mEffectiveDist = 3000.0f;
+    mMaterialFlag = 0xffffffff;
+    mpModel = nullptr;
 }
 
 cpLockOnTargetManager::~cpLockOnTargetManager() {

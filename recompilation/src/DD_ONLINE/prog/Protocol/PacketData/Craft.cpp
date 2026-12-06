@@ -149,7 +149,6 @@ inline CDataCraftProgress::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataCraftProgress::MyDTI CDataCraftProgress::DTI("CDataCraftProgress", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataCraftProgress::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataCraftProgress;
 }
 

@@ -1,13 +1,17 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cLayoutSetOm.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
+#include "Protocol/PacketData/Stage.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cLayoutSet.h"
 #include "cNetGameServer.h"

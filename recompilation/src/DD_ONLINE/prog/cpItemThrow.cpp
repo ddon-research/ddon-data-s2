@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpItemThrow.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,7 @@
 #include "cpKeyCommand.h"
 #include "nDDOUtility.h"
 #include "nKeyCommand.h"
+#include "../../XFramework/rModel.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sMain.h"
 #include "sPlayerManager.h"

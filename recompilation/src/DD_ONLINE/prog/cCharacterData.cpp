@@ -1,17 +1,24 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "cCharacterData.h"
 #include "Protocol/PacketData/Character.h"
+#include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/Community.h"
+#include "Protocol/PacketData/EntryBoard.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtStream.h"
 #include "../../MT/MtString.h"
 #include "Protocol/PacketData/Pawn.h"
+#include "Protocol/PacketData/Search.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cEquipData.h"
@@ -196,8 +203,11 @@ __attribute__((weak)) void cCharacterData::stSearchFilterSetting::initSearchFilt
 }
 
 __attribute__((weak)) void cCharacterData::stSearchFilterSetting::addSearchType(MtTypedArray<CDataCommonU8>& List, u8 type) {
-    DDON_STUB("cCharacterData::stSearchFilterSetting::addSearchType")
-    /* stub */
+    CDataCommonU8* pNew = new (16u) CDataCommonU8;
+    if (pNew != nullptr) {
+        pNew->m_ucvalue = type;
+        List.add(pNew);
+    }
 }
 
 __attribute__((weak)) void cCharacterData::stMatchProfile::setServer() {

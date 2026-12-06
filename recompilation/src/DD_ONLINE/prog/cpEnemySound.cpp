@@ -9,6 +9,8 @@
 #include "cpComponent.h"
 #include "cpMotionSe.h"
 #include "rEmSoundTable.h"
+#include "../../XFramework/rSoundRequest.h"
+#include "../../XFramework/rSoundStreamRequest.h"
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
 #include "uDDOModel.h"

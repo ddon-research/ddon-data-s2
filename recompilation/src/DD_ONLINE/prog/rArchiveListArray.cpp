@@ -6,10 +6,11 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
-
 #include "../../MT/MtStream.h"
 #include "../../XFramework/cResource.h"
 #include "rArchiveListTag.h"
+
+#include "../../MT/MtStream.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

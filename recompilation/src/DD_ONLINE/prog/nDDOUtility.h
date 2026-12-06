@@ -323,6 +323,18 @@ namespace nDDOUtility {
 
 namespace nDDOUtility {
     template <>
+    class cBitSet<252>
+    {
+    public:
+        cBitSet();
+        ~cBitSet();
+    private:
+        u32 mBit[8];  // offset: 0x0
+    };
+}  // namespace nDDOUtility
+
+namespace nDDOUtility {
+    template <>
     class cBitSet<2>
     {
     public:
@@ -742,6 +754,9 @@ inline nDDOUtility::cBitSet<14>::~cBitSet() {
 }
 
 inline nDDOUtility::cBitSet<22>::~cBitSet() {
+}
+
+inline nDDOUtility::cBitSet<252>::~cBitSet() {
 }
 
 inline nDDOUtility::cBitSet<2>::cBitSet() {

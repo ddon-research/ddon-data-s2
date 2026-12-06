@@ -69,3 +69,11 @@ inline void* cPrimTagManager::operator new(size_t sz, void* p_addr) {
 
 inline cPrimTagManager::cPrimTagManager() {
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../MT/MtAllocator.h"
+#include "../MT/MtMemoryAllocator.h"
+
+inline void cPrimTagManager::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cPrimTagManager::DTI)->memFree(p_addr);
+}

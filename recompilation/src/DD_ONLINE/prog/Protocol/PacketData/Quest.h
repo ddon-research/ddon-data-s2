@@ -3475,6 +3475,14 @@ inline void* CDataBorderRewardRecord::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataBorderRewardRecord::CDataBorderRewardRecord() {
+    this->m_unBorb = 0;
+    this->m_unExp = 0;
+    this->m_unRim = 0;
+    this->m_unScore = 0;
+    this->m_unGold = 0;
+}
+
 inline void* CDataClearTimePointBonus::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3488,20 +3496,45 @@ inline void* CDataContentsPlayEnd::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataContentsPlayEnd::CDataContentsPlayEnd() {
+    this->m_unRim = 0;
+    this->m_unPlayTimeMillSec = 0;
+    this->m_unGold = 0;
+    this->m_unExp = 0;
+}
+
 inline void* CDataContentsPlayStartData::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataContentsPlayStartData::CDataContentsPlayStartData() {
+    this->m_ucStartPos = 0;
+    this->m_unQuestId = 0;
+    this->m_unBaseLevel = 0;
+    this->m_unKeyId = 0;
+    this->m_unQuestScheduleId = 0;
 }
 
 inline void* CDataCycleContentsExtraReward::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataCycleContentsExtraReward::CDataCycleContentsExtraReward() {
-    this->m_ucType = 0;
+inline CDataCycleContentsExtraReward::CDataCycleContentsExtraReward() : m_ucType(static_cast<u8>(0)) {
 }
 
 inline void* CDataCycleContentsNews::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataCycleContentsNews::CDataCycleContentsNews() {
+    this->m_unCycleContentsScheduleId = 0;
+    this->m_unCategoryType = 0;
+    this->m_ucCategory = 0;
+    this->m_ullEnd = 0;
+    this->m_ullBegin = 0;
+    this->m_unTotalPoint = 0;
+    this->m_unPlayNum = 0;
+    this->m_bIsCreateRanking = false;
 }
 
 inline void* CDataCycleContentsNewsDetail::operator new(size_t sz, void* p_addr) {
@@ -3527,6 +3560,15 @@ inline void* CDataCycleContentsPlayStartData::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
+inline CDataCycleContentsPlayStartData::CDataCycleContentsPlayStartData() {
+    this->m_ucStartPos = 0;
+    this->m_unBaseLevel = 0;
+    this->m_unQuestScheduleId = 0;
+    this->m_unQuestId = 0;
+    this->m_unCycleContentsScheduleId = 0;
+    this->m_unKeyId = 0;
+}
+
 inline void* CDataCycleContentsRank::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3542,8 +3584,7 @@ inline void* CDataCycleContentsReward::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataCycleContentsReward::CDataCycleContentsReward() {
-    this->m_ucType = 0;
+inline CDataCycleContentsReward::CDataCycleContentsReward() : m_ucType(static_cast<u8>(0)) {
 }
 
 inline void* CDataCycleContentsRewardRecord::operator new(size_t sz, void* p_addr) {
@@ -3580,10 +3621,7 @@ inline void* CDataDeliveredItemRecord::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataDeliveredItemRecord::CDataDeliveredItemRecord() {
-    this->m_unCharacterId = 0;
-    this->m_unQuestScheduleId = 0;
-    this->m_usProcessNo = 0;
+inline CDataDeliveredItemRecord::CDataDeliveredItemRecord() : m_unCharacterId(0u), m_unQuestScheduleId(0u), m_usProcessNo(static_cast<u16>(0)) {
 }
 
 inline void* CDataDeliveryItem::operator new(size_t sz, void* p_addr) {
@@ -3613,9 +3651,6 @@ inline CDataExpiredQuestList::CDataExpiredQuestList() {
 
 inline void* CDataFortDefenseNoticeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline CDataFortDefenseNoticeData::CDataFortDefenseNoticeData() {
 }
 
 inline void* CDataFortDefensePlayStartData::operator new(size_t sz, void* p_addr) {
@@ -3734,9 +3769,6 @@ inline void* CDataPawnDungeonNoticeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPawnDungeonNoticeData::CDataPawnDungeonNoticeData() {
-}
-
 inline void* CDataPawnDungeonPlayStartData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3754,17 +3786,14 @@ inline void* CDataPriorityQuest::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPriorityQuest::CDataPriorityQuest() {
-    this->m_unQuestScheduleId = 0;
-    this->m_unQuestId = 0;
+inline CDataPriorityQuest::CDataPriorityQuest() : m_unQuestScheduleId(0u), m_unQuestId(0u) {
 }
 
 inline void* CDataPriorityQuestSetting::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPriorityQuestSetting::CDataPriorityQuestSetting() {
-    this->m_unCharacterId = 0;
+inline CDataPriorityQuestSetting::CDataPriorityQuestSetting() : m_unCharacterId(0u) {
 }
 
 inline void* CDataQuestAnnounce::operator new(size_t sz, void* p_addr) {
@@ -3810,6 +3839,16 @@ inline CDataQuestContentsSituationInfo::CDataQuestContentsSituationInfo() {
 
 inline void* CDataQuestContentsSituationInfoDetail::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataQuestContentsSituationInfoDetail::CDataQuestContentsSituationInfoDetail() {
+    this->m_ucNoticeType = 0;
+    this->m_usContentJoinItemRank = 0;
+    this->m_unBaseLevel = 0;
+    this->m_unQuestScheduleId = 0;
+    this->m_unQuestId = 0;
+    this->m_unClearTimePointBonus = 100;
+    this->m_bIsEnable = true;
 }
 
 inline void* CDataQuestDefine::operator new(size_t sz, void* p_addr) {
@@ -3863,9 +3902,7 @@ inline void* CDataQuestKeyItemPointRecord::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
-inline CDataQuestKeyItemPointRecord::CDataQuestKeyItemPointRecord() {
-    this->m_unQuestScheduleId = 0;
-    this->m_usProcessNo = 0;
+inline CDataQuestKeyItemPointRecord::CDataQuestKeyItemPointRecord() : m_unQuestScheduleId(0u), m_usProcessNo(static_cast<u16>(0)) {
 }
 
 inline void* CDataQuestLayoutFlag::operator new(size_t sz, void* p_addr) {
@@ -3880,8 +3917,7 @@ inline void* CDataQuestLayoutFlagSetInfo::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
-inline CDataQuestLayoutFlagSetInfo::CDataQuestLayoutFlagSetInfo() {
-    this->m_unLayoutFlagNo = 0;
+inline CDataQuestLayoutFlagSetInfo::CDataQuestLayoutFlagSetInfo() : m_unLayoutFlagNo(0u) {
 }
 
 inline void* CDataQuestList::operator new(size_t sz, void* p_addr) {
@@ -3932,8 +3968,7 @@ inline void* CDataQuestPhaseEvent::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataQuestPhaseEvent::CDataQuestPhaseEvent() {
-    this->m_unEventId = 0;
+inline CDataQuestPhaseEvent::CDataQuestPhaseEvent() : m_unEventId(0u) {
 }
 
 inline void* CDataQuestPhaseEventParam::operator new(size_t sz, void* p_addr) {
@@ -4030,25 +4065,30 @@ inline void* CDataRaidBossNoticeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataRaidBossNoticeData::CDataRaidBossNoticeData() {
-    this->m_unRaidBossType = 0;
-    this->m_unPlayTimeSec = 0;
-}
-
 inline void* CDataRaidBossPlayStartData::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataRaidBossPlayStartData::CDataRaidBossPlayStartData() {
 }
 
 inline void* CDataRankingRewardRecord::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataRankingRewardRecord::CDataRankingRewardRecord() {
+    this->m_unBorb = 0;
+    this->m_unExp = 0;
+    this->m_unRim = 0;
+    this->m_unRank = 0;
+    this->m_unGold = 0;
+}
+
 inline void* CDataRecommendedQuestInfoList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataRecommendedQuestInfoList::CDataRecommendedQuestInfoList() {
-    this->m_unAreaId = 0;
+inline CDataRecommendedQuestInfoList::CDataRecommendedQuestInfoList() : m_unAreaId(0u) {
 }
 
 inline void* CDataRewardAbility::operator new(size_t sz, void* p_addr) {
@@ -4063,9 +4103,7 @@ inline void* CDataRewardBoxItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataRewardBoxItem::CDataRewardBoxItem() {
-    this->m_unItemId = 0;
-    this->m_usNum = 0;
+inline CDataRewardBoxItem::CDataRewardBoxItem() : m_unItemId(0u), m_usNum(static_cast<u16>(0)) {
     this->m_bIsHelp = false;
     this->m_ucType = 0;
     this->m_bIsCharge = false;
@@ -4075,9 +4113,7 @@ inline void* CDataRewardBoxRecord::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataRewardBoxRecord::CDataRewardBoxRecord() {
-    this->m_unListNo = 0;
-    this->m_unQuestId = 0;
+inline CDataRewardBoxRecord::CDataRewardBoxRecord() : m_unListNo(0u), m_unQuestId(0u) {
 }
 
 inline void* CDataRewardItem::operator new(size_t sz, void* p_addr) {
@@ -4145,6 +4181,24 @@ inline void* CDataSetQuestInfoList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataSetQuestInfoList::CDataSetQuestInfoList() {
+    this->m_usContentJoinItemRank = 0;
+    this->m_unImageId = 0;
+    this->m_unBaseLevel = 0;
+    this->m_ullEndDistributionDate = 0;
+    this->m_unQuestScheduleId = 0;
+    this->m_unQuestId = 0;
+    this->m_unQuickPartyPopularity = 0;
+    this->m_unDiscoverRewardBonusExp = 0;
+    this->m_unDiscoverRewardBonusRim = 0;
+    this->m_unDiscoverRewardItemId = 0;
+    this->m_unDiscoverRewardBonusGold = 0;
+    this->m_bIsDiscovery = false;
+    this->m_ucRandomRewardNum = 0;
+    this->m_ucChargeRewardNum = 0;
+    this->m_usCompleteNum = 0;
+}
+
 inline void* CDataSetQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -4156,9 +4210,7 @@ inline void* CDataSetQuestOpenDate::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataSetQuestOpenDate::CDataSetQuestOpenDate() {
-    this->m_ullOpenDate = 0;
-    this->m_unAreaId = 0;
+inline CDataSetQuestOpenDate::CDataSetQuestOpenDate() : m_ullOpenDate(0ul), m_unAreaId(0u) {
 }
 
 inline void* CDataSetQuestOrderList::operator new(size_t sz, void* p_addr) {
@@ -4232,6 +4284,29 @@ inline CDataWorldManageQuestOrderList::CDataWorldManageQuestOrderList() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataCycleContentsPlayEnd::CDataCycleContentsPlayEnd() {
+    m_unGold = 0;
+    m_unExp = 0;
+    m_unRim = 0;
+    m_unDorb = 0;
+    m_unJobPoint = 0;
+    m_unExtraExp = 0;
+    m_unExtraJobPoint = 0;
+    m_unQuestPointGrandTotal = 0;
+    m_unQuestPointTotal = 0;
+    m_unExtraQuestPointTotal = 0;
+    m_usQuestPointChargeBonusRatio = 0;
+    m_usClearTimeBonusRatio = 0;
+    m_usPenaltyNum = 0;
+    m_ucPenaltyRatio = 0;
+    m_unQuestPointTechnical = 0;
+    m_unMaxQuestPointTechnical = 0;
+    m_unTimePoint = 0;
+    m_bHasRegionBreakReward = false;
+    m_bIsUpdateTechnicalScore = false;
+    m_bIsCreateRanking = false;
+}
+
 inline MtAllocator* CDataAreaBonus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAreaBonus::DTI);
 }
@@ -4256,6 +4331,10 @@ inline MtAllocator* CDataContentsPlayStartData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataContentsPlayStartData::DTI);
 }
 
+inline void* CDataContentsPlayStartData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataContentsPlayStartData::DTI)->memAlloc(sz, align, ::CDataContentsPlayStartData::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataCycleContentsExtraReward::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCycleContentsExtraReward::DTI);
 }
@@ -4278,6 +4357,10 @@ inline MtAllocator* CDataCycleContentsPlayEnd::getAllocator() {
 
 inline MtAllocator* CDataCycleContentsPlayStartData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCycleContentsPlayStartData::DTI);
+}
+
+inline void* CDataCycleContentsPlayStartData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataCycleContentsPlayStartData::DTI)->memAlloc(sz, align, ::CDataCycleContentsPlayStartData::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataCycleContentsRank::getAllocator() {
@@ -4334,6 +4417,10 @@ inline void* CDataFortDefensePlayStartData::operator new(size_t sz, u32 align) {
 
 inline MtAllocator* CDataGetRewardBoxItem::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataGetRewardBoxItem::DTI);
+}
+
+inline void CDataGetRewardBoxItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataGetRewardBoxItem::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataHasRegionBreakReward::getAllocator() {
@@ -4394,10 +4481,6 @@ inline MtAllocator* CDataPartyQuestProgressInfo::getAllocator() {
 
 inline void* CDataPartyQuestProgressInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataPartyQuestProgressInfo::DTI)->memAlloc(sz, align, ::CDataPartyQuestProgressInfo::DTI.::MtDTI::getID());
-}
-
-inline void* CDataPawnDungeonNoticeData::operator new(size_t sz, u32 align) {
-    return ::MtMemoryAllocator::getAllocator(::CDataPawnDungeonNoticeData::DTI)->memAlloc(sz, align, ::CDataPawnDungeonNoticeData::DTI.::MtDTI::getID());
 }
 
 inline void CDataPawnDungeonNoticeData::operator delete(void* p_addr) {
@@ -4564,6 +4647,10 @@ inline MtAllocator* CDataRaidBossPlayStartData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataRaidBossPlayStartData::DTI);
 }
 
+inline void* CDataRaidBossPlayStartData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataRaidBossPlayStartData::DTI)->memAlloc(sz, align, ::CDataRaidBossPlayStartData::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataRankingRewardRecord::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataRankingRewardRecord::DTI);
 }
@@ -4658,4 +4745,657 @@ inline MtAllocator* CDataWorldManageQuestList::getAllocator() {
 
 inline MtAllocator* CDataWorldManageQuestOrderList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataWorldManageQuestOrderList::DTI);
+}
+
+template <> inline int nPacket::Read<CDataQuestCommand>(CPacket& packet, CDataQuestCommand& d) {
+    if (::nPacket::Read(packet, d.m_usCommand) != 0) {
+        if (::nPacket::Read(packet, d.m_nParam01) != 0) {
+            if (::nPacket::Read(packet, d.m_nParam02) != 0) {
+                if (::nPacket::Read(packet, d.m_nParam03) != 0) {
+                    return ::nPacket::Read(packet, d.m_nParam04) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestIdScheduleId>(CPacket& packet, CDataQuestIdScheduleId& d) {
+    if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+        return ::nPacket::Read(packet, d.m_unQuestScheduleId) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestProgressWork>(CPacket& packet, CDataQuestProgressWork& d) {
+    if (::nPacket::Read(packet, d.m_unCommandNo) != 0) {
+        if (::nPacket::Read(packet, d.m_nWork01) != 0) {
+            if (::nPacket::Read(packet, d.m_nWork02) != 0) {
+                if (::nPacket::Read(packet, d.m_nWork03) != 0) {
+                    return ::nPacket::Read(packet, d.m_nWork04) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestTalkInfo>(CPacket& packet, CDataQuestTalkInfo& d) {
+    if (::nPacket::Read(packet, d.m_unTalkNo) != 0) {
+        if (::nPacket::Read(packet, d.m_usNpcId) != 0) {
+            return ::nPacket::Read(packet, d.m_bIsOneOnly) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestAnnounce>(CPacket& packet, CDataQuestAnnounce& d) {
+    return ::nPacket::Read(packet, d.m_unAnnounceNo) != 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestFlag>(CPacket& packet, CDataQuestFlag& d) {
+    return ::nPacket::Read(packet, d.m_unFlagId) != 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestLayoutFlag>(CPacket& packet, CDataQuestLayoutFlag& d) {
+    return ::nPacket::Read(packet, d.m_unFlagId) != 0;
+}
+
+template <> inline int nPacket::Read<CDataExpiredQuestList>(CPacket& packet, CDataExpiredQuestList& d) {
+    if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+        return ::nPacket::Read(packet, d.m_unQuestId) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestOrderConditionParam>(CPacket& packet, CDataQuestOrderConditionParam& d) {
+    if (::nPacket::Read(packet, d.m_unType) != 0) {
+        if (::nPacket::Read(packet, d.m_nParam01) != 0) {
+            return ::nPacket::Read(packet, d.m_nParam02) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataRewardBoxItem>(CPacket& packet, CDataRewardBoxItem& d) {
+    if (::nPacket::Read(packet, d.m_unItemId) != 0) {
+        if (::nPacket::Read(packet, d.m_usNum) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrUID) != 0) {
+                if (::nPacket::Read(packet, d.m_ucType) != 0) {
+                    if (::nPacket::Read(packet, d.m_bIsCharge) != 0) {
+                        return ::nPacket::Read(packet, d.m_bIsHelp) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataRewardBoxRecord>(CPacket& packet, CDataRewardBoxRecord& d) {
+    if (::nPacket::Read(packet, d.m_unListNo) != 0) {
+        if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+            return ::nPacket::Read(packet, d.m_RewardItemList) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCycleContentsRewardRecord>(CPacket& packet, CDataCycleContentsRewardRecord& d) {
+    if (::nPacket::Read(packet, d.m_ullRecvMaxDate) != 0) {
+        return ::nPacket::Read(packet, d.m_bIsExistExtraReward) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataRewardItem>(CPacket& packet, CDataRewardItem& d) {
+    if (::nPacket::Read(packet, d.m_unItemId) != 0) {
+        return ::nPacket::Read(packet, d.m_usNum) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataRewardItemDetail>(CPacket& packet, CDataRewardItemDetail& d) {
+    if (::nPacket::Read(packet, d.m_unItemId) != 0) {
+        if (::nPacket::Read(packet, d.m_usNum) != 0) {
+            return ::nPacket::Read(packet, d.m_ucType) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataRewardWalletPoint>(CPacket& packet, CDataRewardWalletPoint& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        if (::nPacket::Read(packet, d.m_unAddPoint) != 0) {
+            return ::nPacket::Read(packet, d.m_unExtraBonusPoint) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataRewardJobValue>(CPacket& packet, CDataRewardJobValue& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        if (::nPacket::Read(packet, d.m_unAddPoint) != 0) {
+            return ::nPacket::Read(packet, d.m_unExtraBonusPoint) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataDeliveryItem>(CPacket& packet, CDataDeliveryItem& d) {
+    if (::nPacket::Read(packet, d.m_unItemId) != 0) {
+        return ::nPacket::Read(packet, d.m_usNum) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataDeliveredItem>(CPacket& packet, CDataDeliveredItem& d) {
+    if (::nPacket::Read(packet, d.m_unItemId) != 0) {
+        if (::nPacket::Read(packet, d.m_usItemNum) != 0) {
+            return ::nPacket::Read(packet, d.m_usNeedNum) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataDeliveredItemRecord>(CPacket& packet, CDataDeliveredItemRecord& d) {
+    if (::nPacket::Read(packet, d.m_unCharacterId) != 0) {
+        if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+            if (::nPacket::Read(packet, d.m_usProcessNo) != 0) {
+                return ::nPacket::Read(packet, d.m_DeliveredItemList) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestEnemyInfo>(CPacket& packet, CDataQuestEnemyInfo& d) {
+    if (::nPacket::Read(packet, d.m_unGroupId) != 0) {
+        if (::nPacket::Read(packet, d.m_usLv) != 0) {
+            return ::nPacket::Read(packet, d.m_bIsPartyRecommend) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestSetInfo>(CPacket& packet, CDataQuestSetInfo& d) {
+    if (::nPacket::Read(packet, d.m_unStageNo) != 0) {
+        return ::nPacket::Read(packet, d.m_unGroupId) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestLayoutFlagSetInfo>(CPacket& packet, CDataQuestLayoutFlagSetInfo& d) {
+    if (::nPacket::Read(packet, d.m_unLayoutFlagNo) != 0) {
+        return ::nPacket::Read(packet, d.m_SetInfoList) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataSetQuestDetail>(CPacket& packet, CDataSetQuestDetail& d) {
+    if (::nPacket::Read(packet, d.m_unImageId) != 0) {
+        if (::nPacket::Read(packet, d.m_unClearCount) != 0) {
+            if (::nPacket::Read(packet, d.m_unClearCharacterNum) != 0) {
+                if (::nPacket::Read(packet, d.m_unBaseAreaPoint) != 0) {
+                    if (::nPacket::Read(packet, d.m_usUndiscoveryGoldRatio) != 0) {
+                        if (::nPacket::Read(packet, d.m_usUndiscoveryExpRatio) != 0) {
+                            if (::nPacket::Read(packet, d.m_usUndiscoveryRimRatio) != 0) {
+                                if (::nPacket::Read(packet, d.m_usLeaderCompleteNum) != 0) {
+                                    if (::nPacket::Read(packet, d.m_usRepeatRewardType) != 0) {
+                                        if (::nPacket::Read(packet, d.m_ucRepeatRewardValue) != 0) {
+                                            if (::nPacket::Read(packet, d.m_ucRepeatRewardCompleteNum) != 0) {
+                                                if (::nPacket::Read(packet, d.m_ucRandomRewardNum) != 0) {
+                                                    if (::nPacket::Read(packet, d.m_ucChargeRewardNum) != 0) {
+                                                        if (::nPacket::Read(packet, d.m_ucProgressBonusNum) != 0) {
+                                                            return ::nPacket::Read(packet, d.m_bIsDiscovery) != 0;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataLightQuestClearList>(CPacket& packet, CDataLightQuestClearList& d) {
+    if (::nPacket::Read(packet, d.m_unScheduleId) != 0) {
+        return ::nPacket::Read(packet, d.m_unClearNum) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataTimeGainQuestList>(CPacket& packet, CDataTimeGainQuestList& d) {
+    if (::nPacket::Read(packet, d.m_Param) != 0) {
+        if (::nPacket::Read(packet, d.m_unPlayTimeSec) != 0) {
+            if (::nPacket::Read(packet, d.m_bIsNoTimeup) != 0) {
+                if (::nPacket::Read(packet, d.m_bIsJoinCharacter) != 0) {
+                    if (::nPacket::Read(packet, d.m_bIsJoinPawn) != 0) {
+                        if (::nPacket::Read(packet, d.m_bIsJoinSupportPawn) != 0) {
+                            if (::nPacket::Read(packet, d.m_ucJoinPawnNum) != 0) {
+                                return ::nPacket::Read(packet, d.m_RewardItemDetailList) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataQuestListDetail>(CPacket& packet, CDataQuestListDetail& d) {
+    if (::nPacket::Read(packet, d.m_unAreaId) != 0) {
+        if (::nPacket::Read(packet, d.m_unDetailMsgId) != 0) {
+            if (::nPacket::Read(packet, d.m_unBaseAreaPoint) != 0) {
+                if (::nPacket::Read(packet, d.m_unBaseExp) != 0) {
+                    if (::nPacket::Read(packet, d.m_unBaseGold) != 0) {
+                        if (::nPacket::Read(packet, d.m_unBaseRim) != 0) {
+                            if (::nPacket::Read(packet, d.m_usExpRatio) != 0) {
+                                if (::nPacket::Read(packet, d.m_usGoldRatio) != 0) {
+                                    if (::nPacket::Read(packet, d.m_usRimRatio) != 0) {
+                                        if (::nPacket::Read(packet, d.m_usLeaderCompleteNum) != 0) {
+                                            if (::nPacket::Read(packet, d.m_usRepeatRewardType) != 0) {
+                                                if (::nPacket::Read(packet, d.m_ucRepeatRewardValue) != 0) {
+                                                    if (::nPacket::Read(packet, d.m_ucRepeatRewardCompleteNum) != 0) {
+                                                        if (::nPacket::Read(packet, d.m_FixedRewardSelectItemList) != 0) {
+                                                            return ::nPacket::Read(packet, d.m_FixedRewardItemList) != 0;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataPriorityQuest>(CPacket& packet, CDataPriorityQuest& d) {
+    if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+        if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+            if (::nPacket::Read(packet, d.m_QuestAnnounceList) != 0) {
+                return ::nPacket::Read(packet, d.m_WorkList) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataPriorityQuestSetting>(CPacket& packet, CDataPriorityQuestSetting& d) {
+    if (::nPacket::Read(packet, d.m_unCharacterId) != 0) {
+        return ::nPacket::Read(packet, d.m_PriorityQuestList) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestPointDetailRecord>(CPacket& packet, CDataQuestPointDetailRecord& d) {
+    if (::nPacket::Read(packet, d.m_unQuestPointRecordId) != 0) {
+        return ::nPacket::Read(packet, d.m_unPoint) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestContentsSituationInfo>(CPacket& packet, CDataQuestContentsSituationInfo& d) {
+    if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+        return ::nPacket::Read(packet, d.m_unQuestId) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataQuestContentsSituationInfoDetail>(CPacket& packet, CDataQuestContentsSituationInfoDetail& d) {
+    if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+        if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+            if (::nPacket::Read(packet, d.m_unBaseLevel) != 0) {
+                if (::nPacket::Read(packet, d.m_usContentJoinItemRank) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucNoticeType) != 0) {
+                        if (::nPacket::Read(packet, d.m_QuestOrderConditionParamList) != 0) {
+                            if (::nPacket::Read(packet, d.m_RewardItemList) != 0) {
+                                if (::nPacket::Read(packet, d.m_unClearTimePointBonus) != 0) {
+                                    return ::nPacket::Read(packet, d.m_bIsEnable) != 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAreaBonus>(CPacket& packet, CDataAreaBonus& d) {
+    if (::nPacket::Read(packet, d.m_unAreaId) != 0) {
+        if (::nPacket::Read(packet, d.m_usGoldRatio) != 0) {
+            if (::nPacket::Read(packet, d.m_usExpRatio) != 0) {
+                if (::nPacket::Read(packet, d.m_usRimRatio) != 0) {
+                    return ::nPacket::Read(packet, d.m_usAreaPointRatio) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataContentsPlayStartData>(CPacket& packet, CDataContentsPlayStartData& d) {
+    if (::nPacket::Read(packet, d.m_unKeyId) != 0) {
+        if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+            if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+                if (::nPacket::Read(packet, d.m_unBaseLevel) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucStartPos) != 0) {
+                        if (::nPacket::Read(packet, d.m_QuestProcessStateList) != 0) {
+                            if (::nPacket::Read(packet, d.m_QuestEnemyInfoList) != 0) {
+                                if (::nPacket::Read(packet, d.m_QuestLayoutFlagSetInfoList) != 0) {
+                                    return ::nPacket::Read(packet, d.m_QuestPhaseGroupIdList) != 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataRewardAbility>(CPacket& packet, CDataRewardAbility& d) {
+    return ::nPacket::Read(packet, d.m_unAbilityNo) != 0;
+}
+
+template <>
+inline int nPacket::Read<CDataBorderRewardRecord>(CPacket& packet, CDataBorderRewardRecord& d) {
+    if (::nPacket::Read(packet, d.m_unScore) != 0) {
+        if (::nPacket::Read(packet, d.m_unGold) != 0) {
+            if (::nPacket::Read(packet, d.m_unExp) != 0) {
+                if (::nPacket::Read(packet, d.m_unRim) != 0) {
+                    if (::nPacket::Read(packet, d.m_unBorb) != 0) {
+                        if (::nPacket::Read(packet, d.m_RewardItemList) != 0) {
+                            return ::nPacket::Read(packet, d.m_RewardAbilityList) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataRankingRewardRecord>(CPacket& packet, CDataRankingRewardRecord& d) {
+    if (::nPacket::Read(packet, d.m_unRank) != 0) {
+        if (::nPacket::Read(packet, d.m_unGold) != 0) {
+            if (::nPacket::Read(packet, d.m_unExp) != 0) {
+                if (::nPacket::Read(packet, d.m_unRim) != 0) {
+                    if (::nPacket::Read(packet, d.m_unBorb) != 0) {
+                        if (::nPacket::Read(packet, d.m_RewardItemList) != 0) {
+                            return ::nPacket::Read(packet, d.m_RewardAbilityList) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestKeyItemPoint>(CPacket& packet, CDataQuestKeyItemPoint& d) {
+    if (::nPacket::Read(packet, d.m_ucPointID) != 0) {
+        return ::nPacket::Read(packet, d.m_usPoint) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestKeyItemPointRecord>(CPacket& packet, CDataQuestKeyItemPointRecord& d) {
+    if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+        if (::nPacket::Read(packet, d.m_usProcessNo) != 0) {
+            return ::nPacket::Read(packet, d.m_QuestKeyItemPointList) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAreaInfoList>(CPacket& packet, CDataAreaInfoList& d) {
+    if (::nPacket::Read(packet, d.m_unAreaId) != 0) {
+        if (::nPacket::Read(packet, d.m_ucWeather) != 0) {
+            if (::nPacket::Read(packet, d.m_ucUndiscoveredQuestNum) != 0) {
+                if (::nPacket::Read(packet, d.m_ucHighDiffcultyQuestNum) != 0) {
+                    return ::nPacket::Read(packet, d.m_bIsBonus) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCycleContentsReward>(CPacket& packet, CDataCycleContentsReward& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        if (::nPacket::Read(packet, d.m_RewardWalletPointList) != 0) {
+            if (::nPacket::Read(packet, d.m_RewardJobValueList) != 0) {
+                return ::nPacket::Read(packet, d.m_RewardAbilityList) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCycleContentsExtraReward>(CPacket& packet, CDataCycleContentsExtraReward& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        return ::nPacket::Read(packet, d.m_RewardAbilityList) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCycleContentsRank>(CPacket& packet, CDataCycleContentsRank& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        if (::nPacket::Read(packet, d.m_unRank) != 0) {
+            if (::nPacket::Read(packet, d.m_unScore) != 0) {
+                return ::nPacket::Read(packet, d.m_ullUpdateDate) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCycleContentsNewsDetail>(CPacket& packet, CDataCycleContentsNewsDetail& d) {
+    if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+        if (::nPacket::Read(packet, d.m_unBaseLevel) != 0) {
+            if (::nPacket::Read(packet, d.m_usContentJoinItemRank) != 0) {
+                return ::nPacket::Read(packet, d.m_ucSituationLevel) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataCycleContentsNews>(CPacket& packet, CDataCycleContentsNews& d) {
+    if (::nPacket::Read(packet, d.m_unCycleContentsScheduleId) != 0) {
+        if (::nPacket::Read(packet, d.m_ullBegin) != 0) {
+            if (::nPacket::Read(packet, d.m_ullEnd) != 0) {
+                if (::nPacket::Read(packet, d.m_ucCategory) != 0) {
+                    if (::nPacket::Read(packet, d.m_unCategoryType) != 0) {
+                        if (::nPacket::Read(packet, d.m_RewardItemList) != 0) {
+                            if (::nPacket::Read(packet, d.m_DetailList) != 0) {
+                                if (::nPacket::Read(packet, d.m_CycleContentsRankList) != 0) {
+                                    if (::nPacket::Read(packet, d.m_unTotalPoint) != 0) {
+                                        if (::nPacket::Read(packet, d.m_unPlayNum) != 0) {
+                                            return ::nPacket::Read(packet, d.m_bIsCreateRanking) != 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCycleContentsStateList>(CPacket& packet, CDataCycleContentsStateList& d) {
+    if (::nPacket::Read(packet, d.m_unCycleContentsScheduleId) != 0) {
+        if (::nPacket::Read(packet, d.m_ucCategory) != 0) {
+            if (::nPacket::Read(packet, d.m_unCategoryType) != 0) {
+                return ::nPacket::Read(packet, d.m_ucState) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataCycleContentsNoticeData>(CPacket& packet, CDataCycleContentsNoticeData& d) {
+    if (::nPacket::Read(packet, d.m_unCycleContentsScheduleId) != 0) {
+        if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+            if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+                if (::nPacket::Read(packet, d.m_unCategoryType) != 0) {
+                    if (::nPacket::Read(packet, d.m_ullEnd) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucNoticeType) != 0) {
+                            if (::nPacket::Read(packet, d.m_ucIsSystemNotice) != 0) {
+                                if (::nPacket::Read(packet, d.m_ucPartyMemberNum) != 0) {
+                                    if (::nPacket::Read(packet, d.m_bIsPlay) != 0) {
+                                        if (::nPacket::Read(packet, d.m_bIsGetReward) != 0) {
+                                            return ::nPacket::Read(packet, d.m_QuestProcessStateList) != 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataCycleContentsPlayStartData>(CPacket& packet, CDataCycleContentsPlayStartData& d) {
+    if (::nPacket::Read(packet, d.m_unCycleContentsScheduleId) != 0) {
+        if (::nPacket::Read(packet, d.m_unKeyId) != 0) {
+            if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+                if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+                    if (::nPacket::Read(packet, d.m_unBaseLevel) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucStartPos) != 0) {
+                            if (::nPacket::Read(packet, d.m_QuestProcessStateList) != 0) {
+                                if (::nPacket::Read(packet, d.m_QuestEnemyInfoList) != 0) {
+                                    return ::nPacket::Read(packet, d.m_QuestLayoutFlagSetInfoList) != 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataClearTimePointBonus>(CPacket& packet, CDataClearTimePointBonus& d) {
+    if (::nPacket::Read(packet, d.m_unSeconds) != 0) {
+        return ::nPacket::Read(packet, d.m_unRatio) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataRaidBossEnemyParam>(CPacket& packet, CDataRaidBossEnemyParam& d) {
+    if (::nPacket::Read(packet, d.m_unRaidBossId) != 0) {
+        if (::nPacket::Read(packet, d.m_unRateHp) != 0) {
+            if (::nPacket::Read(packet, d.m_usRateHpPart) != 0) {
+                if (::nPacket::Read(packet, d.m_usRateShrinkDef) != 0) {
+                    if (::nPacket::Read(packet, d.m_usRateShrinkDefPart) != 0) {
+                        if (::nPacket::Read(packet, d.m_usRateBlowDef) != 0) {
+                            if (::nPacket::Read(packet, d.m_usRateBlowDefPart) != 0) {
+                                if (::nPacket::Read(packet, d.m_usRateOcdDef) != 0) {
+                                    if (::nPacket::Read(packet, d.m_usRateOcdAtk) != 0) {
+                                        if (::nPacket::Read(packet, d.m_usRateShakeDef) != 0) {
+                                            if (::nPacket::Read(packet, d.m_usRateDownDef) != 0) {
+                                                if (::nPacket::Read(packet, d.m_usRateStr) != 0) {
+                                                    if (::nPacket::Read(packet, d.m_usRatePhyAtkBase) != 0) {
+                                                        if (::nPacket::Read(packet, d.m_usRateMagAtkBase) != 0) {
+                                                            if (::nPacket::Read(packet, d.m_usRatePhyDefBase) != 0) {
+                                                                return ::nPacket::Read(packet, d.m_usRateMagDefBase) != 0;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataHasRegionBreakReward>(CPacket& packet, CDataHasRegionBreakReward& d) {
+    return ::nPacket::Read(packet, d.m_ucRegionNo) != 0;
+}
+
+template <> inline int nPacket::Read<CDataOrderConditionInfo>(CPacket& packet, CDataOrderConditionInfo& d) {
+    if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+        return ::nPacket::Read(packet, d.m_bCanProgress) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestPhaseEventParam>(CPacket& packet, CDataQuestPhaseEventParam& d) {
+    if (::nPacket::Read(packet, d.m_unType) != 0) {
+        if (::nPacket::Read(packet, d.m_unIndex) != 0) {
+            return ::nPacket::Read(packet, d.m_unValue) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataQuestPhaseEvent>(CPacket& packet, CDataQuestPhaseEvent& d) {
+    if (::nPacket::Read(packet, d.m_unEventId) != 0) {
+        return ::nPacket::Read(packet, d.m_Params) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataQuestPartyBonusInfo>(CPacket& packet, CDataQuestPartyBonusInfo& d) {
+    if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
+        if (::nPacket::Read(packet, d.m_unQuestId) != 0) {
+            if (::nPacket::Read(packet, d.m_usGoldRatio) != 0) {
+                if (::nPacket::Read(packet, d.m_usExpRatio) != 0) {
+                    if (::nPacket::Read(packet, d.m_usRimRatio) != 0) {
+                        if (::nPacket::Read(packet, d.m_usAreaPointRatio) != 0) {
+                            if (::nPacket::Read(packet, d.m_unDorb) != 0) {
+                                return ::nPacket::Read(packet, d.m_bIsReceived) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

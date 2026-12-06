@@ -1,10 +1,15 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <ymath.h>
 #include "uStageJoint.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
+#include "../../MT/MtGeomAABB.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemory.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -17,6 +22,7 @@
 #include "cArcLoader.h"
 #include "../../XFramework/cArea.h"
 #include "cContextInterface.h"
+#include "../../XFramework/cDraw.h"
 #include "cOmControl.h"
 #include "cResPath.h"
 #include "../../XFramework/cResource.h"
@@ -219,7 +225,7 @@ bool uStageJointCtrl::isSbc(s32 areaNo) {
         do {
             if (mJointMdlAry.getBuffer()[static_cast<int>(i)] != nullptr) {
                 if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mJointMdlAry.getBuffer()[static_cast<int>(i)]) + 344)) == static_cast<unsigned int>(areaNo)) {
-                    if (static_cast<uStageJointMdl*>(mJointMdlAry.getBuffer()[static_cast<int>(i)])->isSetResource()) {
+                    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mJointMdlAry.getBuffer()[static_cast<int>(i)]) + 360)) != 0) {
                         if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mJointMdlAry.getBuffer()[static_cast<int>(i)]) + 364)) == 2) {
                             return true;
                         }
@@ -677,8 +683,51 @@ __attribute__((weak)) void uStageJointMdl::setResource() {
 }
 
 __attribute__((weak)) void uStageJointMdl::updateGrassReceiver() {
-    DDON_STUB("uStageJointMdl::updateGrassReceiver")
-    /* stub */
+    if (mpGrassReceiver == nullptr) {
+        return;
+    }
+    
+    uPlayer* t1 = sPlayerManager::getInstance()->getMyPlayer();
+    if (t1 != nullptr) {
+        MtVector4 t11;
+        // workaround
+        t11 = *reinterpret_cast<const MtFloat4*>(&static_cast<const uCoord*>(t1)->mWmat.m[3]);
+        // workaround
+        MtVector3& pos = reinterpret_cast<MtVector3&>(t11);
+        if (static_cast<u32>(mAreaNo) != static_cast<sAreaExt*>(sArea::getInstance())->getStageAreaNo(pos)) {
+            cUnit* t2 = reinterpret_cast<cUnit*>(mpGrassReceiver);
+            u32& t3 = *reinterpret_cast<u32*>(reinterpret_cast<char*>(t2) + 0x10);
+            const u32 t4 = t3 & ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10 | 7u);
+            t3 &= ~(cUnit::UATTR_DRAW << 10);
+            if (t4 == ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10 | cUnit::BEFLAG_MOVE)) {
+                t2->callbackChangeVisibleTrueToFalse();
+            }
+            return;
+        }
+    }
+    
+    const u32 t5 = mGrassReceiverTime;
+    // workaround
+    const u32 t6 = *reinterpret_cast<const u32*>(reinterpret_cast<const char*>(sArea::getInstance()) + 0x7090);
+    cUnit* t7 = reinterpret_cast<cUnit*>(mpGrassReceiver);
+    u32& t8 = *reinterpret_cast<u32*>(reinterpret_cast<char*>(t7) + 0x10);
+    const u32 t9 = t8;
+    const u32 t10 = t9 & ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10 | 7u);
+    if (t5 > t6) {
+        t8 = t9 | (cUnit::UATTR_DRAW << 10);
+        if (t10 == ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10 | cUnit::BEFLAG_MOVE) &&
+            (t8 & ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10 | 7u)) !=
+                ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10 | cUnit::BEFLAG_MOVE)) {
+            t7->callbackChangeVisibleTrueToFalse();
+        }
+        mGrassReceiverTime = 0;
+    } else {
+        t8 = t9 & ~(cUnit::UATTR_DRAW << 10);
+        if (t10 == ((cUnit::UATTR_DRAW | cUnit::UATTR_VISIBLE) << 10 | cUnit::BEFLAG_MOVE)) {
+            t7->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    ++mGrassReceiverTime;
 }
 
 void uStageJointMdl::movePlantTree() {

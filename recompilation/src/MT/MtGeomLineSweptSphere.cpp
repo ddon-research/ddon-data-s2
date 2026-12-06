@@ -6,7 +6,9 @@
 #include "MtDTI.h"
 #include "MtGeomCapsule.h"
 #include "MtGeometry3D.h"
+#include "MtMath.h"
 #include "MtMemoryAllocator.h"
+#include "MtObject.h"
 #include "MtPrimitive3D.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

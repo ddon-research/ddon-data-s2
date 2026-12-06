@@ -1,5 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ymath.h>
 #include "uHuman.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -9,13 +14,17 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtProfiler.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "aStage.h"
 #include "cAction.h"
 #include "../../XFramework/cArea.h"
 #include "cBlowShrinkDmInfo.h"
+#include "cChildRegionStatus.h"
 #include "cComponentManager.h"
+#include "cContext.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
@@ -38,6 +47,7 @@
 #include "cOcdBase.h"
 #include "cOcdCustomReqInfo.h"
 #include "cOcdDamageInfo.h"
+#include "cOcdEnchant.h"
 #include "cOcdGoodStatusHuman.h"
 #include "cOcdInfo.h"
 #include "cParentRegionStatus.h"
@@ -48,6 +58,7 @@
 #include "cShlNotifyInfo.h"
 #include "cStaminaCtrl.h"
 #include "cState.h"
+#include "cStateHuman.h"
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
 #include "cUnitDieInfo.h"
@@ -134,12 +145,14 @@
 #include "rAdjustParam.h"
 #include "rArchiveListArray.h"
 #include "rAttackParam.h"
+#include "rCalcDamage.h"
 #include "rCharacterEdit.h"
 #include "rCollNode.h"
 #include "../../XFramework/rCollisionHeightField.h"
 #include "rEffectProvider.h"
 #include "rHeadCtrl.h"
 #include "rItemList.h"
+#include "rJointEx2.h"
 #include "rJointOrder.h"
 #include "rJumpParamTbl.h"
 #include "rLegCtrl.h"
@@ -149,6 +162,7 @@
 #include "../../XFramework/rMotionList.h"
 #include "rMotionParam.h"
 #include "rObjCollision.h"
+#include "rOcdParam.h"
 #include "rRegionStatusParam.h"
 #include "rShakeCtrl.h"
 #include "rSoundAttributeSe.h"
@@ -208,6 +222,7 @@
 #include "uEffectExt.h"
 #include "uEnemy.h"
 #include "uGUIGaugeNpc.h"
+#include "uHumanEnemy.h"
 #include "uJobEquip.h"
 #include "../../XFramework/uModel.h"
 #include "uOmModel.h"
@@ -1229,14 +1244,324 @@ void uHuman::callbackAttackTest_ShlNotify(cHitInfo* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void uHuman::callbackDamageTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uHuman::callbackDamageTest")
-    /* stub */
+void uHuman::callbackDamageTest(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
+    this->uDDOModel::callbackDamageTest(pHitInfo);
+    uDDOModel* pDfd = pHitInfo->mpDfdModel;
+    if (pDfd != nullptr) {
+        if (pDfd->isEnable()) {
+            if (pHitInfo->mpDfdNode->getCollNode()->mNodeID == 9) {
+                uDDOModel* pAtk = pHitInfo->mpAtkModel;
+                if (pAtk != nullptr) {
+                    if (pAtk->isEnable()) {
+                        if (getStateActionPtr()->mpCurrentState != nullptr) {
+                            if (getStateActionPtr()->getStateNo() == 283) {
+                                cStateActDodgeAction* pDodgeState = static_cast<cStateActDodgeAction*>(getStateActionPtr()->mpCurrentState);
+                                if (pDodgeState->getDodgeTargetUID() == pAtk->mUnitParam) {
+                                    pDodgeState->mIsDodgeSuccess = true;
+                                }
+                                if (mpContextPlayerInfo != nullptr) {
+                                    if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                                        if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                            u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                            if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                                if (mpContextPlayerInfo != nullptr) {
+                                                    u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                                } else {
+                                                    u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (mpContextPlayerInfo != nullptr) {
+                                    if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                                        if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                            u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                            if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                                if (mpContextPlayerInfo != nullptr) {
+                                                    u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                                } else {
+                                                    u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (mpContextPlayerInfo != nullptr) {
+                                if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                                    if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                        u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                        if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                            if (mpContextPlayerInfo != nullptr) {
+                                                u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                                mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                            } else {
+                                                u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                                mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (mpContextPlayerInfo != nullptr) {
+                            if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                                if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                    u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                    if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                        if (mpContextPlayerInfo != nullptr) {
+                                            u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                            mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                        } else {
+                                            u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                            mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (mpContextPlayerInfo != nullptr) {
+                        if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                            if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                    if (mpContextPlayerInfo != nullptr) {
+                                        u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                        mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                    } else {
+                                        u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                        mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mpContextPlayerInfo != nullptr) {
+                    if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                        if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                            u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                            if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                if (mpContextPlayerInfo != nullptr) {
+                                    u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                } else {
+                                    u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            if (mpContextPlayerInfo != nullptr) {
+                if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                    if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                        u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                        if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                            if (mpContextPlayerInfo != nullptr) {
+                                u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                            } else {
+                                u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (mpContextPlayerInfo != nullptr) {
+            if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                    u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                    if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                        if (mpContextPlayerInfo != nullptr) {
+                            u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                            mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                        } else {
+                            u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                            mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackDamageTest(pHitInfo);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uHuman::callbackCaughtTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uHuman::callbackCaughtTest")
-    /* stub */
+void uHuman::callbackCaughtTest(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
+    this->uDDOModel::callbackCaughtTest(pHitInfo);
+    uDDOModel* pDfd = pHitInfo->mpDfdModel;
+    if (pDfd != nullptr) {
+        if (pDfd->isEnable()) {
+            if (pHitInfo->mpDfdNode->getCollNode()->mNodeID == 9) {
+                uDDOModel* pAtk = pHitInfo->mpAtkModel;
+                if (pAtk != nullptr) {
+                    if (pAtk->isEnable()) {
+                        if (getStateActionPtr()->mpCurrentState != nullptr) {
+                            if (getStateActionPtr()->getStateNo() == 283) {
+                                cStateActDodgeAction* pDodgeState = static_cast<cStateActDodgeAction*>(getStateActionPtr()->mpCurrentState);
+                                if (pDodgeState->getDodgeTargetUID() == pAtk->mUnitParam) {
+                                    pDodgeState->mIsDodgeSuccess = true;
+                                }
+                                if (mpContextPlayerInfo != nullptr) {
+                                    if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                                        if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                            u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                            if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                                if (mpContextPlayerInfo != nullptr) {
+                                                    u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                                } else {
+                                                    u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                if (mpContextPlayerInfo != nullptr) {
+                                    if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                                        if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                            u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                            if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                                if (mpContextPlayerInfo != nullptr) {
+                                                    u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                                } else {
+                                                    u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (mpContextPlayerInfo != nullptr) {
+                                if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                                    if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                        u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                        if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                            if (mpContextPlayerInfo != nullptr) {
+                                                u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                                mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                            } else {
+                                                u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                                mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (mpContextPlayerInfo != nullptr) {
+                            if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                                if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                    u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                    if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                        if (mpContextPlayerInfo != nullptr) {
+                                            u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                            mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                        } else {
+                                            u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                            mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (mpContextPlayerInfo != nullptr) {
+                        if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                            if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                                u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                    if (mpContextPlayerInfo != nullptr) {
+                                        u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                        mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                    } else {
+                                        u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                        mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mpContextPlayerInfo != nullptr) {
+                    if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                        if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                            u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                            if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                                if (mpContextPlayerInfo != nullptr) {
+                                    u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                } else {
+                                    u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                    mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            if (mpContextPlayerInfo != nullptr) {
+                if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                    if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                        u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                        if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                            if (mpContextPlayerInfo != nullptr) {
+                                u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                                mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                            } else {
+                                u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                                mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (mpContextPlayerInfo != nullptr) {
+            if (static_cast<unsigned char>(mpContextPlayerInfo->mCurrentJob_pri + 1) > 1) {
+                if (mpContextPlayerInfo->mCurrentJob_pri <= 10) {
+                    u32 t0 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                    if (mJobCompArray.elems[(t0 <= 9u) ? t0 : 0u] != nullptr) {
+                        if (mpContextPlayerInfo != nullptr) {
+                            u32 t1 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mpContextPlayerInfo->mCurrentJob_pri));
+                            mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                        } else {
+                            u32 t1 = nHuman::getJobArrayIndex(nHuman::JOB_ID_TOP);
+                            mJobCompArray.elems[(t1 <= 9u) ? t1 : 0u]->callbackCaughtTest(pHitInfo);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uHuman::callbackWinTarget(cHitInfoAfter* pHitInfo) {
@@ -4507,8 +4832,18 @@ __attribute__((weak)) void uHuman::requestJustEffect() {
 }
 
 __attribute__((weak)) void uHuman::setShellBloodOrb(const MtVector3& pos) {
-    DDON_STUB("uHuman::setShellBloodOrb")
-    /* stub */
+    alignas(cpShlShotCtrl::cShlShotReqInfo) unsigned char t1[sizeof(cpShlShotCtrl::cShlShotReqInfo)];
+    // workaround
+    cpShlShotCtrl::cShlShotReqInfo& info = *new (t1) cpShlShotCtrl::cShlShotReqInfo;
+    info.mPos = pos;
+    info.mDirection = MtVector3::AxisY;
+    info.mTargetUId = getUnitParam();
+    info.mLockOnIndex = 0;
+    info.mShotGroup = 13;
+    info.mShotIndex = 0;
+    // workaround
+    *reinterpret_cast<s32*>(t1 + 0xc4) = cpShlShotCtrl::SHL_NET_STS_COMMON_SHL;
+    getShlShotCtrlPtr()->requestShotShell(info, false);
 }
 
 __attribute__((weak)) bool uHuman::checkOcdActConsistency(u32 ocdId) {
@@ -4559,8 +4894,36 @@ f32 uHuman::getHeightScaleValue() {
 }
 
 __attribute__((weak)) void uHuman::callLevelUpDraw(u32 level) {
-    DDON_STUB("uHuman::callLevelUpDraw")
-    /* stub */
+    // workaround
+    alignas(sEffectExt::EfcParam) unsigned char t1[sizeof(sEffectExt::EfcParam)];
+    sEffectExt::EfcParam& param = *reinterpret_cast<sEffectExt::EfcParam*>(t1);
+    
+    param.mPosition = MtVector3::Zero;
+    param.mDirection = MtVector3::Zero;
+    param.mMaterialFlag = 0;
+    param.mScale = MtVector3::One;
+    param.mOptionFlag = 0;
+    param.mMoveLine = LINE_21;
+    param.mCorrectColor.rgba = 0;
+    param.mLoopFrame = -1;
+    param.mAxisType = 6;
+    param.mOrder = 4;
+    param.mExclusionTraits = 0;
+    param.mMotSync = 0;
+    param.mMotSyncLeave = 0;
+    param.mMotSyncFreeSpeed = 0;
+    param.__Reserve__ = 0;
+    param.mMotSyncStartFrame = 0.0f;
+    param.mMotSyncEndFrame = 0.0f;
+    param.mMotSyncMotionNo = 0xffff;
+    param.mMotSyncBlendIndex = 0xff;
+    param.mDispCtrlFlag = 0;
+    param.mpParent = this;
+    param.mJointNo = -1;
+    
+    sEffectExt* t2 = static_cast<sEffectExt*>(sEffect::getInstance());
+    t2->setEffect(t2->getCommonEPV(sEffectExt::COMMON_EPV_TYPE_00), 1, 3, param, this);
+    requestOutline(sEffectExt::OUTLINE_LV_UP);
 }
 
 void uHuman::setEndDieAction() {
@@ -4829,8 +5192,40 @@ __attribute__((weak)) bool uHuman::isAwakeningActive(nDDOModel::AWAKENING_BRACEL
 }
 
 __attribute__((weak)) void uHuman::setDeadEffect() {
-    DDON_STUB("uHuman::setDeadEffect")
-    /* stub */
+    if (mpDeadEffect != nullptr) {
+        return;
+    }
+    
+    rEffectProvider* pEpv = mpEffectProvider->getResource(cpEffectProvider::EPV_TYPE_COMMON);
+    
+    // workaround
+    alignas(sEffectExt::EfcParam) unsigned char t1[sizeof(sEffectExt::EfcParam)];
+    sEffectExt::EfcParam& param = *reinterpret_cast<sEffectExt::EfcParam*>(t1);
+    
+    param.mPosition = MtVector3::Zero;
+    param.mDirection = MtVector3::Zero;
+    param.mMaterialFlag = 0;
+    param.mScale = MtVector3::One;
+    param.mOptionFlag = 0;
+    param.mMoveLine = LINE_21;
+    param.mCorrectColor.rgba = 0;
+    param.mLoopFrame = -1;
+    param.mAxisType = 6;
+    param.mOrder = 4;
+    param.mExclusionTraits = 0;
+    param.mMotSync = 0;
+    param.mMotSyncLeave = 0;
+    param.mMotSyncFreeSpeed = 0;
+    param.__Reserve__ = 0;
+    param.mMotSyncStartFrame = 0.0f;
+    param.mMotSyncEndFrame = 0.0f;
+    param.mMotSyncMotionNo = 0xffff;
+    param.mMotSyncBlendIndex = 0xff;
+    param.mDispCtrlFlag = 0;
+    param.mpParent = this;
+    param.mJointNo = -1;
+    
+    mpDeadEffect = static_cast<sEffectExt*>(sEffect::getInstance())->setEffect(pEpv, 6, 0, param, this);
 }
 
 void uHuman::endDeadEffect() {
@@ -4847,8 +5242,29 @@ __attribute__((weak)) void uHuman::updateDeadEffectPos() {
 }
 
 __attribute__((weak)) void uHuman::requestCraftEnchantMode(uDDOModel* pTarget, bool isForceMain) {
-    DDON_STUB("uHuman::requestCraftEnchantMode")
-    /* stub */
+    if (pTarget->mpDDMrlMgr == nullptr) {
+        return;
+    }
+    
+    uHuman* pHOwner = this;
+    uControl* pCtrl = pHOwner->getCtrl();
+    uWeapon* Main00 = pHOwner->mpEquip->getWeapon(cpEquip::WEAPON_MAIN);
+    uWeapon* Main02 = pHOwner->mpEquip->getWeapon(cpEquip::WEAPON_MAIN2);
+    bool isMain = true;
+    if (!isForceMain) {
+        isMain = (Main00 == pTarget) | (Main02 == pTarget);
+    }
+    
+    if (pCtrl == nullptr) {
+        return;
+    }
+    cContextInstHm* pContext = static_cast<cContextInstHm*>(pCtrl->getContextInst());
+    if (pContext == nullptr) {
+        return;
+    }
+    
+    cEquipData EquipData = cContextInterface::getContextEquipConst(pContext);
+    EquipData.attachCraftEnchantElement(pTarget, isMain);
 }
 
 void uHuman::connectCraftEnchantMode() {

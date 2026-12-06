@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cAreaReleaseManager.h"
 #include "Protocol/PacketData/AreaMaster.h"
 #include "Protocol/PacketData/Common.h"
@@ -8,6 +9,8 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
+#include "Protocol/UserSession/S2C.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cNetGameServer.h"
@@ -44,13 +47,16 @@ bool cAreaReleaseManager::isAreaRelease(u16 id) const {
 }
 
 __attribute__((weak)) void cAreaReleaseManager::setAreaRelease(u16 id) {
-    DDON_STUB("cAreaReleaseManager::setAreaRelease")
-    /* stub */
+    cAreaReleaseInfo* pParam = new (16) cAreaReleaseInfo();
+    pParam->mId = id;
+    mAreaReleaseInfo.add(pParam);
 }
 
 __attribute__((weak)) void cAreaReleaseManager::setAreaReleaseByRankUp(u16 id) {
-    DDON_STUB("cAreaReleaseManager::setAreaReleaseByRankUp")
-    /* stub */
+    cAreaReleaseInfo* pParam = new (16u) cAreaReleaseInfo;
+    pParam->mId = id;
+    mAreaReleaseInfoByRankUp.add(pParam);
+    mIsRequested = true;
 }
 
 u16 cAreaReleaseManager::getAreaReleaseByRankUp(u32 index) const {

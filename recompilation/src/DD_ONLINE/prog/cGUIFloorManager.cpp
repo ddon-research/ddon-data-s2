@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cGUIFloorManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,6 +13,7 @@
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "cAreaHit.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "../../XFramework/cResource.h"
 #include "rGUIMapSetting.h"
@@ -28,6 +30,7 @@
 #include "../../XFramework/uBaseModel.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uNpc.h"
 #include "uPlayer.h"
 #include "uStageParts.h"
@@ -64,14 +67,52 @@ void cGUIFloorManager::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mIsWarpDungeon", &mIsWarpDungeon, 0u, 0u);
 }
 
-__attribute__((weak)) void cGUIFloorManager::release() {
-    DDON_STUB("cGUIFloorManager::release")
-    /* stub */
+void cGUIFloorManager::release() {
+    // Approximate from the ELF
+    if (mParamArray.size() != 0) {
+        u32 v0_0 = mParamArray.size();
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            MtObject* t0 = mParamArray.getBuffer()[static_cast<int>(i0_3)];
+            if (t0 == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                if (static_cast<cParam*>(t0)->mpRes == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    static_cast<cParam*>(t0)->mpRes->release();
+                    static_cast<cParam*>(t0)->mpRes = nullptr;
+                    v1_0 = mParamArray.size();
+                }
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    mpCurrentRes = nullptr;
+    mIsWarpDungeon = false;
 }
 
 __attribute__((weak)) void cGUIFloorManager::add(rGUIMapSetting* pRes, s32 gropuNo) {
-    DDON_STUB("cGUIFloorManager::add")
-    /* stub */
+    if (pRes != nullptr) {
+        cParam* pParam = new(16) cParam();
+        if (pParam != nullptr) {
+            // workaround
+            *reinterpret_cast<rGUIMapSetting**>(reinterpret_cast<u8*>(pParam) + 0x8) = pRes;
+            pRes->addRef();
+            // workaround
+            *reinterpret_cast<s32*>(reinterpret_cast<u8*>(pParam) + 0x14) = gropuNo;
+            mParamArray.add(pParam);
+            if (gropuNo != -1) {
+                mIsWarpDungeon = true;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) const MtFloat2& cGUIFloorManager::getCenter(u32 idx) {

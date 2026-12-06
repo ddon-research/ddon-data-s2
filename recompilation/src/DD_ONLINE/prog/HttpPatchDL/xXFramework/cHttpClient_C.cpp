@@ -2,19 +2,24 @@
 #include <new>
 #include <_pthread.h>
 #include <kernel.h>
+#include <net.h>
 #include <stdlib.h>
+#include <string.h>
 #include "cHttpClient_C.h"
 #include "../modules/httpPatch/HttpPatchManager.h"
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemory.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+#include "../../../../MT/MtNetCore.h"
 #include "../../../../MT/MtNetMediator.h"
 #include "../../../../MT/MtNetObject.h"
+#include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "../../../../MT/MtSynchronize.h"
 #include "../../../../MT/MtThread.h"
 #include "../../../../XFramework/cHttpClient.h"
 #include "../modules/httpPatch/httpPatch.h"
+#include "../../../../generated/shared/thread.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

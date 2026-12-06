@@ -394,6 +394,15 @@ inline void* CDataDispelBaseItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataDispelBaseItem::CDataDispelBaseItem() {
+    this->m_unId = 0;
+    this->m_llEnd = 0;
+    this->m_llBegin = 0;
+    this->m_bIsHide = false;
+    this->m_unSortId = 0;
+    this->m_ucCategory = 0;
+}
+
 inline void* CDataDispelBaseItemData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -407,8 +416,7 @@ inline void* CDataDispelCategoryInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataDispelCategoryInfo::CDataDispelCategoryInfo() {
-    this->m_ucCategory = 0;
+inline CDataDispelCategoryInfo::CDataDispelCategoryInfo() : m_ucCategory(static_cast<u8>(0)) {
 }
 
 inline void* CDataDispelLotColor::operator new(size_t sz, void* p_addr) {
@@ -433,8 +441,7 @@ inline void* CDataDispelLotData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataDispelLotData::CDataDispelLotData() {
-    this->m_unId = 0;
+inline CDataDispelLotData::CDataDispelLotData() : m_unId(0u) {
 }
 
 inline void* CDataDispelLotItem::operator new(size_t sz, void* p_addr) {
@@ -472,9 +479,7 @@ inline void* CDataGetDispelItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataGetDispelItem::CDataGetDispelItem() {
-    this->m_ucGameStorageType = 0;
-    this->m_unId = 0;
+inline CDataGetDispelItem::CDataGetDispelItem() : m_ucGameStorageType(static_cast<u8>(0)), m_unId(0u) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -527,4 +532,83 @@ inline MtAllocator* CDataGetDispelItem::getAllocator() {
 
 inline void CDataGetDispelItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::CDataGetDispelItem::DTI)->memFree(p_addr);
+}
+
+template <> inline int nPacket::Read<CDataDispelLotCrest>(CPacket& packet, CDataDispelLotCrest& d) {
+    if (::nPacket::Read(packet, d.m_unCrestItemId) != 0) {
+        return ::nPacket::Read(packet, d.m_ucCrestItemRate) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataDispelLotColor>(CPacket& packet, CDataDispelLotColor& d) {
+    if (::nPacket::Read(packet, d.m_ucColor) != 0) {
+        return ::nPacket::Read(packet, d.m_ucColorRate) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataDispelLotPlus>(CPacket& packet, CDataDispelLotPlus& d) {
+    if (::nPacket::Read(packet, d.m_ucPlus) != 0) {
+        return ::nPacket::Read(packet, d.m_ucPlusRate) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataDispelLotData>(CPacket& packet, CDataDispelLotData& d) {
+    if (::nPacket::Read(packet, d.m_unId) != 0) {
+        if (::nPacket::Read(packet, d.m_ItemLot.m_unItemId) != 0) {
+            if (::nPacket::Read(packet, d.m_ItemLot.m_ucItemRate) != 0) {
+                if (::nPacket::Read(packet, d.m_ItemLot.m_ucCrestNum) != 0) {
+                    if (::nPacket::Read(packet, d.m_ItemLot.m_unItemNum) != 0) {
+                        if (::nPacket::Read(packet, d.m_CrestLot) != 0) {
+                            if (::nPacket::Read(packet, d.m_ColorLot) != 0) {
+                                return ::nPacket::Read(packet, d.m_PlusLot) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataDispelBaseItemData>(CPacket& packet, CDataDispelBaseItemData& d) {
+    if (::nPacket::Read(packet, d.m_unItemID) != 0) {
+        return ::nPacket::Read(packet, d.m_ucNum) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataDispelBaseItem>(CPacket& packet, CDataDispelBaseItem& d) {
+    if (::nPacket::Read(packet, d.m_unId) != 0) {
+        if (::nPacket::Read(packet, d.m_llBegin) != 0) {
+            if (::nPacket::Read(packet, d.m_llEnd) != 0) {
+                if (::nPacket::Read(packet, d.m_BaseItemId) != 0) {
+                    if (::nPacket::Read(packet, d.m_Cost) != 0) {
+                        if (::nPacket::Read(packet, d.m_bIsHide) != 0) {
+                            if (::nPacket::Read(packet, d.m_LotItemList) != 0) {
+                                if (::nPacket::Read(packet, d.m_unSortId) != 0) {
+                                    if (::nPacket::Read(packet, d.m_wstrLabel) != 0) {
+                                        return ::nPacket::Read(packet, d.m_ucCategory) != 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataDispelCategoryInfo>(CPacket& packet, CDataDispelCategoryInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucCategory) != 0) {
+        return ::nPacket::Read(packet, d.m_wstrCategoryName) != 0;
+    }
+    return 0;
 }

@@ -357,3 +357,7 @@ inline void nCaplink::Context::operator delete(void* p_addr) {
 inline void* nCaplink::ContextListener::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ContextListener::DTI)->memAlloc(sz, align, ::nCaplink::ContextListener::DTI.::MtDTI::mID);
 }
+
+inline void nCaplink::HttpRequestContext::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nCaplink::HttpRequestContext::DTI)->memFree(p_addr);
+}

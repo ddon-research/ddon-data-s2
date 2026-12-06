@@ -5,13 +5,17 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../XFramework/cArea.h"
 #include "cBlowShrinkDmInfo.h"
+#include "cCharParamEnemy.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cHitInfoAfter.h"
 #include "cHumanActId.h"
 #include "cHumanAction.h"
+#include "cState.h"
+#include "cStateHuman.h"
 #include "cpActionManager.h"
 #include "cpComponent.h"
 #include "cpEffectProvider.h"
@@ -33,6 +37,7 @@
 #include "../../XFramework/sMain.h"
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
+#include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
 #include "uHuman.h"
@@ -214,14 +219,40 @@ void cpJob07::callbackAttack(cHitInfo* pHitInfo) {
 __attribute__((weak)) void cpJob07::callbackDamage(cHitInfo* pHitLocalInfo) {
 }
 
-__attribute__((weak)) void cpJob07::callbackDamageTest(cHitInfo* pHitInfo) {
-    DDON_STUB("cpJob07::callbackDamageTest")
-    /* stub */
+void cpJob07::callbackDamageTest(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
+    if (mpHuman->getStateActionPtr()->mpCurrentState == nullptr) {
+        return;
+    }
+    if (mpHuman->getStateActionPtr()->getStateNo() != 283) {
+        return;
+    }
+    uHuman* t0 = mpHuman;
+    cStateActDodgeAction* pDodgeState = static_cast<cStateActDodgeAction*>(t0->getStateActionPtr()->mpCurrentState);
+    if (!pDodgeState->mIsDodgeSuccess) {
+        pDodgeState->mIsDodgeSuccess = true;
+        sSound* t1 = sSound::getInstance();
+        rSoundRequest* t2 = t0->mpMotionSe->getRequest(2u);
+        static_cast<sSoundExt*>(t1)->requestSeEx(t2, 101u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
+    }
 }
 
-__attribute__((weak)) void cpJob07::callbackCaughtTest(cHitInfo* pHitInfo) {
-    DDON_STUB("cpJob07::callbackCaughtTest")
-    /* stub */
+void cpJob07::callbackCaughtTest(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
+    if (mpHuman->getStateActionPtr()->mpCurrentState == nullptr) {
+        return;
+    }
+    if (mpHuman->getStateActionPtr()->getStateNo() != 283) {
+        return;
+    }
+    uHuman* t0 = mpHuman;
+    cStateActDodgeAction* pDodgeState = static_cast<cStateActDodgeAction*>(t0->getStateActionPtr()->mpCurrentState);
+    if (!pDodgeState->mIsDodgeSuccess) {
+        pDodgeState->mIsDodgeSuccess = true;
+        sSound* t1 = sSound::getInstance();
+        rSoundRequest* t2 = t0->mpMotionSe->getRequest(2u);
+        static_cast<sSoundExt*>(t1)->requestSeEx(t2, 101u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
+    }
 }
 
 __attribute__((weak)) void cpJob07::callbackDamageAfter(cHitInfoAfter* pHitInfo) {

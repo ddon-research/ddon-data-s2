@@ -473,6 +473,10 @@ inline void* uGUIServerSelectBase::cName::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::cName::DTI)->memAlloc(sz, align, ::uGUIServerSelectBase::cName::DTI.::MtDTI::getID());
 }
 
+inline void uGUIServerSelectBase::cName::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::uGUIServerSelectBase::cName::DTI)->memFree(p_addr);
+}
+
 inline void* uGUIServerSelectSMENU::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIServerSelectSMENU::DTI)->memAlloc(sz, align, ::uGUIServerSelectSMENU::DTI.::MtDTI::getID());
 }

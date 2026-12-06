@@ -114,6 +114,10 @@ inline void* nFsm::cCameraCtrl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool nFsm::cCameraCtrl::isEnable() const {
+    return this->mRno0 != 0;
+}
+
 inline bool nFsm::cCameraCtrl::isDisable() const {
     return this->mRno0 != 0;
 }

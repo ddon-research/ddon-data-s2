@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_kernel.h>
+#include <_pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "sNetworkExt.h"
 #include "Protocol/PacketData/Character.h"
@@ -14,6 +18,7 @@
 #include "../../MT/MtNetCore.h"
 #include "../../MT/MtNetDevice.h"
 #include "../../MT/MtNetMediator.h"
+#include "../../MT/MtNetObject.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -21,6 +26,8 @@
 #include "../../MT/MtSynchronize.h"
 #include "../../MT/MtTime.h"
 #include "Protocol/UserSession/S2C.h"
+#include "aStage.h"
+#include "cCharacterData.h"
 #include "cGUIUtility.h"
 #include "cNetGameServer.h"
 #include "cNetLoginServer.h"

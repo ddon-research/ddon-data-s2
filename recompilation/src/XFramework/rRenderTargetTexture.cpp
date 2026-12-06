@@ -1,10 +1,13 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "rRenderTargetTexture.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtFilePath.h"
 #include "../MT/MtFunctionReplacement.h"
 #include "../MT/MtObject.h"
+#include "../MT/MtPrimitive2D.h"
+#include "../MT/MtStream.h"
 #include "nDrawTexture.h"
 #include "rTexture.h"
 #include "sRender.h"

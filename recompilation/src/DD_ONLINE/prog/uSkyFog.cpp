@@ -10,6 +10,7 @@
 #include "cZoneIndoor.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nWeather.h"
+#include "rWeatherInfo.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

@@ -172,3 +172,10 @@ inline MtAllocator* CDataUseSupportPoint::getAllocator() {
 inline MtAllocator* CDataUseSupportPointRes::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataUseSupportPointRes::DTI);
 }
+
+template <> inline int nPacket::Read<CDataSupportRate>(CPacket& packet, CDataSupportRate& d) {
+    if (::nPacket::Read(packet, d.m_ucStatusType) != 0) {
+        return ::nPacket::Read(packet, d.m_unRate) != 0;
+    }
+    return 0;
+}

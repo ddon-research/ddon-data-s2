@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "nGUIItem.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"

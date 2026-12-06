@@ -1,6 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
+#include <string.h>
 #include "nNet.h"
+#include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
 #include "Protocol/PacketData/EntryBoard.h"
 #include "../../generated/shared/Job.h"
@@ -10,10 +13,13 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtNetObject.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
 #include "Protocol/PacketData/Party.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
+#include "cContextPlayerInfo.h"
 #include "cEquipData.h"
 #include "cGUIUtility.h"
 #include "cNetGameServer.h"
@@ -149,9 +155,20 @@ __attribute__((weak)) void nNet::removeMemberBoardItem(nNet::stEntryBoardItemInf
     /* stub */
 }
 
-__attribute__((weak)) void nNet::setBoardItemInfoRecommend(nNet::stEntryBoardItemInfo& info) {
-    DDON_STUB("nNet::setBoardItemInfoRecommend")
-    /* stub */
+void nNet::setBoardItemInfoRecommend(nNet::stEntryBoardItemInfo& info) {
+    // Approximate from the ELF
+    cContextInstHm* pInstHm = sContextManager::getInstance()->getContextMyPlayer();
+    s32 nowLv = cContextInterface::getLv(static_cast<const cContextInstance*>(pInstHm), static_cast<const cContextCharacter*>(nullptr));
+    info.jobLevelMin = (nowLv <= 3) ? 1u : static_cast<unsigned int>(nowLv - 3);
+    info.jobLevelMax = (nowLv < (sGame::getInstance()->mLimitJobLevel - 3)) ? static_cast<unsigned int>(nowLv + 3) : sGame::getInstance()->mLimitJobLevel;
+    info.isJobLevelSetting = true;
+    info.isRecruitSetting = true;
+    info.isItemRankSetting = true;
+    info.requiredItemRank = static_cast<unsigned short>(cContextInterface::getContextEquipConst(pInstHm).getItemRankAverage());
+    info.itemRankType = 1;
+    info.itemRankCheckRoleType = 14;
+    nNet::setEntryBoardMemberNum(info, info.memberNum, info.memberNumMin);
+    nNet::setupRecommendEntryBoardMember(info, info.memberNum, info.memberNumMin);
 }
 
 __attribute__((weak)) void nNet::copyEntryBoardItemInfo(nNet::stEntryBoardItemInfo& to, const nNet::stEntryBoardItemInfo& from) {

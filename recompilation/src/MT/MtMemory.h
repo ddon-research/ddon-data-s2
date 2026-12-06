@@ -17,6 +17,7 @@ class MtDefaultAllocator;
 namespace MtMemoryAllocator { class Initializer; }
 namespace MtNet { namespace Utility { namespace PS4 { class Json; } } }
 class MtObject;
+class cGUIUtility;
 class cGeneralPointPtr;
 namespace nDraw { class DepthStencilView; }
 
@@ -26,6 +27,9 @@ namespace nDraw { class VertexBuffer; }
 namespace nNetMsgData { namespace Head { struct stMsgHead; } }
 namespace nNetwork { class Decoder; }
 namespace nNetwork { class ProtocolStandard; }
+namespace nUserSession { class CPacket_S2C_LOBBY_DATA_MSG_NOTICE; }
+namespace nUserSession { class CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE; }
+namespace nUserSession { class CPacket_S2C_RECV_BINARY_MSG_NOTICE; }
 class rArchive;
 class rDynamicSbc;
 class rEffect2D;
@@ -38,6 +42,7 @@ class sBrowser;
 class sItemManager;
 class sMain;
 class sRender;
+class sSavedata;
 class sScreenShot;
 class uMovie;
 class uSoundOcclusion;
@@ -71,6 +76,7 @@ class MtMemory
     friend void MtMemoryAllocator::setMtMemoryAllocator(const MtMemoryAllocator::Initializer& init);
     friend class MtNet::Utility::PS4::Json;
     friend class MtObject;
+    friend class cGUIUtility;
     friend class cGeneralPointPtr;
     friend class nDraw::DepthStencilView;
 
@@ -80,6 +86,9 @@ class MtMemory
     friend nNetMsgData::Head::stMsgHead* nNetMsgData::Head::deserialize(nNetwork::Decoder& dec);
     friend void nNetMsgData::Head::freeData(nNetMsgData::Head::stMsgHead* pData);
     friend class nNetwork::ProtocolStandard;
+    friend class nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE;
+    friend class nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE;
+    friend class nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE;
     friend class rArchive;
 
     friend class rSoundReverb;
@@ -98,6 +107,7 @@ class MtMemory
     friend class sItemManager;
     friend class sMain;
     friend class sRender;
+    friend class sSavedata;
     friend class sScreenShot;
     friend class uMovie;
     friend class uSoundOcclusion;

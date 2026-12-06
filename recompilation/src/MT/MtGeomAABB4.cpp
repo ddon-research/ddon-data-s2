@@ -3,8 +3,11 @@
 #include "MtGeomAABB4.h"
 #include "MtAllocator.h"
 #include "MtDTI.h"
+#include "MtDataReader.h"
+#include "MtDataWriter.h"
 #include "MtGeometry3D.h"
 #include "MtMemoryAllocator.h"
+#include "MtObject.h"
 #include "MtPrimitive3D.h"
 #include "MtPropertyList.h"
 #ifndef DDON_STUB

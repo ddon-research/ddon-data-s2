@@ -10,6 +10,7 @@
 #include "nShlBase.h"
 #include "sControlManager.h"
 #include "sSetManager.h"
+#include "../../XFramework/uBaseModel.h"
 #include "uControl.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"

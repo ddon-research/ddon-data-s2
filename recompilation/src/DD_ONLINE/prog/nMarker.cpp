@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "nMarker.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -7,9 +8,68 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+nMarker::cWarpMarkerInfo::~cWarpMarkerInfo() {
+    // Approximate from the ELF
+    if (mTargetPos.mLength != 0) {
+        u32 v0_0 = mTargetPos.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mTargetPos.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mTargetPos.mpArray[i0_3];
+                v1_0 = mTargetPos.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mTargetPos.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTargetPos.mpArray));
+    }
+    mTargetPos.mpArray = nullptr;
+    mTargetPos.mBufsiz = 0;
+    mTargetPos.mLength = 0;
+}
+
+nMarker::cWarpMarkerInfoStage::~cWarpMarkerInfoStage() {
+    // Approximate from the ELF
+    if (mTargetInfoList.mLength != 0) {
+        u32 v0_0 = mTargetInfoList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mTargetInfoList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mTargetInfoList.mpArray[i0_3];
+                v1_0 = mTargetInfoList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mTargetInfoList.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTargetInfoList.mpArray));
+    }
+    mTargetInfoList.mpArray = nullptr;
+    mTargetInfoList.mBufsiz = 0;
+    mTargetInfoList.mLength = 0;
+}
 
 const MtDTI& nMarker::cMarkerInfo::getDTI() const {
     return nMarker::cMarkerInfo::DTI;
@@ -257,35 +317,6 @@ nMarker::cWarpMarkerInfo::cWarpMarkerInfo() {
     mIsAdjoin = true;
 }
 
-nMarker::cWarpMarkerInfo::~cWarpMarkerInfo() {
-    // Approximate from the ELF
-    if (mTargetPos.mLength != 0) {
-        u32 v0_0 = mTargetPos.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mTargetPos.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mTargetPos.mpArray[i0_3];
-                v1_0 = mTargetPos.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mTargetPos.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTargetPos.mpArray));
-    }
-    mTargetPos.mpArray = nullptr;
-    mTargetPos.mBufsiz = 0;
-    mTargetPos.mLength = 0;
-}
-
 __attribute__((weak)) void nMarker::cWarpMarkerInfo::createProperty(MtPropertyList& s) {
 }
 
@@ -355,35 +386,6 @@ nMarker::cWarpMarkerInfoStage& nMarker::cWarpMarkerInfoStage::clearPosList() {
 
 nMarker::cWarpMarkerInfoStage::cWarpMarkerInfoStage() {
     mTargetStageNo = 0;
-}
-
-nMarker::cWarpMarkerInfoStage::~cWarpMarkerInfoStage() {
-    // Approximate from the ELF
-    if (mTargetInfoList.mLength != 0) {
-        u32 v0_0 = mTargetInfoList.mLength;
-        unsigned int i0_3 = 0;
-        u32 v1_0;
-        for (;;) {
-            if (mTargetInfoList.mpArray[i0_3] == nullptr) {
-                v1_0 = v0_0;
-            } else {
-                delete mTargetInfoList.mpArray[i0_3];
-                v1_0 = mTargetInfoList.mLength;
-            }
-            if ((i0_3 + 1u) < v1_0) {
-                v0_0 = v1_0;
-                i0_3 += 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    if (mTargetInfoList.mpArray != nullptr) {
-        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mTargetInfoList.mpArray));
-    }
-    mTargetInfoList.mpArray = nullptr;
-    mTargetInfoList.mBufsiz = 0;
-    mTargetInfoList.mLength = 0;
 }
 
 __attribute__((weak)) void nMarker::cWarpMarkerInfoStage::createProperty(MtPropertyList& s) {

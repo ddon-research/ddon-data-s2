@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "cLayoutSetGeneralPoint.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -10,8 +13,10 @@
 #include "cGeneralPoint.h"
 #include "cGeneralPointPtr.h"
 #include "cLayoutSet.h"
+#include "cSetInfo.h"
 #include "cSetInfoGeneralPoint.h"
 #include "nDDOUtility.h"
+#include "rLayout.h"
 #include "sGeneralPoint.h"
 #include "sWorldOffset.h"
 #ifndef DDON_STUB

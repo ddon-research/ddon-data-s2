@@ -23,6 +23,7 @@ class MtSphere;
 class MtStream;
 class MtUI;
 class MtVector3;
+class cParticleGeneratorModel;
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { class Material; }
 namespace nDraw { class VertexBuffer; }
@@ -49,6 +50,7 @@ using u8 = unsigned char;
 
 class rModel : public cResource
 {
+    friend class cParticleGeneratorModel;
     friend class uModel;
     friend class uOmSwingModel;
     friend class uSimSoftBody;

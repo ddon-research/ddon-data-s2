@@ -1,8 +1,14 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+#include <ymath.h>
 #include "cpOmComponent.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
+#include "../../MT/MtCollision.h"
+#include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtGeomOBB.h"
 #include "../../MT/MtGeometry3D.h"
@@ -12,45 +18,297 @@
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
+#include "../../MT/MtTime.h"
+#include "Protocol/PacketData/Party.h"
+#include "Protocol/UserSession/S2C.h"
+#include "Protocol/PacketData/Server.h"
 #include "aStage.h"
 #include "../../XFramework/cAISvPathFinding.h"
+#include "cAction.h"
 #include "../../XFramework/cArea.h"
 #include "cComponentManager.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cDelegate.h"
+#include "../../XFramework/cDraw.h"
+#include "cEfcHandle.h"
+#include "cGUIUtility.h"
+#include "cGeneralPoint.h"
+#include "cGeneralPointPtr.h"
 #include "cHitNode.h"
 #include "cItemParam.h"
+#include "cLightQuestManager.h"
+#include "cMenuBase.h"
+#include "cNetGameServer.h"
+#include "cNetSessionManager.h"
+#include "cOmComponent.h"
 #include "cOmControl.h"
+#include "cPRTManager.h"
+#include "cQuestSvRequestManager.h"
+#include "cResPath.h"
+#include "../../XFramework/cResource.h"
 #include "cTalkMsgData.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
 #include "cpActionRequest.h"
+#include "cpCatchCtrl.h"
 #include "cpComponent.h"
+#include "cpDDMrlMgr.h"
+#include "cpEffectProvider.h"
+#include "cpLayout.h"
+#include "cpLockOn.h"
+#include "cpMotionSe.h"
 #include "cpObjCollision.h"
+#include "cpOcdCtrl.h"
+#include "cpOmBlink.h"
+#include "cpRigidBody.h"
+#include "cpRootComponent.h"
+#include "cpSoftBody.h"
+#include "cpTransparencyCtrl.h"
+#include "nCastUtility.h"
+#include "../../generated/shared/nDDOMath.h"
 #include "../../generated/shared/nDDOModel.h"
+#include "../../XFramework/nDrawMaterial.h"
+#include "nLayout.h"
+#include "../../XFramework/nPhysicsRigidBody.h"
 #include "nQuest.h"
+#include "../../XFramework/rCollision.h"
+#include "../../XFramework/rDeformWeightMap.h"
+#include "rEffectProvider.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "rJointInfo.h"
+#include "../../XFramework/rMaterial.h"
+#include "../../XFramework/rModel.h"
+#include "../../XFramework/rMotionList.h"
+#include "rObjCollision.h"
+#include "rOmParam.h"
+#include "../../XFramework/rRigidBody.h"
+#include "rStageToSpot.h"
+#include "res_ptr.h"
 #include "../../XFramework/sAI.h"
 #include "sAIExt.h"
+#include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
+#include "sAreaExt.h"
 #include "sChat.h"
+#include "sClanKyoten.h"
+#include "../../XFramework/sCollision.h"
+#include "sContextManager.h"
+#include "../../XFramework/sEffect.h"
+#include "sEffectExt.h"
+#include "sEnemyManager.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sGame.h"
+#include "sGeneralPoint.h"
 #include "sItemManager.h"
+#include "sLightExt.h"
+#include "../../XFramework/sMain.h"
+#include "sMenu.h"
+#include "../../XFramework/sNetwork.h"
+#include "sNetworkExt.h"
+#include "sNpcManager.h"
 #include "sOmManager.h"
 #include "sPlayerManager.h"
 #include "sQuestManagerExt.h"
+#include "../../XFramework/sResource.h"
+#include "../../XFramework/sSound.h"
+#include "sSoundExt.h"
+#include "sSoundManager.h"
+#include "sTalkManager.h"
+#include "../../XFramework/sUnit.h"
+#include "sUnitExt.h"
+#include "sUnitManager.h"
+#include "sWorldOffset.h"
+#include "../../XFramework/uBaseModel.h"
+#include "uCharacter.h"
+#include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uGUIBase.h"
+#include "uGUIDogmaOrb.h"
 #include "uGUISystemMsg.h"
+#include "uGUIWarehouseSelect.h"
+#include "uHuman.h"
+#include "../../XFramework/uLight.h"
 #include "../../XFramework/uModel.h"
 #include "uOmModel.h"
 #include "uPlayer.h"
+#include "../../XFramework/uRigidBody.h"
+#include "uRigidBodyExt.h"
+#include "uSkyLight.h"
+#include "uStageMyRoom.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+const MtDTI& cpOmAloneWarp::getDTI() const {
+    return cpOmAloneWarp::DTI;
+}
+
+void* cpOmAloneWarp::operator new(size_t sz, u32 align) {
+    return cpOmAloneWarp::getAllocator()->memAlloc(sz, align, cpOmAloneWarp::DTI.getID());
+}
+
+cpOmAloneWarp::cpOmAloneWarp() {
+    DDON_STUB("cpOmAloneWarp::cpOmAloneWarp")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmAloneWarp::kill() {
+    DDON_STUB("cpOmAloneWarp::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmAloneWarp::move() {
+    DDON_STUB("cpOmAloneWarp::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmAloneWarp::setTouch(uDDOModel* pUnit) {
+    DDON_STUB("cpOmAloneWarp::setTouch")
+    /* stub */
+}
+
+void cpOmAloneWarp::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mRno = 0;
+}
+
+inline cpOmAloneWarp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmAloneWarp::MyDTI cpOmAloneWarp::DTI("cpOmAloneWarp", &::cpOmWarp::DTI, 512ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmAloneWarp::MyDTI::newInstance() const {
+    DDON_STUB("cpOmAloneWarp::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmBadStatus::getDTI() const {
+    return cpOmBadStatus::DTI;
+}
+
+void* cpOmBadStatus::operator new(size_t sz, u32 align) {
+    return cpOmBadStatus::getAllocator()->memAlloc(sz, align, cpOmBadStatus::DTI.getID());
+}
+
+cpOmBadStatus::cpOmBadStatus() {
+    DDON_STUB("cpOmBadStatus::cpOmBadStatus")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBadStatus::setup() {
+    DDON_STUB("cpOmBadStatus::setup")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBadStatus::move() {
+    DDON_STUB("cpOmBadStatus::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBadStatus::kill() {
+    DDON_STUB("cpOmBadStatus::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBadStatus::createProperty(MtPropertyList& s) {
+    DDON_STUB("cpOmBadStatus::createProperty")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBadStatus::killBadStatus() {
+    DDON_STUB("cpOmBadStatus::killBadStatus")
+    /* stub */
+}
+
+inline cpOmBadStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmBadStatus::MyDTI cpOmBadStatus::DTI("cpOmBadStatus", &::cpOmBase::DTI, 304ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmBadStatus::MyDTI::newInstance() const {
+    DDON_STUB("cpOmBadStatus::MyDTI::newInstance")
+    return nullptr;
+}
+
+__attribute__((noinline)) cpOmBath::~cpOmBath() {
+    // Approximate from the ELF
+    sGeneralPoint::getInstance()->releasePoint(mpPoint.get());
+    if (mpPoint.mRefIdx > -1) {
+        mpPoint.mpPtr = nullptr;
+    }
+}
+
+__attribute__((noinline)) cpOmDoor::~cpOmDoor() {
+    // Approximate from the ELF
+    if (mpEfcHandle != nullptr) {
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(mpEfcHandle, 4u);
+        mpEfcHandle = nullptr;
+    }
+}
+
+__attribute__((noinline)) cpOmElfSW::~cpOmElfSW() {
+    // Approximate from the ELF
+    sGeneralPoint::getInstance()->releasePoint(mpPoint.get());
+    if (mpPoint.mRefIdx > -1) {
+        mpPoint.mpPtr = nullptr;
+    }
+}
+
+__attribute__((noinline)) cpOmHeal::~cpOmHeal() {
+    // Approximate from the ELF
+    sGeneralPoint::getInstance()->releasePoint(mpPoint.get());
+    if (mpPoint.mRefIdx > -1) {
+        mpPoint.mpPtr = nullptr;
+    }
+}
+
+__attribute__((noinline)) cpOmJukeBox::~cpOmJukeBox() {
+    DDON_STUB("cpOmJukeBox::~cpOmJukeBox")
+    /* stub */
+}
+
+__attribute__((noinline)) cpOmPlPowerUp::~cpOmPlPowerUp() {
+    // Approximate from the ELF
+    if (mpGUIDogmaOrb != nullptr) {
+        mpGUIDogmaOrb->kill();
+        mpGUIDogmaOrb = nullptr;
+    }
+}
+
+__attribute__((noinline)) cpOmTegakariChk::~cpOmTegakariChk() {
+    DDON_STUB("cpOmTegakariChk::~cpOmTegakariChk")
+    /* stub */
+}
+
+__attribute__((noinline)) cpOmWarehouse::~cpOmWarehouse() {
+    // Approximate from the ELF
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mpGUIWarehouse = nullptr;
+}
+
+__attribute__((noinline)) cpOmWeatherNews::~cpOmWeatherNews() {
+    // Approximate from the ELF
+    if (mpGMDRes != nullptr) {
+        mpGMDRes->release();
+        mpGMDRes = nullptr;
+    }
+}
 
 const MtDTI& cpOmBase::getDTI() const {
     return cpOmBase::DTI;
@@ -267,9 +525,21 @@ __attribute__((weak)) bool cpOmBase::reqText(u32 textType, u32 textNo, u32 quest
     return {};
 }
 
-__attribute__((weak)) cTalkMsgData* cpOmBase::getMsgData(u32 textType, u32 textNo, u32 questNo) {
-    DDON_STUB("cpOmBase::getMsgData")
-    return nullptr;
+cTalkMsgData* cpOmBase::getMsgData(u32 textType, u32 textNo, u32 questNo) {
+    cTalkMsgData* pMsgData = nullptr;
+    switch (textType) {
+    case 0:
+        pMsgData = sGame::getInstance()->getExmineMsgData();
+        break;
+    case 1:
+        // workaround
+        pMsgData = *reinterpret_cast<cTalkMsgData* const*>(reinterpret_cast<const unsigned char*>(sArea::getInstance()->getArea(2)) + 0x120);
+        break;
+    case 2:
+        pMsgData = sQuestManagerExt::getInstance()->getQuestExmineData(nQuest::QUEST_ID(questNo));
+        break;
+    }
+    return pMsgData;
 }
 
 void cpOmBase::createGUISingleton(const MtDTI* pDTI) {
@@ -405,6 +675,1921 @@ __attribute__((weak)) MtObject* cpOmBase::MyDTI::newInstance() const {
     return nullptr;
 }
 
+cpOmBadStatus::~cpOmBadStatus() {
+    // Approximate from the ELF
+}
+
+__attribute__((noinline)) cpOmWarp::~cpOmWarp() {
+    DDON_STUB("cpOmWarp::~cpOmWarp")
+    /* stub */
+}
+
+const MtDTI& cpOmBaseEx::getDTI() const {
+    return cpOmBaseEx::DTI;
+}
+
+void* cpOmBaseEx::operator new(size_t sz, u32 align) {
+    return cpOmBaseEx::getAllocator()->memAlloc(sz, align, cpOmBaseEx::DTI.getID());
+}
+
+cpOmBaseEx::cpOmBaseEx() {
+    DDON_STUB("cpOmBaseEx::cpOmBaseEx")
+    /* stub */
+}
+
+cpOmBaseEx::~cpOmBaseEx() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmBaseEx::setup() {
+    DDON_STUB("cpOmBaseEx::setup")
+    /* stub */
+}
+
+void cpOmBaseEx::move() {
+    // Approximate from the ELF
+    if (mpModel != nullptr) {
+        cOmControl* t0 = mpModel->getOmCtrl();
+        if (t0 != nullptr) {
+            setLinkNavExt(mbLinkNav, false, false);
+            if (t0->mLot.mAreaMasterNo != 0) {
+                mbAreaMaster = sQuestManagerExt::getInstance()->isAreaRelease(static_cast<unsigned short>(t0->mLot.mAreaMasterNo));
+            }
+        }
+        if (mRno == 0) {
+            mRno = 1;
+        }
+        if (mpGUISingleton != nullptr) {
+            if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                if (mMesType == 1) {
+                    mMesTimer = mMesTimer - sMain::getInstance()->mDeltaTime;
+                    if (0.0f > mMesTimer) {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+                        mpGUISingleton = nullptr;
+                    }
+                }
+            }
+        }
+    } else {
+        if (mRno == 0) {
+            mRno = 1;
+        }
+        if (mpGUISingleton != nullptr) {
+            if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                if (mMesType == 1) {
+                    mMesTimer = mMesTimer - sMain::getInstance()->mDeltaTime;
+                    if (0.0f > mMesTimer) {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+                        mpGUISingleton = nullptr;
+                    }
+                }
+            }
+        }
+    }
+}
+
+inline cpOmBaseEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmBaseEx::MyDTI cpOmBaseEx::DTI("cpOmBaseEx", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmBaseEx::MyDTI::newInstance() const {
+    DDON_STUB("cpOmBaseEx::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmBath::getDTI() const {
+    return cpOmBath::DTI;
+}
+
+void* cpOmBath::operator new(size_t sz, u32 align) {
+    return cpOmBath::getAllocator()->memAlloc(sz, align, cpOmBath::DTI.getID());
+}
+
+cpOmBath::cpOmBath() {
+    DDON_STUB("cpOmBath::cpOmBath")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBath::move() {
+    DDON_STUB("cpOmBath::move")
+    /* stub */
+}
+
+void cpOmBath::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (pUnit == nullptr) {
+        return;
+    }
+    if ((pUnit->mUnitId & 8u) == 0) {
+        return;
+    }
+    mpTouchUnit = pUnit;
+    mbLoopAct = false;
+    u32 t0 = pUnit->getActMgrPtr()->getActionNo();
+    if ((t0 - 196u) > 30u) {
+        if (t0 > 10u) {
+            if (t0 == 74) {
+                pUnit->getActionRequestPtr()->mTouchAction = 239;
+                pUnit->getActionRequestPtr()->mTouchActionReq = 239;
+            }
+        } else {
+            pUnit->getActionRequestPtr()->mTouchAction = 239;
+            pUnit->getActionRequestPtr()->mTouchActionReq = 239;
+        }
+    } else {
+        pUnit->getActionRequestPtr()->mTouchAction = 239;
+        pUnit->getActionRequestPtr()->mTouchActionReq = 239;
+    }
+}
+
+void cpOmBath::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    mpTouchUnit = nullptr;
+}
+
+__attribute__((weak)) void cpOmBath::cancelTouch() {
+}
+
+inline cpOmBath::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmBath::MyDTI cpOmBath::DTI("cpOmBath", &::cpOmBase::DTI, 272ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmBath::MyDTI::newInstance() const {
+    DDON_STUB("cpOmBath::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmBowlOfLife::getDTI() const {
+    return cpOmBowlOfLife::DTI;
+}
+
+void* cpOmBowlOfLife::operator new(size_t sz, u32 align) {
+    return cpOmBowlOfLife::getAllocator()->memAlloc(sz, align, cpOmBowlOfLife::DTI.getID());
+}
+
+cpOmBowlOfLife::cpOmBowlOfLife() {
+    DDON_STUB("cpOmBowlOfLife::cpOmBowlOfLife")
+    /* stub */
+}
+
+cpOmBowlOfLife::~cpOmBowlOfLife() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmBowlOfLife::move() {
+    DDON_STUB("cpOmBowlOfLife::move")
+    /* stub */
+}
+
+inline cpOmBowlOfLife::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmBowlOfLife::MyDTI cpOmBowlOfLife::DTI("cpOmBowlOfLife", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmBowlOfLife::MyDTI::newInstance() const {
+    DDON_STUB("cpOmBowlOfLife::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmBreak::getDTI() const {
+    return cpOmBreak::DTI;
+}
+
+void* cpOmBreak::operator new(size_t sz, u32 align) {
+    return cpOmBreak::getAllocator()->memAlloc(sz, align, cpOmBreak::DTI.getID());
+}
+
+cpOmBreak::cpOmBreak() {
+    DDON_STUB("cpOmBreak::cpOmBreak")
+    /* stub */
+}
+
+cpOmBreak::~cpOmBreak() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmBreak::move() {
+    DDON_STUB("cpOmBreak::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBreak::createProperty(MtPropertyList& s) {
+}
+
+__attribute__((weak)) void cpOmBreak::initAction(uOmModel* puom) {
+}
+
+inline cpOmBreak::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmBreak::MyDTI cpOmBreak::DTI("cpOmBreak", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmBreak::MyDTI::newInstance() const {
+    DDON_STUB("cpOmBreak::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmBreak::ActWait::getDTI() const {
+    return cpOmBreak::ActWait::DTI;
+}
+
+__attribute__((weak)) void cpOmBreak::ActWait::init() {
+}
+
+void cpOmBreak::ActWait::move() {
+    // Approximate from the ELF
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->getActMgrPtr() == nullptr) {
+        return;
+    }
+    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpModel) + 9520)) == 0) {
+        return;
+    }
+    mpModel->getActMgrPtr()->setAction(4098u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+}
+
+__attribute__((weak)) void cpOmBreak::ActWait::final() {
+}
+
+MtObject* cpOmBreak::ActWait::MyDTI::newInstance() const {
+    return new (16u) cpOmBreak::ActWait;
+}
+
+const MtDTI& cpOmBreak::ActBreak::getDTI() const {
+    return cpOmBreak::ActBreak::DTI;
+}
+
+__attribute__((weak)) void cpOmBreak::ActBreak::init() {
+    DDON_STUB("cpOmBreak::ActBreak::init")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBreak::ActBreak::move() {
+    DDON_STUB("cpOmBreak::ActBreak::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBreak::ActBreak::final() {
+    DDON_STUB("cpOmBreak::ActBreak::final")
+    /* stub */
+}
+
+MtObject* cpOmBreak::ActBreak::MyDTI::newInstance() const {
+    return new (16u) cpOmBreak::ActBreak;
+}
+
+const MtDTI& cpOmBreakTarget::getDTI() const {
+    return cpOmBreakTarget::DTI;
+}
+
+void* cpOmBreakTarget::operator new(size_t sz, u32 align) {
+    return cpOmBreakTarget::getAllocator()->memAlloc(sz, align, cpOmBreakTarget::DTI.getID());
+}
+
+cpOmBreakTarget::cpOmBreakTarget() {
+    DDON_STUB("cpOmBreakTarget::cpOmBreakTarget")
+    /* stub */
+}
+
+cpOmBreakTarget::~cpOmBreakTarget() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmBreakTarget::setup() {
+    DDON_STUB("cpOmBreakTarget::setup")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBreakTarget::move() {
+    DDON_STUB("cpOmBreakTarget::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBreakTarget::kill() {
+    DDON_STUB("cpOmBreakTarget::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmBreakTarget::createProperty(MtPropertyList& s) {
+    DDON_STUB("cpOmBreakTarget::createProperty")
+    /* stub */
+}
+
+inline cpOmBreakTarget::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmBreakTarget::MyDTI cpOmBreakTarget::DTI("cpOmBreakTarget", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmBreakTarget::MyDTI::newInstance() const {
+    DDON_STUB("cpOmBreakTarget::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmCarrying::getDTI() const {
+    return cpOmCarrying::DTI;
+}
+
+void* cpOmCarrying::operator new(size_t sz, u32 align) {
+    return cpOmCarrying::getAllocator()->memAlloc(sz, align, cpOmCarrying::DTI.getID());
+}
+
+cpOmCarrying::cpOmCarrying() {
+    DDON_STUB("cpOmCarrying::cpOmCarrying")
+    /* stub */
+}
+
+cpOmCarrying::~cpOmCarrying() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmCarrying::move() {
+}
+
+__attribute__((weak)) void cpOmCarrying::setTouch(uDDOModel* pUnit) {
+}
+
+__attribute__((weak)) void cpOmCarrying::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+}
+
+void cpOmCarrying::cancelTouch() {
+    finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+}
+
+__attribute__((weak)) void cpOmCarrying::initAction(uOmModel* puom) {
+    DDON_STUB("cpOmCarrying::initAction")
+    /* stub */
+}
+
+inline cpOmCarrying::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmCarrying::MyDTI cpOmCarrying::DTI("cpOmCarrying", &::cpOmBase::DTI, 240ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmCarrying::MyDTI::newInstance() const {
+    DDON_STUB("cpOmCarrying::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmCarrying::ActWait::getDTI() const {
+    return cpOmCarrying::ActWait::DTI;
+}
+
+__attribute__((weak)) void cpOmCarrying::ActWait::init() {
+}
+
+__attribute__((weak)) void cpOmCarrying::ActWait::move() {
+}
+
+__attribute__((weak)) void cpOmCarrying::ActWait::final() {
+}
+
+MtObject* cpOmCarrying::ActWait::MyDTI::newInstance() const {
+    return new (16u) cpOmCarrying::ActWait;
+}
+
+const MtDTI& cpOmCarrying::ActCatch::getDTI() const {
+    return cpOmCarrying::ActCatch::DTI;
+}
+
+void cpOmCarrying::ActCatch::init() {
+    // Approximate from the ELF
+    uDDOModel* t0 = mpModel;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    if (static_cast<uOmModel*>(t0)->getOmCtrl() == nullptr) {
+        return;
+    }
+    uDDOModel* t1 = static_cast<uOmModel*>(t0)->getCatchUnit();
+    if (t1 != nullptr) {
+        if (t0->mComponentMgr.getRootComponent() != nullptr) {
+            cpMotionSe* pCpMotSe = static_cast<cpMotionSe*>(t0->mComponentMgr.getRootComponent()->find(cpMotionSe::DTI, true, true));
+            if (pCpMotSe != nullptr) {
+                static_cast<uHuman*>(t1)->setMotionSeResource(pCpMotSe->getRequest(0u), 10u);
+                static_cast<uOmModel*>(t0)->setActiveEfcSbc(false);
+                static_cast<uOmModel*>(t0)->setActiveScrSbc(false);
+                cpObjCollisionBase* pc = static_cast<cpObjCollisionBase*>(t0->mComponentMgr.getRootComponent()->find(cpObjCollisionBase::DTI, true, true));
+                if (pc != nullptr) {
+                    pc->killNodeAll();
+                }
+                if (t0->isMaster()) {
+                    if (!t1->isMaster()) {
+                        t0->throwMaster(cContextInterface::getMemberIndex(t1->mContextInterface.mpContextInstance));
+                    }
+                }
+            } else {
+                static_cast<uOmModel*>(t0)->setActiveEfcSbc(false);
+                static_cast<uOmModel*>(t0)->setActiveScrSbc(false);
+                cpObjCollisionBase* pc = static_cast<cpObjCollisionBase*>(t0->mComponentMgr.getRootComponent()->find(cpObjCollisionBase::DTI, true, true));
+                if (pc != nullptr) {
+                    pc->killNodeAll();
+                }
+                if (t0->isMaster()) {
+                    if (!t1->isMaster()) {
+                        t0->throwMaster(cContextInterface::getMemberIndex(t1->mContextInterface.mpContextInstance));
+                    }
+                }
+            }
+        } else {
+            static_cast<uOmModel*>(t0)->setActiveEfcSbc(false);
+            static_cast<uOmModel*>(t0)->setActiveScrSbc(false);
+            cpObjCollisionBase* pc = static_cast<cpObjCollisionBase*>(t0->mComponentMgr.getRootComponent()->find(cpObjCollisionBase::DTI, true, true));
+            if (pc != nullptr) {
+                pc->killNodeAll();
+            }
+            if (t0->isMaster()) {
+                if (!t1->isMaster()) {
+                    t0->throwMaster(cContextInterface::getMemberIndex(t1->mContextInterface.mpContextInstance));
+                }
+            }
+        }
+    } else {
+        static_cast<uOmModel*>(t0)->setActiveEfcSbc(false);
+        static_cast<uOmModel*>(t0)->setActiveScrSbc(false);
+        cpObjCollisionBase* pc = static_cast<cpObjCollisionBase*>(t0->mComponentMgr.getRootComponent()->find(cpObjCollisionBase::DTI, true, true));
+        if (pc != nullptr) {
+            pc->killNodeAll();
+        }
+        if (t0->isMaster()) {
+        }
+    }
+}
+
+void cpOmCarrying::ActCatch::move() {
+    // Approximate from the ELF
+    uDDOModel* t0 = mpModel;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    if (static_cast<uOmModel*>(t0)->getCatchUnit() == nullptr) {
+        return;
+    }
+    uDDOModel* pDm = static_cast<uOmModel*>(t0)->getCatchUnit();
+    if (pDm == nullptr) {
+        return;
+    }
+    if ((pDm->mUnitId & 16u) == 0) {
+        return;
+    }
+    u32 actNo = pDm->getActMgrPtr()->getActionNo();
+    if ((actNo - 71u) > 29u) {
+        if (!pDm->isMaster()) {
+            if (cContextInterface::isSessionLost(pDm->getContextInst())) {
+                if (pDm->isMaster()) {
+                    t0->getCatchCtrlPtr()->throwOm();
+                } else {
+                    t0->getCatchCtrlPtr()->setThrowOm();
+                }
+                pDm->getCatchCtrlPtr()->forceCancel();
+                t0->getActMgrPtr()->setAction(6u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+            }
+        } else {
+            if (pDm->isMaster()) {
+                t0->getCatchCtrlPtr()->throwOm();
+            } else {
+                t0->getCatchCtrlPtr()->setThrowOm();
+            }
+            pDm->getCatchCtrlPtr()->forceCancel();
+            t0->getActMgrPtr()->setAction(6u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+        }
+    }
+}
+
+void cpOmCarrying::ActCatch::final() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    cpObjCollisionBase* pc = static_cast<cpObjCollisionBase*>(mpModel->mComponentMgr.getRootComponent()->find(cpObjCollisionBase::DTI, true, true));
+    if (pc == nullptr) {
+        return;
+    }
+    pc->createNodeFromIndex(0u, 0, false, 0xFFFFFFFFu);
+}
+
+MtObject* cpOmCarrying::ActCatch::MyDTI::newInstance() const {
+    return new (16u) cpOmCarrying::ActCatch;
+}
+
+const MtDTI& cpOmCarrying::ActThrow::getDTI() const {
+    return cpOmCarrying::ActThrow::DTI;
+}
+
+__attribute__((weak)) void cpOmCarrying::ActThrow::init() {
+    DDON_STUB("cpOmCarrying::ActThrow::init")
+    /* stub */
+}
+
+void cpOmCarrying::ActThrow::move() {
+    // Approximate from the ELF
+    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpModel) + 9520)) == 0) {
+        return;
+    }
+    mpModel->getActMgrPtr()->setAction(1u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+}
+
+__attribute__((weak)) void cpOmCarrying::ActThrow::final() {
+}
+
+__attribute__((weak)) void cpOmCarrying::ActThrow::callbackCollide(const cPhysicsContactInfo* pInfo) {
+    DDON_STUB("cpOmCarrying::ActThrow::callbackCollide")
+    /* stub */
+}
+
+MtObject* cpOmCarrying::ActThrow::MyDTI::newInstance() const {
+    return new (16u) cpOmCarrying::ActThrow;
+}
+
+const MtDTI& cpOmCarrying::ActPut::getDTI() const {
+    return cpOmCarrying::ActPut::DTI;
+}
+
+__attribute__((weak)) void cpOmCarrying::ActPut::init() {
+    DDON_STUB("cpOmCarrying::ActPut::init")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmCarrying::ActPut::move() {
+}
+
+__attribute__((weak)) void cpOmCarrying::ActPut::final() {
+}
+
+MtObject* cpOmCarrying::ActPut::MyDTI::newInstance() const {
+    return new (16u) cpOmCarrying::ActPut;
+}
+
+const MtDTI& cpOmCarrying::ActDrop::getDTI() const {
+    return cpOmCarrying::ActDrop::DTI;
+}
+
+__attribute__((weak)) void cpOmCarrying::ActDrop::init() {
+    DDON_STUB("cpOmCarrying::ActDrop::init")
+    /* stub */
+}
+
+void cpOmCarrying::ActDrop::move() {
+    // Approximate from the ELF
+    if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpModel) + 9520)) == 0) {
+        return;
+    }
+    mpModel->getActMgrPtr()->setAction(1u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+}
+
+__attribute__((weak)) void cpOmCarrying::ActDrop::final() {
+}
+
+__attribute__((weak)) void cpOmCarrying::ActDrop::callbackCollide(const cPhysicsContactInfo* pInfo) {
+    DDON_STUB("cpOmCarrying::ActDrop::callbackCollide")
+    /* stub */
+}
+
+MtObject* cpOmCarrying::ActDrop::MyDTI::newInstance() const {
+    return new (16u) cpOmCarrying::ActDrop;
+}
+
+const MtDTI& cpOmCarrying::ActVanish::getDTI() const {
+    return cpOmCarrying::ActVanish::DTI;
+}
+
+__attribute__((weak)) void cpOmCarrying::ActVanish::init() {
+    DDON_STUB("cpOmCarrying::ActVanish::init")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmCarrying::ActVanish::move() {
+}
+
+__attribute__((weak)) void cpOmCarrying::ActVanish::final() {
+}
+
+MtObject* cpOmCarrying::ActVanish::MyDTI::newInstance() const {
+    return new (16u) cpOmCarrying::ActVanish;
+}
+
+const MtDTI& cpOmClanQuestBoard::getDTI() const {
+    return cpOmClanQuestBoard::DTI;
+}
+
+void* cpOmClanQuestBoard::operator new(size_t sz, u32 align) {
+    return cpOmClanQuestBoard::getAllocator()->memAlloc(sz, align, cpOmClanQuestBoard::DTI.getID());
+}
+
+cpOmClanQuestBoard::cpOmClanQuestBoard() {
+    DDON_STUB("cpOmClanQuestBoard::cpOmClanQuestBoard")
+    /* stub */
+}
+
+cpOmClanQuestBoard::~cpOmClanQuestBoard() {
+    // Approximate from the ELF
+}
+
+void cpOmClanQuestBoard::setup() {
+    mBoardID = mpModel->mOmComp.mpOmControl->mLot.mBoardID;
+}
+
+__attribute__((weak)) void cpOmClanQuestBoard::move() {
+    DDON_STUB("cpOmClanQuestBoard::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmClanQuestBoard::createProperty(MtPropertyList& s) {
+}
+
+void cpOmClanQuestBoard::setTouch(uDDOModel* pUnit) {
+    if (mpTouchUnit != nullptr) {
+        return;
+    }
+    if (pUnit == mpTouchUnit) {
+        return;
+    }
+    mpTouchUnit = pUnit;
+    sQuestManagerExt::getInstance()->notifyTouchClanBoard();
+    if (sQuestManagerExt::getInstance()->isEnableLightQuest()) {
+        if (sQuestManagerExt::getInstance()->isEnableClan()) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isBelongClan()) {
+                if (mBoardID == 25) {
+                    if (sClanKyoten::getInstance()->mbOpenLot[1]) {
+                        mRno = 1;
+                    } else {
+                        mRno = 4;
+                    }
+                } else {
+                    mRno = 1;
+                }
+            } else {
+                mRno = 4;
+            }
+        } else {
+            mRno = 4;
+        }
+    } else {
+        mRno = 4;
+    }
+}
+
+void cpOmClanQuestBoard::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteClanQuestBoard();
+    sGame::getInstance()->mDisableActionPlayer = false;
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+}
+
+inline cpOmClanQuestBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmClanQuestBoard::MyDTI cpOmClanQuestBoard::DTI("cpOmClanQuestBoard", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmClanQuestBoard::MyDTI::newInstance() const {
+    DDON_STUB("cpOmClanQuestBoard::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmDelivery::getDTI() const {
+    return cpOmDelivery::DTI;
+}
+
+void* cpOmDelivery::operator new(size_t sz, u32 align) {
+    return cpOmDelivery::getAllocator()->memAlloc(sz, align, cpOmDelivery::DTI.getID());
+}
+
+cpOmDelivery::cpOmDelivery() {
+    DDON_STUB("cpOmDelivery::cpOmDelivery")
+    /* stub */
+}
+
+cpOmDelivery::~cpOmDelivery() {
+    // Approximate from the ELF
+}
+
+void cpOmDelivery::move() {
+    if (mpTouchUnit == nullptr) {
+        return;
+    }
+    u32 actNoNow = mpTouchUnit->getActMgrPtr()->getActionNo();
+    if ((actNoNow - 196u) > 30u) {
+        if (actNoNow > 10u) {
+            finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+        }
+    }
+}
+
+__attribute__((weak)) void cpOmDelivery::setTouch(uDDOModel* pUnit) {
+    DDON_STUB("cpOmDelivery::setTouch")
+    /* stub */
+}
+
+void cpOmDelivery::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    uOmModel* t0 = mpModel;
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteDelivery();
+    if (t0 == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+}
+
+void cpOmDelivery::cancelTouch() {
+    finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+}
+
+__attribute__((weak)) void cpOmDelivery::initAction(uOmModel* puom) {
+    DDON_STUB("cpOmDelivery::initAction")
+    /* stub */
+}
+
+inline cpOmDelivery::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmDelivery::MyDTI cpOmDelivery::DTI("cpOmDelivery", &::cpOmBase::DTI, 240ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmDelivery::MyDTI::newInstance() const {
+    DDON_STUB("cpOmDelivery::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmDelivery::ActWait::getDTI() const {
+    return cpOmDelivery::ActWait::DTI;
+}
+
+__attribute__((weak)) void cpOmDelivery::ActWait::init() {
+}
+
+__attribute__((weak)) void cpOmDelivery::ActWait::move() {
+}
+
+__attribute__((weak)) void cpOmDelivery::ActWait::final() {
+}
+
+MtObject* cpOmDelivery::ActWait::MyDTI::newInstance() const {
+    return new (16u) cpOmDelivery::ActWait;
+}
+
+const MtDTI& cpOmDelivery::ActTouch::getDTI() const {
+    return cpOmDelivery::ActTouch::DTI;
+}
+
+void cpOmDelivery::ActTouch::init() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    static_cast<uOmModel*>(mpModel)->getOmCtrl();
+}
+
+__attribute__((weak)) void cpOmDelivery::ActTouch::move() {
+    DDON_STUB("cpOmDelivery::ActTouch::move")
+    /* stub */
+}
+
+void cpOmDelivery::ActTouch::final() {
+    // Approximate from the ELF
+    uDDOModel* t0 = mpModel;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteDelivery();
+    sGame::getInstance()->mDisableActionPlayer = false;
+    if (t0->mComponentMgr.getRootComponent() == nullptr) {
+        return;
+    }
+    cpComponent* t1 = t0->mComponentMgr.getRootComponent()->find(cpOmDelivery::DTI, true, true);
+    if (t1 == nullptr) {
+        return;
+    }
+    t0->requestReleaseTouch(reinterpret_cast<uDDOModel*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 88)), nDDOModel::TOUCH_RELEASE_FINISH);
+}
+
+MtObject* cpOmDelivery::ActTouch::MyDTI::newInstance() const {
+    return new (16u) cpOmDelivery::ActTouch;
+}
+
+const MtDTI& cpOmDoor::getDTI() const {
+    return cpOmDoor::DTI;
+}
+
+void* cpOmDoor::operator new(size_t sz, u32 align) {
+    return cpOmDoor::getAllocator()->memAlloc(sz, align, cpOmDoor::DTI.getID());
+}
+
+cpOmDoor::cpOmDoor() {
+    DDON_STUB("cpOmDoor::cpOmDoor")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmDoor::kill() {
+    DDON_STUB("cpOmDoor::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmDoor::setup() {
+    DDON_STUB("cpOmDoor::setup")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmDoor::move() {
+    DDON_STUB("cpOmDoor::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmDoor::setTouch(uDDOModel* pUnit) {
+    DDON_STUB("cpOmDoor::setTouch")
+    /* stub */
+}
+
+void cpOmDoor::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    mpTouchUnit = nullptr;
+    if (type != nDDOModel::TOUCH_RELEASE_DAMAGE) {
+        if (type == nDDOModel::TOUCH_RELEASE_EVENT_END) {
+            mRno = 22;
+            setTouchCol(true);
+            if (mpGUISingleton != nullptr) {
+                if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+                }
+            }
+            mpGUISingleton = nullptr;
+        }
+    } else {
+        mRno = 22;
+        setTouchCol(true);
+        if (mpGUISingleton != nullptr) {
+            if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+            }
+        }
+        mpGUISingleton = nullptr;
+    }
+}
+
+void cpOmDoor::reqSysDialog2(u32 text, u32 keyNo) {
+    // Approximate from the ELF
+    reqText(0u, text, 0u);
+    if (sGame::getInstance()->getExmineMsgData()->getDispGrpType() == 0) {
+        mMesType = 1;
+        if (mpGUISingleton != nullptr) {
+            if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                const MtDTI& t0 = mpGUISingleton->getDTI();
+                MT_CTSTR v0_1 = uGUISystemMsg::DTI.mName;
+                for (const MtDTI* v0_0 = &t0;;) {
+                    if (v0_1 != v0_0->mName) {
+                        if (v0_0->mpParent != nullptr) {
+                            v0_0 = v0_0->mpParent;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUISingleton) + 7584) = 1;
+                        mpGUISingleton->mMsgAnalyzeAutoClear = false;
+                        mpGUISingleton->setMsgAnalyzerWork(0u, static_cast<s32>(keyNo));
+                        break;
+                    }
+                }
+            }
+        }
+        mMesTimer = sMain::getInstance()->getFps() * 3.0f;
+    }
+}
+
+__attribute__((weak)) bool cpOmDoor::reqSysDialog(u32 text, u32 type) {
+    DDON_STUB("cpOmDoor::reqSysDialog")
+    return {};
+}
+
+__attribute__((weak)) void cpOmDoor::reqSysSelectDialog(u32 text, u32 defPos) {
+    // Approximate from the ELF
+    sGame* t0 = sGame::getInstance();
+    cTalkMsgData* pMsgData = t0->getExmineMsgData();
+    if (pMsgData != nullptr) {
+        mMesType = 2;
+        pMsgData->setDispGrpSerialNo(text);
+        sGUI* t2 = sGUI::getInstance();
+        uGUIBase* t3 = static_cast<sGUIExt*>(t2)->newSingletonMenu(static_cast<const MtDTI*>(&uGUISystemMsg::DTI));
+        if ((mpGUISingleton = t3) != nullptr) {
+            sGUI* t5 = sGUI::getInstance();
+            uGUIBase* t6 = static_cast<sGUIExt*>(t5)->mpSingletonMenu;
+            if (t6 == mpGUISingleton) {
+                if (pMsgData->getDispPageNum() == 0) {
+                    uGUIBase* t23 = mpGUISingleton;
+                    static_cast<uGUISystemMsg*>(t23)->setDefaultChoicePos(static_cast<s32>(defPos), -1);
+                    return;
+                } else {
+                    unsigned int i0_10 = 0;
+                    unsigned int i0_12 = 0;
+                    unsigned int v1_9;
+                    for (;;) {
+                        if (pMsgData->getMessage() == nullptr) {
+                            v1_9 = i0_10;
+                        } else {
+                            if (i0_12 != 0) {
+                                uGUIBase* t9 = mpGUISingleton;
+                                MT_CTSTR t10 = pMsgData->getMessage();
+                                static_cast<uGUISystemMsg*>(t9)->addChoiceInfo(t10, 0u, nHuman::JOB_ID_NONE, -1, true);
+                                v1_9 = i0_10 + 1u;
+                            } else {
+                                uGUIBase* t13 = mpGUISingleton;
+                                MT_CTSTR t14 = pMsgData->getMessage();
+                                static_cast<uGUISystemMsg*>(t13)->setText(t14, -1);
+                                v1_9 = i0_10;
+                            }
+                        }
+                        pMsgData->addDispPageNo();
+                        if ((i0_12 + 1u) < pMsgData->getDispPageNum()) {
+                            i0_10 = v1_9;
+                            i0_12 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                    uGUIBase* t19 = mpGUISingleton;
+                    static_cast<uGUISystemMsg*>(t19)->setDefaultChoicePos(static_cast<s32>(defPos), -1);
+                    if (v1_9 != 0) {
+                        uGUIBase* t22 = mpGUISingleton;
+                        static_cast<uGUISystemMsg*>(t22)->setCancelChoicePos(static_cast<s32>(v1_9 - 1u), -1);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void cpOmDoor::setTouchCol(bool v) {
+    if (mbTouchCol == v) {
+        return;
+    }
+    uOmModel* puom = mpModel;
+    if (puom == nullptr) {
+        return;
+    }
+    cOmControl* pctrl = puom->getOmCtrl();
+    if (pctrl == nullptr) {
+        return;
+    }
+    const cOmParam* pparam = pctrl->getOmParam();
+    if (pparam == nullptr) {
+        return;
+    }
+    if (v) {
+        if (!mbOpen) {
+            if (!mbTouchCol) {
+                rObjCollision* p_obj_col = static_cast<rObjCollision*>(sArchiveManager::getInstance()->createRes(pparam->mrObjCollision.getResId(), 1u, false));
+                if (p_obj_col != nullptr) {
+                    puom->mOmComp.initObjCollision(puom, p_obj_col);
+                    p_obj_col->release();
+                }
+                mbTouchCol = true;
+            }
+        }
+    } else {
+        puom->mOmComp.eraseObjCollision(puom);
+        mbTouchCol = false;
+    }
+}
+
+void cpOmDoor::updateEfcHandle() {
+    if (mpEfcHandle == nullptr) {
+        return;
+    }
+    if (!static_cast<sEffectExt*>(sEffect::getInstance())->isInvalidHandle(mpEfcHandle)) {
+        return;
+    }
+    mpEfcHandle->mpOwner = nullptr;
+    mpEfcHandle = nullptr;
+}
+
+void cpOmDoor::setTouchPRT(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (mpModel != nullptr) {
+        if (mpModel->getOmCtrl() != nullptr) {
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpModel->mOmComp.mpOmControl) + 224);
+            u32 t1 = sQuestManagerExt::getInstance()->getPRTMgr()->mBootPRTUniqueId;
+            bool t2 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLeader();
+            if (t0 == t1) {
+                cPRTManager* t3 = sQuestManagerExt::getInstance()->getPRTMgr();
+                if (t2) {
+                    if (sQuestManagerExt::getInstance()->getPRTMgr()->mReadyStatus == 1) {
+                        reqSysSelectDialog(136u, 2u);
+                        mRno = 14;
+                    } else {
+                        if (sQuestManagerExt::getInstance()->getPRTMgr()->mIsReady) {
+                            reqSysSelectDialog(132u, 1u);
+                            mRno = 13;
+                        } else {
+                            reqSysSelectDialog(131u, 2u);
+                            mRno = 12;
+                        }
+                    }
+                } else {
+                    if (t3->mIsReady) {
+                        reqSysSelectDialog(128u, 1u);
+                        mRno = 17;
+                    } else {
+                        reqSysSelectDialog(127u, 1u);
+                        mRno = 16;
+                    }
+                }
+            } else {
+                if (t2) {
+                    reqSysSelectDialog(134u, 1u);
+                    mRno = 11;
+                } else {
+                    reqText(0u, 135u, 0u);
+                    if (sGame::getInstance()->getExmineMsgData()->getDispGrpType() == 0) {
+                        mMesType = 1;
+                        if (mpGUISingleton != nullptr) {
+                            if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                                const MtDTI& t4 = mpGUISingleton->getDTI();
+                                MT_CTSTR v0_1 = uGUISystemMsg::DTI.mName;
+                                for (const MtDTI* v0_0 = &t4;;) {
+                                    if (v0_1 != v0_0->mName) {
+                                        if (v0_0->mpParent != nullptr) {
+                                            v0_0 = v0_0->mpParent;
+                                        } else {
+                                            break;
+                                        }
+                                    } else {
+                                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUISingleton) + 7584) = 1;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        mMesTimer = sMain::getInstance()->getFps() * 3.0f;
+                    }
+                    cancelTouch();
+                    mRno = 10;
+                }
+            }
+        }
+    }
+}
+
+void cpOmDoor::cancelTouch() {
+    if (mpModel != nullptr) {
+        mpModel->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+    }
+    mpTouchUnit = nullptr;
+}
+
+__attribute__((weak)) void cpOmDoor::updateDispKey() {
+    DDON_STUB("cpOmDoor::updateDispKey")
+    /* stub */
+}
+
+inline cpOmDoor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmDoor::MyDTI cpOmDoor::DTI("cpOmDoor", &::cpOmBase::DTI, 304ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmDoor::MyDTI::newInstance() const {
+    DDON_STUB("cpOmDoor::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmEXM::getDTI() const {
+    return cpOmEXM::DTI;
+}
+
+void* cpOmEXM::operator new(size_t sz, u32 align) {
+    return cpOmEXM::getAllocator()->memAlloc(sz, align, cpOmEXM::DTI.getID());
+}
+
+cpOmEXM::cpOmEXM() {
+    DDON_STUB("cpOmEXM::cpOmEXM")
+    /* stub */
+}
+
+cpOmEXM::~cpOmEXM() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmEXM::move() {
+    DDON_STUB("cpOmEXM::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmEXM::kill() {
+    DDON_STUB("cpOmEXM::kill")
+    /* stub */
+}
+
+inline cpOmEXM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmEXM::MyDTI cpOmEXM::DTI("cpOmEXM", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmEXM::MyDTI::newInstance() const {
+    DDON_STUB("cpOmEXM::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmElfSW::getDTI() const {
+    return cpOmElfSW::DTI;
+}
+
+void* cpOmElfSW::operator new(size_t sz, u32 align) {
+    return cpOmElfSW::getAllocator()->memAlloc(sz, align, cpOmElfSW::DTI.getID());
+}
+
+cpOmElfSW::cpOmElfSW() {
+    DDON_STUB("cpOmElfSW::cpOmElfSW")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmElfSW::move() {
+    DDON_STUB("cpOmElfSW::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmElfSW::updateEfcHandle() {
+}
+
+inline cpOmElfSW::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmElfSW::MyDTI cpOmElfSW::DTI("cpOmElfSW", &::cpOmBase::DTI, 272ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmElfSW::MyDTI::newInstance() const {
+    DDON_STUB("cpOmElfSW::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmErosionBlock::getDTI() const {
+    return cpOmErosionBlock::DTI;
+}
+
+void* cpOmErosionBlock::operator new(size_t sz, u32 align) {
+    return cpOmErosionBlock::getAllocator()->memAlloc(sz, align, cpOmErosionBlock::DTI.getID());
+}
+
+cpOmErosionBlock::cpOmErosionBlock() {
+    DDON_STUB("cpOmErosionBlock::cpOmErosionBlock")
+    /* stub */
+}
+
+cpOmErosionBlock::~cpOmErosionBlock() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmErosionBlock::move() {
+    DDON_STUB("cpOmErosionBlock::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmErosionBlock::kill() {
+    DDON_STUB("cpOmErosionBlock::kill")
+    /* stub */
+}
+
+inline cpOmErosionBlock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmErosionBlock::MyDTI cpOmErosionBlock::DTI("cpOmErosionBlock", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmErosionBlock::MyDTI::newInstance() const {
+    DDON_STUB("cpOmErosionBlock::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmFall::getDTI() const {
+    return cpOmFall::DTI;
+}
+
+void* cpOmFall::operator new(size_t sz, u32 align) {
+    return cpOmFall::getAllocator()->memAlloc(sz, align, cpOmFall::DTI.getID());
+}
+
+cpOmFall::cpOmFall() {
+    DDON_STUB("cpOmFall::cpOmFall")
+    /* stub */
+}
+
+cpOmFall::~cpOmFall() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmFall::move() {
+    DDON_STUB("cpOmFall::move")
+    /* stub */
+}
+
+void cpOmFall::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mHeight", &mHeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mSpeed", &mSpeed, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mAcce", &mAcce, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mBreakHeight", &mBreakHeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mbReset", &mbReset, 0u, 0u);
+}
+
+inline cpOmFall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmFall::MyDTI cpOmFall::DTI("cpOmFall", &::cpOmBase::DTI, 320ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmFall::MyDTI::newInstance() const {
+    DDON_STUB("cpOmFall::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmFeed::getDTI() const {
+    return cpOmFeed::DTI;
+}
+
+void* cpOmFeed::operator new(size_t sz, u32 align) {
+    return cpOmFeed::getAllocator()->memAlloc(sz, align, cpOmFeed::DTI.getID());
+}
+
+cpOmFeed::cpOmFeed() {
+    DDON_STUB("cpOmFeed::cpOmFeed")
+    /* stub */
+}
+
+cpOmFeed::~cpOmFeed() {
+    // Approximate from the ELF
+}
+
+void cpOmFeed::move() {
+    // Approximate from the ELF
+    if (getOwner() != nullptr) {
+        if (static_cast<uOmModel*>(getOwner())->getOmCtrl() != nullptr) {
+            switch (mRno - 2u) {
+                case 0:
+                {
+                    mRno = 3;
+                    return;
+                }
+                case 1:
+                {
+                    reqText(0u, 12u, 0u);
+                    mRno = 4;
+                    return;
+                }
+                case 2:
+                {
+                    if (!mbDialog) {
+                        if (mpModel != nullptr) {
+                            mpModel->uDDOModel::requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_NONE);
+                            mpTouchUnit = nullptr;
+                            mRno = 1;
+                            return;
+                        } else {
+                            mpTouchUnit = nullptr;
+                            mRno = 1;
+                            return;
+                        }
+                    } else {
+                        if (mpGUISingleton != nullptr) {
+                            if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                                const MtDTI& t0 = mpGUISingleton->getDTI();
+                                MT_CTSTR v0_1 = uGUISystemMsg::DTI.mName;
+                                for (const MtDTI* v0_0 = &t0;;) {
+                                    if (v0_1 == v0_0->mName) {
+                                        if (mpGUISingleton != nullptr) {
+                                            if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                                                if (mpGUISingleton->mResult != uGUIBase::RESULT_EXIT) {
+                                                    return;
+                                                }
+                                                static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+                                            }
+                                        }
+                                        mpGUISingleton = nullptr;
+                                        break;
+                                    } else {
+                                        if (v0_0->mpParent != nullptr) {
+                                            v0_0 = v0_0->mpParent;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 3:
+                {
+                    mpModel->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_NONE);
+                    mpTouchUnit = nullptr;
+                    mRno = 1;
+                    return;
+                }
+                default:
+                {
+                    return;
+                }
+            }
+        } else {
+            return;
+        }
+    } else {
+        return;
+    }
+    mRno = 5;
+}
+
+__attribute__((weak)) void cpOmFeed::kill() {
+    DDON_STUB("cpOmFeed::kill")
+    /* stub */
+}
+
+void cpOmFeed::setTouch(uDDOModel* pUnit) {
+    if (mpTouchUnit != nullptr) {
+        return;
+    }
+    if (pUnit == mpTouchUnit) {
+        return;
+    }
+    mpTouchUnit = pUnit;
+    mRno = 2;
+}
+
+void cpOmFeed::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+}
+
+inline cpOmFeed::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmFeed::MyDTI cpOmFeed::DTI("cpOmFeed", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmFeed::MyDTI::newInstance() const {
+    DDON_STUB("cpOmFeed::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmFxBlock::getDTI() const {
+    return cpOmFxBlock::DTI;
+}
+
+void* cpOmFxBlock::operator new(size_t sz, u32 align) {
+    return cpOmFxBlock::getAllocator()->memAlloc(sz, align, cpOmFxBlock::DTI.getID());
+}
+
+cpOmFxBlock::cpOmFxBlock() {
+    DDON_STUB("cpOmFxBlock::cpOmFxBlock")
+    /* stub */
+}
+
+cpOmFxBlock::~cpOmFxBlock() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmFxBlock::move() {
+    DDON_STUB("cpOmFxBlock::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmFxBlock::kill() {
+    DDON_STUB("cpOmFxBlock::kill")
+    /* stub */
+}
+
+inline cpOmFxBlock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmFxBlock::MyDTI cpOmFxBlock::DTI("cpOmFxBlock", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmFxBlock::MyDTI::newInstance() const {
+    DDON_STUB("cpOmFxBlock::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmGate::getDTI() const {
+    return cpOmGate::DTI;
+}
+
+void* cpOmGate::operator new(size_t sz, u32 align) {
+    return cpOmGate::getAllocator()->memAlloc(sz, align, cpOmGate::DTI.getID());
+}
+
+cpOmGate::cpOmGate() {
+    DDON_STUB("cpOmGate::cpOmGate")
+    /* stub */
+}
+
+cpOmGate::~cpOmGate() {
+    // Approximate from the ELF
+}
+
+void cpOmGate::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel != nullptr) {
+        if (!mpModel->isEnable()) {
+            mpModel = nullptr;
+        }
+    }
+    if (mpTouchUnit != nullptr) {
+        if (!mpTouchUnit->isEnable()) {
+            mpTouchUnit = nullptr;
+        }
+    }
+    if (mpGUISingleton != nullptr) {
+        if (!mpGUISingleton->isEnable()) {
+            mpGUISingleton = nullptr;
+        }
+    }
+    if (mpuLight != nullptr) {
+        if (!mpuLight->isEnable()) {
+            mpuLight = nullptr;
+        }
+    }
+}
+
+void cpOmGate::kill() {
+    if (mpuLight == nullptr) {
+        return;
+    }
+    mpuLight->kill();
+    mpuLight = nullptr;
+}
+
+__attribute__((weak)) void cpOmGate::move() {
+    DDON_STUB("cpOmGate::move")
+    /* stub */
+}
+
+inline cpOmGate::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmGate::MyDTI cpOmGate::DTI("cpOmGate", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmGate::MyDTI::newInstance() const {
+    DDON_STUB("cpOmGate::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmHakuryuu::getDTI() const {
+    return cpOmHakuryuu::DTI;
+}
+
+void* cpOmHakuryuu::operator new(size_t sz, u32 align) {
+    return cpOmHakuryuu::getAllocator()->memAlloc(sz, align, cpOmHakuryuu::DTI.getID());
+}
+
+cpOmHakuryuu::cpOmHakuryuu() {
+    DDON_STUB("cpOmHakuryuu::cpOmHakuryuu")
+    /* stub */
+}
+
+cpOmHakuryuu::~cpOmHakuryuu() {
+    // Approximate from the ELF
+}
+
+void cpOmHakuryuu::move() {
+    // Approximate from the ELF
+    uOmModel* puom = mpModel;
+    if (puom == nullptr) {
+        return;
+    }
+    cOmControl* pctrl = puom->getOmCtrl();
+    if (pctrl == nullptr) {
+        return;
+    }
+    if (puom->mComponentMgr.getRootComponent() == nullptr) {
+        return;
+    }
+    cpComponent* t0 = puom->mComponentMgr.getRootComponent()->find(cpDDMrlMgr::DTI, true, true);
+    if (t0 == nullptr) {
+        return;
+    }
+    if (mRno == 1) {
+        if (mStatus != 2) {
+            if (mStatus == 1) {
+                if (!sTalkManager::getInstance()->isWait()) {
+                    if (sTalkManager::getInstance()->isNormalTalk()) {
+                        mStatus = 2;
+                        u32 t1 = pctrl->mLot.mStoneLevel;
+                        if (mMot != (t1 + 12u)) {
+                            if (mpModel != nullptr) {
+                                cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                                if (t7 != nullptr) {
+                                    mMot = t1 + 12u;
+                                    static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t1 + 12u);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    mStatus = 0;
+                    u32 t2 = pctrl->mLot.mStoneLevel;
+                    if (mMot != (t2 + 8u)) {
+                        if (mpModel != nullptr) {
+                            cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                            if (t7 != nullptr) {
+                                mMot = t2 + 8u;
+                                static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t2 + 8u);
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mStatus == 0) {
+                    if (sTalkManager::getInstance()->isTalkNow()) {
+                        const uDDOModel* pModel = sTalkManager::getInstance()->getTalkTarget();
+                        if (puom == pModel) {
+                            mStatus = 1;
+                            u32 t3 = pctrl->mLot.mStoneLevel;
+                            if (mMot != (t3 + 4u)) {
+                                if (mpModel != nullptr) {
+                                    cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                                    if (t7 != nullptr) {
+                                        mMot = t3 + 4u;
+                                        static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t3 + 4u);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            if (sTalkManager::getInstance()->isWait()) {
+                mStatus = 0;
+                u32 t2 = pctrl->mLot.mStoneLevel;
+                if (mMot != (t2 + 8u)) {
+                    if (mpModel != nullptr) {
+                        cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                        if (t7 != nullptr) {
+                            mMot = t2 + 8u;
+                            static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t2 + 8u);
+                        }
+                    }
+                }
+            } else {
+                if (!sTalkManager::getInstance()->isNormalTalk()) {
+                    mStatus = 1;
+                    u32 t4 = pctrl->mLot.mStoneLevel;
+                    if (mMot != (t4 + 16u)) {
+                        if (mpModel != nullptr) {
+                            cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                            if (t7 != nullptr) {
+                                mMot = t4 + 16u;
+                                static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t4 + 16u);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (mRno == 0) {
+            puom->mDrawMode = puom->mDrawMode & 0xFFFFFDF7u;
+            mRno = 1;
+            mStatus = 0;
+            switch (pctrl->mLot.mStoneLevel) {
+                case 0:
+                {
+                    static_cast<cpDDMrlMgr*>(t0)->requestHakuryuStonePhase(0u);
+                    if (mpModel != nullptr) {
+                        cOmControl* t5 = mpModel->getOmCtrl();
+                        if (t5 != nullptr) {
+                            u32 t6 = t5->mLot.mStoneLevel;
+                            if (t6 != mMot) {
+                                if (mpModel != nullptr) {
+                                    cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                                    if (t7 != nullptr) {
+                                        mMot = t6;
+                                        static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t6);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 1:
+                {
+                    static_cast<cpDDMrlMgr*>(t0)->requestHakuryuStonePhase(1u);
+                    if (mpModel != nullptr) {
+                        cOmControl* t5 = mpModel->getOmCtrl();
+                        if (t5 != nullptr) {
+                            u32 t6 = t5->mLot.mStoneLevel;
+                            if (t6 != mMot) {
+                                if (mpModel != nullptr) {
+                                    cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                                    if (t7 != nullptr) {
+                                        mMot = t6;
+                                        static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t6);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 2:
+                {
+                    static_cast<cpDDMrlMgr*>(t0)->requestHakuryuStonePhase(2u);
+                    if (mpModel != nullptr) {
+                        cOmControl* t5 = mpModel->getOmCtrl();
+                        if (t5 != nullptr) {
+                            u32 t6 = t5->mLot.mStoneLevel;
+                            if (t6 != mMot) {
+                                if (mpModel != nullptr) {
+                                    cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                                    if (t7 != nullptr) {
+                                        mMot = t6;
+                                        static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t6);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 3:
+                {
+                    static_cast<cpDDMrlMgr*>(t0)->requestHakuryuStonePhase(3u);
+                    pctrl->setActiveAllSbcParts(false);
+                    if (mpModel != nullptr) {
+                        cOmControl* t5 = mpModel->getOmCtrl();
+                        if (t5 != nullptr) {
+                            u32 t6 = t5->mLot.mStoneLevel;
+                            if (t6 != mMot) {
+                                if (mpModel != nullptr) {
+                                    cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                                    if (t7 != nullptr) {
+                                        mMot = t6;
+                                        static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t6);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                default:
+                {
+                    if (mpModel != nullptr) {
+                        cOmControl* t5 = mpModel->getOmCtrl();
+                        if (t5 != nullptr) {
+                            u32 t6 = t5->mLot.mStoneLevel;
+                            if (t6 != mMot) {
+                                if (mpModel != nullptr) {
+                                    cpComponent* t7 = mpModel->mComponentMgr.getRootComponent()->find(cpOmMotionSet::DTI, true, true);
+                                    if (t7 != nullptr) {
+                                        mMot = t6;
+                                        static_cast<cpOmMotionSet*>(t7)->setMotion(7u, t6);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void cpOmHakuryuu::createProperty(MtPropertyList& s) {
+}
+
+inline cpOmHakuryuu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmHakuryuu::MyDTI cpOmHakuryuu::DTI("cpOmHakuryuu", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmHakuryuu::MyDTI::newInstance() const {
+    DDON_STUB("cpOmHakuryuu::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmHeal::getDTI() const {
+    return cpOmHeal::DTI;
+}
+
+void* cpOmHeal::operator new(size_t sz, u32 align) {
+    return cpOmHeal::getAllocator()->memAlloc(sz, align, cpOmHeal::DTI.getID());
+}
+
+cpOmHeal::cpOmHeal() {
+    DDON_STUB("cpOmHeal::cpOmHeal")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmHeal::move() {
+    DDON_STUB("cpOmHeal::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmHeal::setTouch(uDDOModel* pUnit) {
+}
+
+__attribute__((weak)) void cpOmHeal::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+}
+
+__attribute__((weak)) void cpOmHeal::cancelTouch() {
+}
+
+inline cpOmHeal::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmHeal::MyDTI cpOmHeal::DTI("cpOmHeal", &::cpOmBase::DTI, 272ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmHeal::MyDTI::newInstance() const {
+    DDON_STUB("cpOmHeal::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmJukeBox::getDTI() const {
+    return cpOmJukeBox::DTI;
+}
+
+void* cpOmJukeBox::operator new(size_t sz, u32 align) {
+    return cpOmJukeBox::getAllocator()->memAlloc(sz, align, cpOmJukeBox::DTI.getID());
+}
+
+cpOmJukeBox::cpOmJukeBox() {
+    DDON_STUB("cpOmJukeBox::cpOmJukeBox")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmJukeBox::kill() {
+    DDON_STUB("cpOmJukeBox::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmJukeBox::move() {
+    DDON_STUB("cpOmJukeBox::move")
+    /* stub */
+}
+
+void cpOmJukeBox::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (mpModel != nullptr) {
+        if (mpModel->getOmCtrl() != nullptr) {
+            if (pUnit != nullptr) {
+                if ((pUnit->mUnitId & 8u) != 0) {
+                    if (mpTouchUnit == nullptr) {
+                        if (pUnit != mpTouchUnit) {
+                            mpTouchUnit = pUnit;
+                            mRno = 2;
+                        } else {
+                            mRno = 5;
+                        }
+                    } else {
+                        mRno = 5;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void cpOmJukeBox::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mRno = 1;
+}
+
+inline cpOmJukeBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmJukeBox::MyDTI cpOmJukeBox::DTI("cpOmJukeBox", &::cpOmBase::DTI, 384ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmJukeBox::MyDTI::newInstance() const {
+    DDON_STUB("cpOmJukeBox::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmKeep::getDTI() const {
+    return cpOmKeep::DTI;
+}
+
+void* cpOmKeep::operator new(size_t sz, u32 align) {
+    return cpOmKeep::getAllocator()->memAlloc(sz, align, cpOmKeep::DTI.getID());
+}
+
+cpOmKeep::cpOmKeep() {
+    DDON_STUB("cpOmKeep::cpOmKeep")
+    /* stub */
+}
+
+cpOmKeep::~cpOmKeep() {
+    // Approximate from the ELF
+}
+
+void cpOmKeep::move() {
+    // Approximate from the ELF
+    if (mpModel != nullptr) {
+        cOmControl* t0 = mpModel->getOmCtrl();
+        if (t0 != nullptr) {
+            setLinkNavExt(mbLinkNav, false, false);
+            if (t0->mLot.mAreaMasterNo != 0) {
+                mbAreaMaster = sQuestManagerExt::getInstance()->isAreaRelease(static_cast<unsigned short>(t0->mLot.mAreaMasterNo));
+            }
+        }
+        if (mbMenu) {
+            if (sMenu::getInstance()->mMenuBaggageMenu.moveBaggageMenu() == nMenu::MENU_RET_EXIT) {
+                mpModel->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+            }
+        }
+    } else {
+        if (mbMenu) {
+            if (sMenu::getInstance()->mMenuBaggageMenu.moveBaggageMenu() == nMenu::MENU_RET_EXIT) {
+                mpModel->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void cpOmKeep::kill() {
+    DDON_STUB("cpOmKeep::kill")
+    /* stub */
+}
+
+void cpOmKeep::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (mpModel != nullptr) {
+        if (mpModel->getOmCtrl() != nullptr) {
+            if (sItemManager::getInstance()->isUseBaggageStorage()) {
+                if (pUnit != nullptr) {
+                    if ((pUnit->mUnitId & 8u) != 0) {
+                        if (mpTouchUnit == nullptr) {
+                            if (pUnit != mpTouchUnit) {
+                                if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPlayEntry(-1)) {
+                                    mpTouchUnit = pUnit;
+                                    if (sItemManager::getInstance()->isUseBaggageStorage()) {
+                                        sGame::getInstance()->mDisableActionPlayer = true;
+                                    }
+                                    mbMenu = true;
+                                    sMenu::getInstance()->mMenuBaggageMenu.initBaggageMenu();
+                                    mpModel->setMotion(2u, 10.0f, 0.0f, 1.0f, 0u);
+                                } else {
+                                    mpModel->requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                sGUI* t0 = sGUI::getInstance();
+                static_cast<sGUIExt*>(t0)->requestAnnounce(static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(static_cast<sGUIExt*>(t0)->getMsgCommonDialog(), 454u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+                mpModel->requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+            }
+        }
+    }
+}
+
+void cpOmKeep::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    mbMenu = false;
+    if (mpTouchUnit != nullptr) {
+        mpModel->setMotion(3u, 10.0f, 0.0f, 1.0f, 0u);
+    }
+    mpTouchUnit = nullptr;
+    sGame::getInstance()->mDisableActionPlayer = false;
+}
+
+void cpOmKeep::cancelTouch() {
+    finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+}
+
+inline cpOmKeep::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmKeep::MyDTI cpOmKeep::DTI("cpOmKeep", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmKeep::MyDTI::newInstance() const {
+    DDON_STUB("cpOmKeep::MyDTI::newInstance")
+    return nullptr;
+}
+
+cpOmLadderEx::~cpOmLadderEx() {
+    // Approximate from the ELF
+    if (mprModel[0] != nullptr) {
+        mprModel[0]->cResource::release();
+        mprModel[0] = nullptr;
+    }
+    if (mprModel[1] != nullptr) {
+        mprModel[1]->cResource::release();
+        mprModel[1] = nullptr;
+    }
+    if (mprModel[2] != nullptr) {
+        mprModel[2]->cResource::release();
+        mprModel[2] = nullptr;
+    }
+    for (unsigned int i0_3 = 0; i0_3 != 24; i0_3 = i0_3 + 1u) {
+        if (mpuModel[i0_3] != nullptr) {
+            delete mpuModel[i0_3];
+            mpuModel[i0_3] = nullptr;
+        }
+    }
+}
+
 const MtDTI& cpOmLadder::getDTI() const {
     return cpOmLadder::DTI;
 }
@@ -473,6 +2658,455 @@ MtObject* cpOmLadder::MyDTI::newInstance() const {
     return new (16u) cpOmLadder;
 }
 
+const MtDTI& cpOmLadderEx::getDTI() const {
+    return cpOmLadderEx::DTI;
+}
+
+void* cpOmLadderEx::operator new(size_t sz, u32 align) {
+    return cpOmLadderEx::getAllocator()->memAlloc(sz, align, cpOmLadderEx::DTI.getID());
+}
+
+cpOmLadderEx::cpOmLadderEx() {
+    DDON_STUB("cpOmLadderEx::cpOmLadderEx")
+    /* stub */
+}
+
+void cpOmLadderEx::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpuOm == nullptr) {
+        return;
+    }
+    if (mpuOm->isEnable()) {
+        return;
+    }
+    mpuOm = nullptr;
+}
+
+void cpOmLadderEx::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    mpuOm = static_cast<uOmModel*>(pOwner);
+}
+
+__attribute__((weak)) void cpOmLadderEx::setup() {
+    DDON_STUB("cpOmLadderEx::setup")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmLadderEx::move() {
+    DDON_STUB("cpOmLadderEx::move")
+    /* stub */
+}
+
+void cpOmLadderEx::kill() {
+    // Approximate from the ELF
+    if (mprModel[0] != nullptr) {
+        mprModel[0]->cResource::release();
+        mprModel[0] = nullptr;
+    }
+    if (mprModel[1] != nullptr) {
+        mprModel[1]->cResource::release();
+        mprModel[1] = nullptr;
+    }
+    if (mprModel[2] != nullptr) {
+        mprModel[2]->cResource::release();
+        mprModel[2] = nullptr;
+    }
+    for (unsigned int i0_3 = 0; i0_3 != 24; i0_3 = i0_3 + 1u) {
+        if (mpuModel[i0_3] != nullptr) {
+            delete mpuModel[i0_3];
+            mpuModel[i0_3] = nullptr;
+        }
+    }
+}
+
+void cpOmLadderEx::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mHeight", &mHeight, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "再設定", static_cast<MT_MFUNC>(&::cpOmLadderEx::setupModelUnit), 10u);
+}
+
+__attribute__((weak)) void cpOmLadderEx::setupModelUnit() {
+    DDON_STUB("cpOmLadderEx::setupModelUnit")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmLadderEx::draw(cDraw* pDraw) {
+    DDON_STUB("cpOmLadderEx::draw")
+    /* stub */
+}
+
+inline cpOmLadderEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmLadderEx::MyDTI cpOmLadderEx::DTI("cpOmLadderEx", &::cpOmLadder::DTI, 432ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmLadderEx::MyDTI::newInstance() const {
+    DDON_STUB("cpOmLadderEx::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmLever::getDTI() const {
+    return cpOmLever::DTI;
+}
+
+void* cpOmLever::operator new(size_t sz, u32 align) {
+    return cpOmLever::getAllocator()->memAlloc(sz, align, cpOmLever::DTI.getID());
+}
+
+cpOmLever::cpOmLever() {
+    DDON_STUB("cpOmLever::cpOmLever")
+    /* stub */
+}
+
+cpOmLever::~cpOmLever() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmLever::move() {
+}
+
+void cpOmLever::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (pUnit != nullptr) {
+        if ((pUnit->mUnitId & 8u) != 0) {
+            uOmModel* t0 = mpModel;
+            if (t0 != nullptr) {
+                if (t0->getActMgrPtr() != nullptr) {
+                    if (t0->mOmComp.mpOmControl != nullptr) {
+                        if (t0->mOmComp.mpOmControl->mLot.mbReqLever) {
+                            sItemManager::cItemBag* t1 = sItemManager::getInstance()->setLinkItem(nCharacterData::ITEM_BAG_TYPE_PL);
+                            if (t1 != nullptr) {
+                                u32 index = 0;
+                                if (t1->searchItem(1069u, &index)) {
+                                    if (t1->getItemParam(index) != nullptr) {
+                                        t0->mPartsDisp[0] = t0->mPartsDisp[0] | 2048u;
+                                        t0->getActMgrPtr()->setAction(2u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+                                        if (mpTouchUnit == nullptr) {
+                                            if (pUnit != mpTouchUnit) {
+                                                mpTouchUnit = pUnit;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            t0->getActMgrPtr()->setAction(2u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+                            if (mpTouchUnit == nullptr) {
+                                if (pUnit != mpTouchUnit) {
+                                    mpTouchUnit = pUnit;
+                                }
+                            }
+                        }
+                    } else {
+                        t0->getActMgrPtr()->setAction(2u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+                        if (mpTouchUnit == nullptr) {
+                            if (pUnit != mpTouchUnit) {
+                                mpTouchUnit = pUnit;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void cpOmLever::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+}
+
+void cpOmLever::cancelTouch() {
+    finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+}
+
+__attribute__((weak)) void cpOmLever::initAction(uOmModel* puom) {
+    DDON_STUB("cpOmLever::initAction")
+    /* stub */
+}
+
+inline cpOmLever::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmLever::MyDTI cpOmLever::DTI("cpOmLever", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmLever::MyDTI::newInstance() const {
+    DDON_STUB("cpOmLever::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmLever::ActWait::getDTI() const {
+    return cpOmLever::ActWait::DTI;
+}
+
+__attribute__((weak)) void cpOmLever::ActWait::init() {
+}
+
+__attribute__((weak)) void cpOmLever::ActWait::move() {
+    DDON_STUB("cpOmLever::ActWait::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmLever::ActWait::final() {
+}
+
+MtObject* cpOmLever::ActWait::MyDTI::newInstance() const {
+    return new (16u) cpOmLever::ActWait;
+}
+
+const MtDTI& cpOmLever::ActTouch::getDTI() const {
+    return cpOmLever::ActTouch::DTI;
+}
+
+__attribute__((weak)) void cpOmLever::ActTouch::init() {
+    DDON_STUB("cpOmLever::ActTouch::init")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmLever::ActTouch::move() {
+    DDON_STUB("cpOmLever::ActTouch::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmLever::ActTouch::final() {
+}
+
+MtObject* cpOmLever::ActTouch::MyDTI::newInstance() const {
+    return new (16u) cpOmLever::ActTouch;
+}
+
+const MtDTI& cpOmLever::ActPull::getDTI() const {
+    return cpOmLever::ActPull::DTI;
+}
+
+__attribute__((weak)) void cpOmLever::ActPull::init() {
+    DDON_STUB("cpOmLever::ActPull::init")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmLever::ActPull::move() {
+    DDON_STUB("cpOmLever::ActPull::move")
+    /* stub */
+}
+
+void cpOmLever::ActPull::final() {
+    // Approximate from the ELF
+    uDDOModel* t0 = mpModel;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    if (t0->mComponentMgr.getRootComponent() == nullptr) {
+        return;
+    }
+    cpComponent* t1 = t0->mComponentMgr.getRootComponent()->find(cpOmLever::DTI, true, true);
+    if (t1 == nullptr) {
+        return;
+    }
+    t0->requestReleaseTouch(reinterpret_cast<uDDOModel*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 88)), nDDOModel::TOUCH_RELEASE_FINISH);
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 240) = 1;
+    static_cast<aStage*>(sArea::getInstance()->mpArea[2])->addFSMCamEvFromName(static_cast<u32>(sGame::getInstance()->getStageNo()), static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 9344)) + 640)));
+}
+
+MtObject* cpOmLever::ActPull::MyDTI::newInstance() const {
+    return new (16u) cpOmLever::ActPull;
+}
+
+const MtDTI& cpOmLever::ActPulled::getDTI() const {
+    return cpOmLever::ActPulled::DTI;
+}
+
+__attribute__((weak)) void cpOmLever::ActPulled::init() {
+    DDON_STUB("cpOmLever::ActPulled::init")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmLever::ActPulled::move() {
+}
+
+__attribute__((weak)) void cpOmLever::ActPulled::final() {
+}
+
+MtObject* cpOmLever::ActPulled::MyDTI::newInstance() const {
+    return new (16u) cpOmLever::ActPulled;
+}
+
+const MtDTI& cpOmMapErase::getDTI() const {
+    return cpOmMapErase::DTI;
+}
+
+void* cpOmMapErase::operator new(size_t sz, u32 align) {
+    return cpOmMapErase::getAllocator()->memAlloc(sz, align, cpOmMapErase::DTI.getID());
+}
+
+cpOmMapErase::cpOmMapErase() {
+    DDON_STUB("cpOmMapErase::cpOmMapErase")
+    /* stub */
+}
+
+cpOmMapErase::~cpOmMapErase() {
+    // Approximate from the ELF
+}
+
+void cpOmMapErase::move() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (getOwner() == nullptr) {
+        return;
+    }
+    static_cast<uOmModel*>(getOwner())->getOmCtrl();
+}
+
+inline cpOmMapErase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmMapErase::MyDTI cpOmMapErase::DTI("cpOmMapErase", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmMapErase::MyDTI::newInstance() const {
+    DDON_STUB("cpOmMapErase::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmMelgoda::getDTI() const {
+    return cpOmMelgoda::DTI;
+}
+
+void* cpOmMelgoda::operator new(size_t sz, u32 align) {
+    return cpOmMelgoda::getAllocator()->memAlloc(sz, align, cpOmMelgoda::DTI.getID());
+}
+
+cpOmMelgoda::cpOmMelgoda() {
+    DDON_STUB("cpOmMelgoda::cpOmMelgoda")
+    /* stub */
+}
+
+cpOmMelgoda::~cpOmMelgoda() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmMelgoda::move() {
+    DDON_STUB("cpOmMelgoda::move")
+    /* stub */
+}
+
+inline cpOmMelgoda::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmMelgoda::MyDTI cpOmMelgoda::DTI("cpOmMelgoda", &::cpOmBase::DTI, 288ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmMelgoda::MyDTI::newInstance() const {
+    DDON_STUB("cpOmMelgoda::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmMotionSet::getDTI() const {
+    return cpOmMotionSet::DTI;
+}
+
+void* cpOmMotionSet::operator new(size_t sz, u32 align) {
+    return cpOmMotionSet::getAllocator()->memAlloc(sz, align, cpOmMotionSet::DTI.getID());
+}
+
+cpOmMotionSet::cpOmMotionSet() {
+    DDON_STUB("cpOmMotionSet::cpOmMotionSet")
+    /* stub */
+}
+
+cpOmMotionSet::~cpOmMotionSet() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmMotionSet::move() {
+    DDON_STUB("cpOmMotionSet::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmMotionSet::setMotion(u32 category, u32 no) {
+    DDON_STUB("cpOmMotionSet::setMotion")
+    /* stub */
+}
+
+inline cpOmMotionSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmMotionSet::MyDTI cpOmMotionSet::DTI("cpOmMotionSet", &::cpOmBase::DTI, 272ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmMotionSet::MyDTI::newInstance() const {
+    DDON_STUB("cpOmMotionSet::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmMoveFloor::getDTI() const {
+    return cpOmMoveFloor::DTI;
+}
+
+void* cpOmMoveFloor::operator new(size_t sz, u32 align) {
+    return cpOmMoveFloor::getAllocator()->memAlloc(sz, align, cpOmMoveFloor::DTI.getID());
+}
+
+cpOmMoveFloor::cpOmMoveFloor() {
+    DDON_STUB("cpOmMoveFloor::cpOmMoveFloor")
+    /* stub */
+}
+
+cpOmMoveFloor::~cpOmMoveFloor() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmMoveFloor::kill() {
+    DDON_STUB("cpOmMoveFloor::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmMoveFloor::move() {
+    DDON_STUB("cpOmMoveFloor::move")
+    /* stub */
+}
+
+inline cpOmMoveFloor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmMoveFloor::MyDTI cpOmMoveFloor::DTI("cpOmMoveFloor", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmMoveFloor::MyDTI::newInstance() const {
+    DDON_STUB("cpOmMoveFloor::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmMoveWall::getDTI() const {
+    return cpOmMoveWall::DTI;
+}
+
+void* cpOmMoveWall::operator new(size_t sz, u32 align) {
+    return cpOmMoveWall::getAllocator()->memAlloc(sz, align, cpOmMoveWall::DTI.getID());
+}
+
+cpOmMoveWall::cpOmMoveWall() {
+    DDON_STUB("cpOmMoveWall::cpOmMoveWall")
+    /* stub */
+}
+
+cpOmMoveWall::~cpOmMoveWall() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmMoveWall::kill() {
+    DDON_STUB("cpOmMoveWall::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmMoveWall::move() {
+    DDON_STUB("cpOmMoveWall::move")
+    /* stub */
+}
+
+inline cpOmMoveWall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmMoveWall::MyDTI cpOmMoveWall::DTI("cpOmMoveWall", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmMoveWall::MyDTI::newInstance() const {
+    DDON_STUB("cpOmMoveWall::MyDTI::newInstance")
+    return nullptr;
+}
+
 const MtDTI& cpOmNav::getDTI() const {
     return cpOmNav::DTI;
 }
@@ -518,6 +3152,741 @@ cpOmNav::MyDTI cpOmNav::DTI("cpOmNav", &::cpOmBase::DTI, 256ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpOmNav::MyDTI::newInstance() const {
     DDON_STUB("cpOmNav::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmNoticeBorad::getDTI() const {
+    return cpOmNoticeBorad::DTI;
+}
+
+void* cpOmNoticeBorad::operator new(size_t sz, u32 align) {
+    return cpOmNoticeBorad::getAllocator()->memAlloc(sz, align, cpOmNoticeBorad::DTI.getID());
+}
+
+cpOmNoticeBorad::cpOmNoticeBorad() {
+    DDON_STUB("cpOmNoticeBorad::cpOmNoticeBorad")
+    /* stub */
+}
+
+cpOmNoticeBorad::~cpOmNoticeBorad() {
+    // Approximate from the ELF
+}
+
+void cpOmNoticeBorad::setup() {
+    mBoardID = mpModel->mOmComp.mpOmControl->mLot.mBoardID;
+}
+
+void cpOmNoticeBorad::move() {
+    if (mpGUISingleton == nullptr) {
+        return;
+    }
+    if (mpGUISingleton != static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+        return;
+    }
+    if (mpGUISingleton->mResult != uGUIBase::RESULT_EXIT) {
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+    mpGUISingleton = nullptr;
+}
+
+__attribute__((weak)) void cpOmNoticeBorad::setTouch(uDDOModel* pUnit) {
+    DDON_STUB("cpOmNoticeBorad::setTouch")
+    /* stub */
+}
+
+void cpOmNoticeBorad::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteQuestBoard();
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+}
+
+void cpOmNoticeBorad::cancelTouch() {
+    finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+}
+
+__attribute__((weak)) void cpOmNoticeBorad::initAction(uOmModel* puom) {
+    DDON_STUB("cpOmNoticeBorad::initAction")
+    /* stub */
+}
+
+inline cpOmNoticeBorad::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmNoticeBorad::MyDTI cpOmNoticeBorad::DTI("cpOmNoticeBorad", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmNoticeBorad::MyDTI::newInstance() const {
+    DDON_STUB("cpOmNoticeBorad::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmNoticeBorad::ActWait::getDTI() const {
+    return cpOmNoticeBorad::ActWait::DTI;
+}
+
+__attribute__((weak)) void cpOmNoticeBorad::ActWait::init() {
+}
+
+__attribute__((weak)) void cpOmNoticeBorad::ActWait::move() {
+}
+
+__attribute__((weak)) void cpOmNoticeBorad::ActWait::final() {
+}
+
+MtObject* cpOmNoticeBorad::ActWait::MyDTI::newInstance() const {
+    return new (16u) cpOmNoticeBorad::ActWait;
+}
+
+const MtDTI& cpOmNoticeBorad::ActTouch::getDTI() const {
+    return cpOmNoticeBorad::ActTouch::DTI;
+}
+
+void cpOmNoticeBorad::ActTouch::init() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    static_cast<uOmModel*>(mpModel)->getOmCtrl();
+}
+
+__attribute__((weak)) void cpOmNoticeBorad::ActTouch::move() {
+    DDON_STUB("cpOmNoticeBorad::ActTouch::move")
+    /* stub */
+}
+
+void cpOmNoticeBorad::ActTouch::final() {
+    // Approximate from the ELF
+    uDDOModel* t0 = mpModel;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    static_cast<sGUIExt*>(sGUI::getInstance())->deleteQuestBoard();
+    sGame::getInstance()->mDisableActionPlayer = false;
+    if (t0->mComponentMgr.getRootComponent() == nullptr) {
+        return;
+    }
+    cpComponent* t1 = t0->mComponentMgr.getRootComponent()->find(cpOmNoticeBorad::DTI, true, true);
+    if (t1 == nullptr) {
+        return;
+    }
+    t0->requestReleaseTouch(reinterpret_cast<uDDOModel*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 88)), nDDOModel::TOUCH_RELEASE_FINISH);
+}
+
+MtObject* cpOmNoticeBorad::ActTouch::MyDTI::newInstance() const {
+    return new (16u) cpOmNoticeBorad::ActTouch;
+}
+
+const MtDTI& cpOmOldDoor::getDTI() const {
+    return cpOmOldDoor::DTI;
+}
+
+void* cpOmOldDoor::operator new(size_t sz, u32 align) {
+    return cpOmOldDoor::getAllocator()->memAlloc(sz, align, cpOmOldDoor::DTI.getID());
+}
+
+cpOmOldDoor::cpOmOldDoor() {
+    DDON_STUB("cpOmOldDoor::cpOmOldDoor")
+    /* stub */
+}
+
+cpOmOldDoor::~cpOmOldDoor() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmOldDoor::move() {
+    DDON_STUB("cpOmOldDoor::move")
+    /* stub */
+}
+
+inline cpOmOldDoor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmOldDoor::MyDTI cpOmOldDoor::DTI("cpOmOldDoor", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmOldDoor::MyDTI::newInstance() const {
+    DDON_STUB("cpOmOldDoor::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmOldSw::getDTI() const {
+    return cpOmOldSw::DTI;
+}
+
+void* cpOmOldSw::operator new(size_t sz, u32 align) {
+    return cpOmOldSw::getAllocator()->memAlloc(sz, align, cpOmOldSw::DTI.getID());
+}
+
+cpOmOldSw::cpOmOldSw() {
+    DDON_STUB("cpOmOldSw::cpOmOldSw")
+    /* stub */
+}
+
+cpOmOldSw::~cpOmOldSw() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmOldSw::kill() {
+    DDON_STUB("cpOmOldSw::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmOldSw::move() {
+    DDON_STUB("cpOmOldSw::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmOldSw::updateEfcHandle() {
+}
+
+inline cpOmOldSw::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmOldSw::MyDTI cpOmOldSw::DTI("cpOmOldSw", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmOldSw::MyDTI::newInstance() const {
+    DDON_STUB("cpOmOldSw::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmOneWay::getDTI() const {
+    return cpOmOneWay::DTI;
+}
+
+void* cpOmOneWay::operator new(size_t sz, u32 align) {
+    return cpOmOneWay::getAllocator()->memAlloc(sz, align, cpOmOneWay::DTI.getID());
+}
+
+cpOmOneWay::cpOmOneWay() {
+    DDON_STUB("cpOmOneWay::cpOmOneWay")
+    /* stub */
+}
+
+cpOmOneWay::~cpOmOneWay() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmOneWay::kill() {
+    DDON_STUB("cpOmOneWay::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmOneWay::move() {
+    DDON_STUB("cpOmOneWay::move")
+    /* stub */
+}
+
+void cpOmOneWay::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (mpModel != nullptr) {
+        if (mpModel->getOmCtrl() != nullptr) {
+            if (pUnit != nullptr) {
+                if ((pUnit->mUnitId & 8u) != 0) {
+                    if (mpTouchUnit == nullptr) {
+                        if (pUnit != mpTouchUnit) {
+                            mpTouchUnit = pUnit;
+                            mRno = 2;
+                        } else {
+                            mRno = 7;
+                        }
+                    } else {
+                        mRno = 7;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void cpOmOneWay::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mRno = 1;
+}
+
+inline cpOmOneWay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmOneWay::MyDTI cpOmOneWay::DTI("cpOmOneWay", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmOneWay::MyDTI::newInstance() const {
+    DDON_STUB("cpOmOneWay::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmPlPowerUp::getDTI() const {
+    return cpOmPlPowerUp::DTI;
+}
+
+void* cpOmPlPowerUp::operator new(size_t sz, u32 align) {
+    return cpOmPlPowerUp::getAllocator()->memAlloc(sz, align, cpOmPlPowerUp::DTI.getID());
+}
+
+cpOmPlPowerUp::cpOmPlPowerUp() {
+    DDON_STUB("cpOmPlPowerUp::cpOmPlPowerUp")
+    /* stub */
+}
+
+void cpOmPlPowerUp::setOwner(MtObject* pOwner) {
+    mpOwner = pOwner;
+    this->cpOmBase::mpModel = static_cast<uOmModel*>(pOwner);
+    mpModel = static_cast<uOmModel*>(pOwner);
+}
+
+__attribute__((weak)) void cpOmPlPowerUp::setup() {
+}
+
+void cpOmPlPowerUp::move() {
+    if (mRno == 2) {
+        if (mpGUIDogmaOrb != nullptr) {
+            if (mpGUIDogmaOrb->mResult == uGUIBase::RESULT_EXIT) {
+                mpGUIDogmaOrb->kill();
+                mpGUIDogmaOrb = nullptr;
+                mRno = 0;
+            }
+        } else {
+            mRno = 0;
+        }
+    } else {
+        if (mRno == 1) {
+            if (mpGUIDogmaOrb != nullptr) {
+                mpGUIDogmaOrb->kill();
+                mpGUIDogmaOrb = nullptr;
+            }
+            mRno = 2;
+        }
+    }
+}
+
+void cpOmPlPowerUp::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (this->cpOmBase::mpModel != nullptr) {
+        if (!this->cpOmBase::mpModel->isEnable()) {
+            this->cpOmBase::mpModel = nullptr;
+        }
+    }
+    if (this->cpOmBase::mpTouchUnit != nullptr) {
+        if (!this->cpOmBase::mpTouchUnit->isEnable()) {
+            this->cpOmBase::mpTouchUnit = nullptr;
+        }
+    }
+    if (mpGUISingleton != nullptr) {
+        if (!mpGUISingleton->isEnable()) {
+            mpGUISingleton = nullptr;
+        }
+    }
+    if (mpModel != nullptr) {
+        if (!mpModel->isEnable()) {
+            mpModel = nullptr;
+        }
+    }
+    if (mpGUIDogmaOrb != nullptr) {
+        if (!mpGUIDogmaOrb->isEnable()) {
+            mpGUIDogmaOrb = nullptr;
+        }
+    }
+}
+
+void cpOmPlPowerUp::setTouch(uDDOModel* pUnit) {
+    if (pUnit == nullptr) {
+        return;
+    }
+    if ((pUnit->mUnitId & 8u) == 0) {
+        return;
+    }
+    if (mRno != 0) {
+        return;
+    }
+    mRno = 1;
+}
+
+inline cpOmPlPowerUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmPlPowerUp::MyDTI cpOmPlPowerUp::DTI("cpOmPlPowerUp", &::cpOmBase::DTI, 288ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmPlPowerUp::MyDTI::newInstance() const {
+    DDON_STUB("cpOmPlPowerUp::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmRange::getDTI() const {
+    return cpOmRange::DTI;
+}
+
+void* cpOmRange::operator new(size_t sz, u32 align) {
+    return cpOmRange::getAllocator()->memAlloc(sz, align, cpOmRange::DTI.getID());
+}
+
+cpOmRange::cpOmRange() {
+    DDON_STUB("cpOmRange::cpOmRange")
+    /* stub */
+}
+
+cpOmRange::~cpOmRange() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmRange::move() {
+    DDON_STUB("cpOmRange::move")
+    /* stub */
+}
+
+void cpOmRange::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mRange", &mRange, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mGrp", &mGrp, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsAll", &mIsAll, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsOneTime", &mIsOneTime, 0u, 0u);
+}
+
+inline cpOmRange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmRange::MyDTI cpOmRange::DTI("cpOmRange", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmRange::MyDTI::newInstance() const {
+    DDON_STUB("cpOmRange::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmRanking::getDTI() const {
+    return cpOmRanking::DTI;
+}
+
+void* cpOmRanking::operator new(size_t sz, u32 align) {
+    return cpOmRanking::getAllocator()->memAlloc(sz, align, cpOmRanking::DTI.getID());
+}
+
+cpOmRanking::cpOmRanking() {
+    DDON_STUB("cpOmRanking::cpOmRanking")
+    /* stub */
+}
+
+cpOmRanking::~cpOmRanking() {
+    // Approximate from the ELF
+}
+
+void cpOmRanking::move() {
+    // Approximate from the ELF
+    if (mpModel == nullptr) {
+        return;
+    }
+    cOmControl* t0 = mpModel->getOmCtrl();
+    if (t0 != nullptr) {
+        setLinkNavExt(mbLinkNav, false, false);
+        if (t0->mLot.mAreaMasterNo != 0) {
+            mbAreaMaster = sQuestManagerExt::getInstance()->isAreaRelease(static_cast<unsigned short>(t0->mLot.mAreaMasterNo));
+            uOmModel* puom = mpModel;
+            if (puom != nullptr) {
+                cOmControl* pctrl = puom->getOmCtrl();
+                if (pctrl != nullptr) {
+                    if (puom->mComponentMgr.getRootComponent() != nullptr) {
+                        if (puom->mComponentMgr.getRootComponent()->find(cpOmRanking::DTI, true, true) != nullptr) {
+                            if (mRno == 2) {
+                                if (mpGUISingleton != nullptr) {
+                                    if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                                        if (mpGUISingleton->mResult == uGUIBase::RESULT_EXIT) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+                                            mpGUISingleton = nullptr;
+                                            puom->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                            mpTouchUnit = nullptr;
+                                            mRno = 1;
+                                        }
+                                    } else {
+                                        mpGUISingleton = nullptr;
+                                        puom->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                        mpTouchUnit = nullptr;
+                                        mRno = 1;
+                                    }
+                                } else {
+                                    mpGUISingleton = nullptr;
+                                    puom->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                    mpTouchUnit = nullptr;
+                                    mRno = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            uOmModel* puom = mpModel;
+            if (puom != nullptr) {
+                cOmControl* pctrl = puom->getOmCtrl();
+                if (pctrl != nullptr) {
+                    if (puom->mComponentMgr.getRootComponent() != nullptr) {
+                        if (puom->mComponentMgr.getRootComponent()->find(cpOmRanking::DTI, true, true) != nullptr) {
+                            if (mRno == 2) {
+                                if (mpGUISingleton != nullptr) {
+                                    if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                                        if (mpGUISingleton->mResult == uGUIBase::RESULT_EXIT) {
+                                            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+                                            mpGUISingleton = nullptr;
+                                            puom->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                            mpTouchUnit = nullptr;
+                                            mRno = 1;
+                                        }
+                                    } else {
+                                        mpGUISingleton = nullptr;
+                                        puom->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                        mpTouchUnit = nullptr;
+                                        mRno = 1;
+                                    }
+                                } else {
+                                    mpGUISingleton = nullptr;
+                                    puom->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                    mpTouchUnit = nullptr;
+                                    mRno = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        uOmModel* puom = mpModel;
+        if (puom != nullptr) {
+            cOmControl* pctrl = puom->getOmCtrl();
+            if (pctrl != nullptr) {
+                if (puom->mComponentMgr.getRootComponent() != nullptr) {
+                    if (puom->mComponentMgr.getRootComponent()->find(cpOmRanking::DTI, true, true) != nullptr) {
+                        if (mRno == 2) {
+                            if (mpGUISingleton != nullptr) {
+                                if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+                                    if (mpGUISingleton->mResult == uGUIBase::RESULT_EXIT) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+                                        mpGUISingleton = nullptr;
+                                        puom->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                        mpTouchUnit = nullptr;
+                                        mRno = 1;
+                                    }
+                                } else {
+                                    mpGUISingleton = nullptr;
+                                    puom->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                    mpTouchUnit = nullptr;
+                                    mRno = 1;
+                                }
+                            } else {
+                                mpGUISingleton = nullptr;
+                                puom->requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                mpTouchUnit = nullptr;
+                                mRno = 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void cpOmRanking::setTouch(uDDOModel* pUnit) {
+    if (mpTouchUnit != nullptr) {
+        return;
+    }
+    if (pUnit == mpTouchUnit) {
+        return;
+    }
+    mpTouchUnit = pUnit;
+    mpGUISingleton = static_cast<sGUIExt*>(sGUI::mpInstance)->createRankingBoard();
+    mRno = 2;
+}
+
+void cpOmRanking::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+}
+
+inline cpOmRanking::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmRanking::MyDTI cpOmRanking::DTI("cpOmRanking", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmRanking::MyDTI::newInstance() const {
+    DDON_STUB("cpOmRanking::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmRim::getDTI() const {
+    return cpOmRim::DTI;
+}
+
+void* cpOmRim::operator new(size_t sz, u32 align) {
+    return cpOmRim::getAllocator()->memAlloc(sz, align, cpOmRim::DTI.getID());
+}
+
+cpOmRim::cpOmRim() {
+    DDON_STUB("cpOmRim::cpOmRim")
+    /* stub */
+}
+
+cpOmRim::~cpOmRim() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmRim::move() {
+    DDON_STUB("cpOmRim::move")
+    /* stub */
+}
+
+void cpOmRim::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (pUnit != nullptr) {
+        if ((pUnit->mUnitId & 8u) != 0) {
+            if (sQuestManagerExt::getInstance()->isEnableRimStone()) {
+                if (mpModel != nullptr) {
+                    if (mpModel->getActMgrPtr() != nullptr) {
+                        mpModel->getActMgrPtr()->setAction(2u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+                        if (mpTouchUnit == nullptr) {
+                            if (pUnit != mpTouchUnit) {
+                                mpTouchUnit = pUnit;
+                                sMenu::getInstance()->mPawnManageMenu.initPawnManageMenu();
+                                sQuestManagerExt::getInstance()->notifyTouchRimStone();
+                            }
+                        }
+                    }
+                }
+            } else {
+                sGUI* t0 = sGUI::getInstance();
+                static_cast<sGUIExt*>(t0)->requestAnnounce(static_cast<sGUIExt*>(t0)->getMsgFromIdxInfo(static_cast<sGUIExt*>(t0)->getMsgCommonDialog(), 227u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+                if (mpModel != nullptr) {
+                    mpModel->uDDOModel::requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_NONE);
+                }
+                mpTouchUnit = nullptr;
+            }
+        }
+    }
+}
+
+void cpOmRim::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    mpTouchUnit = nullptr;
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->getActMgrPtr() == nullptr) {
+        return;
+    }
+    mpModel->getActMgrPtr()->setAction(1u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
+}
+
+void cpOmRim::cancelTouch() {
+    finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+}
+
+__attribute__((weak)) void cpOmRim::initAction(uOmModel* puom) {
+    DDON_STUB("cpOmRim::initAction")
+    /* stub */
+}
+
+inline cpOmRim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmRim::MyDTI cpOmRim::DTI("cpOmRim", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmRim::MyDTI::newInstance() const {
+    DDON_STUB("cpOmRim::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmRim::ActWait::getDTI() const {
+    return cpOmRim::ActWait::DTI;
+}
+
+__attribute__((weak)) void cpOmRim::ActWait::init() {
+}
+
+__attribute__((weak)) void cpOmRim::ActWait::move() {
+}
+
+__attribute__((weak)) void cpOmRim::ActWait::final() {
+}
+
+MtObject* cpOmRim::ActWait::MyDTI::newInstance() const {
+    return new (16u) cpOmRim::ActWait;
+}
+
+const MtDTI& cpOmRim::ActTouch::getDTI() const {
+    return cpOmRim::ActTouch::DTI;
+}
+
+void cpOmRim::ActTouch::init() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpModel->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    static_cast<uOmModel*>(mpModel)->getOmCtrl();
+}
+
+__attribute__((weak)) void cpOmRim::ActTouch::move() {
+    DDON_STUB("cpOmRim::ActTouch::move")
+    /* stub */
+}
+
+void cpOmRim::ActTouch::final() {
+    // Approximate from the ELF
+    uDDOModel* t0 = mpModel;
+    if (t0 == nullptr) {
+        return;
+    }
+    if (t0->mGuardComponent.mpActMgr == nullptr) {
+        return;
+    }
+    if (t0->mComponentMgr.getRootComponent() == nullptr) {
+        return;
+    }
+    cpComponent* t1 = t0->mComponentMgr.getRootComponent()->find(cpOmRim::DTI, true, true);
+    if (t1 == nullptr) {
+        return;
+    }
+    t0->requestReleaseTouch(reinterpret_cast<uDDOModel*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 88)), nDDOModel::TOUCH_RELEASE_FINISH);
+}
+
+MtObject* cpOmRim::ActTouch::MyDTI::newInstance() const {
+    return new (16u) cpOmRim::ActTouch;
+}
+
+const MtDTI& cpOmShip::getDTI() const {
+    return cpOmShip::DTI;
+}
+
+void* cpOmShip::operator new(size_t sz, u32 align) {
+    return cpOmShip::getAllocator()->memAlloc(sz, align, cpOmShip::DTI.getID());
+}
+
+cpOmShip::cpOmShip() {
+    DDON_STUB("cpOmShip::cpOmShip")
+    /* stub */
+}
+
+cpOmShip::~cpOmShip() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmShip::move() {
+    DDON_STUB("cpOmShip::move")
+    /* stub */
+}
+
+inline cpOmShip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmShip::MyDTI cpOmShip::DTI("cpOmShip", &::cpOmBase::DTI, 288ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmShip::MyDTI::newInstance() const {
+    DDON_STUB("cpOmShip::MyDTI::newInstance")
     return nullptr;
 }
 
@@ -588,5 +3957,621 @@ __attribute__((weak)) MtObject* cpOmSpa::MyDTI::newInstance() const {
     return nullptr;
 }
 
-template MtTypedArray<nQuest::cGUIDeliveryData>::~MtTypedArray();
+const MtDTI& cpOmTegakariChk::getDTI() const {
+    return cpOmTegakariChk::DTI;
+}
+
+void* cpOmTegakariChk::operator new(size_t sz, u32 align) {
+    return cpOmTegakariChk::getAllocator()->memAlloc(sz, align, cpOmTegakariChk::DTI.getID());
+}
+
+cpOmTegakariChk::cpOmTegakariChk() {
+    DDON_STUB("cpOmTegakariChk::cpOmTegakariChk")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmTegakariChk::kill() {
+    DDON_STUB("cpOmTegakariChk::kill")
+    /* stub */
+}
+
+void cpOmTegakariChk::move() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    cOmControl* t0 = mpModel->getOmCtrl();
+    if (t0 == nullptr) {
+        return;
+    }
+    setLinkNavExt(mbLinkNav, false, false);
+    if (t0->mLot.mAreaMasterNo == 0) {
+        return;
+    }
+    mbAreaMaster = sQuestManagerExt::getInstance()->isAreaRelease(static_cast<unsigned short>(t0->mLot.mAreaMasterNo));
+}
+
+__attribute__((weak)) void cpOmTegakariChk::setTouch(uDDOModel* pUnit) {
+}
+
+void cpOmTegakariChk::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mRno = 1;
+}
+
+inline cpOmTegakariChk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmTegakariChk::MyDTI cpOmTegakariChk::DTI("cpOmTegakariChk", &::cpOmBase::DTI, 272ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmTegakariChk::MyDTI::newInstance() const {
+    DDON_STUB("cpOmTegakariChk::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmText::getDTI() const {
+    return cpOmText::DTI;
+}
+
+void* cpOmText::operator new(size_t sz, u32 align) {
+    return cpOmText::getAllocator()->memAlloc(sz, align, cpOmText::DTI.getID());
+}
+
+cpOmText::cpOmText() {
+    DDON_STUB("cpOmText::cpOmText")
+    /* stub */
+}
+
+cpOmText::~cpOmText() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmText::move() {
+    DDON_STUB("cpOmText::move")
+    /* stub */
+}
+
+void cpOmText::createProperty(MtPropertyList& s) {
+    s << MtProperty(static_cast<MtObject*>(this), "mTextType", &mTextType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mQuestNo", &mQuestNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mTextNo", &mTextNo, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mIsFinish", &mIsFinish, 0u, 0u);
+}
+
+void cpOmText::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (mpTouchUnit == nullptr) {
+        if (pUnit != mpTouchUnit) {
+            mpTouchUnit = pUnit;
+            mIsFinish = false;
+            if (mpModel != nullptr) {
+                cOmControl* t0 = mpModel->getOmCtrl();
+                if (t0 != nullptr) {
+                    if (t0->mLot.mAreaMasterNo != 0) {
+                        if (mbAreaMaster) {
+                            mRno = 1;
+                        } else {
+                            MT_CTSTR v0_9 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgSystemLog(), 180u);
+                            uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::getInstance())->newSingletonMenu(static_cast<const MtDTI*>(&uGUISystemMsg::DTI));
+                            if ((mpGUISingleton = t1) != nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu == mpGUISingleton) {
+                                    const MtDTI& t2 = t1->getDTI();
+                                    MT_CTSTR v0_1 = uGUISystemMsg::DTI.mName;
+                                    for (const MtDTI* v0_0 = &t2;;) {
+                                        if (v0_1 != v0_0->mName) {
+                                            if (v0_0->mpParent != nullptr) {
+                                                v0_0 = v0_0->mpParent;
+                                            } else {
+                                                break;
+                                            }
+                                        } else {
+                                            static_cast<uGUISystemMsg*>(mpGUISingleton)->setText(v0_9, -1);
+                                            static_cast<uGUISystemMsg*>(mpGUISingleton)->setDefaultChoicePos(0, -1);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            mRno = 3;
+                        }
+                    } else {
+                        mRno = 1;
+                    }
+                } else {
+                    mRno = 1;
+                }
+            } else {
+                mRno = 1;
+            }
+        }
+    }
+}
+
+void cpOmText::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+}
+
+inline cpOmText::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmText::MyDTI cpOmText::DTI("cpOmText", &::cpOmBase::DTI, 272ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmText::MyDTI::newInstance() const {
+    DDON_STUB("cpOmText::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmWall::getDTI() const {
+    return cpOmWall::DTI;
+}
+
+void* cpOmWall::operator new(size_t sz, u32 align) {
+    return cpOmWall::getAllocator()->memAlloc(sz, align, cpOmWall::DTI.getID());
+}
+
+cpOmWall::cpOmWall() {
+    DDON_STUB("cpOmWall::cpOmWall")
+    /* stub */
+}
+
+cpOmWall::~cpOmWall() {
+    // Approximate from the ELF
+}
+
+__attribute__((weak)) void cpOmWall::move() {
+    DDON_STUB("cpOmWall::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmWall::kill() {
+    DDON_STUB("cpOmWall::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmWall::createProperty(MtPropertyList& s) {
+    DDON_STUB("cpOmWall::createProperty")
+    /* stub */
+}
+
+inline cpOmWall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmWall::MyDTI cpOmWall::DTI("cpOmWall", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmWall::MyDTI::newInstance() const {
+    DDON_STUB("cpOmWall::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmWarehouse::getDTI() const {
+    return cpOmWarehouse::DTI;
+}
+
+void* cpOmWarehouse::operator new(size_t sz, u32 align) {
+    return cpOmWarehouse::getAllocator()->memAlloc(sz, align, cpOmWarehouse::DTI.getID());
+}
+
+cpOmWarehouse::cpOmWarehouse() {
+    DDON_STUB("cpOmWarehouse::cpOmWarehouse")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmWarehouse::move() {
+    DDON_STUB("cpOmWarehouse::move")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmWarehouse::kill() {
+    DDON_STUB("cpOmWarehouse::kill")
+    /* stub */
+}
+
+void cpOmWarehouse::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (mpModel != nullptr) {
+        cOmControl* t0 = mpModel->getOmCtrl();
+        if (t0 != nullptr) {
+            if (t0->mOmID == 522121) {
+                if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_EXTRA_STRAGE_BOX)) {
+                    if (t0->mOmID == 522122) {
+                        if (sItemManager::getInstance()->isUseBaggageStorage()) {
+                            if (pUnit != nullptr) {
+                                if ((pUnit->mUnitId & 8u) != 0) {
+                                    if (mpTouchUnit == nullptr) {
+                                        if (pUnit != mpTouchUnit) {
+                                            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPlayEntry(-1)) {
+                                                mpTouchUnit = pUnit;
+                                                if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_EXTRA_STRAGE_BOX)) {
+                                                    sGame::getInstance()->mDisableActionPlayer = true;
+                                                }
+                                                uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::mpInstance)->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
+                                                mpGUISingleton = t1;
+                                                mpGUIWarehouse = mpGUISingleton;
+                                                mpModel->setMotion(2u, 10.0f, 0.0f, 1.0f, 0u);
+                                            } else {
+                                                mpModel->requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            sGUI* t3 = sGUI::getInstance();
+                            static_cast<sGUIExt*>(t3)->requestAnnounce(static_cast<sGUIExt*>(t3)->getMsgFromIdxInfo(static_cast<sGUIExt*>(t3)->getMsgCommonDialog(), 454u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+                            mpModel->requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                        }
+                    } else {
+                        if (pUnit != nullptr) {
+                            if ((pUnit->mUnitId & 8u) != 0) {
+                                if (mpTouchUnit == nullptr) {
+                                    if (pUnit != mpTouchUnit) {
+                                        if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPlayEntry(-1)) {
+                                            mpTouchUnit = pUnit;
+                                            if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_EXTRA_STRAGE_BOX)) {
+                                                sGame::getInstance()->mDisableActionPlayer = true;
+                                            }
+                                            uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::mpInstance)->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
+                                            mpGUISingleton = t1;
+                                            mpGUIWarehouse = mpGUISingleton;
+                                            mpModel->setMotion(2u, 10.0f, 0.0f, 1.0f, 0u);
+                                        } else {
+                                            mpModel->requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    sGUI* t2 = sGUI::getInstance();
+                    static_cast<sGUIExt*>(t2)->requestAnnounce(static_cast<sGUIExt*>(t2)->getMsgFromIdxInfo(static_cast<sGUIExt*>(t2)->getMsgCommonDialog(), 397u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+                    mpModel->requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                }
+            } else {
+                if (t0->mOmID == 522122) {
+                    if (sItemManager::getInstance()->isUseBaggageStorage()) {
+                        if (pUnit != nullptr) {
+                            if ((pUnit->mUnitId & 8u) != 0) {
+                                if (mpTouchUnit == nullptr) {
+                                    if (pUnit != mpTouchUnit) {
+                                        if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPlayEntry(-1)) {
+                                            mpTouchUnit = pUnit;
+                                            if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_EXTRA_STRAGE_BOX)) {
+                                                sGame::getInstance()->mDisableActionPlayer = true;
+                                            }
+                                            uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::mpInstance)->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
+                                            mpGUISingleton = t1;
+                                            mpGUIWarehouse = mpGUISingleton;
+                                            mpModel->setMotion(2u, 10.0f, 0.0f, 1.0f, 0u);
+                                        } else {
+                                            mpModel->requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        sGUI* t3 = sGUI::getInstance();
+                        static_cast<sGUIExt*>(t3)->requestAnnounce(static_cast<sGUIExt*>(t3)->getMsgFromIdxInfo(static_cast<sGUIExt*>(t3)->getMsgCommonDialog(), 454u), 1u, static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), 0u, 0u, true);
+                        mpModel->requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                    }
+                } else {
+                    if (pUnit != nullptr) {
+                        if ((pUnit->mUnitId & 8u) != 0) {
+                            if (mpTouchUnit == nullptr) {
+                                if (pUnit != mpTouchUnit) {
+                                    if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isPlayEntry(-1)) {
+                                        mpTouchUnit = pUnit;
+                                        if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_EXTRA_STRAGE_BOX)) {
+                                            sGame::getInstance()->mDisableActionPlayer = true;
+                                        }
+                                        uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::mpInstance)->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
+                                        mpGUISingleton = t1;
+                                        mpGUIWarehouse = mpGUISingleton;
+                                        mpModel->setMotion(2u, 10.0f, 0.0f, 1.0f, 0u);
+                                    } else {
+                                        mpModel->requestReleaseTouch(pUnit, nDDOModel::TOUCH_RELEASE_FINISH);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void cpOmWarehouse::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    if (mpTouchUnit != nullptr) {
+        mpModel->setMotion(3u, 10.0f, 0.0f, 1.0f, 0u);
+    }
+    mpTouchUnit = nullptr;
+    sGame::getInstance()->mDisableActionPlayer = false;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mpGUIWarehouse = nullptr;
+}
+
+void cpOmWarehouse::cancelTouch() {
+    finishTouch(nDDOModel::TOUCH_RELEASE_NOT_FOUND);
+}
+
+void cpOmWarehouse::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel != nullptr) {
+        if (!mpModel->isEnable()) {
+            mpModel = nullptr;
+        }
+    }
+    if (mpTouchUnit != nullptr) {
+        if (!mpTouchUnit->isEnable()) {
+            mpTouchUnit = nullptr;
+        }
+    }
+    if (mpGUISingleton != nullptr) {
+        if (!mpGUISingleton->isEnable()) {
+            mpGUISingleton = nullptr;
+        }
+    }
+    if (mpGUIWarehouse != nullptr) {
+        if (!mpGUIWarehouse->isEnable()) {
+            mpGUIWarehouse = nullptr;
+        }
+    }
+}
+
+inline cpOmWarehouse::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmWarehouse::MyDTI cpOmWarehouse::DTI("cpOmWarehouse", &::cpOmBase::DTI, 256ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmWarehouse::MyDTI::newInstance() const {
+    DDON_STUB("cpOmWarehouse::MyDTI::newInstance")
+    return nullptr;
+}
+
+const MtDTI& cpOmWarp::getDTI() const {
+    return cpOmWarp::DTI;
+}
+
+void* cpOmWarp::operator new(size_t sz, u32 align) {
+    return cpOmWarp::getAllocator()->memAlloc(sz, align, cpOmWarp::DTI.getID());
+}
+
+cpOmWarp::cpOmWarp() {
+    DDON_STUB("cpOmWarp::cpOmWarp")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmWarp::kill() {
+    DDON_STUB("cpOmWarp::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmWarp::setup() {
+    DDON_STUB("cpOmWarp::setup")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmWarp::move() {
+    DDON_STUB("cpOmWarp::move")
+    /* stub */
+}
+
+void cpOmWarp::updatePtr() {
+    this->cpComponent::updatePtr();
+    if (mpModel != nullptr) {
+        if (!mpModel->isEnable()) {
+            mpModel = nullptr;
+        }
+    }
+    if (this->cpOmBase::mpTouchUnit != nullptr) {
+        if (!this->cpOmBase::mpTouchUnit->isEnable()) {
+            this->cpOmBase::mpTouchUnit = nullptr;
+        }
+    }
+    if (mpGUISingleton != nullptr) {
+        if (!mpGUISingleton->isEnable()) {
+            mpGUISingleton = nullptr;
+        }
+    }
+    if (mpTouchUnit != nullptr) {
+        if (!mpTouchUnit->isEnable()) {
+            mpTouchUnit = nullptr;
+        }
+    }
+}
+
+__attribute__((weak)) void cpOmWarp::getStageName(MtString& stgName, u8& recLv, const cpOmWarp::stWarpParam* param) {
+    DDON_STUB("cpOmWarp::getStageName")
+    /* stub */
+}
+
+void cpOmWarp::jumpStage(u32 stageNo, u32 startPos) {
+    // Approximate from the ELF
+    if (sArea::getInstance()->mpArea[2] == nullptr) {
+        return;
+    }
+    if (sGame::getInstance()->mStageNo == static_cast<int>(stageNo)) {
+        static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestWarp(static_cast<s32>(startPos), 3u);
+    } else {
+        if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isEnableStageJumpSce(static_cast<s32>(stageNo))) {
+            if (static_cast<sAreaExt*>(sArea::getInstance())->isExistStage(static_cast<s32>(stageNo))) {
+                static_cast<sGUIExt*>(sGUI::getInstance())->setLoadingAreaNo(static_cast<s32>(stageNo), static_cast<s32>(startPos), false);
+                static_cast<aStage*>(sArea::getInstance()->mpArea[2])->requestStageJump(static_cast<s32>(stageNo), startPos, 0u, false);
+            }
+        }
+    }
+}
+
+__attribute__((weak)) void cpOmWarp::setTouch(uDDOModel* pUnit) {
+    DDON_STUB("cpOmWarp::setTouch")
+    /* stub */
+}
+
+void cpOmWarp::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mRno = 0;
+}
+
+void cpOmWarp::cancelTouch() {
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpModel->uDDOModel::requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_NONE);
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mRno = 0;
+}
+
+__attribute__((weak)) void cpOmWarp::updateDispKey() {
+    DDON_STUB("cpOmWarp::updateDispKey")
+    /* stub */
+}
+
+__attribute__((weak)) bool cpOmWarp::IsValidWarpParam(const cpOmWarp::stWarpParam& warpParam) {
+    DDON_STUB("cpOmWarp::IsValidWarpParam")
+    return {};
+}
+
+const cpOmWarp::stWarpParam* cpOmWarp::getWarpParam(u32 warpIndex) const {
+    if (warpIndex < mWarpNum) {
+        return &mWarpParam[warpIndex];
+    } else {
+        return nullptr;
+    }
+}
+
+bool cpOmWarp::isEnableStageJump() {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isPartyLarge(true)) {
+        if (mWarpNum == 0) {
+            return true;
+        }
+    } else {
+        if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isEnableStageJump(false)) {
+            reqText(0u, 138u, 0u);
+            return false;
+        } else {
+            return true;
+        }
+    }
+    u32 i = 0;
+    do {
+        if (!static_cast<aStage*>(sArea::getInstance()->mpArea[2])->isEnableStageJumpSce(static_cast<s32>(mWarpParam[i].mStageNo))) {
+            reqText(0u, 373u, 0u);
+            return false;
+        }
+        i += 1u;
+    } while (i < mWarpNum);
+    return true;
+}
+
+inline cpOmWarp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmWarp::MyDTI cpOmWarp::DTI("cpOmWarp", &::cpOmBaseEx::DTI, 512ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmWarp::MyDTI::newInstance() const {
+    DDON_STUB("cpOmWarp::MyDTI::newInstance")
+    return nullptr;
+}
+
+cpOmAloneWarp::~cpOmAloneWarp() {
+}
+
+const MtDTI& cpOmWeatherNews::getDTI() const {
+    return cpOmWeatherNews::DTI;
+}
+
+void* cpOmWeatherNews::operator new(size_t sz, u32 align) {
+    return cpOmWeatherNews::getAllocator()->memAlloc(sz, align, cpOmWeatherNews::DTI.getID());
+}
+
+cpOmWeatherNews::cpOmWeatherNews() {
+    DDON_STUB("cpOmWeatherNews::cpOmWeatherNews")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmWeatherNews::kill() {
+    DDON_STUB("cpOmWeatherNews::kill")
+    /* stub */
+}
+
+__attribute__((weak)) void cpOmWeatherNews::move() {
+    DDON_STUB("cpOmWeatherNews::move")
+    /* stub */
+}
+
+void cpOmWeatherNews::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
+    if (mpModel != nullptr) {
+        if (mpModel->getOmCtrl() != nullptr) {
+            if (pUnit != nullptr) {
+                if ((pUnit->mUnitId & 8u) != 0) {
+                    if (mpTouchUnit == nullptr) {
+                        if (pUnit != mpTouchUnit) {
+                            mpTouchUnit = pUnit;
+                            mRno = 2;
+                        } else {
+                            mRno = 7;
+                        }
+                    } else {
+                        mRno = 7;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void cpOmWeatherNews::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE type) {
+    if (mpModel == nullptr) {
+        return;
+    }
+    mpTouchUnit = nullptr;
+    if (mpGUISingleton != nullptr) {
+        if (mpGUISingleton == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    mpGUISingleton = nullptr;
+    mRno = 1;
+}
+
+inline cpOmWeatherNews::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cpOmWeatherNews::MyDTI cpOmWeatherNews::DTI("cpOmWeatherNews", &::cpOmBase::DTI, 272ul, 0u, 0u);
+
+__attribute__((weak)) MtObject* cpOmWeatherNews::MyDTI::newInstance() const {
+    DDON_STUB("cpOmWeatherNews::MyDTI::newInstance")
+    return nullptr;
+}
 

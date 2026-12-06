@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <net.h>
+#include <string.h>
 #include "MtNetPS4PsnSocket.h"
 #include "MtNetDevice.h"
 #include "MtNetObject.h"

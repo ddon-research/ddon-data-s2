@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "cCameraGameNml.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -32,10 +33,15 @@
 #include "uCameraGame.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uHuman.h"
 #include "uPlayer.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+cCamExParamNml2::~cCamExParamNml2() {
+    // Approximate from the ELF
+}
 
 const MtDTI& cCamExParamNml::getDTI() const {
     return cCamExParamNml::DTI;
@@ -158,10 +164,6 @@ void cCamExParamNml2::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mRotateXOffsetUpY", &mRotateXOffsetUpY, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mRotateXOffsetDown", &mRotateXOffsetDown, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mRotateXOffsetDownY", &mRotateXOffsetDownY, 0u, 0u);
-}
-
-cCamExParamNml2::~cCamExParamNml2() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cCamExParamNml2::copy(const cCamExParam* pParam) {

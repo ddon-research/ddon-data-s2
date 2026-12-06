@@ -41,14 +41,20 @@ namespace nPhysics {
 namespace nPhysics { struct AABB; }
 namespace nPhysics { struct COLLISION_INFORMATION; }
 namespace nPhysics { struct CONSTRAINT; }
+namespace nPhysics { struct CONSTRAINT_CACHE; }
 namespace nPhysics { struct CONSTRAINT_CACHE2; }
 namespace nPhysics { struct CONSTRAINT_HEADER; }
+namespace nPhysics { struct CONTACT; }
 namespace nPhysics { struct CONTACT_INFO; }
+namespace nPhysics { class CONTACT_PAIR; }
+namespace nPhysics { struct CONTACT_PAIR_HEADER; }
 namespace nPhysics { struct CONTACT_UPDATE_PARAMETER; }
 namespace nPhysics { struct CURRENT_RIGID_BODY_DATA; }
 namespace nPhysics { struct DELTA_VELOCITY; }
 namespace nPhysics { struct INITIALIZE_PARAMETER; }
+namespace nPhysics { struct ORDERED_ID; }
 namespace nPhysics { struct RIGID_BODY_DATA; }
+namespace nPhysics { struct RIGID_BODY_ID; }
 namespace nPhysics { struct RIGID_BODY_INFORMATION; }
 namespace nPhysics { struct RIGID_BODY_STATUS; }
 namespace nPhysics { struct SOLVER_CONFIG; }
@@ -111,6 +117,15 @@ namespace nPhysics {
 }  // namespace nPhysics
 
 namespace nPhysics {
+    struct CONSTRAINT_CACHE
+    {
+    public:
+        nPhysics::Math::Vector3 Axis;  // offset: 0x0
+        nPhysics::Math::Vector3 CrossAxisMass[2];  // offset: 0x10
+    };
+}  // namespace nPhysics
+
+namespace nPhysics {
     struct CONSTRAINT_CACHE2
     {
     public:
@@ -145,6 +160,19 @@ namespace nPhysics {
 }  // namespace nPhysics
 
 namespace nPhysics {
+    struct CONTACT
+    {
+    public:
+        void set_contact_info(const nPhysics::CONTACT_INFO& contact_info, const nPhysics::Math::Vector3& relative_velocity);
+        void merge_contact_info(const nPhysics::CONTACT_INFO& contact_info, const nPhysics::Math::Vector3& relative_velocity);
+        f32 get_contact_force() const;
+        void operator=(const nPhysics::CONTACT& source);
+    public:
+        nPhysics::CONSTRAINT_CACHE ConstraintCache[3];  // offset: 0x0
+    };
+}  // namespace nPhysics
+
+namespace nPhysics {
     struct CONTACT_INFO
     {
     public:
@@ -157,6 +185,29 @@ namespace nPhysics {
         u32 MaterialNo2 : 16;  // offset: 0x1c
         MtFloat3A Normal;  // offset: 0x20
         nPhysics::CUBE_MAP_ID CubeMapID;  // offset: 0x2c
+    };
+}  // namespace nPhysics
+
+namespace nPhysics {
+    struct CONTACT_PAIR_HEADER
+    {
+    public:
+        u32 RigidBodyID1;  // offset: 0x0
+        u32 RigidBodyID2;  // offset: 0x4
+        union
+        {
+        public:
+            u32 ClearValue;  // offset: 0x0
+            struct
+            {
+            public:
+                u32 ContactKeepCount : 24;  // offset: 0x0
+                u32 FunctionID : 4;  // offset: 0x0
+                u32 NumContact : 4;  // offset: 0x0
+            };  // offset: 0x0
+        };  // offset: 0x8
+        s32 MaterialNo1 : 16;  // offset: 0xc
+        s32 MaterialNo2 : 16;  // offset: 0xc
     };
 }  // namespace nPhysics
 
@@ -200,6 +251,16 @@ namespace nPhysics {
 }  // namespace nPhysics
 
 namespace nPhysics {
+    struct ORDERED_ID
+    {
+    public:
+        u32 ID;  // offset: 0x0
+        u16 RigidBodyID1;  // offset: 0x4
+        u16 RigidBodyID2;  // offset: 0x6
+    };
+}  // namespace nPhysics
+
+namespace nPhysics {
     struct RIGID_BODY_DATA
     {
     public:
@@ -219,6 +280,15 @@ namespace nPhysics {
         nPhysics::Math::Quaternion Rotation;  // offset: 0x10
         nPhysics::Math::Vector3 LinearVelocity;  // offset: 0x20
         nPhysics::Math::Vector3 AngularVelocity;  // offset: 0x30
+    };
+}  // namespace nPhysics
+
+namespace nPhysics {
+    struct RIGID_BODY_ID
+    {
+    public:
+        u16 RigidBodyID1;  // offset: 0x0
+        u16 RigidBodyID2;  // offset: 0x2
     };
 }  // namespace nPhysics
 
@@ -507,6 +577,50 @@ namespace nPhysics {
         f32 DampingPower;  // offset: 0x174
         u32 Attribute;  // offset: 0x178
         f32 reserve[1];  // offset: 0x17c
+    };
+}  // namespace nPhysics
+
+namespace nPhysics {
+    class CONTACT_PAIR
+    {
+    public:
+        void update(const nPhysics::RIGID_BODY_DATA& rigid_body1, const nPhysics::RIGID_BODY_DATA& rigid_body2, const nPhysics::CONTACT_UPDATE_PARAMETER& parameter);
+        void add_contact(const nPhysics::RIGID_BODY_DATA& rigid_body1, const nPhysics::RIGID_BODY_DATA& rigid_body2, const nPhysics::CONTACT_INFO& contact_info, const nPhysics::CONTACT_UPDATE_PARAMETER& parameter);
+        void copy(const u32 source_index, const u32 destination_index);
+        u32 get_num_contact() const;
+        u32 get_function_id() const;
+        u32 get_contact_keep_count() const;
+        u32 get_rigid_body_id1() const;
+        u32 get_rigid_body_id2() const;
+        s32 get_material_no1() const;
+        s32 get_material_no2() const;
+        f32 get_penetration_depth(const u32) const;
+        f32 get_inverse_mass1() const;
+        f32 get_inverse_mass2() const;
+        u32 get_judge_friction_value() const;
+        void clear();
+        void set_num_contact(const u32 num);
+        void set_function_id(const u32 id);
+        void increment_contact_keep_count();
+        void set_combined_friction(const nPhysics::Math::Vector4& friction);
+        void set_rigid_body_id1(const u32 id);
+        void set_rigid_body_id2(const u32 id);
+        void set_material_no1(const s32 no);
+        void set_material_no2(const s32 no);
+        void set_penetration_depth(const u32 index, const f32 depth);
+        void set_inverse_mass1(const f32 inverse_mass);
+        void set_inverse_mass2(const f32 inverse_mass);
+        void set_judge_friction_value(const u32 value);
+    public:
+        nPhysics::CONTACT_PAIR_HEADER Header;  // offset: 0x0
+        nPhysics::Math::Vector4 CombinedFriction;  // offset: 0x10
+        f32 PenetrationDepth[4];  // offset: 0x20
+        nPhysics::Math::Vector4 Parameter;  // offset: 0x30
+        nPhysics::Math::Vector3 WorldRelativePosition1[4];  // offset: 0x40
+        nPhysics::Math::Vector3 WorldRelativePosition2[4];  // offset: 0x80
+        nPhysics::CONTACT Contact[4];  // offset: 0xc0
+        nPhysics::Math::Vector3 LocalPosition1[4];  // offset: 0x300
+        nPhysics::Math::Vector3 LocalPosition2[4];  // offset: 0x340
     };
 }  // namespace nPhysics
 

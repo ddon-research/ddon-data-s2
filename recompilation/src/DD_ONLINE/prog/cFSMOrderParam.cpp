@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cFSMOrderParam.h"
 #include "Protocol/PacketData/Enemy.h"
 #include "../../MT/MtAllocator.h"
@@ -87,176 +88,179 @@ const MtDTI& cFSMOrderParamBGMRequest::getDTI() const {
 }
 
 void cFSMOrderParamBGMRequest::setRequestEditType(u32 editType) {
-    // Approximate from the ELF
     mBgmRequestEditType = editType;
     if (editType == 31) {
         mBgmRequestType = 6;
-        return;
-    }
-    if (editType > 2u) {
-        mBgmRequestType = 2;
     } else {
-        mBgmRequestNo = 0;
-    }
-    switch (editType) {
-        case 0:
-        {
-            mBgmRequestType = 0;
-            return;
+        if (editType > 2u) {
+            mBgmRequestType = 2;
+        } else {
+            mBgmRequestNo = 0;
         }
-        case 1:
-        {
-            mBgmRequestType = 1;
-            return;
-        }
-        case 2:
-        {
-            mBgmRequestType = 3;
-            return;
-        }
-        case 3:
-        {
-            mBgmRequestNo = 20;
-            return;
-        }
-        case 4:
-        {
-            mBgmRequestNo = 25;
-            return;
-        }
-        case 5:
-        {
-            mBgmRequestNo = 30;
-            return;
-        }
-        case 6:
-        {
-            mBgmRequestNo = 35;
-            return;
-        }
-        case 7:
-        {
-            mBgmRequestNo = 40;
-            return;
-        }
-        case 8:
-        {
-            mBgmRequestNo = 45;
-            return;
-        }
-        case 9:
-        {
-            mBgmRequestNo = 50;
-            return;
-        }
-        case 10:
-        {
-            mBgmRequestNo = 55;
-            return;
-        }
-        case 11:
-        {
-            mBgmRequestNo = 60;
-            return;
-        }
-        case 12:
-        {
-            mBgmRequestNo = 65;
-            return;
-        }
-        case 13:
-        {
-            mBgmRequestNo = 66;
-            return;
-        }
-        case 14:
-        {
-            mBgmRequestNo = 67;
-            return;
-        }
-        case 15:
-        {
-            mBgmRequestNo = 68;
-            return;
-        }
-        case 16:
-        {
-            mBgmRequestNo = 70;
-            return;
-        }
-        case 17:
-        {
-            mBgmRequestNo = 71;
-            return;
-        }
-        case 18:
-        {
-            mBgmRequestNo = 72;
-            return;
-        }
-        case 19:
-        {
-            mBgmRequestNo = 73;
-            return;
-        }
-        case 20:
-        {
-            mBgmRequestNo = 75;
-            return;
-        }
-        case 21:
-        {
-            mBgmRequestNo = 31;
-            return;
-        }
-        case 22:
-        {
-            mBgmRequestNo = 56;
-            return;
-        }
-        case 24:
-        {
-            mBgmRequestNo = 80;
-            return;
-        }
-        case 25:
-        {
-            mBgmRequestNo = 85;
-            return;
-        }
-        case 26:
-        {
-            mBgmRequestType = 4;
-            return;
-        }
-        case 27:
-        {
-            mBgmRequestType = 5;
-            return;
-        }
-        case 28:
-        {
-            mBgmRequestNo = 81;
-            return;
-        }
-        case 29:
-        {
-            mBgmRequestNo = 76;
-            return;
-        }
-        case 30:
-        {
-            mBgmRequestNo = 82;
-            break;
-        }
-        case 32:
-        {
-            mBgmRequestType = 7;
-            return;
-        }
-        default:
-        {
-            break;
+        switch (editType) {
+            case 0:
+            {
+                mBgmRequestType = 0;
+                break;
+            }
+            case 1:
+            {
+                mBgmRequestType = 1;
+                break;
+            }
+            case 2:
+            {
+                mBgmRequestType = 3;
+                break;
+            }
+            case 3:
+            {
+                mBgmRequestNo = 20;
+                break;
+            }
+            case 4:
+            {
+                mBgmRequestNo = 25;
+                break;
+            }
+            case 5:
+            {
+                mBgmRequestNo = 30;
+                break;
+            }
+            case 6:
+            {
+                mBgmRequestNo = 35;
+                break;
+            }
+            case 7:
+            {
+                mBgmRequestNo = 40;
+                break;
+            }
+            case 8:
+            {
+                mBgmRequestNo = 45;
+                break;
+            }
+            case 9:
+            {
+                mBgmRequestNo = 50;
+                break;
+            }
+            case 10:
+            {
+                mBgmRequestNo = 55;
+                break;
+            }
+            case 11:
+            {
+                mBgmRequestNo = 60;
+                break;
+            }
+            case 12:
+            {
+                mBgmRequestNo = 65;
+                break;
+            }
+            case 13:
+            {
+                mBgmRequestNo = 66;
+                break;
+            }
+            case 14:
+            {
+                mBgmRequestNo = 67;
+                break;
+            }
+            case 15:
+            {
+                mBgmRequestNo = 68;
+                break;
+            }
+            case 16:
+            {
+                mBgmRequestNo = 70;
+                break;
+            }
+            case 17:
+            {
+                mBgmRequestNo = 71;
+                break;
+            }
+            case 18:
+            {
+                mBgmRequestNo = 72;
+                break;
+            }
+            case 19:
+            {
+                mBgmRequestNo = 73;
+                break;
+            }
+            case 20:
+            {
+                mBgmRequestNo = 75;
+                break;
+            }
+            case 21:
+            {
+                mBgmRequestNo = 31;
+                break;
+            }
+            case 22:
+            {
+                mBgmRequestNo = 56;
+                break;
+            }
+            case 23:
+            {
+                break;
+            }
+            case 24:
+            {
+                mBgmRequestNo = 80;
+                break;
+            }
+            case 25:
+            {
+                mBgmRequestNo = 85;
+                break;
+            }
+            case 26:
+            {
+                mBgmRequestType = 4;
+                break;
+            }
+            case 27:
+            {
+                mBgmRequestType = 5;
+                break;
+            }
+            case 28:
+            {
+                mBgmRequestNo = 81;
+                break;
+            }
+            case 29:
+            {
+                mBgmRequestNo = 76;
+                break;
+            }
+            case 30:
+            {
+                mBgmRequestNo = 82;
+                break;
+            }
+            case 32:
+            {
+                mBgmRequestType = 7;
+                break;
+            }
+            default:
+            {
+                break;
+            }
         }
     }
 }

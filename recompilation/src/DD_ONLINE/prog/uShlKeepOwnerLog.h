@@ -235,6 +235,10 @@ inline void* cShlParamKeepLog::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cShlParamKeepLog::DTI)->memAlloc(sz, align, ::cShlParamKeepLog::DTI.::MtDTI::getID());
 }
 
+inline void cShlParamKeepLog::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cShlParamKeepLog::DTI)->memFree(p_addr);
+}
+
 inline void uShlKeepOwnerLog::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uShlKeepOwnerLog::DTI)->memFree(p_addr);
 }

@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
+#include <ymath.h>
 #include "uShlEmMultiLock.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -24,6 +26,7 @@
 #include "sSetManager.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
+#include "uEnemy.h"
 #include "../../XFramework/uModel.h"
 #include "uShlBase.h"
 #include "uShlGenerator.h"
@@ -66,7 +69,6 @@ inline cShlParamMultiLock::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cShlParamMultiLock::MyDTI cShlParamMultiLock::DTI("cShlParamMultiLock", &::cShlParamGenerator::DTI, 608ul, 0u, 0u);
 
 MtObject* cShlParamMultiLock::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cShlParamMultiLock;
 }
 
@@ -164,7 +166,7 @@ void uShlEmMultiLock::setup() {
     // Approximate from the ELF
     this->uShlGenerator::setup();
     if (getShlParamBase() != nullptr) {
-        mNoCalcTgtDir = static_cast<bool>(*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(getShlParamBase()) + 396));
+        mNoCalcTgtDir = *reinterpret_cast<const bool*>(reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(getShlParamBase()) + 396));
         mLockNum = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 400);
     }
     if (mpOwner == nullptr) {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIBazaarPopPriceSetting.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -309,7 +310,6 @@ u32 uGUIBazaarPopPriceSetting::evCtrlDecideMenu(cControl::Message* msg) {
                 }
             }
         }
-        return 0;
     } else {
         mpMenuCtrl->setFocus(false);
         mpDecToCanCtrl->setFocus(false);
@@ -350,8 +350,8 @@ u32 uGUIBazaarPopPriceSetting::evCtrlDecideMenu(cControl::Message* msg) {
                 setInputEvent(66u);
             }
         }
-        return 0;
     }
+    return 0;
 }
 
 u32 uGUIBazaarPopPriceSetting::evCtrlCancelMenu(cControl::Message* msg) {

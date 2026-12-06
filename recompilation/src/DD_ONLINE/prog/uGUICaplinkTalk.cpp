@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include <string.h>
 #include "uGUICaplinkTalk.h"
 #include "../../MT/MtAllocator.h"
@@ -14,6 +15,7 @@
 #include "../../XFramework/cCaplinkChatGroupMemberListGet.h"
 #include "../../XFramework/cCaplinkContext.h"
 #include "../../XFramework/cCaplinkDataDef.h"
+#include "../../XFramework/cCaplinkUserProfileGet.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
@@ -97,9 +99,49 @@ void uGUICaplinkTalk::draw(cDraw* pDraw) {
     this->uGUIBase::draw(pDraw);
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::setMemberListInfo(s32 id_type, MT_CTSTR id) {
-    DDON_STUB("uGUICaplinkTalk::setMemberListInfo")
-    /* stub */
+void uGUICaplinkTalk::setMemberListInfo(s32 id_type, MT_CTSTR id) {
+    // Approximate from the ELF
+    sCaplinkManager* t0 = sCaplinkManager::getInstance();
+    u32 t1 = t0->getGroupChatIndex(static_cast<signed char>(id_type), id);
+    if (t1 < t0->mGroupChatData.mLength) {
+        MtObject* t3 = t0->mGroupChatData.mpArray[static_cast<int>(t1)];
+        if (t3 != nullptr) {
+            snprintf(&mGroupData.mId[0], 33ul, "%s", &static_cast<sCaplinkManager::cGroupChatData*>(t3)->mId[0]);
+            snprintf(&mGroupData.mGroupName[0], 81ul, "%s", &static_cast<sCaplinkManager::cGroupChatData*>(t3)->mGroupName[0]);
+            snprintf(&mGroupData.mOwnerUniqueId[0], 33ul, "%s", &static_cast<sCaplinkManager::cGroupChatData*>(t3)->mOwnerUniqueId[0]);
+            snprintf(&mGroupData.mOwnerNickname[0], 81ul, "%s", &static_cast<sCaplinkManager::cGroupChatData*>(t3)->mOwnerNickname[0]);
+            mGroupData.mOwnerIconIndex = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mOwnerIconIndex;
+            mGroupData.mUpdatedAt.mYear = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mYear;
+            mGroupData.mUpdatedAt.mMonth = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mMonth;
+            mGroupData.mUpdatedAt.mDay = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mDay;
+            mGroupData.mUpdatedAt.mHour = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mHour;
+            mGroupData.mUpdatedAt.mMin = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mMin;
+            mGroupData.mUpdatedAt.mSec = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mUpdatedAt.mSec;
+            mGroupData.mGroupSkinId = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mGroupSkinId;
+            mGroupData.mLastChatId = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mLastChatId;
+            mGroupData.mReadChatId = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mReadChatId;
+            mGroupData.mMemberTotal = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mMemberTotal;
+            mGroupData.mMemberLimit = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mMemberLimit;
+            s8 t4 = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mIdType;
+            mGroupData.mIdType = t4;
+            mGroupData.mStatus = static_cast<sCaplinkManager::cGroupChatData*>(t3)->mStatus;
+            size_t t5 = strlen(&mGroupData.mId[0]);
+            mChatId.mLength = (static_cast<int>(t5) <= 32) ? static_cast<unsigned int>(t5) : 32u;
+            if (((static_cast<int>(t5) <= 32) ? static_cast<unsigned int>(t5) : 32u) != 0) {
+                memcpy(static_cast<void*>(&mChatId.mStr[0]), static_cast<const void*>(&mGroupData.mId[0]), static_cast<size_t>((static_cast<int>(t5) <= 32) ? static_cast<unsigned int>(t5) : 32u));
+                mChatId.mStr[(static_cast<int>(t5) <= 32) ? static_cast<unsigned int>(t5) : 32u] = 0;
+                mChatIdType = mGroupData.mIdType;
+            } else {
+                mChatId.mStr[0] = 0;
+                mChatIdType = t4;
+            }
+            mMode = 1;
+        } else {
+            mMode = 1;
+        }
+    } else {
+        mMode = 1;
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkTalk::setFlowId(u32 flow_id, bool isInit) {
@@ -311,10 +353,10 @@ void uGUICaplinkTalk::setupMemberListItem(u32 list_index, u32 index) {
                 MtObject* t1 = sCaplinkManager::getInstance()->mChatGroupMemberListGetAns.mUserInfoTbl.mpArray[index];
                 if (t1 != nullptr) {
                     setInstanceVisible(static_cast<cGUIInstance*>(mMain.mMember[list_index].mpInstNull), true);
-                    mMain.mMember[list_index].mProfIcon.request(reinterpret_cast<MT_CTSTR>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 122))));
-                    setObjectMessageFit(mMain.mMember[list_index].mpObjMsgName, reinterpret_cast<MT_CTSTR>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 41))), 81ul);
-                    setObjectMessageFit(mMain.mMember[list_index].mpObjMsgPass, reinterpret_cast<MT_CTSTR>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 8))), 33ul);
-                    if (strcmp(&mGroupData.mOwnerUniqueId[0], reinterpret_cast<const char*>(&(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 8)))) == 0) {
+                    mMain.mMember[list_index].mProfIcon.request(&static_cast<nCaplink::cUserBaseInfo*>(t1)->mIconNormalUrl[0]);
+                    setObjectMessageFit(mMain.mMember[list_index].mpObjMsgName, &static_cast<nCaplink::cUserBaseInfo*>(t1)->mNickname[0], 81ul);
+                    setObjectMessageFit(mMain.mMember[list_index].mpObjMsgPass, &static_cast<nCaplink::cUserBaseInfo*>(t1)->mUniqueId[0], 33ul);
+                    if (strcmp(&mGroupData.mOwnerUniqueId[0], &static_cast<nCaplink::cUserBaseInfo*>(t1)->mUniqueId[0]) == 0) {
                         mMain.mMember[list_index].mIcon.setStatus(4u);
                         if (mMain.mMember[list_index].mIcon.mpInstance != nullptr) {
                             mMain.mMember[list_index].mIcon.mpInstance->setVisible(true);

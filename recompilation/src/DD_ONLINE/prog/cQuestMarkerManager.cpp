@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cQuestMarkerManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -14,6 +15,8 @@
 #include "../../XFramework/cArea.h"
 #include "cEndContentsManager.h"
 #include "cGUIFloorManager.h"
+#include "cQuestEventArg.h"
+#include "cQuestEventManager.h"
 #include "cQuestFunctionManagerBAse.h"
 #include "cQuestTask.h"
 #include "../../XFramework/cResource.h"
@@ -33,6 +36,9 @@
 #include "sNpcManager.h"
 #include "sPlayerManager.h"
 #include "sQuestManagerExt.h"
+#include "../../XFramework/uBaseModel.h"
+#include "uCharacter.h"
+#include "uControl.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uNpc.h"

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "uShlHoming.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -11,6 +12,8 @@
 #include "../../MT/MtRandom.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
+#include "cpLockOn.h"
+#include "cpObjCollision.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "sLockOnManager.h"
@@ -20,6 +23,10 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+cShlParamJob08CS12Npc::~cShlParamJob08CS12Npc() {
+    // Approximate from the ELF
+}
 
 const MtDTI& cShlParamHoming::getDTI() const {
     return cShlParamHoming::DTI;
@@ -93,10 +100,6 @@ MtDTI& cShlParamJob08CS12Npc::getShlDTI() const {
     return uShlJob08CS12Npc::DTI;
 }
 
-cShlParamJob08CS12Npc::~cShlParamJob08CS12Npc() {
-    // Approximate from the ELF
-}
-
 void cShlParamJob08CS12Npc::createProperty(MtPropertyList& s) {
     this->cShlParamHoming::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "objHitShlNo", &objHitShlNo, 0u, 0u);
@@ -140,6 +143,11 @@ cShlParamJob08CS12Npc::MyDTI cShlParamJob08CS12Npc::DTI("cShlParamJob08CS12Npc",
 
 __attribute__((weak)) MtObject* cShlParamJob08CS12Npc::MyDTI::newInstance() const {
     return new (MtMemoryAllocator::getAllocator(cShlParamJob08CS12Npc::DTI)->memAlloc(sizeof(cShlParamJob08CS12Npc), 16u, cShlParamJob08CS12Npc::DTI.getID())) cShlParamJob08CS12Npc;
+}
+
+uShlJob08CS12Npc::~uShlJob08CS12Npc() {
+    DDON_STUB("uShlJob08CS12Npc::~uShlJob08CS12Npc")
+    /* stub */
 }
 
 const MtDTI& uShlHoming::getDTI() const {
@@ -211,11 +219,6 @@ MtObject* uShlHoming::MyDTI::newInstance() const {
 
 const MtDTI& uShlJob08CS12Npc::getDTI() const {
     return uShlJob08CS12Npc::DTI;
-}
-
-uShlJob08CS12Npc::~uShlJob08CS12Npc() {
-    DDON_STUB("uShlJob08CS12Npc::~uShlJob08CS12Npc")
-    /* stub */
 }
 
 void uShlJob08CS12Npc::updateSub() {

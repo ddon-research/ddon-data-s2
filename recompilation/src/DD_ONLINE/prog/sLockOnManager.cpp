@@ -3,6 +3,7 @@
 #include <_pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ymath.h>
 #include "sLockOnManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"

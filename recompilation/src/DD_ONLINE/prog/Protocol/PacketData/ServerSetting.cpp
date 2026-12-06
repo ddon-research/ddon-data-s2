@@ -7,6 +7,7 @@
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+#include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "Party.h"
 #include "Server.h"
@@ -27,9 +28,9 @@ inline CDataGameSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 CDataGameSetting::MyDTI CDataGameSetting::DTI("CDataGameSetting", &::CPacketDataBase::DTI, 320ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataGameSetting::MyDTI::newInstance() const {
-    DDON_STUB("CDataGameSetting::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataGameSetting::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) CDataGameSetting;
 }
 
 const MtDTI& CDataLoginSetting::getDTI() const {

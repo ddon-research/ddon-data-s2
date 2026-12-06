@@ -18,6 +18,7 @@ class MtVector3;
 class cTalkMsgData;
 class rSituationMsgCtrl;
 class rSoundStreamRequest;
+class sTalkManager;
 class uDDOModel;
 
 // Declarations
@@ -36,6 +37,7 @@ using u8 = unsigned char;
 
 class cpTalk : public cpComponent
 {
+    friend class sTalkManager;
 public:
     enum
     {

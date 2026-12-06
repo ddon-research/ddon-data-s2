@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <stdlib.h>
+#include <string.h>
 #include "httpPatchFileCtrl.h"
 #include "HttpPatchManager.h"
 #include "../../../../../MT/MtAllocator.h"
@@ -15,11 +18,14 @@
 #include "../../../../../MT/MtThread.h"
 #include "../../xvia/atomic.h"
 #include "../../../../../generated/shared/directory.h"
+#include "../../../../../generated/shared/file.h"
 #include "utility/hash.h"
 #include "httpPatch.h"
+#include "httpPatchTypes.h"
 #include "../network/networkHttpDownloadManager.h"
 #include "../../xvia/path.h"
 #include "utility/requestQueue.h"
+#include "../../../../../generated/shared/thread.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -168,9 +174,53 @@ __attribute__((weak)) void via::module::http_patch::FileController::executeComma
     /* stub */
 }
 
-__attribute__((weak)) via::module::http_patch::FileController::controller_t& via::module::http_patch::FileController::getRequestLink() {
-    DDON_STUB("via::module::http_patch::FileController::getRequestLink")
-    __builtin_unreachable();
+via::module::http_patch::FileController::controller_t& via::module::http_patch::FileController::getRequestLink() {
+    // Approximate from the ELF
+    if (::scePthreadMutexLock(&mGetRequestMutex.mCSection) == 0) {
+        const u32 t1 = FileIORequestQueueSize;
+        if (::scePthreadMutexLock(&mRequestMutex.mCSection) == 0) {
+            for (const s32 ThresholdValue = static_cast<int>(t1 + (static_cast<unsigned int>(static_cast<int>(t1) >> 31) >> 30)) >> 2;;) {
+                via::module::http_patch::FileController::controller_t* req_ptr = mReqestLinkListTop;
+                if (req_ptr != nullptr) {
+                    via::module::http_patch::FileController::LinkList<via::module::http_patch::FileController::Controller>* t3 = req_ptr->next_ptr;
+                    mReqestLinkListTop = t3;
+                    if (mReqestLinkListTop == nullptr) {
+                        mReqestLinkListBottom = nullptr;
+                    }
+                    s32 t4 = mRequestCount;
+                    mRequestCount = t4 - 1;
+                    mBlockFileIOQueue = false;
+                    if (::scePthreadMutexUnlock(&mRequestMutex.mCSection) == 0) {
+                        req_ptr->value.failed.data_ptr = nullptr;
+                        req_ptr->value.failed.this_ptr = nullptr;
+                        req_ptr->value.failed.size = 0;
+                        req_ptr->value.failed.function = nullptr;
+                        if (::scePthreadMutexUnlock(&mGetRequestMutex.mCSection) == 0) {
+                            return *req_ptr;
+                        }
+                    }
+                    ::abort();
+                } else {
+                    mBlockFileIOQueue = true;
+                    if (::scePthreadMutexUnlock(&mRequestMutex.mCSection) != 0) {
+                        ::abort();
+                    }
+                }
+                for (;;) {
+                    s32 t2 = mRequestCount;
+                    if (t2 >= ThresholdValue) {
+                        break;
+                    } else {
+                        ::via::Thread::secSleep(3u);
+                    }
+                }
+                if (::scePthreadMutexLock(&mRequestMutex.mCSection) != 0) {
+                    break;
+                }
+            }
+        }
+    }
+    ::abort();
 }
 
 __attribute__((weak)) void via::module::http_patch::FileController::setRequestLinkNext(const via::module::http_patch::FileController::controller_t& controller_ptr) {

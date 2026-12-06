@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cLightQuestManager.h"
 #include "Protocol/PacketData/Common.h"
 #include "../../MT/MtAllocator.h"

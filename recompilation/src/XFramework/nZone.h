@@ -1459,3 +1459,7 @@ inline void nZone::cContentsPool::operator delete(void* p_addr) {
 inline void nZone::cContentsPool::cContentsList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nZone::cContentsPool::cContentsList::DTI)->memFree(p_addr);
 }
+
+inline void nZone::cLayoutElement::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::nZone::cLayoutElement::DTI)->memFree(p_addr);
+}

@@ -61,6 +61,7 @@ namespace nZone { class ShapeInfoPanel; }
 namespace nZone { class ShapeInfoPoint; }
 namespace nZone { class ShapeInfoSphere; }
 class rAttackParam;
+class rCharacterEditColorDef;
 class rHumanEnemyParam;
 class rJointOrder;
 class rJumpParamTbl;
@@ -142,6 +143,7 @@ class MtDataReader
     friend class nZone::ShapeInfoPoint;
     friend class nZone::ShapeInfoSphere;
     friend class rAttackParam;
+    friend class rCharacterEditColorDef;
     friend class rHumanEnemyParam;
     friend class rJointOrder;
     friend class rJumpParamTbl;

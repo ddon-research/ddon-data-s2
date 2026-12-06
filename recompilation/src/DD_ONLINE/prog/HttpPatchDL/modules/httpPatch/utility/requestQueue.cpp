@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
 #include <kernel.h>
+#include <stdlib.h>
 #include "requestQueue.h"
 #include "../HttpPatchManager.h"
 #include "../../../../../../MT/MtCollisionUtil.h"
@@ -10,9 +12,16 @@
 #include "../../../../../../MT/MtThread.h"
 #include "../../../xvia/atomic.h"
 #include "../httpPatch.h"
+#include "../httpPatchClient.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+via::AutoPerfCounter::AutoPerfCounter(MT_CTSTR mes) {
+}
+
+via::AutoPerfCounter::~AutoPerfCounter() {
+}
 
 __attribute__((noinline)) via::Request::~Request() {
     DDON_STUB("via::Request::~Request")

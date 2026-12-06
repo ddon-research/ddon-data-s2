@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cAISvPathFinding.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
@@ -172,8 +173,17 @@ __attribute__((weak)) bool cAISvNavPathFinding::intersectNode(cAIGraph::Node* pN
 }
 
 __attribute__((weak)) bool cAISvNavPathFinding::intersectNode(cAIGraph::Node* pNode, const MtCapsule& c, bool useWorldOffset) {
-    DDON_STUB("cAISvNavPathFinding::intersectNode")
-    return {};
+    const navCell* t1 = &mpNavCell[pNode->mID];
+    MtVector3 t2 = mpVertex[t1->mpVertexIndex[0]];
+    MtVector3 t3 = mpVertex[t1->mpVertexIndex[1]];
+    MtVector3 t4 = mpVertex[t1->mpVertexIndex[2]];
+        if (useWorldOffset && mEnableWorldOffset) {
+            t2 = t2 + mWorldOffset;
+            t3 = t3 + mWorldOffset;
+            t4 = t4 + mWorldOffset;
+        }
+    MtTriangle tri(t2, t3, t4);
+    return MtCollision::intersect(tri, c);
 }
 
 __attribute__((weak)) bool cAISvNavPathFinding::intersectNode(cAIGraph::Node* pNode, const MtAABB& a, bool useWorldOffset) {

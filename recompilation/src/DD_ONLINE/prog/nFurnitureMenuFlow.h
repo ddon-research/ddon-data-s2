@@ -264,9 +264,7 @@ inline void* nFurnitureMenuFlow::cFurnitureListItems::cItem::operator new(size_t
     return p_addr;
 }
 
-inline nFurnitureMenuFlow::cFurnitureListItems::cItem::cItem() {
-    this->mLayoutId = 0xFFFFFFFF;
-    this->mSortNo = 0;
+inline nFurnitureMenuFlow::cFurnitureListItems::cItem::cItem() : mLayoutId(0xFFFFFFFFu), mSortNo(0u) {
     this->mInfos.::MtArray::mAutoDelete = true;
 }
 

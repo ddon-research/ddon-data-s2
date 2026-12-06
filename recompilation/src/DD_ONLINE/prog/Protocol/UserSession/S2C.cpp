@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "S2C.h"
 #include "../PacketData/Achievement.h"
 #include "../PacketData/AreaMaster.h"
@@ -32,7 +33,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemory.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtStream.h"
@@ -66,6 +66,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ABILITY_SET_NTC::operator d
     ::nUserSession::CPacket_S2C_ABILITY_SET_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ABILITY_SET_NTC::WritePacket(CPacket*, u32, const CContextAcquirementData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ABILITY_SET_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ABILITY_SET_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ABILITY_SET_NTC::MyDTI nUserSession::CPacket_S2C_ABILITY_SET_NTC::DTI("CPacket_S2C_ABILITY_SET_NTC", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
@@ -80,6 +85,11 @@ const MtDTI& nUserSession::CPacket_S2C_ACHIEVEMENT_COMPLETE_NTC::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ACHIEVEMENT_COMPLETE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ACHIEVEMENT_COMPLETE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ACHIEVEMENT_COMPLETE_NTC::WritePacket(CPacket*, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ACHIEVEMENT_COMPLETE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ACHIEVEMENT_COMPLETE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -100,6 +110,11 @@ void* nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::opera
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAchievementFurnitureReward>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -123,6 +138,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LI
     ::nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAchievementProgress>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::MyDTI nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::DTI("CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -142,6 +162,11 @@ void* nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::oper
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAchieveRewardCommon>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -165,6 +190,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST
     ::nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAchievementRewardProgress>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::DTI("CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -180,6 +210,11 @@ const MtDTI& nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::getDTI
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::WritePacket(CPacket*, const MtTypedArray<CDataAchieveRewardCommon>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -203,6 +238,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_
     ::nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAchieveRewardCommon>&, const MtTypedArray<CDataAchieveRewardCommon>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::MyDTI nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::DTI("CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
@@ -218,6 +258,11 @@ const MtDTI& nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::WritePacket(CPacket*, const MtTypedArray<CDataSkillLevelBaseParam>&, const MtTypedArray<CDataAbilityLevelBaseParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -273,11 +318,17 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::operato
     ::nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::WritePacket(CPacket*, s32, const CCommunityCharacterBaseInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::MyDTI nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::DTI("CPacket_S2C_ADD_BLACK_LIST_RES", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES;
 }
 
@@ -287,6 +338,11 @@ const MtDTI& nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::WritePacket(CPacket*, const CFriendInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -306,6 +362,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_APPLY_FRIEND_RES::operator 
     ::nUserSession::CPacket_S2C_APPLY_FRIEND_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_APPLY_FRIEND_RES::WritePacket(CPacket*, s32, const CFriendInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_APPLY_FRIEND_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_APPLY_FRIEND_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_APPLY_FRIEND_RES::MyDTI nUserSession::CPacket_S2C_APPLY_FRIEND_RES::DTI("CPacket_S2C_APPLY_FRIEND_RES", &::CPacketDataBase::DTI, 152ul, 0u, 0u);
@@ -323,6 +384,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::oper
     ::nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::WritePacket(CPacket*, b8, const CFriendInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::MyDTI nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::DTI("CPacket_S2C_APPROVE_FRIEND_NOTICE", &::CPacketDataBase::DTI, 152ul, 0u, 0u);
@@ -338,6 +404,11 @@ const MtDTI& nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::WritePacket(CPacket*, s32, const CFriendInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -429,6 +500,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::ope
     ::nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::WritePacket(CPacket*, const MtTypedArray<CDataAreaRank>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::MyDTI nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::DTI("CPacket_S2C_AREA_RANK_UP_READY_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -490,6 +566,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_AREA_WARP_RES::operator del
     ::nUserSession::CPacket_S2C_AREA_WARP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_AREA_WARP_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_AREA_WARP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_AREA_WARP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_AREA_WARP_RES::MyDTI nUserSession::CPacket_S2C_AREA_WARP_RES::DTI("CPacket_S2C_AREA_WARP_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -504,6 +585,11 @@ const MtDTI& nUserSession::CPacket_S2C_BAZAAR_CANCEL_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_CANCEL_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_BAZAAR_CANCEL_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_CANCEL_RES::WritePacket(CPacket*, s32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_CANCEL_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_BAZAAR_CANCEL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -522,6 +608,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_EXHIBIT_RES::operato
     ::nUserSession::CPacket_S2C_BAZAAR_EXHIBIT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_EXHIBIT_RES::WritePacket(CPacket*, s32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_EXHIBIT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_BAZAAR_EXHIBIT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_BAZAAR_EXHIBIT_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_EXHIBIT_RES::DTI("CPacket_S2C_BAZAAR_EXHIBIT_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -536,6 +627,11 @@ const MtDTI& nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataBazaarCharacterInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -555,6 +651,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE
     ::nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES::DTI("CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -569,6 +670,11 @@ const MtDTI& nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::getDTI(
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataBazaarItemHistoryInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -588,6 +694,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::o
     ::nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataBazaarItemInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::DTI("CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -603,6 +714,11 @@ const MtDTI& nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataBazaarItemNumOfExhibitionInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -654,6 +770,11 @@ const MtDTI& nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::getDTI() const 
     return nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::DTI;
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES::DTI("CPacket_S2C_BAZAAR_GET_TAX_PRICE_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -668,6 +789,11 @@ const MtDTI& nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_NTC::WritePacket(CPacket*, u64, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -686,6 +812,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_RES::operat
     ::nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_RES::WritePacket(CPacket*, s32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_PROCEEDS_RES::DTI("CPacket_S2C_BAZAAR_PROCEEDS_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -702,6 +833,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES
     ::nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES::DTI("CPacket_S2C_BAZAAR_RECEIVE_PROCEEDS_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -716,6 +852,11 @@ const MtDTI& nUserSession::CPacket_S2C_BAZAAR_RE_EXHIBIT_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_BAZAAR_RE_EXHIBIT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_BAZAAR_RE_EXHIBIT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BAZAAR_RE_EXHIBIT_RES::WritePacket(CPacket*, s32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_BAZAAR_RE_EXHIBIT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_BAZAAR_RE_EXHIBIT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -736,6 +877,11 @@ void* nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::operator new(size_t sz, u32 a
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataBoxGachaItemInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -759,6 +905,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::op
     ::nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataBoxGachaItemInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::MyDTI nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::DTI("CPacket_S2C_BOX_GACHA_DRAW_INFO_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -778,6 +929,11 @@ void* nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::operator new(size_t sz, u32 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataBoxGachaInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -801,6 +957,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_BOX_GACHA_RESET_RES::operat
     ::nUserSession::CPacket_S2C_BOX_GACHA_RESET_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BOX_GACHA_RESET_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_BOX_GACHA_RESET_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_BOX_GACHA_RESET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_BOX_GACHA_RESET_RES::MyDTI nUserSession::CPacket_S2C_BOX_GACHA_RESET_RES::DTI("CPacket_S2C_BOX_GACHA_RESET_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -815,6 +976,11 @@ const MtDTI& nUserSession::CPacket_S2C_BUY_AREA_QUEST_HINT_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_BUY_AREA_QUEST_HINT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_BUY_AREA_QUEST_HINT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BUY_AREA_QUEST_HINT_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_BUY_AREA_QUEST_HINT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_BUY_AREA_QUEST_HINT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -833,6 +999,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_BUY_SHOP_GOODS_RES::operato
     ::nUserSession::CPacket_S2C_BUY_SHOP_GOODS_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_BUY_SHOP_GOODS_RES::WritePacket(CPacket*, s32, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_BUY_SHOP_GOODS_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_BUY_SHOP_GOODS_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_BUY_SHOP_GOODS_RES::MyDTI nUserSession::CPacket_S2C_BUY_SHOP_GOODS_RES::DTI("CPacket_S2C_BUY_SHOP_GOODS_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -849,6 +1020,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::operator 
     ::nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::MyDTI nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::DTI("CPacket_S2C_CANCEL_CRAFT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -859,6 +1035,11 @@ MtObject* nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::MyDTI::newInstance() const
 
 const MtDTI& nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::getDTI() const {
     return nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -875,6 +1056,11 @@ const MtDTI& nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -895,6 +1081,11 @@ void* nUserSession::CPacket_S2C_CANCEL_PRIORITY_QUEST_RES::operator new(size_t s
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CANCEL_PRIORITY_QUEST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CANCEL_PRIORITY_QUEST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CANCEL_PRIORITY_QUEST_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CANCEL_PRIORITY_QUEST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CANCEL_PRIORITY_QUEST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -951,6 +1142,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_
     ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::WritePacket(CPacket*, u32, const MtTypedArray<CDataEquipJobItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::MyDTI nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::DTI("CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -968,6 +1164,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_
     ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataEquipJobItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::DTI("CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -983,6 +1184,11 @@ const MtDTI& nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::getD
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::WritePacket(CPacket*, u32, u8, const MtTypedArray<CDataEquipItemInfo>&, const MtTypedArray<CDataEquipItemInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_LOBBY_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -1019,6 +1225,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTI
     ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::WritePacket(CPacket*, u32, const MtTypedArray<CDataEquipItemInfo>&, const MtTypedArray<CDataEquipItemInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::MyDTI nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::DTI("CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
@@ -1033,6 +1244,11 @@ const MtDTI& nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataS2CCharacterEquipInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1052,6 +1268,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQ
     ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataS2CCharacterEquipInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::DTI("CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -1069,9 +1290,35 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::operator
     ::nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::WritePacket(CPacket*, u32, const CCharacterJobData&, const MtTypedArray<CDataEquipItemInfo>&, const MtTypedArray<CDataEquipItemInfo>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataLearnNormalSkillParam>&, const MtTypedArray<CDataEquipJobItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_CharacterJobData) != 0) {
+                if (::nPacket::Read(*pPacket, m_EquipItemList) != 0) {
+                    if (::nPacket::Read(*pPacket, m_VisualEquipItemList) != 0) {
+                        if (::nPacket::Read(*pPacket, m_SetAcquirementParamList) != 0) {
+                            if (::nPacket::Read(*pPacket, m_SetAbilityParamList) != 0) {
+                                if (::nPacket::Read(*pPacket, m_LearnNormalSkillParamList) != 0) {
+                                    if (::nPacket::Read(*pPacket, m_EquipJobItemList) != 0) {
+                                        m_bIsReceived = true;
+                                        return 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_CHANGE_JOB_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1095,9 +1342,45 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_JOB_RES::operator de
     ::nUserSession::CPacket_S2C_CHANGE_JOB_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_JOB_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_JOB_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_JOB_RES::WritePacket(CPacket*, s32, const CCharacterJobData&, const MtTypedArray<CDataS2CCharacterEquipInfo>&, const MtTypedArray<CDataItemList>&, const MtTypedArray<CDataItemList>&, const MtTypedArray<CDataItemList>&, const MtTypedArray<CDataS2CCharacterEquipInfo>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataLearnNormalSkillParam>&, const MtTypedArray<CDataEquipJobItem>&, const CPlayPointData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_JOB_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_CHANGE_JOB_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_CharacterJobData) != 0) {
+                if (::nPacket::Read(*pPacket, m_CharacterEquipList) != 0) {
+                    if (::nPacket::Read(*pPacket, m_AddItemList) != 0) {
+                        if (::nPacket::Read(*pPacket, m_BagItemList) != 0) {
+                            if (::nPacket::Read(*pPacket, m_StorageItemList) != 0) {
+                                if (::nPacket::Read(*pPacket, m_DifferentEquipList) != 0) {
+                                    if (::nPacket::Read(*pPacket, m_SetAcquirementParamList) != 0) {
+                                        if (::nPacket::Read(*pPacket, m_SetAbilityParamList) != 0) {
+                                            if (::nPacket::Read(*pPacket, m_LearnNormalSkillParamList) != 0) {
+                                                if (::nPacket::Read(*pPacket, m_EquipJobItemList) != 0) {
+                                                    if (::nPacket::Read(*pPacket, m_PlayPointData.m_ucExpMode) != 0) {
+                                                        if (::nPacket::Read(*pPacket, m_PlayPointData.m_unPlayPoint) != 0) {
+                                                            m_bIsReceived = true;
+                                                            return 1;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_CHANGE_JOB_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1117,6 +1400,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_
     ::nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataEquipJobItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::MyDTI nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::DTI("CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -1134,6 +1422,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_
     ::nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataEquipJobItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::DTI("CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -1149,6 +1442,11 @@ const MtDTI& nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_NOTICE::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_NOTICE::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataEquipItemInfo>&, const MtTypedArray<CDataEquipItemInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_NOTICE::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -1185,6 +1483,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::oper
     ::nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataS2CCharacterEquipInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::DTI("CPacket_S2C_CHANGE_PAWN_EQUIP_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -1202,9 +1505,37 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::ope
     ::nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::WritePacket(CPacket*, u32, u32, const CCharacterJobData&, const MtTypedArray<CDataEquipItemInfo>&, const MtTypedArray<CDataEquipItemInfo>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataLearnNormalSkillParam>&, const MtTypedArray<CDataEquipJobItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_CharacterJobData) != 0) {
+                    if (::nPacket::Read(*pPacket, m_EquipItemList) != 0) {
+                        if (::nPacket::Read(*pPacket, m_VisualEquipItemList) != 0) {
+                            if (::nPacket::Read(*pPacket, m_SetAcquirementParamList) != 0) {
+                                if (::nPacket::Read(*pPacket, m_SetAbilityParamList) != 0) {
+                                    if (::nPacket::Read(*pPacket, m_LearnNormalSkillParamList) != 0) {
+                                        if (::nPacket::Read(*pPacket, m_EquipJobItemList) != 0) {
+                                            m_bIsReceived = true;
+                                            return 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1228,9 +1559,43 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::operat
     ::nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::WritePacket(CPacket*, s32, u32, const CCharacterJobData&, const MtTypedArray<CDataS2CCharacterEquipInfo>&, const MtTypedArray<CDataItemList>&, const MtTypedArray<CDataItemList>&, const MtTypedArray<CDataItemList>&, const MtTypedArray<CDataS2CCharacterEquipInfo>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataLearnNormalSkillParam>&, const MtTypedArray<CDataEquipJobItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_CharacterJobData) != 0) {
+                    if (::nPacket::Read(*pPacket, m_CharacterEquipList) != 0) {
+                        if (::nPacket::Read(*pPacket, m_AddItemList) != 0) {
+                            if (::nPacket::Read(*pPacket, m_BagItemList) != 0) {
+                                if (::nPacket::Read(*pPacket, m_StorageItemList) != 0) {
+                                    if (::nPacket::Read(*pPacket, m_DifferentEquipList) != 0) {
+                                        if (::nPacket::Read(*pPacket, m_SetAcquirementParamList) != 0) {
+                                            if (::nPacket::Read(*pPacket, m_SetAbilityParamList) != 0) {
+                                                if (::nPacket::Read(*pPacket, m_LearnNormalSkillParamList) != 0) {
+                                                    if (::nPacket::Read(*pPacket, m_EquipJobItemList) != 0) {
+                                                        m_bIsReceived = true;
+                                                        return 1;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1250,6 +1615,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_R
     ::nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataS2CCharacterEquipInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::DTI("CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -1265,6 +1635,11 @@ const MtDTI& nUserSession::CPacket_S2C_CHARACTER_ADD_WALLET_POINT_NOTICE::getDTI
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_ADD_WALLET_POINT_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CHARACTER_ADD_WALLET_POINT_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_ADD_WALLET_POINT_NOTICE::WritePacket(CPacket*, const CUpdateWalletPoint&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_ADD_WALLET_POINT_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CHARACTER_ADD_WALLET_POINT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1284,6 +1659,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_
     ::nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataCharacterReleaseElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::MyDTI nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::DTI("CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -1299,6 +1679,11 @@ const MtDTI& nUserSession::CPacket_S2C_CHARACTER_GOLDEN_REVIVE_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_GOLDEN_REVIVE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CHARACTER_GOLDEN_REVIVE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_GOLDEN_REVIVE_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_GOLDEN_REVIVE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CHARACTER_GOLDEN_REVIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1353,9 +1738,22 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMB
     ::nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE::ReadPacket")
-    return {};
+s32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_ucJob) != 0) {
+                if (::nPacket::Read(*pPacket, m_unLevel) != 0) {
+                    if (::nPacket::Read(*pPacket, m_CharacterLevelParam) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_MEMBER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1374,9 +1772,24 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTI
     ::nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE::ReadPacket")
-    return {};
+s32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ucJob) != 0) {
+            if (::nPacket::Read(*pPacket, m_unLevel) != 0) {
+                if (::nPacket::Read(*pPacket, m_unAddJobPoint) != 0) {
+                    if (::nPacket::Read(*pPacket, m_unTotalJobPoint) != 0) {
+                        if (::nPacket::Read(*pPacket, m_CharacterLevelParam) != 0) {
+                            m_bIsReceived = true;
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1395,6 +1808,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_OTHE
     ::nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_OTHER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_OTHER_NOTICE::WritePacket(CPacket*, u32, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_OTHER_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_OTHER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_OTHER_NOTICE::MyDTI nUserSession::CPacket_S2C_CHARACTER_JOB_LEVEL_UP_OTHER_NOTICE::DTI("CPacket_S2C_CHARACTER_JOB_LEVEL_UP_OTHER_NOTICE", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -1409,6 +1827,11 @@ const MtDTI& nUserSession::CPacket_S2C_CHARACTER_PENALTY_REVIVE_RES::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_PENALTY_REVIVE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CHARACTER_PENALTY_REVIVE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_PENALTY_REVIVE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_PENALTY_REVIVE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CHARACTER_PENALTY_REVIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1427,6 +1850,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_POINT_REVIVE_RES:
     ::nUserSession::CPacket_S2C_CHARACTER_POINT_REVIVE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_POINT_REVIVE_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_POINT_REVIVE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHARACTER_POINT_REVIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHARACTER_POINT_REVIVE_RES::MyDTI nUserSession::CPacket_S2C_CHARACTER_POINT_REVIVE_RES::DTI("CPacket_S2C_CHARACTER_POINT_REVIVE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -1441,6 +1869,11 @@ const MtDTI& nUserSession::CPacket_S2C_CHARACTER_REVIVE_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_REVIVE_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CHARACTER_REVIVE_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_REVIVE_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_REVIVE_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CHARACTER_REVIVE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1463,6 +1896,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_SEARCH_RES::opera
     ::nUserSession::CPacket_S2C_CHARACTER_SEARCH_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_SEARCH_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCharacterListElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_SEARCH_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHARACTER_SEARCH_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHARACTER_SEARCH_RES::MyDTI nUserSession::CPacket_S2C_CHARACTER_SEARCH_RES::DTI("CPacket_S2C_CHARACTER_SEARCH_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -1477,6 +1915,11 @@ const MtDTI& nUserSession::CPacket_S2C_CHARACTER_SUB_WALLET_POINT_NOTICE::getDTI
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CHARACTER_SUB_WALLET_POINT_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CHARACTER_SUB_WALLET_POINT_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARACTER_SUB_WALLET_POINT_NOTICE::WritePacket(CPacket*, const CUpdateWalletPoint&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARACTER_SUB_WALLET_POINT_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CHARACTER_SUB_WALLET_POINT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1496,6 +1939,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHARGE_REVIVE_POINT_RES::op
     ::nUserSession::CPacket_S2C_CHARGE_REVIVE_POINT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHARGE_REVIVE_POINT_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHARGE_REVIVE_POINT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHARGE_REVIVE_POINT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHARGE_REVIVE_POINT_RES::MyDTI nUserSession::CPacket_S2C_CHARGE_REVIVE_POINT_RES::DTI("CPacket_S2C_CHARGE_REVIVE_POINT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -1512,6 +1960,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CHECK_QUEST_DISTRIBUTION_RE
     ::nUserSession::CPacket_S2C_CHECK_QUEST_DISTRIBUTION_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CHECK_QUEST_DISTRIBUTION_RES::WritePacket(CPacket*, u32, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_CHECK_QUEST_DISTRIBUTION_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CHECK_QUEST_DISTRIBUTION_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CHECK_QUEST_DISTRIBUTION_RES::MyDTI nUserSession::CPacket_S2C_CHECK_QUEST_DISTRIBUTION_RES::DTI("CPacket_S2C_CHECK_QUEST_DISTRIBUTION_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -1526,6 +1979,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1599,6 +2057,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_RES::oper
     ::nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_RES::MyDTI nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_RES::DTI("CPacket_S2C_CLAN_BASE_RELEASE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -1613,6 +2076,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC::getDT
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC::WritePacket(CPacket*, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1631,6 +2099,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_NTC::opera
     ::nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_NTC::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_NTC::MyDTI nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_NTC::DTI("CPacket_S2C_CLAN_CANCEL_JOIN_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -1647,6 +2120,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::opera
     ::nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::MyDTI nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::DTI("CPacket_S2C_CLAN_CANCEL_JOIN_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -1657,6 +2135,11 @@ MtObject* nUserSession::CPacket_S2C_CLAN_CANCEL_JOIN_RES::MyDTI::newInstance() c
 
 const MtDTI& nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::getDTI() const {
     return nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_CAN_CREATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1679,6 +2162,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES
     ::nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanShopConciergeItem>&, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::DTI("CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -1694,6 +2182,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_CONCIERGE_UPDATE_RES::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_CONCIERGE_UPDATE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_CONCIERGE_UPDATE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_CONCIERGE_UPDATE_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_CONCIERGE_UPDATE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_CONCIERGE_UPDATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1712,9 +2205,27 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_CREATE_RES::operator d
     ::nUserSession::CPacket_S2C_CLAN_CREATE_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_CREATE_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_CLAN_CREATE_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_CREATE_RES::WritePacket(CPacket*, s32, const CClanParam&, const MtTypedArray<CDataClanMemberInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_CREATE_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_CLAN_CREATE_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ClanParam.m_ClanUserParam) != 0) {
+                if (::nPacket::Read(*pPacket, m_ClanParam.m_ClanServerParam) != 0) {
+                    if (::nPacket::Read(*pPacket, m_MemberList) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_CLAN_CREATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1732,6 +2243,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_EXPEL_MEMBER_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_EXPEL_MEMBER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_EXPEL_MEMBER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_EXPEL_MEMBER_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_EXPEL_MEMBER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_EXPEL_MEMBER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1754,6 +2270,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::opera
     ::nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanHistoryElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::MyDTI nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::DTI("CPacket_S2C_CLAN_GET_HISTORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -1769,6 +2290,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_GET_INFO_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_GET_INFO_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_GET_INFO_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_GET_INFO_RES::WritePacket(CPacket*, s32, const CClanParam&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_GET_INFO_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_GET_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1792,6 +2318,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIS
     ::nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanJoinRequest>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::DTI("CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -1813,6 +2344,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::o
     ::nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanMemberInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::DTI("CPacket_S2C_CLAN_GET_MEMBER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -1828,6 +2364,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_GET_MEMBER_NUM_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_GET_MEMBER_NUM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_GET_MEMBER_NUM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_GET_MEMBER_NUM_RES::WritePacket(CPacket*, s32, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_GET_MEMBER_NUM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_GET_MEMBER_NUM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1846,9 +2387,27 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_GET_MY_INFO_RES::opera
     ::nUserSession::CPacket_S2C_CLAN_GET_MY_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_GET_MY_INFO_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_CLAN_GET_MY_INFO_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_GET_MY_INFO_RES::WritePacket(CPacket*, s32, const CClanParam&, s64) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_GET_MY_INFO_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_CLAN_GET_MY_INFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_CreateParam.m_ClanUserParam) != 0) {
+                if (::nPacket::Read(*pPacket, m_CreateParam.m_ClanServerParam) != 0) {
+                    if (::nPacket::Read(*pPacket, m_llLeaveTime) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_CLAN_GET_MY_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1872,6 +2431,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LI
     ::nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanJoinRequest>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::DTI("CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -1887,6 +2451,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanMemberInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1906,6 +2475,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_INVITE_ACCEPT_RES::ope
     ::nUserSession::CPacket_S2C_CLAN_INVITE_ACCEPT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_INVITE_ACCEPT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_INVITE_ACCEPT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_INVITE_ACCEPT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_INVITE_ACCEPT_RES::MyDTI nUserSession::CPacket_S2C_CLAN_INVITE_ACCEPT_RES::DTI("CPacket_S2C_CLAN_INVITE_ACCEPT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -1920,6 +2494,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_INVITE_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_INVITE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_INVITE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_INVITE_NTC::WritePacket(CPacket*, u32, const char*, const CCharacterListElement&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_INVITE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_INVITE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1939,6 +2518,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_INVITE_RES::operator d
     ::nUserSession::CPacket_S2C_CLAN_INVITE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_INVITE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_INVITE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_INVITE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_INVITE_RES::MyDTI nUserSession::CPacket_S2C_CLAN_INVITE_RES::DTI("CPacket_S2C_CLAN_INVITE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -1953,6 +2537,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::WritePacket(CPacket*, const CClanJoinRequest&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1972,6 +2561,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::opera
     ::nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::WritePacket(CPacket*, u32, const CClanMemberInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::MyDTI nUserSession::CPacket_S2C_CLAN_JOIN_MEMBER_NTC::DTI("CPacket_S2C_CLAN_JOIN_MEMBER_NTC", &::CPacketDataBase::DTI, 176ul, 0u, 0u);
@@ -1987,6 +2581,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_JOIN_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_JOIN_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_JOIN_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_JOIN_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_JOIN_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_JOIN_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2005,9 +2604,37 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::operato
     ::nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::WritePacket(CPacket*, const CClanParam&, const CClanMemberInfo&, const MtTypedArray<CDataClanMemberInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ClanParam.m_ClanUserParam) != 0) {
+            if (::nPacket::Read(*pPacket, m_ClanParam.m_ClanServerParam) != 0) {
+                if (::nPacket::Read(*pPacket, m_SelfInfo.m_unRank) != 0) {
+                    if (::nPacket::Read(*pPacket, m_SelfInfo.m_llCreated) != 0) {
+                        if (::nPacket::Read(*pPacket, m_SelfInfo.m_llLastLoginTime) != 0) {
+                            if (::nPacket::Read(*pPacket, m_SelfInfo.m_llLeaveTime) != 0) {
+                                if (::nPacket::Read(*pPacket, m_SelfInfo.m_unPermission) != 0) {
+                                    if (::nPacket::Read(*pPacket, m_SelfInfo.m_CharacterListElement) != 0) {
+                                        if (::nPacket::Read(*pPacket, m_MemberList) != 0) {
+                                            m_bIsReceived = true;
+                                            return 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_CLAN_JOIN_SELF_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2027,6 +2654,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::oper
     ::nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::WritePacket(CPacket*, u32, const CCharacterListElement&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::MyDTI nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_NTC::DTI("CPacket_S2C_CLAN_LEAVE_MEMBER_NTC", &::CPacketDataBase::DTI, 128ul, 0u, 0u);
@@ -2042,6 +2674,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2060,6 +2697,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::operator
     ::nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::MyDTI nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::DTI("CPacket_S2C_CLAN_LEVEL_UP_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -2074,6 +2716,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::WritePacket(CPacket*, u32, const CClanMemberInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2093,6 +2740,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::
     ::nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::MyDTI nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::DTI("CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -2107,6 +2759,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::WritePacket(CPacket*, s32, u32, const CNoraPawnInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2126,6 +2783,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_
     ::nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCommonU32>&, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::MyDTI nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::DTI("CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
@@ -2140,6 +2802,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_POINT_ADD_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_POINT_ADD_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_POINT_ADD_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_POINT_ADD_NTC::WritePacket(CPacket*, u32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_POINT_ADD_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_POINT_ADD_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2158,6 +2825,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_QUEST_CLEAR_NTC::opera
     ::nUserSession::CPacket_S2C_CLAN_QUEST_CLEAR_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_QUEST_CLEAR_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_QUEST_CLEAR_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_QUEST_CLEAR_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_QUEST_CLEAR_NTC::MyDTI nUserSession::CPacket_S2C_CLAN_QUEST_CLEAR_NTC::DTI("CPacket_S2C_CLAN_QUEST_CLEAR_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -2172,6 +2844,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::WritePacket(CPacket*, const CCharacterListElement&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2191,6 +2868,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::ope
     ::nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::MyDTI nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::DTI("CPacket_S2C_CLAN_REGISTER_JOIN_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -2205,6 +2887,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::get
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2223,6 +2910,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INV
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_NTC::MyDTI nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_NTC::DTI("CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -2237,6 +2929,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_RES::getDT
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2255,6 +2952,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_RES
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_RES::DTI("CPacket_S2C_CLAN_SCOUT_ENTRY_CANCEL_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -2269,6 +2971,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_DISAPPROVE_INVITE_NTC::g
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_DISAPPROVE_INVITE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_DISAPPROVE_INVITE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_DISAPPROVE_INVITE_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_DISAPPROVE_INVITE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_DISAPPROVE_INVITE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2289,6 +2996,11 @@ void* nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::operator 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanScoutEntryInviteInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2312,6 +3024,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanScoutEntryInviteInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::DTI("CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -2327,6 +3044,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanScoutEntrySearchResult>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2346,6 +3068,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC::WritePacket(CPacket*, u32, const CClanSearchResult&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC::MyDTI nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC::DTI("CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
@@ -2363,6 +3090,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_RES
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_RES::DTI("CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -2377,6 +3109,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_REGISTER_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_REGISTER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_REGISTER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_REGISTER_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_REGISTER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_REGISTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2397,6 +3134,11 @@ void* nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::operator new(size_t
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanScoutEntrySearchResult>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2420,6 +3162,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SEARCH_RES::operator d
     ::nUserSession::CPacket_S2C_CLAN_SEARCH_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SEARCH_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataClanSearchResult>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SEARCH_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_SEARCH_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_SEARCH_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SEARCH_RES::DTI("CPacket_S2C_CLAN_SEARCH_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -2435,6 +3182,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_SETTING_UPDATE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SETTING_UPDATE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_SETTING_UPDATE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SETTING_UPDATE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SETTING_UPDATE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_SETTING_UPDATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2487,6 +3239,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SET_MEMBER_RANK_RES::o
     ::nUserSession::CPacket_S2C_CLAN_SET_MEMBER_RANK_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SET_MEMBER_RANK_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SET_MEMBER_RANK_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_SET_MEMBER_RANK_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_SET_MEMBER_RANK_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SET_MEMBER_RANK_RES::DTI("CPacket_S2C_CLAN_SET_MEMBER_RANK_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -2503,6 +3260,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES
     ::nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::DTI("CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -2517,6 +3279,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::getDTI()
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2656,6 +3423,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::getDTI() const {
     return nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::DTI;
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::WritePacket(CPacket*, const CClanNoticePackage&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::MyDTI nUserSession::CPacket_S2C_CLAN_UPDATE_COMMON_NTC::DTI("CPacket_S2C_CLAN_UPDATE_COMMON_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -2673,6 +3445,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::operator d
     ::nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::MyDTI nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::DTI("CPacket_S2C_CLAN_UPDATE_NTC", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -2687,6 +3464,11 @@ const MtDTI& nUserSession::CPacket_S2C_CLAN_UPDATE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CLAN_UPDATE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CLAN_UPDATE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CLAN_UPDATE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CLAN_UPDATE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CLAN_UPDATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2746,6 +3528,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_COG_GET_ID_RES::operator de
     ::nUserSession::CPacket_S2C_COG_GET_ID_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_COG_GET_ID_RES::WritePacket(CPacket*, u32, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_COG_GET_ID_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_COG_GET_ID_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_COG_GET_ID_RES::MyDTI nUserSession::CPacket_S2C_COG_GET_ID_RES::DTI("CPacket_S2C_COG_GET_ID_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -2760,6 +3547,11 @@ const MtDTI& nUserSession::CPacket_S2C_COG_GET_SESSION_KEY_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_COG_GET_SESSION_KEY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_COG_GET_SESSION_KEY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_COG_GET_SESSION_KEY_RES::WritePacket(CPacket*, s32, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_COG_GET_SESSION_KEY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_COG_GET_SESSION_KEY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2778,6 +3570,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_COG_LOGIN_SKIP_DISABLE_RES:
     ::nUserSession::CPacket_S2C_COG_LOGIN_SKIP_DISABLE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_COG_LOGIN_SKIP_DISABLE_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_COG_LOGIN_SKIP_DISABLE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_COG_LOGIN_SKIP_DISABLE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_COG_LOGIN_SKIP_DISABLE_RES::MyDTI nUserSession::CPacket_S2C_COG_LOGIN_SKIP_DISABLE_RES::DTI("CPacket_S2C_COG_LOGIN_SKIP_DISABLE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -2792,6 +3589,11 @@ const MtDTI& nUserSession::CPacket_S2C_COG_LOGIN_SKIP_FLAG_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_COG_LOGIN_SKIP_FLAG_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_COG_LOGIN_SKIP_FLAG_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_COG_LOGIN_SKIP_FLAG_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_COG_LOGIN_SKIP_FLAG_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_COG_LOGIN_SKIP_FLAG_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2810,6 +3612,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_
     ::nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_GET_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_GET_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_GET_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_GET_RES::MyDTI nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_GET_RES::DTI("CPacket_S2C_COMMUNITY_CHARACTER_STATUS_GET_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -2824,6 +3631,11 @@ const MtDTI& nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::ge
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::WritePacket(CPacket*, const MtTypedArray<CDataCharacterListElement>&, const MtTypedArray<CDataUpdateMatchingProfileInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2841,6 +3653,11 @@ const MtDTI& nUserSession::CPacket_S2C_CONSUME_STORAGE_ITEM_RES::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CONSUME_STORAGE_ITEM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CONSUME_STORAGE_ITEM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CONSUME_STORAGE_ITEM_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CONSUME_STORAGE_ITEM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CONSUME_STORAGE_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2933,6 +3750,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::op
     ::nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCraftSkillAnalyzeResult>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::MyDTI nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::DTI("CPacket_S2C_CRAFT_SKILL_ANALYZE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -2988,6 +3810,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CRAFT_TIME_SAVE_RES::operat
     ::nUserSession::CPacket_S2C_CRAFT_TIME_SAVE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CRAFT_TIME_SAVE_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CRAFT_TIME_SAVE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CRAFT_TIME_SAVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CRAFT_TIME_SAVE_RES::MyDTI nUserSession::CPacket_S2C_CRAFT_TIME_SAVE_RES::DTI("CPacket_S2C_CRAFT_TIME_SAVE_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -3002,6 +3829,11 @@ const MtDTI& nUserSession::CPacket_S2C_CREATE_MYPAWN_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CREATE_MYPAWN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CREATE_MYPAWN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CREATE_MYPAWN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CREATE_MYPAWN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CREATE_MYPAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3020,6 +3852,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CRITICAL_ERROR_NOTICE::oper
     ::nUserSession::CPacket_S2C_CRITICAL_ERROR_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CRITICAL_ERROR_NOTICE::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CRITICAL_ERROR_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CRITICAL_ERROR_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CRITICAL_ERROR_NOTICE::MyDTI nUserSession::CPacket_S2C_CRITICAL_ERROR_NOTICE::DTI("CPacket_S2C_CRITICAL_ERROR_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3034,6 +3871,11 @@ const MtDTI& nUserSession::CPacket_S2C_CUSTOM_SKILL_SET_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CUSTOM_SKILL_SET_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CUSTOM_SKILL_SET_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CUSTOM_SKILL_SET_NTC::WritePacket(CPacket*, u32, const CContextAcquirementData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CUSTOM_SKILL_SET_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CUSTOM_SKILL_SET_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3056,6 +3898,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTIC
     ::nUserSession::CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE::WritePacket(CPacket*, u32, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE::MyDTI nUserSession::CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE::DTI("CPacket_S2C_CYCLE_CONTENTS_ENABLE_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3070,6 +3917,11 @@ const MtDTI& nUserSession::CPacket_S2C_CYCLE_CONTENTS_END_NOTICE::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CYCLE_CONTENTS_END_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CYCLE_CONTENTS_END_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CYCLE_CONTENTS_END_NOTICE::WritePacket(CPacket*, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_CYCLE_CONTENTS_END_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CYCLE_CONTENTS_END_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3092,6 +3944,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOT
     ::nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE::WritePacket(CPacket*, const CCycleContentsPlayEnd&) {
+    DDON_STUB("nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE::MyDTI nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE::DTI("CPacket_S2C_CYCLE_CONTENTS_PLAY_END_NOTICE", &::CPacketDataBase::DTI, 304ul, 0u, 0u);
@@ -3107,6 +3964,11 @@ const MtDTI& nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_RES::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_END_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3125,6 +3987,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_R
     ::nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::MyDTI nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::DTI("CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3135,6 +4002,11 @@ MtObject* nUserSession::CPacket_S2C_CYCLE_CONTENTS_PLAY_START_RES::MyDTI::newIns
 
 const MtDTI& nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::getDTI() const {
     return nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DEBUG_ADD_JOB_ORDER_PROGRESS_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3153,6 +4025,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DEBUG_COMMAND_RES::operator
     ::nUserSession::CPacket_S2C_DEBUG_COMMAND_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_COMMAND_RES::WritePacket(CPacket*, s32, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_COMMAND_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DEBUG_COMMAND_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DEBUG_COMMAND_RES::MyDTI nUserSession::CPacket_S2C_DEBUG_COMMAND_RES::DTI("CPacket_S2C_DEBUG_COMMAND_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -3169,6 +4046,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DEBUG_CYCLE_CONTENTS_POINT_
     ::nUserSession::CPacket_S2C_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_RES::MyDTI nUserSession::CPacket_S2C_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_RES::DTI("CPacket_S2C_DEBUG_CYCLE_CONTENTS_POINT_UPLOAD_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3183,6 +4065,11 @@ const MtDTI& nUserSession::CPacket_S2C_DEBUG_ENEMY_SET_PRESET_FIX_RES::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_DEBUG_ENEMY_SET_PRESET_FIX_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_DEBUG_ENEMY_SET_PRESET_FIX_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_ENEMY_SET_PRESET_FIX_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_ENEMY_SET_PRESET_FIX_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DEBUG_ENEMY_SET_PRESET_FIX_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3203,6 +4090,11 @@ void* nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::operator new(size_t sz
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataQuestFlag>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3226,6 +4118,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG
     ::nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::WritePacket(CPacket*, const MtTypedArray<CDataQuestLayoutFlag>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::MyDTI nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::DTI("CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -3237,6 +4134,11 @@ MtObject* nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::MyDTI::newI
 
 const MtDTI& nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::getDTI() const {
     return nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataMainQuestList>&, const MtTypedArray<CDataWorldManageQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3256,6 +4158,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::
     ::nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::MyDTI nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::DTI("CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3266,6 +4173,11 @@ MtObject* nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_RES::MyDTI::newInstanc
 
 const MtDTI& nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::getDTI() const {
     return nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DEBUG_QUEST_COMPLETE_NUM_CHANGE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3284,6 +4196,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES::
     ::nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES::MyDTI nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES::DTI("CPacket_S2C_DEBUG_QUEST_RESET_ALL_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3300,6 +4217,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::oper
     ::nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::MyDTI nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::DTI("CPacket_S2C_DEBUG_QUEST_RESET_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3310,6 +4232,11 @@ MtObject* nUserSession::CPacket_S2C_DEBUG_QUEST_RESET_RES::MyDTI::newInstance() 
 
 const MtDTI& nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::getDTI() const {
     return nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DEBUG_SET_QUEST_FLAG_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3328,18 +4255,48 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::op
     ::nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::ReadPacket")
+nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::CPacket_S2C_DECIDE_CHARACTER_ID_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_unCharacterID(0u) {
+    ::memset(static_cast<void*>(&m_bIsReturnPrepare), 0, 1026ul);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::WritePacket(CPacket*, s32, u32, const CCharacterInfo&, b8, const u8(&)[1024]) {
+    DDON_STUB("nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(*pPacket, m_nResult) == 0) {
+        return m_usError != 0;
+    }
+    if (::nPacket::Read(*pPacket, m_unCharacterID) == 0) {
+        return m_usError != 0;
+    }
+    if (::nPacket::Read(*pPacket, m_CharacterInfo) == 0) {
+        return m_usError != 0;
+    }
+    if (::nPacket::Read(*pPacket, m_bIsReturnPrepare) == 0) {
+        return m_usError != 0;
+    }
+    unsigned int i3 = 0;
+    do {
+        if (::nPacket::Read(*pPacket, m_ucBin[i3]) == 0) {
+            return m_usError != 0;
+        }
+        i3 += 1u;
+    } while (i3 <= 1023u);
+    m_bIsReceived = true;
+    return 1;
 }
 
 inline nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::MyDTI nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::DTI("CPacket_S2C_DECIDE_CHARACTER_ID_RES", &::CPacketDataBase::DTI, 1768ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_DECIDE_CHARACTER_ID_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::getDTI() const {
@@ -3352,6 +4309,11 @@ void* nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::operator new(size_t
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3370,6 +4332,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_RES::o
     ::nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_RES::WritePacket(CPacket*, s32, u32, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_RES::MyDTI nUserSession::CPacket_S2C_DECIDE_DELIVERY_ITEM_RES::DTI("CPacket_S2C_DECIDE_DELIVERY_ITEM_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3384,6 +4351,11 @@ const MtDTI& nUserSession::CPacket_S2C_DELETE_FAVORITE_PAWN_RES::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_DELETE_FAVORITE_PAWN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_DELETE_FAVORITE_PAWN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DELETE_FAVORITE_PAWN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DELETE_FAVORITE_PAWN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DELETE_FAVORITE_PAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3402,6 +4374,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DELETE_MYPAWN_RES::operator
     ::nUserSession::CPacket_S2C_DELETE_MYPAWN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DELETE_MYPAWN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_DELETE_MYPAWN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DELETE_MYPAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DELETE_MYPAWN_RES::MyDTI nUserSession::CPacket_S2C_DELETE_MYPAWN_RES::DTI("CPacket_S2C_DELETE_MYPAWN_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3416,6 +4393,11 @@ const MtDTI& nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::WritePacket(CPacket*, const CDeliveredItemRecord&) {
+    DDON_STUB("nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3435,6 +4417,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DELIVER_ITEM_RES::operator 
     ::nUserSession::CPacket_S2C_DELIVER_ITEM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DELIVER_ITEM_RES::WritePacket(CPacket*, s32, u32, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_DELIVER_ITEM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DELIVER_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DELIVER_ITEM_RES::MyDTI nUserSession::CPacket_S2C_DELIVER_ITEM_RES::DTI("CPacket_S2C_DELIVER_ITEM_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3449,6 +4436,11 @@ const MtDTI& nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataDLCLineupBought>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3468,6 +4460,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::operat
     ::nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataDLCLineupHistory>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::MyDTI nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::DTI("CPacket_S2C_DLC_GET_HISTORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -3485,6 +4482,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_DLC_USE_RES::operator delet
     ::nUserSession::CPacket_S2C_DLC_USE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_DLC_USE_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataDLCLineupBought>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_DLC_USE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_DLC_USE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_DLC_USE_RES::MyDTI nUserSession::CPacket_S2C_DLC_USE_RES::DTI("CPacket_S2C_DLC_USE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -3500,6 +4502,11 @@ const MtDTI& nUserSession::CPacket_S2C_EJECTION_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_EJECTION_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_EJECTION_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EJECTION_NTC::WritePacket(CPacket*, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_EJECTION_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_EJECTION_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3560,6 +4567,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANC
     ::nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataExpiredQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::MyDTI nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::DTI("CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -3613,6 +4625,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENEMY_DIE_NTC::operator del
     ::nUserSession::CPacket_S2C_ENEMY_DIE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENEMY_DIE_NTC::WritePacket(CPacket*, const CStageLayoutID&, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENEMY_DIE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENEMY_DIE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENEMY_DIE_NTC::MyDTI nUserSession::CPacket_S2C_ENEMY_DIE_NTC::DTI("CPacket_S2C_ENEMY_DIE_NTC", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
@@ -3627,6 +4644,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENEMY_GROUP_DESTROY_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENEMY_GROUP_DESTROY_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENEMY_GROUP_DESTROY_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENEMY_GROUP_DESTROY_NTC::WritePacket(CPacket*, const CStageLayoutID&, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENEMY_GROUP_DESTROY_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENEMY_GROUP_DESTROY_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3645,6 +4667,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENEMY_GROUP_RESET_NOTICE::o
     ::nUserSession::CPacket_S2C_ENEMY_GROUP_RESET_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENEMY_GROUP_RESET_NOTICE::WritePacket(CPacket*, const CStageLayoutID&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENEMY_GROUP_RESET_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENEMY_GROUP_RESET_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENEMY_GROUP_RESET_NOTICE::MyDTI nUserSession::CPacket_S2C_ENEMY_GROUP_RESET_NOTICE::DTI("CPacket_S2C_ENEMY_GROUP_RESET_NOTICE", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
@@ -3659,6 +4686,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENEMY_KILL_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENEMY_KILL_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENEMY_KILL_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENEMY_KILL_RES::WritePacket(CPacket*, u32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENEMY_KILL_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENEMY_KILL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3677,9 +4709,31 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENEMY_REPOP_NOTICE::operato
     ::nUserSession::CPacket_S2C_ENEMY_REPOP_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENEMY_REPOP_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_ENEMY_REPOP_NOTICE::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENEMY_REPOP_NOTICE::WritePacket(CPacket*, const CStageLayoutID&, const CLayoutEnemyData&, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENEMY_REPOP_NOTICE::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_ENEMY_REPOP_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_LayoutId.m_unStageID) != 0) {
+            if (::nPacket::Read(*pPacket, m_LayoutId.m_ucLayerNo) != 0) {
+                if (::nPacket::Read(*pPacket, m_LayoutId.m_unGroupID) != 0) {
+                    if (::nPacket::Read(*pPacket, m_EnemyData.m_ucPositionIndex) != 0) {
+                        if (::nPacket::Read(*pPacket, m_EnemyData.m_EnemyInfo) != 0) {
+                            if (::nPacket::Read(*pPacket, m_unWaitSecond) != 0) {
+                                m_bIsReceived = true;
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_ENEMY_REPOP_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3698,6 +4752,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE
     ::nUserSession::CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE_NTC::WritePacket(CPacket*, const CStageLayoutID&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE_NTC::MyDTI nUserSession::CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE_NTC::DTI("CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE_NTC", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
@@ -3714,6 +4773,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTI
     ::nUserSession::CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE::WritePacket(CPacket*, const CStageLayoutID&, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE::MyDTI nUserSession::CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE::DTI("CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
@@ -3728,6 +4792,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::ge
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::WritePacket(CPacket*, b8, const CEntryMemberData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3747,13 +4816,18 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::WritePacket(CPacket*, s32, u64, const CEntryItem&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::getDTI() const {
@@ -3764,13 +4838,18 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES:
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::WritePacket(CPacket*, s32, const CEntryItem&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES", &::CPacketDataBase::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_RES::getDTI() const {
@@ -3779,6 +4858,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_RES::getD
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_RES::WritePacket(CPacket*, s32, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3797,6 +4881,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_FORCE_STAR
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_FORCE_START_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_FORCE_START_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_FORCE_START_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_FORCE_START_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_FORCE_START_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_FORCE_START_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_FORCE_START_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3813,13 +4902,18 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANG
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::WritePacket(CPacket*, u64, const CEntryItem&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::getDTI() const {
@@ -3830,13 +4924,18 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANG
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::WritePacket(CPacket*, s32, const CEntryItem&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES", &::CPacketDataBase::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::getDTI() const {
@@ -3845,6 +4944,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3863,13 +4967,18 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSEL
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::WritePacket(CPacket*, s32, u64, const CEntryItem&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::getDTI() const {
@@ -3884,13 +4993,18 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::WritePacket(CPacket*, s32, u64, const CEntryItem&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_NTC::getDTI() const {
@@ -3899,6 +5013,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_NTC::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_NTC::WritePacket(CPacket*, const CCharacterListElement&, u64, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3918,6 +5037,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_RES
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3934,6 +5058,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_NOTI
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_NOTICE::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_NOTICE::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -3948,6 +5077,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LEAVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3970,6 +5104,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::WritePacket(CPacket*, s32, u64, const MtTypedArray<CDataEntryItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -3985,6 +5124,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_PARTY_NOTICE::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_PARTY_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_PARTY_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_PARTY_NOTICE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_PARTY_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_PARTY_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4003,6 +5147,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_NOTI
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_NOTICE::WritePacket(CPacket*, u32, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_NOTICE::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_NOTICE::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_READY_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -4017,6 +5166,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4035,13 +5189,18 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_N
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::WritePacket(CPacket*, u64, const CEntryItem&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::getDTI() const {
@@ -4052,13 +5211,18 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_R
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::WritePacket(CPacket*, s32, u64, const CEntryItem&) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE::getDTI() const {
@@ -4071,6 +5235,11 @@ void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE::operator new(si
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4089,6 +5258,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_TIMEOUT_TI
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_TIMEOUT_TIMER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_TIMEOUT_TIMER_NOTICE::WritePacket(CPacket*, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_TIMEOUT_TIMER_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_TIMEOUT_TIMER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_TIMEOUT_TIMER_NOTICE::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_TIMEOUT_TIMER_NOTICE::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_TIMEOUT_TIMER_NOTICE", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -4103,6 +5277,11 @@ const MtDTI& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_UNREADY_NOTICE::getDTI()
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_UNREADY_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_UNREADY_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_UNREADY_NOTICE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_UNREADY_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_UNREADY_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4121,6 +5300,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::operator
     ::nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::WritePacket(CPacket*, u8, const MtTypedArray<CDataEquipBindNotice>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::MyDTI nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::DTI("CPacket_S2C_EQUIP_BIND_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -4134,6 +5318,11 @@ const MtDTI& nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::getD
     return nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::DTI;
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAchievementCategory>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::MyDTI nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::DTI("CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -4145,6 +5334,11 @@ MtObject* nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::MyDTI::
 
 const MtDTI& nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::getDTI() const {
     return nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::WritePacket(CPacket*, s32, u8, const MtTypedArray<CDataEventAchievementData>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4162,6 +5356,11 @@ const MtDTI& nUserSession::CPacket_S2C_EVENT_CODE_INPUT_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_EVENT_CODE_INPUT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_EVENT_CODE_INPUT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EVENT_CODE_INPUT_RES::WritePacket(CPacket*, s32, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_EVENT_CODE_INPUT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_EVENT_CODE_INPUT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4182,6 +5381,11 @@ void* nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::operator new(size_t sz
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataDispelResultInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4238,6 +5442,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::oper
     ::nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::WritePacket(CPacket*, u8, u8, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::MyDTI nUserSession::CPacket_S2C_EXTEND_EQUIP_SLOT_NTC::DTI("CPacket_S2C_EXTEND_EQUIP_SLOT_NTC", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -4252,6 +5461,11 @@ const MtDTI& nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::WritePacket(CPacket*, u8, u16, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_EXTEND_ITEM_SLOT_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4270,6 +5484,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC::
     ::nUserSession::CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC::WritePacket(CPacket*, u8, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC::MyDTI nUserSession::CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC::DTI("CPacket_S2C_EXTEND_MAIN_PAWN_SLOT_NTC", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -4284,6 +5503,11 @@ const MtDTI& nUserSession::CPacket_S2C_EXTEND_SUPPORT_PAWN_SLOT_NTC::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_EXTEND_SUPPORT_PAWN_SLOT_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_EXTEND_SUPPORT_PAWN_SLOT_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_EXTEND_SUPPORT_PAWN_SLOT_NTC::WritePacket(CPacket*, u8, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_EXTEND_SUPPORT_PAWN_SLOT_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_EXTEND_SUPPORT_PAWN_SLOT_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4302,6 +5526,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_FAVORITE_WARP_RES::operator
     ::nUserSession::CPacket_S2C_FAVORITE_WARP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FAVORITE_WARP_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_FAVORITE_WARP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_FAVORITE_WARP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_FAVORITE_WARP_RES::MyDTI nUserSession::CPacket_S2C_FAVORITE_WARP_RES::DTI("CPacket_S2C_FAVORITE_WARP_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -4316,6 +5545,11 @@ const MtDTI& nUserSession::CPacket_S2C_FINISH_CRAFT_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_FINISH_CRAFT_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_FINISH_CRAFT_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FINISH_CRAFT_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_FINISH_CRAFT_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_FINISH_CRAFT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4334,6 +5568,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_NOTICE
     ::nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_NOTICE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_NOTICE::MyDTI nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_NOTICE::DTI("CPacket_S2C_FINISH_DEATH_PENALTY_NOTICE", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -4348,6 +5587,11 @@ const MtDTI& nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_OTHER_NOTICE::getDTI
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_OTHER_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_OTHER_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_OTHER_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_OTHER_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_OTHER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4366,6 +5610,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_FINISH_LANTERN_NOTICE::oper
     ::nUserSession::CPacket_S2C_FINISH_LANTERN_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FINISH_LANTERN_NOTICE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_FINISH_LANTERN_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_FINISH_LANTERN_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_FINISH_LANTERN_NOTICE::MyDTI nUserSession::CPacket_S2C_FINISH_LANTERN_NOTICE::DTI("CPacket_S2C_FINISH_LANTERN_NOTICE", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -4380,6 +5629,11 @@ const MtDTI& nUserSession::CPacket_S2C_FINISH_LANTERN_OTHER_NOTICE::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_FINISH_LANTERN_OTHER_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_FINISH_LANTERN_OTHER_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FINISH_LANTERN_OTHER_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_FINISH_LANTERN_OTHER_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_FINISH_LANTERN_OTHER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4402,6 +5656,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::operat
     ::nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataFortDefenseNoticeData>&, const MtTypedArray<CDataQuestContentsSituationInfoDetail>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::MyDTI nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::DTI("CPacket_S2C_FORT_DEFENSE_NOTICE", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
@@ -4417,6 +5676,11 @@ const MtDTI& nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::WritePacket(CPacket*, const CFortDefensePlayStartData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4440,6 +5704,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_
     ::nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::WritePacket(CPacket*, u32, const MtTypedArray<CDataQuestContentsSituationInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::MyDTI nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::DTI("CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -4455,6 +5724,11 @@ const MtDTI& nUserSession::CPacket_S2C_FURNITURE_LAYOUT_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_FURNITURE_LAYOUT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_FURNITURE_LAYOUT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_FURNITURE_LAYOUT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_FURNITURE_LAYOUT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_FURNITURE_LAYOUT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4512,6 +5786,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GACHA_BUY_RES::operator del
     ::nUserSession::CPacket_S2C_GACHA_BUY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GACHA_BUY_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataGachaItemInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GACHA_BUY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GACHA_BUY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GACHA_BUY_RES::MyDTI nUserSession::CPacket_S2C_GACHA_BUY_RES::DTI("CPacket_S2C_GACHA_BUY_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -4531,6 +5810,11 @@ void* nUserSession::CPacket_S2C_GACHA_LIST_RES::operator new(size_t sz, u32 alig
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GACHA_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GACHA_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GACHA_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataGachaInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GACHA_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GACHA_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4630,18 +5914,47 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::op
     ::nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::CPacket_S2C_GAME_SERVER_CERT_NOTICE() {
+    ::memset(static_cast<void*>(&m_usError), 0, 274ul);
+    m_bIsReceived = false;
+    m_unOpenHash[4] = 0;
+    m_unOpenHash[2] = 0;
+    m_unOpenHash[3] = 0;
+    m_unOpenHash[0] = 0;
+    m_unOpenHash[1] = 0;
+}
+
 __attribute__((weak)) s32 nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::ReadPacket")
-    return {};
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        for (u32 t0 = 0; t0 < 256u; ++t0) {
+            if (::nPacket::Read(*pPacket, m_ucOpenModulo[t0]) == 0) {
+                return m_usError != 0;
+            }
+        }
+        for (u32 t1 = 0; t1 < 16u; ++t1) {
+            if (::nPacket::Read(*pPacket, m_ucOpenExpo[t1]) == 0) {
+                return m_usError != 0;
+            }
+        }
+        for (u32 t2 = 0; t2 < 5u; ++t2) {
+            if (::nPacket::Read(*pPacket, m_unOpenHash[t2]) == 0) {
+                return m_usError != 0;
+            }
+        }
+        m_bIsReceived = true;
+        return 1;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::MyDTI nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::DTI("CPacket_S2C_GAME_SERVER_CERT_NOTICE", &::CPacketDataBase::DTI, 312ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_GAME_SERVER_CERT_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::getDTI() const {
@@ -4650,6 +5963,11 @@ const MtDTI& nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::WritePacket(CPacket*, const CGameTimeBaseInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GAME_TIME_BASEINFO_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4668,9 +5986,26 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES:
     ::nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::ReadPacket")
-    return {};
+s32 nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_GameTimeBaseInfo) != 0) {
+                if (::nPacket::Read(*pPacket, m_WeatherLoop) != 0) {
+                    if (::nPacket::Read(*pPacket, m_WeatherSchedule) != 0) {
+                        if (::nPacket::Read(*pPacket, m_unMoonAgeLoopSec) != 0) {
+                            if (::nPacket::Read(*pPacket, m_MoonSchedule) != 0) {
+                                m_bIsReceived = true;
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4736,6 +6071,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ABILITY_COST_RES::opera
     ::nUserSession::CPacket_S2C_GET_ABILITY_COST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ABILITY_COST_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ABILITY_COST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_ABILITY_COST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_ABILITY_COST_RES::MyDTI nUserSession::CPacket_S2C_GET_ABILITY_COST_RES::DTI("CPacket_S2C_GET_ABILITY_COST_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -4754,6 +6094,11 @@ void* nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::operator new(si
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAbilityParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4777,6 +6122,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL
     ::nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataNormalSkillParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::DTI("CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -4796,6 +6146,11 @@ void* nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::operator new(size
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataSkillParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4819,6 +6174,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIS
     ::nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataJobOrbDevoteElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::DTI("CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -4834,6 +6194,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::WritePacket(CPacket*, s32, const CDataOrbElement&, const OrbElementVec&, const OrbElementGroupVec&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::ReadPacket(CPacket* pPacket) {
@@ -4881,13 +6246,17 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTI
     ::nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::WritePacket(CPacket*, u32, const CAllContextPlayer&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::DTI("CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE", &::CPacketDataBase::DTI, 864ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::getDTI() const {
@@ -4898,18 +6267,39 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES:
     ::nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::WritePacket(CPacket*, s32, u32, const CAllContextPlayer&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+                if (::nPacket::Read(*pPacket, m_Context.m_Base) != 0) {
+                    if (::nPacket::Read(*pPacket, m_Context.m_PlayerInfo) != 0) {
+                        if (::nPacket::Read(*pPacket, m_Context.m_ResistInfo) != 0) {
+                            if (::nPacket::Read(*pPacket, m_Context.m_EditInfo) != 0) {
+                                m_bIsReceived = true;
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::MyDTI nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::DTI("CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES", &::CPacketDataBase::DTI, 872ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::getDTI() const {
@@ -4918,6 +6308,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAreaBaseInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4941,6 +6336,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::op
     ::nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAreaBonus>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::DTI("CPacket_S2C_GET_AREA_BONUS_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -4962,6 +6362,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::ope
     ::nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAreaInfoList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::DTI("CPacket_S2C_GET_AREA_INFO_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -4981,6 +6386,11 @@ void* nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::operator new(size_t sz
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::WritePacket(CPacket*, s32, u32, u32, u32, u32, u32, u32, const MtTypedArray<CDataCommonU32>&, b8, b8, const MtTypedArray<CDataBorderSupplyItem>&, const MtTypedArray<CDataAreaRankUpQuestInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::ReadPacket(CPacket* pPacket) {
@@ -5034,6 +6444,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_POINT_DEBUG_RES::o
     ::nUserSession::CPacket_S2C_GET_AREA_POINT_DEBUG_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_POINT_DEBUG_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_POINT_DEBUG_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_AREA_POINT_DEBUG_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_AREA_POINT_DEBUG_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_POINT_DEBUG_RES::DTI("CPacket_S2C_GET_AREA_POINT_DEBUG_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -5054,6 +6469,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RE
     ::nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAreaQuestHint>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::DTI("CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -5071,6 +6491,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::
     ::nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataReleaseAreaInfoSet>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::DTI("CPacket_S2C_GET_AREA_RELEASE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -5082,6 +6507,11 @@ MtObject* nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::MyDTI::newInstanc
 
 const MtDTI& nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::getDTI() const {
     return nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRewardItemInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5105,6 +6535,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::o
     ::nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::WritePacket(CPacket*, s32, u8, const MtTypedArray<CDataRewardItemInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::DTI("CPacket_S2C_GET_AREA_SUPPLY_INFO_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -5120,6 +6555,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_AREA_SUPPLY_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_SUPPLY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_AREA_SUPPLY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_SUPPLY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_SUPPLY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_AREA_SUPPLY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5142,6 +6582,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RE
     ::nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataAreaWarpPoint>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::DTI("CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -5153,6 +6598,11 @@ MtObject* nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::MyDTI::newInst
 
 const MtDTI& nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::getDTI() const {
     return nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::WritePacket(CPacket*, s32, const CArisenProfile&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_ARISEN_PROFILE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5175,6 +6625,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LI
     ::nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES::DTI("CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -5189,6 +6644,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_BLACK_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_BLACK_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_BLACK_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_BLACK_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCommunityCharacterBaseInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_BLACK_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_BLACK_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5207,6 +6667,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_
     ::nUserSession::CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_RES::MyDTI nUserSession::CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_RES::DTI("CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -5221,6 +6686,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_CAP_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CAP_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CAP_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CAP_RES::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CAP_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_CAP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5243,6 +6713,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_R
     ::nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataCAPtoGPChangeElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::DTI("CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -5258,6 +6733,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::getDT
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::WritePacket(CPacket*, u32, const MtTypedArray<CDataAchieveCategoryStatus>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5277,13 +6757,23 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS
     ::nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::getAllocator()->memFree(p_addr);
 }
 
+nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC() {
+    m_usError = 0;
+    ::memset(static_cast<void*>(&m_unCharacterID), 0, 521ul);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::WritePacket(CPacket*, u32, u32, const u8(&)[512]) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::MyDTI nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::DTI("CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC", &::CPacketDataBase::DTI, 536ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::getDTI() const {
@@ -5294,13 +6784,23 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_
     ::nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::getAllocator()->memFree(p_addr);
 }
 
+nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES() {
+    m_usError = 0;
+    ::memset(static_cast<void*>(&m_nResult), 0, 1029ul);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::WritePacket(CPacket*, s32, const u8(&)[1024]) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::MyDTI nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::DTI("CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES", &::CPacketDataBase::DTI, 1048ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::getDTI() const {
@@ -5309,6 +6809,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataS2CCharacterEquipInfo>&, const MtTypedArray<CDataEquipJobItem>&, const MtTypedArray<CDataS2CPawnEquipInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::ReadPacket(CPacket* pPacket) {
@@ -5346,6 +6851,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_
     ::nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::WritePacket(CPacket*, u32, const MtTypedArray<CDataHistoryElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::MyDTI nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::DTI("CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -5361,6 +6871,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::getDTI
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::WritePacket(CPacket*, u32, const MtTypedArray<CDataOrbPageStatus>&, const MtTypedArray<CDataJobOrbTreeStatus>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5380,9 +6895,53 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::
     ::nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::WritePacket(CPacket*, s32, u32, const CCharacterName&, u8, u8, const CClanParam&, u32, const MtTypedArray<CDataJobBaseInfo>&, const CMatchingProfile&, const CArisenProfile&, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::WritePacket")
     return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+                if (::nPacket::Read(*pPacket, m_CharacterName.m_wstrFirstName) != 0) {
+                    if (::nPacket::Read(*pPacket, m_CharacterName.m_wstrLastName) != 0) {
+                        if (::nPacket::Read(*pPacket, m_ucJob) != 0) {
+                            if (::nPacket::Read(*pPacket, m_ucJobLevel) != 0) {
+                                if (::nPacket::Read(*pPacket, m_ClanParam.m_ClanUserParam) != 0) {
+                                    if (::nPacket::Read(*pPacket, m_ClanParam.m_ClanServerParam) != 0) {
+                                        if (::nPacket::Read(*pPacket, m_unClanMemberRank) != 0) {
+                                            if (::nPacket::Read(*pPacket, m_JobLevelList) != 0) {
+                                                if (::nPacket::Read(*pPacket, m_MatchingProfile) != 0) {
+                                                    if (::nPacket::Read(*pPacket, m_ArisenProfile.m_ucBackgroundID) != 0) {
+                                                        if (::nPacket::Read(*pPacket, m_ArisenProfile.m_Title.m_unUid) != 0) {
+                                                            if (::nPacket::Read(*pPacket, m_ArisenProfile.m_Title.m_unIndex) != 0) {
+                                                                if (::nPacket::Read(*pPacket, m_ArisenProfile.m_usMotionID) != 0) {
+                                                                    if (::nPacket::Read(*pPacket, m_ArisenProfile.m_unMotionFrameNo) != 0) {
+                                                                        if (::nPacket::Read(*pPacket, m_wstrOnlineId) != 0) {
+                                                                            m_bIsReceived = true;
+                                                                            return 1;
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GET_CHARACTER_PROFILE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5441,9 +7000,41 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::o
     ::nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::WritePacket(CPacket*, u32, const CStatusInfo&, const CCharacterJobData&, const CCharacterLevelParam&, const CEditInfo&, const CCharacterEquipData&, const CCharacterEquipData&, const MtTypedArray<CDataEquipJobItem>&, b8, b8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_StatusInfo) != 0) {
+                if (::nPacket::Read(*pPacket, m_JobParam) != 0) {
+                    if (::nPacket::Read(*pPacket, m_CharacterParam) != 0) {
+                        if (::nPacket::Read(*pPacket, m_EditInfo) != 0) {
+                            if (::nPacket::Read(*pPacket, m_EquipData.m_EquipList) != 0) {
+                                if (::nPacket::Read(*pPacket, m_VisualEquipData.m_EquipList) != 0) {
+                                    if (::nPacket::Read(*pPacket, m_EquipJobItemList) != 0) {
+                                        if (::nPacket::Read(*pPacket, m_bHideHead) != 0) {
+                                            if (::nPacket::Read(*pPacket, m_bHideLantern) != 0) {
+                                                if (::nPacket::Read(*pPacket, m_unJewelryNum) != 0) {
+                                                    m_bIsReceived = true;
+                                                    return 1;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5463,6 +7054,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHEAT_INFO_REQ::operato
     ::nUserSession::CPacket_S2C_GET_CHEAT_INFO_REQ::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHEAT_INFO_REQ::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CHEAT_INFO_REQ::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CHEAT_INFO_REQ::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CHEAT_INFO_REQ::MyDTI nUserSession::CPacket_S2C_GET_CHEAT_INFO_REQ::DTI("CPacket_S2C_GET_CHEAT_INFO_REQ", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -5477,6 +7073,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::getD
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCommunicationShortCut>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5494,6 +7095,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::WritePacket(CPacket*, s32, u8, const MtTypedArray<CDataMDataCraftGradeupRecipe>&, const MtTypedArray<CDataCommonU32>&, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::ReadPacket(CPacket* pPacket) {
@@ -5533,6 +7139,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VAL
     ::nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCraftSkillRate>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::DTI("CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -5552,6 +7163,11 @@ void* nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::operator new(
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataItemEquipElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5575,6 +7191,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES:
     ::nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES::WritePacket(CPacket*, s32, const CCraftProductInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES::DTI("CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -5593,6 +7214,11 @@ void* nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::operator new(size_t sz, u
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::WritePacket(CPacket*, s32, const CCraftProduct&, const MtTypedArray<CDataItemUpdateResult>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::ReadPacket(CPacket* pPacket) {
@@ -5671,6 +7297,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_
     ::nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES::WritePacket(CPacket*, s32, u8, const MtTypedArray<CDataMDataCraftRecipe>&, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES::WritePacket")
+    return {};
+}
+
 s32 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
@@ -5704,6 +7335,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::WritePacket(CPacket*, s32, u8, const MtTypedArray<CDataMDataCraftRecipe>&, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::ReadPacket(CPacket* pPacket) {
@@ -5784,6 +7420,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIS
     ::nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataSetAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -5840,6 +7481,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_R
     ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataBorderRewardRecord>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::DTI("CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -5859,6 +7505,11 @@ void* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::operator new(s
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCycleContentsNews>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5968,6 +7619,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_
     ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataRankingRewardRecord>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::DTI("CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -5987,6 +7643,11 @@ void* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::operator new(size
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataCycleContentsReward>&, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::ReadPacket(CPacket* pPacket) {
@@ -6024,6 +7685,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATIO
     ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataQuestContentsSituationInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::DTI("CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -6039,6 +7705,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::getDTI
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCycleContentsStateList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6062,6 +7733,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::o
     ::nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataDispelBaseItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::DTI("CPacket_S2C_GET_DISPEL_ITEM_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6081,6 +7757,11 @@ void* nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::operator new(size_t
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataDispelCategoryInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6223,6 +7904,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_END_CONTENTS_GROUP_RES:
     ::nUserSession::CPacket_S2C_GET_END_CONTENTS_GROUP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_END_CONTENTS_GROUP_RES::WritePacket(CPacket*, s32, u32, u32, const CEndContentsGroup&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_END_CONTENTS_GROUP_RES::WritePacket")
+    return {};
+}
+
 s32 nUserSession::CPacket_S2C_GET_END_CONTENTS_GROUP_RES::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
@@ -6255,6 +7941,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::WritePacket(CPacket*, s32, const CStageLayoutID&, u8, u32, u32, const MtTypedArray<CDataLayoutEnemyData>&, const MtTypedArray<CDataDropItemSetInfo>&, const MtTypedArray<CDataNamedEnemyParamClient>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::ReadPacket(CPacket* pPacket) {
@@ -6304,6 +7995,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::
     ::nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataEquipPreset>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::DTI("CPacket_S2C_GET_EQUIP_PRESET_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6321,6 +8017,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_EXP_MODE_RES::operator 
     ::nUserSession::CPacket_S2C_GET_EXP_MODE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_EXP_MODE_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_EXP_MODE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_EXP_MODE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_EXP_MODE_RES::MyDTI nUserSession::CPacket_S2C_GET_EXP_MODE_RES::DTI("CPacket_S2C_GET_EXP_MODE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -6335,6 +8036,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRegisterdPawnList>&, const MtTypedArray<CDataRentedPawnList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6358,6 +8064,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIS
     ::nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataFavoriteWarpPoint>&, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::DTI("CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6379,6 +8090,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_R
     ::nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataFreeRentalPawnList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::DTI("CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6394,6 +8110,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_FRIEND_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_FRIEND_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_FRIEND_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_FRIEND_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataFriendInfo>&, const MtTypedArray<CDataCommunityCharacterBaseInfo>&, const MtTypedArray<CDataCommunityCharacterBaseInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_FRIEND_LIST_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_FRIEND_LIST_RES::ReadPacket(CPacket* pPacket) {
@@ -6433,6 +8154,11 @@ void* nUserSession::CPacket_S2C_GET_GAME_SETTING_RES::operator new(size_t sz, u3
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_GAME_SETTING_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_GAME_SETTING_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_GAME_SETTING_RES::WritePacket(CPacket*, s32, const CGameSetting&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_GAME_SETTING_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_GAME_SETTING_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6538,6 +8264,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::operator
     ::nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPDetail>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::MyDTI nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::DTI("CPacket_S2C_GET_GP_DETAIL_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6557,6 +8288,11 @@ void* nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::operator new(size_t sz, u32 a
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPPeriod>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6612,6 +8348,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_R
     ::nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES::WritePacket(CPacket*, u8, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES::MyDTI nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES::DTI("CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -6626,6 +8367,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_UL_RES::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_UL_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_UL_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_UL_RES::WritePacket(CPacket*, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_UL_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_UL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6681,6 +8427,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::
     ::nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataItemSort>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::MyDTI nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::DTI("CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6702,6 +8453,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::
     ::nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataGameItemStorageInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::MyDTI nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::DTI("CPacket_S2C_GET_ITEM_STORAGE_INFO_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6721,6 +8477,11 @@ void* nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::operator new(size_t sz,
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataJobChangeInfo>&, const MtTypedArray<CDataJobChangeInfo>&, const MtTypedArray<CDataPawnJobChangeInfo>&, const MtTypedArray<CDataJobPlayPoint>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_JOB_CHANGE_LIST_RES::ReadPacket(CPacket* pPacket) {
@@ -6760,6 +8521,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRE
     ::nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::WritePacket(CPacket*, s32, u8, const ActiveJobOrderVec&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::MyDTI nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::DTI("CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -6775,6 +8541,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::getDTI(
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataJobOrbTreeStatus>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6798,6 +8569,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIS
     ::nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataReleaseAreaInfoSet>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::DTI("CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6817,6 +8593,11 @@ void* nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::operator new(size_
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataLearnedAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6840,6 +8621,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LI
     ::nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataNormalSkillParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::DTI("CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6861,6 +8647,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES:
     ::nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataLearnedAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::DTI("CPacket_S2C_GET_LEARNED_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6876,6 +8667,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRegisterdPawnList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6897,6 +8693,11 @@ void* nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::operator new(size_t sz
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataLightQuestList>&, u8, u8, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::ReadPacket(CPacket* pPacket) {
@@ -6934,6 +8735,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::getDTI() cons
     return nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::DTI;
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCraftRankLimitBreakRecipe>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::MyDTI nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::DTI("CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -6949,6 +8755,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::getDTI()
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::WritePacket(CPacket*, u32, const CLobbyContextPlayer&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6968,9 +8779,29 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RE
     ::nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::WritePacket(CPacket*, s32, u32, const CLobbyContextPlayer&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+                if (::nPacket::Read(*pPacket, m_Context.m_Base) != 0) {
+                    if (::nPacket::Read(*pPacket, m_Context.m_PlayerInfo) != 0) {
+                        if (::nPacket::Read(*pPacket, m_Context.m_EditInfo) != 0) {
+                            m_bIsReceived = true;
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6990,6 +8821,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES:
     ::nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::WritePacket(CPacket*, s32, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::MyDTI nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::DTI("CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -7004,6 +8840,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataLostPawnList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7027,6 +8868,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::ope
     ::nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataLotQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::DTI("CPacket_S2C_GET_LOT_QUEST_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -7044,6 +8890,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_MAIN_QUEST_COMPLETE_INF
     ::nUserSession::CPacket_S2C_GET_MAIN_QUEST_COMPLETE_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_MAIN_QUEST_COMPLETE_INFO_RES::WritePacket(CPacket*, s32, const CMainQuestCompleteInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_MAIN_QUEST_COMPLETE_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_MAIN_QUEST_COMPLETE_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_MAIN_QUEST_COMPLETE_INFO_RES::MyDTI nUserSession::CPacket_S2C_GET_MAIN_QUEST_COMPLETE_INFO_RES::DTI("CPacket_S2C_GET_MAIN_QUEST_COMPLETE_INFO_RES", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
@@ -7058,6 +8909,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_END_NOTICE::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_END_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_END_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_END_NOTICE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_END_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_END_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7078,6 +8934,11 @@ void* nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::operator new(size_t 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataMainQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7101,6 +8962,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::op
     ::nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataMainQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::DTI("CPacket_S2C_GET_MAIN_QUEST_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -7122,9 +8988,27 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_MATCHING_PROFILE_RES::o
     ::nUserSession::CPacket_S2C_GET_MATCHING_PROFILE_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_MATCHING_PROFILE_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_MATCHING_PROFILE_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_MATCHING_PROFILE_RES::WritePacket(CPacket*, s32, const CMatchingProfile&, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_MATCHING_PROFILE_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_GET_MATCHING_PROFILE_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_MatchingProfile) != 0) {
+                if (::nPacket::Read(*pPacket, m_ucJob) != 0) {
+                    if (::nPacket::Read(*pPacket, m_unLevel) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GET_MATCHING_PROFILE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7141,6 +9025,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCharacterMsgSet>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7162,6 +9051,11 @@ void* nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::operator new(size_t sz, u32
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::WritePacket(CPacket*, s32, u32, const CPawnInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7218,6 +9112,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RE
     ::nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataHistoryElement>&, const char*, u32, const MtTypedArray<CDataAchieveCategoryStatus>&, const MtTypedArray<CDataOrbPageStatus>&, const MtTypedArray<CDataJobOrbTreeStatus>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::WritePacket")
+    return {};
+}
+
 s32 nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
@@ -7259,6 +9158,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::ope
     ::nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::WritePacket(CPacket*, s32, u32, const CNoraPawnInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::MyDTI nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::DTI("CPacket_S2C_GET_NORA_PAWN_DATA_RES", &::CPacketDataBase::DTI, 232ul, 0u, 0u);
@@ -7274,6 +9178,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRegisterdPawnList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7297,6 +9206,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS
     ::nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCycleContentsExtraReward>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::MyDTI nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::DTI("CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -7312,6 +9226,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_N
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7334,6 +9253,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS
     ::nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRewardBoxRecord>&, const MtTypedArray<CDataCycleContentsRewardRecord>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::DTI("CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
@@ -7349,6 +9273,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRegisterdPawnList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7402,6 +9331,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_R
     ::nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::WritePacket(CPacket*, s32, const COrbGainExtendParam&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::MyDTI nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::DTI("CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -7418,13 +9352,17 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NO
     ::nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::WritePacket(CPacket*, u32, const CPartyContextPawn&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::DTI("CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE", &::CPacketDataBase::DTI, 904ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::getDTI() const {
@@ -7435,13 +9373,17 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RE
     ::nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::WritePacket(CPacket*, s32, u32, const CPartyContextPawn&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::MyDTI nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::DTI("CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES", &::CPacketDataBase::DTI, 912ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::getDTI() const {
@@ -7452,9 +9394,27 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::op
     ::nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::WritePacket(CPacket*, s32, u32, u32, const CPawnInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+                if (::nPacket::Read(*pPacket, m_unPawnId) != 0) {
+                    if (::nPacket::Read(*pPacket, m_PawnInfo) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GET_PARTY_PAWN_DATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7474,13 +9434,17 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NO
     ::nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::WritePacket(CPacket*, u32, const CPartyContextPlayer&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::DTI("CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE", &::CPacketDataBase::DTI, 864ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::getDTI() const {
@@ -7491,18 +9455,39 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RE
     ::nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::WritePacket(CPacket*, s32, u32, const CPartyContextPlayer&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::WritePacket")
     return {};
+}
+
+s32 nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+                if (::nPacket::Read(*pPacket, m_Context.m_Base) != 0) {
+                    if (::nPacket::Read(*pPacket, m_Context.m_PlayerInfo) != 0) {
+                        if (::nPacket::Read(*pPacket, m_Context.m_ResistInfo) != 0) {
+                            if (::nPacket::Read(*pPacket, m_Context.m_EditInfo) != 0) {
+                                m_bIsReceived = true;
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::MyDTI nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::DTI("CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES", &::CPacketDataBase::DTI, 872ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::getDTI() const {
@@ -7515,6 +9500,11 @@ void* nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::operator new(
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::WritePacket(CPacket*, s32, const CPartyQuestProgressInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7533,13 +9523,17 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTE
     ::nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::WritePacket(CPacket*, u32, const CPartyContextPawn&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::DTI("CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE", &::CPacketDataBase::DTI, 904ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::getDTI() const {
@@ -7550,13 +9544,17 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTE
     ::nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::WritePacket(CPacket*, s32, u32, const CPartyContextPawn&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::MyDTI nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::DTI("CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES", &::CPacketDataBase::DTI, 912ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::getDTI() const {
@@ -7571,6 +9569,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::
     ::nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::DTI("CPacket_S2C_GET_PAWN_ABILITY_COST_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -7581,6 +9584,11 @@ MtObject* nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::MyDTI::newInstanc
 
 const MtDTI& nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::getDTI() const {
     return nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataSetAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7594,6 +9602,11 @@ MtObject* nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::MyDTI
 
 const MtDTI& nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::getDTI() const {
     return nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataNormalSkillParam>&, const MtTypedArray<CDataSetAcquirementParam>&, const MtTypedArray<CDataSetAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7648,6 +9661,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::
     ::nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataPawnHistory>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::MyDTI nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::DTI("CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -7663,6 +9681,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataPawnHistory>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7686,6 +9709,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LI
     ::nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataLearnedAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -7705,6 +9733,11 @@ void* nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::operator
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataNormalSkillParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7728,6 +9761,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST
     ::nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataLearnedAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::DTI("CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -7743,6 +9781,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataOrbPageStatus>&, const MtTypedArray<CDataJobOrbTreeStatus>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::ReadPacket(CPacket* pPacket) {
@@ -7780,6 +9823,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::op
     ::nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::WritePacket(CPacket*, u32, u32, const CPawnProfile&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::DTI("CPacket_S2C_GET_PAWN_PROFILE_NOTICE", &::CPacketDataBase::DTI, 144ul, 0u, 0u);
@@ -7799,6 +9847,11 @@ void* nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::operator 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataReleaseOrbElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7822,6 +9875,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_R
     ::nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataSetAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -7841,6 +9899,11 @@ void* nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::operator new(size_t
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataSetAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7946,6 +10009,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE
     ::nUserSession::CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE_RES::WritePacket(CPacket*, s32, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE_RES::MyDTI nUserSession::CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE_RES::DTI("CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -7960,6 +10028,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataJobPlayPoint>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -7977,6 +10050,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataItemList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8000,6 +10078,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES
     ::nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataPresetAbilityParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_PRESET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8019,6 +10102,11 @@ void* nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::operator new(size_t sz, 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataPriorityQuestSetting>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8042,6 +10130,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES
     ::nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::WritePacket(CPacket*, s32, u8, const MtTypedArray<CDataQuestId>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::DTI("CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -8056,6 +10149,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::WritePacket(CPacket*, s32, const CQuestListDetail&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8073,6 +10171,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::WritePacket(CPacket*, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8093,6 +10196,11 @@ void* nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::operator new(siz
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataQuestPartyBonusInfo>&, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8116,6 +10224,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_QUEST_SCHEDULE_INFO_RES
     ::nUserSession::CPacket_S2C_GET_QUEST_SCHEDULE_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_QUEST_SCHEDULE_INFO_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_QUEST_SCHEDULE_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_QUEST_SCHEDULE_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_QUEST_SCHEDULE_INFO_RES::MyDTI nUserSession::CPacket_S2C_GET_QUEST_SCHEDULE_INFO_RES::DTI("CPacket_S2C_GET_QUEST_SCHEDULE_INFO_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -8132,6 +10245,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_REAL_TIME_RES::operator
     ::nUserSession::CPacket_S2C_GET_REAL_TIME_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_REAL_TIME_RES::WritePacket(CPacket*, u64, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_REAL_TIME_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_REAL_TIME_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_REAL_TIME_RES::MyDTI nUserSession::CPacket_S2C_GET_REAL_TIME_RES::DTI("CPacket_S2C_GET_REAL_TIME_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -8146,6 +10264,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_RECENT_CHARACTER_LIST_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_RECENT_CHARACTER_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_RECENT_CHARACTER_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_RECENT_CHARACTER_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCharacterListElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_RECENT_CHARACTER_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_RECENT_CHARACTER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8166,6 +10289,11 @@ void* nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::operator ne
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRecommendedQuestInfoList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8189,6 +10317,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RE
     ::nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::WritePacket(CPacket*, s32, u32, const CPawnInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::MyDTI nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::DTI("CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES", &::CPacketDataBase::DTI, 592ul, 0u, 0u);
@@ -8206,6 +10339,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY
     ::nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRegisterdPawnList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::MyDTI nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::DTI("CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8221,6 +10359,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRegisterdPawnList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8244,6 +10387,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RE
     ::nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataReleaseAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8263,6 +10411,11 @@ void* nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::operator new(s
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataReleaseOrbElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8286,6 +10439,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES:
     ::nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataReleaseAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::DTI("CPacket_S2C_GET_RELEASE_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8301,6 +10459,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES::getDTI()
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8323,6 +10486,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::o
     ::nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::WritePacket(CPacket*, s32, u32, const CPawnInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::MyDTI nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::DTI("CPacket_S2C_GET_RENTED_PAWN_DATA_RES", &::CPacketDataBase::DTI, 592ul, 0u, 0u);
@@ -8338,6 +10506,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRentedPawnList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8357,6 +10530,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_RETURN_LOCATION_RES::op
     ::nUserSession::CPacket_S2C_GET_RETURN_LOCATION_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_RETURN_LOCATION_RES::WritePacket(CPacket*, s32, const CJumpLocation&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_RETURN_LOCATION_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_RETURN_LOCATION_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_RETURN_LOCATION_RES::MyDTI nUserSession::CPacket_S2C_GET_RETURN_LOCATION_RES::DTI("CPacket_S2C_GET_RETURN_LOCATION_RES", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
@@ -8373,6 +10551,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_REVIVE_CHARGEABLE_TIME_
     ::nUserSession::CPacket_S2C_GET_REVIVE_CHARGEABLE_TIME_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_REVIVE_CHARGEABLE_TIME_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_REVIVE_CHARGEABLE_TIME_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_REVIVE_CHARGEABLE_TIME_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_REVIVE_CHARGEABLE_TIME_RES::MyDTI nUserSession::CPacket_S2C_GET_REVIVE_CHARGEABLE_TIME_RES::DTI("CPacket_S2C_GET_REVIVE_CHARGEABLE_TIME_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -8387,6 +10570,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_REVIVE_POINT_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_REVIVE_POINT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_REVIVE_POINT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_REVIVE_POINT_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_REVIVE_POINT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_REVIVE_POINT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8409,6 +10597,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_REWARD_BOX_ITEM_RES::op
     ::nUserSession::CPacket_S2C_GET_REWARD_BOX_ITEM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_REWARD_BOX_ITEM_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_REWARD_BOX_ITEM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_REWARD_BOX_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_REWARD_BOX_ITEM_RES::MyDTI nUserSession::CPacket_S2C_GET_REWARD_BOX_ITEM_RES::DTI("CPacket_S2C_GET_REWARD_BOX_ITEM_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -8423,6 +10616,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_NUM_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_NUM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_NUM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_NUM_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_NUM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_NUM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8443,6 +10641,11 @@ void* nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::operator new(size_t sz,
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRewardBoxRecord>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8466,6 +10669,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RE
     ::nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataScreenShotCategory>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::MyDTI nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::DTI("CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8485,6 +10693,11 @@ void* nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::operator new(size_t sz, u32
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataGameServerListInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8508,6 +10721,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::o
     ::nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataSetAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_SET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8523,6 +10741,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_SET_CONTEXT_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SET_CONTEXT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_SET_CONTEXT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SET_CONTEXT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SET_CONTEXT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_SET_CONTEXT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8543,6 +10766,11 @@ void* nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::operator new(size_t
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataSetQuestInfoList>&, u16, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::ReadPacket(CPacket* pPacket) {
@@ -8586,6 +10814,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::
     ::nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataSetQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::DTI("CPacket_S2C_GET_SET_QUEST_LIST_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -8605,6 +10838,11 @@ void* nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::operator new(size_t sz, 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataSetQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8628,6 +10866,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIS
     ::nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataSetQuestOpenDate>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::DTI("CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8647,6 +10890,11 @@ void* nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::operator new(size_t sz, 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataSetAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8670,6 +10918,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::op
     ::nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataGoodsParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::DTI("CPacket_S2C_GET_SHOP_GOODS_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8685,6 +10938,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataShortCut>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8708,6 +10966,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::ope
     ::nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataSpotInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::DTI("CPacket_S2C_GET_SPOT_INFO_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8723,6 +10986,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::WritePacket(CPacket*, u8, const StageInfoVec&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8746,6 +11014,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::operato
     ::nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::WritePacket(CPacket*, s32, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::MyDTI nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::DTI("CPacket_S2C_GET_STAY_PRICE_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -8760,6 +11033,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataItemList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8783,6 +11061,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST
     ::nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataTimeLimitedQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::DTI("CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8804,6 +11087,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES
     ::nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataTutorialQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::DTI("CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -8819,6 +11107,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::getDTI(
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataEditParts>&, const MtTypedArray<CDataEditParts>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8838,6 +11131,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PART
     ::nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataEditParts>&, const MtTypedArray<CDataEditParts>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::DTI("CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
@@ -8853,6 +11151,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_USER_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_USER_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_USER_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_USER_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataLobbyMemberInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_USER_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_USER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8876,6 +11179,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::op
     ::nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataWarpPoint>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::DTI("CPacket_S2C_GET_WARP_POINT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8891,6 +11199,11 @@ const MtDTI& nUserSession::CPacket_S2C_GET_WORLD_INFO_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_WORLD_INFO_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_WORLD_INFO_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_WORLD_INFO_RES::WritePacket(CPacket*, s32, u32, const CWorldInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_WORLD_INFO_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GET_WORLD_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8914,6 +11227,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST
     ::nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataWorldManageQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::DTI("CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8935,6 +11253,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST
     ::nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataWorldManageQuestList>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::DTI("CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -8950,6 +11273,11 @@ const MtDTI& nUserSession::CPacket_S2C_GP_COURSE_END_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GP_COURSE_END_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GP_COURSE_END_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_COURSE_END_NTC::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_COURSE_END_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_COURSE_END_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -8968,6 +11296,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_COURSE_END_PARTY_NTC::op
     ::nUserSession::CPacket_S2C_GP_COURSE_END_PARTY_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_COURSE_END_PARTY_NTC::WritePacket(CPacket*, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_COURSE_END_PARTY_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_COURSE_END_PARTY_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_COURSE_END_PARTY_NTC::MyDTI nUserSession::CPacket_S2C_GP_COURSE_END_PARTY_NTC::DTI("CPacket_S2C_GP_COURSE_END_PARTY_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -8982,6 +11315,11 @@ const MtDTI& nUserSession::CPacket_S2C_GP_COURSE_EXTEND_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GP_COURSE_EXTEND_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GP_COURSE_EXTEND_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_COURSE_EXTEND_NTC::WritePacket(CPacket*, u32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_COURSE_EXTEND_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_COURSE_EXTEND_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9002,6 +11340,11 @@ void* nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::operator new(s
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPCourseAvailable>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9025,6 +11368,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RE
     ::nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPCourseValid>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::MyDTI nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::DTI("CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -9042,6 +11390,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_COURSE_GET_VERSION_RES::
     ::nUserSession::CPacket_S2C_GP_COURSE_GET_VERSION_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_COURSE_GET_VERSION_RES::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_COURSE_GET_VERSION_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_COURSE_GET_VERSION_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_COURSE_GET_VERSION_RES::MyDTI nUserSession::CPacket_S2C_GP_COURSE_GET_VERSION_RES::DTI("CPacket_S2C_GP_COURSE_GET_VERSION_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -9056,6 +11409,11 @@ const MtDTI& nUserSession::CPacket_S2C_GP_COURSE_START_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GP_COURSE_START_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GP_COURSE_START_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_COURSE_START_NTC::WritePacket(CPacket*, u32, u64, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_COURSE_START_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_COURSE_START_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9108,6 +11466,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_COURSE_USE_FROM_AVAILABL
     ::nUserSession::CPacket_S2C_GP_COURSE_USE_FROM_AVAILABLE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_COURSE_USE_FROM_AVAILABLE_RES::WritePacket(CPacket*, u32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_COURSE_USE_FROM_AVAILABLE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_COURSE_USE_FROM_AVAILABLE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_COURSE_USE_FROM_AVAILABLE_RES::MyDTI nUserSession::CPacket_S2C_GP_COURSE_USE_FROM_AVAILABLE_RES::DTI("CPacket_S2C_GP_COURSE_USE_FROM_AVAILABLE_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -9124,6 +11487,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_EDIT_GET_GP_PRICE_RES::o
     ::nUserSession::CPacket_S2C_GP_EDIT_GET_GP_PRICE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_EDIT_GET_GP_PRICE_RES::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_EDIT_GET_GP_PRICE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_EDIT_GET_GP_PRICE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_EDIT_GET_GP_PRICE_RES::MyDTI nUserSession::CPacket_S2C_GP_EDIT_GET_GP_PRICE_RES::DTI("CPacket_S2C_GP_EDIT_GET_GP_PRICE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -9138,6 +11506,11 @@ const MtDTI& nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataEditParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9157,6 +11530,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTO
     ::nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPEditVoiceBuyHistory>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::MyDTI nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::DTI("CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -9174,6 +11552,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_RES::o
     ::nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_RES::WritePacket(CPacket*, u32, b8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_RES::DTI("CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -9188,6 +11571,11 @@ const MtDTI& nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_VOICE_RES::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_VOICE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_VOICE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_VOICE_RES::WritePacket(CPacket*, u32, b8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_VOICE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_SHOP_CAN_BUY_PAWN_VOICE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9250,6 +11638,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_
     ::nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopDisplayLineup>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::DTI("CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -9269,6 +11662,11 @@ void* nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::operator new(size_
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopDisplayType>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9292,6 +11690,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES
     ::nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopBuyHistoryElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::DTI("CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -9307,6 +11710,11 @@ const MtDTI& nUserSession::CPacket_S2C_GP_SHOP_GET_CAP_CHARGE_URL_RES::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GP_SHOP_GET_CAP_CHARGE_URL_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GP_SHOP_GET_CAP_CHARGE_URL_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_GET_CAP_CHARGE_URL_RES::WritePacket(CPacket*, u32, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_GET_CAP_CHARGE_URL_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_SHOP_GET_CAP_CHARGE_URL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9329,6 +11737,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_R
     ::nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopLineupElementCourse>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::DTI("CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -9344,6 +11757,11 @@ const MtDTI& nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopLineupElementItem>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9363,6 +11781,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES
     ::nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopLineupElementPawn>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::DTI("CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -9376,6 +11799,11 @@ const MtDTI& nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::getDTI
     return nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::DTI;
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopLineupElementPawnVoice>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::DTI("CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -9387,6 +11815,11 @@ MtObject* nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::MyDTI::ne
 
 const MtDTI& nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::getDTI() const {
     return nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::WritePacket(CPacket*, u32, const MtTypedArray<CDataGPShopPickupElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9406,6 +11839,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NT
     ::nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::WritePacket(CPacket*, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::MyDTI nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::DTI("CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -9420,6 +11858,11 @@ const MtDTI& nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCharacterListElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9438,9 +11881,26 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER
     ::nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::ReadPacket")
-    return {};
+s32 nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ullGroupID) != 0) {
+            if (::nPacket::Read(*pPacket, m_InviterInfo.m_unCharacterID) != 0) {
+                if (::nPacket::Read(*pPacket, m_InviterInfo.m_CharacterName.m_wstrFirstName) != 0) {
+                    if (::nPacket::Read(*pPacket, m_InviterInfo.m_CharacterName.m_wstrLastName) != 0) {
+                        if (::nPacket::Read(*pPacket, m_InviterInfo.m_wstrClanName) != 0) {
+                            if (::nPacket::Read(*pPacket, m_VisitorInfo) != 0) {
+                                m_bIsReceived = true;
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9460,6 +11920,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER
     ::nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES::MyDTI nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES::DTI("CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -9474,6 +11939,11 @@ const MtDTI& nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_NTC::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_NTC::WritePacket(CPacket*, u64, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9492,6 +11962,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_R
     ::nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_RES::MyDTI nUserSession::CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_RES::DTI("CPacket_S2C_GROUP_CHAT_KICK_CHARACTER_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -9506,6 +11981,11 @@ const MtDTI& nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_NTC::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_NTC::WritePacket(CPacket*, u64, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9524,6 +12004,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_
     ::nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::MyDTI nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::DTI("CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -9534,6 +12019,11 @@ MtObject* nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::MyDTI::newIn
 
 const MtDTI& nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::getDTI() const {
     return nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::WritePacket(CPacket*, u64, u32, const CCharacterName&, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9547,6 +12037,11 @@ MtObject* nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC::MyDTI::newInstance(
 
 const MtDTI& nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::getDTI() const {
     return nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_GROUP_CHAT_SEND_MSG_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9565,6 +12060,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_AL
     ::nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataOmData>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::MyDTI nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::DTI("CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -9580,6 +12080,11 @@ const MtDTI& nUserSession::CPacket_S2C_INSTANCE_AREA_RESET_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_INSTANCE_AREA_RESET_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_INSTANCE_AREA_RESET_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_INSTANCE_AREA_RESET_NTC::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_INSTANCE_AREA_RESET_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_INSTANCE_AREA_RESET_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9713,9 +12218,51 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_JOIN_LOBBY_QUEST_INFO_NOTIC
     ::nUserSession::CPacket_S2C_JOIN_LOBBY_QUEST_INFO_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_JOIN_LOBBY_QUEST_INFO_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_JOIN_LOBBY_QUEST_INFO_NOTICE::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_JOIN_LOBBY_QUEST_INFO_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataLightQuestOrderList>&, const MtTypedArray<CDataSetQuestOrderList>&, const MtTypedArray<CDataMainQuestOrderList>&, const MtTypedArray<CDataTutorialQuestOrderList>&, const MtTypedArray<CDataLotQuestOrderList>&, const MtTypedArray<CDataTimeLimitedQuestOrderList>&, const MtTypedArray<CDataWorldManageQuestOrderList>&, const MtTypedArray<CDataExpiredQuestList>&, const MtTypedArray<CDataQuestId>&, const MtTypedArray<CDataQuestId>&, const MtTypedArray<CDataPriorityQuest>&, const MtTypedArray<CDataAreaRank>&, const CQuestDefine&) {
+    DDON_STUB("nUserSession::CPacket_S2C_JOIN_LOBBY_QUEST_INFO_NOTICE::WritePacket")
     return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_JOIN_LOBBY_QUEST_INFO_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_LightQuestOrderList) != 0) {
+            if (::nPacket::Read(*pPacket, m_SetQuestOrderList) != 0) {
+                if (::nPacket::Read(*pPacket, m_MainQuestOrderList) != 0) {
+                    if (::nPacket::Read(*pPacket, m_TutorialQuestOrderList) != 0) {
+                        if (::nPacket::Read(*pPacket, m_LotQuestOrderList) != 0) {
+                            if (::nPacket::Read(*pPacket, m_TimeLimitedQuestOrderList) != 0) {
+                                if (::nPacket::Read(*pPacket, m_WorldManageQuestOrderList) != 0) {
+                                    if (::nPacket::Read(*pPacket, m_ExpiredQuestList) != 0) {
+                                        if (::nPacket::Read(*pPacket, m_MainQuestIdList) != 0) {
+                                            if (::nPacket::Read(*pPacket, m_TutorialQuestIdList) != 0) {
+                                                if (::nPacket::Read(*pPacket, m_PriorityQuestList) != 0) {
+                                                    if (::nPacket::Read(*pPacket, m_AreaRankList) != 0) {
+                                                        if (::nPacket::Read(*pPacket, m_QuestDefine.m_ucOrderMaxNum) != 0) {
+                                                            if (::nPacket::Read(*pPacket, m_QuestDefine.m_ucChargeAddOrderNum) != 0) {
+                                                                if (::nPacket::Read(*pPacket, m_QuestDefine.m_ucRewardBoxMaxNum) != 0) {
+                                                                    if (::nPacket::Read(*pPacket, m_QuestDefine.m_usCycleContentsPlaydataRemainDay) != 0) {
+                                                                        m_bIsReceived = true;
+                                                                        return 1;
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_JOIN_LOBBY_QUEST_INFO_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9735,6 +12282,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::oper
     ::nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::MyDTI nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::DTI("CPacket_S2C_JOIN_PARTY_MYPAWN_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -9749,6 +12301,11 @@ const MtDTI& nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::WritePacket(CPacket*, const CPartyMember&) {
+    DDON_STUB("nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9766,6 +12323,11 @@ const MtDTI& nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -9856,6 +12418,11 @@ const MtDTI& nUserSession::CPacket_S2C_LEADER_WARP_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_LEADER_WARP_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_LEADER_WARP_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LEADER_WARP_NTC::WritePacket(CPacket*, u32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_LEADER_WARP_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_LEADER_WARP_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10096,6 +12663,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES
     ::nUserSession::CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataQuestIdScheduleId>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES::MyDTI nUserSession::CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES::DTI("CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -10114,6 +12686,11 @@ void* nUserSession::CPacket_S2C_LOADING_GET_INFO_RES::operator new(size_t sz, u3
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_LOADING_GET_INFO_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_LOADING_GET_INFO_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOADING_GET_INFO_RES::WritePacket(CPacket*, s32, const CDataLoadingInfoSchedules&) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOADING_GET_INFO_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_LOADING_GET_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10173,6 +12750,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::operato
     ::nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::MyDTI nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::DTI("CPacket_S2C_LOBBY_CHAT_MSG_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10189,18 +12771,40 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::oper
     ::nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::WritePacket(CPacket*, u8, u32, const MtMemoryStream&, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::WritePacket")
     return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::ReadPacket(CPacket* pPacket) {
+    s32 size;
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ucType) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+                if (::nPacket::Read(*pPacket, size) != 0) {
+                    m_Data.setLength(size);
+                    if (::nPacket::Read(*pPacket, m_Data.mBuffer, size) != 0) {
+                        m_Data.seek(size, MtStream::ORG_BEGIN);
+                        if (::nPacket::Read(*pPacket, m_ucOnlineStatus) != 0) {
+                            m_bIsReceived = true;
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::MyDTI nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::DTI("CPacket_S2C_LOBBY_DATA_MSG_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_LOBBY_DATA_MSG_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_LOBBY_JOIN_RES::getDTI() const {
@@ -10209,6 +12813,11 @@ const MtDTI& nUserSession::CPacket_S2C_LOBBY_JOIN_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_LOBBY_JOIN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_LOBBY_JOIN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOBBY_JOIN_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataLobbyMemberInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOBBY_JOIN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_LOBBY_JOIN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10228,6 +12837,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_LOBBY_LEAVE_RES::operator d
     ::nUserSession::CPacket_S2C_LOBBY_LEAVE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOBBY_LEAVE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOBBY_LEAVE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_LOBBY_LEAVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_LOBBY_LEAVE_RES::MyDTI nUserSession::CPacket_S2C_LOBBY_LEAVE_RES::DTI("CPacket_S2C_LOBBY_LEAVE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10242,6 +12856,11 @@ const MtDTI& nUserSession::CPacket_S2C_LOGIN_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_LOGIN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_LOGIN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOGIN_RES::WritePacket(CPacket*, s32, b8, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOGIN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_LOGIN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10260,6 +12879,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_LOGOUT_RES::operator delete
     ::nUserSession::CPacket_S2C_LOGOUT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOGOUT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOGOUT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_LOGOUT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_LOGOUT_RES::MyDTI nUserSession::CPacket_S2C_LOGOUT_RES::DTI("CPacket_S2C_LOGOUT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10274,6 +12898,11 @@ const MtDTI& nUserSession::CPacket_S2C_LOST_PAWN_GOLDEN_REVIVE_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_LOST_PAWN_GOLDEN_REVIVE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_LOST_PAWN_GOLDEN_REVIVE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOST_PAWN_GOLDEN_REVIVE_RES::WritePacket(CPacket*, s32, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOST_PAWN_GOLDEN_REVIVE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_LOST_PAWN_GOLDEN_REVIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10292,6 +12921,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_LOST_PAWN_POINT_REVIVE_RES:
     ::nUserSession::CPacket_S2C_LOST_PAWN_POINT_REVIVE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOST_PAWN_POINT_REVIVE_RES::WritePacket(CPacket*, s32, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOST_PAWN_POINT_REVIVE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_LOST_PAWN_POINT_REVIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_LOST_PAWN_POINT_REVIVE_RES::MyDTI nUserSession::CPacket_S2C_LOST_PAWN_POINT_REVIVE_RES::DTI("CPacket_S2C_LOST_PAWN_POINT_REVIVE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10306,6 +12940,11 @@ const MtDTI& nUserSession::CPacket_S2C_LOST_PAWN_REVIVE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_LOST_PAWN_REVIVE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_LOST_PAWN_REVIVE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_LOST_PAWN_REVIVE_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_LOST_PAWN_REVIVE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_LOST_PAWN_REVIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10358,6 +12997,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_MAIL_DELETE_RES::operator d
     ::nUserSession::CPacket_S2C_MAIL_DELETE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MAIL_DELETE_RES::WritePacket(CPacket*, s32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_MAIL_DELETE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_MAIL_DELETE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_MAIL_DELETE_RES::MyDTI nUserSession::CPacket_S2C_MAIL_DELETE_RES::DTI("CPacket_S2C_MAIL_DELETE_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -10372,6 +13016,11 @@ const MtDTI& nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataMailInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10391,6 +13040,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_MAIL_GET_LIST_FOOT_RES::ope
     ::nUserSession::CPacket_S2C_MAIL_GET_LIST_FOOT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MAIL_GET_LIST_FOOT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_MAIL_GET_LIST_FOOT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_MAIL_GET_LIST_FOOT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_MAIL_GET_LIST_FOOT_RES::MyDTI nUserSession::CPacket_S2C_MAIL_GET_LIST_FOOT_RES::DTI("CPacket_S2C_MAIL_GET_LIST_FOOT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10405,6 +13059,11 @@ const MtDTI& nUserSession::CPacket_S2C_MAIL_GET_LIST_HEAD_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_MAIL_GET_LIST_HEAD_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_MAIL_GET_LIST_HEAD_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MAIL_GET_LIST_HEAD_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_MAIL_GET_LIST_HEAD_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_MAIL_GET_LIST_HEAD_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10427,6 +13086,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::operator
     ::nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::WritePacket(CPacket*, s32, u64, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::MyDTI nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::DTI("CPacket_S2C_MAIL_GET_TEXT_RES", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
@@ -10442,6 +13106,11 @@ const MtDTI& nUserSession::CPacket_S2C_MAIL_SEND_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_MAIL_SEND_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_MAIL_SEND_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MAIL_SEND_NTC::WritePacket(CPacket*, const CMailInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_MAIL_SEND_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_MAIL_SEND_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10461,6 +13130,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_MAIL_SEND_RES::operator del
     ::nUserSession::CPacket_S2C_MAIL_SEND_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MAIL_SEND_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_MAIL_SEND_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_MAIL_SEND_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_MAIL_SEND_RES::MyDTI nUserSession::CPacket_S2C_MAIL_SEND_RES::DTI("CPacket_S2C_MAIL_SEND_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -10475,6 +13149,11 @@ const MtDTI& nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataMasterInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10494,6 +13173,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::operato
     ::nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataMasterInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::MyDTI nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::DTI("CPacket_S2C_MASTER_INFO_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -10509,6 +13193,11 @@ const MtDTI& nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataMasterInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10528,6 +13217,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_MASTER_THROW_RES::operator 
     ::nUserSession::CPacket_S2C_MASTER_THROW_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MASTER_THROW_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_MASTER_THROW_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_MASTER_THROW_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_MASTER_THROW_RES::MyDTI nUserSession::CPacket_S2C_MASTER_THROW_RES::DTI("CPacket_S2C_MASTER_THROW_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10542,6 +13236,11 @@ const MtDTI& nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::WritePacket(CPacket*, u32, const MtTypedArray<CDataMoonSchedule>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10561,6 +13260,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_MOVE_IN_SERVER_RES::operato
     ::nUserSession::CPacket_S2C_MOVE_IN_SERVER_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MOVE_IN_SERVER_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_MOVE_IN_SERVER_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_MOVE_IN_SERVER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_MOVE_IN_SERVER_RES::MyDTI nUserSession::CPacket_S2C_MOVE_IN_SERVER_RES::DTI("CPacket_S2C_MOVE_IN_SERVER_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10575,6 +13279,11 @@ const MtDTI& nUserSession::CPacket_S2C_MOVE_ITEM_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_MOVE_ITEM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_MOVE_ITEM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MOVE_ITEM_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_MOVE_ITEM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_MOVE_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10593,6 +13302,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_MOVE_OUT_SERVER_RES::operat
     ::nUserSession::CPacket_S2C_MOVE_OUT_SERVER_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MOVE_OUT_SERVER_RES::WritePacket(CPacket*, s32, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_MOVE_OUT_SERVER_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_MOVE_OUT_SERVER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_MOVE_OUT_SERVER_RES::MyDTI nUserSession::CPacket_S2C_MOVE_OUT_SERVER_RES::DTI("CPacket_S2C_MOVE_OUT_SERVER_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -10607,6 +13321,11 @@ const MtDTI& nUserSession::CPacket_S2C_MY_ROOM_BGM_UPDATE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_MY_ROOM_BGM_UPDATE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_MY_ROOM_BGM_UPDATE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MY_ROOM_BGM_UPDATE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_MY_ROOM_BGM_UPDATE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_MY_ROOM_BGM_UPDATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10625,6 +13344,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_MY_ROOM_RELEASE_RES::operat
     ::nUserSession::CPacket_S2C_MY_ROOM_RELEASE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_MY_ROOM_RELEASE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_MY_ROOM_RELEASE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_MY_ROOM_RELEASE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_MY_ROOM_RELEASE_RES::MyDTI nUserSession::CPacket_S2C_MY_ROOM_RELEASE_RES::DTI("CPacket_S2C_MY_ROOM_RELEASE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10639,6 +13363,11 @@ const MtDTI& nUserSession::CPacket_S2C_NETCAFE_ERROR_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_NETCAFE_ERROR_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_NETCAFE_ERROR_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_NETCAFE_ERROR_NTC::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_NETCAFE_ERROR_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_NETCAFE_ERROR_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10688,6 +13417,11 @@ const MtDTI& nUserSession::CPacket_S2C_NONE::getDTI() const {
     return nUserSession::CPacket_S2C_NONE::DTI;
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_NONE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_NONE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_NONE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_NONE::MyDTI nUserSession::CPacket_S2C_NONE::DTI("CPacket_S2C_NONE", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -10704,6 +13438,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::ope
     ::nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::WritePacket(CPacket*, u32, const CContextNormalSkillData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::MyDTI nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::DTI("CPacket_S2C_NORMAL_SKILL_LEARN_NTC", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
@@ -10718,6 +13457,11 @@ const MtDTI& nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_N
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_NOTICE::WritePacket(CPacket*, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10764,13 +13508,18 @@ inline nUserSession::CPacket_S2C_OPEN_UI_NTC::MyDTI::MyDTI(MT_CTSTR class_name, 
 
 nUserSession::CPacket_S2C_OPEN_UI_NTC::MyDTI nUserSession::CPacket_S2C_OPEN_UI_NTC::DTI("CPacket_S2C_OPEN_UI_NTC", &::CPacketDataBase::DTI, 120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_OPEN_UI_NTC::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_OPEN_UI_NTC::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_OPEN_UI_NTC::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_OPEN_UI_NTC;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::getDTI() const {
     return nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataFurnitureLayoutData>&, u32, const CNoraPawnInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10790,6 +13539,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_T
     ::nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::WritePacket(CPacket*, s32, u32, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::MyDTI nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::DTI("CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10804,6 +13558,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTNER_PAWN_SET_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTNER_PAWN_SET_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTNER_PAWN_SET_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTNER_PAWN_SET_RES::WritePacket(CPacket*, s32, const CPartnerPawnData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTNER_PAWN_SET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTNER_PAWN_SET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10822,6 +13581,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_BREAKUP_NTC::operator
     ::nUserSession::CPacket_S2C_PARTY_BREAKUP_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_BREAKUP_NTC::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_BREAKUP_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_BREAKUP_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_BREAKUP_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_BREAKUP_NTC::DTI("CPacket_S2C_PARTY_BREAKUP_NTC", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -10838,6 +13602,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_BREAKUP_RES::operator
     ::nUserSession::CPacket_S2C_PARTY_BREAKUP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_BREAKUP_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_BREAKUP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_BREAKUP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_BREAKUP_RES::MyDTI nUserSession::CPacket_S2C_PARTY_BREAKUP_RES::DTI("CPacket_S2C_PARTY_BREAKUP_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10852,6 +13621,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_CHANGE_HOST_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_CHANGE_HOST_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_CHANGE_HOST_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_CHANGE_HOST_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_CHANGE_HOST_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_CHANGE_HOST_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10874,6 +13648,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_NTC::op
     ::nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_NTC::DTI("CPacket_S2C_PARTY_CHANGE_LEADER_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10888,6 +13667,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_CHANGE_LEADER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10906,6 +13690,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_CREATE_RES::operator 
     ::nUserSession::CPacket_S2C_PARTY_CREATE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_CREATE_RES::WritePacket(CPacket*, s32, u32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_CREATE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_CREATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_CREATE_RES::MyDTI nUserSession::CPacket_S2C_PARTY_CREATE_RES::DTI("CPacket_S2C_PARTY_CREATE_RES", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
@@ -10920,6 +13709,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_GET_CONTENT_NUMBER_RES::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_GET_CONTENT_NUMBER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_GET_CONTENT_NUMBER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_GET_CONTENT_NUMBER_RES::WritePacket(CPacket*, s32, u32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_GET_CONTENT_NUMBER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_GET_CONTENT_NUMBER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -10974,6 +13768,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_NTC::op
     ::nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_NTC::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_NTC::DTI("CPacket_S2C_PARTY_INVITE_CANCEL_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -10990,6 +13789,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_RES::op
     ::nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_RES::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_RES::DTI("CPacket_S2C_PARTY_INVITE_CANCEL_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11004,6 +13808,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::WritePacket(CPacket*, s32, u16, const CPartyListInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11023,6 +13832,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_N
     ::nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_NTC::DTI("CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11037,6 +13851,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11055,6 +13874,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_NTC::ope
     ::nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_NTC::WritePacket(CPacket*, u32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_NTC::DTI("CPacket_S2C_PARTY_INVITE_ENTRY_NTC", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -11071,6 +13895,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_RES::ope
     ::nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_RES::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_RES::DTI("CPacket_S2C_PARTY_INVITE_ENTRY_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11085,6 +13914,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_INVITE_FAIL_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_FAIL_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_INVITE_FAIL_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_FAIL_NTC::WritePacket(CPacket*, s32, u16, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_FAIL_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_INVITE_FAIL_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11107,6 +13941,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NT
     ::nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::WritePacket(CPacket*, const MtTypedArray<CDataPartyMemberMinimum>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::DTI("CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -11122,6 +13961,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_INVITE_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_INVITE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_NTC::WritePacket(CPacket*, const CPartyListInfo&, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_INVITE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11141,6 +13985,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT
     ::nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_NTC::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_NTC::DTI("CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_NTC", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -11157,6 +14006,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT
     ::nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_RES::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_RES::DTI("CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11171,6 +14025,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_INVITE_REFUSE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_INVITE_REFUSE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_INVITE_REFUSE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_REFUSE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_REFUSE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_INVITE_REFUSE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11219,6 +14078,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::getDTI() const 
     return nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::DTI;
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::WritePacket(CPacket*, u16, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_SUCCESS_NTC::DTI("CPacket_S2C_PARTY_INVITE_SUCCESS_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11233,6 +14097,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_JOIN_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_JOIN_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_JOIN_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_JOIN_NTC::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataPartyMember>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_JOIN_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_JOIN_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11286,6 +14155,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_LEAVE_NTC::operator d
     ::nUserSession::CPacket_S2C_PARTY_LEAVE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_LEAVE_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_LEAVE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_LEAVE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_LEAVE_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_LEAVE_NTC::DTI("CPacket_S2C_PARTY_LEAVE_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11300,6 +14174,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_LEAVE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_LEAVE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_LEAVE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_LEAVE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_LEAVE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_LEAVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11318,6 +14197,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_NTC::oper
     ::nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_NTC::WritePacket(CPacket*, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_NTC::DTI("CPacket_S2C_PARTY_MEMBER_KICK_NTC", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -11332,6 +14216,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_MEMBER_KICK_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11350,6 +14239,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_MEMBER_LOST_NTC::oper
     ::nUserSession::CPacket_S2C_PARTY_MEMBER_LOST_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_MEMBER_LOST_NTC::WritePacket(CPacket*, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_MEMBER_LOST_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_MEMBER_LOST_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_MEMBER_LOST_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_MEMBER_LOST_NTC::DTI("CPacket_S2C_PARTY_MEMBER_LOST_NTC", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -11364,6 +14258,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_MEMBER_SESSION_STATUS_NTC::getDTI()
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_MEMBER_SESSION_STATUS_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_MEMBER_SESSION_STATUS_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_MEMBER_SESSION_STATUS_NTC::WritePacket(CPacket*, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_MEMBER_SESSION_STATUS_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_MEMBER_SESSION_STATUS_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11382,6 +14281,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC:
     ::nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::WritePacket(CPacket*, u32, u8, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::DTI("CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11396,6 +14300,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11464,6 +14373,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE
     ::nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE::WritePacket(CPacket*, u32, const CPartyQuestProgressInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE::MyDTI nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE::DTI("CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
@@ -11478,6 +14392,11 @@ const MtDTI& nUserSession::CPacket_S2C_PARTY_SEARCH_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_SEARCH_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PARTY_SEARCH_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_SEARCH_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataPartyListInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_SEARCH_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PARTY_SEARCH_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11497,6 +14416,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PARTY_WARP_RES::operator de
     ::nUserSession::CPacket_S2C_PARTY_WARP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PARTY_WARP_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PARTY_WARP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PARTY_WARP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PARTY_WARP_RES::MyDTI nUserSession::CPacket_S2C_PARTY_WARP_RES::DTI("CPacket_S2C_PARTY_WARP_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11511,6 +14435,11 @@ const MtDTI& nUserSession::CPacket_S2C_PAWN_ABILITY_SET_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_ABILITY_SET_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PAWN_ABILITY_SET_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_ABILITY_SET_NTC::WritePacket(CPacket*, u32, const CContextAcquirementData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_ABILITY_SET_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_ABILITY_SET_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11529,6 +14458,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::
     ::nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::WritePacket(CPacket*, u32, const CContextAcquirementData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::MyDTI nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::DTI("CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
@@ -11539,6 +14473,11 @@ MtObject* nUserSession::CPacket_S2C_PAWN_CUSTOM_SKILL_SET_NTC::MyDTI::newInstanc
 
 const MtDTI& nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::getDTI() const {
     return nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11553,6 +14492,11 @@ const MtDTI& nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::getDT
     return nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::DTI;
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::MyDTI nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::DTI("CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11563,6 +14507,11 @@ MtObject* nUserSession::CPacket_S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE::MyDTI::n
 
 const MtDTI& nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::getDTI() const {
     return nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataPawnDungeonNoticeData>&, const MtTypedArray<CDataQuestContentsSituationInfoDetail>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11576,6 +14525,11 @@ MtObject* nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::MyDTI::newInstance() co
 
 const MtDTI& nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::getDTI() const {
     return nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::WritePacket(CPacket*, const CPawnDungeonPlayStartData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11599,6 +14553,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RE
     ::nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::WritePacket(CPacket*, s32, const CPawnDungeonReward&, const CPawnDungeonReward&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::DTI("CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
@@ -11610,6 +14569,11 @@ MtObject* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::newInst
 
 const MtDTI& nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::getDTI() const {
     return nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11628,6 +14592,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALL
     ::nUserSession::CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES::MyDTI nUserSession::CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES::DTI("CPacket_S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11644,6 +14613,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHANGE_GOLD
     ::nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_RES::MyDTI nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_RES::DTI("CPacket_S2C_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11658,6 +14632,11 @@ const MtDTI& nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_RES::g
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11717,6 +14696,11 @@ const MtDTI& nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataGatheringItemElement>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11895,6 +14879,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_EXPEDITION_SALLY_RES::
     ::nUserSession::CPacket_S2C_PAWN_EXPEDITION_SALLY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_SALLY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_EXPEDITION_SALLY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_EXPEDITION_SALLY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_EXPEDITION_SALLY_RES::MyDTI nUserSession::CPacket_S2C_PAWN_EXPEDITION_SALLY_RES::DTI("CPacket_S2C_PAWN_EXPEDITION_SALLY_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -11909,6 +14898,11 @@ const MtDTI& nUserSession::CPacket_S2C_PAWN_GOLDEN_REVIVE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_GOLDEN_REVIVE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PAWN_GOLDEN_REVIVE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_GOLDEN_REVIVE_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_GOLDEN_REVIVE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_GOLDEN_REVIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11965,9 +14959,24 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_MEMBER_NO
     ::nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_MEMBER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_MEMBER_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_MEMBER_NOTICE::ReadPacket")
-    return {};
+s32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_MEMBER_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_ucJob) != 0) {
+                    if (::nPacket::Read(*pPacket, m_unLevel) != 0) {
+                        if (::nPacket::Read(*pPacket, m_CharacterLevelParam) != 0) {
+                            m_bIsReceived = true;
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_MEMBER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -11986,9 +14995,26 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::o
     ::nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::ReadPacket")
-    return {};
+s32 nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+            if (::nPacket::Read(*pPacket, m_ucJob) != 0) {
+                if (::nPacket::Read(*pPacket, m_unLevel) != 0) {
+                    if (::nPacket::Read(*pPacket, m_unAddJobPoint) != 0) {
+                        if (::nPacket::Read(*pPacket, m_unTotalJobPoint) != 0) {
+                            if (::nPacket::Read(*pPacket, m_CharacterLevelParam) != 0) {
+                                m_bIsReceived = true;
+                                return 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_PAWN_JOB_LEVEL_UP_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12005,6 +15031,11 @@ const MtDTI& nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataPartnerPawnReward>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12024,6 +15055,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_
     ::nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataPartnerPawnReward>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::MyDTI nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::DTI("CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -12039,6 +15075,11 @@ const MtDTI& nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::getD
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataPartnerPawnReward>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12058,6 +15099,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_LIKABILITY_UP_NTC::ope
     ::nUserSession::CPacket_S2C_PAWN_LIKABILITY_UP_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_UP_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_LIKABILITY_UP_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_LIKABILITY_UP_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_LIKABILITY_UP_NTC::MyDTI nUserSession::CPacket_S2C_PAWN_LIKABILITY_UP_NTC::DTI("CPacket_S2C_PAWN_LIKABILITY_UP_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12072,6 +15118,11 @@ const MtDTI& nUserSession::CPacket_S2C_PAWN_LOST_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_LOST_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PAWN_LOST_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_LOST_NOTICE::WritePacket(CPacket*, u32, const char*, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_LOST_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_LOST_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12125,6 +15176,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_NORMAL_SKILL_LEARN_NTC
     ::nUserSession::CPacket_S2C_PAWN_NORMAL_SKILL_LEARN_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_NORMAL_SKILL_LEARN_NTC::WritePacket(CPacket*, u32, const CContextNormalSkillData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_NORMAL_SKILL_LEARN_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_NORMAL_SKILL_LEARN_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_NORMAL_SKILL_LEARN_NTC::MyDTI nUserSession::CPacket_S2C_PAWN_NORMAL_SKILL_LEARN_NTC::DTI("CPacket_S2C_PAWN_NORMAL_SKILL_LEARN_NTC", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
@@ -12139,6 +15195,11 @@ const MtDTI& nUserSession::CPacket_S2C_PAWN_POINT_REVIVE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_POINT_REVIVE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PAWN_POINT_REVIVE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_POINT_REVIVE_RES::WritePacket(CPacket*, s32, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_POINT_REVIVE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PAWN_POINT_REVIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12157,6 +15218,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PAWN_REVIVE_NOTICE::operato
     ::nUserSession::CPacket_S2C_PAWN_REVIVE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PAWN_REVIVE_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_REVIVE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PAWN_REVIVE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PAWN_REVIVE_NOTICE::MyDTI nUserSession::CPacket_S2C_PAWN_REVIVE_NOTICE::DTI("CPacket_S2C_PAWN_REVIVE_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12171,6 +15237,11 @@ const MtDTI& nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::WritePacket(CPacket*, s32, const char*, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12188,6 +15259,11 @@ const MtDTI& nUserSession::CPacket_S2C_PING_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PING_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PING_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PING_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PING_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PING_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12210,6 +15286,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::oper
     ::nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::WritePacket(CPacket*, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_ADD_TIMER_NOTICE::DTI("CPacket_S2C_PLAY_ADD_TIMER_NOTICE", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -12230,6 +15311,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_END_NOTICE::operator d
     ::nUserSession::CPacket_S2C_PLAY_END_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_END_NOTICE::WritePacket(CPacket*, const CContentsPlayEnd&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_END_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_END_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_END_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_END_NOTICE::DTI("CPacket_S2C_PLAY_END_NOTICE", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
@@ -12245,6 +15331,11 @@ const MtDTI& nUserSession::CPacket_S2C_PLAY_END_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_END_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PLAY_END_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_END_RES::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_END_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PLAY_END_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12263,6 +15354,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_NOTICE::o
     ::nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_NOTICE::DTI("CPacket_S2C_PLAY_ENTRY_CANCEL_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12277,6 +15373,11 @@ const MtDTI& nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PLAY_ENTRY_CANCEL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12295,6 +15396,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_ENTRY_NOTICE::operator
     ::nUserSession::CPacket_S2C_PLAY_ENTRY_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_ENTRY_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_ENTRY_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_ENTRY_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_ENTRY_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_ENTRY_NOTICE::DTI("CPacket_S2C_PLAY_ENTRY_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12309,6 +15415,11 @@ const MtDTI& nUserSession::CPacket_S2C_PLAY_ENTRY_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_ENTRY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PLAY_ENTRY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_ENTRY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_ENTRY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PLAY_ENTRY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12327,6 +15438,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_FORCE_INTERRUPT_NOTICE
     ::nUserSession::CPacket_S2C_PLAY_FORCE_INTERRUPT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_FORCE_INTERRUPT_NOTICE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_FORCE_INTERRUPT_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_FORCE_INTERRUPT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_FORCE_INTERRUPT_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_FORCE_INTERRUPT_NOTICE::DTI("CPacket_S2C_PLAY_FORCE_INTERRUPT_NOTICE", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -12341,6 +15457,11 @@ const MtDTI& nUserSession::CPacket_S2C_PLAY_INTERRUPT_ANSWER_RES::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_INTERRUPT_ANSWER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PLAY_INTERRUPT_ANSWER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_INTERRUPT_ANSWER_RES::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_INTERRUPT_ANSWER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PLAY_INTERRUPT_ANSWER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12359,6 +15480,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_INTERRUPT_NOTICE::oper
     ::nUserSession::CPacket_S2C_PLAY_INTERRUPT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_INTERRUPT_NOTICE::WritePacket(CPacket*, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_INTERRUPT_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_INTERRUPT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_INTERRUPT_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_INTERRUPT_NOTICE::DTI("CPacket_S2C_PLAY_INTERRUPT_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12375,6 +15501,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_INTERRUPT_RES::operato
     ::nUserSession::CPacket_S2C_PLAY_INTERRUPT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_INTERRUPT_RES::WritePacket(CPacket*, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_INTERRUPT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_INTERRUPT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_INTERRUPT_RES::MyDTI nUserSession::CPacket_S2C_PLAY_INTERRUPT_RES::DTI("CPacket_S2C_PLAY_INTERRUPT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12389,6 +15520,11 @@ const MtDTI& nUserSession::CPacket_S2C_PLAY_INTERRUPT_RESULT_NOTICE::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_INTERRUPT_RESULT_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PLAY_INTERRUPT_RESULT_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_INTERRUPT_RESULT_NOTICE::WritePacket(CPacket*, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_INTERRUPT_RESULT_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PLAY_INTERRUPT_RESULT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12411,6 +15547,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_RESTART_TIMER_NOTICE::
     ::nUserSession::CPacket_S2C_PLAY_RESTART_TIMER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_RESTART_TIMER_NOTICE::WritePacket(CPacket*, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_RESTART_TIMER_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_RESTART_TIMER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_RESTART_TIMER_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_RESTART_TIMER_NOTICE::DTI("CPacket_S2C_PLAY_RESTART_TIMER_NOTICE", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -12425,6 +15566,11 @@ const MtDTI& nUserSession::CPacket_S2C_PLAY_START_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_START_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PLAY_START_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_START_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_START_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PLAY_START_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12447,6 +15593,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_START_TIMER_NOTICE::op
     ::nUserSession::CPacket_S2C_PLAY_START_TIMER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_START_TIMER_NOTICE::WritePacket(CPacket*, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_START_TIMER_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_START_TIMER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_START_TIMER_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_START_TIMER_NOTICE::DTI("CPacket_S2C_PLAY_START_TIMER_NOTICE", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -12461,6 +15612,11 @@ const MtDTI& nUserSession::CPacket_S2C_PLAY_START_TIMER_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_START_TIMER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PLAY_START_TIMER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_START_TIMER_RES::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_START_TIMER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PLAY_START_TIMER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12483,6 +15639,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_STOP_TIMER_NOTICE::ope
     ::nUserSession::CPacket_S2C_PLAY_STOP_TIMER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_STOP_TIMER_NOTICE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_STOP_TIMER_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PLAY_STOP_TIMER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PLAY_STOP_TIMER_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_STOP_TIMER_NOTICE::DTI("CPacket_S2C_PLAY_STOP_TIMER_NOTICE", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -12501,6 +15662,11 @@ void* nUserSession::CPacket_S2C_PLAY_TIMEUP_NOTICE::operator new(size_t sz, u32 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_PLAY_TIMEUP_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_PLAY_TIMEUP_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PLAY_TIMEUP_NOTICE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_PLAY_TIMEUP_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_PLAY_TIMEUP_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12561,6 +15727,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RE
     ::nUserSession::CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RES::WritePacket(CPacket*, s32, const CPartnerPawnData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RES::MyDTI nUserSession::CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RES::DTI("CPacket_S2C_PRESENT_FOR_PARTNER_PAWN_RES", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
@@ -12581,6 +15752,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_CANCEL_NOTICE::operat
     ::nUserSession::CPacket_S2C_QUEST_CANCEL_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_CANCEL_NOTICE::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_CANCEL_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUEST_CANCEL_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUEST_CANCEL_NOTICE::MyDTI nUserSession::CPacket_S2C_QUEST_CANCEL_NOTICE::DTI("CPacket_S2C_QUEST_CANCEL_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12597,6 +15773,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_CANCEL_RES::operator 
     ::nUserSession::CPacket_S2C_QUEST_CANCEL_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_CANCEL_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_CANCEL_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUEST_CANCEL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUEST_CANCEL_RES::MyDTI nUserSession::CPacket_S2C_QUEST_CANCEL_RES::DTI("CPacket_S2C_QUEST_CANCEL_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12611,6 +15792,11 @@ const MtDTI& nUserSession::CPacket_S2C_QUEST_COMPLETE_FLAG_CLEAR_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_COMPLETE_FLAG_CLEAR_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUEST_COMPLETE_FLAG_CLEAR_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_COMPLETE_FLAG_CLEAR_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_COMPLETE_FLAG_CLEAR_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_QUEST_COMPLETE_FLAG_CLEAR_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12679,6 +15865,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE::operat
     ::nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE::WritePacket(CPacket*, u32, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE::MyDTI nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE::DTI("CPacket_S2C_QUEST_ENABLE_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12693,6 +15884,11 @@ const MtDTI& nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::WritePacket(CPacket*, s32, const LightQuestClearListVec&) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12710,6 +15906,11 @@ const MtDTI& nUserSession::CPacket_S2C_QUEST_MASTER_DATA_RELOAD_NOTICE::getDTI()
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_MASTER_DATA_RELOAD_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUEST_MASTER_DATA_RELOAD_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_MASTER_DATA_RELOAD_NOTICE::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_MASTER_DATA_RELOAD_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_QUEST_MASTER_DATA_RELOAD_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12732,6 +15933,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_ORDER_NOTICE::operato
     ::nUserSession::CPacket_S2C_QUEST_ORDER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_ORDER_NOTICE::WritePacket(CPacket*, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_ORDER_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUEST_ORDER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUEST_ORDER_NOTICE::MyDTI nUserSession::CPacket_S2C_QUEST_ORDER_NOTICE::DTI("CPacket_S2C_QUEST_ORDER_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12750,6 +15956,11 @@ void* nUserSession::CPacket_S2C_QUEST_ORDER_RES::operator new(size_t sz, u32 ali
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_ORDER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUEST_ORDER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_ORDER_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataQuestProcessState>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_ORDER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_QUEST_ORDER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12773,6 +15984,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::operato
     ::nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataQuestPhaseEvent>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::MyDTI nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::DTI("CPacket_S2C_QUEST_PHASE_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -12794,6 +16010,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::oper
     ::nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::WritePacket(CPacket*, u32, u32, const MtTypedArray<CDataQuestProcessState>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::MyDTI nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::DTI("CPacket_S2C_QUEST_PROGRESS_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -12813,6 +16034,11 @@ void* nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::operator new(size_t sz, u32 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::WritePacket(CPacket*, s32, u8, u32, const MtTypedArray<CDataQuestProcessState>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::ReadPacket(CPacket* pPacket) {
@@ -12852,6 +16078,11 @@ void* nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::operator new(si
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::WritePacket(CPacket*, u32, u16, u16, u16, const MtTypedArray<CDataQuestProgressWork>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -12895,6 +16126,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE::operato
     ::nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE::WritePacket(CPacket*, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE::MyDTI nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE::DTI("CPacket_S2C_QUEST_TIMER_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12909,6 +16145,11 @@ const MtDTI& nUserSession::CPacket_S2C_QUICK_PARTY_CANCEL_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUICK_PARTY_CANCEL_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUICK_PARTY_CANCEL_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUICK_PARTY_CANCEL_NTC::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUICK_PARTY_CANCEL_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_QUICK_PARTY_CANCEL_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12927,6 +16168,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_NTC::oper
     ::nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_NTC::MyDTI nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_NTC::DTI("CPacket_S2C_QUICK_PARTY_ENTRY_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12941,6 +16187,11 @@ const MtDTI& nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_QUICK_PARTY_ENTRY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12959,6 +16210,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUICK_PARTY_READY_NTC::oper
     ::nUserSession::CPacket_S2C_QUICK_PARTY_READY_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUICK_PARTY_READY_NTC::WritePacket(CPacket*, u32, u32, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUICK_PARTY_READY_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUICK_PARTY_READY_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUICK_PARTY_READY_NTC::MyDTI nUserSession::CPacket_S2C_QUICK_PARTY_READY_NTC::DTI("CPacket_S2C_QUICK_PARTY_READY_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -12973,6 +16229,11 @@ const MtDTI& nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_NTC::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -12991,6 +16252,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_
     ::nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_NTC::MyDTI nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_NTC::DTI("CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_NTC", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -13005,6 +16271,11 @@ const MtDTI& nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_RES::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_QUEST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13023,6 +16294,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_RES::o
     ::nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_RES::WritePacket(CPacket*, s32, u16) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_RES::MyDTI nUserSession::CPacket_S2C_QUICK_PARTY_REGISTER_RES::DTI("CPacket_S2C_QUICK_PARTY_REGISTER_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -13039,6 +16315,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::op
     ::nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::WritePacket(CPacket*) {
+    DDON_STUB("nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::MyDTI nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::DTI("CPacket_S2C_QUICK_PARTY_UNREADY_NTC", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -13051,6 +16332,11 @@ const MtDTI& nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::getDTI() const {
     return nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::DTI;
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::WritePacket(CPacket*, u32, u32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::MyDTI nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::DTI("CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -13061,6 +16347,11 @@ MtObject* nUserSession::CPacket_S2C_RAID_BOSS_DAMAGE_NOTICE::MyDTI::newInstance(
 
 const MtDTI& nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::getDTI() const {
     return nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RAID_BOSS_DEAD_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13077,6 +16368,11 @@ const MtDTI& nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::WritePacket(CPacket*, const CRaidBossUnitInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13100,6 +16396,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::operator 
     ::nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataRaidBossNoticeData>&, const MtTypedArray<CDataQuestContentsSituationInfoDetail>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::MyDTI nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::DTI("CPacket_S2C_RAID_BOSS_NOTICE", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
@@ -13117,13 +16418,18 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE
     ::nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::WritePacket(CPacket*, const CRaidBossPlayStartData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::MyDTI nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::DTI("CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE", &::CPacketDataBase::DTI, 272ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_RAID_BOSS_POINT_NOTICE::getDTI() const {
@@ -13136,6 +16442,11 @@ void* nUserSession::CPacket_S2C_RAID_BOSS_POINT_NOTICE::operator new(size_t sz, 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RAID_BOSS_POINT_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RAID_BOSS_POINT_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RAID_BOSS_POINT_NOTICE::WritePacket(CPacket*, u32, const CQuestPointDetail&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RAID_BOSS_POINT_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RAID_BOSS_POINT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13155,6 +16466,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES
     ::nUserSession::CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES::MyDTI nUserSession::CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES::DTI("CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -13169,6 +16485,11 @@ const MtDTI& nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataRandomStageInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13192,6 +16513,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::ope
     ::nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRankingBoard>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::DTI("CPacket_S2C_RANKING_BOARD_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -13211,6 +16537,11 @@ void* nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::operator new(size
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataRankingData>&, s64) {
+    DDON_STUB("nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13308,18 +16639,38 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE:
     ::nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::WritePacket(CPacket*, u32, const MtMemoryStream&, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::WritePacket")
     return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::ReadPacket(CPacket* pPacket) {
+    s32 size;
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, size) != 0) {
+                m_Data.setLength(size);
+                if (::nPacket::Read(*pPacket, m_Data.mBuffer, size) != 0) {
+                    m_Data.seek(size, MtStream::ORG_BEGIN);
+                    if (::nPacket::Read(*pPacket, m_ucOnlineStatus) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::MyDTI nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::DTI("CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_RECV_BINARY_MSG_ALL_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::getDTI() const {
@@ -13330,18 +16681,38 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::ope
     ::nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) s32 nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::ReadPacket(CPacket* pPacket) {
-    DDON_STUB("nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::ReadPacket")
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::WritePacket(CPacket*, u32, const MtMemoryStream&, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::WritePacket")
     return {};
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::ReadPacket(CPacket* pPacket) {
+    s32 size;
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, size) != 0) {
+                m_Data.setLength(size);
+                if (::nPacket::Read(*pPacket, m_Data.mBuffer, size) != 0) {
+                    m_Data.seek(size, MtStream::ORG_BEGIN);
+                    if (::nPacket::Read(*pPacket, m_ucOnlineStatus) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::MyDTI nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::DTI("CPacket_S2C_RECV_BINARY_MSG_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_RECV_BINARY_MSG_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES::getDTI() const {
@@ -13350,6 +16721,11 @@ const MtDTI& nUserSession::CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_REGISTER_FAVORITE_FRIEND_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13368,6 +16744,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_REGISTER_FAVORITE_WARP_RES:
     ::nUserSession::CPacket_S2C_REGISTER_FAVORITE_WARP_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_REGISTER_FAVORITE_WARP_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_REGISTER_FAVORITE_WARP_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_REGISTER_FAVORITE_WARP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_REGISTER_FAVORITE_WARP_RES::MyDTI nUserSession::CPacket_S2C_REGISTER_FAVORITE_WARP_RES::DTI("CPacket_S2C_REGISTER_FAVORITE_WARP_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -13382,6 +16763,11 @@ const MtDTI& nUserSession::CPacket_S2C_REGISTER_PRESET_ABILITY_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_REGISTER_PRESET_ABILITY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_REGISTER_PRESET_ABILITY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_REGISTER_PRESET_ABILITY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_REGISTER_PRESET_ABILITY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_REGISTER_PRESET_ABILITY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13400,6 +16786,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RELEASED_CRAFT_RECIPE_LIST_
     ::nUserSession::CPacket_S2C_RELEASED_CRAFT_RECIPE_LIST_GET_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RELEASED_CRAFT_RECIPE_LIST_GET_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RELEASED_CRAFT_RECIPE_LIST_GET_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_RELEASED_CRAFT_RECIPE_LIST_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RELEASED_CRAFT_RECIPE_LIST_GET_RES::MyDTI nUserSession::CPacket_S2C_RELEASED_CRAFT_RECIPE_LIST_GET_RES::DTI("CPacket_S2C_RELEASED_CRAFT_RECIPE_LIST_GET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -13414,6 +16805,11 @@ const MtDTI& nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::getDTI(
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataUnlockEditParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13433,6 +16829,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_R
     ::nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataUnlockEmotion>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::MyDTI nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::DTI("CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -13448,6 +16849,11 @@ const MtDTI& nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::getDTI()
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataUnlockPawnTalk>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13579,6 +16985,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTI
     ::nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE::MyDTI nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE::DTI("CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -13593,6 +17004,11 @@ const MtDTI& nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13611,6 +17027,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::oper
     ::nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::MyDTI nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::DTI("CPacket_S2C_REMOVE_BLACK_LIST_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -13625,6 +17046,11 @@ const MtDTI& nUserSession::CPacket_S2C_REMOVE_FRIEND_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_REMOVE_FRIEND_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_REMOVE_FRIEND_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_REMOVE_FRIEND_NTC::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_REMOVE_FRIEND_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_REMOVE_FRIEND_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13643,6 +17069,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::operator
     ::nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::MyDTI nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::DTI("CPacket_S2C_REMOVE_FRIEND_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -13657,6 +17088,11 @@ const MtDTI& nUserSession::CPacket_S2C_RENTAL_PAWN_LOST_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RENTAL_PAWN_LOST_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RENTAL_PAWN_LOST_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RENTAL_PAWN_LOST_NOTICE::WritePacket(CPacket*, u32, const char*, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_RENTAL_PAWN_LOST_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RENTAL_PAWN_LOST_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13708,6 +17144,11 @@ const MtDTI& nUserSession::CPacket_S2C_RENT_REGISTERED_PAWN_RES::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RENT_REGISTERED_PAWN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RENT_REGISTERED_PAWN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RENT_REGISTERED_PAWN_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_RENT_REGISTERED_PAWN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RENT_REGISTERED_PAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13765,6 +17206,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES
     ::nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES::WritePacket(CPacket*, s32, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES::MyDTI nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES::DTI("CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -13779,6 +17225,11 @@ const MtDTI& nUserSession::CPacket_S2C_RESERVE_SERVER_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RESERVE_SERVER_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RESERVE_SERVER_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RESERVE_SERVER_RES::WritePacket(CPacket*, s32, u16, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_RESERVE_SERVER_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RESERVE_SERVER_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13832,6 +17283,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_RESET_JOBPOINT_RES::operato
     ::nUserSession::CPacket_S2C_RESET_JOBPOINT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RESET_JOBPOINT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_RESET_JOBPOINT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_RESET_JOBPOINT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_RESET_JOBPOINT_RES::MyDTI nUserSession::CPacket_S2C_RESET_JOBPOINT_RES::DTI("CPacket_S2C_RESET_JOBPOINT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -13846,6 +17302,11 @@ const MtDTI& nUserSession::CPacket_S2C_RETURN_RENTED_PAWN_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_RETURN_RENTED_PAWN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_RETURN_RENTED_PAWN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_RETURN_RENTED_PAWN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_RETURN_RENTED_PAWN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_RETURN_RENTED_PAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13864,6 +17325,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_REWARD_BOX_LIST_NUM_NOTICE:
     ::nUserSession::CPacket_S2C_REWARD_BOX_LIST_NUM_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_REWARD_BOX_LIST_NUM_NOTICE::WritePacket(CPacket*, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_REWARD_BOX_LIST_NUM_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_REWARD_BOX_LIST_NUM_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_REWARD_BOX_LIST_NUM_NOTICE::MyDTI nUserSession::CPacket_S2C_REWARD_BOX_LIST_NUM_NOTICE::DTI("CPacket_S2C_REWARD_BOX_LIST_NUM_NOTICE", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -13878,6 +17344,11 @@ const MtDTI& nUserSession::CPacket_S2C_SELL_ITEM_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SELL_ITEM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SELL_ITEM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SELL_ITEM_RES::WritePacket(CPacket*, s32, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SELL_ITEM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SELL_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13900,6 +17371,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CON
     ::nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataOrderConditionInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::MyDTI nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::DTI("CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -13915,6 +17391,11 @@ const MtDTI& nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_RE
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13937,6 +17418,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUES
     ::nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE::MyDTI nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE::DTI("CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -13953,6 +17439,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUES
     ::nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::DTI("CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -13963,6 +17454,11 @@ MtObject* nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::MyDTI
 
 const MtDTI& nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::getDTI() const {
     return nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::DTI;
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::WritePacket(CPacket*, const CCommunityCharacterBaseInfo&, const char*) {
+    DDON_STUB("nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -13982,11 +17478,17 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::operator
     ::nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::WritePacket(CPacket*, s32, const CCommunityCharacterBaseInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::MyDTI nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::DTI("CPacket_S2C_SEND_TELL_MSG_RES", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SEND_TELL_MSG_RES;
 }
 
@@ -13996,6 +17498,11 @@ const MtDTI& nUserSession::CPacket_S2C_SERVER_UI_COMMAND_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SERVER_UI_COMMAND_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SERVER_UI_COMMAND_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SERVER_UI_COMMAND_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SERVER_UI_COMMAND_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SERVER_UI_COMMAND_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14012,6 +17519,11 @@ const MtDTI& nUserSession::CPacket_S2C_SESSION_STATUS_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SESSION_STATUS_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SESSION_STATUS_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SESSION_STATUS_NTC::WritePacket(CPacket*, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_SESSION_STATUS_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SESSION_STATUS_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14064,6 +17576,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_ARISEN_PROFILE_RES::ope
     ::nUserSession::CPacket_S2C_SET_ARISEN_PROFILE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_ARISEN_PROFILE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_ARISEN_PROFILE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_ARISEN_PROFILE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_ARISEN_PROFILE_RES::MyDTI nUserSession::CPacket_S2C_SET_ARISEN_PROFILE_RES::DTI("CPacket_S2C_SET_ARISEN_PROFILE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14078,6 +17595,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_CAPLINK_ACHIEVE_USER_STATE_NTC::getDT
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_CAPLINK_ACHIEVE_USER_STATE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_CAPLINK_ACHIEVE_USER_STATE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_CAPLINK_ACHIEVE_USER_STATE_NTC::WritePacket(CPacket*, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_CAPLINK_ACHIEVE_USER_STATE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_CAPLINK_ACHIEVE_USER_STATE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14096,6 +17618,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_CHARACTER_BIN_SAVEDATA_
     ::nUserSession::CPacket_S2C_SET_CHARACTER_BIN_SAVEDATA_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_CHARACTER_BIN_SAVEDATA_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_CHARACTER_BIN_SAVEDATA_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_CHARACTER_BIN_SAVEDATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_CHARACTER_BIN_SAVEDATA_RES::MyDTI nUserSession::CPacket_S2C_SET_CHARACTER_BIN_SAVEDATA_RES::DTI("CPacket_S2C_SET_CHARACTER_BIN_SAVEDATA_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14110,6 +17637,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_COMMUNICATION_SHORTCUT_LIST_RES::getD
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_COMMUNICATION_SHORTCUT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_COMMUNICATION_SHORTCUT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_COMMUNICATION_SHORTCUT_LIST_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_COMMUNICATION_SHORTCUT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_COMMUNICATION_SHORTCUT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14128,6 +17660,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::op
     ::nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::WritePacket(CPacket*, const CContextSetBase&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::MyDTI nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::DTI("CPacket_S2C_SET_CONTEXT_BASE_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -14142,6 +17679,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::WritePacket(CPacket*, const CContextSetInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14161,6 +17703,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::oper
     ::nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::MyDTI nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::DTI("CPacket_S2C_SET_FAVORITE_PAWN_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14175,6 +17722,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_STR_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_STR_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_STR_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_STR_RES::WritePacket(CPacket*, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_STR_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_STR_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14193,6 +17745,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_UL_RE
     ::nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_UL_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_UL_RES::WritePacket(CPacket*, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_UL_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_UL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_UL_RES::MyDTI nUserSession::CPacket_S2C_SET_INSTANT_KEY_VALUE_UL_RES::DTI("CPacket_S2C_SET_INSTANT_KEY_VALUE_UL_RES", &::CPacketDataBase::DTI, 16ul, 0u, 0u);
@@ -14207,6 +17764,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_ITEM_SORTDATA_BIN_RES::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_ITEM_SORTDATA_BIN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_ITEM_SORTDATA_BIN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_ITEM_SORTDATA_BIN_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_ITEM_SORTDATA_BIN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_ITEM_SORTDATA_BIN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14225,6 +17787,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_MATCHING_PROFILE_RES::o
     ::nUserSession::CPacket_S2C_SET_MATCHING_PROFILE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_MATCHING_PROFILE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_MATCHING_PROFILE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_MATCHING_PROFILE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_MATCHING_PROFILE_RES::MyDTI nUserSession::CPacket_S2C_SET_MATCHING_PROFILE_RES::DTI("CPacket_S2C_SET_MATCHING_PROFILE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14239,6 +17806,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_MESSAGE_SET_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_MESSAGE_SET_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_MESSAGE_SET_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_MESSAGE_SET_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_MESSAGE_SET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_MESSAGE_SET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14257,6 +17829,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_OBJECTIVE_RES::operator
     ::nUserSession::CPacket_S2C_SET_OBJECTIVE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_OBJECTIVE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_OBJECTIVE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_OBJECTIVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_OBJECTIVE_RES::MyDTI nUserSession::CPacket_S2C_SET_OBJECTIVE_RES::DTI("CPacket_S2C_SET_OBJECTIVE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14273,6 +17850,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_OFF_ABILITY_RES::operat
     ::nUserSession::CPacket_S2C_SET_OFF_ABILITY_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_OFF_ABILITY_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_OFF_ABILITY_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_OFF_ABILITY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_OFF_ABILITY_RES::MyDTI nUserSession::CPacket_S2C_SET_OFF_ABILITY_RES::DTI("CPacket_S2C_SET_OFF_ABILITY_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14287,6 +17869,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_OFF_PAWN_ABILITY_RES::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_OFF_PAWN_ABILITY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_OFF_PAWN_ABILITY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_OFF_PAWN_ABILITY_RES::WritePacket(CPacket*, s32, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_OFF_PAWN_ABILITY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_OFF_PAWN_ABILITY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14339,6 +17926,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_OFF_SKILL_RES::operator
     ::nUserSession::CPacket_S2C_SET_OFF_SKILL_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_OFF_SKILL_RES::WritePacket(CPacket*, s32, u8, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_OFF_SKILL_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_OFF_SKILL_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_OFF_SKILL_RES::MyDTI nUserSession::CPacket_S2C_SET_OFF_SKILL_RES::DTI("CPacket_S2C_SET_OFF_SKILL_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14353,6 +17945,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_OM_INSTANT_KEY_VALUE_NOTICE::getDTI()
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_OM_INSTANT_KEY_VALUE_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_OM_INSTANT_KEY_VALUE_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_OM_INSTANT_KEY_VALUE_NOTICE::WritePacket(CPacket*, u32, const COmData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_OM_INSTANT_KEY_VALUE_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_OM_INSTANT_KEY_VALUE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14403,6 +18000,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_ONLINE_STATUS_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_ONLINE_STATUS_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_ONLINE_STATUS_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_ONLINE_STATUS_RES::WritePacket(CPacket*, s32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_ONLINE_STATUS_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_ONLINE_STATUS_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14457,6 +18059,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIS
     ::nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::WritePacket(CPacket*, u8, u32, const MtTypedArray<CDataSetAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::DTI("CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -14474,6 +18081,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_PAWN_PROFILE_COMMENT_RE
     ::nUserSession::CPacket_S2C_SET_PAWN_PROFILE_COMMENT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_PAWN_PROFILE_COMMENT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_PAWN_PROFILE_COMMENT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_PAWN_PROFILE_COMMENT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_PAWN_PROFILE_COMMENT_RES::MyDTI nUserSession::CPacket_S2C_SET_PAWN_PROFILE_COMMENT_RES::DTI("CPacket_S2C_SET_PAWN_PROFILE_COMMENT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14488,6 +18100,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_PAWN_PROFILE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_PAWN_PROFILE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_PAWN_PROFILE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_PAWN_PROFILE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_PAWN_PROFILE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_PAWN_PROFILE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14544,6 +18161,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES
     ::nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataSetAcquirementParam>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::DTI("CPacket_S2C_SET_PRESET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -14561,6 +18183,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NAME_RES
     ::nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NAME_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NAME_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NAME_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NAME_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NAME_RES::MyDTI nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NAME_RES::DTI("CPacket_S2C_SET_PRESET_ABILITY_NAME_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14575,6 +18202,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::WritePacket(CPacket*, u32, const MtTypedArray<CDataContextAcquirementData>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14594,6 +18226,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC
     ::nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::WritePacket(CPacket*, u32, const MtTypedArray<CDataContextAcquirementData>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::MyDTI nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::DTI("CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -14609,6 +18246,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::WritePacket(CPacket*, const CPriorityQuestSetting&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14632,6 +18274,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_RES::ope
     ::nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_RES::MyDTI nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_RES::DTI("CPacket_S2C_SET_PRIORITY_QUEST_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14652,6 +18299,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_QUEST_UNRELEASED_AREA_N
     ::nUserSession::CPacket_S2C_SET_QUEST_UNRELEASED_AREA_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_QUEST_UNRELEASED_AREA_NOTICE::WritePacket(CPacket*, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_QUEST_UNRELEASED_AREA_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_QUEST_UNRELEASED_AREA_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_QUEST_UNRELEASED_AREA_NOTICE::MyDTI nUserSession::CPacket_S2C_SET_QUEST_UNRELEASED_AREA_NOTICE::DTI("CPacket_S2C_SET_QUEST_UNRELEASED_AREA_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -14668,6 +18320,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SET_RAID_BOSS_INFO_RES::ope
     ::nUserSession::CPacket_S2C_SET_RAID_BOSS_INFO_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_RAID_BOSS_INFO_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_RAID_BOSS_INFO_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SET_RAID_BOSS_INFO_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SET_RAID_BOSS_INFO_RES::MyDTI nUserSession::CPacket_S2C_SET_RAID_BOSS_INFO_RES::DTI("CPacket_S2C_SET_RAID_BOSS_INFO_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14682,6 +18339,11 @@ const MtDTI& nUserSession::CPacket_S2C_SET_SHORTCUT_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SET_SHORTCUT_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SET_SHORTCUT_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SET_SHORTCUT_LIST_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SET_SHORTCUT_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SET_SHORTCUT_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14734,6 +18396,11 @@ const MtDTI& nUserSession::CPacket_S2C_STAMP_BONUS_ADD_TOTAL_NUM_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_STAMP_BONUS_ADD_TOTAL_NUM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_STAMP_BONUS_ADD_TOTAL_NUM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_STAMP_BONUS_ADD_TOTAL_NUM_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_STAMP_BONUS_ADD_TOTAL_NUM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_STAMP_BONUS_ADD_TOTAL_NUM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14829,6 +18496,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_STAMP_BONUS_RECIEVE_RES::op
     ::nUserSession::CPacket_S2C_STAMP_BONUS_RECIEVE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_STAMP_BONUS_RECIEVE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_STAMP_BONUS_RECIEVE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_STAMP_BONUS_RECIEVE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_STAMP_BONUS_RECIEVE_RES::MyDTI nUserSession::CPacket_S2C_STAMP_BONUS_RECIEVE_RES::DTI("CPacket_S2C_STAMP_BONUS_RECIEVE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14887,6 +18559,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_START_CRAFT_RES::operator d
     ::nUserSession::CPacket_S2C_START_CRAFT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_START_CRAFT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_START_CRAFT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_START_CRAFT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_START_CRAFT_RES::MyDTI nUserSession::CPacket_S2C_START_CRAFT_RES::DTI("CPacket_S2C_START_CRAFT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14903,6 +18580,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_START_DEATH_PENALTY_NOTICE:
     ::nUserSession::CPacket_S2C_START_DEATH_PENALTY_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_START_DEATH_PENALTY_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_START_DEATH_PENALTY_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_START_DEATH_PENALTY_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_START_DEATH_PENALTY_NOTICE::MyDTI nUserSession::CPacket_S2C_START_DEATH_PENALTY_NOTICE::DTI("CPacket_S2C_START_DEATH_PENALTY_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -14917,6 +18599,11 @@ const MtDTI& nUserSession::CPacket_S2C_START_DEATH_PENALTY_OTHER_NOTICE::getDTI(
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_START_DEATH_PENALTY_OTHER_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_START_DEATH_PENALTY_OTHER_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_START_DEATH_PENALTY_OTHER_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_START_DEATH_PENALTY_OTHER_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_START_DEATH_PENALTY_OTHER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -14977,6 +18664,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RE
     ::nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::WritePacket(CPacket*, s32, u8, const CCurrentEquipInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::MyDTI nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::DTI("CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
@@ -14991,6 +18683,11 @@ const MtDTI& nUserSession::CPacket_S2C_START_EQUIP_GRADE_UP_RES::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_START_EQUIP_GRADE_UP_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_START_EQUIP_GRADE_UP_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_START_EQUIP_GRADE_UP_RES::WritePacket(CPacket*, s32, const char*, u32, const MtTypedArray<CDataCommonU32>&, u32, u32, u32, u32, b8, const CCurrentEquipInfo&, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_START_EQUIP_GRADE_UP_RES::WritePacket")
+    return {};
 }
 
 s32 nUserSession::CPacket_S2C_START_EQUIP_GRADE_UP_RES::ReadPacket(CPacket* pPacket) {
@@ -15050,6 +18747,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_START_LANTERN_NOTICE::opera
     ::nUserSession::CPacket_S2C_START_LANTERN_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_START_LANTERN_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_START_LANTERN_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_START_LANTERN_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_START_LANTERN_NOTICE::MyDTI nUserSession::CPacket_S2C_START_LANTERN_NOTICE::DTI("CPacket_S2C_START_LANTERN_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -15064,6 +18766,11 @@ const MtDTI& nUserSession::CPacket_S2C_START_LANTERN_OTHER_NOTICE::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_START_LANTERN_OTHER_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_START_LANTERN_OTHER_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_START_LANTERN_OTHER_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_START_LANTERN_OTHER_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_START_LANTERN_OTHER_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15082,6 +18789,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_STAY_INN_RES::operator dele
     ::nUserSession::CPacket_S2C_STAY_INN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_STAY_INN_RES::WritePacket(CPacket*, s32, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_STAY_INN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_STAY_INN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_STAY_INN_RES::MyDTI nUserSession::CPacket_S2C_STAY_INN_RES::DTI("CPacket_S2C_STAY_INN_RES", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -15096,6 +18808,11 @@ const MtDTI& nUserSession::CPacket_S2C_STAY_PENALTY_HEAL_INN_RES::getDTI() const
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_STAY_PENALTY_HEAL_INN_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_STAY_PENALTY_HEAL_INN_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_STAY_PENALTY_HEAL_INN_RES::WritePacket(CPacket*, s32, u8, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_STAY_PENALTY_HEAL_INN_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_STAY_PENALTY_HEAL_INN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15116,6 +18833,11 @@ void* nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::operator new(size_t 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataSupportRate>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15139,6 +18861,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::oper
     ::nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataUseSupportPointRes>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::MyDTI nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::DTI("CPacket_S2C_SUPPORT_POINT_USE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -15156,6 +18883,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::operato
     ::nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::WritePacket(CPacket*, s32, b8, const MtTypedArray<CDataSwitchStorage>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::MyDTI nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::DTI("CPacket_S2C_SWITCH_STORAGE_NTC", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -15171,6 +18903,11 @@ const MtDTI& nUserSession::CPacket_S2C_SYSTEM_MAIL_DELETE_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SYSTEM_MAIL_DELETE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SYSTEM_MAIL_DELETE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_DELETE_RES::WritePacket(CPacket*, s32, u64) {
+    DDON_STUB("nUserSession::CPacket_S2C_SYSTEM_MAIL_DELETE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SYSTEM_MAIL_DELETE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15227,6 +18964,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::o
     ::nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::WritePacket(CPacket*, s32, u64, const MtTypedArray<CDataMailAttachmentInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::MyDTI nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::DTI("CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -15242,6 +18984,11 @@ const MtDTI& nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataMailInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15261,6 +19008,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_FOOT_R
     ::nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_FOOT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_FOOT_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_FOOT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_FOOT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_FOOT_RES::MyDTI nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_FOOT_RES::DTI("CPacket_S2C_SYSTEM_MAIL_GET_LIST_FOOT_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -15275,6 +19027,11 @@ const MtDTI& nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_HEAD_RES::getDTI() c
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_HEAD_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_HEAD_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_HEAD_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_HEAD_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_HEAD_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15297,6 +19054,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::o
     ::nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::WritePacket(CPacket*, s32, u64, const CMailTextInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::MyDTI nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::DTI("CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES", &::CPacketDataBase::DTI, 184ul, 0u, 0u);
@@ -15311,6 +19073,11 @@ const MtDTI& nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC::WritePacket(CPacket*, const CMailInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15330,6 +19097,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_
     ::nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::WritePacket(CPacket*, const CTimeGainQuestPlayStartData&) {
+    DDON_STUB("nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::MyDTI nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::DTI("CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE", &::CPacketDataBase::DTI, 192ul, 0u, 0u);
@@ -15345,6 +19117,11 @@ const MtDTI& nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::WritePacket(CPacket*, const CGameTime&) {
+    DDON_STUB("nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15367,6 +19144,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST
     ::nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataTraningRoomEnemyHeader>&, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::MyDTI nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::DTI("CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -15382,6 +19164,11 @@ const MtDTI& nUserSession::CPacket_S2C_TRANING_ROOM_SET_ENEMY_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_TRANING_ROOM_SET_ENEMY_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_TRANING_ROOM_SET_ENEMY_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_TRANING_ROOM_SET_ENEMY_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_TRANING_ROOM_SET_ENEMY_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_TRANING_ROOM_SET_ENEMY_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15400,6 +19187,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_ARISEN_PROFILE_SHARE
     ::nUserSession::CPacket_S2C_UPDATE_ARISEN_PROFILE_SHARE_RANGE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_ARISEN_PROFILE_SHARE_RANGE_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_ARISEN_PROFILE_SHARE_RANGE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_ARISEN_PROFILE_SHARE_RANGE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_ARISEN_PROFILE_SHARE_RANGE_RES::MyDTI nUserSession::CPacket_S2C_UPDATE_ARISEN_PROFILE_SHARE_RANGE_RES::DTI("CPacket_S2C_UPDATE_ARISEN_PROFILE_SHARE_RANGE_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -15416,6 +19208,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM
     ::nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::MyDTI nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::DTI("CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -15430,6 +19227,11 @@ const MtDTI& nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::getDTI() co
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::WritePacket(CPacket*, u16, const MtTypedArray<CDataItemUpdateResult>&, const CWallet&) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15481,6 +19283,11 @@ const MtDTI& nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::getDTI() const 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::WritePacket(CPacket*, u32, u32, const CEditInfo&) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15643,6 +19450,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RE
     ::nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES::MyDTI nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES::DTI("CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -15657,6 +19469,11 @@ const MtDTI& nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::WritePacket(CPacket*, u32, const CEquipPreset&) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15676,6 +19493,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::operat
     ::nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataJobPlayPoint>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::MyDTI nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::DTI("CPacket_S2C_UPDATE_EXP_MODE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -15691,6 +19513,11 @@ const MtDTI& nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::get
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::WritePacket(CPacket*, u32, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15709,6 +19536,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTE
     ::nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::WritePacket(CPacket*, u32, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::MyDTI nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES::DTI("CPacket_S2C_UPDATE_HIDE_CHARACTER_LANTERN_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -15723,6 +19555,11 @@ const MtDTI& nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_HEAD_ARMOR_RES::getDTI()
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_HEAD_ARMOR_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_HEAD_ARMOR_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_HEAD_ARMOR_RES::WritePacket(CPacket*, u32, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_HEAD_ARMOR_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_HEAD_ARMOR_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15741,6 +19578,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_LANTERN_RE
     ::nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_LANTERN_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_LANTERN_RES::WritePacket(CPacket*, u32, b8) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_LANTERN_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_LANTERN_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_LANTERN_RES::MyDTI nUserSession::CPacket_S2C_UPDATE_HIDE_PAWN_LANTERN_RES::DTI("CPacket_S2C_UPDATE_HIDE_PAWN_LANTERN_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -15757,6 +19599,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_MATCHING_PROFILE_NOT
     ::nUserSession::CPacket_S2C_UPDATE_MATCHING_PROFILE_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_MATCHING_PROFILE_NOTICE::WritePacket(CPacket*, const CMatchingProfile&) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_MATCHING_PROFILE_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_MATCHING_PROFILE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_MATCHING_PROFILE_NOTICE::MyDTI nUserSession::CPacket_S2C_UPDATE_MATCHING_PROFILE_NOTICE::DTI("CPacket_S2C_UPDATE_MATCHING_PROFILE_NOTICE", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
@@ -15771,6 +19618,11 @@ const MtDTI& nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::getDTI() cons
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15825,6 +19677,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_N
     ::nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE::WritePacket(CPacket*, u32, const MtTypedArray<CDataPawnReaction>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE::MyDTI nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE::DTI("CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -15841,6 +19698,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_R
     ::nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::WritePacket(CPacket*, s32, u32, const MtTypedArray<CDataPawnReaction>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::MyDTI nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::DTI("CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
@@ -15855,6 +19717,11 @@ const MtDTI& nUserSession::CPacket_S2C_UPDATE_PAWN_SHARE_RANGE_RES::getDTI() con
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_PAWN_SHARE_RANGE_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_UPDATE_PAWN_SHARE_RANGE_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_PAWN_SHARE_RANGE_RES::WritePacket(CPacket*, s32, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_PAWN_SHARE_RANGE_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_UPDATE_PAWN_SHARE_RANGE_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15909,6 +19776,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTUR
     ::nUserSession::CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE::WritePacket(CPacket*, u32, const char*, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE::MyDTI nUserSession::CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE::DTI("CPacket_S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE", &::CPacketDataBase::DTI, 32ul, 0u, 0u);
@@ -15926,6 +19798,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_UPDATE_REVIVE_POINT_NOTICE:
     ::nUserSession::CPacket_S2C_UPDATE_REVIVE_POINT_NOTICE::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_UPDATE_REVIVE_POINT_NOTICE::WritePacket(CPacket*, u32, u8) {
+    DDON_STUB("nUserSession::CPacket_S2C_UPDATE_REVIVE_POINT_NOTICE::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_UPDATE_REVIVE_POINT_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_UPDATE_REVIVE_POINT_NOTICE::MyDTI nUserSession::CPacket_S2C_UPDATE_REVIVE_POINT_NOTICE::DTI("CPacket_S2C_UPDATE_REVIVE_POINT_NOTICE", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -15940,6 +19817,11 @@ const MtDTI& nUserSession::CPacket_S2C_URL_GET_LIST_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_URL_GET_LIST_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_URL_GET_LIST_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_URL_GET_LIST_RES::WritePacket(CPacket*, s32, const MtTypedArray<CDataURLInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_URL_GET_LIST_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_URL_GET_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15959,6 +19841,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::operato
     ::nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::WritePacket(CPacket*, const MtTypedArray<CDataLobbyMemberInfo>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::MyDTI nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::DTI("CPacket_S2C_USER_LIST_JOIN_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
@@ -15974,6 +19861,11 @@ const MtDTI& nUserSession::CPacket_S2C_USER_LIST_LEAVE_NTC::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_USER_LIST_LEAVE_NTC::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_USER_LIST_LEAVE_NTC::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_USER_LIST_LEAVE_NTC::WritePacket(CPacket*, const MtTypedArray<CDataCommonU32>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_USER_LIST_LEAVE_NTC::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_USER_LIST_LEAVE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -15992,6 +19884,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_USER_LIST_MAX_NUM_RES::oper
     ::nUserSession::CPacket_S2C_USER_LIST_MAX_NUM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_USER_LIST_MAX_NUM_RES::WritePacket(CPacket*, s32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_USER_LIST_MAX_NUM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_USER_LIST_MAX_NUM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_USER_LIST_MAX_NUM_RES::MyDTI nUserSession::CPacket_S2C_USER_LIST_MAX_NUM_RES::DTI("CPacket_S2C_USER_LIST_MAX_NUM_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -16006,6 +19903,11 @@ const MtDTI& nUserSession::CPacket_S2C_USE_BAG_ITEM_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_USE_BAG_ITEM_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_USE_BAG_ITEM_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_USE_BAG_ITEM_NOTICE::WritePacket(CPacket*, u32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_USE_BAG_ITEM_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_USE_BAG_ITEM_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -16024,6 +19926,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_USE_BAG_ITEM_RES::operator 
     ::nUserSession::CPacket_S2C_USE_BAG_ITEM_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_USE_BAG_ITEM_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_USE_BAG_ITEM_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_USE_BAG_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_USE_BAG_ITEM_RES::MyDTI nUserSession::CPacket_S2C_USE_BAG_ITEM_RES::DTI("CPacket_S2C_USE_BAG_ITEM_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -16040,6 +19947,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_USE_JOB_ITEMS_RES::operator
     ::nUserSession::CPacket_S2C_USE_JOB_ITEMS_RES::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_USE_JOB_ITEMS_RES::WritePacket(CPacket*, s32) {
+    DDON_STUB("nUserSession::CPacket_S2C_USE_JOB_ITEMS_RES::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_USE_JOB_ITEMS_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_USE_JOB_ITEMS_RES::MyDTI nUserSession::CPacket_S2C_USE_JOB_ITEMS_RES::DTI("CPacket_S2C_USE_JOB_ITEMS_RES", &::CPacketDataBase::DTI, 24ul, 0u, 0u);
@@ -16054,6 +19966,11 @@ const MtDTI& nUserSession::CPacket_S2C_WARP_RES::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_WARP_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_WARP_RES::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_WARP_RES::WritePacket(CPacket*, s32, u32, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_WARP_RES::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_WARP_RES::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -16111,6 +20028,11 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::
     ::nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::getAllocator()->memFree(p_addr);
 }
 
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::WritePacket(CPacket*, const MtTypedArray<CDataWeatherLoop>&, const MtTypedArray<CDataWeatherSchedule>&) {
+    DDON_STUB("nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::WritePacket")
+    return {};
+}
+
 inline nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::MyDTI nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::DTI("CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
@@ -16126,6 +20048,11 @@ const MtDTI& nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::getDTI() const {
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::getAllocator()->memFree(p_addr);
+}
+
+__attribute__((weak)) s32 nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::WritePacket(CPacket*, u32) {
+    DDON_STUB("nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::WritePacket")
+    return {};
 }
 
 inline nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

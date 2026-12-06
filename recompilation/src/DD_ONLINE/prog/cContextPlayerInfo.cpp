@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cContextPlayerInfo.h"
 #include "../../generated/shared/GpCourseEffect.h"
 #include "../../MT/MtAllocator.h"
@@ -8,6 +9,9 @@
 #include "../../MT/MtDataReader.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
+#include "../../MT/MtPropertyList.h"
+#include "Protocol/PacketData/Skill.h"
 #include "cContext.h"
 #include "cContextInstance.h"
 #include "cContextInterface.h"
@@ -26,6 +30,8 @@
 #include "nJobParam.h"
 #include "nObjCondition.h"
 #include "rAbilityList.h"
+#include "rCalcDamage.h"
+#include "rHumanEnemyCustomSkill.h"
 #include "rPlayerExpTable.h"
 #include "rTbl2.h"
 #include "sContextManager.h"

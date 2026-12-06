@@ -1,5 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+#include <ymath.h>
 #include "uFilter.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtColor.h"
@@ -15,8 +19,13 @@
 #include "cResource.h"
 #include "cUnit.h"
 #include "nDrawBlendState.h"
+#include "nDrawConstantTable.h"
+#include "nDrawDepthStencilState.h"
 #include "nDrawResource.h"
+#include "nDrawScene.h"
 #include "nDrawTexture.h"
+#include "nDrawVertexBuffer.h"
+#include "nGUI.h"
 #include "rTexture.h"
 #include "sCamera.h"
 #include "sRender.h"
@@ -290,8 +299,14 @@ __attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::init() {
 }
 
 __attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::update(const uColorCorrectFilter::ColorCorrectParam& Param) {
-    DDON_STUB("uColorCorrectFilter::ColorCorrectParam::update")
-    /* stub */
+    nDraw::Texture* pToneMap = mpToneMap;
+    rTexture* pVolumeColorCorrect = mpVolumeColorCorrect;
+    
+    // workaround
+    memcpy(this, &Param, sizeof(ColorCorrectParam));
+    
+    mpVolumeColorCorrect = pVolumeColorCorrect;
+    mpToneMap = pToneMap;
 }
 
 __attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::createTextures() {
@@ -515,6 +530,21 @@ __attribute__((weak)) MtObject* uDOFFilter::MyDTI::newInstance() const {
     return nullptr;
 }
 
+uGodRaysFilter::~uGodRaysFilter() {
+    DDON_STUB("uGodRaysFilter::~uGodRaysFilter")
+    /* stub */
+}
+
+__attribute__((noinline)) uMotionBlurFilter::~uMotionBlurFilter() {
+    DDON_STUB("uMotionBlurFilter::~uMotionBlurFilter")
+    /* stub */
+}
+
+uRadialBlurFilter::~uRadialBlurFilter() {
+    DDON_STUB("uRadialBlurFilter::~uRadialBlurFilter")
+    /* stub */
+}
+
 const MtDTI& uFilter::getDTI() const {
     return uFilter::DTI;
 }
@@ -593,11 +623,6 @@ const MtDTI& uGodRaysFilter::getDTI() const {
 
 uGodRaysFilter::uGodRaysFilter() {
     DDON_STUB("uGodRaysFilter::uGodRaysFilter")
-    /* stub */
-}
-
-uGodRaysFilter::~uGodRaysFilter() {
-    DDON_STUB("uGodRaysFilter::~uGodRaysFilter")
     /* stub */
 }
 
@@ -934,11 +959,6 @@ uMotionBlurFilter::uMotionBlurFilter() {
     /* stub */
 }
 
-__attribute__((noinline)) uMotionBlurFilter::~uMotionBlurFilter() {
-    DDON_STUB("uMotionBlurFilter::~uMotionBlurFilter")
-    /* stub */
-}
-
 __attribute__((weak)) void uMotionBlurFilter::sync() {
     DDON_STUB("uMotionBlurFilter::sync")
     /* stub */
@@ -1012,11 +1032,6 @@ __attribute__((weak)) MtObject* uMotionBlurFilter::MyDTI::newInstance() const {
 
 const MtDTI& uRadialBlurFilter::getDTI() const {
     return uRadialBlurFilter::DTI;
-}
-
-uRadialBlurFilter::~uRadialBlurFilter() {
-    DDON_STUB("uRadialBlurFilter::~uRadialBlurFilter")
-    /* stub */
 }
 
 void uRadialBlurFilter::draw(cDraw* pdraw) {

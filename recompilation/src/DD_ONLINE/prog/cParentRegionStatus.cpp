@@ -14,6 +14,7 @@
 #include "nObjCollision.h"
 #include "nRegionStatus.h"
 #include "rRegionBreakInfo.h"
+#include "rRegionStatusParam.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
 #ifndef DDON_STUB

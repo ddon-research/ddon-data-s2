@@ -303,9 +303,121 @@ void uGUIClanStatus::onUpdateInit() {
     }
 }
 
-__attribute__((weak)) void uGUIClanStatus::onUpdateWait() {
-    DDON_STUB("uGUIClanStatus::onUpdateWait")
-    /* stub */
+void uGUIClanStatus::onUpdateWait() {
+    // Approximate from the ELF
+    const s32 tab_id = mControlMgr.getCurrentPos(0u);
+    unsigned int i0_3;
+    unsigned int v0_10;
+    unsigned int v1_10;
+    if (tab_id != 2) {
+        if (tab_id == 1) {
+            bool t1 = mIsMyClan;
+            if (t1) {
+                updateDispMember();
+                cGUIInstAnimation* t3 = mpINST_scr_bar;
+                if (t3 != nullptr) {
+                    bool t4 = mIsVisibleScrollBar;
+                    t3->setVisible(t4);
+                }
+                u32 t9 = mRefrenceUIArray.mLength;
+                if (t9 == 0) {
+                    v1_10 = 4;
+                    f32 t13 = getDeltaTime();
+                    mClanEmblem.updateArcLoader(t13);
+                    mButtonGuide.setDispBit(v1_10);
+                    return;
+                }
+                i0_3 = 0;
+                v0_10 = 4;
+            } else {
+                updateDispMember();
+                cGUIInstAnimation* t3 = mpINST_scr_bar;
+                if (t3 != nullptr) {
+                    bool t4 = mIsVisibleScrollBar;
+                    t3->setVisible(t4);
+                }
+                u32 t9 = mRefrenceUIArray.mLength;
+                if (t9 == 0) {
+                    v1_10 = 0;
+                    f32 t13 = getDeltaTime();
+                    mClanEmblem.updateArcLoader(t13);
+                    mButtonGuide.setDispBit(v1_10);
+                    return;
+                }
+                i0_3 = 0;
+                v0_10 = 0;
+            }
+        } else {
+            if (tab_id == 0) {
+                bool t5 = mIsMyClan;
+                if (t5) {
+                    sNetwork* t6 = sNetwork::getInstance();
+                    bool t7 = static_cast<sNetworkExt*>(t6)->isClanPermission(nClan::CLAN_PERMISSION_STATUS_CHANGE, static_cast<const CClanMemberInfo*>(nullptr));
+                    updateDispStatus();
+                    u32 t9 = mRefrenceUIArray.mLength;
+                    if (t9 == 0) {
+                        v1_10 = (t7 * 2) + 1;
+                        f32 t13 = getDeltaTime();
+                        mClanEmblem.updateArcLoader(t13);
+                        mButtonGuide.setDispBit(v1_10);
+                        return;
+                    }
+                    i0_3 = 0;
+                    v0_10 = (t7 * 2) + 1;
+                } else {
+                    updateDispStatus();
+                    u32 t9 = mRefrenceUIArray.mLength;
+                    if (t9 == 0) {
+                        v1_10 = 0;
+                        f32 t13 = getDeltaTime();
+                        mClanEmblem.updateArcLoader(t13);
+                        mButtonGuide.setDispBit(v1_10);
+                        return;
+                    }
+                    i0_3 = 0;
+                    v0_10 = 0;
+                }
+            } else {
+                u32 t9 = mRefrenceUIArray.mLength;
+                if (t9 == 0) {
+                    v1_10 = 0;
+                    f32 t13 = getDeltaTime();
+                    mClanEmblem.updateArcLoader(t13);
+                    mButtonGuide.setDispBit(v1_10);
+                    return;
+                }
+                i0_3 = 0;
+                v0_10 = 0;
+            }
+        }
+    } else {
+        updateDispHistory();
+        u32 t9 = mRefrenceUIArray.mLength;
+        if (t9 == 0) {
+            v1_10 = 0;
+            f32 t13 = getDeltaTime();
+            mClanEmblem.updateArcLoader(t13);
+            mButtonGuide.setDispBit(v1_10);
+            return;
+        }
+        i0_3 = 0;
+        v0_10 = 0;
+    }
+    for (;;) {
+        MtObject* * t10 = mRefrenceUIArray.getBuffer();
+        MtObject* t11 = t10[static_cast<int>(i0_3)];
+        static_cast<cReferenceUIBase*>(t11)->update();
+        u32 t12 = mRefrenceUIArray.mLength;
+        if ((i0_3 + 1u) < t12) {
+            i0_3 += 1u;
+        } else {
+            v1_10 = v0_10;
+            break;
+        }
+    }
+    f32 t13 = getDeltaTime();
+    mClanEmblem.updateArcLoader(t13);
+    mButtonGuide.setDispBit(v1_10);
 }
 
 void uGUIClanStatus::updateEdit() {
@@ -341,7 +453,7 @@ __attribute__((weak)) void uGUIClanStatus::updateDispStatus() {
     /* stub */
 }
 
-void uGUIClanStatus::updateDispHistory() {
+__attribute__((weak)) void uGUIClanStatus::updateDispHistory() {
     // Approximate from the ELF
     f32 t0 = getDeltaTime();
     bool t1 = mHistoryList.mScrollList.uGUIBase::cScrollList::update(t0);
@@ -637,7 +749,7 @@ __attribute__((weak)) void uGUIClanStatusBase::hideListItemMember(uGUIBase::cScr
     /* stub */
 }
 
-void uGUIClanStatusBase::updateDispMember() {
+__attribute__((weak)) void uGUIClanStatusBase::updateDispMember() {
     // Approximate from the ELF
     f32 t0 = getDeltaTime();
     bool t1 = mScrollListMember.uGUIBase::cScrollList::update(t0);

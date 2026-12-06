@@ -1097,8 +1097,7 @@ inline void* CDataClanConciergeInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataClanConciergeInfo::CDataClanConciergeInfo() {
-    this->m_unNpcId = 0;
+inline CDataClanConciergeInfo::CDataClanConciergeInfo() : m_unNpcId(0u) {
 }
 
 inline void* CDataClanConciergeNpc::operator new(size_t sz, void* p_addr) {
@@ -1132,6 +1131,10 @@ inline void* CDataClanHistoryElement::operator new(size_t sz, void* p_addr) {
 
 inline void* CDataClanJoinRequest::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataClanJoinRequest::CDataClanJoinRequest() : m_unClanID(0u) {
+    this->m_llCreated = 0;
 }
 
 inline void* CDataClanMemberInfo::operator new(size_t sz, void* p_addr) {
@@ -1192,8 +1195,7 @@ inline void* CDataClanSearchParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataClanSearchParam::CDataClanSearchParam() {
-    this->m_ucNameSearchType = 0;
+inline CDataClanSearchParam::CDataClanSearchParam() : m_ucNameSearchType(static_cast<u8>(0)) {
     this->m_unCharacteristic = 0;
     this->m_unActiveDays = 0;
     this->m_unActiveTime = 0;
@@ -1223,11 +1225,7 @@ inline void* CDataClanShopBuffItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataClanShopBuffItem::CDataClanShopBuffItem() {
-    this->m_unLineupId = 0;
-    this->m_unRequireClanPoint = 0;
-    this->m_ucRequiredLevel = 0;
-    this->m_unIconID = 0;
+inline CDataClanShopBuffItem::CDataClanShopBuffItem() : m_unLineupId(0u), m_unRequireClanPoint(0u), m_ucRequiredLevel(static_cast<u8>(0)), m_unIconID(0u) {
 }
 
 inline void* CDataClanShopConciergeItem::operator new(size_t sz, void* p_addr) {
@@ -1252,11 +1250,7 @@ inline void* CDataClanShopFunctionItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataClanShopFunctionItem::CDataClanShopFunctionItem() {
-    this->m_unLineupId = 0;
-    this->m_unRequireClanPoint = 0;
-    this->m_ucRequiredLevel = 0;
-    this->m_unIconID = 0;
+inline CDataClanShopFunctionItem::CDataClanShopFunctionItem() : m_unLineupId(0u), m_unRequireClanPoint(0u), m_ucRequiredLevel(static_cast<u8>(0)), m_unIconID(0u) {
 }
 
 inline void* CDataClanShopInfo::operator new(size_t sz, void* p_addr) {
@@ -1271,8 +1265,7 @@ inline void* CDataClanShopLineupName::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataClanShopLineupName::CDataClanShopLineupName() {
-    this->m_unLineupID = 0;
+inline CDataClanShopLineupName::CDataClanShopLineupName() : m_unLineupID(0u) {
 }
 
 inline void* CDataClanUserParam::operator new(size_t sz, void* p_addr) {
@@ -1379,16 +1372,12 @@ inline MtAllocator* CDataClanJoinRequest::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanJoinRequest::DTI);
 }
 
-inline CDataClanJoinRequest::CDataClanJoinRequest() {
-    this->m_unClanID = 0;
-    this->m_llCreated = 0;
-    this->m_CommunityCharacterBaseInfo.m_wstrClanName.value = nullptr;
-    this->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName.value = nullptr;
-    this->m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
-}
-
 inline MtAllocator* CDataClanMemberInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanMemberInfo::DTI);
+}
+
+inline void CDataClanNoticePackage::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataClanNoticePackage::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataClanParam::getAllocator() {
@@ -1411,9 +1400,7 @@ inline MtAllocator* CDataClanScoutEntryInviteInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanScoutEntryInviteInfo::DTI);
 }
 
-inline CDataClanScoutEntryInviteInfo::CDataClanScoutEntryInviteInfo() {
-    this->m_unID = 0;
-    this->m_unClanID = 0;
+inline CDataClanScoutEntryInviteInfo::CDataClanScoutEntryInviteInfo() : m_unID(0u), m_unClanID(0u) {
     this->m_llCreated = 0;
     this->m_BaseInfo.m_wstrClanName.value = nullptr;
     this->m_BaseInfo.m_CharacterName.m_wstrLastName.value = nullptr;
@@ -1517,4 +1504,243 @@ inline MtAllocator* CDataPawnExpeditionInformation::getAllocator() {
 
 inline void* CDataPawnExpeditionInformation::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataPawnExpeditionInformation::DTI)->memAlloc(sz, align, ::CDataPawnExpeditionInformation::DTI.::MtDTI::getID());
+}
+
+template <> inline int nPacket::Read<CDataClanMemberInfo>(CPacket& packet, CDataClanMemberInfo& d) {
+    if (::nPacket::Read(packet, d.m_unRank) != 0) {
+        if (::nPacket::Read(packet, d.m_llCreated) != 0) {
+            if (::nPacket::Read(packet, d.m_llLastLoginTime) != 0) {
+                if (::nPacket::Read(packet, d.m_llLeaveTime) != 0) {
+                    if (::nPacket::Read(packet, d.m_unPermission) != 0) {
+                        return ::nPacket::Read(packet, d.m_CharacterListElement) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataClanUserParam>(CPacket& packet, CDataClanUserParam& d) {
+    if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrShortName) != 0) {
+            if (::nPacket::Read(packet, d.m_ucEmblemMarkType) != 0) {
+                if (::nPacket::Read(packet, d.m_ucEmblemBaseType) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucEmblemBaseMainColor) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucEmblemBaseSubColor) != 0) {
+                            if (::nPacket::Read(packet, d.m_unMotto) != 0) {
+                                if (::nPacket::Read(packet, d.m_unActiveDays) != 0) {
+                                    if (::nPacket::Read(packet, d.m_unActiveTime) != 0) {
+                                        if (::nPacket::Read(packet, d.m_unCharacteristic) != 0) {
+                                            if (::nPacket::Read(packet, d.m_bIsPublish) != 0) {
+                                                if (::nPacket::Read(packet, d.m_wstrComment) != 0) {
+                                                    if (::nPacket::Read(packet, d.m_wstrBoardMessage) != 0) {
+                                                        return ::nPacket::Read(packet, d.m_llCreated) != 0;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataClanSearchResult>(CPacket& packet, CDataClanSearchResult& d) {
+    if (::nPacket::Read(packet, d.m_unClanID) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            if (::nPacket::Read(packet, d.m_usLv) != 0) {
+                if (::nPacket::Read(packet, d.m_usMemberNum) != 0) {
+                    if (::nPacket::Read(packet, d.m_unMotto) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucEmblemMarkType) != 0) {
+                            if (::nPacket::Read(packet, d.m_ucEmblemBaseType) != 0) {
+                                if (::nPacket::Read(packet, d.m_ucEmblemBaseMainColor) != 0) {
+                                    if (::nPacket::Read(packet, d.m_ucEmblemBaseSubColor) != 0) {
+                                        if (::nPacket::Read(packet, d.m_unMasterCharacterID) != 0) {
+                                            if (::nPacket::Read(packet, d.m_MasterCharacterName.m_wstrFirstName) != 0) {
+                                                if (::nPacket::Read(packet, d.m_MasterCharacterName.m_wstrLastName) != 0) {
+                                                    return ::nPacket::Read(packet, d.m_llCreated) != 0;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataClanJoinRequest>(CPacket& packet, CDataClanJoinRequest& d) {
+    if (::nPacket::Read(packet, d.m_unClanID) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrClanName) != 0) {
+            if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_unCharacterID) != 0) {
+                if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+                    if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                        if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_wstrClanName) != 0) {
+                            return ::nPacket::Read(packet, d.m_llCreated) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataClanScoutEntrySearchResult>(CPacket& packet, CDataClanScoutEntrySearchResult& d) {
+    if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_unCharacterID) != 0) {
+        if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+            if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                if (::nPacket::Read(packet, d.m_CommunityCharacterBaseInfo.m_wstrClanName) != 0) {
+                    return ::nPacket::Read(packet, d.m_wstrComment) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataClanScoutEntryInviteInfo>(CPacket& packet, CDataClanScoutEntryInviteInfo& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_unClanID) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrClanName) != 0) {
+                if (::nPacket::Read(packet, d.m_BaseInfo.m_unCharacterID) != 0) {
+                    if (::nPacket::Read(packet, d.m_BaseInfo.m_CharacterName.m_wstrFirstName) != 0) {
+                        if (::nPacket::Read(packet, d.m_BaseInfo.m_CharacterName.m_wstrLastName) != 0) {
+                            if (::nPacket::Read(packet, d.m_BaseInfo.m_wstrClanName) != 0) {
+                                return ::nPacket::Read(packet, d.m_llCreated) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataClanConciergeNpc>(CPacket& packet, CDataClanConciergeNpc& d) {
+    if (::nPacket::Read(packet, d.m_unNpcId) != 0) {
+        if (::nPacket::Read(packet, d.m_unPrice) != 0) {
+            if (::nPacket::Read(packet, d.m_bIsInit) != 0) {
+                return ::nPacket::Read(packet, d.m_unSortId) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataClanHistoryElement>(CPacket& packet, CDataClanHistoryElement& d) {
+    if (::nPacket::Read(packet, d.m_llDate) != 0) {
+        if (::nPacket::Read(packet, d.m_ucType) != 0) {
+            if (::nPacket::Read(packet, d.m_CharacterName.m_wstrFirstName) != 0) {
+                if (::nPacket::Read(packet, d.m_CharacterName.m_wstrLastName) != 0) {
+                    if (::nPacket::Read(packet, d.m_unValue1) != 0) {
+                        if (::nPacket::Read(packet, d.m_unValue2) != 0) {
+                            if (::nPacket::Read(packet, d.m_unValue3) != 0) {
+                                return ::nPacket::Read(packet, d.m_wstrFreeText) != 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataClanShopFunctionInfo>(CPacket& packet, CDataClanShopFunctionInfo& d) {
+    if (::nPacket::Read(packet, d.m_unFunctionID) != 0) {
+        return ::nPacket::Read(packet, d.m_ucFunctionType) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataClanShopFunctionItem>(CPacket& packet, CDataClanShopFunctionItem& d) {
+    if (::nPacket::Read(packet, d.m_unLineupId) != 0) {
+        if (::nPacket::Read(packet, d.m_unRequireClanPoint) != 0) {
+            if (::nPacket::Read(packet, d.m_ucRequiredLevel) != 0) {
+                if (::nPacket::Read(packet, d.m_unIconID) != 0) {
+                    if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+                        if (::nPacket::Read(packet, d.m_FunctionInfo) != 0) {
+                            return ::nPacket::Read(packet, d.m_RequireLineupId) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataClanShopBuffInfo>(CPacket& packet, CDataClanShopBuffInfo& d) {
+    if (::nPacket::Read(packet, d.m_unBuffID) != 0) {
+        return ::nPacket::Read(packet, d.m_ucBuffType) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataClanShopBuffItem>(CPacket& packet, CDataClanShopBuffItem& d) {
+    if (::nPacket::Read(packet, d.m_unLineupId) != 0) {
+        if (::nPacket::Read(packet, d.m_unRequireClanPoint) != 0) {
+            if (::nPacket::Read(packet, d.m_ucRequiredLevel) != 0) {
+                if (::nPacket::Read(packet, d.m_unIconID) != 0) {
+                    if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+                        if (::nPacket::Read(packet, d.m_BuffInfo) != 0) {
+                            return ::nPacket::Read(packet, d.m_RequireLineupId) != 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataClanShopConciergeItem>(CPacket& packet, CDataClanShopConciergeItem& d) {
+    if (::nPacket::Read(packet, d.m_unNpcId) != 0) {
+        return ::nPacket::Read(packet, d.m_unRequireClanPoint) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataClanValueInfo>(CPacket& packet, CDataClanValueInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        return ::nPacket::Read(packet, d.m_unValue) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataPawnExpeditionClanSallySpotInfo>(CPacket& packet, CDataPawnExpeditionClanSallySpotInfo& d) {
+    if (::nPacket::Read(packet, d.m_unAreaID) != 0) {
+        if (::nPacket::Read(packet, d.m_unSpotID) != 0) {
+            return ::nPacket::Read(packet, d.m_unSallyNum) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataClanShopLineupName>(CPacket& packet, CDataClanShopLineupName& d) {
+    if (::nPacket::Read(packet, d.m_unLineupID) != 0) {
+        return ::nPacket::Read(packet, d.m_wstrName) != 0;
+    }
+    return 0;
 }

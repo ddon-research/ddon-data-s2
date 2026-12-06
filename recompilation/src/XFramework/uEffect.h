@@ -54,6 +54,7 @@ class uEffect : public uBaseEffect
 {
     friend class cParticleGenerator;
     friend class cParticleManager;
+    friend class cParticleNode;
 public:
     enum STATUS
     {

@@ -1,5 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
 #include "sCapture.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtColor.h"
@@ -16,6 +19,7 @@
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "cSystem.h"
+#include "nDrawBuffer.h"
 #include "nDrawTexture.h"
 #include "sCamera.h"
 #include "sMain.h"

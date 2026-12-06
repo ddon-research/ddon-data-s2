@@ -1,6 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
 #include <string.h>
+#include <ymath.h>
 #include "cPawnActInterface.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,20 +12,27 @@
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtRandom.h"
 #include "cAIGrid.h"
 #include "../../XFramework/cAIObject.h"
+#include "cAIRouteInfo.h"
 #include "cAITargetInfo.h"
+#include "cAction.h"
 #include "cComponentManager.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cEquipData.h"
+#include "cEvaluation.h"
 #include "cGeneralPoint.h"
 #include "cGeneralPointPtr.h"
 #include "cHumanActBow.h"
 #include "cHumanActId.h"
 #include "cHumanAction.h"
 #include "cHumanActionClimb.h"
+#include "cJob01Action.h"
+#include "cJob02Action.h"
+#include "cJob07Action.h"
 #include "../../XFramework/cUnit.h"
 #include "cpAIPawnEmChecker.h"
 #include "cpActionManager.h"
@@ -54,6 +63,7 @@
 #include "../../generated/shared/nDDOIO.h"
 #include "../../generated/shared/nDDOMath.h"
 #include "nDDOUtility.h"
+#include "nEnemyID.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "nPawn.h"
@@ -79,6 +89,7 @@
 #include "uEnemy.h"
 #include "uHuman.h"
 #include "../../XFramework/uModel.h"
+#include "uOmModel.h"
 #include "uPlayer.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
@@ -755,9 +766,6 @@ const MtDTI& cPawnActInterAtkHerald::getDTI() const {
     return cPawnActInterAtkHerald::DTI;
 }
 
-cPawnActInterAtkHerald::~cPawnActInterAtkHerald() {
-}
-
 ACTINTER_CODERET cPawnActInterAtkHerald::initInter(cPawnActInterIO& param, uCharacter& owner) {
     param.mFreeU32.elems[0] = 0;
     return ACTINTER_CODERET_END;
@@ -787,8 +795,12 @@ const MtDTI& cPawnActInterAutoMotion::getDTI() const {
 }
 
 __attribute__((weak)) bool cPawnActInterAutoMotion::isEnableActInterPre(uCharacter& owner) const {
-    DDON_STUB("cPawnActInterAutoMotion::isEnableActInterPre")
-    return {};
+    u32 mot_situation = mAutoMotSituation;
+    if (mot_situation - 1u > 8u) {
+        return false;
+    }
+    u32 act_emot_no = sAIPawnTalkMgr::getInstance()->lotAIPawnTalkMotioin(&owner, mot_situation, nullptr);
+    return act_emot_no != static_cast<u32>(-1);
 }
 
 __attribute__((weak)) ACTINTER_CODERET cPawnActInterAutoMotion::initInter(cPawnActInterIO& param, uCharacter& owner) {
@@ -839,6 +851,19 @@ cPawnActInterAutoMotion::MyDTI cPawnActInterAutoMotion::DTI("cPawnActInterAutoMo
 
 MtObject* cPawnActInterAutoMotion::MyDTI::newInstance() const {
     return new (16u) cPawnActInterAutoMotion;
+}
+
+cPawnActInterEnemyClimbMove::~cPawnActInterEnemyClimbMove() {
+    DDON_STUB("cPawnActInterEnemyClimbMove::~cPawnActInterEnemyClimbMove")
+    /* stub */
+}
+
+cPawnActInterIfLen::~cPawnActInterIfLen() {
+}
+
+cPawnActInterMove::~cPawnActInterMove() {
+    DDON_STUB("cPawnActInterMove::~cPawnActInterMove")
+    /* stub */
 }
 
 const MtDTI& cPawnActInterBase::getDTI() const {
@@ -916,8 +941,16 @@ __attribute__((weak)) void cPawnActInterBase::getActionBtn(cPawnActInterIO& para
 }
 
 __attribute__((weak)) void cPawnActInterBase::setResultAngle(cPawnActInterIO& param, uCharacter& owner, f32 angle) {
-    DDON_STUB("cPawnActInterBase::setResultAngle")
-    /* stub */
+    cpInput* p_input = static_cast<cpInput*>(owner.mComponentMgr.getRootComponent()->find(cpInput::DTI, true, true));
+    if (p_input != nullptr) {
+        param.mAIRetMoveInfo.angle = angle;
+        param.mAIRetMoveInfo.dir = nDDOMath::calcVelocityXZ(1.0f, angle);
+        param.mAIRetMoveInfo.speed = 0.5f;
+        param.mAIRetMoveInfo.type = cpInput::MV_WALK;
+        angle -= owner.getAngle().y;
+        param.mAIRetMoveInfo.lvLX = sinf(angle);
+        param.mAIRetMoveInfo.lvLY = cosf(angle);
+    }
 }
 
 __attribute__((weak)) void cPawnActInterBase::setResultMove(cPawnActInterIO& param, uCharacter& owner, f32 angle, f32 speed) {
@@ -986,6 +1019,9 @@ cPawnActInterBase::MyDTI cPawnActInterBase::DTI("cPawnActInterBase", &::MtObject
 
 MtObject* cPawnActInterBase::MyDTI::newInstance() const {
     return new (16u) cPawnActInterBase;
+}
+
+cPawnActInterAtkHerald::~cPawnActInterAtkHerald() {
 }
 
 const MtDTI& cPawnActInterBreak::getDTI() const {
@@ -1321,11 +1357,6 @@ MtObject* cPawnActInterEnemyClimbAttack::MyDTI::newInstance() const {
 
 const MtDTI& cPawnActInterEnemyClimbMove::getDTI() const {
     return cPawnActInterEnemyClimbMove::DTI;
-}
-
-cPawnActInterEnemyClimbMove::~cPawnActInterEnemyClimbMove() {
-    DDON_STUB("cPawnActInterEnemyClimbMove::~cPawnActInterEnemyClimbMove")
-    /* stub */
 }
 
 __attribute__((weak)) bool cPawnActInterEnemyClimbMove::isEnableActInterTarget(uCharacter& owner, cGeneralPoint* pTarget, u32 baseActNo, const cPawnEnableArea* pEnableArea, const MtVector3* pEnableAreaPos) const {
@@ -1734,21 +1765,41 @@ cAITargetInfo* cPawnActInterIO::getNearEnemyTargetInfo(const MtVector3& pos, f32
     }
 }
 
-__attribute__((weak)) bool cPawnActInterIO::checkFunAttack(cAITargetInfo* pTarget, void* pParam) {
-    DDON_STUB("cPawnActInterIO::checkFunAttack")
-    return {};
+bool cPawnActInterIO::checkFunAttack(cAITargetInfo* pTarget, void* pParam) {
+    // Approximate from the ELF
+    uDDOModel* t0 = pTarget->mpTargetUnit;
+    if ((t0 != nullptr) && t0->getDTI().MtDTI::operator==(uCharacter::DTI)) {
+        return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 8945)) & 32) >> 5);
+    }
+    return false;
 }
 
-__attribute__((weak)) bool cPawnActInterIO::checkFunAttackLv(cAITargetInfo* pTarget, void* pParam) {
-    DDON_STUB("cPawnActInterIO::checkFunAttackLv")
-    return {};
+bool cPawnActInterIO::checkFunAttackLv(cAITargetInfo* pTarget, void* pParam) {
+    // Approximate from the ELF
+    uDDOModel* t0 = pTarget->mpTargetUnit;
+    if (t0 != nullptr) {
+        if (!t0->getDTI().MtDTI::operator==(uCharacter::DTI)) {
+            return false;
+        } else {
+            if ((t0->mObjStatus & 8192ul) != 0) {
+                u32 em_lv = t0->getLv();
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 0)) < em_lv) {
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 0) = em_lv;
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+    } else {
+        return false;
+    }
 }
 
 const MtDTI& cPawnActInterIfLen::getDTI() const {
     return cPawnActInterIfLen::DTI;
-}
-
-cPawnActInterIfLen::~cPawnActInterIfLen() {
 }
 
 __attribute__((weak)) ACTINTER_CODERET cPawnActInterIfLen::updateInter(cPawnActInterIO& param, uCharacter& owner) {
@@ -1778,8 +1829,22 @@ cPawnActInterLantern::~cPawnActInterLantern() {
 }
 
 __attribute__((weak)) bool cPawnActInterLantern::isEnableActInterTarget(uCharacter& owner, cGeneralPoint* pTarget, u32 baseActNo, const cPawnEnableArea* pEnableArea, const MtVector3* pEnableAreaPos) const {
-    DDON_STUB("cPawnActInterLantern::isEnableActInterTarget")
-    return {};
+    cpOcdCtrl* p_ocd_ctrl = owner.getOcdCtrlPtr();
+    if (p_ocd_ctrl == nullptr) {
+        return false;
+    }
+    if (mOnLantern == p_ocd_ctrl->isOcdActive(12291u)) {
+        return false;
+    }
+    if (mOnLantern) {
+        // workaround
+        const u8* t1 = reinterpret_cast<const u8*>(&owner);
+        cContextInstance* t2;
+        memcpy(&t2, &t1[0x1fa0 + 0x8], sizeof(t2));
+        cEquipData equipData = cContextInterface::getContextEquip(t2);
+        return equipData.isLanternEquip();
+    }
+    return true;
 }
 
 ACTINTER_CODERET cPawnActInterLantern::updateInter(cPawnActInterIO& param, uCharacter& owner) {
@@ -1807,11 +1872,6 @@ MtObject* cPawnActInterLantern::MyDTI::newInstance() const {
 
 const MtDTI& cPawnActInterMove::getDTI() const {
     return cPawnActInterMove::DTI;
-}
-
-cPawnActInterMove::~cPawnActInterMove() {
-    DDON_STUB("cPawnActInterMove::~cPawnActInterMove")
-    /* stub */
 }
 
 __attribute__((weak)) ACTINTER_CODERET cPawnActInterMove::initInter(cPawnActInterIO& param, uCharacter& owner) {

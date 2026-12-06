@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cpShakeCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -13,6 +14,8 @@
 #include "cpComponent.h"
 #include "cpObjCollision.h"
 #include "cpOcdCtrl.h"
+#include "rAttackParam.h"
+#include "rCollGeom.h"
 #include "rShakeCtrl.h"
 #include "uCnsShakeCtrl.h"
 #include "../../XFramework/uCoord.h"

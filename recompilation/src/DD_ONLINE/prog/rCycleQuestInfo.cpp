@@ -149,10 +149,10 @@ __attribute__((weak)) bool rCycleQuestInfo::cCycleQuestInfo::save(MtDataWriter& 
     if (mSituationInfo.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t0 = mSituationInfo.getBuffer()[static_cast<int>(i0_3)];
-            w.writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 8));
-            w.writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 12));
-            w.writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16));
-            w.writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 20));
+            w.writeU32(static_cast<cCycleQuestSituationInfo*>(t0)->mSituationNo);
+            w.writeU32(static_cast<cCycleQuestSituationInfo*>(t0)->mSituationNameIdx);
+            w.writeU32(static_cast<cCycleQuestSituationInfo*>(t0)->mSituationStateIdx);
+            w.writeU32(static_cast<cCycleQuestSituationInfo*>(t0)->mSituationDetailIdx);
             if ((i0_3 + 1u) < mSituationInfo.mLength) {
                 i0_3 += 1u;
             } else {

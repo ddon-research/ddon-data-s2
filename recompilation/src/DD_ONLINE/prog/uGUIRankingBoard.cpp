@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIRankingBoard.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Common.h"

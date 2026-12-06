@@ -792,6 +792,10 @@ inline s32 sWeatherManager::getSkyInfiniteLightGroupType() const {
     return this->mSkyInfiniteLightGroupType;
 }
 
+inline cCustomWeatherParam& sWeatherManager::questWeather() {
+    return this->mQuestWeather;
+}
+
 inline f32 sWeatherManager::getDayNightFogChgFrame() const {
     return this->mDayNightFogChgFrame;
 }

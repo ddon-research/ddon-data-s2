@@ -90,6 +90,7 @@ inline CDataPartyMemberMinimum::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 CDataPartyMemberMinimum::MyDTI CDataPartyMemberMinimum::DTI("CDataPartyMemberMinimum", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataPartyMemberMinimum::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) CDataPartyMemberMinimum;
 }
 

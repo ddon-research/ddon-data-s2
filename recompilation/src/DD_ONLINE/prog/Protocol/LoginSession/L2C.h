@@ -158,6 +158,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_CREATE_CHARACTER_DATA_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:
@@ -242,6 +243,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_DECIDE_CHARACTER_ID_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:
@@ -542,6 +544,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_GET_GAME_SESSION_KEY_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:
@@ -682,6 +685,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_LOGIN_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:
@@ -852,6 +856,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_NEXT_CONNECT_SERVER_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:
@@ -1107,8 +1112,7 @@ inline void* nLoginSession::CPacket_L2C_EJECTION_NTC::operator new(size_t sz, vo
     return p_addr;
 }
 
-inline nLoginSession::CPacket_L2C_EJECTION_NTC::CPacket_L2C_EJECTION_NTC() {
-    this->m_usError = 0;
+inline nLoginSession::CPacket_L2C_EJECTION_NTC::CPacket_L2C_EJECTION_NTC() : m_usError(static_cast<u16>(0)) {
     this->m_bIsReceived = false;
 }
 
@@ -1116,9 +1120,7 @@ inline void* nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::operator new(siz
     return p_addr;
 }
 
-inline nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::CPacket_L2C_GET_CHARACTER_LIST_RES() {
-    this->m_usError = 0;
-    this->m_nResult = 0;
+inline nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::CPacket_L2C_GET_CHARACTER_LIST_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
     this->m_bIsReceived = false;
 }
 
@@ -1126,8 +1128,7 @@ inline void* nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::operator new
     return p_addr;
 }
 
-inline nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC() {
-    this->m_usError = 0;
+inline nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC() : m_usError(static_cast<u16>(0)) {
     this->m_bIsReceived = false;
 }
 
@@ -1145,9 +1146,7 @@ inline void* nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::operator new(s
     return p_addr;
 }
 
-inline nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::CPacket_L2C_GET_GAME_SERVER_LIST_RES() {
-    this->m_usError = 0;
-    this->m_nResult = 0;
+inline nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::CPacket_L2C_GET_GAME_SERVER_LIST_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
     this->m_bIsReceived = false;
 }
 
@@ -1159,9 +1158,7 @@ inline void* nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::operator new(size
     return p_addr;
 }
 
-inline nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::CPacket_L2C_GET_LOGIN_SETTING_RES() {
-    this->m_usError = 0;
-    this->m_nResult = 0;
+inline nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::CPacket_L2C_GET_LOGIN_SETTING_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
     this->m_bIsReceived = false;
 }
 
@@ -1169,9 +1166,7 @@ inline void* nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::operator new(siz
     return p_addr;
 }
 
-inline nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::CPacket_L2C_GP_COURSE_GET_INFO_RES() {
-    this->m_usError = 0;
-    this->m_unResult = 0;
+inline nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::CPacket_L2C_GP_COURSE_GET_INFO_RES() : m_usError(static_cast<u16>(0)), m_unResult(0u) {
     this->m_unVersion = 0;
     this->m_bIsReceived = false;
 }
@@ -1180,9 +1175,7 @@ inline void* nLoginSession::CPacket_L2C_LOGIN_RES::operator new(size_t sz, void*
     return p_addr;
 }
 
-inline nLoginSession::CPacket_L2C_LOGIN_RES::CPacket_L2C_LOGIN_RES() {
-    this->m_usError = 0;
-    this->m_nResult = 0;
+inline nLoginSession::CPacket_L2C_LOGIN_RES::CPacket_L2C_LOGIN_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
     this->m_bIsReceived = false;
 }
 
@@ -1243,6 +1236,359 @@ inline nLoginSession::CPacket_L2C_PING_RES::CPacket_L2C_PING_RES() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline u32 nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::CharacterID() const {
+    return m_unCharacterID;
+}
+
+inline s32 nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_NTC::Result() const {
+    return m_nResult;
+}
+
+inline u16 nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unWaitNum) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nLoginSession::CPacket_L2C_CREATE_CHARACTER_DATA_RES::WaitNum() const {
+    return m_unWaitNum;
+}
+
+inline u16 nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_DECIDE_CANCEL_CHARACTER_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+                if (::nPacket::Read(*pPacket, m_unWaitNum) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nLoginSession::CPacket_L2C_DECIDE_CHARACTER_ID_RES::WaitNum() const {
+    return m_unWaitNum;
+}
+
+inline u16 nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_DELETE_CHARACTER_INFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline const char* nLoginSession::CPacket_L2C_EJECTION_NTC::Message() const {
+    return m_wstrMessage.ptr();
+}
+
+inline s32 nLoginSession::CPacket_L2C_EJECTION_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_wstrMessage) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_CharacterList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_GameServerListInfo) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::CPacket_L2C_GET_GAME_SESSION_KEY_RES() {
+    this->m_usError = 0;
+    this->m_nResult = 0;
+    this->m_usGameServerUniqueID = 0;
+    this->m_bIsReceived = false;
+}
+
+inline u16 nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_wstrSessionKey) != 0) {
+                if (::nPacket::Read(*pPacket, m_usGameServerUniqueID) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline const char* nLoginSession::CPacket_L2C_GET_GAME_SESSION_KEY_RES::SessionKey() const {
+    return m_wstrSessionKey.ptr();
+}
+
+inline u16 nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_LoginSetting) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nLoginSession::CPacket_L2C_LOGIN_RES::Error() const {
+    return m_usError;
+}
+
+inline const char* nLoginSession::CPacket_L2C_LOGIN_RES::OnetimeToken() const {
+    return m_wstrOnetimeToken.ptr();
+}
+
+inline s32 nLoginSession::CPacket_L2C_LOGIN_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_wstrOnetimeToken) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unWaitNum) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::WaitNum() const {
+    return m_unWaitNum;
+}
+
+inline u16 nLoginSession::CPacket_L2C_LOGOUT_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_LOGOUT_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nLoginSession::CPacket_L2C_LOGOUT_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_GameServer) != 0) {
+                if (::nPacket::Read(*pPacket, m_ucCounter) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nLoginSession::CPacket_L2C_NEXT_CONNECT_SERVER_NTC::Result() const {
+    return m_nResult;
+}
+
+inline u16 nLoginSession::CPacket_L2C_PING_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nLoginSession::CPacket_L2C_PING_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nLoginSession::CPacket_L2C_PING_RES::Result() const {
+    return m_nResult;
+}
 
 inline MtAllocator* nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nLoginSession::CPacket_L2C_CLIENT_CHALLENGE_RES::DTI);
@@ -1346,6 +1692,10 @@ inline void* nLoginSession::CPacket_L2C_LOGIN_RES::operator new(size_t sz, u32 a
 
 inline MtAllocator* nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::DTI);
+}
+
+inline void* nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::DTI)->memAlloc(sz, align, ::nLoginSession::CPacket_L2C_LOGIN_SERVER_CERT_NOTICE::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* nLoginSession::CPacket_L2C_LOGIN_WAIT_NUM_NTC::getAllocator() {

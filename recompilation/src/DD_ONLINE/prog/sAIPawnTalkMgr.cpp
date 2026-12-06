@@ -1,6 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
 #include <sce_atomic.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "sAIPawnTalkMgr.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -12,6 +16,7 @@
 #include "../../MT/MtSynchronize.h"
 #include "aStage.h"
 #include "cArcLoader.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cResource.h"
@@ -38,6 +43,7 @@
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
 #include "sWorldOffset.h"
+#include "uDDOModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

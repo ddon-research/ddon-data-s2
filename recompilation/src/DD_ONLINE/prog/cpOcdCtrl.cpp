@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <math.h>
+#include <string.h>
 #include "cpOcdCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -8,6 +9,8 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
+#include "cChildRegionStatus.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "cDelegate.h"
@@ -16,6 +19,7 @@
 #include "cOcdBadStatus.h"
 #include "cOcdBase.h"
 #include "cOcdCache.h"
+#include "cOcdCustomReqInfo.h"
 #include "cOcdDamageInfo.h"
 #include "cOcdInfo.h"
 #include "cOcdMsgCtrl2.h"
@@ -23,11 +27,13 @@
 #include "cOcdPriority.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
+#include "cUnitDieInfo.h"
 #include "cpActionManager.h"
 #include "cpActionRequest.h"
 #include "cpComponent.h"
 #include "cpDDMrlMgr.h"
 #include "cpHpDamageCtrl.h"
+#include "cpObjCollision.h"
 #include "../../generated/shared/nAction.h"
 #include "../../generated/shared/nDDOShader.h"
 #include "nDDOUtility.h"
@@ -50,6 +56,7 @@
 #include "uDDOModel.h"
 #include "uEnemy.h"
 #include "uHuman.h"
+#include "uShlCondition.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -991,8 +998,7 @@ inline cpOcdCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cpOcdCtrl::MyDTI cpOcdCtrl::DTI("cpOcdCtrl", &::cpComponent::DTI, 1344ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpOcdCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpOcdCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cpOcdCtrl;
 }
 
 template MtTypedArray<cOcdInfo>::~MtTypedArray();

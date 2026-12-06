@@ -267,8 +267,7 @@ inline void* CDataJobPlayPoint::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataJobPlayPoint::CDataJobPlayPoint() {
-    this->m_ucJob = 0;
+inline CDataJobPlayPoint::CDataJobPlayPoint() : m_ucJob(static_cast<u8>(0)) {
 }
 
 inline void* CDataJobValueShopItem::operator new(size_t sz, void* p_addr) {
@@ -327,4 +326,19 @@ inline MtAllocator* CDataPlayPointData::getAllocator() {
 
 inline void* CDataPlayPointData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataPlayPointData::DTI)->memAlloc(sz, align, ::CDataPlayPointData::DTI.::MtDTI::getID());
+}
+
+template <> inline int nPacket::Read<CDataJobValueShopItem>(CPacket& packet, CDataJobValueShopItem& d) {
+    if (::nPacket::Read(packet, d.m_unLineupId) != 0) {
+        if (::nPacket::Read(packet, d.m_unItemId) != 0) {
+            if (::nPacket::Read(packet, d.m_unPrice) != 0) {
+                if (::nPacket::Read(packet, d.m_bIsCountLimit) != 0) {
+                    if (::nPacket::Read(packet, d.m_bCanSelectStorage) != 0) {
+                        return ::nPacket::Read(packet, d.m_ucUnableReason) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

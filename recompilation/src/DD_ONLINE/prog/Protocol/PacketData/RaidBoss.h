@@ -138,8 +138,7 @@ inline void* CDataRaidBossUnitInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataRaidBossUnitInfo::CDataRaidBossUnitInfo() {
-    this->m_unRaidBossID = 0;
+inline CDataRaidBossUnitInfo::CDataRaidBossUnitInfo() : m_unRaidBossID(0u) {
 }
 
 inline void* CDataRaidBossUploadInfo::operator new(size_t sz, void* p_addr) {
@@ -171,4 +170,11 @@ inline MtAllocator* CDataRaidBossUploadInfo::getAllocator() {
 
 inline void* CDataRaidBossUploadInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataRaidBossUploadInfo::DTI)->memAlloc(sz, align, ::CDataRaidBossUploadInfo::DTI.::MtDTI::getID());
+}
+
+template <> inline int nPacket::Read<CDataRaidBossRegionInfo>(CPacket& packet, CDataRaidBossRegionInfo& d) {
+    if (::nPacket::Read(packet, d.m_unRagionNo) != 0) {
+        return ::nPacket::Read(packet, d.m_unVital) != 0;
+    }
+    return 0;
 }

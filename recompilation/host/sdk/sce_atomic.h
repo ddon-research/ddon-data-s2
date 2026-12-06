@@ -38,3 +38,15 @@ static inline int32_t sceAtomicCompareAndSwap32(volatile int32_t* ptr, int32_t c
                                                 int32_t swap) {
     return sceAtomicCompareAndSwap32Relaxed(ptr, compare, swap);
 }
+
+// The `xchg` DWARF names under `sceAtomicExchange32`: the old value.
+static inline int32_t sceAtomicExchange32Relaxed(volatile int32_t* ptr, int32_t swap) {
+    return __atomic_exchange_n(ptr, swap, __ATOMIC_RELAXED);
+}
+
+// `sce_atomic/sce_atomic_acqrel.h`'s default (no `_SCE_ATOMIC_DEFAULT_ACQREL`):
+// `sceAtomicExchange32Relaxed`, for the recorded
+// `cSeedServerConnection::moveHandShaking`.
+static inline int32_t sceAtomicExchange32(volatile int32_t* ptr, int32_t swap) {
+    return sceAtomicExchange32Relaxed(ptr, swap);
+}

@@ -66,8 +66,8 @@ bool rAreaInfoJointArea::save(MtStream& out) {
     if (mAreaInfoJointArea.mLength != 0) {
         for (unsigned int i0_3 = 0;;) {
             MtObject* t3 = mAreaInfoJointArea.getBuffer()[static_cast<int>(i0_3)];
-            (&w)->writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 12));
-            (&w)->writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 8));
+            (&w)->writeU32(static_cast<cAreaInfoJointArea*>(t3)->mAreaId);
+            (&w)->writeU32(static_cast<cAreaInfoJointArea*>(t3)->mMAJAId);
             if ((i0_3 + 1u) < mAreaInfoJointArea.mLength) {
                 i0_3 += 1u;
             } else {

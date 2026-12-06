@@ -36,6 +36,7 @@
 #include "../../XFramework/uCoord.h"
 #include "uGUIBase.h"
 #include "uGUIContentsBoard.h"
+#include "uGUIEntryBoard.h"
 #include "uGUIEntryBoardInfo.h"
 #include "uGUIMissionInfo.h"
 #include "uGUIMissionResult.h"

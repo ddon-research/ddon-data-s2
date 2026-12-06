@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cContext.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -9,6 +10,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cDamageMsg.h"
 #include "cHitInfoAfterLocal.h"
@@ -23,6 +25,11 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+__attribute__((noinline)) cContextCharacter::~cContextCharacter() {
+    DDON_STUB("cContextCharacter::~cContextCharacter")
+    /* stub */
+}
 
 const MtDTI& cContext::getDTI() const {
     return cContext::DTI;
@@ -58,11 +65,6 @@ const MtDTI& cContextCharacter::getDTI() const {
 
 cContextCharacter::cContextCharacter() {
     DDON_STUB("cContextCharacter::cContextCharacter")
-    /* stub */
-}
-
-__attribute__((noinline)) cContextCharacter::~cContextCharacter() {
-    DDON_STUB("cContextCharacter::~cContextCharacter")
     /* stub */
 }
 

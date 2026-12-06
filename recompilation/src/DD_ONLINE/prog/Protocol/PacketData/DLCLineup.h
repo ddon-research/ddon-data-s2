@@ -123,3 +123,23 @@ inline MtAllocator* CDataDLCLineupBought::getAllocator() {
 inline MtAllocator* CDataDLCLineupHistory::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataDLCLineupHistory::DTI);
 }
+
+template <> inline int nPacket::Read<CDataDLCLineupBought>(CPacket& packet, CDataDLCLineupBought& d) {
+    if (::nPacket::Read(packet, d.m_wstrDLCLineupName) != 0) {
+        if (::nPacket::Read(packet, d.m_unDLCLineupId) != 0) {
+            return ::nPacket::Read(packet, d.m_unNum) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataDLCLineupHistory>(CPacket& packet, CDataDLCLineupHistory& d) {
+    if (::nPacket::Read(packet, d.m_llUsedDate) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrDLCLineupName) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrCharFirstName) != 0) {
+                return ::nPacket::Read(packet, d.m_wstrCharLastName) != 0;
+            }
+        }
+    }
+    return 0;
+}

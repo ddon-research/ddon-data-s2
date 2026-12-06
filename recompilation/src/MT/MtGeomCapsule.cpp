@@ -9,6 +9,7 @@
 #include "MtGeometry3D.h"
 #include "MtMath.h"
 #include "MtMemoryAllocator.h"
+#include "MtObject.h"
 #include "MtPrimitive3D.h"
 #include "MtPropertyList.h"
 #ifndef DDON_STUB

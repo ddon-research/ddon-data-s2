@@ -6,6 +6,7 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "cAIFSM.h"
 #include "cAIService.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

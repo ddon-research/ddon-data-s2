@@ -31,12 +31,15 @@
 #include "cUIObject.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
+#include "../../XFramework/nGUI.h"
+#include "nGUIExt.h"
 #include "nHumanMsg.h"
 #include "nJobParam.h"
 #include "rAcquirement.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "../../XFramework/rRenderTargetTexture.h"
 #include "../../XFramework/rSoundRequest.h"
 #include "sContextManager.h"
 #include "sDialogBase.h"
@@ -626,8 +629,22 @@ __attribute__((weak)) void uGUISkill::setupJobChangeNoticeWait() {
 }
 
 __attribute__((weak)) void uGUISkill::setupJobAbilityNotice() {
-    DDON_STUB("uGUISkill::setupJobAbilityNotice")
-    /* stub */
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = ENDTYPE_KILL;
+        mpGUISystemMsg->end();
+    }
+    mpGUISystemMsg = nullptr;
+    static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+    
+    mpGUISystemMsg = new (16u) uGUISystemMsg(uGUISystemMsg::ERRTYPE_NONE, 0u, false);
+    mpGUISystemMsg->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 61u), -1);
+    
+    sUnit* t1 = sUnit::getInstance();
+    MOVE_LINE t2 = static_cast<MOVE_LINE>(t1->getNextMoveLineId(getMoveLine()));
+    t1->addBottom(t2, mpGUISystemMsg, getUnitGroup());
+    
+    uGUISystemMsg* t3 = mpGUISystemMsg;
+    t3->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 __attribute__((weak)) uGUISkill::cListInfo* uGUISkill::createAbilityListInfo(u32 id) {
@@ -751,8 +768,20 @@ __attribute__((weak)) void uGUISkill::setCustomListGrayOut(bool isGrayOut) {
 }
 
 __attribute__((weak)) void uGUISkill::createLvUp(u32 type, u32 job_id, u32 id, u32 icon_id, u32 lv) {
-    DDON_STUB("uGUISkill::createLvUp")
-    /* stub */
+    if (mpGUISkillLvUp != nullptr) {
+        mpGUISkillLvUp->kill();
+        mpGUISkillLvUp = nullptr;
+    }
+    
+    mpGUISkillLvUp = new (16u) uGUISkillLvUp;
+    mpGUISkillLvUp->setLvUpInfo(type, job_id, id, icon_id, lv);
+    
+    sUnit* t1 = sUnit::getInstance();
+    MOVE_LINE t2 = static_cast<MOVE_LINE>(t1->getNextMoveLineId(getMoveLine()));
+    t1->addBottom(t2, mpGUISkillLvUp, getUnitGroup());
+    
+    uGUISkillLvUp* t3 = mpGUISkillLvUp;
+    t3->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 void uGUISkill::initList(s32 list_pos) {
@@ -1320,8 +1349,20 @@ bool uGUISkill::requestLearnNormalSkill() {
 }
 
 __attribute__((weak)) void uGUISkill::callbackLearnNormalSkill() {
-    DDON_STUB("uGUISkill::callbackLearnNormalSkill")
-    /* stub */
+    createLvUp(5u, mJobId, mSkillIndexNext, mSkillIconId, mSkillLv);
+    
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(
+        mpSeRes, 4u, reinterpret_cast<uintptr>(this), 0u, nullptr, nullptr);
+    
+    u32 t1;
+    if (mPawnId != 0) {
+        t1 = static_cast<sGUIExt*>(sGUI::getInstance())->requestGetPawnLearnedNormalSkill(mPawnId, true);
+    } else {
+        t1 = static_cast<sGUIExt*>(sGUI::getInstance())->requestGetLearnedNormalSkill(true);
+    }
+    setUseIGUIExtNetFunc(t1);
+    mRequestFlag &= ~(1u << mRequestFlagNow);
+    requestServer(mFlowIdNext);
 }
 
 bool uGUISkill::requestLearnAbility() {
@@ -1334,8 +1375,18 @@ bool uGUISkill::requestLearnAbility() {
 }
 
 __attribute__((weak)) void uGUISkill::callbackLearnAbility() {
-    DDON_STUB("uGUISkill::callbackLearnAbility")
-    /* stub */
+    createLvUp(7, mJobId, mSkillId, mSkillIconId, mSkillLv);
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(mpSeRes, 4, reinterpret_cast<uintptr>(this), 0, nullptr, nullptr);
+    if (mPawnId != 0) {
+        setUseIGUIExtNetFunc(static_cast<sGUIExt*>(sGUI::getInstance())->requestGetPawnLearnedAbility(mPawnId, true));
+        setUseIGUIExtNetFunc(static_cast<sGUIExt*>(sGUI::getInstance())->requestGetPawnSetAbility(mPawnId, true));
+    } else {
+        setUseIGUIExtNetFunc(static_cast<sGUIExt*>(sGUI::getInstance())->requestGetLearnedAbility(true));
+        setUseIGUIExtNetFunc(static_cast<sGUIExt*>(sGUI::getInstance())->requestGetSetAbility(true));
+    }
+    setUseIGUIExtNetFunc(static_cast<sGUIExt*>(sGUI::getInstance())->requestGetPresetAbility(true));
+    mRequestFlag &= ~(1u << mRequestFlagNow);
+    requestServer(mFlowIdNext);
 }
 
 bool uGUISkill::requestSetSkill() {
@@ -1385,8 +1436,12 @@ bool uGUISkill::requestRegistPreset() {
 }
 
 __attribute__((weak)) void uGUISkill::callbackRegistPreset() {
-    DDON_STUB("uGUISkill::callbackRegistPreset")
-    /* stub */
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(
+        mpSeRes, 2u, reinterpret_cast<uintptr>(this), 0u, nullptr, nullptr);
+    
+    setUseIGUIExtNetFunc(static_cast<sGUIExt*>(sGUI::getInstance())->requestGetPresetAbility(true));
+    mRequestFlag &= ~(1u << mRequestFlagNow);
+    requestServer(mFlowIdNext);
 }
 
 bool uGUISkill::requestRegistPresetName() {
@@ -1395,8 +1450,12 @@ bool uGUISkill::requestRegistPresetName() {
 }
 
 __attribute__((weak)) void uGUISkill::callbackRegistPresetName() {
-    DDON_STUB("uGUISkill::callbackRegistPresetName")
-    /* stub */
+    static_cast<sSoundExt*>(sSound::getInstance())->requestSe(
+        mpSeRes, 2u, reinterpret_cast<uintptr>(this), 0u, nullptr, nullptr);
+    
+    setUseIGUIExtNetFunc(static_cast<sGUIExt*>(sGUI::getInstance())->requestGetPresetAbility(true));
+    mRequestFlag &= ~(1u << mRequestFlagNow);
+    requestServer(mFlowIdNext);
 }
 
 bool uGUISkill::requestSetPreset() {

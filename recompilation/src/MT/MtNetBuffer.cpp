@@ -1,8 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <wchar.h>
 #include "MtNetBuffer.h"
 #include "MtCharSet.h"
 #include "MtDTI.h"
@@ -13,6 +15,7 @@
 #include "MtProperty.h"
 #include "MtPropertyList.h"
 #include "MtSynchronize.h"
+#include "../generated/shared/np_npid.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

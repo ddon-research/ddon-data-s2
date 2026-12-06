@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "sControlManager.h"
@@ -13,6 +14,7 @@
 #include "../../MT/MtMemory.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
@@ -45,6 +47,7 @@
 #include "rCharacterEdit.h"
 #include "rLayoutGroupParam.h"
 #include "rLocationData.h"
+#include "rNpcEditData.h"
 #include "rStageInfo.h"
 #include "res_ptr.h"
 #include "sArchiveManager.h"
@@ -70,6 +73,7 @@
 #include "sTalkManager.h"
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
+#include "uCameraGame.h"
 #include "uCharacter.h"
 #include "uControl.h"
 #include "uControlEnemy.h"
@@ -438,9 +442,158 @@ __attribute__((weak)) u8 sControlManager::getDispPriorityType(uControl* pCtrl) {
     return {};
 }
 
-__attribute__((weak)) void sControlManager::dispOnList(MtTypedArray<sControlManager::CtrlDispParam>& List) {
-    DDON_STUB("sControlManager::dispOnList")
-    /* stub */
+void sControlManager::dispOnList(MtTypedArray<sControlManager::CtrlDispParam>& List) {
+    // Approximate from the ELF
+    mLoadCtrlNum = 0;
+    u32 v0_0 = List.mLength;
+    if (v0_0 != 0) {
+        MtObject* * v0_1 = List.getBuffer();
+        unsigned int i0_2 = 0;
+        unsigned int i0_3 = 0;
+        unsigned int v1_0;
+        for (;;) {
+            MtObject* t0 = v0_1[static_cast<int>(i0_2)];
+            unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 8);
+            unsigned long t2 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 80);
+            if (t2 == 0) {
+                v1_0 = i0_3;
+            } else {
+                unsigned char t3 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 104);
+                if (t3 == 32) {
+                    v1_0 = i0_3;
+                } else {
+                    u32 t4 = mDispObjModelNum;
+                    mDispObjModelNum = t4 + 1u;
+                    unsigned char t5 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 358);
+                    if (t5 == 0) {
+                        v1_0 = i0_3;
+                    } else {
+                        u32 t6 = mFadeUnitNum;
+                        mFadeUnitNum = t6 + 1u;
+                        v1_0 = i0_3 + 1u;
+                    }
+                }
+            }
+            if ((i0_2 + 1u) < v0_0) {
+                i0_2 += 1u;
+                i0_3 = v1_0;
+            } else {
+                break;
+            }
+        }
+        if (v0_0 != 0) {
+            u32 dispNum = v1_0;
+            for (unsigned int i3_9 = 0;;) {
+                MtObject* * t8 = List.getBuffer();
+                MtObject* t9 = t8[static_cast<int>(i3_9)];
+                uControl* t10 = static_cast<CtrlDispParam*>(t9)->pCtrl;
+                if (t10 != nullptr) {
+                    unsigned int t11 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t10) + 16);
+                    if (t10->isEnable()) {
+                        t10->mLoadPriority = i3_9;
+                        MtObject* t12 = t8[static_cast<int>(i3_9)];
+                        unsigned char t13 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t12) + 20);
+                        t10->mPriorityNo = t13;
+                        u32 t14 = mDispArray.mLength;
+                        u32 t15 = mDispArray.mBufsiz;
+                        if (t14 < t15) {
+                            mDispArray.mLength = t14 + 1u;
+                            MtObject* * t16 = mDispArray.mpArray;
+                            t16[t14] = static_cast<MtObject*>(t10);
+                        } else {
+                            MtAllocator* t17 = MtMemoryAllocator::getAllocator(MtArray::DTI);
+                            unsigned long t19 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t17) + 0);
+                            void* t20 = t17->memAlloc(static_cast<size_t>(t15 + 32u) * 8, 16u);
+                            memset(t20, 0, static_cast<size_t>(t15 + 32u) * 8);
+                            MtObject* * t23 = mDispArray.mpArray;
+                            u32 t24 = mDispArray.mLength;
+                            memcpy(t20, static_cast<const void*>(t23), static_cast<size_t>(t24) * 8);
+                            MtAllocator* t26 = MtMemoryAllocator::getAllocator(MtArray::DTI);
+                            unsigned long t28 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t26) + 0);
+                            MtObject* * t29 = mDispArray.mpArray;
+                            t26->memFree(static_cast<void*>(t29));
+                            mDispArray.mpArray = static_cast<MtObject* *>(t20);
+                            mDispArray.mBufsiz = t15 + 32u;
+                            u32 t31 = mDispArray.mLength;
+                            mDispArray.mLength = t31 + 1u;
+                            mDispArray.mpArray[t31] = static_cast<MtObject*>(t10);
+                        }
+                        MtObject* * t32 = List.getBuffer();
+                        MtObject* t33 = t32[static_cast<int>(i3_9)];
+                        if (checkForceDispOff(static_cast<CtrlDispParam*>(t33))) {
+                            t10->mIsDisp = false;
+                        } else {
+                            MtObject* * t35 = List.getBuffer();
+                            MtObject* t36 = t35[static_cast<int>(i3_9)];
+                            u8 t37 = static_cast<CtrlDispParam*>(t36)->PriorityType;
+                            if (t37 <= 1) {
+                                t10->mIsDisp = true;
+                                u8 t38 = t10->mCtrlType;
+                                u32 t39 = dispNum;
+                                dispNum = t39 + (t38 != 32);
+                            } else {
+                                u32 t40 = mTotalDispUnitNum;
+                                u32 t41 = dispNum;
+                                if (t41 < t40) {
+                                    uDDOModel* t42 = t10->mpModel;
+                                    if (t42 != nullptr) {
+                                        t10->mIsDisp = true;
+                                        u32 t43 = dispNum;
+                                        dispNum = t43 + 1u;
+                                    } else {
+                                        u32 t44 = mFadeUnitNum;
+                                        u32 t45 = dispNum;
+                                        if ((t44 + t45) < t40) {
+                                            u32 t46 = mLoadCtrlNum;
+                                            if (t46 != 0) {
+                                                u8 t47 = t10->mCtrlType;
+                                                if ((t47 | 8) == 8) {
+                                                    cContextInstance* t48 = t10->getContextInst();
+                                                    cPlayerLoadManager& t49 = cContextInterface::getPlayerLoadMgr(t48);
+                                                    s32 t50 = t49.getLoadStatus();
+                                                    if (t50 != 0) {
+                                                        if (t50 != 5) {
+                                                            t10->mIsDisp = true;
+                                                            u32 t7 = mLoadCtrlNum;
+                                                            mLoadCtrlNum = t7 + 1u;
+                                                            u32 t43 = dispNum;
+                                                            dispNum = t43 + 1u;
+                                                        }
+                                                    }
+                                                } else {
+                                                    if (t10->mArcLoadMgr.isArcLoad()) {
+                                                        if (!t10->isArcLoadFinish()) {
+                                                            t10->mIsDisp = true;
+                                                            u32 t7 = mLoadCtrlNum;
+                                                            mLoadCtrlNum = t7 + 1u;
+                                                            u32 t43 = dispNum;
+                                                            dispNum = t43 + 1u;
+                                                        }
+                                                    }
+                                                }
+                                            } else {
+                                                t10->mIsDisp = true;
+                                                u32 t7 = mLoadCtrlNum;
+                                                mLoadCtrlNum = t7 + 1u;
+                                                u32 t43 = dispNum;
+                                                dispNum = t43 + 1u;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                u32 t52 = List.mLength;
+                if ((i3_9 + 1u) < t52) {
+                    i3_9 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool sControlManager::checkForceDispOff(sControlManager::CtrlDispParam* pParam) {
@@ -652,8 +805,8 @@ void sControlManager::resetClanBaseManager() {
         for (;;) {
             MtObject* t0 = mRefArray.getBuffer()[static_cast<int>(i0_3)];
             if (t0 != nullptr) {
-                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 104)) == 16) {
-                    if (sNpcManager::getInstance()->getNpcUnitType(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 380)) == 17) {
+                if (static_cast<uControl*>(t0)->mCtrlType == 16) {
+                    if (sNpcManager::getInstance()->getNpcUnitType(static_cast<u32>(static_cast<uControl*>(t0)->mNpcId)) == 17) {
                         if (sTalkManager::getInstance()->isChangeClanManager()) {
                             sControlManager::getInstance()->releaseUnit(static_cast<uControl*>(t0));
                         }

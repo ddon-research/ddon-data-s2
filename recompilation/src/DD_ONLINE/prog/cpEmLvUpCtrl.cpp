@@ -11,6 +11,7 @@
 #include "../../generated/shared/nEnemy.h"
 #include "rEmLvUpParam.h"
 #include "uDDOModel.h"
+#include "uEnemy.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <stdio.h>
 #include <string.h>
 #include "uGUIChat.h"
 #include "../../MT/MtAllocator.h"
@@ -10,6 +11,7 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
+#include "cCharacterData.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "../../XFramework/cGUIObject.h"
@@ -45,6 +47,11 @@
 #endif
 
 double elf_d_ZL13FixWindowSizeRN8uGUIBase17cAdjustableWindowERK7MtSizeF(uGUIBase::cAdjustableWindow&, const MtSizeF&) __asm__("_ZL13FixWindowSizeRN8uGUIBase17cAdjustableWindowERK7MtSizeF");
+
+static void ClearLogSubMenuParam(uGUIChat::LogSubMenuParam& logSubMenuParam) {
+    DDON_STUB("ClearLogSubMenuParam")
+    /* stub */
+}
 
 static const u32 tblAddress[7] = {
     1,

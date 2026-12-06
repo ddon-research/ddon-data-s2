@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "sTalkManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -7,6 +8,7 @@
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
@@ -30,6 +32,7 @@
 #include "nTalk.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "../../XFramework/rSoundStreamRequest.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
 #include "sChat.h"
@@ -65,7 +68,7 @@ void* sTalkManager::operator new(size_t sz, u32 align) {
     return sTalkManager::getAllocator()->memAlloc(sz, align, sTalkManager::DTI.getID());
 }
 
-void sTalkManager::setNpcWindowText(cTalkMsgData& MsgData) {
+__attribute__((weak)) void sTalkManager::setNpcWindowText(cTalkMsgData& MsgData) {
     // Approximate from the ELF
     if (MsgData.getDispPageNum() != 0) {
         for (unsigned int i0_3 = 0;;) {
@@ -269,8 +272,20 @@ void sTalkManager::killAllNpcMessage() {
 }
 
 __attribute__((weak)) void sTalkManager::callFSMEventMsg(u32 MsgType, u32 QstNo, u32 GrpNo, f32 DispTime, f32 WaitTime, bool IsUseSerial, bool isHideMessage) {
-    DDON_STUB("sTalkManager::callFSMEventMsg")
-    /* stub */
+    mEventMsgType = MsgType;
+    mEventQstNo = nQuest::QUEST_ID(QstNo);
+    mEventMsgGrpNo = GrpNo;
+    mEventMsgDispTime = DispTime;
+    mEventMsgWaitTime = WaitTime;
+    mEventUseSerial = IsUseSerial;
+    mIsHideMessage = isHideMessage;
+    if (static_cast<aStage*>(sArea::getInstance()->getArea(2))->isFsmEventPlay()) {
+        mTalkType = TALK_TYPE_FSM_EVENT;
+        mRno0 = 1;
+    } else {
+        mTellRno = 1;
+    }
+    mDispPageIdx = -1;
 }
 
 __attribute__((weak)) void sTalkManager::callQuestEventMsg(u32 msgType, u32 questId, u32 grSerialNo, f32 dispTime, f32 waitTime) {
@@ -538,14 +553,61 @@ __attribute__((weak)) void sTalkManager::requestVoice(cTalkMsgData& MsgData) {
     /* stub */
 }
 
-__attribute__((weak)) void sTalkManager::requestMessageFromGroupSerial(u32 group_serial) {
-    DDON_STUB("sTalkManager::requestMessageFromGroupSerial")
-    /* stub */
+void sTalkManager::requestMessageFromGroupSerial(u32 group_serial) {
+    // Approximate from the ELF
+    if (mpTalkTarget == nullptr) {
+        return;
+    }
+    cpTalk* pTalkCp = mpTalkTarget->mpTalk;
+    if (pTalkCp == nullptr) {
+        return;
+    }
+    cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+    MsgData.setDispGrpSerialNo(group_serial);
+    static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+    sGUI* t0 = sGUI::getInstance();
+    MtString::STRING* t1 = pTalkCp->mName.value;
+    uDDOModel* t2 = mpTalkTarget;
+    if (t2 != nullptr) {
+        if (!t2->getDTI().MtDTI::operator==(uNpc::DTI)) {
+            static_cast<sGUIExt*>(t0)->setNpcWindowInfo(pTalkCp->mName.ptr(), 0u, 0u, false);
+        } else {
+            static_cast<sGUIExt*>(t0)->setNpcWindowInfo(pTalkCp->mName.ptr(), static_cast<uHuman*>(t2)->getSex(), 0u, false);
+        }
+    } else {
+        static_cast<sGUIExt*>(t0)->setNpcWindowInfo(pTalkCp->mName.ptr(), 0u, 0u, false);
+    }
+    setNpcWindowText(MsgData);
 }
 
-__attribute__((weak)) void sTalkManager::requestMessageFromGroupType(u32 group_type) {
-    DDON_STUB("sTalkManager::requestMessageFromGroupType")
-    /* stub */
+void sTalkManager::requestMessageFromGroupType(u32 group_type) {
+    // Approximate from the ELF
+    if (mpTalkTarget == nullptr) {
+        return;
+    }
+    cpTalk* pTalkCp = mpTalkTarget->mpTalk;
+    if (pTalkCp == nullptr) {
+        return;
+    }
+    cTalkMsgData& MsgData = pTalkCp->getTalkMsgData();
+    if (!MsgData.isExistGrpType(group_type, false)) {
+        return;
+    }
+    MsgData.setDispGrpNoFromGrpType(group_type, false, true);
+    static_cast<sGUIExt*>(sGUI::getInstance())->restartNpcWindow();
+    sGUI* t0 = sGUI::getInstance();
+    MtString::STRING* t1 = pTalkCp->mName.value;
+    uDDOModel* t2 = mpTalkTarget;
+    if (t2 != nullptr) {
+        if (!t2->getDTI().MtDTI::operator==(uNpc::DTI)) {
+            static_cast<sGUIExt*>(t0)->setNpcWindowInfo(pTalkCp->mName.ptr(), 0u, 0u, false);
+        } else {
+            static_cast<sGUIExt*>(t0)->setNpcWindowInfo(pTalkCp->mName.ptr(), static_cast<uHuman*>(t2)->getSex(), 0u, false);
+        }
+    } else {
+        static_cast<sGUIExt*>(t0)->setNpcWindowInfo(pTalkCp->mName.ptr(), 0u, 0u, false);
+    }
+    setNpcWindowText(MsgData);
 }
 
 void sTalkManager::stopVoice() {

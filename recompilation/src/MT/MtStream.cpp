@@ -192,6 +192,7 @@ MtMemoryStream::MtMemoryStream(u32 bufsiz, u32 mode, MtAllocator* pallocator) {
 }
 
 MtMemoryStream::MtMemoryStream(void* pbuf, u32 bufsiz, u32 mode) {
+    // Approximate from the ELF
     mMode = ((((mode & 4u) == 0) || (bufsiz == 0)) == false) ? (mode & 0xFFFFFFFBu) : mode;
     mSeekPt = 0;
     mBuffer = static_cast<u8*>(pbuf);

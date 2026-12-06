@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cSetInfoNpc.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -13,7 +14,9 @@
 #include "../../MT/MtString.h"
 #include "cContextInterface.h"
 #include "cFSMRelate.h"
+#include "cSetInfo.h"
 #include "cSetInfoCharacter.h"
+#include "../../XFramework/cUnit.h"
 #include "../../generated/shared/nDDOIO.h"
 #include "sNpcManager.h"
 #include "sWorldOffset.h"

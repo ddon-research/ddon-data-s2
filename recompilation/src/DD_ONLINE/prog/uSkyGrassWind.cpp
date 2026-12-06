@@ -5,6 +5,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "sWeatherManager.h"
 #include "../../XFramework/uGrassWind.h"
 #ifndef DDON_STUB

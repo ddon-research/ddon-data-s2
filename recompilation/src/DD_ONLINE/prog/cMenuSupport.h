@@ -22,6 +22,7 @@ class cMenuCharacterList;
 class cMenuClanApproveDirectInvite;
 class cMenuEditFavoritePawn;
 class cMenuLostPawnRevive;
+class cMenuMyPawnList;
 class cMenuPawnDelete;
 class cMenuPawnSetPartner;
 class cMenuQuickMatchCancel;
@@ -89,6 +90,7 @@ public:
 class cMenuSupportMenu : public cMenuSupport
 {
     friend class cMenuBase;
+    friend class cMenuMyPawnList;
     friend class cMenuQuickMatchCancel;
     friend class cMenuQuickMatchRetry;
     friend class cMenuRentalPawnList;
@@ -396,10 +398,6 @@ inline void cMenuSupportList::reqRemake() {
 
 inline void cMenuSupportList::setMenuTopId(s32 menuId) {
     this->mMenuTopId = 0;
-}
-
-inline cMenuSupportList::stAddMenu* cMenuSupportList::getEmptyAddMenu() {
-    return this->mpAddMenu;
 }
 
 inline void* cMenuSupportMenu::operator new(size_t sz, void* p_addr) {

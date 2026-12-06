@@ -7,6 +7,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "cContextInstance.h"
 #include "cNetGameServer.h"
 #include "cQuestFunctionManagerBAse.h"

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <ymath.h>
 #include "nCameraGame.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtPrimitive3D.h"

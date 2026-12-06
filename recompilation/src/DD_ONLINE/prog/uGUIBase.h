@@ -64,6 +64,7 @@ class cGUIObjTextureRef;
 class cGUIObjTextureSet;
 class cGUIObject;
 class cGUIPageList;
+class cGUIUtility;
 class cGUIVariable;
 class cInputTextKeyboardHook;
 class cItemParam;
@@ -73,8 +74,17 @@ class cMenuClanInfoManager;
 class cMenuLeaveGroupChat;
 class cMenuOnlineShop;
 class cMenuReadyCheck;
+class cMenuSetClanName;
+class cMenuSetClanNickName;
+class cMenuSubMenu;
 class cResource;
+class cSeedGameSvConnection;
 class cpOmBase;
+class cpOmDoor;
+class cpOmFeed;
+class cpOmNoticeBorad;
+class cpOmPlPowerUp;
+class cpOmRanking;
 namespace nGUI { struct FLOW; }
 namespace nGUIExt { struct stMsgAnalyzerWork; }
 namespace nGUIExt { struct stWindowActive; }
@@ -115,6 +125,7 @@ class uGUICaplinkProfileEdit;
 class uGUICaplinkTalk;
 class uGUICaplinkTrophyReceive;
 class uGUICharaEditPartsWrap;
+class uGUICharacter;
 class uGUICharacterEdit;
 class uGUICharacterEditPopCard;
 class uGUIChargesHUD;
@@ -131,6 +142,7 @@ class uGUICommunityList;
 class uGUIContentsBoard;
 class uGUICraft;
 class uGUIEntryBoardRecruit;
+class uGUIExHint;
 class uGUIFreeGroupChat;
 class uGUIGPShop;
 class uGUIGPShopDialog;
@@ -147,6 +159,7 @@ class uGUIMail;
 class uGUIMenuAreaInfo;
 class uGUIMenuComm;
 class uGUIMenuTutorial;
+class uGUIMissionInfo;
 class uGUIMissionResult;
 class uGUIMyRoom;
 class uGUIMyRoomPopup;
@@ -160,11 +173,13 @@ class uGUIPhotoAlbum;
 class uGUIPhotoUpload;
 class uGUIPopCmd01;
 class uGUIPopFilter;
+class uGUIPopItemSelect;
 class uGUIPopNumber01;
 class uGUIPopPartyList;
 class uGUIPopPawnList;
 class uGUIPopPawnPoint;
 class uGUIPopTopSel;
+class uGUIPresetEquip;
 class uGUIQuestBoard;
 class uGUIQuestDelivery;
 class uGUIQuestInfo;
@@ -183,6 +198,7 @@ class uGUIStorage;
 class uGUISystemMsg;
 class uGUITitle;
 class uGUIUseItemBase;
+class uGUIWarehouseSelect;
 class uUIMockUp;
 
 // Declarations
@@ -222,13 +238,23 @@ class uGUIBase : public uGUI
 {
     friend class aStage;
     friend class cCycleQuestManagerBase;
+    friend class cGUIUtility;
     friend class cMenuBase;
     friend class cMenuCancelClanScoutEntry;
     friend class cMenuClanInfoManager;
     friend class cMenuLeaveGroupChat;
     friend class cMenuOnlineShop;
     friend class cMenuReadyCheck;
+    friend class cMenuSetClanName;
+    friend class cMenuSetClanNickName;
+    friend class cMenuSubMenu;
+    friend class cSeedGameSvConnection;
     friend class cpOmBase;
+    friend class cpOmDoor;
+    friend class cpOmFeed;
+    friend class cpOmNoticeBorad;
+    friend class cpOmPlPowerUp;
+    friend class cpOmRanking;
     friend class sGUIExt;
     friend class sTalkManager;
     friend class uCharacterEdit;
@@ -264,6 +290,7 @@ class uGUIBase : public uGUI
     friend class uGUICommunityList;
     friend class uGUIContentsBoard;
     friend class uGUICraft;
+    friend class uGUIExHint;
     friend class uGUIFreeGroupChat;
     friend class uGUIGPShop;
     friend class uGUIGPShopDialog;
@@ -295,6 +322,7 @@ class uGUIBase : public uGUI
     friend class uGUISystemMsg;
     friend class uGUITitle;
     friend class uGUIUseItemBase;
+    friend class uGUIWarehouseSelect;
 public:
     enum GUI_RESULT
     {
@@ -896,6 +924,7 @@ public:
     class cCalcMovePos
     {
         friend class uGUIBase;
+        friend class uGUIGPShopDialog;
     public:
         cCalcMovePos();
         ~cCalcMovePos();
@@ -1078,6 +1107,7 @@ public:
 public:
     class cMatrix : public cControl
     {
+        friend class uGUIPopItemSelect;
     public:
         class MyDTI;
     public:
@@ -2093,6 +2123,7 @@ public:
         friend class uGUIChat;
         friend class uGUIClanEditInputName;
         friend class uGUIClanEditInputNickname;
+        friend class uGUIPresetEquip;
         friend class uGUISaveListComment;
         friend class uGUISkill;
     public:
@@ -2270,6 +2301,7 @@ public:
 public:
     class cReferenceUIScrollBar : public uGUIBase::cReferenceUIBase
     {
+        friend class uGUIGPShopDialog;
     public:
         enum
         {
@@ -3189,6 +3221,7 @@ public:
     class cReferenceUIIconItem : public uGUIBase::cReferenceUIBase
     {
         friend class uGUIBazaarPopPriceSetting;
+        friend class uGUIMissionInfo;
         friend class uGUIMissionResult;
     public:
         enum SIZE
@@ -3961,6 +3994,7 @@ public:
     class cReferenceUIToggleBtn : public uGUIBase::cReferenceUIBase
     {
         friend class uGUIGiveAndTake;
+        friend class uGUIPopItemSelect;
         friend class uGUIQuestList;
     public:
         enum
@@ -4447,6 +4481,7 @@ public:
         friend class uGUIBazaarPopPriceSetting;
         friend class uGUIEntryBoardRecruit;
         friend class uGUIPopNumber01;
+        friend class uGUIPopPartyList;
         friend class uGUIShopBuy;
     public:
         enum MODE
@@ -4595,6 +4630,7 @@ public:
 public:
     class cReferenceUIPageDot : public uGUIBase::cReferenceUIBase
     {
+        friend class uGUICharacter;
         friend class uGUIGiveAndTake;
     public:
         class MyDTI;
@@ -5091,6 +5127,7 @@ public:
     class cScrollCtrl
     {
         friend class uGUICaplinkProfile;
+        friend class uGUIGPShopDialog;
         friend class uGUINewspaper;
         friend class uGUIPSStore;
         friend class uGUIQuestInfo;
@@ -5153,6 +5190,7 @@ public:
         friend class uGUINewspaper;
         friend class uGUIPSStore;
         friend class uGUIPopFilter;
+        friend class uGUIPopItemSelect;
         friend class uGUIQuestBoard;
         friend class uGUIQuestDelivery;
         friend class uGUIQuestInfo;
@@ -6229,6 +6267,10 @@ inline bool uGUIBase::isAttachedResource() const {
     return this->mIsAttachedResource;
 }
 
+inline void uGUIBase::setCancelButtonEnd() {
+    this->mBaseF = this->mBaseF | 4u;
+}
+
 inline void uGUIBase::setStartButtonEnd() {
     this->mBaseF = this->mBaseF | 8u;
 }
@@ -6476,6 +6518,10 @@ inline f32 uGUIBase::cCalcMovePos::getPos() const {
     return this->mPos.x;
 }
 
+inline f32 uGUIBase::cCalcMovePos::getTargetPos() const {
+    return this->mTargetPos.x;
+}
+
 inline void* uGUIBase::cVerticalList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -6494,6 +6540,10 @@ inline void* uGUIBase::cReferenceUIIconQuest::operator new(size_t sz, void* p_ad
 
 inline void* uGUIBase::cReferenceUIButton::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline bool uGUIBase::cReferenceUIButton::isEnable() {
+    return this->mIsEnable;
 }
 
 inline void* uGUIBase::cMsgAnalyzer::operator new(size_t sz, void* p_addr) {
@@ -6526,6 +6576,10 @@ inline void* uGUIBase::cReferenceUIBtnGuide::operator new(size_t sz, void* p_add
 inline uGUIBase::cReferenceUIBtnGuide::~cReferenceUIBtnGuide() {
 }
 
+inline u32 uGUIBase::cReferenceUIBtnGuide::getDispBit() {
+    return this->mDispBit;
+}
+
 inline void* uGUIBase::cReferenceUIBtnGuide::cWork::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -6536,6 +6590,10 @@ inline void* uGUIBase::cReferenceUITooltip::operator new(size_t sz, void* p_addr
 
 inline void* uGUIBase::cMatrix::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline s32 uGUIBase::cMatrix::getCurrentColumn() const {
+    return this->mCurrentColumn;
 }
 
 inline s32 uGUIBase::cMatrix::getCurrentRow() const {
@@ -6709,6 +6767,10 @@ inline void* uGUIBase::cReferenceUIToggleBtn::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
+inline bool uGUIBase::cReferenceUIToggleBtn::isEnable() {
+    return this->mIsEnable;
+}
+
 inline bool uGUIBase::cReferenceUIToggleBtn::isSwitch() {
     return this->mSwitch;
 }
@@ -6779,8 +6841,16 @@ inline void uGUIBase::cReferenceUINumBox::setOldNum(s32 Num) {
     this->mOldNum = Num;
 }
 
+inline void uGUIBase::cReferenceUINumBox::setEditNum(s32 Num) {
+    this->mEditNum = Num;
+}
+
 inline s32 uGUIBase::cReferenceUINumBox::getCurrentNum() const {
     return this->mCurrentNum;
+}
+
+inline s32 uGUIBase::cReferenceUINumBox::getOldNum() const {
+    return this->mOldNum;
 }
 
 inline void* uGUIBase::cReferenceUIPageDot::operator new(size_t sz, void* p_addr) {

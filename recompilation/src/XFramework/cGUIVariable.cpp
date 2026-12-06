@@ -23,9 +23,6 @@ cGUIVarFloat::cGUIVarFloat() {
     /* stub */
 }
 
-cGUIVarFloat::~cGUIVarFloat() {
-}
-
 MtUI* cGUIVarFloat::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
@@ -93,9 +90,6 @@ void* cGUIVarInt::operator new(size_t sz, void* p_addr) {
 cGUIVarInt::cGUIVarInt() {
     DDON_STUB("cGUIVarInt::cGUIVarInt")
     /* stub */
-}
-
-cGUIVarInt::~cGUIVarInt() {
 }
 
 MtUI* cGUIVarInt::createUI(MtProperty& prop) {
@@ -200,5 +194,11 @@ cGUIVariable::MyDTI cGUIVariable::DTI("cGUIVariable", &::MtObject::DTI, 24ul, 0u
 
 MtObject* cGUIVariable::MyDTI::newInstance() const {
     return nullptr;
+}
+
+cGUIVarFloat::~cGUIVarFloat() {
+}
+
+cGUIVarInt::~cGUIVarInt() {
 }
 

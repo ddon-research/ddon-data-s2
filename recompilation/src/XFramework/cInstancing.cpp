@@ -1,5 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_pthread.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ymath.h>
 #include "cInstancing.h"
 #include "../MT/MtCRC.h"
 #include "../MT/MtColor.h"
@@ -9,11 +14,13 @@
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
+#include "../MT/MtProfiler.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "cDraw.h"
 #include "cResource.h"
 #include "nDrawConstantTable.h"
+#include "nDrawMaterial.h"
 #include "nDrawResource.h"
 #include "rModel.h"
 #include "rTexture.h"
@@ -33,6 +40,11 @@ __attribute__((weak)) void cInstancing::setup() {
 }
 
 __attribute__((weak)) void cInstancing::move() {
+}
+
+cInstancingDynamic::~cInstancingDynamic() {
+    DDON_STUB("cInstancingDynamic::~cInstancingDynamic")
+    /* stub */
 }
 
 const MtDTI& cInstancingCulling::getDTI() const {
@@ -128,11 +140,6 @@ MtObject* cInstancingCulling::MyDTI::newInstance() const {
 
 const MtDTI& cInstancingDynamic::getDTI() const {
     return cInstancingDynamic::DTI;
-}
-
-cInstancingDynamic::~cInstancingDynamic() {
-    DDON_STUB("cInstancingDynamic::~cInstancingDynamic")
-    /* stub */
 }
 
 __attribute__((weak)) void cInstancingDynamic::release() {

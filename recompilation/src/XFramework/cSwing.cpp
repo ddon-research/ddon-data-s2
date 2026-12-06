@@ -1,7 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "cSwing.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtMath.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
@@ -9,6 +12,7 @@
 #include "../MT/MtPropertyList.h"
 #include "cDraw.h"
 #include "cResource.h"
+#include "nDrawConstantTable.h"
 #include "nDrawResource.h"
 #include "rSwingModel.h"
 #include "rTexture.h"
@@ -16,6 +20,22 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
+
+cSwingModel::~cSwingModel() {
+    if (mpSwing != nullptr) {
+        mpSwing->release();
+        mpSwing = nullptr;
+    }
+    if (mpAfterSwing != nullptr) {
+        mpAfterSwing->release();
+        mpAfterSwing = nullptr;
+    }
+    if (mpDepthBiasTexture == nullptr) {
+        return;
+    }
+    mpDepthBiasTexture->release();
+    mpDepthBiasTexture = nullptr;
+}
 
 const MtDTI& cSwing::getDTI() const {
     return cSwing::DTI;
@@ -94,22 +114,6 @@ const MtDTI& cSwingModel::getDTI() const {
 cSwingModel::cSwingModel() {
     DDON_STUB("cSwingModel::cSwingModel")
     /* stub */
-}
-
-cSwingModel::~cSwingModel() {
-    if (mpSwing != nullptr) {
-        mpSwing->release();
-        mpSwing = nullptr;
-    }
-    if (mpAfterSwing != nullptr) {
-        mpAfterSwing->release();
-        mpAfterSwing = nullptr;
-    }
-    if (mpDepthBiasTexture == nullptr) {
-        return;
-    }
-    mpDepthBiasTexture->release();
-    mpDepthBiasTexture = nullptr;
 }
 
 void cSwingModel::createProperty(MtPropertyList& s) {

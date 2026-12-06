@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "uSkyExt.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -14,6 +16,7 @@
 #include "../../XFramework/nDrawConstantTable.h"
 #include "../../XFramework/nDrawResource.h"
 #include "../../XFramework/nDrawTexture.h"
+#include "../../XFramework/nGUI.h"
 #include "../../XFramework/rSky.h"
 #include "../../XFramework/rTexture.h"
 #include "rWeatherInfo.h"

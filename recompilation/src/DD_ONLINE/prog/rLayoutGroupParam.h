@@ -880,8 +880,7 @@ inline void* cGroupParam::EmSetInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cGroupParam::EmSetInfo::EmSetInfo() {
-    this->mID = 0;
+inline cGroupParam::EmSetInfo::EmSetInfo() : mID(0u) {
     this->mLayerNo = 0;
     this->mRepopTimer = 0.0f;
     this->mSubGroupId = 0;

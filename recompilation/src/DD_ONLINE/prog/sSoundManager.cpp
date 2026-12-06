@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sSoundManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -16,6 +17,7 @@
 #include "aStage.h"
 #include "../../XFramework/cArea.h"
 #include "cComponentManager.h"
+#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
 #include "../../XFramework/cResource.h"
@@ -49,8 +51,10 @@
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
 #include "uEnemy.h"
+#include "uHuman.h"
 #include "uPlayer.h"
 #include "uSoundTrigger.h"
+#include "uStageJoint.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "rAbilityList.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -10,7 +11,9 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
+#include "../../MT/MtStream.h"
 #include "../../XFramework/cResource.h"
+#include "../../XFramework/nCollision.h"
 
 #include "../../XFramework/nCollision.h"
 #ifndef DDON_STUB
@@ -96,10 +99,10 @@ bool cAbilityData::save(MtDataWriter& w) {
         unsigned int i1_3;
         for (;;) {
             MtObject* v1_10 = mParamArray.mpArray[i0_11];
-            w.writeS32(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_10) + 8)));
-            w.writeS32(static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_10) + 12)));
-            w.writeU32(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_10) + 24));
-            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_10) + 24)) != 0) {
+            w.writeS32(static_cast<cAbilityParam*>(v1_10)->mParamType);
+            w.writeS32(static_cast<cAbilityParam*>(v1_10)->mCorrectType);
+            w.writeU32(static_cast<cAbilityParam*>(v1_10)->mParamDataArray.mLength);
+            if (static_cast<cAbilityParam*>(v1_10)->mParamDataArray.mLength != 0) {
                 i1_3 = 0;
                 for (;;) {
                     unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v1_10) + 40)) + (static_cast<unsigned long>(i1_3) * 8)) + 0);

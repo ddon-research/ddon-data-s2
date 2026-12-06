@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "uFullbodyIKHuman2.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"
@@ -8,8 +10,10 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
+#include "cDraw.h"
 #include "cResource.h"
 #include "cUnit.h"
+#include "rFullbodyIKHuman2.h"
 #include "rModel.h"
 #include "sResource.h"
 #include "sUnit.h"
@@ -611,8 +615,7 @@ inline uFullbodyIKHuman2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 uFullbodyIKHuman2::MyDTI uFullbodyIKHuman2::DTI("uFullbodyIKHuman2", &::uModel::DTI, 43616ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uFullbodyIKHuman2::MyDTI::newInstance() const {
-    DDON_STUB("uFullbodyIKHuman2::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uFullbodyIKHuman2;
 }
 
 const MtDTI& uFullbodyIKHuman2::Node::getDTI() const {

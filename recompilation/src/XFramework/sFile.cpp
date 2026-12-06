@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_fs.h>
+#include <string.h>
 #include "sFile.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtDTI.h"

@@ -6,13 +6,8 @@
 // Forward declarations
 class CDataCharacterListElement;
 class CDataClanHistoryElement;
-class CDataClanJoinRequest;
 class CDataClanScoutEntryInviteInfo;
 class CDataClanSearchResult;
-class CDataCommunityCharacterBaseInfo;
-class CDataLobbyMemberInfo;
-class CDataPartyMemberMinimum;
-class CDataPawnHistory;
 class MtAllocator;
 class MtDataWriter;
 class cAISvUserProcess;
@@ -21,8 +16,9 @@ class cGUIExtNetMgr;
 class cGUIUtility;
 class cMenuLostPawnRevive;
 class cMenuSubMenu;
+class cNetGameServer;
+class cScenario;
 namespace nCaplink { class ContextListener; }
-namespace nUserSession { class CPacket_S2C_ADD_BLACK_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_SHOP_BUY_ITEM_NTC; }
@@ -30,7 +26,6 @@ namespace nUserSession { class CPacket_S2C_GROUP_CHAT_SEND_MSG_NTC; }
 namespace nUserSession { class CPacket_S2C_LOBBY_CHAT_MSG_NOTICE; }
 namespace nUserSession { class CPacket_S2C_MAIL_SEND_NTC; }
 namespace nUserSession { class CPacket_S2C_SEND_TELL_MSG_NOTICE; }
-namespace nUserSession { class CPacket_S2C_SEND_TELL_MSG_RES; }
 namespace nUserSession { class CPacket_S2C_SYSTEM_MAIL_SEND_NTC; }
 class rItemList;
 class sAI;
@@ -40,11 +35,13 @@ class sMain;
 class sResource;
 class sSavedataExt;
 class sSceneExt;
+class sTalkManager;
 class uGUIAnnounce;
 class uGUIBase;
 class uGUICaplinkChat;
 class uGUICaplinkFriendList;
 class uGUICaplinkProfile;
+class uGUICaplinkTalk;
 class uGUICaplinkTopMenu;
 class uGUICaplinkTrophyReceive;
 class uGUICaplinkTrophyTop;
@@ -53,6 +50,7 @@ class uGUIGaugeNpc;
 class uGUIKeyConfig;
 class uGUINewspaper;
 class uGUIPlace;
+class uGUIPresetEquip;
 class uGUIShopTitle;
 class uGUISkill;
 namespace via { namespace module { namespace http_patch { class ClientManager; } } }
@@ -76,22 +74,18 @@ class MtString
 {
     friend class CDataCharacterListElement;
     friend class CDataClanHistoryElement;
-    friend class CDataClanJoinRequest;
     friend class CDataClanScoutEntryInviteInfo;
     friend class CDataClanSearchResult;
-    friend class CDataCommunityCharacterBaseInfo;
-    friend class CDataLobbyMemberInfo;
-    friend class CDataPartyMemberMinimum;
-    friend class CDataPawnHistory;
     friend class cAISvUserProcess;
     friend class cAIUserProcessContainer;
     friend class cGUIExtNetMgr;
     friend class cGUIUtility;
     friend class cMenuLostPawnRevive;
     friend class cMenuSubMenu;
+    friend class cNetGameServer;
+    friend class cScenario;
     friend class nCaplink::ContextListener;
     friend void nDDOIO::writeData(MtDataWriter& w, const MtString& data);
-    friend class nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES;
     friend class nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC;
     friend class nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC;
     friend class nUserSession::CPacket_S2C_CLAN_SHOP_BUY_ITEM_NTC;
@@ -99,7 +93,6 @@ class MtString
     friend class nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_NOTICE;
     friend class nUserSession::CPacket_S2C_MAIL_SEND_NTC;
     friend class nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE;
-    friend class nUserSession::CPacket_S2C_SEND_TELL_MSG_RES;
     friend class nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC;
     friend class rItemList;
     friend class sAI;
@@ -108,10 +101,12 @@ class MtString
     friend class sResource;
     friend class sSavedataExt;
     friend class sSceneExt;
+    friend class sTalkManager;
     friend class uGUIAnnounce;
     friend class uGUIBase;
     friend class uGUIGaugeNpc;
     friend class uGUINewspaper;
+    friend class uGUIPresetEquip;
     friend class uGUISkill;
     friend class via::module::http_patch::ClientManager;
 public:
@@ -194,6 +189,7 @@ class MtStringEx
     friend class uGUICaplinkChat;
     friend class uGUICaplinkFriendList;
     friend class uGUICaplinkProfile;
+    friend class uGUICaplinkTalk;
     friend class uGUICaplinkTopMenu;
     friend class uGUICaplinkTrophyReceive;
     friend class uGUICaplinkTrophyTop;

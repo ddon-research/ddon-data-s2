@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cCraftRecipe.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/Craft.h"
@@ -8,6 +9,7 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
 #include "../../MT/MtString.h"
 #include "cItemParam.h"
 #include "nCharacterData.h"

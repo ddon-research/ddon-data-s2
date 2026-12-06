@@ -1,5 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <math.h>
+#include <ymath.h>
 #include "rSoundSpeakerSet.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"

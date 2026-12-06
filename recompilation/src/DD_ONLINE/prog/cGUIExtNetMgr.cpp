@@ -19,6 +19,7 @@
 #include "cNetGameServer.h"
 #include "nDDOUtility.h"
 #include "nHumanMsg.h"
+#include "rAcquirement.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sGame.h"

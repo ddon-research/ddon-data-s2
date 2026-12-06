@@ -1,13 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "rDDOModelMontage.h"
-
-#include "../../MT/MtStream.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
+#include "../../MT/MtStream.h"
 #include "cBakeModel.h"
 #include "cComponentManager.h"
 #include "../../XFramework/cResource.h"
@@ -19,6 +18,8 @@
 #include "uDDOActorModel.h"
 #include "uDDOModel.h"
 #include "../../XFramework/uModel.h"
+
+#include "../../MT/MtStream.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

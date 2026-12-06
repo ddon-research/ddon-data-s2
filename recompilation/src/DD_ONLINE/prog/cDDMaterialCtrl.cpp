@@ -338,8 +338,7 @@ inline cDDMaterialCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 cDDMaterialCtrl::MyDTI cDDMaterialCtrl::DTI("cDDMaterialCtrl", &::MtObject::DTI, 4784ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cDDMaterialCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cDDMaterialCtrl;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataDamage::getDTI() const {

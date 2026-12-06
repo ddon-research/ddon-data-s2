@@ -1,0 +1,232 @@
+// Reconstructed from the game's DWARF debug information.
+#include <new>
+#include <string.h>
+#include "cQuestPartyManager.h"
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtCollection.h"
+#include "../../MT/MtDTI.h"
+#include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
+#include "../../MT/MtPropertyList.h"
+#include "Protocol/PacketData/Quest.h"
+#include "Protocol/UserSession/S2C.h"
+#include "cMainQuestManager.h"
+#include "cNetGameServer.h"
+#include "cQuestFunctionManagerBAse.h"
+#include "cQuestManagerBase.h"
+#include "cQuestSvNotice.h"
+#include "cQuestSvNoticeManager.h"
+#include "cQuestSvRequest.h"
+#include "cQuestSvRequestManager.h"
+#include "cQuestSyncDataManager.h"
+#include "cQuestTask.h"
+#include "cSetQuestManager.h"
+#include "nQuest.h"
+#include "../../XFramework/rGUIMessage.h"
+#include "../../XFramework/sGUI.h"
+#include "sGUIExt.h"
+#include "sGame.h"
+#include "../../XFramework/sNetwork.h"
+#include "sNetworkExt.h"
+#include "sQuestManagerExt.h"
+#include "sSetManager.h"
+#include "sTalkManager.h"
+#ifndef DDON_STUB
+#define DDON_STUB(name)
+#endif
+
+const MtDTI& cQuestPartyManager::getDTI() const {
+    return cQuestPartyManager::DTI;
+}
+
+void* cQuestPartyManager::operator new(size_t sz, u32 align) {
+    return cQuestPartyManager::getAllocator()->memAlloc(sz, align, cQuestPartyManager::DTI.getID());
+}
+
+void cQuestPartyManager::move() {
+    if (!mIsReqGetPartyQuestInfo) {
+        return;
+    }
+    if (!sQuestManagerExt::getInstance()->isJoinLeader()) {
+        return;
+    }
+    cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqGetPartyQuestProgressInfo::DTI);
+    if (pReq != nullptr) {
+        pReq->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::cQuestPartyManager::callbackGetPartyQuestProgressInfo));
+    }
+    mIsReqGetPartyQuestInfo = false;
+}
+
+__attribute__((weak)) void cQuestPartyManager::callbackEntryParty() {
+    DDON_STUB("cQuestPartyManager::callbackEntryParty")
+    /* stub */
+}
+
+__attribute__((weak)) void cQuestPartyManager::callbackLeaveParty() {
+    DDON_STUB("cQuestPartyManager::callbackLeaveParty")
+    /* stub */
+}
+
+void cQuestPartyManager::requestGetLeaderQuestInfo() {
+    // Approximate from the ELF
+    sQuestManagerExt* t0 = sQuestManagerExt::getInstance();
+    cQuestManagerBase* t1 = t0->getQuestManager(nQuest::QUEST_TYPE_SET);
+    unsigned long t3 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 0);
+    const u32 taskNum = t1->getQuestNum();
+    sQuestManagerExt* t5 = sQuestManagerExt::getInstance();
+    cQuestManagerBase* t6 = t5->getQuestManager(nQuest::QUEST_TYPE_SET);
+    cQuestManagerBase* v2_0;
+    if (taskNum == 0) {
+        v2_0 = t6;
+    } else {
+        cQuestManagerBase* v0_0 = t6;
+        for (unsigned int i0_3 = 0;;) {
+            unsigned long t8 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(v0_0) + 0);
+            cQuestTask* pTask = v0_0->getQuestTask(i0_3);
+            if (!pTask->isMyOrder()) {
+                pTask->forceDelete();
+            }
+            sQuestManagerExt* t12 = sQuestManagerExt::getInstance();
+            cQuestManagerBase* t13 = t12->getQuestManager(nQuest::QUEST_TYPE_SET);
+            if (taskNum != (i0_3 + 1u)) {
+                v0_0 = t13;
+                i0_3 += 1u;
+            } else {
+                v2_0 = t13;
+                break;
+            }
+        }
+    }
+    v2_0->move();
+    mIsReqGetPartyQuestInfo = true;
+}
+
+__attribute__((weak)) void cQuestPartyManager::setHelperState() {
+    DDON_STUB("cQuestPartyManager::setHelperState")
+    /* stub */
+}
+
+__attribute__((weak)) void cQuestPartyManager::cancelWaitOrderQuest() {
+    DDON_STUB("cQuestPartyManager::cancelWaitOrderQuest")
+    /* stub */
+}
+
+__attribute__((weak)) void cQuestPartyManager::callbackGetPartyQuestProgressInfo(u32 errorCode) {
+    DDON_STUB("cQuestPartyManager::callbackGetPartyQuestProgressInfo")
+    /* stub */
+}
+
+__attribute__((weak)) void cQuestPartyManager::callbackPartyQuestProgress(void* pPacket) {
+    DDON_STUB("cQuestPartyManager::callbackPartyQuestProgress")
+    /* stub */
+}
+
+__attribute__((weak)) void cQuestPartyManager::callbackPartyQuestComplete(void* pPacket) {
+    DDON_STUB("cQuestPartyManager::callbackPartyQuestComplete")
+    /* stub */
+}
+
+__attribute__((weak)) void cQuestPartyManager::callbackPartyChangeLeader(void* pPacket) {
+    DDON_STUB("cQuestPartyManager::callbackPartyChangeLeader")
+    /* stub */
+}
+
+__attribute__((weak)) u32 cQuestPartyManager::getLeaderQuestNum() const {
+    DDON_STUB("cQuestPartyManager::getLeaderQuestNum")
+    return {};
+}
+
+bool cQuestPartyManager::hasLeaderQuestInfo() const {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLeaderCharacterId != static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mLobbyCharacterId) {
+        return mHasLeaderQuestInfo;
+    } else {
+        return true;
+    }
+}
+
+__attribute__((weak)) void cQuestPartyManager::removeLeaderOrderedQuest(nQuest::SCHEDULE_ID scheduleId) {
+    DDON_STUB("cQuestPartyManager::removeLeaderOrderedQuest")
+    /* stub */
+}
+
+__attribute__((weak)) void cQuestPartyManager::addLeaderOrderedQuest(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, bool hasOrdered) {
+    DDON_STUB("cQuestPartyManager::addLeaderOrderedQuest")
+    /* stub */
+}
+
+__attribute__((weak)) nQuest::QUEST_ID cQuestPartyManager::getQuestId(nQuest::SCHEDULE_ID scheduleId) {
+    DDON_STUB("cQuestPartyManager::getQuestId")
+    __builtin_unreachable();
+}
+
+__attribute__((weak)) nQuest::SCHEDULE_ID cQuestPartyManager::getLeaderQuestScheduleId(u32 Idx) {
+    DDON_STUB("cQuestPartyManager::getLeaderQuestScheduleId")
+    __builtin_unreachable();
+}
+
+cQuestPartyManager::cQuestPartyManager() {
+    mIsReqGetPartyQuestInfo = false;
+    mHasLeaderQuestInfo = false;
+    cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotPartyQuestProgress::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cQuestPartyManager::callbackPartyQuestProgress));
+    cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotPartyQuestComplete::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cQuestPartyManager::callbackPartyQuestComplete));
+    cQuestSvNoticeManager::addCallbackFunc(cQuestSvNoticeCallback::DTI, cQuestSvNotPartyChangeLeader::DTI)->cQuestSvNoticeCallback::setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvNoticeCallback::PCallbackFunc>(&::cQuestPartyManager::callbackPartyChangeLeader));
+}
+
+cQuestPartyManager::~cQuestPartyManager() {
+    // Approximate from the ELF
+    if (mLeaderQuestArray.mLength != 0) {
+        u32 v0_0 = mLeaderQuestArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mLeaderQuestArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mLeaderQuestArray.mpArray[i0_3];
+                v1_0 = mLeaderQuestArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mLeaderQuestArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mLeaderQuestArray.mpArray));
+    }
+    mLeaderQuestArray.mpArray = nullptr;
+    mLeaderQuestArray.mBufsiz = 0;
+    mLeaderQuestArray.mLength = 0;
+}
+
+__attribute__((weak)) void cQuestPartyManager::createProperty(MtPropertyList& s) {
+}
+
+inline cQuestPartyManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestPartyManager::MyDTI cQuestPartyManager::DTI("cQuestPartyManager", &::cQuestFunctionManagerBase::DTI, 48ul, 0u, 0u);
+
+MtObject* cQuestPartyManager::MyDTI::newInstance() const {
+    return new (16u) cQuestPartyManager;
+}
+
+const MtDTI& cQuestPartyManager::cLeaderScheduleInfo::getDTI() const {
+    return cQuestPartyManager::cLeaderScheduleInfo::DTI;
+}
+
+void cQuestPartyManager::cLeaderScheduleInfo::createProperty(MtPropertyList& s) {
+    this->nQuest::cScheduleInfo::createProperty(s);
+}
+
+inline cQuestPartyManager::cLeaderScheduleInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestPartyManager::cLeaderScheduleInfo::MyDTI cQuestPartyManager::cLeaderScheduleInfo::DTI("cQuestPartyManager::cLeaderScheduleInfo", &::nQuest::cScheduleInfo::DTI, 48ul, 0u, 0u);
+
+MtObject* cQuestPartyManager::cLeaderScheduleInfo::MyDTI::newInstance() const {
+    return new (16u) cQuestPartyManager::cLeaderScheduleInfo;
+}
+
+template MtTypedArray<cQuestPartyManager::cLeaderScheduleInfo>::~MtTypedArray();
+

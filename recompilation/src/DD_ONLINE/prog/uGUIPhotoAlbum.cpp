@@ -1,8 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIPhotoAlbum.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
+#include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -19,6 +21,7 @@
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "../../XFramework/rTexture.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "../../XFramework/sKeyboard.h"
@@ -147,8 +150,39 @@ void uGUIPhotoAlbum::updateWait() {
 }
 
 __attribute__((weak)) void uGUIPhotoAlbum::updateUpload() {
-    DDON_STUB("uGUIPhotoAlbum::updateUpload")
-    /* stub */
+    switch (mUploadProc) {
+    case PR_UPLOAD_INIT: {
+        if (mpGUIPhotoUpload != nullptr) {
+            mpGUIPhotoUpload->kill();
+            mpGUIPhotoUpload = nullptr;
+        }
+        uGUIPhotoUpload* t1 = new (16u) uGUIPhotoUpload;
+        mpGUIPhotoUpload = t1;
+        MT_CTSTR t2 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 13u);
+        reinterpret_cast<MtString*>(reinterpret_cast<u8*>(t1) + 0x1658)->format(t2);
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(getMoveLine())), mpGUIPhotoUpload, getUnitGroup());
+        uGUIPhotoUpload* t4 = mpGUIPhotoUpload;
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t4) + 0x69c) =
+            getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(this) + 0x6a0);
+        mUploadProc = PR_UPLOAD_WAIT;
+        break;
+    }
+    case PR_UPLOAD_WAIT:
+        if ((mpGUIPhotoUpload->*&uGUIPhotoAlbum::mResult) != RESULT_EXIT) {
+            break;
+        }
+        if (mpGUIPhotoUpload != nullptr) {
+            mpGUIPhotoUpload->*&uGUIPhotoAlbum::mEndType = ENDTYPE_KILL;
+            (mpGUIPhotoUpload->*&uGUIPhotoAlbum::end)();
+        }
+        mpGUIPhotoUpload = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(this);
+        mAlbumMode = VIEW_MODE;
+        mUploadProc = PR_UPLOAD_INIT;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&uGUIPhotoAlbum::updateWait);
+        break;
+    }
 }
 
 void uGUIPhotoAlbum::updateExit() {
@@ -277,6 +311,7 @@ u32 uGUIPhotoAlbum::evCtrlAdjustSideCursor(cControl::Message* msg) {
 }
 
 u32 uGUIPhotoAlbum::evCtrlMouse(cControl::Message* msg) {
+    // Approximate from the ELF
     if (msg->reason == nGUIExt::MOUSE_LCLICK) {
         if (msg->mouse_hit_id <= 1) {
             if (mpVCtrl != nullptr) {

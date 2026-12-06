@@ -6,6 +6,8 @@
 #include "../MT/MtCollection.h"
 #include "../MT/MtCollisionUtil.h"
 #include "../MT/MtDTI.h"
+#include "../MT/MtGeomAABB.h"
+#include "../MT/MtGeometry3D.h"
 #include "../MT/MtMath.h"
 #include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"

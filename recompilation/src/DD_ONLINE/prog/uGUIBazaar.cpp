@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIBazaar.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -757,8 +758,18 @@ void uGUIBazaar::createReExhibitConfirm() {
 }
 
 __attribute__((weak)) void uGUIBazaar::createCaution() {
-    DDON_STUB("uGUIBazaar::createCaution")
-    /* stub */
+    uGUISystemMsg* pGUI = new (16u) uGUISystemMsg(0u, 0u, false);
+    mpGUISystemMsg = pGUI;
+    if (pGUI != nullptr) {
+        pGUI->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 94u), -1);
+    
+        const cGUIInstNull* t1 = static_cast<const cGUIInstNull*>(mpInstSystemMsg);
+        MtVector3 pos{t1->getPositionX(), t1->getPositionY(), t1->getPositionZ()};
+        mpGUISystemMsg->mPos = pos;
+    
+        sUnit* t2 = sUnit::getInstance();
+        t2->addBottom(static_cast<MOVE_LINE>(t2->getNextMoveLineId(mMoveLine)), mpGUISystemMsg, getUnitGroup());
+    }
 }
 
 __attribute__((weak)) void uGUIBazaar::setBazaar2TopSel() {

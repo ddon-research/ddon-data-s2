@@ -64,6 +64,7 @@ using u32 = unsigned int;
 
 class AreaHitShape : public MtObject
 {
+    friend class cScenario;
 public:
     class MyDTI;
     struct NativeAllocInfo;

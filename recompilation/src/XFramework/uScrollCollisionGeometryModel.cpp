@@ -8,6 +8,8 @@
 #include "../MT/MtPropertyList.h"
 #include "cResource.h"
 #include "cUnit.h"
+#include "nCollision.h"
+#include "rCollision.h"
 #include "rGeometry2.h"
 #include "sUnit.h"
 #include "uGeometry2.h"

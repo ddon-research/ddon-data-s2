@@ -23,6 +23,7 @@
 #include "../../XFramework/rDeformWeightMap.h"
 #include "../../XFramework/rModel.h"
 #include "sArchiveManager.h"
+#include "sBakingJointOrder.h"
 #include "../../XFramework/sShader2.h"
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"

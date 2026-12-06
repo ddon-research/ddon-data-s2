@@ -5,13 +5,13 @@
 
 // Dependencies
 #include "../../MT/MtCollection.h"
-
-#include "../../MT/MtAllocator.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtObject.h"
 #include "../../XFramework/cResource.h"
+
+#include "../../MT/MtAllocator.h"
+#include "../../MT/MtMemoryAllocator.h"
 
 // Forward declarations
 class MtAllocator;

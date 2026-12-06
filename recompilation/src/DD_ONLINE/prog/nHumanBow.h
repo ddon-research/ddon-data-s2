@@ -35,10 +35,20 @@ namespace nHumanBow {
     };
 }  // namespace nHumanBow
 
+namespace nHumanBow {
+    enum SKILL_USE_LV
+    {
+        SKILL_USE_LV_NO_SKILL = 0,
+        SKILL_USE_LV_1 = 1,
+        SKILL_USE_LV_2 = 2,
+    };
+}  // namespace nHumanBow
+
 // Declarations
 namespace nHumanBow { class cBowActParam; }
 
 namespace nHumanBow { class cShootCtrlParam; }
+namespace nHumanBow { struct stBowActParamIndex; }
 namespace nHumanBow { struct stNetData; }
 
 // Type aliases from DWARF
@@ -295,6 +305,16 @@ namespace nHumanBow {
         static MyDTI DTI;
         static const u32 CHARGE_LV_NUM = 5;
         static const f32 CIRCLE_DEFAULT_RADIUS;
+    };
+}  // namespace nHumanBow
+
+namespace nHumanBow {
+    struct stBowActParamIndex
+    {
+    public:
+        u32 paramIndex;  // offset: 0x0
+        s32 actId;  // offset: 0x4
+        nHumanBow::SKILL_USE_LV useLv;  // offset: 0x8
     };
 }  // namespace nHumanBow
 

@@ -1554,9 +1554,18 @@ void host_archive_manager_init() {
 // of both traps. No container is registered, so every search answers null; the
 // game's own start-up registers them, and the six processes a node finds there
 // are no property of it.
-#if __has_include("sAI.h") && __has_include("cAISvUserProcess.h")
+//
+// The service's header sits in rAIFSM/ while that root alone uses it and in
+// shared/ once another root does, so both spellings are tried.
+#if __has_include("cAISvUserProcess.h")
+#define DDON_AI_USER_PROCESS_H "cAISvUserProcess.h"
+#elif __has_include("../rAIFSM/cAISvUserProcess.h")
+#define DDON_AI_USER_PROCESS_H "../rAIFSM/cAISvUserProcess.h"
+#endif
+#if __has_include("sAI.h") && defined(DDON_AI_USER_PROCESS_H)
+#define DDON_HOST_AI 1
 #include "sAI.h"
-#include "cAISvUserProcess.h"
+#include DDON_AI_USER_PROCESS_H
 
 namespace {
 
@@ -2238,7 +2247,7 @@ void ddon_fixtures_init() {
 #if __has_include("sArchiveManager.h")
     host_archive_manager_init();
 #endif
-#if __has_include("sAI.h") && __has_include("cAISvUserProcess.h")
+#ifdef DDON_HOST_AI
     host_ai_init();
 #endif
 #if __has_include("sScenario.h")

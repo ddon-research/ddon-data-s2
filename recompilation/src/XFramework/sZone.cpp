@@ -2,6 +2,7 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
+#include <string.h>
 #include "sZone.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
@@ -360,8 +361,7 @@ sZone::MyDTI sZone::DTI("sZone", &::cSystem::DTI, 752ul, 0u, 0u);
 sZone* sZone::mpInstance;
 
 __attribute__((weak)) MtObject* sZone::MyDTI::newInstance() const {
-    DDON_STUB("sZone::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sZone;
 }
 
 sZone::SearchParam::SearchParam(cZoneListener& Listener, MtTypedArray<nZone::cLayoutElement>& HitLayoutArray, u32 _ThreadIndex, u32 UseCollisionType) {

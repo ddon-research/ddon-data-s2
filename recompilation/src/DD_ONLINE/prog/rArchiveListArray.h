@@ -6,10 +6,10 @@
 // Dependencies
 #include "../../MT/MtDTI.h"
 #include "../../XFramework/cResource.h"
+#include "rArchiveListTag.h"
 
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
-#include "rArchiveListTag.h"
 
 // Forward declarations
 class MtAllocator;

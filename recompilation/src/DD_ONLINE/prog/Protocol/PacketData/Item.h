@@ -911,12 +911,7 @@ inline void* CDataEquipItemInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataEquipItemInfo::CDataEquipItemInfo() {
-    this->m_ucEquipType = 0;
-    this->m_ucEquipSlot = 0;
-    this->m_unItemID = 0;
-    this->m_ucColor = 0;
-    this->m_ucPlusValue = 0;
+inline CDataEquipItemInfo::CDataEquipItemInfo() : m_ucEquipType(static_cast<u8>(0)), m_ucEquipSlot(static_cast<u8>(0)), m_unItemID(0u), m_ucColor(static_cast<u8>(0)), m_ucPlusValue(static_cast<u8>(0)) {
 }
 
 inline void* CDataEquipJobItem::operator new(size_t sz, void* p_addr) {
@@ -932,9 +927,7 @@ inline void* CDataEquipPreset::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataEquipPreset::CDataEquipPreset() {
-    this->m_unPresetNo = 0;
-    this->m_ucJob = 0;
+inline CDataEquipPreset::CDataEquipPreset() : m_unPresetNo(0u), m_ucJob(static_cast<u8>(0)) {
 }
 
 inline void* CDataFurnitureLayout::operator new(size_t sz, void* p_addr) {
@@ -984,9 +977,7 @@ inline void* CDataItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataItemList::CDataItemList() {
-    this->m_ucStorageType = 0;
-    this->m_usSlotNo = 0;
+inline CDataItemList::CDataItemList() : m_ucStorageType(static_cast<u8>(0)), m_usSlotNo(static_cast<u16>(0)) {
     this->m_ucColor = 0;
     this->m_unEquipPoint = 0;
     this->m_unEquipCharacterID = 0;
@@ -1057,8 +1048,7 @@ inline void* CDataS2CPawnEquipInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataS2CPawnEquipInfo::CDataS2CPawnEquipInfo() {
-    this->m_unPawnID = 0;
+inline CDataS2CPawnEquipInfo::CDataS2CPawnEquipInfo() : m_unPawnID(0u) {
 }
 
 inline void* CDataStorageItemUIDList::operator new(size_t sz, void* p_addr) {
@@ -1072,14 +1062,23 @@ inline CDataStorageItemUIDList::CDataStorageItemUIDList() {
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
 inline MtAllocator* CDataC2SChangeCharacterEquipInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataC2SChangeCharacterEquipInfo::DTI);
 }
 
+inline void CDataC2SChangeCharacterEquipInfo::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataC2SChangeCharacterEquipInfo::DTI)->memFree(p_addr);
+}
+
 inline MtAllocator* CDataChangeEquipJobItem::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataChangeEquipJobItem::DTI);
+}
+
+inline void CDataChangeEquipJobItem::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::CDataChangeEquipJobItem::DTI)->memFree(p_addr);
 }
 
 inline MtAllocator* CDataCharacterItemSlotInfo::getAllocator() {
@@ -1160,4 +1159,146 @@ inline MtAllocator* CDataS2CPawnEquipInfo::getAllocator() {
 
 inline MtAllocator* CDataStorageItemUIDList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataStorageItemUIDList::DTI);
+}
+
+template <> inline int nPacket::Read<CDataEquipElementParam>(CPacket& packet, CDataEquipElementParam& d) {
+    if (::nPacket::Read(packet, d.m_ucSlotNo) != 0) {
+        return ::nPacket::Read(packet, d.m_unItemID) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataEquipItemInfo>(CPacket& packet, CDataEquipItemInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucEquipType) != 0) {
+        if (::nPacket::Read(packet, d.m_ucEquipSlot) != 0) {
+            if (::nPacket::Read(packet, d.m_unItemID) != 0) {
+                if (::nPacket::Read(packet, d.m_ucColor) != 0) {
+                    if (::nPacket::Read(packet, d.m_ucPlusValue) != 0) {
+                        return ::nPacket::Read(packet, d.m_EquipElementParamList) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataItemList>(CPacket& packet, CDataItemList& d) {
+    if (::nPacket::Read(packet, d.m_ucStorageType) != 0) {
+        if (::nPacket::Read(packet, d.m_usSlotNo) != 0) {
+            if (::nPacket::Read(packet, d.m_wstrUID) != 0) {
+                if (::nPacket::Read(packet, d.m_unItemID) != 0) {
+                    if (::nPacket::Read(packet, d.m_unItemNum) != 0) {
+                        if (::nPacket::Read(packet, d.m_unEquipCharacterID) != 0) {
+                            if (::nPacket::Read(packet, d.m_unEquipPawnID) != 0) {
+                                if (::nPacket::Read(packet, d.m_unEquipPoint) != 0) {
+                                    if (::nPacket::Read(packet, d.m_ucColor) != 0) {
+                                        if (::nPacket::Read(packet, d.m_EquipElementParamList) != 0) {
+                                            if (::nPacket::Read(packet, d.m_ucPlusValue) != 0) {
+                                                return ::nPacket::Read(packet, d.m_bBind) != 0;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataS2CCharacterEquipInfo>(CPacket& packet, CDataS2CCharacterEquipInfo& d) {
+    if (::nPacket::Read(packet, d.m_wstrEquipItemUID) != 0) {
+        if (::nPacket::Read(packet, d.m_ucEquipCategory) != 0) {
+            return ::nPacket::Read(packet, d.m_ucEquipType) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataEquipJobItem>(CPacket& packet, CDataEquipJobItem& d) {
+    if (::nPacket::Read(packet, d.m_unJobItemID) != 0) {
+        return ::nPacket::Read(packet, d.m_ucEquipSlotNo) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataS2CPawnEquipInfo>(CPacket& packet, CDataS2CPawnEquipInfo& d) {
+    if (::nPacket::Read(packet, d.m_unPawnID) != 0) {
+        if (::nPacket::Read(packet, d.m_CharacterEquipList) != 0) {
+            return ::nPacket::Read(packet, d.m_EquipJobItemList) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataEquipPreset>(CPacket& packet, CDataEquipPreset& d) {
+    if (::nPacket::Read(packet, d.m_unPresetNo) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrPresetName) != 0) {
+            if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+                if (::nPacket::Read(packet, d.m_PresetEquipInfoList) != 0) {
+                    return ::nPacket::Read(packet, d.m_PresetJobItemList) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataItemEquipElement>(CPacket& packet, CDataItemEquipElement& d) {
+    if (::nPacket::Read(packet, d.m_wstrItemUID) != 0) {
+        return ::nPacket::Read(packet, d.m_EquipElementList) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataEquipBindNotice>(CPacket& packet, CDataEquipBindNotice& d) {
+    if (::nPacket::Read(packet, d.m_wstrUID) != 0) {
+        if (::nPacket::Read(packet, d.m_bBind) != 0) {
+            if (::nPacket::Read(packet, d.m_ucStorageType) != 0) {
+                if (::nPacket::Read(packet, d.m_usSlotNo) != 0) {
+                    if (::nPacket::Read(packet, d.m_unEquipCharacterID) != 0) {
+                        return ::nPacket::Read(packet, d.m_unEquipPawnID) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCharacterItemSlotInfo>(CPacket& packet, CDataCharacterItemSlotInfo& d) {
+    if (::nPacket::Read(packet, d.m_ucStorageType) != 0) {
+        return ::nPacket::Read(packet, d.m_usSlotMax) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataGameItemStorageInfo>(CPacket& packet, CDataGameItemStorageInfo& d) {
+    if (::nPacket::Read(packet, d.m_GameItemStorage.m_ucStorageType) != 0) {
+        if (::nPacket::Read(packet, d.m_usUsedSlotNum) != 0) {
+            return ::nPacket::Read(packet, d.m_usMaxSlotNum) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataFurnitureLayout>(CPacket& packet, CDataFurnitureLayout& d) {
+    if (::nPacket::Read(packet, d.m_unItemID) != 0) {
+        if (::nPacket::Read(packet, d.m_unOmID) != 0) {
+            return ::nPacket::Read(packet, d.m_ucLayoutID) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataJewelryEquipLimit>(CPacket& packet, CDataJewelryEquipLimit& d) {
+    if (::nPacket::Read(packet, d.m_ucJewelryType) != 0) {
+        return ::nPacket::Read(packet, d.m_ucEquipNumMax) != 0;
+    }
+    return 0;
 }

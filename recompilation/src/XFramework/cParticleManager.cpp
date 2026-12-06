@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cParticleManager.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtColor.h"
@@ -9,14 +10,18 @@
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
 #include "cDraw.h"
+#include "cParticle.h"
+#include "cPrim.h"
 #include "nDraw.h"
 #include "nEffect.h"
 #include "nPrim.h"
 #include "rEffectList.h"
+#include "rSoundRequest.h"
 #include "sCamera.h"
 #include "sEffect.h"
 #include "sGpuParticle.h"
 #include "sVibration.h"
+#include "uCamera.h"
 #include "uEffect.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)

@@ -19,6 +19,7 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtVector3;
+class cStateActEnemyClimb;
 class cWallHitInfo;
 class uDDOModel;
 class uEnemy;
@@ -85,6 +86,7 @@ public:
 
 class cpScrCollision : public cpComponent
 {
+    friend class cStateActEnemyClimb;
     friend class uDDOModel;
     friend class uEnemy;
     friend class uNpc;

@@ -21,10 +21,14 @@ class MtUI;
 class aStage;
 class cDraw;
 class cGUIFontFilter;
+class cGUIInstMessage;
 class cGUIMessageAnalyzer;
 class cGUIObjMessage;
 class cGUIObjPolygon;
 class cGUIObjTexture;
+class cpOmBaseEx;
+class cpOmRanking;
+class cpOmWarehouse;
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
@@ -66,10 +70,14 @@ using u32 = unsigned int;
 class sGUI : public cSystem
 {
     friend class aStage;
+    friend class cGUIInstMessage;
     friend class cGUIMessageAnalyzer;
     friend class cGUIObjMessage;
     friend class cGUIObjPolygon;
     friend class cGUIObjTexture;
+    friend class cpOmBaseEx;
+    friend class cpOmRanking;
+    friend class cpOmWarehouse;
     friend class rItemList;
     friend class uCharacterEdit;
     friend class uGUIAreaMaster;

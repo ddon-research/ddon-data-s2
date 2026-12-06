@@ -237,6 +237,10 @@ inline cFurniture* uStageMyRoom::getFurniture() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uStageMyRoom::setAlreadyPass(bool isAlreadyPass) {
+    mIsAlreadyPass = isAlreadyPass;
+}
+
 inline MtAllocator* uStageMyRoom::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uStageMyRoom::DTI);
 }

@@ -19,6 +19,7 @@ class cEffectTransparency;
 class rTexture;
 
 // Declarations
+namespace nEffect { class FilterOrder; }
 namespace nEffect { class FilterParam; }
 class uMultiBloomFilter;
 class uMultiBlurFilter;
@@ -34,6 +35,39 @@ using f32 = float;
 using s32 = int;
 using size_t = _Sizet;
 using u32 = unsigned int;
+
+namespace nEffect {
+    class FilterOrder
+    {
+    public:
+        class Element;
+    public:
+        class Element
+        {
+        public:
+            Element();
+            bool compare(nEffect::FilterParam* pParam, f32 Transparency, s32 Order);
+            void update(u32 EntryNo, nEffect::FilterParam* pParam, f32 Transparency, s32 Order);
+            s32 getEntryNo() const;
+            u32 getPriority() const;
+        private:
+            s32 mEntryNo;  // offset: 0x0
+            u32 mPriority;  // offset: 0x4
+            u32 mRemainderFrame;  // offset: 0x8
+            s32 mOrder;  // offset: 0xc
+            u32 mSubPriority[3];  // offset: 0x10
+            f32 mTransparency;  // offset: 0x1c
+        };
+    public:
+        FilterOrder();
+        void sort(u32 EntryNo, nEffect::FilterParam* pParam, f32 Transparency, s32 Order);
+        bool isDraw() const;
+        s32 getEntryNo(u32 No) const;
+        u32 getPriority(u32) const;
+    private:
+        Element mElement[4];  // offset: 0x0
+    };
+}  // namespace nEffect
 
 namespace nEffect {
     class FilterParam

@@ -798,8 +798,7 @@ inline void* CDataCharacterMessage::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataCharacterMessage::CDataCharacterMessage() {
-    this->m_unMessageNo = 0;
+inline CDataCharacterMessage::CDataCharacterMessage() : m_unMessageNo(0u) {
     this->m_unEmotion = 0;
     this->m_bEmotoChat = false;
 }
@@ -808,8 +807,7 @@ inline void* CDataCharacterMsgSet::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataCharacterMsgSet::CDataCharacterMsgSet() {
-    this->m_unSetNo = 0;
+inline CDataCharacterMsgSet::CDataCharacterMsgSet() : m_unSetNo(0u) {
 }
 
 inline void* CDataCharacterReleaseElement::operator new(size_t sz, void* p_addr) {
@@ -843,8 +841,7 @@ inline void* CDataEditParts::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataEditParts::CDataEditParts() {
-    this->m_unParamType = 0;
+inline CDataEditParts::CDataEditParts() : m_unParamType(0u) {
 }
 
 inline void* CDataHistoryElement::operator new(size_t sz, void* p_addr) {
@@ -880,10 +877,7 @@ inline void* CDataMatchingProfile::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataMatchingProfile::CDataMatchingProfile() {
-    this->m_ucEntryJob = 0;
-    this->m_unEntryJobLevel = 0;
-    this->m_ucCurrentJob = 0;
+inline CDataMatchingProfile::CDataMatchingProfile() : m_ucEntryJob(static_cast<u8>(0)), m_unEntryJobLevel(0u), m_ucCurrentJob(static_cast<u8>(0)) {
     this->m_unObjectiveType2 = 0;
     this->m_unPlayStyle = 0;
     this->m_unCurrentJobLevel = 0;
@@ -944,6 +938,11 @@ inline CDataWalletPoint::CDataWalletPoint() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline CDataUpdateWalletPoint::CDataUpdateWalletPoint() {
+    m_nAddPoint = 0;
+    m_unExtraBonusPoint = 0;
+}
 
 inline MtAllocator* CDataCharacterLevelParam::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCharacterLevelParam::DTI);
@@ -1039,4 +1038,141 @@ inline void* CDataWallet::operator new(size_t sz, u32 align) {
 
 inline MtAllocator* CDataWalletPoint::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataWalletPoint::DTI);
+}
+
+template <> inline int nPacket::Read<CDataUnlockEmotion>(CPacket& packet, CDataUnlockEmotion& d) {
+    if (::nPacket::Read(packet, d.m_unEmotionId) != 0) {
+        return ::nPacket::Read(packet, d.m_ucUnlockType) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataMatchingProfile>(CPacket& packet, CDataMatchingProfile& d) {
+    if (::nPacket::Read(packet, d.m_ucEntryJob) != 0) {
+        if (::nPacket::Read(packet, d.m_unEntryJobLevel) != 0) {
+            if (::nPacket::Read(packet, d.m_ucCurrentJob) != 0) {
+                if (::nPacket::Read(packet, d.m_unCurrentJobLevel) != 0) {
+                    if (::nPacket::Read(packet, d.m_unObjectiveType1) != 0) {
+                        if (::nPacket::Read(packet, d.m_unObjectiveType2) != 0) {
+                            if (::nPacket::Read(packet, d.m_unPlayStyle) != 0) {
+                                if (::nPacket::Read(packet, d.m_wstrComment) != 0) {
+                                    return ::nPacket::Read(packet, d.m_bIsJoinParty) != 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataWalletPoint>(CPacket& packet, CDataWalletPoint& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        return ::nPacket::Read(packet, d.m_unValue) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCharacterReleaseElement>(CPacket& packet, CDataCharacterReleaseElement& d) {
+    return ::nPacket::Read(packet, d.m_unReleaseElementNo) != 0;
+}
+
+template <> inline int nPacket::Read<CDataCharacterMessage>(CPacket& packet, CDataCharacterMessage& d) {
+    if (::nPacket::Read(packet, d.m_unMessageNo) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrMessage) != 0) {
+            if (::nPacket::Read(packet, d.m_unEmotion) != 0) {
+                return ::nPacket::Read(packet, d.m_bEmotoChat) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCharacterMsgSet>(CPacket& packet, CDataCharacterMsgSet& d) {
+    if (::nPacket::Read(packet, d.m_unSetNo) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrMsgSetName) != 0) {
+            return ::nPacket::Read(packet, d.m_CharacterMessageList) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataHistoryElement>(CPacket& packet, CDataHistoryElement& d) {
+    if (::nPacket::Read(packet, d.m_ucType) != 0) {
+        if (::nPacket::Read(packet, d.m_unTargetID) != 0) {
+            if (::nPacket::Read(packet, d.m_unParam) != 0) {
+                return ::nPacket::Read(packet, d.m_ullDateTime) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataMasterInfo>(CPacket& packet, CDataMasterInfo& d) {
+    if (::nPacket::Read(packet, d.m_unUniqueID) != 0) {
+        return ::nPacket::Read(packet, d.m_cMasterIndex) != 0;
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataShortCut>(CPacket& packet, CDataShortCut& d) {
+    if (::nPacket::Read(packet, d.m_unPageNo) != 0) {
+        if (::nPacket::Read(packet, d.m_unButtonNo) != 0) {
+            if (::nPacket::Read(packet, d.m_unShortcutID) != 0) {
+                if (::nPacket::Read(packet, d.m_unU32Data) != 0) {
+                    if (::nPacket::Read(packet, d.m_unF32Data) != 0) {
+                        return ::nPacket::Read(packet, d.m_ucExexType) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCommunicationShortCut>(CPacket& packet, CDataCommunicationShortCut& d) {
+    if (::nPacket::Read(packet, d.m_unPageNo) != 0) {
+        if (::nPacket::Read(packet, d.m_unButtonNo) != 0) {
+            if (::nPacket::Read(packet, d.m_ucType) != 0) {
+                if (::nPacket::Read(packet, d.m_ucCategory) != 0) {
+                    return ::nPacket::Read(packet, d.m_unId) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataCharacterLevelParam>(CPacket& packet, CDataCharacterLevelParam& d) {
+    if (::nPacket::Read(packet, d.m_usAttack) != 0) {
+        if (::nPacket::Read(packet, d.m_usMagAttack) != 0) {
+            if (::nPacket::Read(packet, d.m_usDefence) != 0) {
+                if (::nPacket::Read(packet, d.m_usMagDefence) != 0) {
+                    if (::nPacket::Read(packet, d.m_usStrength) != 0) {
+                        if (::nPacket::Read(packet, d.m_usDownPower) != 0) {
+                            if (::nPacket::Read(packet, d.m_usShakePower) != 0) {
+                                if (::nPacket::Read(packet, d.m_usStunPower) != 0) {
+                                    if (::nPacket::Read(packet, d.m_usConstitution) != 0) {
+                                        return ::nPacket::Read(packet, d.m_usGuts) != 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataEditParts>(CPacket& packet, CDataEditParts& d) {
+    if (::nPacket::Read(packet, d.m_unParamType) != 0) {
+        return ::nPacket::Read(packet, d.m_PartsIdList) != 0;
+    }
+    return 0;
 }

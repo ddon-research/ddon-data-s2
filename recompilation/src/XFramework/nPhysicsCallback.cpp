@@ -3,6 +3,7 @@
 #include <string.h>
 #include "nPhysicsCallback.h"
 #include "../MT/MtAllocator.h"
+#include "../MT/MtObject.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif

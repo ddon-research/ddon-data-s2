@@ -277,8 +277,7 @@ inline void* CDataEntryItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataEntryItem::CDataEntryItem() {
-    this->m_unID = 0;
+inline CDataEntryItem::CDataEntryItem() : m_unID(0u) {
     this->m_usBoardRequiredAvgItemRank = 0;
     this->m_usTimeOut = 0;
     this->m_unLeaderPartyId = 0;
@@ -313,8 +312,7 @@ inline void* CDataEntryRecruitData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataEntryRecruitData::CDataEntryRecruitData() {
-    this->m_usID = 0;
+inline CDataEntryRecruitData::CDataEntryRecruitData() : m_usID(static_cast<u16>(0)) {
 }
 
 inline void* CDataEntryRecruitJob::operator new(size_t sz, void* p_addr) {
@@ -359,4 +357,41 @@ inline MtAllocator* CDataEntryRecruitData::getAllocator() {
 
 inline MtAllocator* CDataEntryRecruitJob::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataEntryRecruitJob::DTI);
+}
+
+template <> inline int nPacket::Read<CDataEntryRecruitJob>(CPacket& packet, CDataEntryRecruitJob& d) {
+    return ::nPacket::Read(packet, d.m_ucjob) != 0;
+}
+
+template <> inline int nPacket::Read<CDataEntryRecruitData>(CPacket& packet, CDataEntryRecruitData& d) {
+    if (::nPacket::Read(packet, d.m_usID) != 0) {
+        return ::nPacket::Read(packet, d.m_EnableJobList) != 0;
+    }
+    return 0;
+}
+
+template <>
+inline int nPacket::Read<CDataEntryItemParam>(CPacket& packet, CDataEntryItemParam& d) {
+    if (::nPacket::Read(packet, d.m_bPasswordOn) != 0) {
+        if (::nPacket::Read(packet, d.m_bPawnOn) != 0) {
+            if (::nPacket::Read(packet, d.m_nBottomEntryJobLevel) != 0) {
+                if (::nPacket::Read(packet, d.m_nTopEntryJobLevel) != 0) {
+                    if (::nPacket::Read(packet, d.m_usRequiredItemRank) != 0) {
+                        if (::nPacket::Read(packet, d.m_ucItemRankType) != 0) {
+                            if (::nPacket::Read(packet, d.m_unItemRankCheckRoleType) != 0) {
+                                if (::nPacket::Read(packet, d.m_usMinEntryNum) != 0) {
+                                    if (::nPacket::Read(packet, d.m_usMaxEntryNum) != 0) {
+                                        if (::nPacket::Read(packet, d.m_wstrComment) != 0) {
+                                            return ::nPacket::Read(packet, d.m_EntryRecruitList) != 0;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

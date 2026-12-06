@@ -5,8 +5,10 @@ Online's PS4 build 02020005 (season 2): the
 resource classes' load and save graph, with the types they reach.
 
 - `src/`: the sources, in the original source tree's folders as DWARF
-  records them (`DD_ONLINE/`, `MT/`, `XFramework/`, `Middleware/`);
-  `src/generated/` holds the files DWARF gives no folder.
+  records them (`DD_ONLINE/`, `MT/`, `XFramework/`, `Middleware/`,
+  `PS4ENV/`, `ZLIB/`). `src/generated/` holds the files DWARF gives no source
+  folder: those whose types the PS4 SDK's headers declare, and those whose
+  types no file declares. `export.json`'s `files` gives each file's reason.
 - `scripts/`: one build script per platform.
 - `tests/`: the layout test.
 - `library/`: the load/save library, which loads and saves the game's
@@ -25,22 +27,22 @@ resource classes' load and save graph, with the types they reach.
 
 How much of the binary this reconstruction holds, counted when the export was made.
 
-- **Methods:** 56,418 of the 73,522 methods the sources define are rendered, with a body (77%); the binary has 81,692 functions with code. Rendered is the sum of the first five counts:
-  - proven: 27,115, equal to the binary by recompiling them with the game's own compiler release;
-  - approximate: 6,556, rendered from the binary but not proven equal to it;
-  - recorded: 1,684, written by hand and checked against the binary (1,478, and 47 instances of recorded templates) or by loading their resources' files (156), and 3 inline bodies placed in their class's header;
-  - empty: 2,416, where the binary's is a single return;
-  - no code in the binary: 18,647 (18,500 inline bodies checked where they are inlined, and 147 saves derived from a load);
-  - without a body: 17,104, of them 16,553 stubs and 551 not written.
+- **Methods:** 61,967 of the 79,232 methods the sources define are rendered, with a body (78%); the binary has 81,692 functions with code. Rendered is the sum of the first five counts:
+  - proven: 28,614, equal to the binary by recompiling them with the game's own compiler release;
+  - approximate: 6,605, rendered from the binary but not proven equal to it;
+  - recorded: 3,102, written by hand and checked against the binary (2,611, and 332 instances of recorded templates) or by loading their resources' files (156), and 3 inline bodies placed in their class's header;
+  - empty: 2,543, where the binary's is a single return;
+  - no code in the binary: 21,103 (20,956 inline bodies checked where they are inlined, and 147 saves derived from a load);
+  - without a body: 17,265, of them 16,690 stubs and 575 not written.
 - **Telling them apart:** an approximate body opens with the line `// Approximate from the ELF`, and a stub holds `DDON_STUB("…")` and nothing else; the other bodies carry no mark. `export.json`'s `methods` gives each method with code its tier by its address in the binary.
-- **Classes:** of the 10,855 classes with methods in the sources, 6,102 are complete (every method has a body, 56%), 2,908 partial and 1,845 left; the binary defines 19,734 classes.
+- **Classes:** of the 11,428 classes with methods in the sources, 6,471 are complete (every method has a body, 57%), 3,107 partial and 1,850 left; the binary defines 19,734 classes.
 - **Resources:** 288 of the 290 resource classes tested load every file of theirs (99%), of the 291 the sources hold; 245,509 of their 245,909 files load whole (99.8%). 65,575 files save back byte for byte through their class's own save, and 185,696 through a save derived from its load.
 
 ## Building
 
 Each script runs from a POSIX shell in this folder (`cd` to it first), and
 writes a static library and, on Linux and Windows, runs the tests. This export was built on all five
-routes below: Linux (clang 23), Windows (MSYS2's clang 23), WSL (clang 22), the PS4 with the
+routes below: Linux (clang 23), Windows (MSYS2's clang 23), WSL (clang 23), the PS4 with the
 Orbis SDK 12.000 and the PS4 with OpenOrbis. On Linux and Windows the tests passed, and so did the
 sample below on `base/scr/stage_list.slt`.
 
@@ -139,6 +141,12 @@ none; `isolate`, the library's default, runs each inner load in a child
 process first, so a stub or a trap inside it stays there and the root gets
 the placeholder. It needs `fork`: the Windows build
 answers `unsupported option`.
+
+The PC client wrote some classes' files in its 32-bit layout, and the PS4
+class's `load` would read such a file as its own layout. The library
+translates none of them: an inner resource of one of these classes (listed in
+`library/src/entry_classes.inc`) stops its load with a trap that names the
+file's extension.
 
 What a load runs, from the file to its inner resources (an arrow is a step
 in order; the three routes are `LoadOptions::inner`'s):

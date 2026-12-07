@@ -119,7 +119,7 @@ The enums are DWARF's ([all of them, with their values and the code that names e
 Putting the pieces together, each side decides its own part of a fight, as far as the evidence reaches.
 
 - **The client decides** a hit's damage, its reaction, its conditions and catches, from its own tables and the attack's; it decides when an enemy dies and tells the server. No packet carries a damage number.
-- **The server decides** what scales the client's numbers (the enemy's level, its named rates), whether a player's death costs a point, GP or a penalty, how long the penalty and the lantern last, and how revive points refill. The export defines 27 of the 29 death, revival and lantern packets it names (27 S2C, 2 C2S declared only); the C2S requests the client sends (`Send_C2S_CHARACTER_POINT_REVIVE_REQ`, ...) are in the ELF, but their classes are not in the export.
+- **The server decides** what scales the client's numbers (the enemy's level, its named rates), whether a player's death costs a point, GP or a penalty, how long the penalty and the lantern last, and how revive points refill. The export defines every death, revival and lantern packet, the requests the client sends (`C2S_CHARACTER_POINT_REVIVE_REQ`, ...) and the server's answers and notices ([the packets](../../reference/combat/packets.md)).
 - **Where the evidence stops:** the drivers are stubs, so the damage formula above is IDA's reading of one function, `calcDamage`; `calcFinalAttack`'s arithmetic, the order of the adjustments in `calcDamagePrepare` and the condition accumulation are named by DWARF's locals only. The banks `0x0000`, `0x2000`, `0x3000` and `0x4000` have no enum in DWARF, so their conditions are known by number.
 
 ## Two hits, table by table

@@ -56,7 +56,7 @@ The eight personas match the eight personalities: `cAIPawnTalkInfo::mPawnPersona
 
 ## The packets
 
-Every S2C packet name with `PAWN` or `PARTNER` that the exported headers mention (123), and 14 of the 97 C2S ones, grouped. The other 83 C2S names appear in the headers only as the game server's request functions, such as `cNetGameServer::Send_C2S_GET_MYPAWN_LIST_REQ()`, and are not listed. A name the export only mentions (a handler `OnPacket_...`, a forward declaration) shows *not defined in the export*: the export's headers reach 86 of DWARF's 528 C2S classes ([Network](../../explanation/architecture/network/index.md)).
+Every S2C packet class with `PAWN` or `PARTNER` in its name that the exported headers define (123), and 14 of the 85 C2S ones, grouped. The other 71 C2S classes, such as `C2S_GET_MYPAWN_LIST_REQ`, are defined in the export too ([`Protocol/UserSession/C2S.h`](/recompilation/src/DD_ONLINE/prog/Protocol/UserSession/C2S.h)) and are not listed; 12 more pawn requests, such as `cSeedGameSvConnection::Send_C2S_GET_NORA_PAWN_DATA_REQ()`, are only the game server's request functions, with no class in DWARF ([Network](../../explanation/architecture/network/index.md)).
 
 The members are those the export defines, less the three every S2C packet carries first (`m_usError : u16` at 0x8, `m_nResult : s32` at 0xc and `m_bIsReceived : bool` at 0x10): *(none)* marks a packet that carries only those, such as `S2C_CREATE_MYPAWN_RES`, whose answer is its `m_nResult`.
 

@@ -1,0 +1,23 @@
+sequenceDiagram
+    box The client
+        participant C as DDO.exe
+    end
+    box Servers, outside the client
+        participant D as Download server (DL)
+        participant L as Login server (addr, port)
+    end
+    Note over C: WinMain 0x8D9B20 copies addr, port, token, DL, LVer, RVer from the command line
+    Note over C: Game Start: title 0x417030 runs the check only when port is not 0
+    C->>D: GET DL + exe_version (0xA256C0)
+    D-->>C: two lines: launcher, game exe
+    Note over C: parser 0x8CED70: not exactly 2 valid lines gives H-16, and HTTP status 400 and up gives H-status
+    Note over C: isMatchGameApp 0x8D2180: line 2's version against the built-in 0x02030003, a different one asks for an update (message 15)
+    C->>D: GET DL + versionlist (0xA25720)
+    D-->>C: version:2 and a list of versions
+    Note over C: parser 0x8CF290: a header other than version:2 gives H-15. isUpdate 0x8D21A0: local dlinfo/versionlist below the last version asks for an update
+    C->>L: connect addr:port (0x417660 to 0x7412B0)
+    L-->>C: L2C_LOGIN_SERVER_CERT_NOTICE
+    C->>L: C2L_CLIENT_CHALLENGE_REQ: transport key, check fields
+    L-->>C: L2C_CLIENT_CHALLENGE_RES, under the transport key
+    Note over C: handler 0x73D1DE: src size must be 16, the decrypted check must read 0123456789abcdef, or else the receive loop returns 3001, shown as S-3001
+    C->>L: C2L_LOGIN_REQ with the token

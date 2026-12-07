@@ -26,4 +26,4 @@ Find where a client class is declared, what it derives from, and whether its met
     rg -n "public rTbl2<" recompilation/src/DD_ONLINE/prog
     ```
 
-If the search finds nothing, the class is outside the reconstruction's reach: it covers the classes the 291 resource classes reach, not the whole client.
+If the search finds nothing, the class is outside the reconstruction's reach: it covers the [closure](../reference/glossary.md#closure) of its [roots](../reference/glossary.md#root), the resource classes and the client's packet classes, not the whole client.

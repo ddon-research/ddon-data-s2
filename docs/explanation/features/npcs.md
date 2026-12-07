@@ -106,7 +106,7 @@ Putting the pieces together, each side decides its own part of an NPC, as far as
 
 - **The client decides** who every NPC is, what it offers, where it waits (the meeting places), what it says and which line fits the story: the ledger, the conversations and the situation windows are all files, and the talk's states run on the client.
 - **The server decides** none of that directly. No packet the exported headers name is about an NPC, so an NPC has no server-side state of its own. The server reaches an NPC only through what other features send: the quest flags and layout flags (which open a function and place an NPC), the cleared main quests (which move the situation windows), the cycle contents' periods, the clan's state, and the packets of each function once it opens (a shop's goods, an inn's price). *Inferred from the absence:* a server only has to keep those features' state for every NPC to behave as in the client; an NPC number in a request (a quest's talk check) is the client's report, not a server fact.
-- **Where the evidence stops:** the exported headers reach 86 of DWARF's 528 [C2S](../../reference/glossary.md#packet-direction) classes, so a C2S request naming an NPC could exist outside them; what `createUnit` and `applyNpcInfo` take from the ledger is in stubs.
+- **Where the evidence stops:** the exported headers define every [C2S](../../reference/glossary.md#packet-direction) and S2C class DWARF declares, and none has `NPC` in its name; what `createUnit` and `applyNpcInfo` take from the ledger is in stubs.
 
 ## Two NPCs, file by file
 

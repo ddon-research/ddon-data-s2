@@ -94,7 +94,7 @@ Putting the pieces together, each side decides its own part of the room, as far 
 
 - **The client decides** what furniture exists, which slot an item fills, where each object stands, what the cameras show, what the pawn wears in the room, the bath and bed, and how it moves.
 - **The server decides** what the character owns and has set (the furniture list), whether a layout is accepted (`S2C_FURNITURE_LAYOUT_RES`), the music, and whether the room is open: a quest result `resultReleaseMyRoom` asks the server (`reqMyRoomRelease`, a rendered body), and the check `checkIsReleaseMyRoom` reads `sQuestManagerExt::isEnableMyRoom` (a rendered body). The furniture rewards of achievements come with `S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES`. The ELF holds no server code.
-- **Where the evidence stops:** `setFurnitureLayout` and `changeFurniture` are stubs, so how the held list becomes the shown one is read from the names; the request packet's name is not in the exported headers (the [C2S](../../reference/glossary.md#packet-direction) side has 86 of DWARF's 528 classes there).
+- **Where the evidence stops:** `setFurnitureLayout` and `changeFurniture` are stubs, so how the held list becomes the shown one is read from the names. The request is `C2S_FURNITURE_LAYOUT_REQ` (`m_LayoutList`, a `CDataFurnitureLayoutData` per piece), which `cNetGameServer::setFurnitureLayout` sends through `Send_C2S_FURNITURE_LAYOUT_REQ` (a rendered body); its `ReadPacket` is a stub, so how the list is written on the wire is not read here.
 
 ## Two pieces, file by file
 

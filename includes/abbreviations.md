@@ -596,13 +596,13 @@
 
 *[census]: the resource census: for each of the 291 roots, its files in the PC client, how many load, and how many round-trip
 
-*[Closure]: the type closure of the roots: the roots and every class their declarations need, transitively
+*[Closure]: the type closure of the roots: the resource and packet classes and every class their declarations need, transitively
 
-*[Closures]: the type closure of the roots: the roots and every class their declarations need, transitively
+*[Closures]: the type closure of the roots: the resource and packet classes and every class their declarations need, transitively
 
-*[closure]: the type closure of the roots: the roots and every class their declarations need, transitively
+*[closure]: the type closure of the roots: the resource and packet classes and every class their declarations need, transitively
 
-*[closures]: the type closure of the roots: the roots and every class their declarations need, transitively
+*[closures]: the type closure of the roots: the resource and packet classes and every class their declarations need, transitively
 
 *[CU]: a compile unit: one .cpp file as DWARF records it
 
@@ -740,13 +740,13 @@
 
 *[resource-graphs]: the roots grouped into categories, with the links between them: the classes a class's members name in DWARF, and the files a file names
 
-*[Root]: one of the 291 resource classes the reconstruction starts from: the classes that load the client's files
+*[Root]: a class the reconstruction starts from: a resource class, one of the classes that load the client's files, or one of the client's packet classes
 
-*[Roots]: one of the 291 resource classes the reconstruction starts from: the classes that load the client's files
+*[Roots]: a class the reconstruction starts from: a resource class, one of the classes that load the client's files, or one of the client's packet classes
 
-*[root]: one of the 291 resource classes the reconstruction starts from: the classes that load the client's files
+*[root]: a class the reconstruction starts from: a resource class, one of the classes that load the client's files, or one of the client's packet classes
 
-*[roots]: one of the 291 resource classes the reconstruction starts from: the classes that load the client's files
+*[roots]: a class the reconstruction starts from: a resource class, one of the classes that load the client's files, or one of the client's packet classes
 
 *[Round trip]: a file loaded and saved again that comes out byte for byte the same
 

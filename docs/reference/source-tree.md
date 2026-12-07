@@ -3,7 +3,7 @@
 The client's source tree as its [DWARF](glossary.md#dwarf) records it, and where each part sits in this repository's reconstruction under [`recompilation/src/`](/recompilation/src/). Counts are compile units (CUs) in the PS4 [ELF](glossary.md#elf), build 02020005: 2,305 in all. Each CU's `DW_AT_comp_dir` and `DW_AT_name` give its place; the build root was `D:\publishDDO_PS4_02_02_Master\DDO_02_02\`. These are the build machine's paths as the compile units record them, Windows paths with backslashes; they are not paths in this repository, so the table's first column keeps that spelling and its last column links the folder of the reconstruction that holds each tree.
 
 !!! warning "Partial"
-    The reconstruction under [`recompilation/src/`](/recompilation/src/) covers the type closure of the 291 resource classes, not every CU: a CU's classes appear there when a resource class reaches them.
+    The reconstruction under [`recompilation/src/`](/recompilation/src/) covers the type [closure](glossary.md#closure) of its [roots](glossary.md#root), the resource classes and the client's packet classes, not every CU: a CU's classes appear there when a root reaches them.
 
 ## Trees
 

@@ -1,6 +1,6 @@
 # Enemy packets
 
-Every [packet](../glossary.md#packet) class of the exported headers (`Protocol/UserSession/S2C.h`, `C2S.h`) in this feature, with its members as [DWARF](../glossary.md#dwarf) names them, in their order. *Declared only* is a class the export names but does not define, since no root reaches it. The members' types are in the headers.
+Every [packet](../glossary.md#packet) class of the exported headers (`Protocol/UserSession/S2C.h`, `C2S.h`) in this feature, with its members as [DWARF](../glossary.md#dwarf) names them, in their order. The members' types are in the headers.
 
 | Packet | Members |
 | --- | --- |

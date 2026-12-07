@@ -65,14 +65,14 @@ The members are those the export defines, less the three every S2C packet carrie
 
 | Packet | Data members |
 | --- | --- |
-| `C2S_GET_PARTY_PAWN_DATA_REQ` | *(not defined in the export)* |
+| `C2S_GET_PARTY_PAWN_DATA_REQ` | `m_unCharacterId : u32`, `m_unPawnId : u32`, `m_bIsPawnProfile : b8` |
 | `S2C_CREATE_MYPAWN_RES` | *(none)* |
 | `S2C_DELETE_MYPAWN_RES` | *(none)* |
 | `S2C_EXTEND_MAIN_PAWN_SLOT_NTC` | `m_ucAddNum : u8`, `m_ucTotalNum : u8` |
 | `S2C_GET_MYPAWN_DATA_RES` | `m_unPawnID : u32`, `m_PawnInfo : CPawnInfo` |
 | `S2C_GET_MYPAWN_LIST_RES` | `m_PawnList : MtTypedArray<CDataPawnList>`, `m_PartnerInfo : CPartnerPawnData` |
-| `S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE` | *(not defined in the export)* |
-| `S2C_GET_PARTY_MYPAWN_CONTEXT_RES` | *(not defined in the export)* |
+| `S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE` | `m_unPawnID : u32`, `m_Context : CPartyContextPawn` |
+| `S2C_GET_PARTY_MYPAWN_CONTEXT_RES` | `m_unPawnID : u32`, `m_Context : CPartyContextPawn` |
 | `S2C_GET_PARTY_PAWN_DATA_RES` | `m_unCharacterId : u32`, `m_unPawnId : u32`, `m_PawnInfo : CPawnInfo` |
 | `S2C_JOIN_PARTY_MYPAWN_RES` | *(none)* |
 | `S2C_JOIN_PARTY_PAWN_NOTICE` | `m_PartyMember : CPartyMember` |
@@ -82,7 +82,7 @@ The members are those the export defines, less the three every S2C packet carrie
 
 | Packet | Data members |
 | --- | --- |
-| `C2S_RENT_REGISTERED_PAWN_REQ` | *(not defined in the export)* |
+| `C2S_RENT_REGISTERED_PAWN_REQ` | `m_ucSlotNo : u8`, `m_nRequestPawnId : s32`, `m_ullUpdated : u64`, `m_unRentalCost : u32` |
 | `S2C_DELETE_FAVORITE_PAWN_RES` | *(none)* |
 | `S2C_ENCOUNTER_PAWN_NOTICE` | `m_LayoutId : CStageLayoutID`, `m_info : CEncounterPawnInfo` |
 | `S2C_EXTEND_SUPPORT_PAWN_SLOT_NTC` | `m_ucAddNum : u8`, `m_ucTotalNum : u8` |
@@ -92,10 +92,10 @@ The members are those the export defines, less the three every S2C packet carrie
 | `S2C_GET_NORA_PAWN_DATA_RES` | `m_unPawnID : u32`, `m_PawnInfo : CNoraPawnInfo` |
 | `S2C_GET_NORA_PAWN_LIST_RES` | `m_NoraPawnList : MtTypedArray<CDataRegisterdPawnList>` |
 | `S2C_GET_OFFICIAL_PAWN_LIST_RES` | `m_OfficialPawnList : MtTypedArray<CDataRegisterdPawnList>` |
-| `S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE` | *(not defined in the export)* |
-| `S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES` | *(not defined in the export)* |
-| `S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES` | *(not defined in the export)* |
-| `S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES` | *(not defined in the export)* |
+| `S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE` | `m_unPawnID : u32`, `m_Context : CPartyContextPawn` |
+| `S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES` | `m_unPawnID : u32`, `m_Context : CPartyContextPawn` |
+| `S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES` | `m_unPawnID : u32`, `m_SetAcquirementParamList : MtTypedArray<CDataSetAcquirementParam>` |
+| `S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES` | `m_unPawnID : u32`, `m_NormalSkillList : MtTypedArray<CDataNormalSkillParam>`, `m_SetCustomSkillList : MtTypedArray<CDataSetAcquirementParam>`, `m_SetAbilityList : MtTypedArray<CDataSetAcquirementParam>` |
 | `S2C_GET_REGISTERED_PAWN_DATA_RES` | `m_unPawnID : u32`, `m_PawnInfo : CPawnInfo` |
 | `S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES` | `m_RegisterdPawnList : MtTypedArray<CDataRegisterdPawnList>` |
 | `S2C_GET_REGISTERED_PAWN_LIST_RES` | `m_RegisterdPawnList : MtTypedArray<CDataRegisterdPawnList>` |
@@ -126,7 +126,7 @@ The members are those the export defines, less the three every S2C packet carrie
 
 | Packet | Data members |
 | --- | --- |
-| `C2S_LOST_PAWN_WALLET_REVIVE_REQ` | *(not defined in the export)* |
+| `C2S_LOST_PAWN_WALLET_REVIVE_REQ` | `m_unPawnId : u32`, `m_ucType : u8`, `m_unReviveCost : u32` |
 | `S2C_GET_LOST_PAWN_LIST_RES` | `m_PawnList : MtTypedArray<CDataLostPawnList>` |
 | `S2C_LOST_PAWN_GOLDEN_REVIVE_RES` | `m_unPawnId : u32`, `m_ucGP : u8` |
 | `S2C_LOST_PAWN_POINT_REVIVE_RES` | `m_unPawnId : u32`, `m_ucRevivePoint : u8` |
@@ -142,13 +142,13 @@ The members are those the export defines, less the three every S2C packet carrie
 
 | Packet | Data members |
 | --- | --- |
-| `C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ` | *(not defined in the export)* |
-| `S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE` | *(not defined in the export)* |
-| `S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE` | *(not defined in the export)* |
-| `S2C_PAWN_DUNGEON_NOTICE` | *(not defined in the export)* |
-| `S2C_PAWN_DUNGEON_PLAY_START_NOTICE` | *(not defined in the export)* |
+| `C2S_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_REQ` | `m_unPawnRewardBoxId : u32`, `m_GatheringItemGetRequestList : MtTypedArray<CDataGatheringItemGetRequest>` |
+| `S2C_PAWN_DUNGEON_BATTLE_FAIL_NOTICE` | `m_unGroupId : u32` |
+| `S2C_PAWN_DUNGEON_BATTLE_SUCCESS_NOTICE` | `m_unGroupId : u32`, `m_unPoint : u32` |
+| `S2C_PAWN_DUNGEON_NOTICE` | `m_PawnDungeonNoticeDataList : MtTypedArray<CDataPawnDungeonNoticeData>`, `m_QuestContentsSituationInfoDetailList : MtTypedArray<CDataQuestContentsSituationInfoDetail>` |
+| `S2C_PAWN_DUNGEON_PLAY_START_NOTICE` | `m_PawnDungeonPlayStartData : CPawnDungeonPlayStartData` |
 | `S2C_PAWN_DUNGEON_REWARD_LIST_RES` | `m_PawnDungeonRewardList1 : CPawnDungeonReward`, `m_PawnDungeonRewardList2 : CPawnDungeonReward` |
-| `S2C_PAWN_DUNGEON_REWARD_SELECT_RES` | *(not defined in the export)* |
+| `S2C_PAWN_DUNGEON_REWARD_SELECT_RES` | *(none)* |
 | `S2C_PAWN_EXPEDITION_CANCEL_SALLY_RES` | *(none)* |
 | `S2C_PAWN_EXPEDITION_CHANGE_GOLDEN_SALLY_RES` | *(none)* |
 | `S2C_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_RES` | *(none)* |
@@ -164,12 +164,12 @@ The members are those the export defines, less the three every S2C packet carrie
 
 | Packet | Data members |
 | --- | --- |
-| `C2S_LEARN_PAWN_ABILITY_REQ` | *(not defined in the export)* |
-| `C2S_LEARN_PAWN_NORMAL_SKILL_REQ` | *(not defined in the export)* |
-| `C2S_LEARN_PAWN_SKILL_REQ` | *(not defined in the export)* |
-| `C2S_SET_OFF_PAWN_SKILL_REQ` | *(not defined in the export)* |
-| `C2S_SET_PAWN_ABILITY_REQ` | *(not defined in the export)* |
-| `C2S_SET_PAWN_SKILL_REQ` | *(not defined in the export)* |
+| `C2S_LEARN_PAWN_ABILITY_REQ` | `m_unPawnID : u32`, `m_unAbilityID : u32`, `m_ucAbilityLv : u8` |
+| `C2S_LEARN_PAWN_NORMAL_SKILL_REQ` | `m_unPawnID : u32`, `m_ucJob : u8`, `m_unSkillNo : u32` |
+| `C2S_LEARN_PAWN_SKILL_REQ` | `m_unPawnID : u32`, `m_ucJob : u8`, `m_unSkillID : u32`, `m_ucSkillLv : u8` |
+| `C2S_SET_OFF_PAWN_SKILL_REQ` | `m_unPawnID : u32`, `m_ucJob : u8`, `m_ucSlotNo : u8` |
+| `C2S_SET_PAWN_ABILITY_REQ` | `m_unPawnID : u32`, `m_ucJob : u8`, `m_ucSlotNo : u8`, `m_unAbilityID : u32`, `m_ucAbilityLv : u8` |
+| `C2S_SET_PAWN_SKILL_REQ` | `m_unPawnID : u32`, `m_ucJob : u8`, `m_ucSlotNo : u8`, `m_unSkillID : u32`, `m_ucSkillLv : u8` |
 | `S2C_GET_PAWN_ABILITY_COST_RES` | `m_unPawnID : u32`, `m_unCostMax : u32` |
 | `S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES` | `m_unPawnID : u32`, `m_LearnedAcquirementParamList : MtTypedArray<CDataLearnedAcquirementParam>` |
 | `S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES` | `m_unPawnID : u32`, `m_NormalSkillParamList : MtTypedArray<CDataNormalSkillParam>` |
@@ -196,7 +196,7 @@ The members are those the export defines, less the three every S2C packet carrie
 
 | Packet | Data members |
 | --- | --- |
-| `C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ` | *(not defined in the export)* |
+| `C2S_CHANGE_PAWN_EQUIP_JOB_ITEM_REQ` | `m_unPawnID : u32`, `m_ChangeCharacterEquipJobItemList : MtTypedArray<CDataChangeEquipJobItem>` |
 | `S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE` | `m_unCharacterID : u32`, `m_unPawnID : u32`, `m_EquipJobItemList : MtTypedArray<CDataEquipJobItem>` |
 | `S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES` | `m_unResult : u32`, `m_unPawnID : u32`, `m_EquipJobItemList : MtTypedArray<CDataEquipJobItem>` |
 | `S2C_CHANGE_PAWN_EQUIP_NOTICE` | `m_unCharacterID : u32`, `m_unPawnID : u32`, `m_EquipItemList : MtTypedArray<CDataEquipItemInfo>`, `m_VisualEquipItemList : MtTypedArray<CDataEquipItemInfo>` |
@@ -217,9 +217,9 @@ The members are those the export defines, less the three every S2C packet carrie
 
 | Packet | Data members |
 | --- | --- |
-| `C2S_SET_PAWN_PROFILE_REQ` | *(not defined in the export)* |
-| `C2S_UPDATE_PAWN_EDIT_PARAM_REQ` | *(not defined in the export)* |
-| `C2S_UPDATE_PAWN_REACTION_LIST_REQ` | *(not defined in the export)* |
+| `C2S_SET_PAWN_PROFILE_REQ` | `m_unPawnId : u32`, `m_ProfileInfo : CArisenProfile`, `m_wstrComment : MtString` |
+| `C2S_UPDATE_PAWN_EDIT_PARAM_REQ` | `m_ucSlotNo : u8`, `m_ucUpdateType : u8`, `m_EditInfo : CEditInfo` |
+| `C2S_UPDATE_PAWN_REACTION_LIST_REQ` | `m_unPawnID : u32`, `m_PawnReactionList : MtTypedArray<CDataPawnReaction>` |
 | `S2C_GET_PAWN_HISTORY_INFO_NTC` | `m_unCharacterId : u32`, `m_unPawnId : u32`, `m_PawnHistoryList : MtTypedArray<CDataPawnHistory>` |
 | `S2C_GET_PAWN_HISTORY_LIST_RES` | `m_PawnHistoryList : MtTypedArray<CDataPawnHistory>` |
 | `S2C_GET_PAWN_PROFILE_NOTICE` | `m_unCharacterId : u32`, `m_unPawnId : u32`, `m_PawnProfile : CPawnProfile` |
@@ -241,4 +241,4 @@ The members are those the export defines, less the three every S2C packet carrie
 | `S2C_GP_SHOP_CAN_BUY_PAWN_RES` | `m_unResult : u32`, `m_bCanBuy : b8`, `m_unLineupId : u32` |
 | `S2C_GP_SHOP_CAN_BUY_PAWN_VOICE_RES` | `m_unResult : u32`, `m_bCanBuy : b8`, `m_unLineupId : u32` |
 | `S2C_GP_SHOP_GET_PAWN_LINEUP_RES` | `m_unResult : u32`, `m_Items : MtTypedArray<CDataGPShopLineupElementPawn>` |
-| `S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES` | *(not defined in the export)* |
+| `S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES` | `m_unResult : u32`, `m_Items : MtTypedArray<CDataGPShopLineupElementPawnVoice>` |

@@ -4,7 +4,9 @@
 # reconstructor nor draw.io is needed), no project-internal mention in the pages
 # (validate_internals.py), the source links (source_links.py: its cases, then every link to a
 # source file and every line it names), the hover abbreviations (abbreviations.py: its cases, then
-# includes/abbreviations.md against the glossary it is generated from), then the strict, clean
+# includes/abbreviations.md against the glossary it is generated from), the export totals
+# (export_totals.py: its cases, then includes/export-totals.md against recompilation/export.json),
+# then the strict, clean
 # Zensical build, run through source_links.py, which turns those links into GitHub addresses at
 # the commit built.
 #
@@ -154,6 +156,13 @@ zensical_build() {
   }
 }
 
+# The export totals' cases, and the Home and About pages' paragraph against the export's record.
+export_totals() {
+  cd "$root"
+  uv run --project "$here" --no-sync python -m unittest -q tools.docs.test_export_totals
+  uv run --project "$here" --no-sync python -m tools.docs.export_totals --check
+}
+
 # The source links' cases and check, from the root, where their module is imported.
 source_links() {
   cd "$root"
@@ -179,6 +188,7 @@ if [ "$mode" != build ]; then
   step "internals" 120 uv run --project "$here" --no-sync python "$here/validate_internals.py"
   step "source links" 120 source_links
   step "abbreviations" 60 abbreviations
+  step "export totals" 60 export_totals
 fi
 [ "$mode" = quick ] && exit 0
 step "zensical build" 600 zensical_build

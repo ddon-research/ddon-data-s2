@@ -4,8 +4,8 @@ Every [packet](../glossary.md#packet) class of the exported headers (`Protocol/U
 
 | Packet | Members |
 | --- | --- |
-| `C2S_LOST_PAWN_WALLET_REVIVE_REQ` | (declared only) |
-| `C2S_STAY_PENALTY_HEAL_INN_REQ` | (declared only) |
+| `C2S_LOST_PAWN_WALLET_REVIVE_REQ` | `m_usError`, `m_unPawnId`, `m_ucType`, `m_unReviveCost`, `m_bIsReceived` |
+| `C2S_STAY_PENALTY_HEAL_INN_REQ` | `m_usError`, `m_unPrice`, `m_unHpMax`, `m_PawnHpMaxList`, `m_bIsReceived` |
 | `S2C_CHARACTER_GOLDEN_REVIVE_RES` | `m_usError`, `m_nResult`, `m_unGP`, `m_bIsReceived` |
 | `S2C_CHARACTER_PENALTY_REVIVE_RES` | `m_usError`, `m_nResult`, `m_bIsReceived` |
 | `S2C_CHARACTER_POINT_REVIVE_RES` | `m_usError`, `m_nResult`, `m_ucRevivePoint`, `m_bIsReceived` |

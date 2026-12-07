@@ -49,6 +49,10 @@ DATED = {
     "readme.adoc": "the README points to Home for the numbers and may give the same date",
 }
 
+# The included paragraph of the reconstruction's totals (export_totals.py), which names its date:
+# only the dated pages include it.
+DATED_SNIPPET = "export-totals.md"
+
 # Files a running rewrite still holds; each entry goes when that rewrite lands.
 PENDING = {}
 
@@ -71,6 +75,8 @@ def findings(path, text):
         return []
     found = []
     for number, line in enumerate(text.splitlines(), 1):
+        if DATED_SNIPPET in line and rel not in DATED:
+            found.append(f"{rel}:{number}: the dated totals, `{DATED_SNIPPET}`: link the Home page for them")
         for name, pattern in PATTERNS:
             if name == "a date" and rel in DATED:
                 continue

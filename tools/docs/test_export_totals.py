@@ -1,0 +1,87 @@
+"""The export totals' cases, one row per class: the paragraph a record gives, and the check
+against a missing, stale or current file.
+
+Run from the repository's root:
+    uv run --project tools/docs --locked python -m unittest tools.docs.test_export_totals
+"""
+
+import contextlib
+import copy
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.docs import export_totals as et
+
+MODULE = "tools.docs.export_totals"
+RECORD = {
+    "verification": {"golden": "golden/x", "date": "2026-01-02"},
+    "progress": {
+        "methods": {"rendered": 61967, "defined": 79232, "stubs": 16690, "not_written": 575},
+        "resources": {"roots": 290},
+    },
+}
+
+
+def run(root: Path, argv: list[str]) -> int:
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        return et.main(argv, root, MODULE)
+
+
+class Paragraph(unittest.TestCase):
+    def test_states_every_figure_of_the_record(self):
+        text = et.render(et.totals(RECORD), MODULE)
+        for figure in ("`golden/x`", "2026-01-02", "61,967", "79,232", "(78%)", "16,690", "575", "290"):
+            with self.subTest(figure=figure):
+                self.assertIn(figure, text)
+
+    def test_percent_rounds(self):
+        for rendered, defined, percent in ((1, 3, 33), (2, 3, 67), (0, 5, 0), (5, 5, 100)):
+            with self.subTest(rendered=rendered, defined=defined):
+                record = copy.deepcopy(RECORD)
+                record["progress"]["methods"].update(rendered=rendered, defined=defined)
+                self.assertEqual(et.totals(record).percent, percent)
+
+    def test_a_missing_field_is_malformed(self):
+        for path in (("verification", "date"), ("progress", "methods"), ("progress", "resources")):
+            with self.subTest(path=path):
+                record = copy.deepcopy(RECORD)
+                del record[path[0]][path[1]]
+                with self.assertRaises(et.Malformed):
+                    et.totals(record)
+
+
+class Check(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        (self.root / "recompilation").mkdir()
+        (self.root / "includes").mkdir()
+        (self.root / et.RECORD).write_text(json.dumps(RECORD), encoding="utf-8")
+
+    def test_the_check(self):
+        cases = (
+            ("missing", None, 1),
+            ("stale", "written by hand\n", 1),
+            ("current", et.render(et.totals(RECORD), MODULE), 0),
+        )
+        for name, written, code in cases:
+            with self.subTest(name):
+                output = self.root / et.OUTPUT
+                output.unlink(missing_ok=True)
+                if written is not None:
+                    output.write_text(written, encoding="utf-8")
+                self.assertEqual(run(self.root, ["--check"]), code)
+
+    def test_write_then_check_passes(self):
+        self.assertEqual(run(self.root, []), 0)
+        self.assertEqual(run(self.root, ["--check"]), 0)
+
+    def test_a_malformed_record_fails(self):
+        (self.root / et.RECORD).write_text("{}", encoding="utf-8")
+        self.assertEqual(run(self.root, ["--check"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

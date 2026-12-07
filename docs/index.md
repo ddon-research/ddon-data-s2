@@ -3,7 +3,9 @@
 These pages describe the Dragon's Dogma Online client itself: how the PS4 build 02020005 is put together, which framework owns which concern, how a frame runs, and how the client loads its resource files; what each of the game's features (quests, pawns, items, parties and the rest) holds and reads; and, for lookup, the class behind each kind of file, the meaning of the fields inside it, and the name behind an id. They are for reverse engineers and C++ programmers who want to read or reuse the reconstructed client. Start with [About these docs](about.md) for the conventions, then the [architecture overview](explanation/architecture/index.md).
 
 !!! warning "Partial"
-    The reconstruction is not complete. The reconstruction these pages describe, of 2026-11-30, covers the type closure of the 291 resource classes, not the whole executable, and gives a body to 56,418 of its 73,522 method definitions (77%); 16,553 methods with code are [stubs](reference/glossary.md#stub). Each page says what its subsystem has and lacks.
+    The reconstruction is not complete, and covers the type closure of its roots, not the whole executable: the resource classes and the client's packet classes (the exported `Protocol/UserSession/C2S.h` and `S2C.h` define every one of DWARF's 528 client-to-server and 781 server-to-client classes). Each page says what its subsystem has and lacks.
+
+    --8<-- "export-totals.md"
 
 ## Three homes
 

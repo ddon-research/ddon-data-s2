@@ -4,11 +4,11 @@ Every [packet](../glossary.md#packet) class of the exported headers (`Protocol/U
 
 | Packet | Members |
 | --- | --- |
-| `C2S_ENEMY_BREAK_REGION_NTC` | (declared only) |
-| `C2S_ENEMY_GROUP_ENTRY_NOTICE` | (declared only) |
-| `C2S_ENEMY_GROUP_LEAVE_NOTICE` | (declared only) |
-| `C2S_ENEMY_KILL_REQ` | (declared only) |
-| `C2S_GET_ENEMY_SET_LIST_REQ` | (declared only) |
+| `C2S_ENEMY_BREAK_REGION_NTC` | `m_usError`, `m_LayoutId`, `m_unSetId`, `m_unRegionNo`, `m_bIsReceived` |
+| `C2S_ENEMY_GROUP_ENTRY_NOTICE` | `m_usError`, `m_LayoutId`, `m_bIsReceived` |
+| `C2S_ENEMY_GROUP_LEAVE_NOTICE` | `m_usError`, `m_LayoutId`, `m_bIsReceived` |
+| `C2S_ENEMY_KILL_REQ` | `m_usError`, `m_LayoutId`, `m_unSetId`, `m_unInnerId`, `m_dDropPosX`, `m_fDropPosY`, `m_dDropPosZ`, `m_bIsNoBattleReword`, `m_unRegionFlag`, `m_bIsReceived` |
+| `C2S_GET_ENEMY_SET_LIST_REQ` | `m_usError`, `m_LayoutId`, `m_ucSubGroupId`, `m_bIsReceived` |
 | `S2C_DEBUG_ENEMY_SET_PRESET_FIX_RES` | `m_usError`, `m_nResult`, `m_bIsReceived` |
 | `S2C_ENCOUNTER_PAWN_NOTICE` | `m_usError`, `m_LayoutId`, `m_info`, `m_bIsReceived` |
 | `S2C_ENEMY_BREAK_REGION_NTC` | `m_usError`, `m_LayoutId`, `m_unSetId`, `m_unRegionNo`, `m_bIsReceived` |

@@ -54,6 +54,7 @@ nav = [
     { "Game logic" = "explanation/architecture/game-logic.md" },
     { "Network" = [
       { "About the network" = "explanation/architecture/network/index.md" },
+      { "Starting the game" = "explanation/architecture/network/start.md" },
       { "The connection" = "explanation/architecture/network/connection.md" },
       { "Packets and requests" = "explanation/architecture/network/packets.md" },
     ] },

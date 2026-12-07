@@ -1,0 +1,25 @@
+stateDiagram-v2
+    [*] --> FetchExeVersion: Game Start, port not 0
+    FetchExeVersion --> ParseExeVersion: HTTP 200
+    FetchExeVersion --> H_status: HTTP 400 and up
+    FetchExeVersion --> M_code: no connection
+    ParseExeVersion --> CompareGameVersion: exactly 2 valid lines
+    ParseExeVersion --> H16: any other count
+    CompareGameVersion --> FetchVersionlist: line 2 equals the built-in version
+    CompareGameVersion --> Update: different
+    FetchVersionlist --> CompareLocal: header version:2
+    FetchVersionlist --> H15: other header
+    CompareLocal --> Connect: local not below the last version
+    CompareLocal --> Update: local below it
+    Connect --> Challenge: CERT notice, then the challenge request
+    Challenge --> Login: RES echoes 16 bytes that decrypt to the compare string
+    Challenge --> S3001: src size not 16, or another check text
+    Login --> CharacterSelection: settings, error list, GP course, character list (observed in a run)
+    CharacterSelection --> [*]
+    H_status: H-status (H-404)
+    M_code: M-10072EFD
+    H16: H-16
+    H15: H-15
+    Update: message 15, update and exit
+    S3001: S-3001
+    class H_status, M_code, H16, H15, S3001, Update refused

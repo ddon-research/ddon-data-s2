@@ -7,6 +7,7 @@ How the client talks to its servers, as a whole: three layers of networking, two
 
 ## The section
 
+- [Starting the game](start.md): the command line, the download check of the client's version at Game Start, the error codes a start shows, and the login connection's challenge.
 - [The connection](connection.md): a connection's states, the framing of what goes over the socket, the Camellia encryption and its keys, the handshake, and the receive and send loops.
 - [Packets and requests](packets.md): the packet classes and their numbers, how a received packet reaches its handler, how the game sends a request and waits for its answer, and which packets serve which feature.
 

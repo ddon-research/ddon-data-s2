@@ -3,7 +3,7 @@
 What the client does between its start and its first login packet: how it reads its command line, how it checks its own version against a download server before it connects, which error code each failed check shows, and how the login connection's challenge is checked. It belongs to the [Network](index.md) section; [The connection](connection.md) explains the transport underneath.
 
 !!! warning "Partial"
-    This page describes the [PC client](../../../reference/glossary.md#pc-client), build 02030004, whose start differs from the PS4 build's in a few checks. Its addresses are those of the unpacked `DDO.exe` (image base 0x400000), read in IDA's disassembly, which only corroborates; the names come from the [PS4 client](../../../reference/glossary.md#ps4-client)'s [DWARF](../../../reference/glossary.md#dwarf) wherever the PS4 code is the same function. A real 2.3 client has been run against a server through the download check and the certificate notice, as the sections below say; the challenge's password check is read from the code only, and no real client has passed it yet.
+    This page describes the [PC client](../../../reference/glossary.md#pc-client), build 02030004, whose start differs from the PS4 build's in a few checks. Its addresses are those of the unpacked `DDO.exe` (image base 0x400000), read in IDA's disassembly, which only corroborates; the names come from the [PS4 client](../../../reference/glossary.md#ps4-client)'s [DWARF](../../../reference/glossary.md#dwarf) wherever the PS4 code is the same function. A real 2.3 client has been run against a server through the download check, the certificate notice and the challenge, up to its character list, as the sections below say.
 
 ## The overview
 
@@ -132,7 +132,7 @@ The response's handler, `nLoginSession::CPacket_CERT_CLIENT_CHALLENGE_RES` (regi
 2. it copies `m_ucPasswordEncSize` bytes of `m_ucPasswordEnc` (0x73D1E9–0x73D21E) and decrypts them with the same check cipher that encrypted the request (`sub_11583F0`, 0x73D242);
 3. it compares 16 bytes of the result with `0123456789abcdef` (0x73D247–0x73D2A1): a match returns 1, a mismatch 0.
 
-The server needs no key to pass this: a response that echoes the request's three check fields decrypts, in the client, to the client's own plaintext. The season 3 client's handler (`sub_886970`) makes the same check. *This check is read from the code; no real client has passed it yet.*
+The server needs no key to pass this: a response that echoes the request's three check fields decrypts, in the client, to the client's own plaintext. The season 3 client's handler (`sub_886970`) makes the same check. A real client run confirmed it: answered with the echo, the client accepted the response and went on to log in.
 
 The game server's connection checks its own challenge response the same way, at 0x68AD0F (size at 0x68ADA1, decryption at 0x68AE05, comparison at 0x68AE15, with its cipher at offset 0x20E8).
 
@@ -140,7 +140,7 @@ The game server's connection checks its own challenge response the same way, at 
 
 The receive loop calls each packet's handler through its table (0x89E569). When a handler returns 0 (0x89E57A), the loop returns 0xBB9, 3001 (0x89E64E), and the player sees S-3001. So S-3001 is a rejected packet, not a network failure: a real client run that received a response with all three check fields at 0 closed the connection about 10 ms later. The same 3001 comes from any handler that returns 0, and from a command past the end of the handler table ([Receiving](connection.md#receiving)).
 
-After an accepted response the handler sets the state 2 and the login continues: the client sends its login request with the token (0xA9A7F0 → 0x738660) *(inferred: the step from state 2 to that send was not traced)*.
+After an accepted response the handler sets the state 2 and the login continues: the client sends its login request with the token (0xA9A7F0 → 0x738660; the step from state 2 to that send was not traced in the code). A real client run shows what follows on the login connection: the login request, then the requests for the login settings, the error message list, the GP course and the character list, with a ping among them, which brought the client to its character selection.
 
 ## What is still unknown
 

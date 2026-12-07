@@ -21,3 +21,10 @@ sequenceDiagram
     L-->>C: L2C_CLIENT_CHALLENGE_RES, under the transport key
     Note over C: handler 0x73D1DE: src size must be 16, the decrypted check must read 0123456789abcdef, or else the receive loop returns 3001, shown as S-3001
     C->>L: C2L_LOGIN_REQ with the token
+    Note over C,L: observed in a real client run, from here to the character list
+    C->>L: C2L_GET_LOGIN_SETTING_REQ
+    C->>L: C2L_GET_ERROR_MESSAGE_LIST_REQ
+    C->>L: C2L_GP_COURSE_GET_INFO_REQ
+    C->>L: C2L_GET_CHARACTER_LIST_REQ
+    C->>L: C2L_PING_REQ
+    Note over C: character selection

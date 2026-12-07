@@ -14,7 +14,8 @@ stateDiagram-v2
     Connect --> Challenge: CERT notice, then the challenge request
     Challenge --> Login: RES echoes 16 bytes that decrypt to the compare string
     Challenge --> S3001: src size not 16, or another check text
-    Login --> [*]
+    Login --> CharacterSelection: settings, error list, GP course, character list (observed in a run)
+    CharacterSelection --> [*]
     H_status: H-status (H-404)
     M_code: M-10072EFD
     H16: H-16

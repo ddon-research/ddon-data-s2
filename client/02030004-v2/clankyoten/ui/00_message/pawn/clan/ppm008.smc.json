@@ -1,0 +1,142 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 20384,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20385,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20386,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20387,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20388,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20389,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20390,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20391,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20392,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20393,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20394,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20395,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20396,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20397,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20398,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20399,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20400,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 20401,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 2,
+     "field_area_id_name": "Mergoda Lower Level",
+     "marker_info_list": [
+      {
+       "pos": [8627.126, -635.0176, -17555.791],
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2760.3804, 880.7114, -205.4429],
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [10273.339, -16496.191, -21966.19],
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "group_no": 0,
+       "unique_id": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

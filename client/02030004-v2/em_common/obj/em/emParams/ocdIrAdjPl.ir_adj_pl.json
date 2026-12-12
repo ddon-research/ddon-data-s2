@@ -1,0 +1,128 @@
+{
+ "class": "rOcdIrAdjPL",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "ocd_ir_adj_p_l": {
+    "V1": {
+     "records": [
+      {
+       "item_lank": 1,
+       "ocd_rank": 1.0
+      },
+      {
+       "item_lank": 2,
+       "ocd_rank": 2.0
+      },
+      {
+       "item_lank": 3,
+       "ocd_rank": 3.0
+      },
+      {
+       "item_lank": 4,
+       "ocd_rank": 4.0
+      },
+      {
+       "item_lank": 5,
+       "ocd_rank": 5.0
+      },
+      {
+       "item_lank": 6,
+       "ocd_rank": 6.0
+      },
+      {
+       "item_lank": 7,
+       "ocd_rank": 7.0
+      },
+      {
+       "item_lank": 8,
+       "ocd_rank": 8.0
+      },
+      {
+       "item_lank": 9,
+       "ocd_rank": 9.0
+      },
+      {
+       "item_lank": 10,
+       "ocd_rank": 10.0
+      },
+      {
+       "item_lank": 11,
+       "ocd_rank": 11.0
+      },
+      {
+       "item_lank": 12,
+       "ocd_rank": 12.0
+      },
+      {
+       "item_lank": 13,
+       "ocd_rank": 13.0
+      },
+      {
+       "item_lank": 26,
+       "ocd_rank": 14.0
+      },
+      {
+       "item_lank": 41,
+       "ocd_rank": 15.0
+      },
+      {
+       "item_lank": 56,
+       "ocd_rank": 16.0
+      },
+      {
+       "item_lank": 71,
+       "ocd_rank": 17.0
+      },
+      {
+       "item_lank": 86,
+       "ocd_rank": 18.0
+      },
+      {
+       "item_lank": 101,
+       "ocd_rank": 19.0
+      },
+      {
+       "item_lank": 116,
+       "ocd_rank": 20.0
+      },
+      {
+       "item_lank": 131,
+       "ocd_rank": 21.0
+      },
+      {
+       "item_lank": 146,
+       "ocd_rank": 22.0
+      },
+      {
+       "item_lank": 161,
+       "ocd_rank": 23.0
+      },
+      {
+       "item_lank": 176,
+       "ocd_rank": 24.0
+      },
+      {
+       "item_lank": 191,
+       "ocd_rank": 25.0
+      },
+      {
+       "item_lank": 206,
+       "ocd_rank": 26.0
+      },
+      {
+       "item_lank": 221,
+       "ocd_rank": 27.0
+      },
+      {
+       "item_lank": 236,
+       "ocd_rank": 28.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

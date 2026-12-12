@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "こんにちは、覚者さま\r\n何かご用がありましたら、お申し付けください",
+      "はい、覚者さま\r\n本日も、お気をつけて行ってらっしゃいませ",
+      "覚者さま――\r\nやはり冒険は――ポーンを同行させるより\r\n覚者同士で助け合う方が好ましいのでしょうか？",
+      "ポーンの雇用は、リムストーンからどうぞ！\r\n覚者さまからのお誘い、お待ちしておりますね",
+      "クラン拠点の賑わいは、\r\n覚者の自室とはまた違う良さがありますね"
+     ]
+    }
+   }
+  }
+ }
+}

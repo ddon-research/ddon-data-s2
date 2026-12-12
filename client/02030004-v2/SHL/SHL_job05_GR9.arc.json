@@ -1,0 +1,56 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\pl\\pl000000\\param\\shellparam\\job05",
+   "type_id": 844803237,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_04\\wave\\shl_job05_cs04_start",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_04\\wave\\shl_job05_cs04_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_04\\wave\\shl_job05_cs04_start_add",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_04\\wave\\shl_job05_cs04_end",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_04\\shl_job_05_cs_04",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_norm\\wave\\shl_job05_gauge_used_add",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_norm\\shl_job_05_norm",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_04\\shl_job_05_cs_04",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job05\\cs04\\cs04",
+   "type_id": 429676224,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "class": "rDDOModelMontage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model_montage": {
+    "V10": {
+     "model_type": 0,
+     "color_num": 1,
+     "material_num": 2,
+     "other": {
+      "swing": false,
+      "dummy": 0
+     },
+     "parts": [
+      {
+       "no": 120,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 121,
+       "part_type": 2,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 122,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      }
+     ],
+     "mindex": [0],
+     "montages": [
+      {
+       "kind": [255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 0,
+       "model_color": 0
+      }
+     ],
+     "color": [
+      {
+       "specular": [0.5, 0.5, 0.5],
+       "reflective": [1.0, 1.0, 1.0],
+       "colormask1": [0.442827, 0.408654, 0.591346, 1.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.125286, 0.1196, 0.1404, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [0.98, 0.82, 0.82],
+       "reflective": [0.272373, 0.272373, 0.272373],
+       "colormask1": [0.532194, 0.55474, 0.567806, 1.0],
+       "colormask2": [0.874525, 0.0, 0.0, 1.0],
+       "colormask3": [0.6465, 0.6535, 0.652601, 1.0],
+       "index": 1
+      }
+     ],
+     "hide": [167],
+     "se": [
+      {
+       "sound_type": 0
+      }
+     ],
+     "body": [
+      {
+       "shake_bust": false
+      }
+     ],
+     "expression": [
+      {
+       "play_expression": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

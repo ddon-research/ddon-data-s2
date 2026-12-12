@@ -1,0 +1,24 @@
+enriched	116
+class	rAIPawnEmParam	1
+class	rAISensor	1
+class	rChildRegionStatusParam	1
+class	rEffectAnim	8
+class	rEffectList	2
+class	rEffectProvider	1
+class	rHumanEnemyParam	1
+class	rMagicChantParam	1
+class	rMaterial	9
+class	rModel	9
+class	rMotionList	3
+class	rMotionParam	3
+class	rObjCollision	1
+class	rOcdStatusParamRes	1
+class	rParentRegionStatusParam	1
+class	rShlParamList	1
+class	rSoundBank	3
+class	rSoundMotionSe	1
+class	rSoundRequest	3
+class	rSoundSourceMSADPCM	23
+class	rTexture	32
+class	rkThinkData	1
+exported	107

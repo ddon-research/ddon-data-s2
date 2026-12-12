@@ -1,0 +1,42 @@
+enriched	1503
+unnamed	quest	0	126	lot\st0960_00m00n\scr\st0960\etc\st0960_00m00n_p50.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+unnamed	npc	0	1	st0960\ui\00_message\examine_message\stage\stage_examine_st0960.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	area	23	1	st0960\scr\st0960\etc\st0960.sca	data.class.stage_custom.V9.areas[0].area_no
+unnamed	area	26	2	st0960\scr\st0960\etc\st0960.sca	data.class.stage_custom.V9.areas[3].area_no
+unnamed	area	28	1	st0960\scr\st0960\etc\st0960.sca	data.class.stage_custom.V9.areas[11].area_no
+unnamed	area	29	1	st0960\scr\st0960\etc\st0960.sca	data.class.stage_custom.V9.areas[18].area_no
+unnamed	area	30	1	st0960\scr\st0960\etc\st0960.sca	data.class.stage_custom.V9.areas[21].area_no
+unnamed	area	32	1	st0960\scr\st0960\etc\st0960.sca	data.class.stage_custom.V9.areas[16].area_no
+unnamed	area	37	5	st0960\scr\st0960\etc\st0960.sca	data.class.stage_custom.V9.areas[2].area_no
+unnamed	area	38	6	st0960\scr\st0960\etc\st0960.sca	data.class.stage_custom.V9.areas[12].area_no
+unnamed	stage_area	0	3	st0960\scr\pd\pd001\etc\pd001_07_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	stage_area	12	13	st0960\scr\pd\pd001\etc\pd001_23_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	message	0	1	st0960\ui\00_message\examine_message\stage\stage_examine_st0960.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	1	st0960\ui\00_message\examine_message\stage\stage_examine_st0960.mss	data.class.msg_set.V3.groups[0].messages[1].gmd_index
+unnamed	message	2	1	st0960\ui\00_message\examine_message\stage\stage_examine_st0960.mss	data.class.msg_set.V3.groups[0].messages[2].gmd_index
+unnamed	message	3	1	st0960\ui\00_message\examine_message\stage\stage_examine_st0960.mss	data.class.msg_set.V3.groups[0].messages[3].gmd_index
+unnamed	message	4	1	st0960\ui\00_message\examine_message\stage\stage_examine_st0960.mss	data.class.msg_set.V3.groups[0].messages[4].gmd_index
+unnamed	message	5	1	st0960\ui\00_message\examine_message\stage\stage_examine_st0960.mss	data.class.msg_set.V3.groups[0].messages[5].gmd_index
+unnamed	flags	0	1	st0960\scr\st0960\etc\st0960.sti	data.class.stage_info.V81.sce_load_flag
+class	rGUIMessage	1
+class	rLayout	78
+class	rLayoutGroupParamList	15
+class	rMsgSet	1
+class	rScheduler	4
+class	rSoundAreaInfo	1
+class	rSoundBank	1
+class	rSoundRequest	1
+class	rSoundReverb	1
+class	rSoundSequenceSe	1
+class	rSoundSourceMSADPCM	16
+class	rSoundStreamRequest	2
+class	rStageConnect	1
+class	rStageCustom	1
+class	rStageCustomPartsEx	1
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	2
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	4
+exported	135

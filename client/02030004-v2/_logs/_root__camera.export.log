@@ -1,0 +1,10 @@
+enriched	132
+unnamed	enemy	86277	1	camera\param\em_large_camera.lcp	data.tbl2.large_camera_param.V3.records[95].em_id
+unnamed	enemy	87040	1	camera\param\em_large_camera.lcp	data.tbl2.large_camera_param.V3.records[106].em_id
+unnamed	enemy	132615	1	camera\param\em_large_camera.lcp	data.tbl2.large_camera_param.V3.records[124].em_id
+unnamed	enemy	461136	1	camera\param\em_large_camera.lcp	data.tbl2.large_camera_param.V3.records[114].em_id
+unnamed	enemy	463872	1	camera\param\em_large_camera.lcp	data.tbl2.large_camera_param.V3.records[72].em_id
+class	rCameraParamList	3
+class	rCameraQuakeList	1
+class	rLargeCameraParam	1
+exported	5

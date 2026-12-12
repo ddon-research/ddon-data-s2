@@ -1,0 +1,15 @@
+496 pass stages: 300 programs written, 0 refused
+compiled	144 of 300
+byte-identical	0 programs, 0 of 3104 package programs
+instruction-identical	15 programs, 6 of 3104 package programs
+compile failed: error X4502: invalid vs_3_0 output semantic '…'	61	1239_vs.hlsl (VS_Filter): error X4502: invalid vs_3_0 output semantic 'ScreenPosition'
+compile failed: error X4502: invalid ps_3_0 input semantic '…'	48	1578_ps.hlsl (PS_MaterialDummy): error X4502: invalid ps_3_0 input semantic 'UV_Primary'
+compile failed: error X4502: invalid input semantic '…': Legal indices are in [1,15]	31	1073_ps.hlsl (PS_SystemClearStencilRouting): error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+compile failed: error X3014: incorrect number of arguments to numeric-type constructor	4	2577_ps.hlsl (SbSolveConstPS): error X3014: incorrect number of arguments to numeric-type constructor
+compile failed: error X4502: invalid vs_3_0 input semantic '…'	4	2121_vs.hlsl (VS_CubicBlur): error X4502: invalid vs_3_0 input semantic 'View'
+compile failed: error X3000: syntax error: unexpected token '…'	2	2329_ps.hlsl (PS_WaterMask): error X3000: syntax error: unexpected token '{'
+compile failed: error X3548: in ps_3_0 uints can only be used with known-positive values, use int if possible	2	1170_ps.hlsl (PS_Develop): error X3548: in ps_3_0 uints can only be used with known-positive values, use int if possible
+compile failed: error X4579: NaN and infinity literals not allowed by shader model	2	2427_ps.hlsl (PS_LightShaft): error X4579: NaN and infinity literals not allowed by shader model
+compile failed: error X3548: in vs_3_0 uints can only be used with known-positive values, use int if possible	1	1622_vs.hlsl (VS_MaterialDebug): error X3548: in vs_3_0 uints can only be used with known-positive values, use int if possible
+compile failed: error X4000: variable '…' used without having been completely initialized	1	2532_vs.hlsl (VS_MirageSect): error X4000: variable 'O' used without having been completely initialized
+wrote D:/ddon-data-s2/client/02030004-v3.new/usershader/DDOShaderPackage.mfx.programs\compiled.tsv

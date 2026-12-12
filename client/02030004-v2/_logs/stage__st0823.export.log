@@ -1,0 +1,34 @@
+enriched	1064
+unnamed	quest	0	61	lot\st0823_00m00n\scr\st0823\etc\st0823_00m00n_p20.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+unnamed	item	0	4	lot\st0823_02m00n\scr\st0823\etc\st0823_02m00n_p24.lot	data.class.stage_layout.V117.records[0].info.OmCtrl.key_item_no
+unnamed	area	18	1	st0823\scr\st0823\etc\st0823.sca	data.class.stage_custom.V9.areas[0].area_no
+unnamed	area	24	1	st0823\scr\st0823\etc\st0823.sca	data.class.stage_custom.V9.areas[2].area_no
+unnamed	area	26	1	st0823\scr\st0823\etc\st0823.sca	data.class.stage_custom.V9.areas[3].area_no
+unnamed	area	27	1	st0823\scr\st0823\etc\st0823.sca	data.class.stage_custom.V9.areas[4].area_no
+unnamed	area	28	1	st0823\scr\st0823\etc\st0823.sca	data.class.stage_custom.V9.areas[10].area_no
+unnamed	area	29	1	st0823\scr\st0823\etc\st0823.sca	data.class.stage_custom.V9.areas[5].area_no
+unnamed	area	31	1	st0823\scr\st0823\etc\st0823.sca	data.class.stage_custom.V9.areas[9].area_no
+unnamed	area	32	2	st0823\scr\st0823\etc\st0823.sca	data.class.stage_custom.V9.areas[6].area_no
+unnamed	stage_area	11	3	st0823\scr\pd\pd003\etc\pd003_04_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	stage_area	12	13	st0823\scr\pd\pd003\etc\pd003_18_p.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	flags	0	1	st0823\scr\st0823\etc\st0823.sti	data.class.stage_info.V81.sce_load_flag
+class	rLayout	47
+class	rLayoutGroupParamList	18
+class	rScheduler	3
+class	rSoundAreaInfo	1
+class	rSoundBank	11
+class	rSoundRequest	8
+class	rSoundReverb	1
+class	rSoundSequenceSe	2
+class	rSoundSourceMSADPCM	136
+class	rSoundStreamRequest	2
+class	rStageConnect	1
+class	rStageCustom	1
+class	rStageCustomPartsEx	1
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	2
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	4
+exported	242

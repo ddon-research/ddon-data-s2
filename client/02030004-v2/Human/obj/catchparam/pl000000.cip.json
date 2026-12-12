@@ -1,0 +1,68 @@
+{
+ "class": "rCatchInfoParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "catch_info_param": {
+    "V18": {
+     "records": [
+      {
+       "catch_type": 1,
+       "catch_type_name": "CATCH_TYPE_HUMAN_BEARDOWN",
+       "catch_action_tbl_no": 1,
+       "is_const": false,
+       "rev_adjust": false,
+       "const_scale_off": false,
+       "const_joint_no": 255,
+       "loop_timer": 150.0,
+       "lever_gacha_point": 50,
+       "is_check_slave_dist": false,
+       "check_slave_dist": 200.0
+      },
+      {
+       "catch_type": 4,
+       "catch_type_name": "CATCH_TYPE_BRING_OM",
+       "catch_action_tbl_no": 4,
+       "is_const": true,
+       "rev_adjust": false,
+       "const_scale_off": false,
+       "const_joint_no": 152,
+       "loop_timer": 150.0,
+       "lever_gacha_point": 50,
+       "is_check_slave_dist": false,
+       "check_slave_dist": 200.0
+      },
+      {
+       "catch_type": 10,
+       "catch_type_name": "CATCH_TYPE_BIND_ANCHOR",
+       "catch_action_tbl_no": 5,
+       "is_const": false,
+       "rev_adjust": false,
+       "const_scale_off": false,
+       "const_joint_no": 255,
+       "loop_timer": 150.0,
+       "lever_gacha_point": 50,
+       "is_check_slave_dist": false,
+       "check_slave_dist": 200.0
+      },
+      {
+       "catch_type": 17,
+       "catch_type_name": "CATCH_TYPE_JOB03_CS14",
+       "catch_action_tbl_no": 7,
+       "is_const": false,
+       "rev_adjust": false,
+       "const_scale_off": false,
+       "const_joint_no": 255,
+       "loop_timer": 150.0,
+       "lever_gacha_point": 50,
+       "is_check_slave_dist": false,
+       "check_slave_dist": 200.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

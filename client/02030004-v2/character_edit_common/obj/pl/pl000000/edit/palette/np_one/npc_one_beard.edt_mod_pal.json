@@ -1,0 +1,224 @@
+{
+ "class": "rCharacterEditModelPalette",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "character_edit_model_palette": {
+    "V34": {
+     "records": [
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 0,
+       "path": 6386482873284282358,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 1,
+       "path": 6386482876389943025,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 2,
+       "path": 6386482875052032953,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 3,
+       "path": 6386482875712676542,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 4,
+       "path": 6386482876223147880,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 5,
+       "path": 6386482873381875311,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 6,
+       "path": 6386482875810384679,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 7,
+       "path": 6386482874885122592,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 8,
+       "path": 6386482874856624267,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 9,
+       "path": 6386482876042342796,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 10,
+       "path": 6386482875335982580,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 11,
+       "path": 6386482874420010227,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 12,
+       "path": 6386482876823271867,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 13,
+       "path": 6386482873989716156,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 14,
+       "path": 6386482874586543466,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 15,
+       "path": 6386482875238650989,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 16,
+       "path": 6386482873892270373,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 17,
+       "path": 6386482876989919266,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 18,
+       "path": 6386482877026806409,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 1002,
+       "path": 6386482873327248516,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 512,
+       "flag": 0,
+       "uid": 19,
+       "path": 6386482873651923854,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 512,
+       "flag": 0,
+       "uid": 20,
+       "path": 6386482877075502515,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 512,
+       "flag": 0,
+       "uid": 21,
+       "path": 6386482873739547828,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 512,
+       "flag": 0,
+       "uid": 22,
+       "path": 6386482875622846972,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 512,
+       "flag": 0,
+       "uid": 23,
+       "path": 6386482874135269627,
+       "random": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 512,
+       "flag": 0,
+       "uid": 24,
+       "path": 6386482873640140077,
+       "random": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

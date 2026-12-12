@@ -1,0 +1,532 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "be7ba6e5ce52fcc4511af2dc5afaa141d4db283fee4e88293815940f97bb95cf"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 267680524,
+       "hash_b": 4003944880,
+       "name": "EDIT_MSG_DIALOG_REPLY_YES",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 823258561,
+       "hash_b": 3009397529,
+       "name": "EDIT_MSG_DIALOG_REPLY_NO",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 868742389,
+       "hash_b": 1699444051,
+       "name": "EDIT_MSG_DIALOG_REPLY_OK",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 606625028,
+       "hash_b": 1583059712,
+       "name": "EDIT_MSG_DIALOG_REPLY_DECISION",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 228639490,
+       "hash_b": 3556201790,
+       "name": "EDIT_MSG_DIALOG_REPLY_CONTINUE",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 637731727,
+       "hash_b": 1395698463,
+       "name": "EDIT_MSG_DIALOG_REPLY_BACKSPACE",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 756717490,
+       "hash_b": 2491959549,
+       "name": "EDIT_MSG_DIALOG_REPLY_BACK",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2215337497,
+       "hash_b": 1093517691,
+       "name": "EDIT_MSG_DIALOG_REPLY_ONLINESHOP",
+       "link": 2
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3810157536,
+       "hash_b": 2621744178,
+       "name": "EDIT_MSG_DIALOG_REPLY_EDIT_SAVE",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3708807675,
+       "hash_b": 4070858651,
+       "name": "EDIT_MSG_DIALOG_CHOICE_SAVE",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3635825411,
+       "hash_b": 1923400266,
+       "name": "EDIT_MSG_DIALOG_CHOICE_LOAD",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1000138092,
+       "hash_b": 214873049,
+       "name": "EDIT_MSG_DIALOG_EDIT_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 567824453,
+       "hash_b": 974602856,
+       "name": "EDIT_MSG_DIALOG_EDIT_FIX",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2153546832,
+       "hash_b": 3200380654,
+       "name": "EDIT_MSG_DIALOG_SALON_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4108293438,
+       "hash_b": 2050255275,
+       "name": "EDIT_MSG_DIALOG_SALON_FIX",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 174206670,
+       "hash_b": 4044699,
+       "name": "EDIT_MSG_DIALOG_SALON_NOTGP",
+       "link": 6
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2190214359,
+       "hash_b": 2750426397,
+       "name": "EDIT_MSG_DIALOG_SAVE_LOAD",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 75968646,
+       "hash_b": 2689461956,
+       "name": "EDIT_MSG_DIALOG_SAVE_WORD",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 494897522,
+       "hash_b": 1499587131,
+       "name": "EDIT_MSG_DIALOG_SAVE_DATE",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 879622040,
+       "hash_b": 95675412,
+       "name": "EDIT_MSG_DIALOG_LOAD_OVERWRITE",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3743516384,
+       "hash_b": 4092037541,
+       "name": "EDIT_MSG_DIALOG_ERROR_LOAD_NG_DATA",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 40611832,
+       "hash_b": 2650194933,
+       "name": "EDIT_MSG_DIALOG_LOAD_OVERWRITE_AT",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1620035059,
+       "hash_b": 1910347283,
+       "name": "EDIT_MSG_DIALOG_ERROR_LOAD_NG_SEX",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3342733780,
+       "hash_b": 173037593,
+       "name": "EDIT_MSG_DIALOG_ERROR_NAME_EMPTY",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3334987613,
+       "hash_b": 2920625401,
+       "name": "EDIT_MSG_DIALOG_ERROR_NAME_USED1",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3756646089,
+       "hash_b": 2496208605,
+       "name": "EDIT_MSG_DIALOG_ERROR_SPPARTS_NG",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3712746656,
+       "hash_b": 3975745280,
+       "name": "EDIT_MSG_DIALOG_PC_SAVEDATA_SAVEWORD",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2933473778,
+       "hash_b": 3830260055,
+       "name": "EDIT_MSG_DIALOG_PC_SAVEDATA_LOADWORD",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 178994048,
+       "hash_b": 1208704440,
+       "name": "EDIT_MSG_DIALOG_PC_SAVEDATA_DATE",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 509524427,
+       "hash_b": 4210452053,
+       "name": "EDIT_MSG_DIALOG_PC_SAVEDATA_AUTHOR",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1996235826,
+       "hash_b": 2476074647,
+       "name": "EDIT_MSG_DIALOG_PC_SAVEDATA_SEX",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2922239935,
+       "hash_b": 1088612936,
+       "name": "EDIT_MSG_DIALOG_PC_SAVEDATA_COMMENT",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2580649624,
+       "hash_b": 1932581605,
+       "name": "EDIT_MSG_DIALOG_PC_SAVE_OVERWRITE",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1369950519,
+       "hash_b": 4107321898,
+       "name": "EDIT_MSG_DIALOG_PC_SAVING",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1593952234,
+       "hash_b": 1264902037,
+       "name": "EDIT_MSG_DIALOG_PC_SAVE_FINISH",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 1590493461,
+       "hash_b": 189401732,
+       "name": "EDIT_MSG_DIALOG_PC_ERROR_HDD_NOSPACE",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2993118332,
+       "hash_b": 1663916425,
+       "name": "EDIT_MSG_DIALOG_PC_ERROR_SAVE_FAILED",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1188439761,
+       "hash_b": 1604663145,
+       "name": "EDIT_MSG_DIALOG_PC_LOADING",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1498100679,
+       "hash_b": 999440787,
+       "name": "EDIT_MSG_DIALOG_PC_LOAD_FINISH",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3370204468,
+       "hash_b": 2470879890,
+       "name": "EDIT_MSG_DIALOG_PC_ERROR_LOAD_CRASH_DATA",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3493100122,
+       "hash_b": 3453296397,
+       "name": "EDIT_MSG_DIALOG_PC_ERROR_LOAD_FAILED",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1727401730,
+       "hash_b": 3585359699,
+       "name": "EDIT_MSG_DIALOG_PC_DELETE_DATA",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3671190649,
+       "hash_b": 766785857,
+       "name": "EDIT_MSG_DIALOG_PC_DELETING",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 2367235526,
+       "hash_b": 35603509,
+       "name": "EDIT_MSG_DIALOG_PC_DELETE_FINISH",
+       "link": 27
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 828464681,
+       "hash_b": 2789968767,
+       "name": "EDIT_MSG_DIALOG_PC_ERROR_DELETE_FAILED",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2979694040,
+       "hash_b": 3384420585,
+       "name": "EDIT_MSG_DIALOG_TUTORIAL_SEX",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2976450154,
+       "hash_b": 1490245218,
+       "name": "EDIT_MSG_DIALOG_TUTORIAL_PRESET",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 1090897733,
+       "hash_b": 3960696791,
+       "name": "EDIT_MSG_DIALOG_TUTORIAL_RANDOM",
+       "link": 34
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 680307800,
+       "hash_b": 620859187,
+       "name": "EDIT_MSG_DIALOG_PC_CANCEL_LOADDATA",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1169239753,
+       "hash_b": 530046420,
+       "name": "EDIT_MSG_DIALOG_PC_CANCEL_SAVEDATA",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1092673057,
+       "hash_b": 4275314688,
+       "name": "EDIT_MSG_DIALOG_SAVE_NODATA",
+       "link": 40
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 1942667085,
+       "hash_b": 797745407,
+       "name": "EDIT_MSG_DIALOG_SAVE_SEX_F",
+       "link": 28
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2500763020,
+       "hash_b": 168221815,
+       "name": "EDIT_MSG_DIALOG_SAVE_SEX_M",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1233114110,
+       "hash_b": 1965583521,
+       "name": "EDIT_MSG_DIALOG_FIRST_PUSH_DEFAULT",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 2465302222,
+       "hash_b": 1445754296,
+       "name": "EDIT_MSG_DIALOG_EDIT_RETURN_TITLE",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1351926914,
+       "hash_b": 2705494276,
+       "name": "EDIT_MSG_DIALOG_EDIT_RETURN_LAUNCHER",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Yes",
+      "No",
+      "OK",
+      "OK",
+      "Cancel",
+      "Cancel",
+      "Back",
+      "Buy from Online Shop",
+      "エディットをセーブする",
+      "Save",
+      "Load",
+      "エディットを終了して\r\n前の画面に戻りますか？",
+      "Are you sure you want these edits?",
+      "美容院をキャンセルします\r\nよろしいですか？",
+      "黄金石<VAL>個を使用して\r\nエディットを変更します\r\nよろしいですか？",
+      "黄金石が足りません",
+      "エディットのセーブ/ロード\r\n\r\n性別や顔、体型などのモデルに関する\r\nエディット情報をセーブ\r\nまたはロードすることができます",
+      "現在のエディット情報をセーブします",
+      "エディットデータ：",
+      "ロードしたエディット情報を\r\n今のモデルに\r\n適用してもよろしいですか？",
+      "ロードしたエディットデータは\r\n破損しているため使用できません",
+      "ロードしたエディットデータは\r\n設定できない項目が含まれているため\r\n使用できません",
+      "ロードしたエディットデータは\r\n設定している性別と異なるため\r\n使用できません",
+      "名前が決定していません\r\n名前を使用可能の状態にしてください",
+      "<NAME>は\r\nすでに使用されている名前です\r\n違う名前に変更してください",
+      "選択した声は未購入のポーンボイスです\r\nポーンボイスはオンラインショップで購入できます",
+      "Please select the slot to save",
+      "Please select the slot to load",
+      "Creation Time",
+      "Author",
+      "Gender",
+      "Comment",
+      "既存のセーブデータに\r\n上書きしてもよろしいですか？",
+      "保存しています\r\nPC本体の電源を\r\n切らないでください",
+      "セーブが終了しました",
+      "記憶デバイスの\r\n空き容量が不足しています\r\n空き容量を確保してください",
+      "セーブデータの保存に\r\n失敗しました",
+      "ロードしています\r\nPC本体の電源を\r\n切らないでください",
+      "Loading Complete",
+      "セーブデータが破損しているため\r\nロードできません",
+      "セーブデータのロードに\r\n失敗しました",
+      "セーブデータを削除してもよろしいですか？",
+      "削除しています\r\nPC本体の電源を\r\n切らないでください",
+      "削除しました",
+      "セーブデータの削除に\r\n失敗しました",
+      "《便利な機能を紹介》\r\n\r\n【<COL FFFFFF><KC UI_START></COL>】\r\nエディット情報のセーブ/ロードがおこなえます\r\n\r\n【<COL FFFFFF><KC UI_LB></COL> / <COL FFFFFF><KC UI_RB></COL>】\r\n一つ前の設定に戻したり、やり直したりできます\r\n（性別を変更すると履歴はリセットされます）\r\n\r\nその他の機能は、画面下のガイドをご覧ください",
+      "《デザイナープリセットとは》\r\n\r\n予め用意されたサンプルモデルです\r\nエディットが苦手な方にオススメです\r\n\r\nより高度なエディットをしたい方は\r\n顔の輪郭や目、眉などで詳細な設定ができます",
+      "《ワンポイントアドバイス》\r\n\r\nランダムを選ぶと、髪の毛や目、眉などの\r\n各種パーツをランダム設定します\r\n\r\n元に戻る/やり直すの履歴機能を使ったり\r\nこまめにセーブ/ロードをおこなって\r\n理想のキャラクターモデルに近づけていきましょう",
+      "Are you sure you want to cancel the load?",
+      "Are you sure you want to cancel the save?",
+      "NO DATA",
+      "Female",
+      "Male",
+      "【<COL FFFFFF><KC UI_X></COL>】はデフォルトに戻す機能です\r\n\r\n（次回の操作から、この確認は表示されません）",
+      "タイトル画面に戻ります\r\nよろしいですか？\r\n\r\n(エディット情報のセーブは済ませましたか？)",
+      "ゲームを終了してランチャーに戻ります\r\nよろしいですか？\r\n\r\n(エディット情報のセーブは済ませましたか？)"
+     ]
+    }
+   }
+  }
+ }
+}

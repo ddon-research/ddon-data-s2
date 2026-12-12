@@ -1,0 +1,60 @@
+{
+ "class": "rEquipPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset": {
+    "V7": {
+     "records": [
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 528,
+       "item_id_name": "Raptor Helm",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 551,
+       "item_id_name": "Sturdy Plate",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 985,
+       "item_id_name": "Silver Chainmail",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 606,
+       "item_id_name": "Raptor Gauntlets",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 577,
+       "item_id_name": "Sturdy Cuisses",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 997,
+       "item_id_name": "Limber Metal Hose",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 511,
+       "item_id_name": "Leather Cloak",
+       "item_id_description": ""
+      }
+     ]
+    }
+   }
+  }
+ }
+}

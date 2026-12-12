@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "は、はい――なにかご用でしょうか？",
+      "こ、こんにちは\r\nえと――お気をつけて、いってらっしゃいませ――",
+      "あ、あの――自分の覚者さまと――\r\n今日も仲よく、してあげてほしい、です",
+      "も、もしサポートポーンに選んでいただけたら？\r\n――が、頑張ります！",
+      "――覚者さま、どこに行ったんだろう\r\n早くお部屋に帰りたい――"
+     ]
+    }
+   }
+  }
+ }
+}

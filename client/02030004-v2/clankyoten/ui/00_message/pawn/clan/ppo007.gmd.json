@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "おう、覚者様\r\n何かご用がありましたら、遠慮なくお申しつけくだせえ",
+      "冒険に行く主の背を見送るってのは\r\nポーンにとっては何よりも不安なもんですぜ",
+      "うちの覚者様なんですがね――\r\nここだけの話、クランで\r\n上手くやってらっしゃるのか心配でして\r\nあ、これは内緒ですぜ！",
+      "冒険へ行くなら、この俺を雇っちゃどうです？\r\nきっとお役に立ちまさぁ！",
+      "いやぁ、これだけ立派な場所――\r\nなんだか気恥ずかしくなっちまいます\r\n俺がここにいて、大丈夫ですかい？\r\n浮いたりしちゃいねえかな？"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+enriched	348
+unnamed	message	0	174	tutorial_guide_100\ui\00_param\tutorial_guide\tutorial_guide_100.tdm	data.class.tutorial_dialog_message.V2.page_info[0].text_gmd_idx
+unnamed	message	1	131	tutorial_guide_100\ui\00_param\tutorial_guide\tutorial_guide_100.tdm	data.class.tutorial_dialog_message.V2.page_info[1].text_gmd_idx
+unnamed	message	2	49	tutorial_guide_100\ui\00_param\tutorial_guide\tutorial_guide_100.tdm	data.class.tutorial_dialog_message.V2.page_info[2].text_gmd_idx
+unnamed	message	3	17	tutorial_guide_100\ui\00_param\tutorial_guide\tutorial_guide_100.tdm	data.class.tutorial_dialog_message.V2.page_info[3].text_gmd_idx
+unnamed	message	4	6	tutorial_guide_100\ui\00_param\tutorial_guide\tutorial_guide_100.tdm	data.class.tutorial_dialog_message.V2.page_info[4].text_gmd_idx
+unnamed	message	5	2	tutorial_guide_102\ui\00_param\tutorial_guide\tutorial_guide_102.tdm	data.class.tutorial_dialog_message.V2.page_info[5].text_gmd_idx
+unnamed	message	6	1	tutorial_guide_97\ui\00_param\tutorial_guide\tutorial_guide_97.tdm	data.class.tutorial_dialog_message.V2.page_info[6].text_gmd_idx
+class	rGUIMessage	174
+class	rTutorialDialogMessage	174
+exported	348

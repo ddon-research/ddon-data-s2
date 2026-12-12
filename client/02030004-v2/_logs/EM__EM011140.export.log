@@ -1,0 +1,20 @@
+enriched	92
+class	rCharParamEnemy	1
+class	rDDOModelMontageEm	1
+class	rEffectAnim	13
+class	rEffectList	21
+class	rEffectProvider	1
+class	rHeadCtrl	1
+class	rJointOrder	1
+class	rLegCtrl	1
+class	rMaterial	7
+class	rModel	7
+class	rMotionList	1
+class	rMotionParam	1
+class	rShakeCtrl	1
+class	rSoundBank	1
+class	rSoundMotionSe	1
+class	rSoundRequest	1
+class	rSoundSourceMSADPCM	3
+class	rTexture	45
+exported	108

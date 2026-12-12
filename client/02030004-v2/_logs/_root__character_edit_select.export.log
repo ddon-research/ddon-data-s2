@@ -1,0 +1,20 @@
+enriched	34
+class	rActorLight	1
+class	rCharacterEditCameraParam	1
+class	rEditStageParam	1
+class	rEffectAnim	4
+class	rEffectList	2
+class	rEffectProvider	1
+class	rGUIMessage	1
+class	rMaterial	1
+class	rModel	1
+class	rMotionList	1
+class	rMotionParam	1
+class	rSndPitchLimit	2
+class	rSoundBank	2
+class	rSoundRequest	1
+class	rSoundSourceMSADPCM	115
+class	rTexture	6
+class	rWeaponResTable	1
+class	rWepCateResTbl	1
+exported	143

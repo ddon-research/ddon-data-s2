@@ -1,0 +1,44 @@
+enriched	3202
+unnamed	quest	0	45	lot\st0952_00m00n\scr\st0952\etc\st0952_00m00n_p21.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+unnamed	item	0	4	lot\st0952_00m00n\scr\st0952\etc\st0952_00m00n_p25.lot	data.class.stage_layout.V117.records[0].info.OmCtrl.key_item_no
+unnamed	npc	0	1	st0952\ui\00_message\examine_message\stage\stage_examine_st0952.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	message	0	1	st0952\ui\00_message\examine_message\stage\stage_examine_st0952.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	1	st0952\ui\00_message\examine_message\stage\stage_examine_st0952.mss	data.class.msg_set.V3.groups[0].messages[1].gmd_index
+unnamed	message	2	1	st0952\ui\00_message\examine_message\stage\stage_examine_st0952.mss	data.class.msg_set.V3.groups[0].messages[2].gmd_index
+unnamed	message	3	1	st0952\ui\00_message\examine_message\stage\stage_examine_st0952.mss	data.class.msg_set.V3.groups[0].messages[3].gmd_index
+unnamed	message	4	1	st0952\ui\00_message\examine_message\stage\stage_examine_st0952.mss	data.class.msg_set.V3.groups[0].messages[4].gmd_index
+unnamed	message	5	1	st0952\ui\00_message\examine_message\stage\stage_examine_st0952.mss	data.class.msg_set.V3.groups[0].messages[5].gmd_index
+class	rCollision	2
+class	rEffectAnim	5
+class	rEffectList	14
+class	rEffectProvider	1
+class	rGUIMessage	1
+class	rGrass	3
+class	rLayout	41
+class	rLayoutGroupParamList	4
+class	rMaterial	17
+class	rModel	17
+class	rMsgSet	1
+class	rNavigationMesh	1
+class	rPlantTree	1
+class	rRenderTargetTexture	1
+class	rScheduler	5
+class	rSky	1
+class	rSoundAreaInfo	1
+class	rSoundBank	15
+class	rSoundRequest	14
+class	rSoundReverb	1
+class	rSoundSequenceSe	4
+class	rSoundSourceMSADPCM	201
+class	rSoundStreamRequest	2
+class	rStageInfo	1
+class	rStarCatalog	1
+class	rStartPos	1
+class	rTexture	77
+class	rWeatherEffectParam	3
+class	rWeatherFogInfo	2
+class	rWeatherParamEfcInfo	1
+class	rWeatherParamInfoTbl	1
+class	rWeatherStageInfo	1
+class	rZone	10
+exported	451

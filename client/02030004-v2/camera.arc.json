@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "camera\\cam\\template",
+   "type_id": 314818471,
+   "quality": 2
+  },
+  {
+   "path": "param\\em_large_camera",
+   "type_id": 1671379672,
+   "quality": 2
+  },
+  {
+   "path": "camera\\cam\\cmn_evt",
+   "type_id": 314818471,
+   "quality": 2
+  },
+  {
+   "path": "camera\\cam\\cmn_act",
+   "type_id": 314818471,
+   "quality": 2
+  },
+  {
+   "path": "camera\\cam_quake",
+   "type_id": 982809281,
+   "quality": 2
+  }
+ ]
+}

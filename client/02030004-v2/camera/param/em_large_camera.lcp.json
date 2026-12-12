@@ -1,0 +1,1107 @@
+{
+ "class": "rLargeCameraParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "large_camera_param": {
+    "V3": {
+     "records": [
+      {
+       "em_id": 86016,
+       "em_id_name": "Cyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86017,
+       "em_id_name": "Cyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86018,
+       "em_id_name": "Armored Cyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86019,
+       "em_id_name": "Armored Cyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86048,
+       "em_id_name": "Colossus",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86064,
+       "em_id_name": "Grand Ent",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 86065,
+       "em_id_name": "Ent",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86080,
+       "em_id_name": "Troll",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86081,
+       "em_id_name": "Mole Troll",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86272,
+       "em_id_name": "Golem",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86274,
+       "em_id_name": "Goliath",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86275,
+       "em_id_name": "Damned Golem",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86276,
+       "em_id_name": "Geo Golem",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86528,
+       "em_id_name": "Chimera",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86530,
+       "em_id_name": "White Chimera",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86531,
+       "em_id_name": "Shadow Chimera",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86784,
+       "em_id_name": "Griffin",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86785,
+       "em_id_name": "Cockatrice",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86786,
+       "em_id_name": "Sphinx",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 86787,
+       "em_id_name": "Black Griffin",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 86788,
+       "em_id_name": "Alchemized Griffin",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 86789,
+       "em_id_name": "Nightmare",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 87808,
+       "em_id_name": "Drake",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 87809,
+       "em_id_name": "Wyrm",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 87815,
+       "em_id_name": "Lindwurm",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 87816,
+       "em_id_name": "Angules",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 87817,
+       "em_id_name": "Behemoth",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 87825,
+       "em_id_name": "Mist Wyrm",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 135168,
+       "em_id_name": "The White Dragon",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 135169,
+       "em_id_name": "Elder Dragon",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 135170,
+       "em_id_name": "Golgorran",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 132098,
+       "em_id_name": "Zuhl",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 87296,
+       "em_id_name": "Ogre",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 87298,
+       "em_id_name": "Dread Ape",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 87299,
+       "em_id_name": "Ghoul",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 88064,
+       "em_id_name": "Orc Soldier",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88065,
+       "em_id_name": "Orc Aimer",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88066,
+       "em_id_name": "Orc Banger",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88080,
+       "em_id_name": "Orc Battler",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88081,
+       "em_id_name": "Orc Bringer",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88082,
+       "em_id_name": "Orc Trooper",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88096,
+       "em_id_name": "Captain Orc",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88112,
+       "em_id_name": "General Orc",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88128,
+       "em_id_name": "Mogok",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 88144,
+       "em_id_name": "Gigant Machina",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 132352,
+       "em_id_name": "Diamantes",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 545040,
+       "em_id_name": "Cyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 545041,
+       "em_id_name": "Cyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 545042,
+       "em_id_name": "Cyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 545043,
+       "em_id_name": "Cyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 545044,
+       "em_id_name": "Cyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 458818,
+       "em_id_name": "Colossus",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 458817,
+       "em_id_name": "Colossus",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 460048,
+       "em_id_name": "Grand Ent",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 524800,
+       "em_id_name": "Grand Ent",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 459792,
+       "em_id_name": "Mole Troll",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 460800,
+       "em_id_name": "Chimera",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 460816,
+       "em_id_name": "White Chimera",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 460288,
+       "em_id_name": "Griffin",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 460304,
+       "em_id_name": "Black Griffin",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 460544,
+       "em_id_name": "Sphinx",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 459264,
+       "em_id_name": "Ghoul",
+       "range1": 800.0,
+       "range2": 1300.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 461056,
+       "em_id_name": "Drake",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 461072,
+       "em_id_name": "Wyrm",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 461088,
+       "em_id_name": "Angules",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 461104,
+       "em_id_name": "Behemoth",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 461120,
+       "em_id_name": "Lindwurm",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 544768,
+       "em_id_name": "Orc Soldier",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 544769,
+       "em_id_name": "Orc Soldier",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 544770,
+       "em_id_name": "Orc Soldier",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 544771,
+       "em_id_name": "Orc Soldier",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 544772,
+       "em_id_name": "Captain Orc",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 463872,
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 463616,
+       "em_id_name": "Zuhl",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 525056,
+       "em_id_name": "Zuhl",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 463104,
+       "em_id_name": "Elder Dragon",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 524288,
+       "em_id_name": "Elder Dragon",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 524544,
+       "em_id_name": "Golgorran",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 66310,
+       "em_id_name": "Living Armor",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66322,
+       "em_id_name": "Alchemized Skeleton",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66320,
+       "em_id_name": "Death Knight",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66321,
+       "em_id_name": "Ghost Mail",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66561,
+       "em_id_name": "Giant Saurian",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66577,
+       "em_id_name": "Giant Sulfur Saurian",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66825,
+       "em_id_name": "Mudman",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66832,
+       "em_id_name": "Sludgeman",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 87301,
+       "em_id_name": "Silver Roar",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66824,
+       "em_id_name": "Eliminator",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66864,
+       "em_id_name": "Eliminator Slay",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 86032,
+       "em_id_name": "Gorecyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86034,
+       "em_id_name": "Infected Gorecyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 458832,
+       "em_id_name": "Gorecyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 458833,
+       "em_id_name": "Gorecyclops",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86066,
+       "em_id_name": "Phindymian Ent",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 460064,
+       "em_id_name": "Phindymian Ent",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86277,
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86529,
+       "em_id_name": "Gorechimera",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 460832,
+       "em_id_name": "Gorechimera",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86544,
+       "em_id_name": "Manticore",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 86790,
+       "em_id_name": "Infected Griffin",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 86800,
+       "em_id_name": "Severely Infected Griffin",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 86816,
+       "em_id_name": "White Griffin",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 460320,
+       "em_id_name": "White Griffin",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 86817,
+       "em_id_name": "Bifrest",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 460352,
+       "em_id_name": "Bifrest",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 460353,
+       "em_id_name": "Bifrest",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 87040,
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 87302,
+       "em_id_name": "Spineback",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 459280,
+       "em_id_name": "Spineback",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 459281,
+       "em_id_name": "Spineback",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 87814,
+       "em_id_name": "Cursed Dragon",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 87826,
+       "em_id_name": "Infected Behemoth",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 87831,
+       "em_id_name": "Severely Infected Behemoth",
+       "range1": 1500.0,
+       "range2": 2000.0,
+       "camera": 2,
+       "group": false
+      },
+      {
+       "em_id": 87840,
+       "em_id_name": "Tarasque",
+       "range1": 2500.0,
+       "range2": 3000.0,
+       "camera": 5,
+       "group": false
+      },
+      {
+       "em_id": 461136,
+       "range1": 2500.0,
+       "range2": 3000.0,
+       "camera": 5,
+       "group": false
+      },
+      {
+       "em_id": 87841,
+       "em_id_name": "Wisened Tarasque",
+       "range1": 2500.0,
+       "range2": 3000.0,
+       "camera": 5,
+       "group": false
+      },
+      {
+       "em_id": 88083,
+       "em_id_name": "Infected Orc Soldier",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88084,
+       "em_id_name": "Infected Orc Aimer",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88085,
+       "em_id_name": "Infected Orc Banger",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88145,
+       "em_id_name": "Frost Machina",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 88320,
+       "em_id_name": "Grigori",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 88336,
+       "em_id_name": "Severely Infected Demon",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": true
+      },
+      {
+       "em_id": 132099,
+       "em_id_name": "Altered Zuhl",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 132609,
+       "em_id_name": "Scourge",
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 132615,
+       "range1": 1200.0,
+       "range2": 1600.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 135171,
+       "em_id_name": "Phantasmic Great Dragon",
+       "range1": 1800.0,
+       "range2": 2500.0,
+       "camera": 3,
+       "group": false
+      },
+      {
+       "em_id": 460848,
+       "em_id_name": "Manticore",
+       "range1": 1000.0,
+       "range2": 1400.0,
+       "camera": 1,
+       "group": false
+      },
+      {
+       "em_id": 66657,
+       "em_id_name": "Large Newt",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66311,
+       "em_id_name": "Skeleton Brute",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66336,
+       "em_id_name": "Flame Skeleton Brute",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66337,
+       "em_id_name": "Frost Skeleton Brute",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66338,
+       "em_id_name": "Bolt Skeleton Brute",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66339,
+       "em_id_name": "Lux Skeleton Brute",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 66340,
+       "em_id_name": "Dark Skeleton Brute",
+       "range1": 800.0,
+       "range2": 1000.0,
+       "camera": 0,
+       "group": false
+      },
+      {
+       "em_id": 139264,
+       "em_id_name": "Spirit Dragon Willmia",
+       "range1": 8000.0,
+       "range2": 10000.0,
+       "camera": 4,
+       "group": false
+      },
+      {
+       "em_id": 525312,
+       "em_id_name": "Spirit Dragon Willmia",
+       "range1": 8000.0,
+       "range2": 10000.0,
+       "camera": 4,
+       "group": false
+      },
+      {
+       "em_id": 525824,
+       "em_id_name": "Wisened Tarasque",
+       "range1": 2500.0,
+       "range2": 3000.0,
+       "camera": 5,
+       "group": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

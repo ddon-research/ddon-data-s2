@@ -1,0 +1,16 @@
+enriched	91
+class	rAdjustParam	1
+class	rAttackParam	10
+class	rEffectAnim	12
+class	rEffectList	6
+class	rEffectProvider	1
+class	rMaterial	9
+class	rModel	9
+class	rMotionList	1
+class	rMotionParam	1
+class	rObjCollision	1
+class	rSoundBank	1
+class	rSoundRequest	1
+class	rSoundSourceMSADPCM	2
+class	rTexture	29
+exported	84

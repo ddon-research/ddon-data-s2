@@ -1,0 +1,20 @@
+enriched	49155
+class	rCollision	45
+class	rEffectAnim	59
+class	rEffectList	48
+class	rEffectProvider	22
+class	rLayout	88
+class	rMaterial	86
+class	rModel	86
+class	rNavigationMesh	22
+class	rRenderTargetTexture	1
+class	rScheduler	43
+class	rSoundAreaInfo	22
+class	rSoundBank	134
+class	rSoundRequest	112
+class	rSoundReverb	21
+class	rSoundSequenceSe	35
+class	rSoundSourceMSADPCM	2149
+class	rTexture	1718
+class	rZone	131
+exported	4822

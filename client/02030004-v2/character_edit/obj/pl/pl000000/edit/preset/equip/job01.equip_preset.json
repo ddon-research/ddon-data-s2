@@ -1,0 +1,64 @@
+{
+ "class": "rEquipPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset": {
+    "V7": {
+     "records": [
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 9873,
+       "item_id_name": "Benefit Sword",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9874,
+       "item_id_name": "Benefit Shield",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9887,
+       "item_id_name": "Benefit Helm",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9885,
+       "item_id_name": "Benefit Mail",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9900,
+       "item_id_name": "Benefit Wear",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9884,
+       "item_id_name": "Benefit Gloves",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9886,
+       "item_id_name": "Benefit Legs",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9901,
+       "item_id_name": "Benefit Hose",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9902,
+       "item_id_name": "Benefit Cloak",
+       "item_id_description": ""
+      }
+     ]
+    }
+   }
+  }
+ }
+}

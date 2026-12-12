@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "etc\\FieldArea\\FieldArea002_adjoin",
+   "type_id": 1283462504,
+   "quality": 2
+  },
+  {
+   "path": "etc\\FieldArea\\FieldArea002_marker_ect",
+   "type_id": 447335827,
+   "quality": 2
+  },
+  {
+   "path": "etc\\FieldArea\\FieldArea002_marker_sce",
+   "type_id": 447335827,
+   "quality": 2
+  }
+ ]
+}

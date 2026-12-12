@@ -1,0 +1,41 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "craft\\craft_exp",
+   "type_id": 713965367,
+   "quality": 2
+  },
+  {
+   "path": "craft\\craft_color_exp",
+   "type_id": 713965367,
+   "quality": 2
+  },
+  {
+   "path": "craft\\craft_upgrade_exp",
+   "type_id": 1419111675,
+   "quality": 2
+  },
+  {
+   "path": "craft\\craft_element_exp",
+   "type_id": 713965367,
+   "quality": 2
+  },
+  {
+   "path": "craft\\craftskill_cost",
+   "type_id": 2003217637,
+   "quality": 2
+  },
+  {
+   "path": "craft\\craftskill_spd",
+   "type_id": 1448382665,
+   "quality": 2
+  },
+  {
+   "path": "craft\\craf_cap",
+   "type_id": 1917387096,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "class": "rDDOModelMontage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model_montage": {
+    "V10": {
+     "model_type": 0,
+     "color_num": 16,
+     "material_num": 1,
+     "other": {
+      "swing": false,
+      "dummy": 0
+     },
+     "parts": [
+      {
+       "no": 120,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      }
+     ],
+     "mindex": [
+      0,
+      null,
+      null,
+      1
+     ],
+     "montages": [
+      {
+       "kind": [255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 0,
+       "model_color": -1
+      },
+      {
+       "kind": [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 3,
+       "model_color": -1
+      }
+     ],
+     "color": [
+      {
+       "specular": [0.0, 0.0, 0.0],
+       "reflective": [0.0, 0.0, 0.0],
+       "colormask1": [0.0, 0.0, 0.0, 0.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.0, 0.0, 0.0, 0.0],
+       "index": 0
+      },
+      {
+       "specular": [0.867251, 0.76185, 0.93115],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.250269, 0.587247, 0.636891, 1.0],
+       "colormask2": [0.0, 0.0, 0.0, 1.0],
+       "colormask3": [0.399734, 0.269527, 0.360722, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [0.0, 0.0, 0.0],
+       "reflective": [0.0, 0.0, 0.0],
+       "colormask1": [0.0, 0.0, 0.0, 0.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.0, 0.0, 0.0, 0.0],
+       "index": 0
+      },
+      {
+       "specular": [0.0, 0.0, 0.0],
+       "reflective": [0.0, 0.0, 0.0],
+       "colormask1": [0.0, 0.0, 0.0, 0.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.0, 0.0, 0.0, 0.0],
+       "index": 0
+      },
+      {
+       "specular": [0.0, 0.0, 0.0],
+       "reflective": [0.0, 0.0, 0.0],
+       "colormask1": [0.0, 0.0, 0.0, 0.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.0, 0.0, 0.0, 0.0],
+       "index": 0
+      },
+      {
+       "specular": [0.0, 0.0, 0.0],
+       "reflective": [0.0, 0.0, 0.0],
+       "colormask1": [0.0, 0.0, 0.0, 0.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.0, 0.0, 0.0, 0.0],
+       "index": 0
+      },
+      {
+       "specular": [0.0, 0.0, 0.0],
+       "reflective": [0.0, 0.0, 0.0],
+       "colormask1": [0.0, 0.0, 0.0, 0.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.0, 0.0, 0.0, 0.0],
+       "index": 0
+      },
+      {
+       "specular": [0.0, 0.0, 0.0],
+       "reflective": [0.0, 0.0, 0.0],
+       "colormask1": [0.0, 0.0, 0.0, 0.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.0, 0.0, 0.0, 0.0],
+       "index": 0
+      },
+      {
+       "specular": [0.0, 0.0, 0.0],
+       "reflective": [0.0, 0.0, 0.0],
+       "colormask1": [0.0, 0.0, 0.0, 0.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.0, 0.0, 0.0, 0.0],
+       "index": 0
+      },
+      {
+       "specular": [0.0, 0.0, 0.0],
+       "reflective": [0.0, 0.0, 0.0],
+       "colormask1": [0.0, 0.0, 0.0, 0.0],
+       "colormask2": [0.0, 0.0, 0.0, 0.0],
+       "colormask3": [0.0, 0.0, 0.0, 0.0],
+       "index": 0
+      },
+      {
+       "specular": [1.4, 0.6, 0.6],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.6, 0.435955, 0.4, 1.0],
+       "colormask2": [0.0, 0.0, 0.0, 1.0],
+       "colormask3": [0.375, 0.130618, 0.125, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [1.085394, 1.4, 0.6],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.6, 0.453933, 0.4, 1.0],
+       "colormask2": [0.0, 0.0, 0.0, 1.0],
+       "colormask3": [0.15, 0.35, 0.151504, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [0.6, 1.4, 1.24719],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.6, 0.453933, 0.4, 1.0],
+       "colormask2": [0.0, 0.0, 0.0, 1.0],
+       "colormask3": [0.15, 0.253371, 0.35, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [1.4, 1.193258, 0.6],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.6, 0.453933, 0.4, 1.0],
+       "colormask2": [0.0, 0.0, 0.0, 1.0],
+       "colormask3": [0.525, 0.451316, 0.175, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [1.4, 0.6, 0.941572],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.6, 0.435955, 0.4, 1.0],
+       "colormask2": [0.0, 0.0, 0.0, 1.0],
+       "colormask3": [0.455, 0.245, 0.448684, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [0.42, 0.606067, 0.78],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.2375, 0.241994, 0.2625, 1.0],
+       "colormask2": [0.0, 0.0, 0.0, 1.0],
+       "colormask3": [0.095, 0.09927, 0.105, 1.0],
+       "index": 0
+      }
+     ],
+     "hide": [0, 0, 0, 0],
+     "se": [
+      {
+       "sound_type": 0
+      },
+      {
+       "sound_type": 0
+      },
+      {
+       "sound_type": 0
+      },
+      {
+       "sound_type": 0
+      }
+     ],
+     "body": [
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      }
+     ],
+     "expression": [
+      {
+       "play_expression": false
+      },
+      {
+       "play_expression": false
+      },
+      {
+       "play_expression": false
+      },
+      {
+       "play_expression": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

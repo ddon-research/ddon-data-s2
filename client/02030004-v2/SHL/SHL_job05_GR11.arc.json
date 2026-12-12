@@ -1,0 +1,141 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\pl\\pl000000\\param\\shellparam\\job05",
+   "type_id": 844803237,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_03\\wave\\shl_job05_cs03_start",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_03\\wave\\shl_job05_cs03_slow_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_03\\wave\\shl_job05_cs03_end",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_03\\shl_job_05_cs_03",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_09\\wave\\shl_job05_cs09_start",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_09\\wave\\shl_job05_cs09_end",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_09\\shl_job_05_cs_09",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\spel\\wave\\spl_en_fire_shot",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\spel\\wave\\spl_en_ice_shot",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\spel\\wave\\spl_en_tndr_shot",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\spel\\wave\\spl_en_holy_shot",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\spel\\wave\\spl_en_dark_shot",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\spel\\enchant_spel_shot",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_non_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_fire_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_ice_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_tund_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_light_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_dark_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_cure_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_end",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\magic_cast2_start",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_norm\\wave\\shl_job05_gauge_used_add",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_norm\\shl_job_05_norm",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_05_cs_09\\shl_job_05_cs_09",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job05\\cs09\\cs09",
+   "type_id": 429676224,
+   "quality": 2
+  }
+ ]
+}

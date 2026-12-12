@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "etc\\collision\\stop_move",
+   "type_id": 1455095984,
+   "quality": 2
+  },
+  {
+   "path": "etc\\collision\\move_move",
+   "type_id": 1455095984,
+   "quality": 2
+  },
+  {
+   "path": "etc\\collision\\fix",
+   "type_id": 1455095984,
+   "quality": 2
+  }
+ ]
+}

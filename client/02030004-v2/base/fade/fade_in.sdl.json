@@ -1,0 +1,308 @@
+{
+ "class": "rScheduler",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "scheduler": {
+    "V22": {
+     "crc": 2571296016,
+     "frame_max": 60,
+     "floor_frame": false,
+     "reserved": 0,
+     "base_track": 0,
+     "meta_data": 172,
+     "tracks": [
+      {
+       "track_type": 1,
+       "track_type_name": "TYPE_ROOT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "meta": {
+         "at": 0,
+         "text": "Root"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 26,
+       "name": {
+        "meta": {
+         "at": 5,
+         "text": "BlackIn"
+        }
+       },
+       "prop_index": 346344521,
+       "unit_group": 0
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 21,
+       "prop_type_name": "TYPE_VECTOR4",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 13,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 0,
+       "key_value": 8,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 5,
+         "mode_name": "MODE_HERMITE",
+         "value": {
+          "vector": [0.0, 0.0, 0.0, 1.0]
+         }
+        },
+        {
+         "frame": 59,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.0, 0.0, 0.0, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 20,
+         "text": "Trans"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 40,
+       "key_value": 56,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 26,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 60,
+       "key_value": 72,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1048574
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 5,
+       "prop_type_name": "TYPE_U16",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 36,
+         "text": "mPass"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 76,
+       "key_value": 88,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 6
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 42,
+         "text": "mpTexture"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 92,
+       "key_value": 104,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 113,
+           "type_id": 606035435,
+           "class": "rTexture",
+           "path": "fade\\NullWhite"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 52,
+         "text": "mTrackedGroupLower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 108,
+       "key_value": 120,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 71,
+         "text": "mTrackedGroupUpper"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 124,
+       "key_value": 136,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 524288
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 90,
+         "text": "mDrawView"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 140,
+       "key_value": 152,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 15
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 100,
+         "text": "mScreenLayer"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 156,
+       "key_value": 168,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 45
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

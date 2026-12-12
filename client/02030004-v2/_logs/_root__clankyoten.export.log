@@ -1,0 +1,25 @@
+enriched	202
+unnamed	quest	0	368	clankyoten\ui\00_message\pawn\clan\ppm001.smc	data.class.situation_msg_ctrl.V2.array[0].start_quest_id
+unnamed	message	0	16	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	16	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[1].messages[0].gmd_index
+unnamed	message	2	16	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[2].messages[0].gmd_index
+unnamed	message	3	16	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[3].messages[0].gmd_index
+unnamed	message	4	16	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[4].messages[0].gmd_index
+unnamed	message	5	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[5].messages[0].gmd_index
+unnamed	message	6	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[6].messages[0].gmd_index
+unnamed	message	7	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[7].messages[0].gmd_index
+unnamed	message	8	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[8].messages[0].gmd_index
+unnamed	message	9	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[9].messages[0].gmd_index
+unnamed	message	10	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[10].messages[0].gmd_index
+unnamed	message	11	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[11].messages[0].gmd_index
+unnamed	message	12	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[12].messages[0].gmd_index
+unnamed	message	13	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[13].messages[0].gmd_index
+unnamed	message	14	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[14].messages[0].gmd_index
+unnamed	message	15	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[15].messages[0].gmd_index
+unnamed	message	16	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[16].messages[0].gmd_index
+unnamed	message	17	8	clankyoten\ui\00_message\pawn\clan\ppm001.mss	data.class.msg_set.V3.groups[17].messages[0].gmd_index
+class	rGUIMessage	16
+class	rMsgSet	16
+class	rRenderTargetTexture	1
+class	rSituationMsgCtrl	16
+exported	49

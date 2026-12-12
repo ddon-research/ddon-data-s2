@@ -1,0 +1,343 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "49eb7405a2e1c3467b3b140ebbe4a290371c4c043b8a50ce6466f628c3256697"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3605507181,
+       "hash_b": 2176043843,
+       "name": "FURNITURE_LAYOUT_NAME_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 401626367,
+       "hash_b": 4214173310,
+       "name": "FURNITURE_LAYOUT_NAME_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3788636494,
+       "hash_b": 1685352618,
+       "name": "FURNITURE_LAYOUT_NAME_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1320067994,
+       "hash_b": 236381188,
+       "name": "FURNITURE_LAYOUT_NAME_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3096245803,
+       "hash_b": 2437790416,
+       "name": "FURNITURE_LAYOUT_NAME_5",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2040204985,
+       "hash_b": 3956367341,
+       "name": "FURNITURE_LAYOUT_NAME_6",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2411289352,
+       "hash_b": 1955201337,
+       "name": "FURNITURE_LAYOUT_NAME_7",
+       "link": 15
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4229123408,
+       "hash_b": 1058305713,
+       "name": "FURNITURE_LAYOUT_NAME_8",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 170989793,
+       "hash_b": 2689542245,
+       "name": "FURNITURE_LAYOUT_NAME_9",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1413922546,
+       "hash_b": 4068699236,
+       "name": "FURNITURE_LAYOUT_NAME_10",
+       "link": -1
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2261393002,
+       "hash_b": 2941772783,
+       "name": "FURNITURE_LAYOUT_NAME_11",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 707721603,
+       "hash_b": 1227518834,
+       "name": "FURNITURE_LAYOUT_NAME_12",
+       "link": 2
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4171389211,
+       "hash_b": 352255225,
+       "name": "FURNITURE_LAYOUT_NAME_13",
+       "link": 1
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2828414992,
+       "hash_b": 1587565577,
+       "name": "FURNITURE_LAYOUT_NAME_14",
+       "link": 4
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2048561288,
+       "hash_b": 57990018,
+       "name": "FURNITURE_LAYOUT_NAME_15",
+       "link": 3
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3607000929,
+       "hash_b": 3842591519,
+       "name": "FURNITURE_LAYOUT_NAME_16",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 74635257,
+       "hash_b": 3101541524,
+       "name": "FURNITURE_LAYOUT_NAME_17",
+       "link": 5
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1989584247,
+       "hash_b": 1907628799,
+       "name": "FURNITURE_LAYOUT_NAME_18",
+       "link": 8
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2753168879,
+       "hash_b": 744527220,
+       "name": "FURNITURE_LAYOUT_NAME_19",
+       "link": 7
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2369519817,
+       "hash_b": 2094792205,
+       "name": "FURNITURE_LAYOUT_NAME_20",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1605410897,
+       "hash_b": 554660230,
+       "name": "FURNITURE_LAYOUT_NAME_21",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 4082386872,
+       "hash_b": 3346194715,
+       "name": "FURNITURE_LAYOUT_NAME_22",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2740989619,
+       "hash_b": 2368489963,
+       "name": "FURNITURE_LAYOUT_NAME_25",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 260360538,
+       "hash_b": 1800526198,
+       "name": "FURNITURE_LAYOUT_NAME_26",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3708316098,
+       "hash_b": 914708221,
+       "name": "FURNITURE_LAYOUT_NAME_27",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2951486284,
+       "hash_b": 4293691542,
+       "name": "FURNITURE_LAYOUT_NAME_28",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2103491540,
+       "hash_b": 2721580829,
+       "name": "FURNITURE_LAYOUT_NAME_29",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1933219615,
+       "hash_b": 116158506,
+       "name": "FURNITURE_LAYOUT_NAME_30",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2713073543,
+       "hash_b": 1530462113,
+       "name": "FURNITURE_LAYOUT_NAME_31",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 223531118,
+       "hash_b": 3175444284,
+       "name": "FURNITURE_LAYOUT_NAME_32",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2414483965,
+       "hash_b": 2865711175,
+       "name": "FURNITURE_LAYOUT_NAME_34",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1567013221,
+       "hash_b": 4145792972,
+       "name": "FURNITURE_LAYOUT_NAME_35",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 4051852940,
+       "hash_b": 291919697,
+       "name": "FURNITURE_LAYOUT_NAME_36",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 588185108,
+       "hash_b": 1286789338,
+       "name": "FURNITURE_LAYOUT_NAME_37",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1374325914,
+       "hash_b": 2245723825,
+       "name": "FURNITURE_LAYOUT_NAME_38",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Table Type",
+      "机右のミニテーブル",
+      "Cabinet Type",
+      "Carpet Type",
+      "単品の椅子",
+      "正面本棚/壁の本棚",
+      "Table Type",
+      "釜まわり一式",
+      "Cuisine",
+      "Plush Doll (Orc)",
+      "Plush Doll (Mogok)",
+      "調理場左の棚/食材",
+      "Cookware Set",
+      "Bed Type",
+      "Puppet Type",
+      "Balcony",
+      "Lamp Type",
+      "Table Type",
+      "Cuisine Type",
+      "Chest",
+      "Chest Figurine",
+      "Closet",
+      "Bath",
+      "Arisen's Room Decor",
+      "Object",
+      "Object",
+      "Arisen's Loungewear",
+      "Servant's Loungewear",
+      "Servant's Bathing Clothes",
+      "Servant's Sleepwear",
+      "Balcony",
+      "Arisen's Room Lighting",
+      "Table Flower",
+      "Table Flower",
+      "Weather Forecast"
+     ]
+    }
+   }
+  }
+ }
+}

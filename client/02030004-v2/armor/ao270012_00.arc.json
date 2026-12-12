@@ -1,0 +1,51 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\ao\\ao270012\\model\\ao270012_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ao\\ao270012\\model\\ao270012_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\obj_b_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ao\\ao270012\\model\\ao270012_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ao\\ao270012\\model\\ao270012_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ao\\ao270012\\model\\ao270012_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ao\\ao270012\\model\\ao270012_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ao\\ao270012\\model\\ao270012_00",
+   "type_id": 1772471608,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ao\\ao270012\\model\\ao270012_00",
+   "type_id": 769761086,
+   "quality": 2
+  }
+ ]
+}

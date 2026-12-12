@@ -1,0 +1,25 @@
+enriched	1256
+unnamed	quest	0	17	lot\st0546_00m00n\scr\st0546\etc\st0546_00m00n_p00.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+unnamed	stage_area	11	1	st0546\scr\pd\pd004\etc\pd004_05_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	stage_area	12	2	st0546\scr\pd\pd004\etc\pd004_02_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+class	rGUIMessage	1
+class	rLayout	20
+class	rLayoutGroupParamList	7
+class	rMsgSet	1
+class	rScenario	1
+class	rScheduler	4
+class	rSoundAreaInfo	1
+class	rSoundBank	9
+class	rSoundRequest	8
+class	rSoundSequenceSe	1
+class	rSoundSourceMSADPCM	121
+class	rSoundStreamRequest	2
+class	rStageCustom	1
+class	rStageCustomPartsEx	1
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	2
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	4
+exported	188

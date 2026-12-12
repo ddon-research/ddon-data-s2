@@ -1,0 +1,1290 @@
+{
+ "class": "rCraftSkillCost",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "craft_skill_cost": {
+    "V2": {
+     "records": [
+      {
+       "total": 0,
+       "cost_rate1": 100.0,
+       "cost_rate2": 95.0,
+       "cost_rate3": 85.0,
+       "cost_rate4": 84.5
+      },
+      {
+       "total": 1,
+       "cost_rate1": 96.0,
+       "cost_rate2": 94.5,
+       "cost_rate3": 84.7,
+       "cost_rate4": 84.0
+      },
+      {
+       "total": 2,
+       "cost_rate1": 95.0,
+       "cost_rate2": 94.0,
+       "cost_rate3": 84.4,
+       "cost_rate4": 83.7
+      },
+      {
+       "total": 3,
+       "cost_rate1": 94.0,
+       "cost_rate2": 93.5,
+       "cost_rate3": 84.1,
+       "cost_rate4": 83.4
+      },
+      {
+       "total": 4,
+       "cost_rate1": 93.2,
+       "cost_rate2": 93.0,
+       "cost_rate3": 83.8,
+       "cost_rate4": 83.1
+      },
+      {
+       "total": 5,
+       "cost_rate1": 92.4,
+       "cost_rate2": 92.0,
+       "cost_rate3": 83.5,
+       "cost_rate4": 82.8
+      },
+      {
+       "total": 6,
+       "cost_rate1": 91.6,
+       "cost_rate2": 91.0,
+       "cost_rate3": 83.2,
+       "cost_rate4": 82.5
+      },
+      {
+       "total": 7,
+       "cost_rate1": 90.8,
+       "cost_rate2": 90.0,
+       "cost_rate3": 82.9,
+       "cost_rate4": 82.2
+      },
+      {
+       "total": 8,
+       "cost_rate1": 90.0,
+       "cost_rate2": 89.0,
+       "cost_rate3": 82.6,
+       "cost_rate4": 81.9
+      },
+      {
+       "total": 9,
+       "cost_rate1": 89.2,
+       "cost_rate2": 88.0,
+       "cost_rate3": 82.3,
+       "cost_rate4": 81.6
+      },
+      {
+       "total": 10,
+       "cost_rate1": 88.4,
+       "cost_rate2": 87.0,
+       "cost_rate3": 82.0,
+       "cost_rate4": 81.3
+      },
+      {
+       "total": 11,
+       "cost_rate1": 87.6,
+       "cost_rate2": 86.0,
+       "cost_rate3": 81.7,
+       "cost_rate4": 81.0
+      },
+      {
+       "total": 12,
+       "cost_rate1": 86.8,
+       "cost_rate2": 85.0,
+       "cost_rate3": 81.4,
+       "cost_rate4": 80.7
+      },
+      {
+       "total": 13,
+       "cost_rate1": 86.0,
+       "cost_rate2": 84.0,
+       "cost_rate3": 81.1,
+       "cost_rate4": 80.4
+      },
+      {
+       "total": 14,
+       "cost_rate1": 85.0,
+       "cost_rate2": 83.0,
+       "cost_rate3": 80.8,
+       "cost_rate4": 80.1
+      },
+      {
+       "total": 15,
+       "cost_rate1": 84.0,
+       "cost_rate2": 82.0,
+       "cost_rate3": 80.0,
+       "cost_rate4": 79.0
+      },
+      {
+       "total": 16,
+       "cost_rate1": 83.0,
+       "cost_rate2": 81.0,
+       "cost_rate3": 79.0,
+       "cost_rate4": 78.0
+      },
+      {
+       "total": 17,
+       "cost_rate1": 82.0,
+       "cost_rate2": 80.0,
+       "cost_rate3": 78.0,
+       "cost_rate4": 77.0
+      },
+      {
+       "total": 18,
+       "cost_rate1": 81.0,
+       "cost_rate2": 79.0,
+       "cost_rate3": 77.0,
+       "cost_rate4": 76.0
+      },
+      {
+       "total": 19,
+       "cost_rate1": 80.0,
+       "cost_rate2": 78.0,
+       "cost_rate3": 76.0,
+       "cost_rate4": 75.0
+      },
+      {
+       "total": 20,
+       "cost_rate1": 79.0,
+       "cost_rate2": 77.0,
+       "cost_rate3": 75.0,
+       "cost_rate4": 74.0
+      },
+      {
+       "total": 21,
+       "cost_rate1": 78.0,
+       "cost_rate2": 76.0,
+       "cost_rate3": 74.0,
+       "cost_rate4": 73.0
+      },
+      {
+       "total": 22,
+       "cost_rate1": 77.0,
+       "cost_rate2": 75.0,
+       "cost_rate3": 73.0,
+       "cost_rate4": 72.0
+      },
+      {
+       "total": 23,
+       "cost_rate1": 76.0,
+       "cost_rate2": 74.0,
+       "cost_rate3": 72.0,
+       "cost_rate4": 71.0
+      },
+      {
+       "total": 24,
+       "cost_rate1": 75.0,
+       "cost_rate2": 73.0,
+       "cost_rate3": 71.0,
+       "cost_rate4": 70.0
+      },
+      {
+       "total": 25,
+       "cost_rate1": 74.0,
+       "cost_rate2": 72.0,
+       "cost_rate3": 70.0,
+       "cost_rate4": 69.0
+      },
+      {
+       "total": 26,
+       "cost_rate1": 73.0,
+       "cost_rate2": 71.0,
+       "cost_rate3": 69.0,
+       "cost_rate4": 68.0
+      },
+      {
+       "total": 27,
+       "cost_rate1": 72.0,
+       "cost_rate2": 70.0,
+       "cost_rate3": 68.0,
+       "cost_rate4": 67.0
+      },
+      {
+       "total": 28,
+       "cost_rate1": 71.0,
+       "cost_rate2": 69.0,
+       "cost_rate3": 67.0,
+       "cost_rate4": 66.0
+      },
+      {
+       "total": 29,
+       "cost_rate1": 70.0,
+       "cost_rate2": 68.0,
+       "cost_rate3": 66.0,
+       "cost_rate4": 65.0
+      },
+      {
+       "total": 30,
+       "cost_rate1": 69.5,
+       "cost_rate2": 67.0,
+       "cost_rate3": 65.0,
+       "cost_rate4": 64.0
+      },
+      {
+       "total": 31,
+       "cost_rate1": 69.0,
+       "cost_rate2": 66.5,
+       "cost_rate3": 65.5,
+       "cost_rate4": 63.5
+      },
+      {
+       "total": 32,
+       "cost_rate1": 68.5,
+       "cost_rate2": 66.0,
+       "cost_rate3": 65.0,
+       "cost_rate4": 63.0
+      },
+      {
+       "total": 33,
+       "cost_rate1": 68.0,
+       "cost_rate2": 65.5,
+       "cost_rate3": 64.5,
+       "cost_rate4": 62.5
+      },
+      {
+       "total": 34,
+       "cost_rate1": 67.5,
+       "cost_rate2": 65.0,
+       "cost_rate3": 64.0,
+       "cost_rate4": 62.0
+      },
+      {
+       "total": 35,
+       "cost_rate1": 67.0,
+       "cost_rate2": 64.5,
+       "cost_rate3": 63.5,
+       "cost_rate4": 61.5
+      },
+      {
+       "total": 36,
+       "cost_rate1": 66.5,
+       "cost_rate2": 64.0,
+       "cost_rate3": 63.0,
+       "cost_rate4": 61.0
+      },
+      {
+       "total": 37,
+       "cost_rate1": 66.0,
+       "cost_rate2": 63.5,
+       "cost_rate3": 62.5,
+       "cost_rate4": 60.5
+      },
+      {
+       "total": 38,
+       "cost_rate1": 65.5,
+       "cost_rate2": 63.0,
+       "cost_rate3": 62.0,
+       "cost_rate4": 60.0
+      },
+      {
+       "total": 39,
+       "cost_rate1": 65.0,
+       "cost_rate2": 62.5,
+       "cost_rate3": 61.5,
+       "cost_rate4": 59.5
+      },
+      {
+       "total": 40,
+       "cost_rate1": 64.5,
+       "cost_rate2": 62.0,
+       "cost_rate3": 61.0,
+       "cost_rate4": 59.0
+      },
+      {
+       "total": 41,
+       "cost_rate1": 64.0,
+       "cost_rate2": 61.5,
+       "cost_rate3": 60.5,
+       "cost_rate4": 58.5
+      },
+      {
+       "total": 42,
+       "cost_rate1": 63.5,
+       "cost_rate2": 61.0,
+       "cost_rate3": 60.0,
+       "cost_rate4": 58.0
+      },
+      {
+       "total": 43,
+       "cost_rate1": 63.0,
+       "cost_rate2": 60.5,
+       "cost_rate3": 59.5,
+       "cost_rate4": 57.5
+      },
+      {
+       "total": 44,
+       "cost_rate1": 62.5,
+       "cost_rate2": 60.0,
+       "cost_rate3": 59.0,
+       "cost_rate4": 57.0
+      },
+      {
+       "total": 45,
+       "cost_rate1": 62.0,
+       "cost_rate2": 59.5,
+       "cost_rate3": 58.5,
+       "cost_rate4": 56.5
+      },
+      {
+       "total": 46,
+       "cost_rate1": 61.5,
+       "cost_rate2": 59.0,
+       "cost_rate3": 58.0,
+       "cost_rate4": 56.0
+      },
+      {
+       "total": 47,
+       "cost_rate1": 61.0,
+       "cost_rate2": 58.5,
+       "cost_rate3": 57.5,
+       "cost_rate4": 55.5
+      },
+      {
+       "total": 48,
+       "cost_rate1": 60.5,
+       "cost_rate2": 58.0,
+       "cost_rate3": 57.0,
+       "cost_rate4": 55.0
+      },
+      {
+       "total": 49,
+       "cost_rate1": 60.0,
+       "cost_rate2": 57.5,
+       "cost_rate3": 56.5,
+       "cost_rate4": 54.5
+      },
+      {
+       "total": 50,
+       "cost_rate1": 59.5,
+       "cost_rate2": 57.0,
+       "cost_rate3": 56.0,
+       "cost_rate4": 54.0
+      },
+      {
+       "total": 51,
+       "cost_rate1": 59.0,
+       "cost_rate2": 56.5,
+       "cost_rate3": 55.5,
+       "cost_rate4": 53.5
+      },
+      {
+       "total": 52,
+       "cost_rate1": 58.5,
+       "cost_rate2": 56.0,
+       "cost_rate3": 55.0,
+       "cost_rate4": 53.0
+      },
+      {
+       "total": 53,
+       "cost_rate1": 58.0,
+       "cost_rate2": 55.5,
+       "cost_rate3": 54.5,
+       "cost_rate4": 52.5
+      },
+      {
+       "total": 54,
+       "cost_rate1": 57.5,
+       "cost_rate2": 55.0,
+       "cost_rate3": 54.0,
+       "cost_rate4": 52.0
+      },
+      {
+       "total": 55,
+       "cost_rate1": 57.0,
+       "cost_rate2": 54.5,
+       "cost_rate3": 53.5,
+       "cost_rate4": 51.5
+      },
+      {
+       "total": 56,
+       "cost_rate1": 56.5,
+       "cost_rate2": 54.0,
+       "cost_rate3": 53.0,
+       "cost_rate4": 51.0
+      },
+      {
+       "total": 57,
+       "cost_rate1": 56.0,
+       "cost_rate2": 53.5,
+       "cost_rate3": 52.5,
+       "cost_rate4": 50.5
+      },
+      {
+       "total": 58,
+       "cost_rate1": 55.5,
+       "cost_rate2": 53.0,
+       "cost_rate3": 52.0,
+       "cost_rate4": 50.0
+      },
+      {
+       "total": 59,
+       "cost_rate1": 55.0,
+       "cost_rate2": 52.5,
+       "cost_rate3": 51.5,
+       "cost_rate4": 49.5
+      },
+      {
+       "total": 60,
+       "cost_rate1": 54.5,
+       "cost_rate2": 52.0,
+       "cost_rate3": 51.0,
+       "cost_rate4": 49.0
+      },
+      {
+       "total": 61,
+       "cost_rate1": 54.0,
+       "cost_rate2": 51.5,
+       "cost_rate3": 50.5,
+       "cost_rate4": 48.5
+      },
+      {
+       "total": 62,
+       "cost_rate1": 53.5,
+       "cost_rate2": 51.0,
+       "cost_rate3": 50.0,
+       "cost_rate4": 48.0
+      },
+      {
+       "total": 63,
+       "cost_rate1": 53.0,
+       "cost_rate2": 50.5,
+       "cost_rate3": 49.5,
+       "cost_rate4": 47.5
+      },
+      {
+       "total": 64,
+       "cost_rate1": 52.5,
+       "cost_rate2": 50.0,
+       "cost_rate3": 49.0,
+       "cost_rate4": 47.0
+      },
+      {
+       "total": 65,
+       "cost_rate1": 52.0,
+       "cost_rate2": 49.5,
+       "cost_rate3": 48.5,
+       "cost_rate4": 46.5
+      },
+      {
+       "total": 66,
+       "cost_rate1": 51.5,
+       "cost_rate2": 49.0,
+       "cost_rate3": 48.0,
+       "cost_rate4": 46.0
+      },
+      {
+       "total": 67,
+       "cost_rate1": 51.0,
+       "cost_rate2": 48.5,
+       "cost_rate3": 47.5,
+       "cost_rate4": 45.5
+      },
+      {
+       "total": 68,
+       "cost_rate1": 50.5,
+       "cost_rate2": 48.0,
+       "cost_rate3": 47.0,
+       "cost_rate4": 45.0
+      },
+      {
+       "total": 69,
+       "cost_rate1": 50.0,
+       "cost_rate2": 47.5,
+       "cost_rate3": 46.5,
+       "cost_rate4": 44.5
+      },
+      {
+       "total": 70,
+       "cost_rate1": 49.5,
+       "cost_rate2": 47.0,
+       "cost_rate3": 46.0,
+       "cost_rate4": 44.0
+      },
+      {
+       "total": 71,
+       "cost_rate1": 49.0,
+       "cost_rate2": 46.5,
+       "cost_rate3": 45.5,
+       "cost_rate4": 43.5
+      },
+      {
+       "total": 72,
+       "cost_rate1": 48.5,
+       "cost_rate2": 46.0,
+       "cost_rate3": 45.0,
+       "cost_rate4": 43.0
+      },
+      {
+       "total": 73,
+       "cost_rate1": 48.0,
+       "cost_rate2": 45.5,
+       "cost_rate3": 44.5,
+       "cost_rate4": 42.5
+      },
+      {
+       "total": 74,
+       "cost_rate1": 47.5,
+       "cost_rate2": 45.0,
+       "cost_rate3": 44.0,
+       "cost_rate4": 42.0
+      },
+      {
+       "total": 75,
+       "cost_rate1": 47.0,
+       "cost_rate2": 44.5,
+       "cost_rate3": 43.5,
+       "cost_rate4": 41.5
+      },
+      {
+       "total": 76,
+       "cost_rate1": 46.5,
+       "cost_rate2": 44.0,
+       "cost_rate3": 43.0,
+       "cost_rate4": 41.0
+      },
+      {
+       "total": 77,
+       "cost_rate1": 46.0,
+       "cost_rate2": 43.5,
+       "cost_rate3": 42.5,
+       "cost_rate4": 40.5
+      },
+      {
+       "total": 78,
+       "cost_rate1": 45.5,
+       "cost_rate2": 43.0,
+       "cost_rate3": 42.0,
+       "cost_rate4": 40.0
+      },
+      {
+       "total": 79,
+       "cost_rate1": 45.0,
+       "cost_rate2": 42.5,
+       "cost_rate3": 41.5,
+       "cost_rate4": 39.5
+      },
+      {
+       "total": 80,
+       "cost_rate1": 44.5,
+       "cost_rate2": 42.0,
+       "cost_rate3": 41.0,
+       "cost_rate4": 39.0
+      },
+      {
+       "total": 81,
+       "cost_rate1": 44.0,
+       "cost_rate2": 41.5,
+       "cost_rate3": 40.5,
+       "cost_rate4": 38.5
+      },
+      {
+       "total": 82,
+       "cost_rate1": 43.5,
+       "cost_rate2": 41.0,
+       "cost_rate3": 40.0,
+       "cost_rate4": 38.0
+      },
+      {
+       "total": 83,
+       "cost_rate1": 43.0,
+       "cost_rate2": 40.5,
+       "cost_rate3": 39.5,
+       "cost_rate4": 37.5
+      },
+      {
+       "total": 84,
+       "cost_rate1": 42.5,
+       "cost_rate2": 40.0,
+       "cost_rate3": 39.0,
+       "cost_rate4": 37.0
+      },
+      {
+       "total": 85,
+       "cost_rate1": 42.0,
+       "cost_rate2": 39.0,
+       "cost_rate3": 38.5,
+       "cost_rate4": 36.5
+      },
+      {
+       "total": 86,
+       "cost_rate1": 41.0,
+       "cost_rate2": 38.0,
+       "cost_rate3": 37.5,
+       "cost_rate4": 35.5
+      },
+      {
+       "total": 87,
+       "cost_rate1": 40.0,
+       "cost_rate2": 37.0,
+       "cost_rate3": 36.5,
+       "cost_rate4": 34.5
+      },
+      {
+       "total": 88,
+       "cost_rate1": 39.0,
+       "cost_rate2": 36.0,
+       "cost_rate3": 35.5,
+       "cost_rate4": 33.5
+      },
+      {
+       "total": 89,
+       "cost_rate1": 38.0,
+       "cost_rate2": 35.0,
+       "cost_rate3": 34.5,
+       "cost_rate4": 32.5
+      },
+      {
+       "total": 90,
+       "cost_rate1": 37.0,
+       "cost_rate2": 34.0,
+       "cost_rate3": 33.5,
+       "cost_rate4": 31.5
+      },
+      {
+       "total": 91,
+       "cost_rate1": 36.0,
+       "cost_rate2": 33.0,
+       "cost_rate3": 32.5,
+       "cost_rate4": 30.5
+      },
+      {
+       "total": 92,
+       "cost_rate1": 35.0,
+       "cost_rate2": 32.0,
+       "cost_rate3": 31.5,
+       "cost_rate4": 29.5
+      },
+      {
+       "total": 93,
+       "cost_rate1": 34.0,
+       "cost_rate2": 31.0,
+       "cost_rate3": 30.5,
+       "cost_rate4": 28.5
+      },
+      {
+       "total": 94,
+       "cost_rate1": 33.0,
+       "cost_rate2": 30.0,
+       "cost_rate3": 29.5,
+       "cost_rate4": 27.5
+      },
+      {
+       "total": 95,
+       "cost_rate1": 32.0,
+       "cost_rate2": 29.0,
+       "cost_rate3": 28.5,
+       "cost_rate4": 26.5
+      },
+      {
+       "total": 96,
+       "cost_rate1": 31.0,
+       "cost_rate2": 28.0,
+       "cost_rate3": 27.5,
+       "cost_rate4": 25.5
+      },
+      {
+       "total": 97,
+       "cost_rate1": 30.0,
+       "cost_rate2": 27.0,
+       "cost_rate3": 26.5,
+       "cost_rate4": 24.5
+      },
+      {
+       "total": 98,
+       "cost_rate1": 29.0,
+       "cost_rate2": 26.0,
+       "cost_rate3": 25.5,
+       "cost_rate4": 23.5
+      },
+      {
+       "total": 99,
+       "cost_rate1": 28.0,
+       "cost_rate2": 25.0,
+       "cost_rate3": 24.5,
+       "cost_rate4": 22.5
+      },
+      {
+       "total": 100,
+       "cost_rate1": 27.85,
+       "cost_rate2": 24.85,
+       "cost_rate3": 24.35,
+       "cost_rate4": 22.35
+      },
+      {
+       "total": 101,
+       "cost_rate1": 27.7,
+       "cost_rate2": 24.7,
+       "cost_rate3": 24.2,
+       "cost_rate4": 22.2
+      },
+      {
+       "total": 102,
+       "cost_rate1": 27.55,
+       "cost_rate2": 24.55,
+       "cost_rate3": 24.05,
+       "cost_rate4": 22.05
+      },
+      {
+       "total": 103,
+       "cost_rate1": 27.4,
+       "cost_rate2": 24.4,
+       "cost_rate3": 23.9,
+       "cost_rate4": 21.9
+      },
+      {
+       "total": 104,
+       "cost_rate1": 27.25,
+       "cost_rate2": 24.25,
+       "cost_rate3": 23.75,
+       "cost_rate4": 21.75
+      },
+      {
+       "total": 105,
+       "cost_rate1": 27.1,
+       "cost_rate2": 24.1,
+       "cost_rate3": 23.6,
+       "cost_rate4": 21.6
+      },
+      {
+       "total": 106,
+       "cost_rate1": 26.95,
+       "cost_rate2": 23.95,
+       "cost_rate3": 23.45,
+       "cost_rate4": 21.45
+      },
+      {
+       "total": 107,
+       "cost_rate1": 26.8,
+       "cost_rate2": 23.8,
+       "cost_rate3": 23.3,
+       "cost_rate4": 21.3
+      },
+      {
+       "total": 108,
+       "cost_rate1": 26.65,
+       "cost_rate2": 23.65,
+       "cost_rate3": 23.15,
+       "cost_rate4": 21.15
+      },
+      {
+       "total": 109,
+       "cost_rate1": 26.5,
+       "cost_rate2": 23.5,
+       "cost_rate3": 23.0,
+       "cost_rate4": 21.0
+      },
+      {
+       "total": 110,
+       "cost_rate1": 26.35,
+       "cost_rate2": 23.35,
+       "cost_rate3": 22.85,
+       "cost_rate4": 20.85
+      },
+      {
+       "total": 111,
+       "cost_rate1": 26.2,
+       "cost_rate2": 23.2,
+       "cost_rate3": 22.7,
+       "cost_rate4": 20.7
+      },
+      {
+       "total": 112,
+       "cost_rate1": 26.05,
+       "cost_rate2": 23.05,
+       "cost_rate3": 22.55,
+       "cost_rate4": 20.55
+      },
+      {
+       "total": 113,
+       "cost_rate1": 25.9,
+       "cost_rate2": 22.9,
+       "cost_rate3": 22.4,
+       "cost_rate4": 20.4
+      },
+      {
+       "total": 114,
+       "cost_rate1": 25.75,
+       "cost_rate2": 22.75,
+       "cost_rate3": 22.25,
+       "cost_rate4": 20.25
+      },
+      {
+       "total": 115,
+       "cost_rate1": 25.6,
+       "cost_rate2": 22.6,
+       "cost_rate3": 22.1,
+       "cost_rate4": 20.1
+      },
+      {
+       "total": 116,
+       "cost_rate1": 25.45,
+       "cost_rate2": 22.45,
+       "cost_rate3": 21.95,
+       "cost_rate4": 19.95
+      },
+      {
+       "total": 117,
+       "cost_rate1": 25.3,
+       "cost_rate2": 22.3,
+       "cost_rate3": 21.8,
+       "cost_rate4": 19.8
+      },
+      {
+       "total": 118,
+       "cost_rate1": 25.15,
+       "cost_rate2": 22.15,
+       "cost_rate3": 21.65,
+       "cost_rate4": 19.65
+      },
+      {
+       "total": 119,
+       "cost_rate1": 25.0,
+       "cost_rate2": 22.0,
+       "cost_rate3": 21.5,
+       "cost_rate4": 19.5
+      },
+      {
+       "total": 120,
+       "cost_rate1": 24.5,
+       "cost_rate2": 21.85,
+       "cost_rate3": 21.0,
+       "cost_rate4": 19.2
+      },
+      {
+       "total": 121,
+       "cost_rate1": 24.2,
+       "cost_rate2": 21.7,
+       "cost_rate3": 20.7,
+       "cost_rate4": 18.9
+      },
+      {
+       "total": 122,
+       "cost_rate1": 23.9,
+       "cost_rate2": 21.4,
+       "cost_rate3": 20.4,
+       "cost_rate4": 18.6
+      },
+      {
+       "total": 123,
+       "cost_rate1": 23.6,
+       "cost_rate2": 21.1,
+       "cost_rate3": 20.1,
+       "cost_rate4": 18.3
+      },
+      {
+       "total": 124,
+       "cost_rate1": 23.3,
+       "cost_rate2": 20.8,
+       "cost_rate3": 19.8,
+       "cost_rate4": 18.0
+      },
+      {
+       "total": 125,
+       "cost_rate1": 23.0,
+       "cost_rate2": 20.5,
+       "cost_rate3": 19.5,
+       "cost_rate4": 17.7
+      },
+      {
+       "total": 126,
+       "cost_rate1": 22.7,
+       "cost_rate2": 20.2,
+       "cost_rate3": 19.2,
+       "cost_rate4": 17.4
+      },
+      {
+       "total": 127,
+       "cost_rate1": 22.4,
+       "cost_rate2": 19.9,
+       "cost_rate3": 18.9,
+       "cost_rate4": 17.1
+      },
+      {
+       "total": 128,
+       "cost_rate1": 22.1,
+       "cost_rate2": 19.6,
+       "cost_rate3": 18.6,
+       "cost_rate4": 16.8
+      },
+      {
+       "total": 129,
+       "cost_rate1": 21.8,
+       "cost_rate2": 19.3,
+       "cost_rate3": 18.3,
+       "cost_rate4": 16.5
+      },
+      {
+       "total": 130,
+       "cost_rate1": 21.5,
+       "cost_rate2": 19.0,
+       "cost_rate3": 18.0,
+       "cost_rate4": 16.2
+      },
+      {
+       "total": 131,
+       "cost_rate1": 21.2,
+       "cost_rate2": 18.7,
+       "cost_rate3": 17.7,
+       "cost_rate4": 16.0
+      },
+      {
+       "total": 132,
+       "cost_rate1": 20.9,
+       "cost_rate2": 18.4,
+       "cost_rate3": 17.4,
+       "cost_rate4": 15.8
+      },
+      {
+       "total": 133,
+       "cost_rate1": 20.6,
+       "cost_rate2": 18.1,
+       "cost_rate3": 17.1,
+       "cost_rate4": 15.6
+      },
+      {
+       "total": 134,
+       "cost_rate1": 20.3,
+       "cost_rate2": 17.8,
+       "cost_rate3": 16.8,
+       "cost_rate4": 15.4
+      },
+      {
+       "total": 135,
+       "cost_rate1": 20.0,
+       "cost_rate2": 17.5,
+       "cost_rate3": 16.5,
+       "cost_rate4": 15.2
+      },
+      {
+       "total": 136,
+       "cost_rate1": 19.7,
+       "cost_rate2": 17.2,
+       "cost_rate3": 16.2,
+       "cost_rate4": 15.0
+      },
+      {
+       "total": 137,
+       "cost_rate1": 19.4,
+       "cost_rate2": 16.9,
+       "cost_rate3": 15.9,
+       "cost_rate4": 14.8
+      },
+      {
+       "total": 138,
+       "cost_rate1": 19.1,
+       "cost_rate2": 16.6,
+       "cost_rate3": 15.6,
+       "cost_rate4": 14.6
+      },
+      {
+       "total": 139,
+       "cost_rate1": 18.8,
+       "cost_rate2": 16.3,
+       "cost_rate3": 15.3,
+       "cost_rate4": 14.4
+      },
+      {
+       "total": 140,
+       "cost_rate1": 18.5,
+       "cost_rate2": 16.0,
+       "cost_rate3": 15.0,
+       "cost_rate4": 14.2
+      },
+      {
+       "total": 141,
+       "cost_rate1": 18.2,
+       "cost_rate2": 15.7,
+       "cost_rate3": 14.7,
+       "cost_rate4": 14.0
+      },
+      {
+       "total": 142,
+       "cost_rate1": 17.9,
+       "cost_rate2": 15.4,
+       "cost_rate3": 14.4,
+       "cost_rate4": 13.8
+      },
+      {
+       "total": 143,
+       "cost_rate1": 17.6,
+       "cost_rate2": 15.1,
+       "cost_rate3": 14.1,
+       "cost_rate4": 13.6
+      },
+      {
+       "total": 144,
+       "cost_rate1": 17.3,
+       "cost_rate2": 14.8,
+       "cost_rate3": 13.8,
+       "cost_rate4": 13.4
+      },
+      {
+       "total": 145,
+       "cost_rate1": 17.0,
+       "cost_rate2": 14.5,
+       "cost_rate3": 13.5,
+       "cost_rate4": 13.2
+      },
+      {
+       "total": 146,
+       "cost_rate1": 16.7,
+       "cost_rate2": 14.2,
+       "cost_rate3": 13.2,
+       "cost_rate4": 13.0
+      },
+      {
+       "total": 147,
+       "cost_rate1": 16.4,
+       "cost_rate2": 13.9,
+       "cost_rate3": 12.9,
+       "cost_rate4": 12.8
+      },
+      {
+       "total": 148,
+       "cost_rate1": 16.1,
+       "cost_rate2": 13.6,
+       "cost_rate3": 12.6,
+       "cost_rate4": 12.5
+      },
+      {
+       "total": 149,
+       "cost_rate1": 15.8,
+       "cost_rate2": 13.3,
+       "cost_rate3": 12.3,
+       "cost_rate4": 12.2
+      },
+      {
+       "total": 150,
+       "cost_rate1": 15.5,
+       "cost_rate2": 13.0,
+       "cost_rate3": 12.0,
+       "cost_rate4": 11.9
+      },
+      {
+       "total": 151,
+       "cost_rate1": 15.2,
+       "cost_rate2": 12.7,
+       "cost_rate3": 11.7,
+       "cost_rate4": 11.6
+      },
+      {
+       "total": 152,
+       "cost_rate1": 14.9,
+       "cost_rate2": 12.4,
+       "cost_rate3": 11.4,
+       "cost_rate4": 11.3
+      },
+      {
+       "total": 153,
+       "cost_rate1": 14.6,
+       "cost_rate2": 12.1,
+       "cost_rate3": 11.1,
+       "cost_rate4": 11.0
+      },
+      {
+       "total": 154,
+       "cost_rate1": 14.3,
+       "cost_rate2": 11.8,
+       "cost_rate3": 10.8,
+       "cost_rate4": 10.7
+      },
+      {
+       "total": 155,
+       "cost_rate1": 14.0,
+       "cost_rate2": 11.5,
+       "cost_rate3": 10.5,
+       "cost_rate4": 10.4
+      },
+      {
+       "total": 156,
+       "cost_rate1": 13.7,
+       "cost_rate2": 11.2,
+       "cost_rate3": 10.2,
+       "cost_rate4": 10.1
+      },
+      {
+       "total": 157,
+       "cost_rate1": 13.4,
+       "cost_rate2": 10.9,
+       "cost_rate3": 9.9,
+       "cost_rate4": 9.8
+      },
+      {
+       "total": 158,
+       "cost_rate1": 13.1,
+       "cost_rate2": 10.6,
+       "cost_rate3": 9.6,
+       "cost_rate4": 9.5
+      },
+      {
+       "total": 159,
+       "cost_rate1": 12.8,
+       "cost_rate2": 10.3,
+       "cost_rate3": 9.3,
+       "cost_rate4": 9.2
+      },
+      {
+       "total": 160,
+       "cost_rate1": 12.5,
+       "cost_rate2": 10.0,
+       "cost_rate3": 9.0,
+       "cost_rate4": 8.9
+      },
+      {
+       "total": 161,
+       "cost_rate1": 12.2,
+       "cost_rate2": 9.7,
+       "cost_rate3": 8.7,
+       "cost_rate4": 8.6
+      },
+      {
+       "total": 162,
+       "cost_rate1": 11.9,
+       "cost_rate2": 9.4,
+       "cost_rate3": 8.4,
+       "cost_rate4": 8.3
+      },
+      {
+       "total": 163,
+       "cost_rate1": 11.6,
+       "cost_rate2": 9.1,
+       "cost_rate3": 8.1,
+       "cost_rate4": 8.0
+      },
+      {
+       "total": 164,
+       "cost_rate1": 11.3,
+       "cost_rate2": 8.8,
+       "cost_rate3": 7.8,
+       "cost_rate4": 7.7
+      },
+      {
+       "total": 165,
+       "cost_rate1": 11.0,
+       "cost_rate2": 8.5,
+       "cost_rate3": 7.5,
+       "cost_rate4": 7.4
+      },
+      {
+       "total": 166,
+       "cost_rate1": 10.7,
+       "cost_rate2": 8.2,
+       "cost_rate3": 7.2,
+       "cost_rate4": 7.1
+      },
+      {
+       "total": 167,
+       "cost_rate1": 10.4,
+       "cost_rate2": 7.9,
+       "cost_rate3": 6.9,
+       "cost_rate4": 6.8
+      },
+      {
+       "total": 168,
+       "cost_rate1": 10.1,
+       "cost_rate2": 7.6,
+       "cost_rate3": 6.6,
+       "cost_rate4": 6.5
+      },
+      {
+       "total": 169,
+       "cost_rate1": 9.8,
+       "cost_rate2": 7.3,
+       "cost_rate3": 6.3,
+       "cost_rate4": 6.2
+      },
+      {
+       "total": 170,
+       "cost_rate1": 9.5,
+       "cost_rate2": 7.0,
+       "cost_rate3": 6.0,
+       "cost_rate4": 5.9
+      },
+      {
+       "total": 171,
+       "cost_rate1": 9.2,
+       "cost_rate2": 6.7,
+       "cost_rate3": 5.7,
+       "cost_rate4": 5.6
+      },
+      {
+       "total": 172,
+       "cost_rate1": 8.9,
+       "cost_rate2": 6.4,
+       "cost_rate3": 5.4,
+       "cost_rate4": 5.3
+      },
+      {
+       "total": 173,
+       "cost_rate1": 8.6,
+       "cost_rate2": 6.1,
+       "cost_rate3": 5.1,
+       "cost_rate4": 5.0
+      },
+      {
+       "total": 174,
+       "cost_rate1": 8.3,
+       "cost_rate2": 5.8,
+       "cost_rate3": 4.8,
+       "cost_rate4": 4.7
+      },
+      {
+       "total": 175,
+       "cost_rate1": 8.0,
+       "cost_rate2": 5.5,
+       "cost_rate3": 4.5,
+       "cost_rate4": 4.4
+      },
+      {
+       "total": 176,
+       "cost_rate1": 7.7,
+       "cost_rate2": 5.2,
+       "cost_rate3": 4.2,
+       "cost_rate4": 4.1
+      },
+      {
+       "total": 177,
+       "cost_rate1": 7.4,
+       "cost_rate2": 5.0,
+       "cost_rate3": 3.9,
+       "cost_rate4": 3.8
+      },
+      {
+       "total": 178,
+       "cost_rate1": 7.1,
+       "cost_rate2": 4.8,
+       "cost_rate3": 3.6,
+       "cost_rate4": 3.5
+      },
+      {
+       "total": 179,
+       "cost_rate1": 6.8,
+       "cost_rate2": 4.6,
+       "cost_rate3": 3.3,
+       "cost_rate4": 3.2
+      },
+      {
+       "total": 180,
+       "cost_rate1": 6.5,
+       "cost_rate2": 4.4,
+       "cost_rate3": 3.0,
+       "cost_rate4": 2.9
+      },
+      {
+       "total": 181,
+       "cost_rate1": 6.2,
+       "cost_rate2": 4.2,
+       "cost_rate3": 2.7,
+       "cost_rate4": 2.6
+      }
+     ]
+    }
+   }
+  }
+ }
+}

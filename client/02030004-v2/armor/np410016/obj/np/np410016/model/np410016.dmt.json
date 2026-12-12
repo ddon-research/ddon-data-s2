@@ -1,0 +1,162 @@
+{
+ "class": "rDDOModelMontage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model_montage": {
+    "V10": {
+     "model_type": 9,
+     "color_num": 0,
+     "material_num": 0,
+     "other": {
+      "swing": true,
+      "dummy": 0
+     },
+     "parts": [
+      {
+       "no": 200,
+       "part_type": 2,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 201,
+       "part_type": 3,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 202,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 203,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 204,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 205,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 206,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 207,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 208,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 209,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 210,
+       "part_type": 4,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 211,
+       "part_type": 5,
+       "group": 1,
+       "flg": 0
+      }
+     ],
+     "mindex": [0, 1, 2, 3],
+     "montages": [
+      {
+       "kind": [255, 0, 0, 255, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 0,
+       "model_color": -1
+      },
+      {
+       "kind": [255, 0, 255, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 1,
+       "model_color": -1
+      },
+      {
+       "kind": [255, 0, 255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 2,
+       "model_color": -1
+      },
+      {
+       "kind": [255, 0, 0, 255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 3,
+       "model_color": -1
+      }
+     ],
+     "color": [],
+     "hide": [231204, 231168, 230912, 231204],
+     "se": [
+      {
+       "sound_type": 6
+      },
+      {
+       "sound_type": 6
+      },
+      {
+       "sound_type": 6
+      },
+      {
+       "sound_type": 6
+      }
+     ],
+     "body": [
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      }
+     ],
+     "expression": [
+      {
+       "play_expression": true
+      },
+      {
+       "play_expression": true
+      },
+      {
+       "play_expression": true
+      },
+      {
+       "play_expression": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

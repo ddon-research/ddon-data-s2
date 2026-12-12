@@ -1,0 +1,108 @@
+{
+ "class": "rDDOModelMontage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model_montage": {
+    "V10": {
+     "model_type": 10,
+     "color_num": 1,
+     "material_num": 2,
+     "other": {
+      "swing": false,
+      "dummy": 0
+     },
+     "parts": [
+      {
+       "no": 0,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      }
+     ],
+     "mindex": [
+      0,
+      null,
+      null,
+      1
+     ],
+     "montages": [
+      {
+       "kind": [255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 0,
+       "model_color": -1
+      },
+      {
+       "kind": [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 3,
+       "model_color": -1
+      }
+     ],
+     "color": [
+      {
+       "specular": [0.5, 0.5, 0.5],
+       "reflective": [1.0, 1.0, 1.0],
+       "colormask1": [1.0, 1.0, 1.0, 1.0],
+       "colormask2": [1.0, 1.0, 1.0, 1.0],
+       "colormask3": [1.0, 1.0, 1.0, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [0.5, 0.5, 0.5],
+       "reflective": [1.0, 1.0, 1.0],
+       "colormask1": [1.0, 1.0, 1.0, 1.0],
+       "colormask2": [1.0, 1.0, 1.0, 1.0],
+       "colormask3": [1.0, 1.0, 1.0, 1.0],
+       "index": 1
+      }
+     ],
+     "hide": [0, 0, 0, 0],
+     "se": [
+      {
+       "sound_type": 0
+      },
+      {
+       "sound_type": 0
+      },
+      {
+       "sound_type": 0
+      },
+      {
+       "sound_type": 0
+      }
+     ],
+     "body": [
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      }
+     ],
+     "expression": [
+      {
+       "play_expression": true
+      },
+      {
+       "play_expression": false
+      },
+      {
+       "play_expression": false
+      },
+      {
+       "play_expression": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

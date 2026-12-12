@@ -1,0 +1,38 @@
+enriched	4724
+unnamed	quest	0	29	lot\st0421_00m00n\scr\st0421\etc\st0421_00m00n_p20.lot	data.class.stage_layout.V117.records[6].info.OmDoor.text_quest_no
+unnamed	npc	0	1	st0421\ui\00_message\examine_message\stage\stage_examine_st0421.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	message	0	1	st0421\ui\00_message\examine_message\stage\stage_examine_st0421.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+class	rCameraParamList	1
+class	rCollision	2
+class	rEffectAnim	4
+class	rEffectList	11
+class	rEffectProvider	1
+class	rGUIMessage	1
+class	rGrass	2
+class	rLayout	22
+class	rLayoutGroupParamList	5
+class	rMaterial	27
+class	rModel	27
+class	rMsgSet	1
+class	rNavigationMesh	1
+class	rRenderTargetTexture	1
+class	rScheduler	6
+class	rSky	1
+class	rSoundAreaInfo	1
+class	rSoundBank	11
+class	rSoundRequest	10
+class	rSoundReverb	1
+class	rSoundSequenceSe	3
+class	rSoundSourceMSADPCM	131
+class	rSoundStreamRequest	2
+class	rStageInfo	1
+class	rStarCatalog	1
+class	rStartPos	1
+class	rTexture	86
+class	rWeatherEffectParam	3
+class	rWeatherFogInfo	3
+class	rWeatherParamEfcInfo	1
+class	rWeatherParamInfoTbl	1
+class	rWeatherStageInfo	1
+class	rZone	9
+exported	379

@@ -1,0 +1,15 @@
+enriched	35
+class	rCaughtInfoParam	1
+class	rCollision	1
+class	rEffectAnim	4
+class	rEffectList	1
+class	rEffectProvider	1
+class	rMaterial	3
+class	rModel	3
+class	rObjCollision	1
+class	rRigidBody	2
+class	rSoundBank	1
+class	rSoundRequest	1
+class	rSoundSourceMSADPCM	5
+class	rTexture	15
+exported	39

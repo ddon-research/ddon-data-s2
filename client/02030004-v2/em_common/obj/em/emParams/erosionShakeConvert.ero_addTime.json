@@ -1,0 +1,52 @@
+{
+ "class": "rErosionShakeConvert",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "erosion_shake_convert": {
+    "V1": {
+     "records": [
+      {
+       "key_shakes_rate": 0.5,
+       "add_core_time": 60.0
+      },
+      {
+       "key_shakes_rate": 1.0,
+       "add_core_time": 120.0
+      },
+      {
+       "key_shakes_rate": 1.5,
+       "add_core_time": 180.0
+      },
+      {
+       "key_shakes_rate": 2.0,
+       "add_core_time": 240.0
+      },
+      {
+       "key_shakes_rate": 2.5,
+       "add_core_time": 300.0
+      },
+      {
+       "key_shakes_rate": 3.0,
+       "add_core_time": 360.0
+      },
+      {
+       "key_shakes_rate": 3.5,
+       "add_core_time": 420.0
+      },
+      {
+       "key_shakes_rate": 4.0,
+       "add_core_time": 480.0
+      },
+      {
+       "key_shakes_rate": 4.5,
+       "add_core_time": 540.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

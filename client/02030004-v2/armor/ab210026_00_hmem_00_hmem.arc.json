@@ -1,0 +1,116 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_2_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_2_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\obj_b_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_2_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDCube0_CM",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_2_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_1_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_1_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_1_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_1_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model\\ab210026_0_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model\\ab210026_0_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model\\ab210026_0_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model\\ab210026_0_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_3_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_3_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_3_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_3_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_00",
+   "type_id": 1772471608,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210026\\model_hmem\\ab210026_00_hmem_00",
+   "type_id": 769761086,
+   "quality": 2
+  }
+ ]
+}

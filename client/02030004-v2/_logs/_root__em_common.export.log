@@ -1,0 +1,46 @@
+enriched	1101
+unnamed	enemy	65920	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[244].enemy_id
+unnamed	enemy	69672	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[108].enemy_id
+unnamed	enemy	69685	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[114].enemy_id
+unnamed	enemy	69720	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[127].enemy_id
+unnamed	enemy	70672	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[339].enemy_id
+unnamed	enemy	70673	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[340].enemy_id
+unnamed	enemy	86277	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[322].enemy_id
+unnamed	enemy	87040	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[336].enemy_id
+unnamed	enemy	87041	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[337].enemy_id
+unnamed	enemy	87811	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[182].enemy_id
+unnamed	enemy	87812	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[183].enemy_id
+unnamed	enemy	98560	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[362].enemy_id
+unnamed	enemy	100096	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[363].enemy_id
+unnamed	enemy	132615	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[374].enemy_id
+unnamed	enemy	139265	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[354].enemy_id
+unnamed	enemy	458848	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[319].enemy_id
+unnamed	enemy	458849	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[320].enemy_id
+unnamed	enemy	460325	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[331].enemy_id
+unnamed	enemy	460326	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[332].enemy_id
+unnamed	enemy	461136	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[356].enemy_id
+unnamed	enemy	463872	1	em_common\obj\em\emParams\emBaseInfo.ebi_sv	data.tbl2.em_base_info_sv.V8.records[209].enemy_id
+class	rAdjustParam	2
+class	rBlowSaveEmLvParam	1
+class	rCnsIK	8
+class	rDamageSaveEmLvParam	1
+class	rDamageSpecialAdj	1
+class	rEffect2D	1
+class	rEffectAnim	12
+class	rEffectList	15
+class	rEffectProvider	1
+class	rEmBaseInfoSv	1
+class	rEmDamageDirInfo	1
+class	rEmScrAdjust	1
+class	rErosionRegionScaleChange	1
+class	rErosionShakeConvert	1
+class	rEvaluationTable	1
+class	rFullbodyIKHuman2	1
+class	rMaterial	4
+class	rModel	4
+class	rOcdIrAdj	1
+class	rOcdIrAdjPL	1
+class	rOcdStatusParamRes	3
+class	rTexture	20
+class	rVibration	1
+exported	83

@@ -1,0 +1,291 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\eyebrow",
+   "type_id": 46219037,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240012\\model\\wb240012_01_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240012\\model\\wb240012_01_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\obj_b_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240012\\model\\wb240012_01_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240012\\model\\wb240012_01_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240012\\model\\wb240012_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240012\\model\\wb240012_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\color_hair",
+   "type_id": 425204406,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\pw_m",
+   "type_id": 910351872,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\body\\human_m_preset",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\hm_m",
+   "type_id": 910351872,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\preset_nose",
+   "type_id": 1532123110,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\body\\event",
+   "type_id": 977978932,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\np_one\\npc_one_makeup",
+   "type_id": 46219037,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\np_one\\npc_one_scar",
+   "type_id": 46219037,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\body\\human_m_muscle",
+   "type_id": 1259107187,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\etc\\pl_parts",
+   "type_id": 249867213,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\preset_eye",
+   "type_id": 1532123110,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\np\\npc_makeup",
+   "type_id": 46219037,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_01_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_01_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_01_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_01_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\np\\npc_hair",
+   "type_id": 1382252259,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250012\\model\\wl250012_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\pl\\pl_beard",
+   "type_id": 1382252259,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\pl\\pl_hair",
+   "type_id": 1382252259,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\body\\human_f_preset",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\etc\\equip_parts",
+   "type_id": 879608981,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\dummy_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\mk\\mk120000\\model\\mk120000_000_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\dummy_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\mk\\mk120000\\model\\mk120000",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\mk\\mk120000\\model\\mk120000",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\color_makeup",
+   "type_id": 425204406,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\np_one\\npc_one_beard",
+   "type_id": 1382252259,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\body\\custom",
+   "type_id": 977978932,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\body\\human_f_muscle",
+   "type_id": 1259107187,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\np\\npc_beard",
+   "type_id": 1382252259,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\pl\\pl_scar",
+   "type_id": 46219037,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\np\\npc_scar",
+   "type_id": 46219037,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\preset_mouth",
+   "type_id": 1532123110,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\pl\\pl_makeup",
+   "type_id": 46219037,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\hm_f",
+   "type_id": 910351872,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\pw_f",
+   "type_id": 910351872,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\np_one\\npc_one_hair",
+   "type_id": 1382252259,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\body\\job",
+   "type_id": 977978932,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\palette\\common\\color_skin",
+   "type_id": 425204406,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\face\\facial_normal_joint",
+   "type_id": 112619802,
+   "quality": 2
+  }
+ ]
+}

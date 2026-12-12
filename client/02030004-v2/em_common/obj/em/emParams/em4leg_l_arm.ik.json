@@ -1,0 +1,858 @@
+{
+ "class": "rCnsIK",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "cns_ik": {
+    "V15": {
+     "minor_version": 4,
+     "objects": [
+      {
+       "dti": 1518332514,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mPri",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mID",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mUseScale",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mJointNum",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 32,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mJoint",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mDir",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mUp",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mFitDir",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mFitUp",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mEffectorLimitEnable",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mEffPitchMin",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mEffPitchMax",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mEffRotMin",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mEffRotMax",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mEffDistMin",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mEffDistMax",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mJointLimitEnable",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mCollisionEnable",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mHeelOffset",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mHeelHeight",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mFit",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mCheckGroundLengthUpper",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mCheckGroundLengthLower",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mGroundLevel",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mGroundDistAdapt",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mEffLimitMode",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mJointLimitMode",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mCollisionMode",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mEffectorBehavior",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mLimitCoord",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mLimitCoordOffset",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mEffectorTargetModel",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mEffectorTargetJointNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mEffectorTargetModelEnable",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mUpVectorTargetModel",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mUpVectorTargetJointNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mUpVectorTargetModelEnable",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mEffectorControl",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 64
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 19,
+         "name": "mOffsetMat",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mCenterRefJntNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 12
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 35,
+         "name": "mCenterPosOffset",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 12
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 35,
+         "name": "mTransScale",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1587153866,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mJntNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mRotMin",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mRotMax",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mReverse",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mOffset",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mScaleOffset",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rCnsIK",
+      "mCenterPosOffset": [0.0, 0.0, 0.0],
+      "mCenterRefJntNo": -1,
+      "mCheckGroundLengthLower": 50.0,
+      "mCheckGroundLengthUpper": 100.0,
+      "mCollisionEnable": false,
+      "mCollisionMode": 0,
+      "mDir": 4,
+      "mEffDistMax": 100.0,
+      "mEffDistMin": 20.0,
+      "mEffLimitMode": 0,
+      "mEffPitchMax": 45.0,
+      "mEffPitchMin": -45.0,
+      "mEffRotMax": 90.0,
+      "mEffRotMin": -90.0,
+      "mEffectorBehavior": 1,
+      "mEffectorControl": 8,
+      "mEffectorLimitEnable": false,
+      "mEffectorTargetJointNo": 0,
+      "mEffectorTargetModel": false,
+      "mEffectorTargetModelEnable": false,
+      "mFit": true,
+      "mFitDir": 1,
+      "mFitUp": 2,
+      "mGroundDistAdapt": false,
+      "mGroundLevel": -100000000.0,
+      "mHeelHeight": 10.0,
+      "mHeelOffset": 10.0,
+      "mID": 0,
+      "mJoint": [
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": 10,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 90.0,
+        "mRotMin": -90.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": 11,
+        "mOffset": 0.0,
+        "mReverse": true,
+        "mRotMax": 90.0,
+        "mRotMin": -90.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": 12,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 90.0,
+        "mRotMin": -90.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       },
+       {
+        "$class": "rCnsIK::JointInfo",
+        "mJntNo": -1,
+        "mOffset": 0.0,
+        "mReverse": false,
+        "mRotMax": 0.0,
+        "mRotMin": 0.0,
+        "mScaleOffset": 1.0
+       }
+      ],
+      "mJointLimitEnable": false,
+      "mJointLimitMode": 1,
+      "mJointNum": 3,
+      "mLimitCoord": 0,
+      "mLimitCoordOffset": [0.0, 0.0, 0.0, 0.0],
+      "mOffsetMat": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0],
+      "mPri": 1000,
+      "mQuality": 2,
+      "mTransScale": [1.0, 1.0, 1.0],
+      "mUp": 2,
+      "mUpVectorTargetJointNo": 0,
+      "mUpVectorTargetModel": false,
+      "mUpVectorTargetModelEnable": false,
+      "mUseScale": true
+     }
+    }
+   }
+  }
+ }
+}

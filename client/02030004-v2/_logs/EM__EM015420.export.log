@@ -1,0 +1,37 @@
+enriched	172
+class	rAIPawnEmParam	1
+class	rAISensor	1
+class	rBitTable	4
+class	rCharParamEnemy	1
+class	rChildRegionStatusParamList	1
+class	rDDOModelMontageEm	1
+class	rEffectAnim	17
+class	rEffectList	28
+class	rEffectProvider	2
+class	rEmDmgTimerTbl	1
+class	rEmLvUpParam	1
+class	rEnemyLocalEst	1
+class	rEnemyMaterialTable	1
+class	rEnemyStatusChange	1
+class	rJointInfo	1
+class	rMaterial	10
+class	rModel	10
+class	rMotionList	3
+class	rMotionParam	3
+class	rObjCollision	3
+class	rOcdElectricParam	1
+class	rOcdImmuneParamRes	1
+class	rOcdStatusParamRes	1
+class	rParentRegionStatusParam	1
+class	rRenderTargetTexture	1
+class	rShakeCtrl	2
+class	rShlParamList	1
+class	rShotReqInfo	1
+class	rSoundBank	5
+class	rSoundMotionSe	1
+class	rSoundRequest	3
+class	rSoundSourceMSADPCM	50
+class	rTexture	53
+class	rVibration	1
+class	rkThinkData	1
+exported	214

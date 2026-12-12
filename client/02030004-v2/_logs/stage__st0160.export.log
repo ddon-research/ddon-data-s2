@@ -1,0 +1,13 @@
+enriched	429
+unnamed	flags	0	1	st0160\scr\st0160\etc\st0160.sti	data.class.stage_info.V81.sce_load_flag
+class	rGUIMessage	1
+class	rMaterial	1
+class	rModel	1
+class	rMsgSet	1
+class	rScheduler	3
+class	rSky	1
+class	rStageInfo	1
+class	rStarCatalog	1
+class	rTexture	5
+class	rWeatherStageInfo	1
+exported	16

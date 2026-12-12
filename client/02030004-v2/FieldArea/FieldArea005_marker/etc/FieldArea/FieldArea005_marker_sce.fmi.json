@@ -1,0 +1,410 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "marker_info_list": [
+      {
+       "pos": [8334.113, 1504.3953, -27199.812],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-42301.637, 3515.5469, 17414.178],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-11489.262, -3375.2812, -32515.035],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-45163.18, -865.0381, 8396.906],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-18408.77, 2788.6572, 37226.43],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [21188.088, 2294.454, 12528.588],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [-24186.629, 12.175781, -6534.7666],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 6
+      },
+      {
+       "pos": [23063.117, 2719.3125, 15523.558],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 7
+      },
+      {
+       "pos": [14466.074, -1377.3281, 2317.9482],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 8
+      },
+      {
+       "pos": [-2873.9392, 1119.3081, -9362.005],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 9
+      },
+      {
+       "pos": [-22821.93, -515.8506, -25822.113],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 10
+      },
+      {
+       "pos": [40145.406, 10145.139, 32379.22],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 11
+      },
+      {
+       "pos": [-13374.125, -624.05664, 4587.337],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 12
+      },
+      {
+       "pos": [-66864.65, 4514.446, 25659.402],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-52047.39, 6771.244, 36854.176],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-93849.5, 2897.7373, 46134.4],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-102572.05, 2347.7832, 38175.832],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-104974.055, 5890.062, 53733.945],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [-94980.125, 3533.3516, 47134.785],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [-92423.47, 6493.137, 64165.46],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 6
+      },
+      {
+       "pos": [-78330.41, 3389.2637, 19235.531],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 7
+      },
+      {
+       "pos": [-63317.977, 5423.0176, 34728.934],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 8
+      },
+      {
+       "pos": [-54139.902, 7709.519, 36131.445],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 9
+      },
+      {
+       "pos": [-100170.82, 2505.8616, 31617.48],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 10
+      },
+      {
+       "pos": [-81278.26, 2838.8447, 13995.724],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 11
+      },
+      {
+       "pos": [-76336.73, 2799.4438, 36863.6],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 12
+      },
+      {
+       "pos": [-91891.66, 1558.9883, 30870.928],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 13
+      },
+      {
+       "pos": [39.80652, 712.56714, -96373.94],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [39.807007, 712.5674, -96373.94],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [17751.143, -2918.4785, -41882.793],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-2232.8306, -5068.121, -53511.89],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [44397.92, -1702.4805, -47502.29],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [35030.215, 378.89844, -53086.668],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [45743.906, -332.20312, -73581.11],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 6
+      },
+      {
+       "pos": [29746.822, 6708.8276, -94114.414],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 7
+      },
+      {
+       "pos": [37479.62, 7577.906, -86021.81],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 8
+      },
+      {
+       "pos": [-7330.7495, 5271.7383, -95174.92],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 9
+      },
+      {
+       "pos": [-2232.8306, -5068.121, -53511.89],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 10
+      },
+      {
+       "pos": [-88623.805, -178.98438, -38765.07],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-78675.95, -671.0918, -36407.715],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-57072.824, 303.65234, -47405.844],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-66551.09, 132.95117, -53742.156],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-49466.36, -1878.9141, -58895.656],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [-61611.617, -2017.1631, -82346.414],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [-70201.41, 2198.838, -72660.88],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 6
+      },
+      {
+       "pos": [-86266.97, 1892.7068, -67923.9],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 7
+      },
+      {
+       "pos": [-56742.562, 303.65234, -46896.867],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 8
+      },
+      {
+       "pos": [-13277.719, -3736.5818, 3882.0864],
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-13277.719, -3736.5818, 3882.0864],
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

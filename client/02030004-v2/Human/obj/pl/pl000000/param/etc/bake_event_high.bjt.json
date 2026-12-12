@@ -1,0 +1,1040 @@
+{
+ "class": "rBakeJoint",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "bake_joint": {
+    "V3": {
+     "records": [
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": true,
+       "ref_jnt": 15
+      },
+      {
+       "bake": true,
+       "ref_jnt": 19
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": true,
+       "ref_jnt": 107
+      },
+      {
+       "bake": true,
+       "ref_jnt": 108
+      },
+      {
+       "bake": true,
+       "ref_jnt": 109
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": true,
+       "ref_jnt": 115
+      },
+      {
+       "bake": true,
+       "ref_jnt": 116
+      },
+      {
+       "bake": true,
+       "ref_jnt": 117
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 87
+      },
+      {
+       "bake": true,
+       "ref_jnt": 94
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 105
+      },
+      {
+       "bake": true,
+       "ref_jnt": 105
+      },
+      {
+       "bake": true,
+       "ref_jnt": 4
+      },
+      {
+       "bake": true,
+       "ref_jnt": 105
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      },
+      {
+       "bake": false,
+       "ref_jnt": 255
+      }
+     ]
+    }
+   }
+  }
+ }
+}

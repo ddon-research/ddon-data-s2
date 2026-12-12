@@ -1,0 +1,64 @@
+{
+ "class": "rEquipPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset": {
+    "V7": {
+     "records": [
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 9876,
+       "item_id_name": "Benefit Wall",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9877,
+       "item_id_name": "Benefit Rod",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9899,
+       "item_id_name": "Benefit Head",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9897,
+       "item_id_name": "Benefit Armor",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 1025,
+       "item_id_name": "Benefit Wear R",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9896,
+       "item_id_name": "Benefit Arms",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9898,
+       "item_id_name": "Benefit Boots",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9674,
+       "item_id_name": "Benefit Hose R",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 967,
+       "item_id_name": "Benefit Cloak R",
+       "item_id_description": ""
+      }
+     ]
+    }
+   }
+  }
+ }
+}

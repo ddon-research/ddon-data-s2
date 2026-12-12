@@ -1,0 +1,176 @@
+{
+ "class": "rVfxLightInfluence",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "vfx_light_influence": {
+    "V3": {
+     "records": [
+      {
+       "light_intensity": 5.0,
+       "custom1": 0.07,
+       "custom2": 0.1,
+       "custom3": 1.0,
+       "custom4": 0.04,
+       "custom6": 0.05,
+       "env1": 0.85,
+       "env2": 0.4
+      },
+      {
+       "light_intensity": 5.0,
+       "custom1": 0.08,
+       "custom2": 0.12,
+       "custom3": 1.0,
+       "custom4": 0.06,
+       "custom6": 0.06,
+       "env1": 0.9,
+       "env2": 0.4
+      },
+      {
+       "light_intensity": 4.0,
+       "custom1": 0.08,
+       "custom2": 0.12,
+       "custom3": 0.95,
+       "custom4": 0.07,
+       "custom6": 0.06,
+       "env1": 0.8,
+       "env2": 0.4
+      },
+      {
+       "light_intensity": 3.0,
+       "custom1": 0.09,
+       "custom2": 0.15,
+       "custom3": 0.93,
+       "custom4": 0.08,
+       "custom6": 0.07,
+       "env1": 0.7,
+       "env2": 0.37
+      },
+      {
+       "light_intensity": 2.0,
+       "custom1": 0.13,
+       "custom2": 0.2,
+       "custom3": 0.93,
+       "custom4": 0.1,
+       "custom6": 0.1,
+       "env1": 0.6,
+       "env2": 0.3
+      },
+      {
+       "light_intensity": 1.0,
+       "custom1": 0.18,
+       "custom2": 0.24,
+       "custom3": 0.9,
+       "custom4": 0.14,
+       "custom6": 0.15,
+       "env1": 0.5,
+       "env2": 0.23
+      },
+      {
+       "light_intensity": 0.9,
+       "custom1": 0.2,
+       "custom2": 0.28,
+       "custom3": 0.9,
+       "custom4": 0.16,
+       "custom6": 0.18,
+       "env1": 0.4,
+       "env2": 0.17
+      },
+      {
+       "light_intensity": 0.8,
+       "custom1": 0.3,
+       "custom2": 0.35,
+       "custom3": 0.8,
+       "custom4": 0.24,
+       "custom6": 0.2,
+       "env1": 0.3,
+       "env2": 0.1
+      },
+      {
+       "light_intensity": 0.7,
+       "custom1": 0.4,
+       "custom2": 0.4,
+       "custom3": 0.7,
+       "custom4": 0.32,
+       "custom6": 0.3,
+       "env1": 0.2,
+       "env2": 0.052
+      },
+      {
+       "light_intensity": 0.6,
+       "custom1": 0.5,
+       "custom2": 0.45,
+       "custom3": 0.6,
+       "custom4": 0.4,
+       "custom6": 0.4,
+       "env1": 0.17,
+       "env2": 0.047
+      },
+      {
+       "light_intensity": 0.5,
+       "custom1": 0.5,
+       "custom2": 0.45,
+       "custom3": 0.5,
+       "custom4": 0.4,
+       "custom6": 0.4,
+       "env1": 0.17,
+       "env2": 0.043
+      },
+      {
+       "light_intensity": 0.4,
+       "custom1": 0.55,
+       "custom2": 0.5,
+       "custom3": 0.4,
+       "custom4": 0.45,
+       "custom6": 0.45,
+       "env1": 0.16,
+       "env2": 0.039
+      },
+      {
+       "light_intensity": 0.3,
+       "custom1": 0.55,
+       "custom2": 0.5,
+       "custom3": 0.3,
+       "custom4": 0.45,
+       "custom6": 0.5,
+       "env1": 0.16,
+       "env2": 0.034
+      },
+      {
+       "light_intensity": 0.2,
+       "custom1": 0.64,
+       "custom2": 0.5,
+       "custom3": 0.2,
+       "custom4": 0.45,
+       "custom6": 0.55,
+       "env1": 0.16,
+       "env2": 0.03
+      },
+      {
+       "light_intensity": 0.1,
+       "custom1": 0.75,
+       "custom2": 0.65,
+       "custom3": 0.1,
+       "custom4": 0.48,
+       "custom6": 0.65,
+       "env1": 0.15,
+       "env2": 0.024
+      },
+      {
+       "light_intensity": 0.0,
+       "custom1": 0.99,
+       "custom2": 0.98,
+       "custom3": 0.0,
+       "custom4": 0.5,
+       "custom6": 0.85,
+       "env1": 0.1,
+       "env2": 0.005
+      }
+     ]
+    }
+   }
+  }
+ }
+}

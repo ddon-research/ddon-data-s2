@@ -1,0 +1,100 @@
+{
+ "class": "rWepCateResTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "wep_cate_res_tbl": {
+    "V1": {
+     "records": [
+      {
+       "category": 1,
+       "arc_tag": "wep300",
+       "mp_eff_res": 1304103946953709357,
+       "mp_snd_res": 2003056639823345530
+      },
+      {
+       "category": 2,
+       "arc_tag": "wep301",
+       "mp_eff_res": 1304103947772652559,
+       "mp_snd_res": 2003056637735306530
+      },
+      {
+       "category": 3,
+       "arc_tag": "wep302",
+       "mp_eff_res": 1304103946038355752,
+       "mp_snd_res": 2003056638519317899
+      },
+      {
+       "category": 4,
+       "arc_tag": "wep303",
+       "mp_eff_res": 1304103949510188042,
+       "mp_snd_res": 2003056640725968851
+      },
+      {
+       "category": 5,
+       "arc_tag": "wep304",
+       "mp_eff_res": 0,
+       "mp_snd_res": 2003056640035960025
+      },
+      {
+       "category": 6,
+       "arc_tag": "wep305",
+       "mp_eff_res": 1304103947519036421,
+       "mp_snd_res": 2003056637829400193
+      },
+      {
+       "category": 7,
+       "arc_tag": "wep306",
+       "mp_eff_res": 1304103949010192162,
+       "mp_snd_res": 2003056637045265960
+      },
+      {
+       "category": 8,
+       "arc_tag": "wep307",
+       "mp_eff_res": 1304103945532079104,
+       "mp_snd_res": 2003056639133459568
+      },
+      {
+       "category": 9,
+       "arc_tag": "wep308",
+       "mp_eff_res": 1304103947038396792,
+       "mp_snd_res": 2003056637888294972
+      },
+      {
+       "category": 10,
+       "arc_tag": "wep309",
+       "mp_eff_res": 1304103948358560346,
+       "mp_snd_res": 2003056637045265960
+      },
+      {
+       "category": 11,
+       "arc_tag": "wep310",
+       "mp_eff_res": 1304103947718190834,
+       "mp_snd_res": 2003056640409744718
+      },
+      {
+       "category": 12,
+       "arc_tag": "wep311",
+       "mp_eff_res": 1304103946890862032,
+       "mp_snd_res": 2003056638185424662
+      },
+      {
+       "category": 13,
+       "arc_tag": "wep312",
+       "mp_eff_res": 1304103949438818039,
+       "mp_snd_res": 2003056636957743039
+      },
+      {
+       "category": 14,
+       "arc_tag": "wep313",
+       "mp_eff_res": 0,
+       "mp_snd_res": 2003056639028045287
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "class": "rEmScrAdjust",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_scr_adjust": {
+    "V4": {
+     "records": [
+      {
+       "radius": 30.0,
+       "height": 50.0,
+       "fall_limit": 50.0,
+       "normal_check_range": -1.0
+      },
+      {
+       "radius": 150.0,
+       "height": 200.0,
+       "fall_limit": 130.0,
+       "normal_check_range": 60.0
+      },
+      {
+       "radius": 300.0,
+       "height": 0.0,
+       "fall_limit": 150.0,
+       "normal_check_range": 60.0
+      },
+      {
+       "radius": 400.0,
+       "height": 500.0,
+       "fall_limit": 200.0,
+       "normal_check_range": 60.0
+      },
+      {
+       "radius": 90.0,
+       "height": 100.0,
+       "fall_limit": 50.0,
+       "normal_check_range": -1.0
+      },
+      {
+       "radius": 0.0,
+       "height": 0.0,
+       "fall_limit": 0.0,
+       "normal_check_range": -1.0
+      },
+      {
+       "radius": 75.0,
+       "height": 100.0,
+       "fall_limit": 50.0,
+       "normal_check_range": -1.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

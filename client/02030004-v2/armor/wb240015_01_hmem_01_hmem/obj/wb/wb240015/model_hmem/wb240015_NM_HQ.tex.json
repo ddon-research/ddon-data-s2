@@ -1,0 +1,32 @@
+{
+ "class": "rTexture",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "texture": {
+   "V209d": {
+    "header": {
+     "attr": 0,
+     "prebias": 2,
+     "type": 2,
+     "type_name": "TT_2D",
+     "level_count": 7,
+     "width": 128,
+     "height": 128,
+     "array_count": 1,
+     "format": 31,
+     "format_name": "FORMAT_BCX_NM2",
+     "depth": 1,
+     "auto_resize": false,
+     "render_target": false,
+     "use_vtf": false
+    },
+    "pixels": {
+     "file": "wb240015_NM_HQ.tex.pixels",
+     "lengths": [16384, 4096, 1024, 256, 64, 16, 16]
+    }
+   }
+  }
+ }
+}

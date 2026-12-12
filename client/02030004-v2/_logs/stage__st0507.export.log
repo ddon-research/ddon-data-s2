@@ -1,0 +1,35 @@
+enriched	1551
+unnamed	quest	0	79	lot\st0507_00m00n\scr\st0507\etc\st0507_00m00n_p21.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+unnamed	item	0	1	lot\st0507_01m00n\scr\st0507\etc\st0507_01m00n_p219.lot	data.class.stage_layout.V117.records[2].info.OmCtrl.key_item_no
+unnamed	npc	0	2	st0507\ui\00_message\examine_message\stage\stage_examine_st0507.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	area	0	1	st0507\scr\st0507\etc\st0507.sca	data.class.stage_custom.V9.areas[9].area_no
+unnamed	stage_area	0	9	st0507\scr\pd\pd000\etc\pd000_00_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	stage_area	12	3	st0507\scr\pd\pd000\etc\pd000_04_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	message	0	1	st0507\ui\00_message\examine_message\stage\stage_examine_st0507.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	1	st0507\ui\00_message\examine_message\stage\stage_examine_st0507.mss	data.class.msg_set.V3.groups[1].messages[0].gmd_index
+unnamed	message	2	1	st0507\ui\00_message\examine_message\stage\stage_examine_st0507.mss	data.class.msg_set.V3.groups[1].messages[1].gmd_index
+unnamed	message	3	1	st0507\ui\00_message\examine_message\stage\stage_examine_st0507.mss	data.class.msg_set.V3.groups[1].messages[2].gmd_index
+unnamed	message	4	1	st0507\ui\00_message\examine_message\stage\stage_examine_st0507.mss	data.class.msg_set.V3.groups[1].messages[3].gmd_index
+unnamed	message	5	1	st0507\ui\00_message\examine_message\stage\stage_examine_st0507.mss	data.class.msg_set.V3.groups[1].messages[4].gmd_index
+class	rGUIMessage	1
+class	rLayout	109
+class	rLayoutGroupParamList	13
+class	rMsgSet	1
+class	rScenario	1
+class	rScheduler	5
+class	rSoundAreaInfo	1
+class	rSoundBank	9
+class	rSoundRequest	8
+class	rSoundReverb	1
+class	rSoundSequenceSe	2
+class	rSoundSourceMSADPCM	113
+class	rSoundStreamRequest	2
+class	rStageCustom	1
+class	rStageCustomPartsEx	1
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	2
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	4
+exported	278

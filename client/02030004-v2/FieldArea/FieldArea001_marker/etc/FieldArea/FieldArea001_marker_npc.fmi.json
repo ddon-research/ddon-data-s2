@@ -1,0 +1,490 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 1,
+     "field_area_id_name": "Lestania",
+     "marker_info_list": [
+      {
+       "pos": [58712.29, 18028.377, -227215.81],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 8,
+       "unique_id": 1806
+      },
+      {
+       "pos": [56569.918, 18028.09, -228388.47],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 8,
+       "unique_id": 1807
+      },
+      {
+       "pos": [59884.918, 18034.336, -227395.36],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 8,
+       "unique_id": 1802
+      },
+      {
+       "pos": [57538.707, 18026.287, -229218.2],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 8,
+       "unique_id": 1805
+      },
+      {
+       "pos": [58656.66, 18028.13, -229531.33],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 106,
+       "unique_id": 8064
+      },
+      {
+       "pos": [57263.633, 18028.125, -227639.92],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 106,
+       "unique_id": 8066
+      },
+      {
+       "pos": [59560.26, 18034.668, -227311.31],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 106,
+       "unique_id": 8067
+      },
+      {
+       "pos": [60943.41, 18020.367, -229390.45],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 8,
+       "unique_id": 1804
+      },
+      {
+       "pos": [-185980.62, 7999.9717, -200739.16],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 105,
+       "unique_id": 8056
+      },
+      {
+       "pos": [-188240.94, 8009.6836, -205234.8],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 105,
+       "unique_id": 8057
+      },
+      {
+       "pos": [-205654.34, 1772.4183, -80256.44],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 2,
+       "unique_id": 1209
+      },
+      {
+       "pos": [-207371.44, 1900.3043, -80066.46],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 2,
+       "unique_id": 1200
+      },
+      {
+       "pos": [-205200.44, 1744.6066, -80652.53],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 2,
+       "unique_id": 1210
+      },
+      {
+       "pos": [-204955.5, 1808.5503, -79436.3],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 2,
+       "unique_id": 1201
+      },
+      {
+       "pos": [-207232.2, 1882.6925, -78905.94],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 2,
+       "unique_id": 1206
+      },
+      {
+       "pos": [-206389.17, 1830.9298, -78980.22],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 102,
+       "unique_id": 8009
+      },
+      {
+       "pos": [-204985.66, 1790.0844, -79814.945],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 102,
+       "unique_id": 8010
+      },
+      {
+       "pos": [-206810.75, 2336.2505, -77064.85],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 102,
+       "unique_id": 8011
+      },
+      {
+       "pos": [-112648.63, 4093.5112, -60032.242],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 0,
+       "unique_id": 1305
+      },
+      {
+       "pos": [-114039.94, 4125.252, -62236.723],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 0,
+       "unique_id": 1306
+      },
+      {
+       "pos": [-110372.38, 4012.399, -63094.65],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 0,
+       "unique_id": 1309
+      },
+      {
+       "pos": [-112755.66, 4086.2144, -61445.156],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 0,
+       "unique_id": 1304
+      },
+      {
+       "pos": [-111606.32, 4069.5974, -60704.516],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 100,
+       "unique_id": 8000
+      },
+      {
+       "pos": [-112534.77, 4078.8865, -60830.586],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 100,
+       "unique_id": 8001
+      },
+      {
+       "pos": [-112235.305, 4059.8242, -62529.055],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 100,
+       "unique_id": 8002
+      },
+      {
+       "pos": [-114532.69, 4296.0234, -63988.914],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 100,
+       "unique_id": 8004
+      },
+      {
+       "pos": [-107152.81, 4022.81, -62705.79],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 100,
+       "unique_id": 8003
+      },
+      {
+       "pos": [-113409.164, 4096.3145, -59545.492],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 100,
+       "unique_id": 8005
+      },
+      {
+       "pos": [29683.361, 15740.834, -50136.258],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 103,
+       "unique_id": 8024
+      },
+      {
+       "pos": [32950.07, 15749.854, -53503.28],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 5,
+       "unique_id": 1504
+      },
+      {
+       "pos": [32875.86, 15771.648, -51720.836],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 5,
+       "unique_id": 1505
+      },
+      {
+       "pos": [31733.87, 15740.834, -52100.9],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 103,
+       "unique_id": 8024
+      },
+      {
+       "pos": [33793.59, 15754.895, -53205.543],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 103,
+       "unique_id": 8023
+      },
+      {
+       "pos": [32282.463, 15749.647, -53711.47],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 103,
+       "unique_id": 8027
+      },
+      {
+       "pos": [32440.297, 16443.977, -48619.676],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 103,
+       "unique_id": 8025
+      },
+      {
+       "pos": [31326.605, 16542.678, -47965.36],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 103,
+       "unique_id": 8026
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 107,
+       "unique_id": 2010
+      },
+      {
+       "pos": [-113938.805, 2154.7688, 24400.229],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unique_id": 1400
+      },
+      {
+       "pos": [-112529.94, 2199.1138, 24490.545],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unique_id": 1403
+      },
+      {
+       "pos": [-115814.336, 2574.5413, 22373.613],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unique_id": 1406
+      },
+      {
+       "pos": [-113953.38, 1852.4076, 26475.035],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unique_id": 1407
+      },
+      {
+       "pos": [-112222.34, 2450.259, 23148.812],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unique_id": 1408
+      },
+      {
+       "pos": [-114688.61, 2289.792, 23369.924],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unique_id": 1409
+      },
+      {
+       "pos": [-110807.86, 2258.9019, 24905.045],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unique_id": 1410
+      },
+      {
+       "pos": [-113154.625, 2208.1738, 23771.76],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 101,
+       "unique_id": 8016
+      },
+      {
+       "pos": [-115417.22, 2221.11, 25376.967],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 101,
+       "unique_id": 8017
+      },
+      {
+       "pos": [-115641.8, 2232.3447, 25545.771],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 101,
+       "unique_id": 8018
+      },
+      {
+       "pos": [-110202.73, 2348.4307, 24043.547],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 101,
+       "unique_id": 8019
+      },
+      {
+       "pos": [-114315.72, 2197.878, 24150.281],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 101,
+       "unique_id": 8022
+      },
+      {
+       "pos": [-9349.537, 15794.55, 49554.93],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 107,
+       "unique_id": 2010
+      },
+      {
+       "pos": [77178.88, 24258.068, 46725.8],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 6,
+       "unique_id": 1600
+      },
+      {
+       "pos": [77424.195, 24210.596, 48510.14],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 6,
+       "unique_id": 1607
+      },
+      {
+       "pos": [79345.66, 24258.066, 47546.113],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 104,
+       "unique_id": 8030
+      },
+      {
+       "pos": [78523.88, 24228.227, 48283.797],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 104,
+       "unique_id": 8031
+      },
+      {
+       "pos": [76956.24, 24228.059, 47372.293],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 104,
+       "unique_id": 8032
+      },
+      {
+       "pos": [-8394.663, 15822.62, 50000.04],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 107,
+       "unique_id": 2010
+      },
+      {
+       "pos": [75171.484, 23943.55, 52326.656],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 6,
+       "unique_id": 1602
+      },
+      {
+       "pos": [78347.41, 23962.34, 52480.926],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 104,
+       "unique_id": 8034
+      },
+      {
+       "pos": [80665.586, 24709.5, 50271.98],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 104,
+       "unique_id": 8033
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 4,
+     "field_area_id_name": "Bloodbane Isle",
+     "marker_info_list": [
+      {
+       "pos": [11699.888, 4379.856, -6943.69],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 204,
+       "unique_id": 0
+      },
+      {
+       "pos": [9979.883, 5461.2515, -22480.957],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 221,
+       "unique_id": 0
+      },
+      {
+       "pos": [9979.883, 5461.2515, -22480.957],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 222,
+       "unique_id": 0
+      },
+      {
+       "pos": [9710.817, 5463.863, -22394.248],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 223,
+       "unique_id": 0
+      },
+      {
+       "pos": [9710.817, 5463.863, -22394.248],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 224,
+       "unique_id": 0
+      },
+      {
+       "pos": [9827.812, 5460.683, -22054.787],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 225,
+       "unique_id": 0
+      },
+      {
+       "pos": [9827.812, 5460.683, -22054.787],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 226,
+       "unique_id": 0
+      },
+      {
+       "pos": [12658.186, 5448.616, -22323.266],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 227,
+       "unique_id": 0
+      },
+      {
+       "pos": [12658.186, 5448.616, -22323.266],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 228,
+       "unique_id": 0
+      },
+      {
+       "pos": [12145.078, 5425.248, -22313.895],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 229,
+       "unique_id": 0
+      },
+      {
+       "pos": [12145.078, 5425.248, -22313.895],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 230,
+       "unique_id": 0
+      },
+      {
+       "pos": [13332.192, 5503.549, -20807.062],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 231,
+       "unique_id": 0
+      },
+      {
+       "pos": [13332.192, 5503.549, -20807.062],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 232,
+       "unique_id": 0
+      },
+      {
+       "pos": [13301.302, 5503.549, -21294.87],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 233,
+       "unique_id": 0
+      },
+      {
+       "pos": [13301.302, 5503.549, -21294.87],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 234,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

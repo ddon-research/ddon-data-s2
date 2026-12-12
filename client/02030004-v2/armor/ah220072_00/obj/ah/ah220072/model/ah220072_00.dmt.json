@@ -1,0 +1,116 @@
+{
+ "class": "rDDOModelMontage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model_montage": {
+    "V10": {
+     "model_type": 0,
+     "color_num": 3,
+     "material_num": 1,
+     "other": {
+      "swing": false,
+      "dummy": 0
+     },
+     "parts": [
+      {
+       "no": 120,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      }
+     ],
+     "mindex": [
+      0,
+      null,
+      null,
+      1
+     ],
+     "montages": [
+      {
+       "kind": [255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 0,
+       "model_color": -1
+      },
+      {
+       "kind": [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 3,
+       "model_color": -1
+      }
+     ],
+     "color": [
+      {
+       "specular": [1.0, 0.704142, 0.384615],
+       "reflective": [0.2, 0.2, 0.2],
+       "colormask1": [0.660354, 0.503597, 0.404285, 1.0],
+       "colormask2": [0.72855, 0.04068, 0.04068, 1.0],
+       "colormask3": [0.753513, 0.52273, 0.208025, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [0.39924, 0.910914, 1.0],
+       "reflective": [0.2, 0.2, 0.2],
+       "colormask1": [0.456274, 0.456274, 0.456274, 1.0],
+       "colormask2": [0.003557, 0.047578, 0.308231, 1.0],
+       "colormask3": [0.592361, 0.601556, 0.600821, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [1.0, 0.401726, 0.247148],
+       "reflective": [0.2, 0.2, 0.2],
+       "colormask1": [0.484783, 0.283277, 0.283277, 1.0],
+       "colormask2": [0.065321, 0.236435, 0.044933, 1.0],
+       "colormask3": [0.269123, 0.180476, 0.118709, 1.0],
+       "index": 0
+      }
+     ],
+     "hide": [36, 0, 0, 0],
+     "se": [
+      {
+       "sound_type": 0
+      },
+      {
+       "sound_type": 0
+      },
+      {
+       "sound_type": 0
+      },
+      {
+       "sound_type": 0
+      }
+     ],
+     "body": [
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      },
+      {
+       "shake_bust": false
+      }
+     ],
+     "expression": [
+      {
+       "play_expression": true
+      },
+      {
+       "play_expression": false
+      },
+      {
+       "play_expression": false
+      },
+      {
+       "play_expression": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

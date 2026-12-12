@@ -1,0 +1,33 @@
+enriched	1331
+unnamed	quest	0	78	lot\st0819_00m00n\scr\st0819\etc\st0819_00m00n_p21.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+unnamed	item	0	3	lot\st0819_00m00n\scr\st0819\etc\st0819_00m00n_p25.lot	data.class.stage_layout.V117.records[0].info.OmCtrl.key_item_no
+unnamed	area	18	1	st0819\scr\st0819\etc\st0819.sca	data.class.stage_custom.V9.areas[7].area_no
+unnamed	area	24	1	st0819\scr\st0819\etc\st0819.sca	data.class.stage_custom.V9.areas[0].area_no
+unnamed	area	26	1	st0819\scr\st0819\etc\st0819.sca	data.class.stage_custom.V9.areas[9].area_no
+unnamed	area	30	1	st0819\scr\st0819\etc\st0819.sca	data.class.stage_custom.V9.areas[12].area_no
+unnamed	area	32	1	st0819\scr\st0819\etc\st0819.sca	data.class.stage_custom.V9.areas[10].area_no
+unnamed	area	38	4	st0819\scr\st0819\etc\st0819.sca	data.class.stage_custom.V9.areas[2].area_no
+unnamed	stage_area	0	5	st0819\scr\pd\pd001\etc\pd001_05_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	stage_area	11	1	st0819\scr\pd\pd001\etc\pd001_24_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	stage_area	12	11	st0819\scr\pd\pd001\etc\pd001_05_s.gpl	data.class.layout_group_param_list.V64.groups[1].ids[0].area
+unnamed	flags	0	1	st0819\scr\st0819\etc\st0819.sti	data.class.stage_info.V81.sce_load_flag
+class	rLayout	84
+class	rLayoutGroupParamList	14
+class	rScheduler	4
+class	rSoundAreaInfo	1
+class	rSoundBank	11
+class	rSoundRequest	10
+class	rSoundReverb	1
+class	rSoundSequenceSe	1
+class	rSoundSourceMSADPCM	149
+class	rSoundStreamRequest	2
+class	rStageConnect	1
+class	rStageCustom	1
+class	rStageCustomPartsEx	1
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	2
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	4
+exported	290

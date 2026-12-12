@@ -1,0 +1,62 @@
+{
+ "class": "rEquipPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset": {
+    "V7": {
+     "records": [
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 9879,
+       "item_id_name": "Benefit Bow",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 9891,
+       "item_id_name": "Benefit Coif",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9889,
+       "item_id_name": "Benefit Jacket",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 496,
+       "item_id_name": "Benefit Wear S",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9888,
+       "item_id_name": "Benefit Hands",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9890,
+       "item_id_name": "Benefit Greaves",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 516,
+       "item_id_name": "Benefit Hose S",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 486,
+       "item_id_name": "Benefit Muffler",
+       "item_id_description": ""
+      }
+     ]
+    }
+   }
+  }
+ }
+}

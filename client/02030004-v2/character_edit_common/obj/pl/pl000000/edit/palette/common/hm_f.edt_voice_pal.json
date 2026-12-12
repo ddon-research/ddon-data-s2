@@ -1,0 +1,112 @@
+{
+ "class": "rCharacterEditVoicePalette",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "character_edit_voice_palette": {
+    "V34": {
+     "records": [
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 1,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 2,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 3,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 4,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 5,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 6,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 7,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 8,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 9,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 10,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 11,
+       "voice_flag": 0,
+       "name_index": 0
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 12,
+       "voice_flag": 0,
+       "name_index": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

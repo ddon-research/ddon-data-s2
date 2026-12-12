@@ -1,0 +1,46 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\pl\\pl000000\\param\\shellparam\\job02",
+   "type_id": 844803237,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_02_cs_11\\wave\\shl_job02_cs11_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_02_cs_11\\wave\\shl_job02_cs11_start_bom_lch",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_02_cs_11\\wave\\shl_job02_cs11_start_bom_rch",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_02_cs_11\\wave\\shl_job02_cs11_end",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_02_cs_11\\shl_job_02_cs_11",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_02_cs_11\\shl_job_02_cs_11",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job02\\cs011\\cs11",
+   "type_id": 429676224,
+   "quality": 2
+  }
+ ]
+}

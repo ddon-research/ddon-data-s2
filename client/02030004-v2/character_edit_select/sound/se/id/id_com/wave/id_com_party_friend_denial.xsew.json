@@ -1,0 +1,85 @@
+{
+ "class": "rSoundSourceMSADPCM",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "wave": {
+    "chunks": [
+     {
+      "Format": {
+       "format_tag": 2,
+       "channels": 1,
+       "samples_per_sec": 48000,
+       "avg_bytes_per_sec": 26250,
+       "block_align": 70,
+       "bits_per_sample": 4,
+       "samples_per_block": 128,
+       "coefficients": [
+        {
+         "first": 256,
+         "second": 0
+        },
+        {
+         "first": 512,
+         "second": -256
+        },
+        {
+         "first": 0,
+         "second": 0
+        },
+        {
+         "first": 192,
+         "second": 64
+        },
+        {
+         "first": 240,
+         "second": 0
+        },
+        {
+         "first": 460,
+         "second": -208
+        },
+        {
+         "first": 392,
+         "second": -232
+        }
+       ]
+      }
+     },
+     {
+      "Data": {
+       "bytes": "omitted:base64:32130-bytes:sha256-of-text:50d48b1ab241b685"
+      }
+     },
+     {
+      "Sampler": {
+       "manufacturer": 0,
+       "product": 0,
+       "sample_period": 20833,
+       "midi_unity_note": 60,
+       "midi_pitch_fraction": 0,
+       "smpte_format": 0,
+       "smpte_offset": 0,
+       "loops": [
+        {
+         "cue_point_id": 0,
+         "loop_type": 0,
+         "start": 0,
+         "end": 0,
+         "fraction": 0,
+         "play_count": 1
+        }
+       ]
+      }
+     }
+    ],
+    "trailer": [
+     "Time",
+     "Version"
+    ]
+   }
+  }
+ }
+}

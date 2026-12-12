@@ -1,0 +1,26 @@
+{
+ "class": "rIKCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "i_k_ctrl": {
+    "V2": {
+     "head": {
+      "cns_ik_res_path_r_arm": 6521188492395523818,
+      "cns_ik_res_path_l_arm": 6521188495527610121,
+      "cns_ik_res_path_r_leg": 6521188496363180081,
+      "cns_ik_res_path_l_leg": 6521188492633405906,
+      "fullbody_ik_res_path": 0,
+      "r_arm_type": 0,
+      "l_arm_type": 0,
+      "r_leg_type": 1,
+      "l_leg_type": 1
+     },
+     "records": []
+    }
+   }
+  }
+ }
+}

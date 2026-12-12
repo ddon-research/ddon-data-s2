@@ -1,0 +1,296 @@
+{
+ "class": "rFurnitureLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "furniture_layout": {
+    "V1": {
+     "records": [
+      {
+       "id": 1,
+       "is_removable": false,
+       "group_id": 1,
+       "gmd_idx": 0,
+       "gmd_idx_text": "Table Type",
+       "sort_no": 21
+      },
+      {
+       "id": 2,
+       "is_removable": true,
+       "group_id": 1,
+       "gmd_idx": 1,
+       "gmd_idx_text": "机右のミニテーブル",
+       "sort_no": 24
+      },
+      {
+       "id": 3,
+       "is_removable": true,
+       "group_id": 1,
+       "gmd_idx": 2,
+       "gmd_idx_text": "Cabinet Type",
+       "sort_no": 22
+      },
+      {
+       "id": 4,
+       "is_removable": true,
+       "group_id": 1,
+       "gmd_idx": 3,
+       "gmd_idx_text": "Carpet Type",
+       "sort_no": 23
+      },
+      {
+       "id": 5,
+       "is_removable": false,
+       "group_id": 1,
+       "gmd_idx": 4,
+       "gmd_idx_text": "単品の椅子",
+       "sort_no": 26
+      },
+      {
+       "id": 6,
+       "is_removable": true,
+       "group_id": 1,
+       "gmd_idx": 5,
+       "gmd_idx_text": "正面本棚/壁の本棚",
+       "sort_no": 25
+      },
+      {
+       "id": 7,
+       "is_removable": false,
+       "group_id": 2,
+       "gmd_idx": 6,
+       "gmd_idx_text": "Table Type",
+       "sort_no": 31
+      },
+      {
+       "id": 8,
+       "is_removable": true,
+       "group_id": 2,
+       "gmd_idx": 7,
+       "gmd_idx_text": "釜まわり一式",
+       "sort_no": 36
+      },
+      {
+       "id": 9,
+       "is_removable": true,
+       "group_id": 2,
+       "gmd_idx": 8,
+       "gmd_idx_text": "Cuisine",
+       "sort_no": 33
+      },
+      {
+       "id": 10,
+       "is_removable": true,
+       "group_id": 2,
+       "gmd_idx": 9,
+       "gmd_idx_text": "Plush Doll (Orc)",
+       "sort_no": 34
+      },
+      {
+       "id": 11,
+       "is_removable": true,
+       "group_id": 2,
+       "gmd_idx": 10,
+       "gmd_idx_text": "Plush Doll (Mogok)",
+       "sort_no": 35
+      },
+      {
+       "id": 12,
+       "is_removable": true,
+       "group_id": 2,
+       "gmd_idx": 11,
+       "gmd_idx_text": "調理場左の棚/食材",
+       "sort_no": 37
+      },
+      {
+       "id": 13,
+       "is_removable": true,
+       "group_id": 2,
+       "gmd_idx": 12,
+       "gmd_idx_text": "Cookware Set",
+       "sort_no": 38
+      },
+      {
+       "id": 14,
+       "is_removable": false,
+       "group_id": 3,
+       "gmd_idx": 13,
+       "gmd_idx_text": "Bed Type",
+       "sort_no": 41
+      },
+      {
+       "id": 15,
+       "is_removable": true,
+       "group_id": 3,
+       "gmd_idx": 14,
+       "gmd_idx_text": "Puppet Type",
+       "sort_no": 42
+      },
+      {
+       "id": 16,
+       "is_removable": true,
+       "group_id": 3,
+       "gmd_idx": 15,
+       "gmd_idx_text": "Balcony",
+       "sort_no": 33
+      },
+      {
+       "id": 17,
+       "is_removable": true,
+       "group_id": 3,
+       "gmd_idx": 16,
+       "gmd_idx_text": "Lamp Type",
+       "sort_no": 43
+      },
+      {
+       "id": 18,
+       "is_removable": false,
+       "group_id": 4,
+       "gmd_idx": 17,
+       "gmd_idx_text": "Table Type",
+       "sort_no": 51
+      },
+      {
+       "id": 19,
+       "is_removable": true,
+       "group_id": 4,
+       "gmd_idx": 18,
+       "gmd_idx_text": "Cuisine Type",
+       "sort_no": 53
+      },
+      {
+       "id": 20,
+       "is_removable": false,
+       "group_id": 4,
+       "gmd_idx": 19,
+       "gmd_idx_text": "Chest",
+       "sort_no": 55
+      },
+      {
+       "id": 21,
+       "is_removable": true,
+       "group_id": 4,
+       "gmd_idx": 20,
+       "gmd_idx_text": "Chest Figurine",
+       "sort_no": 54
+      },
+      {
+       "id": 22,
+       "is_removable": true,
+       "group_id": 4,
+       "gmd_idx": 21,
+       "gmd_idx_text": "Closet",
+       "sort_no": 56
+      },
+      {
+       "id": 25,
+       "is_removable": false,
+       "group_id": 7,
+       "gmd_idx": 22,
+       "gmd_idx_text": "Bath",
+       "sort_no": 61
+      },
+      {
+       "id": 26,
+       "is_removable": true,
+       "group_id": 8,
+       "gmd_idx": 23,
+       "gmd_idx_text": "Arisen's Room Decor",
+       "sort_no": 11
+      },
+      {
+       "id": 27,
+       "is_removable": true,
+       "group_id": 9,
+       "gmd_idx": 24,
+       "gmd_idx_text": "Object",
+       "sort_no": 71
+      },
+      {
+       "id": 28,
+       "is_removable": true,
+       "group_id": 11,
+       "gmd_idx": 25,
+       "gmd_idx_text": "Object",
+       "sort_no": 82
+      },
+      {
+       "id": 29,
+       "is_removable": true,
+       "group_id": 10,
+       "gmd_idx": 26,
+       "gmd_idx_text": "Arisen's Loungewear",
+       "sort_no": 91
+      },
+      {
+       "id": 30,
+       "is_removable": true,
+       "group_id": 10,
+       "gmd_idx": 27,
+       "gmd_idx_text": "Servant's Loungewear",
+       "sort_no": 92
+      },
+      {
+       "id": 31,
+       "is_removable": true,
+       "group_id": 10,
+       "gmd_idx": 28,
+       "gmd_idx_text": "Servant's Bathing Clothes",
+       "sort_no": 93
+      },
+      {
+       "id": 32,
+       "is_removable": true,
+       "group_id": 10,
+       "gmd_idx": 29,
+       "gmd_idx_text": "Servant's Sleepwear",
+       "sort_no": 94
+      },
+      {
+       "id": 34,
+       "is_removable": true,
+       "group_id": 11,
+       "gmd_idx": 30,
+       "gmd_idx_text": "Balcony",
+       "sort_no": 81
+      },
+      {
+       "id": 35,
+       "is_removable": false,
+       "group_id": 8,
+       "gmd_idx": 31,
+       "gmd_idx_text": "Arisen's Room Lighting",
+       "sort_no": 12
+      },
+      {
+       "id": 36,
+       "is_removable": true,
+       "group_id": 2,
+       "gmd_idx": 32,
+       "gmd_idx_text": "Table Flower",
+       "sort_no": 32
+      },
+      {
+       "id": 37,
+       "is_removable": true,
+       "group_id": 4,
+       "gmd_idx": 33,
+       "gmd_idx_text": "Table Flower",
+       "sort_no": 52
+      },
+      {
+       "id": 38,
+       "is_removable": false,
+       "group_id": 11,
+       "gmd_idx": 34,
+       "gmd_idx_text": "Weather Forecast",
+       "sort_no": 83
+      }
+     ]
+    }
+   }
+  }
+ }
+}

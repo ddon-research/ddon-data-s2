@@ -1,0 +1,91 @@
+{
+ "class": "rDDOModelMontage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model_montage": {
+    "V10": {
+     "model_type": 2,
+     "color_num": 1,
+     "material_num": 3,
+     "other": {
+      "swing": false,
+      "dummy": 0
+     },
+     "parts": [
+      {
+       "no": 160,
+       "part_type": 2,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 162,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 163,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      }
+     ],
+     "mindex": [0],
+     "montages": [
+      {
+       "kind": [255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 0,
+       "model_color": 0
+      }
+     ],
+     "color": [
+      {
+       "specular": [0.8, 0.8, 0.8],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.575, 0.425, 0.425, 1.0],
+       "colormask2": [0.88, 0.697187, 0.52, 1.0],
+       "colormask3": [0.579375, 0.64, 0.56, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [0.5, 0.5, 0.5],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.5, 0.5, 0.5, 1.0],
+       "colormask2": [0.682436, 0.535551, 0.452316, 1.0],
+       "colormask3": [0.501698, 0.157877, 0.157877, 1.0],
+       "index": 1
+      },
+      {
+       "specular": [0.819149, 0.819149, 0.819149],
+       "reflective": [0.1, 0.1, 0.1],
+       "colormask1": [0.519504, 0.480496, 0.480496, 1.0],
+       "colormask2": [0.712766, 0.712766, 0.712766, 1.0],
+       "colormask3": [0.284752, 0.261619, 0.232979, 1.0],
+       "index": 2
+      }
+     ],
+     "hide": [655360],
+     "se": [
+      {
+       "sound_type": 0
+      }
+     ],
+     "body": [
+      {
+       "shake_bust": false
+      }
+     ],
+     "expression": [
+      {
+       "play_expression": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

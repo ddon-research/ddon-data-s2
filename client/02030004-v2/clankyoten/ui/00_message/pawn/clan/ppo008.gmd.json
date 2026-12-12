@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "はぁい、何かしら？\r\nうふ――恥ずかしがらずに、\r\nなんでも言ってちょうだいね",
+      "今日も冒険へ行くんでしょう？\r\n怪我しないように、気を付けてね",
+      "うふふ、こんにちは\r\n今日もうちのマスターを、\r\nどうぞよろしくお願いしますね",
+      "はぁい、どうしたの？\r\nあら、もしかして――\r\nあたしと冒険に行きたいのかしら",
+      "素敵な方がいっぱいね――\r\nふふ、目移りしちゃう"
+     ]
+    }
+   }
+  }
+ }
+}

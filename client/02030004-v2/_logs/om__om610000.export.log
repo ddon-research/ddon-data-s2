@@ -1,0 +1,14 @@
+enriched	79
+class	rCollision	1
+class	rHeadCtrl	1
+class	rMaterial	1
+class	rModel	1
+class	rMotionList	1
+class	rObjCollision	1
+class	rRenderTargetTexture	1
+class	rSoundBank	1
+class	rSoundMotionSe	1
+class	rSoundRequest	1
+class	rSoundSourceMSADPCM	10
+class	rTexture	27
+exported	47

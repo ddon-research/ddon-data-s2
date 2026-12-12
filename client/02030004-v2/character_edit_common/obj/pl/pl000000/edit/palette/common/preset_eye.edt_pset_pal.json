@@ -1,0 +1,268 @@
+{
+ "class": "rCharacterEditPresetPalette",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "character_edit_preset_palette": {
+    "V34": {
+     "records": [
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 0,
+       "path": 483698370018619260
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 1,
+       "path": 483698369229889514
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 2,
+       "path": 483698367502437968
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 3,
+       "path": 483698367720619718
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 4,
+       "path": 483698370029349733
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 5,
+       "path": 483698369207720947
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 6,
+       "path": 483698367445502537
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 7,
+       "path": 483698367763954399
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 8,
+       "path": 483698370192254798
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 9,
+       "path": 483698369336285144
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 10,
+       "path": 483698368193911253
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 11,
+       "path": 483698366768048451
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 12,
+       "path": 483698368764983545
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 13,
+       "path": 483698370761394287
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 14,
+       "path": 483698368112991692
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 15,
+       "path": 483698366854245722
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 16,
+       "path": 483698368883850464
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 17,
+       "path": 483698370645773430
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 18,
+       "path": 483698368224809447
+      },
+      {
+       "icon_no": 0,
+       "release_version": 256,
+       "flag": 0,
+       "uid": 19,
+       "path": 483698367000404337
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 20,
+       "path": 483698367773215254
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 21,
+       "path": 483698367454001792
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 22,
+       "path": 483698369215163194
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 23,
+       "path": 483698370037570476
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 24,
+       "path": 483698367728373263
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 25,
+       "path": 483698367510478489
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 26,
+       "path": 483698369238970147
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 27,
+       "path": 483698370027429813
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 28,
+       "path": 483698367601607204
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 29,
+       "path": 483698367349895858
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 30,
+       "path": 483698367890996055
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 31,
+       "path": 483698367068834753
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 32,
+       "path": 483698369602673275
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 33,
+       "path": 483698369921641197
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 34,
+       "path": 483698367880888142
+      },
+      {
+       "icon_no": 0,
+       "release_version": 257,
+       "flag": 0,
+       "uid": 35,
+       "path": 483698367092674520
+      }
+     ]
+    }
+   }
+  }
+ }
+}

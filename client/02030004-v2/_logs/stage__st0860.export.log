@@ -1,0 +1,34 @@
+enriched	1061
+unnamed	quest	0	74	lot\st0860_00m00n\scr\st0860\etc\st0860_00m00n_p20.lot	data.class.stage_layout.V117.records[0].info.OmDoor.text_quest_no
+unnamed	item	0	3	lot\st0860_00m00n\scr\st0860\etc\st0860_00m00n_p25.lot	data.class.stage_layout.V117.records[0].info.OmCtrl.key_item_no
+unnamed	npc	0	1	st0860\ui\00_message\examine_message\stage\stage_examine_st0860.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	stage_area	12	14	st0860\scr\pd\pd010\etc\pd010_01_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	message	0	1	st0860\ui\00_message\examine_message\stage\stage_examine_st0860.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	1	st0860\ui\00_message\examine_message\stage\stage_examine_st0860.mss	data.class.msg_set.V3.groups[0].messages[1].gmd_index
+unnamed	message	2	1	st0860\ui\00_message\examine_message\stage\stage_examine_st0860.mss	data.class.msg_set.V3.groups[0].messages[2].gmd_index
+unnamed	message	3	1	st0860\ui\00_message\examine_message\stage\stage_examine_st0860.mss	data.class.msg_set.V3.groups[0].messages[3].gmd_index
+unnamed	message	4	1	st0860\ui\00_message\examine_message\stage\stage_examine_st0860.mss	data.class.msg_set.V3.groups[0].messages[4].gmd_index
+unnamed	message	5	1	st0860\ui\00_message\examine_message\stage\stage_examine_st0860.mss	data.class.msg_set.V3.groups[0].messages[5].gmd_index
+unnamed	flags	0	1	st0860\scr\st0860\etc\st0860.sti	data.class.stage_info.V81.sce_load_flag
+class	rGUIMessage	1
+class	rLayout	63
+class	rLayoutGroupParamList	11
+class	rMsgSet	1
+class	rScheduler	4
+class	rSoundAreaInfo	1
+class	rSoundBank	4
+class	rSoundRequest	3
+class	rSoundReverb	1
+class	rSoundSequenceSe	1
+class	rSoundSourceMSADPCM	42
+class	rSoundStreamRequest	2
+class	rStageConnect	1
+class	rStageCustom	1
+class	rStageCustomPartsEx	1
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	2
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	4
+exported	147

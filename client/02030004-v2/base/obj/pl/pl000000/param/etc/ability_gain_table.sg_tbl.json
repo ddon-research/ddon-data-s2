@@ -1,0 +1,36 @@
+{
+ "class": "rStatusGainTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "status_gain_table": {
+    "V257": {
+     "records": [
+      {
+       "requied_dogma": 10,
+       "up_status_value": 1
+      },
+      {
+       "requied_dogma": 20,
+       "up_status_value": 1
+      },
+      {
+       "requied_dogma": 50,
+       "up_status_value": 1
+      },
+      {
+       "requied_dogma": 100,
+       "up_status_value": 1
+      },
+      {
+       "requied_dogma": 250,
+       "up_status_value": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

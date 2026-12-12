@@ -1,0 +1,805 @@
+{
+ "class": "rMaterial",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "material": {
+    "V34": {
+     "shader_version": 1130614260,
+     "textures": [
+      {
+       "dti": 606035435,
+       "data": {
+        "path": {
+         "path": "obj\\aa\\aa200043\\model\\aa200043_NM_HQ"
+        }
+       }
+      },
+      {
+       "dti": 606035435,
+       "data": {
+        "path": {
+         "path": "obj\\aa\\aa200043\\model\\aa200043_NUKI"
+        }
+       }
+      },
+      {
+       "dti": 606035435,
+       "data": {
+        "path": {
+         "path": "obj\\textures\\obj_b_BM"
+        }
+       }
+      },
+      {
+       "dti": 606035435,
+       "data": {
+        "path": {
+         "path": "obj\\aa\\aa200043\\model\\aa200043_CMM"
+        }
+       }
+      },
+      {
+       "dti": 2013850128,
+       "data": {
+        "path": {
+         "path": "scr\\sky\\DDCube0_CM"
+        }
+       }
+      },
+      {
+       "dti": 606035435,
+       "data": {
+        "path": {
+         "path": "obj\\aa\\aa200043\\model\\aa200043_MM"
+        }
+       }
+      }
+     ],
+     "materials": [
+      {
+       "dti": 1700434011,
+       "name": 3002999433,
+       "bsstate": 1655886214,
+       "dsstate": 3088290233,
+       "rsstate": 277672386,
+       "reserved1": false,
+       "id": 0,
+       "fog": true,
+       "tangent": false,
+       "half_lambert": true,
+       "stencil_ref": 0,
+       "alphatest_ref": 120,
+       "polygon_offset": 0,
+       "alphatest": true,
+       "alphatest_func": 4,
+       "draw_pass": 13,
+       "layer_id": 0,
+       "deferred_lighting": true,
+       "blend_factor": [0.0, 0.0, 0.0, 0.0],
+       "states": {
+        "states": [
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1602,
+          "value": 1584158274,
+          "handle": 1584158274
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1489,
+          "value": 2015385041,
+          "handle": 2015385041
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1490,
+          "value": 3615073746,
+          "handle": 3615073746
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1491,
+          "value": 3557017043,
+          "handle": 3557017043
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1492,
+          "value": 1710650836,
+          "handle": 1710650836
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 821,
+          "value": 608,
+          "handle": 3429413685
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1402,
+          "value": 2074002810,
+          "handle": 2074002810
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2812,
+          "value": 3297889020,
+          "handle": 3297889020
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1410,
+          "value": 2989323651,
+          "handle": 4290577794
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 880,
+          "value": 1,
+          "handle": 577110896
+         },
+         {
+          "kind": "Sampler",
+          "group": 56540,
+          "index": 547,
+          "value": 633823779,
+          "handle": 633823779
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1406,
+          "value": 2435261861,
+          "handle": 596518270
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2809,
+          "value": 334625529,
+          "handle": 334625529
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1392,
+          "value": 46353125,
+          "handle": 477554032
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 366,
+          "value": 640,
+          "handle": 2066489710
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 817,
+          "value": 992,
+          "handle": 1862361905
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 877,
+          "value": 2,
+          "handle": 3439784813
+         },
+         {
+          "kind": "Sampler",
+          "group": 56540,
+          "index": 544,
+          "value": 3399979552,
+          "handle": 3399979552
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1390,
+          "value": 2435261861,
+          "handle": 3438204270
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 878,
+          "value": 3,
+          "handle": 4284212078
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1391,
+          "value": 1476965801,
+          "handle": 620123503
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 1015,
+          "value": 4,
+          "handle": 943608823
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2788,
+          "value": 2435261861,
+          "handle": 4079229668
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1381,
+          "value": 2387912038,
+          "handle": 387831141
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 526,
+          "value": 1072,
+          "handle": 1820332558
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1479,
+          "value": 2642130375,
+          "handle": 2642130375
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1372,
+          "value": 597230940,
+          "handle": 597230940
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1370,
+          "value": 438072666,
+          "handle": 438072666
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1433,
+          "value": 4256626073,
+          "handle": 4256626073
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1428,
+          "value": 1676322197,
+          "handle": 4278019476
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2815,
+          "value": 2011183871,
+          "handle": 2011183871
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1473,
+          "value": 609748418,
+          "handle": 1357620673
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1466,
+          "value": 1505311435,
+          "handle": 2889184698
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 812,
+          "value": 1200,
+          "handle": 3621053228
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 811,
+          "value": 1216,
+          "handle": 3735872299
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 893,
+          "value": 5,
+          "handle": 1690579837
+         },
+         {
+          "kind": "Sampler",
+          "group": 56540,
+          "index": 556,
+          "value": 3153474092,
+          "handle": 3153474092
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 897,
+          "value": 6,
+          "handle": 248624001
+         },
+         {
+          "kind": "Sampler",
+          "group": 56540,
+          "index": 563,
+          "value": 2151932467,
+          "handle": 2151932467
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1470,
+          "value": 2435261861,
+          "handle": 2734626238
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1472,
+          "value": 3718071744,
+          "handle": 3718071744
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1462,
+          "value": 440931766,
+          "handle": 440931766
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1483,
+          "value": 2265019851,
+          "handle": 2265019851
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1493,
+          "value": 2312775125,
+          "handle": 2312775125
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2750,
+          "value": 1372039870,
+          "handle": 1372039870
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 808,
+          "value": 1232,
+          "handle": 1920328488
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2771,
+          "value": 24525523,
+          "handle": 24525523
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 813,
+          "value": 1280,
+          "handle": 84747053
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2768,
+          "value": 938535632,
+          "handle": 938535632
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2818,
+          "value": 3336518402,
+          "handle": 3336518402
+         }
+        ],
+        "constants": [0, 0, 0, 0, 0, 0, 1065353216, 0, 0, 1065353216, 1065353216, 1065353216, 1045220557, 1045220557, 1045220557, 1065353216, 1065353216, 1065353216, 1065353216, 1065353216, 0, 1058642330, 1008981770, 1065353216, 1082130432, 1115684864, 0, 0, 1065353216, 1065353216, 1065353216, 0, 1065353216, 1065353216, 1065353216, 1036831949, 1065353216, 1065353216, 0, 0, 0, 0, 1028443341, 1028443341, 1065353216, 1065353216, 1065353216, 1065353216, 1065353216, 1065353216, 1065353216, 1106247680, 1056964608, 1056964608, 1056964608, 0, 1065353216, 1065353216, 1065353216, 1065353216, 1065353216, 1051226800, 1056114339, 1053038739, 0, 1065353216, 0, 1065353216, 1051371084, 1065353216, 1065353216, 1045220557, 1065353216, 1065353216, 1065353216, 0, 1065353216, 1065353216, 1065353216, 0, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 0, 0, 1065353216, 1065353216, 1065353216, 1065353216, 0, 1065353216, 1065353216, 1063675494, 0, 1065353216, 1065353216, 1065353216, 1065353216, 1059004717, 1055979450, 1039301555, 1065353216, 1065185444, 1064883454, 1062165545, 1065353216, 1065353216, 1065353216, 1065353216, 1065353216, 1045220557, 1045220557, 1045220557, 1092616192, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 0, 1065353216, 0, 0, 1036831949, 1065353216, 0, 0, 1065353216, 0, 0, 0, 0, 0, 0, 0, 1065353216, 0, 0, 0, 1064514355, 1062836634, 1056964608, 1065353216, 1041865114, 1048576000, 1061158912, 1065353216, 0, 1065353216, 1084227584, 0, 1065353216, 0, 0, 0]
+       }
+      },
+      {
+       "dti": 1700434011,
+       "name": 2366825603,
+       "bsstate": 1655886214,
+       "dsstate": 3088290233,
+       "rsstate": 277672386,
+       "reserved1": false,
+       "id": 0,
+       "fog": true,
+       "tangent": false,
+       "half_lambert": true,
+       "stencil_ref": 0,
+       "alphatest_ref": 120,
+       "polygon_offset": 0,
+       "alphatest": true,
+       "alphatest_func": 4,
+       "draw_pass": 13,
+       "layer_id": 0,
+       "deferred_lighting": true,
+       "blend_factor": [0.0, 0.0, 0.0, 0.0],
+       "states": {
+        "states": [
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1602,
+          "value": 1584158274,
+          "handle": 1584158274
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1489,
+          "value": 2015385041,
+          "handle": 2015385041
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1490,
+          "value": 3615073746,
+          "handle": 3615073746
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1491,
+          "value": 3557017043,
+          "handle": 3557017043
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1492,
+          "value": 1710650836,
+          "handle": 1710650836
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 821,
+          "value": 576,
+          "handle": 3429413685
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1402,
+          "value": 2074002810,
+          "handle": 2074002810
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2812,
+          "value": 3297889020,
+          "handle": 3297889020
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1410,
+          "value": 2989323651,
+          "handle": 4290577794
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 880,
+          "value": 1,
+          "handle": 577110896
+         },
+         {
+          "kind": "Sampler",
+          "group": 56540,
+          "index": 547,
+          "value": 633823779,
+          "handle": 633823779
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1406,
+          "value": 2435261861,
+          "handle": 596518270
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2809,
+          "value": 334625529,
+          "handle": 334625529
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1392,
+          "value": 46353125,
+          "handle": 477554032
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 366,
+          "value": 608,
+          "handle": 2066489710
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 817,
+          "value": 960,
+          "handle": 1862361905
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 877,
+          "value": 2,
+          "handle": 3439784813
+         },
+         {
+          "kind": "Sampler",
+          "group": 56540,
+          "index": 544,
+          "value": 3399979552,
+          "handle": 3399979552
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1390,
+          "value": 2435261861,
+          "handle": 3438204270
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 878,
+          "value": 3,
+          "handle": 4284212078
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1391,
+          "value": 1476965801,
+          "handle": 620123503
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 1015,
+          "value": 4,
+          "handle": 943608823
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2788,
+          "value": 2435261861,
+          "handle": 4079229668
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1381,
+          "value": 2387912038,
+          "handle": 387831141
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 526,
+          "value": 1040,
+          "handle": 1820332558
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1479,
+          "value": 2642130375,
+          "handle": 2642130375
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1372,
+          "value": 597230940,
+          "handle": 597230940
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1370,
+          "value": 438072666,
+          "handle": 438072666
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1433,
+          "value": 4256626073,
+          "handle": 4256626073
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1428,
+          "value": 1676322197,
+          "handle": 4278019476
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2815,
+          "value": 2011183871,
+          "handle": 2011183871
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1473,
+          "value": 609748418,
+          "handle": 1357620673
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1466,
+          "value": 2399147451,
+          "handle": 2889184698
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 893,
+          "value": 5,
+          "handle": 1690579837
+         },
+         {
+          "kind": "Sampler",
+          "group": 56540,
+          "index": 556,
+          "value": 3153474092,
+          "handle": 3153474092
+         },
+         {
+          "kind": "Texture",
+          "group": 56540,
+          "index": 897,
+          "value": 6,
+          "handle": 248624001
+         },
+         {
+          "kind": "Sampler",
+          "group": 56540,
+          "index": 563,
+          "value": 2151932467,
+          "handle": 2151932467
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1470,
+          "value": 2435261861,
+          "handle": 2734626238
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1472,
+          "value": 3718071744,
+          "handle": 3718071744
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1462,
+          "value": 440931766,
+          "handle": 440931766
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1483,
+          "value": 2265019851,
+          "handle": 2265019851
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 1493,
+          "value": 2312775125,
+          "handle": 2312775125
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2750,
+          "value": 1372039870,
+          "handle": 1372039870
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 808,
+          "value": 1168,
+          "handle": 1920328488
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2771,
+          "value": 24525523,
+          "handle": 24525523
+         },
+         {
+          "kind": "ConstantBuffer",
+          "group": 56540,
+          "index": 813,
+          "value": 1216,
+          "handle": 84747053
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2768,
+          "value": 938535632,
+          "handle": 938535632
+         },
+         {
+          "kind": "Function",
+          "group": 56540,
+          "index": 2818,
+          "value": 3336518402,
+          "handle": 3336518402
+         }
+        ],
+        "constants": [0, 0, 0, 0, 0, 0, 1065353216, 0, 0, 1065353216, 1065353216, 1065353216, 1045220557, 1045220557, 1045220557, 1065353216, 1065353216, 1065353216, 1065353216, 1065353216, 0, 1058642330, 1008981770, 1065353216, 1082130432, 1115684864, 0, 0, 1065353216, 1065353216, 1065353216, 0, 1065353216, 1065353216, 1065353216, 1036831949, 1065353216, 1065353216, 0, 0, 0, 0, 1028443341, 1028443341, 1065353216, 1065353216, 1065353216, 1065353216, 1061997773, 1061997773, 1061997773, 1106247680, 1056964608, 1056964608, 1056964608, 0, 1065353216, 1065353216, 1065353216, 1065353216, 1065353216, 1051226800, 1056114339, 1053038739, 0, 1065353216, 0, 1065353216, 1051371084, 1065353216, 1065353216, 1045220557, 1065353216, 1065353216, 1065353216, 0, 1065353216, 1065353216, 1065353216, 0, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 0, 0, 1065353216, 1065353216, 1065353216, 1065353216, 0, 1065353216, 1065353216, 1063675494, 0, 1065353216, 1065353216, 1065353216, 1065353216, 1061058249, 1030053954, 1030053954, 1065353216, 1045220557, 1036831949, 0, 1065353216, 1065353216, 1065353216, 1065353216, 1065353216, 1036831949, 1036831949, 1036831949, 1092616192, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 1065353216, 0, 0, 0, 0, 1065353216, 0, 0, 1065353216, 0, 0, 0, 0, 0, 0, 0, 1065353216, 0, 0, 0, 1064514355, 1062836634, 1056964608, 1065353216, 1041865114, 1048576000, 1061158912, 1065353216, 0, 1065353216, 1084227584, 0, 1065353216, 0, 0, 0]
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

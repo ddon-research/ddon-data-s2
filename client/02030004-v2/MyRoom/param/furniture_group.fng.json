@@ -1,0 +1,79 @@
+{
+ "class": "rFurnitureGroup",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "furniture_group": {
+    "V1": {
+     "records": [
+      {
+       "id": 1,
+       "camera_no": 120,
+       "gmd_idx": 0,
+       "gmd_idx_text": "Study",
+       "sort_no": 10
+      },
+      {
+       "id": 2,
+       "camera_no": 121,
+       "gmd_idx": 1,
+       "gmd_idx_text": "Kitchen",
+       "sort_no": 20
+      },
+      {
+       "id": 3,
+       "camera_no": 122,
+       "gmd_idx": 2,
+       "gmd_idx_text": "Bed",
+       "sort_no": 30
+      },
+      {
+       "id": 4,
+       "camera_no": 123,
+       "gmd_idx": 3,
+       "gmd_idx_text": "Table",
+       "sort_no": 40
+      },
+      {
+       "id": 7,
+       "camera_no": 124,
+       "gmd_idx": 4,
+       "gmd_idx_text": "Bath",
+       "sort_no": 50
+      },
+      {
+       "id": 8,
+       "camera_no": 125,
+       "gmd_idx": 5,
+       "gmd_idx_text": "Interior Decoration",
+       "sort_no": 1
+      },
+      {
+       "id": 9,
+       "camera_no": 126,
+       "gmd_idx": 6,
+       "gmd_idx_text": "Furniture",
+       "sort_no": 60
+      },
+      {
+       "id": 10,
+       "camera_no": 128,
+       "gmd_idx": 7,
+       "gmd_idx_text": "Loungewear",
+       "sort_no": 80
+      },
+      {
+       "id": 11,
+       "camera_no": 127,
+       "gmd_idx": 8,
+       "gmd_idx_text": "Garden Furniture",
+       "sort_no": 70
+      }
+     ]
+    }
+   }
+  }
+ }
+}

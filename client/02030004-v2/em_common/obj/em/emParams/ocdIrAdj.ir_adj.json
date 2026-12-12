@@ -1,0 +1,96 @@
+{
+ "class": "rOcdIrAdj",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "ocd_ir_adj": {
+    "V1": {
+     "records": [
+      {
+       "lv": 1,
+       "ocd_rank": 1.0
+      },
+      {
+       "lv": 6,
+       "ocd_rank": 2.0
+      },
+      {
+       "lv": 11,
+       "ocd_rank": 3.0
+      },
+      {
+       "lv": 16,
+       "ocd_rank": 4.0
+      },
+      {
+       "lv": 21,
+       "ocd_rank": 5.0
+      },
+      {
+       "lv": 26,
+       "ocd_rank": 6.0
+      },
+      {
+       "lv": 31,
+       "ocd_rank": 7.0
+      },
+      {
+       "lv": 36,
+       "ocd_rank": 8.0
+      },
+      {
+       "lv": 41,
+       "ocd_rank": 9.0
+      },
+      {
+       "lv": 46,
+       "ocd_rank": 10.0
+      },
+      {
+       "lv": 51,
+       "ocd_rank": 11.0
+      },
+      {
+       "lv": 56,
+       "ocd_rank": 12.0
+      },
+      {
+       "lv": 61,
+       "ocd_rank": 13.0
+      },
+      {
+       "lv": 66,
+       "ocd_rank": 14.0
+      },
+      {
+       "lv": 71,
+       "ocd_rank": 15.0
+      },
+      {
+       "lv": 76,
+       "ocd_rank": 16.0
+      },
+      {
+       "lv": 81,
+       "ocd_rank": 17.0
+      },
+      {
+       "lv": 86,
+       "ocd_rank": 18.0
+      },
+      {
+       "lv": 91,
+       "ocd_rank": 19.0
+      },
+      {
+       "lv": 96,
+       "ocd_rank": 20.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

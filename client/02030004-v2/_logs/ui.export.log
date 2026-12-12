@@ -1,0 +1,217 @@
+enriched	20447
+unnamed	stage	-1	461	02_map\map\field000\field000_m00_0005_0000\ui\02_map\map\field000\field000_m00_0005_0000.fmd	data.class.field_map_data.V18.data[0].stage_no
+unnamed	stage	420	1	gui_cmn\param\stage_map.smp	data.tbl2.stage_map.V1.records[174].stage_no
+unnamed	quest	0	104	02_map\map\field000\field000_m00_0404_0000\ui\02_map\map\field000\field000_m00_0404_0000.fmd	data.class.field_map_data.V18.data[4].quest_id
+unnamed	named_enemy	768	10	uGUIAreaMaster\ui\00_param\master\am_spot_detail_01.amsd	data.tbl2.area_master_spot_detail_data.V4.records[12].enemy_array[0].enemy_named_id
+unnamed	named_enemy	812	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_01.amsd	data.tbl2.area_master_spot_detail_data.V4.records[12].enemy_array[9].enemy_named_id
+unnamed	named_enemy	813	4	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[0].enemy_named_id
+unnamed	named_enemy	814	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[6].enemy_named_id
+unnamed	named_enemy	815	4	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[0].enemy_named_id
+unnamed	named_enemy	816	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[5].enemy_named_id
+unnamed	named_enemy	817	9	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[0].enemy_named_id
+unnamed	named_enemy	818	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[9].enemy_named_id
+unnamed	named_enemy	819	9	uGUIAreaMaster\ui\00_param\master\am_spot_detail_02.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[0].enemy_named_id
+unnamed	named_enemy	820	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_02.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[9].enemy_named_id
+unnamed	named_enemy	821	7	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[0].enemy_named_id
+unnamed	named_enemy	822	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[10].enemy_named_id
+unnamed	named_enemy	823	5	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[10].enemy_array[0].enemy_named_id
+unnamed	named_enemy	824	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[10].enemy_array[6].enemy_named_id
+unnamed	named_enemy	825	5	uGUIAreaMaster\ui\00_param\master\am_spot_detail_06.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[0].enemy_named_id
+unnamed	named_enemy	826	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_06.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[6].enemy_named_id
+unnamed	named_enemy	827	5	uGUIAreaMaster\ui\00_param\master\am_spot_detail_04.amsd	data.tbl2.area_master_spot_detail_data.V4.records[9].enemy_array[0].enemy_named_id
+unnamed	named_enemy	828	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_04.amsd	data.tbl2.area_master_spot_detail_data.V4.records[9].enemy_array[6].enemy_named_id
+unnamed	named_enemy	829	8	uGUIAreaMaster\ui\00_param\master\am_spot_detail_08.amsd	data.tbl2.area_master_spot_detail_data.V4.records[10].enemy_array[0].enemy_named_id
+unnamed	named_enemy	830	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_08.amsd	data.tbl2.area_master_spot_detail_data.V4.records[10].enemy_array[8].enemy_named_id
+unnamed	named_enemy	831	9	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[8].enemy_array[0].enemy_named_id
+unnamed	named_enemy	832	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[8].enemy_array[11].enemy_named_id
+unnamed	named_enemy	833	7	uGUIAreaMaster\ui\00_param\master\am_spot_detail_05.amsd	data.tbl2.area_master_spot_detail_data.V4.records[13].enemy_array[0].enemy_named_id
+unnamed	named_enemy	834	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_05.amsd	data.tbl2.area_master_spot_detail_data.V4.records[13].enemy_array[9].enemy_named_id
+unnamed	named_enemy	835	9	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[12].enemy_array[0].enemy_named_id
+unnamed	named_enemy	836	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[12].enemy_array[10].enemy_named_id
+unnamed	named_enemy	837	6	uGUIAreaMaster\ui\00_param\master\am_spot_detail_09.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[0].enemy_named_id
+unnamed	named_enemy	838	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_09.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[2].enemy_named_id
+unnamed	named_enemy	839	7	uGUIAreaMaster\ui\00_param\master\am_spot_detail_11.amsd	data.tbl2.area_master_spot_detail_data.V4.records[9].enemy_array[0].enemy_named_id
+unnamed	named_enemy	840	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_11.amsd	data.tbl2.area_master_spot_detail_data.V4.records[9].enemy_array[2].enemy_named_id
+unnamed	named_enemy	841	6	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[9].enemy_array[0].enemy_named_id
+unnamed	named_enemy	842	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[9].enemy_array[6].enemy_named_id
+unnamed	named_enemy	843	4	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[13].enemy_array[0].enemy_named_id
+unnamed	named_enemy	844	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[13].enemy_array[5].enemy_named_id
+unnamed	named_enemy	845	3	uGUIAreaMaster\ui\00_param\master\am_spot_detail_07.amsd	data.tbl2.area_master_spot_detail_data.V4.records[10].enemy_array[0].enemy_named_id
+unnamed	named_enemy	846	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_07.amsd	data.tbl2.area_master_spot_detail_data.V4.records[10].enemy_array[4].enemy_named_id
+unnamed	named_enemy	847	7	uGUIAreaMaster\ui\00_param\master\am_spot_detail_05.amsd	data.tbl2.area_master_spot_detail_data.V4.records[14].enemy_array[0].enemy_named_id
+unnamed	named_enemy	848	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_05.amsd	data.tbl2.area_master_spot_detail_data.V4.records[14].enemy_array[8].enemy_named_id
+unnamed	named_enemy	849	7	uGUIAreaMaster\ui\00_param\master\am_spot_detail_12.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[1].enemy_named_id
+unnamed	named_enemy	850	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_12.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[8].enemy_named_id
+unnamed	named_enemy	851	8	uGUIAreaMaster\ui\00_param\master\am_spot_detail_10.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[0].enemy_named_id
+unnamed	named_enemy	852	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_10.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[10].enemy_named_id
+unnamed	named_enemy	853	14	uGUIAreaMaster\ui\00_param\master\am_spot_detail_03.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[0].enemy_named_id
+unnamed	named_enemy	854	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_03.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[15].enemy_named_id
+unnamed	named_enemy	1011	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[2].enemy_named_id
+unnamed	named_enemy	1013	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[10].enemy_array[1].enemy_named_id
+unnamed	named_enemy	1047	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[4].enemy_named_id
+unnamed	named_enemy	1049	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1051	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[10].enemy_named_id
+unnamed	named_enemy	1055	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1059	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_06.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[5].enemy_named_id
+unnamed	named_enemy	1061	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_04.amsd	data.tbl2.area_master_spot_detail_data.V4.records[9].enemy_array[5].enemy_named_id
+unnamed	named_enemy	1063	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_08.amsd	data.tbl2.area_master_spot_detail_data.V4.records[10].enemy_array[7].enemy_named_id
+unnamed	named_enemy	1065	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[8].enemy_array[9].enemy_named_id
+unnamed	named_enemy	1067	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[12].enemy_array[11].enemy_named_id
+unnamed	named_enemy	1069	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_09.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[3].enemy_named_id
+unnamed	named_enemy	1071	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_11.amsd	data.tbl2.area_master_spot_detail_data.V4.records[9].enemy_array[3].enemy_named_id
+unnamed	named_enemy	1073	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[9].enemy_array[7].enemy_named_id
+unnamed	named_enemy	1075	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_13.amsd	data.tbl2.area_master_spot_detail_data.V4.records[13].enemy_array[4].enemy_named_id
+unnamed	named_enemy	1077	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_07.amsd	data.tbl2.area_master_spot_detail_data.V4.records[10].enemy_array[3].enemy_named_id
+unnamed	named_enemy	1079	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_05.amsd	data.tbl2.area_master_spot_detail_data.V4.records[14].enemy_array[7].enemy_named_id
+unnamed	named_enemy	1081	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_12.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1083	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_10.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[1].enemy_named_id
+unnamed	named_enemy	1085	3	uGUIAreaMaster\ui\00_param\master\am_spot_detail_03.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[4].enemy_named_id
+unnamed	named_enemy	1090	4	uGUIAreaMaster\ui\00_param\master\am_spot_detail_05.amsd	data.tbl2.area_master_spot_detail_data.V4.records[13].enemy_array[5].enemy_named_id
+unnamed	named_enemy	1284	6	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1285	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[3].enemy_named_id
+unnamed	named_enemy	1286	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1287	18	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1297	4	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1299	5	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1301	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[0].enemy_array[10].enemy_named_id
+unnamed	named_enemy	1303	8	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1304	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[11].enemy_named_id
+unnamed	named_enemy	1305	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[9].enemy_named_id
+unnamed	named_enemy	1307	7	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1308	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1309	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[10].enemy_named_id
+unnamed	named_enemy	1311	10	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1312	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[1].enemy_named_id
+unnamed	named_enemy	1313	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[12].enemy_named_id
+unnamed	named_enemy	1315	4	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1316	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[5].enemy_named_id
+unnamed	named_enemy	1317	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1319	8	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1320	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[7].enemy_named_id
+unnamed	named_enemy	1321	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[9].enemy_named_id
+unnamed	named_enemy	1323	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[13].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1324	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[12].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1325	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[12].enemy_array[1].enemy_named_id
+unnamed	named_enemy	1327	6	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1328	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[8].enemy_named_id
+unnamed	named_enemy	1329	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[9].enemy_named_id
+unnamed	named_enemy	1331	8	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1332	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[8].enemy_named_id
+unnamed	named_enemy	1333	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[9].enemy_named_id
+unnamed	named_enemy	1335	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[14].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1337	4	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1338	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[7].enemy_named_id
+unnamed	named_enemy	1339	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1341	5	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1342	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[5].enemy_named_id
+unnamed	named_enemy	1343	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[3].enemy_array[8].enemy_named_id
+unnamed	named_enemy	1349	4	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1350	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[7].enemy_named_id
+unnamed	named_enemy	1351	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[8].enemy_named_id
+unnamed	named_enemy	1353	5	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1354	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1355	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[5].enemy_named_id
+unnamed	named_enemy	1357	5	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1358	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1359	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[4].enemy_array[7].enemy_named_id
+unnamed	named_enemy	1361	7	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1362	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[5].enemy_named_id
+unnamed	named_enemy	1363	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[11].enemy_named_id
+unnamed	named_enemy	1365	9	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[8].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1366	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[8].enemy_array[10].enemy_named_id
+unnamed	named_enemy	1367	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[8].enemy_array[9].enemy_named_id
+unnamed	named_enemy	1369	5	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1370	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1371	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[8].enemy_named_id
+unnamed	named_enemy	1373	13	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1374	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[12].enemy_named_id
+unnamed	named_enemy	1375	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[13].enemy_named_id
+unnamed	named_enemy	1376	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[13].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1379	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1381	10	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1383	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[5].enemy_array[11].enemy_named_id
+unnamed	named_enemy	1387	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_14.amsd	data.tbl2.area_master_spot_detail_data.V4.records[16].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1389	10	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1390	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1391	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_17.amsd	data.tbl2.area_master_spot_detail_data.V4.records[6].enemy_array[12].enemy_named_id
+unnamed	named_enemy	1393	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[14].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1395	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_16.amsd	data.tbl2.area_master_spot_detail_data.V4.records[14].enemy_array[1].enemy_named_id
+unnamed	named_enemy	1397	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[1].enemy_named_id
+unnamed	named_enemy	1398	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1399	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[7].enemy_array[4].enemy_named_id
+unnamed	named_enemy	1401	6	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[0].enemy_named_id
+unnamed	named_enemy	1402	2	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[8].enemy_named_id
+unnamed	named_enemy	1403	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[2].enemy_array[7].enemy_named_id
+unnamed	named_enemy	1417	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[1].enemy_array[6].enemy_named_id
+unnamed	named_enemy	1589	1	uGUIAreaMaster\ui\00_param\master\am_spot_detail_15.amsd	data.tbl2.area_master_spot_detail_data.V4.records[15].enemy_array[0].enemy_named_id
+unnamed	area	0	9	uGUIRimWarp\ui\03_warp\lobbyWarpLocationList.wal	data.tbl2.warp_location.V352.records[0].area_id
+unnamed	message	0	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[0].message_id
+unnamed	message	1	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[1].message_id
+unnamed	message	2	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[2].message_id
+unnamed	message	3	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[3].message_id
+unnamed	message	4	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[4].message_id
+unnamed	message	5	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[5].message_id
+unnamed	message	6	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[6].message_id
+unnamed	message	7	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[7].message_id
+unnamed	message	8	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[8].message_id
+unnamed	message	9	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[9].message_id
+unnamed	message	10	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[10].message_id
+unnamed	message	11	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[11].message_id
+unnamed	message	12	17	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[12].message_id
+unnamed	message	13	16	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[13].message_id
+unnamed	message	14	13	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[14].message_id
+unnamed	message	15	12	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[15].message_id
+unnamed	message	16	7	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[16].message_id
+unnamed	message	17	6	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[17].message_id
+unnamed	message	18	4	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[18].message_id
+unnamed	message	19	3	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[19].message_id
+unnamed	message	20	3	uGUIAreaMaster\ui\00_param\master\am_spot_01.ams	data.tbl2.area_master_spot_data.V7.records[20].message_id
+unnamed	message	21	2	uGUIAreaMaster\ui\00_param\master\am_spot_05.ams	data.tbl2.area_master_spot_data.V7.records[21].message_id
+unnamed	message	22	1	uGUIAreaMaster\ui\00_param\master\am_spot_15.ams	data.tbl2.area_master_spot_data.V7.records[22].message_id
+unnamed	message	23	1	uGUIAreaMaster\ui\00_param\master\am_spot_15.ams	data.tbl2.area_master_spot_data.V7.records[23].message_id
+class	rAchievement	1
+class	rAchievementHeader	2
+class	rAcquirement-rAbilityAddData	3
+class	rAcquirement-rAbilityData	1
+class	rAreaMasterRankData	17
+class	rAreaMasterSpotData	17
+class	rAreaMasterSpotDetailData	17
+class	rCraftCapPass	2
+class	rCraftElementExp	6
+class	rCraftSkillCost	2
+class	rCraftSkillSpd	2
+class	rCraftUpGradeExp	2
+class	rEffect2D	10
+class	rEffectAnim	23
+class	rEffectList	6
+class	rEffectProvider	4
+class	rEmblemColorTable	1
+class	rFieldMapData	74
+class	rGUI	477
+class	rGUIDogmaOrb	40
+class	rGUIFont	76
+class	rGUIIconInfo	2
+class	rGUIMapSetting	232
+class	rGUIMessage	587
+class	rKeyConfigTextTable	1
+class	rLoadingParam	1
+class	rMapSpotStageList	1
+class	rMaterial	2
+class	rModel	2
+class	rQuestHistoryData	1
+class	rRenderTargetTexture	15
+class	rReplaceWardGmdList	1
+class	rScheduler	3
+class	rSoundBank	22
+class	rSoundRequest	21
+class	rSoundSourceMSADPCM	205
+class	rSoundStreamRequest	5
+class	rStageMap	1
+class	rStartPosArea	1
+class	rTargetCursorOffset	1
+class	rTbl2ChatMacro	1
+class	rTblMenuComm	3
+class	rTblMenuOption	3
+class	rTexture	5218
+class	rWarpLocation	2
+exported	7114

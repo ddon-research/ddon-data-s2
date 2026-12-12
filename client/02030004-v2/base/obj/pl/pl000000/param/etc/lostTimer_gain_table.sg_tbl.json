@@ -1,0 +1,56 @@
+{
+ "class": "rStatusGainTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "status_gain_table": {
+    "V257": {
+     "records": [
+      {
+       "requied_dogma": 3,
+       "up_status_value": 150
+      },
+      {
+       "requied_dogma": 3,
+       "up_status_value": 150
+      },
+      {
+       "requied_dogma": 5,
+       "up_status_value": 150
+      },
+      {
+       "requied_dogma": 5,
+       "up_status_value": 150
+      },
+      {
+       "requied_dogma": 5,
+       "up_status_value": 150
+      },
+      {
+       "requied_dogma": 7,
+       "up_status_value": 150
+      },
+      {
+       "requied_dogma": 7,
+       "up_status_value": 150
+      },
+      {
+       "requied_dogma": 7,
+       "up_status_value": 150
+      },
+      {
+       "requied_dogma": 7,
+       "up_status_value": 150
+      },
+      {
+       "requied_dogma": 10,
+       "up_status_value": 150
+      }
+     ]
+    }
+   }
+  }
+ }
+}

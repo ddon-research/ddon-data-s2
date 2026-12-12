@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9bd578a89a3ebea907b9efd7e8e05acc02b05553d22891919f0e7845d3e888d2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3086419971,
+       "hash_b": 498120023,
+       "name": "weather_forecast_title",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3481501758,
+       "hash_b": 3142231706,
+       "name": "weather_fine",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3700934900,
+       "hash_b": 1872598765,
+       "name": "weather_cloudy",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 744400920,
+       "hash_b": 2590967143,
+       "name": "weather_rainy",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4281153424,
+       "hash_b": 531549690,
+       "name": "game_time_format",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4111966731,
+       "hash_b": 1855896405,
+       "name": "local_time_format",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>6-Hourly Weather Forecast</COL>",
+      "　<COL fff300>Fine</COL>",
+      "　<COL acdfcf>Cloudy</COL>",
+      "　<COL 8ff4ff>Rainy</COL>",
+      "　Lestania (GT) %02d:%02d",
+      "　Local (LT) %02d:%02d"
+     ]
+    }
+   }
+  }
+ }
+}

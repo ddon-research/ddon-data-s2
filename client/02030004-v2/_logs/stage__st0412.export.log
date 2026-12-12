@@ -1,0 +1,36 @@
+enriched	4189
+unnamed	quest	0	14	lot\st0412_00m00n\scr\st0412\etc\st0412_00m00n_p21.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+unnamed	quest	70020001	2	st0412\scr\st0412\etc\st0412_p.gpl	data.class.layout_group_param_list.V64.groups[3].quest_no
+unnamed	npc	0	2	st0412\ui\00_message\examine_message\stage\stage_examine_st0412.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	message	0	1	st0412\ui\00_message\examine_message\stage\stage_examine_st0412.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	1	st0412\ui\00_message\examine_message\stage\stage_examine_st0412.mss	data.class.msg_set.V3.groups[0].messages[1].gmd_index
+unnamed	message	2	1	st0412\ui\00_message\examine_message\stage\stage_examine_st0412.mss	data.class.msg_set.V3.groups[0].messages[2].gmd_index
+unnamed	message	3	1	st0412\ui\00_message\examine_message\stage\stage_examine_st0412.mss	data.class.msg_set.V3.groups[0].messages[3].gmd_index
+unnamed	message	4	1	st0412\ui\00_message\examine_message\stage\stage_examine_st0412.mss	data.class.msg_set.V3.groups[1].messages[0].gmd_index
+class	rCollision	2
+class	rEffectAnim	4
+class	rEffectList	8
+class	rEffectProvider	1
+class	rGUIMessage	1
+class	rLayout	11
+class	rLayoutGroupParamList	3
+class	rLocationData	1
+class	rMaterial	19
+class	rModel	19
+class	rMsgSet	1
+class	rNavigationMesh	1
+class	rScenario	1
+class	rScheduler	5
+class	rSoundAreaInfo	1
+class	rSoundBank	7
+class	rSoundRequest	6
+class	rSoundReverb	1
+class	rSoundSourceMSADPCM	66
+class	rSoundStreamRequest	3
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	89
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	8
+exported	262

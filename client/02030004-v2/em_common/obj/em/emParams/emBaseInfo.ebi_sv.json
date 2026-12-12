@@ -1,0 +1,3165 @@
+{
+ "class": "rEmBaseInfoSv",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_base_info_sv": {
+    "V8": {
+     "records": [
+      {
+       "enemy_id": 65792,
+       "enemy_id_name": "Goblin",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65793,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65794,
+       "enemy_id_name": "Shield Goblin",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65795,
+       "enemy_id_name": "Sling Goblin",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65796,
+       "enemy_id_name": "Goblin Leader",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65797,
+       "enemy_id_name": "Sling Goblin",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65808,
+       "enemy_id_name": "Hobgoblin",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65809,
+       "enemy_id_name": "Hobgoblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65810,
+       "enemy_id_name": "Sling Hobgoblin",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65811,
+       "enemy_id_name": "Hobgoblin Leader",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65812,
+       "enemy_id_name": "Sling Hobgoblin",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69888,
+       "enemy_id_name": "Forest Goblin",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69889,
+       "enemy_id_name": "Forest Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69890,
+       "enemy_id_name": "Sling Forest Goblin",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69904,
+       "enemy_id_name": "Redcap",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69905,
+       "enemy_id_name": "Redcap Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69906,
+       "enemy_id_name": "Sling Redcap",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69920,
+       "enemy_id_name": "Alchemized Goblin",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 69921,
+       "enemy_id_name": "Alchemized Goblin Fighter",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 69922,
+       "enemy_id_name": "Alchemized Sling Goblin",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 69923,
+       "enemy_id_name": "Damned Goblin",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 69924,
+       "enemy_id_name": "Damned Sling Goblin",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 69925,
+       "enemy_id_name": "Damned Goblin Fighter",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 69936,
+       "enemy_id_name": "Shadow Goblin",
+       "em_category": 1024,
+       "em_category_names": [
+        "EM_CATEGORY_CURSE"
+       ]
+      },
+      {
+       "enemy_id": 69937,
+       "enemy_id_name": "Shadow Goblin Fighter",
+       "em_category": 1024,
+       "em_category_names": [
+        "EM_CATEGORY_CURSE"
+       ]
+      },
+      {
+       "enemy_id": 69938,
+       "enemy_id_name": "Shadow Sling Goblin",
+       "em_category": 1024,
+       "em_category_names": [
+        "EM_CATEGORY_CURSE"
+       ]
+      },
+      {
+       "enemy_id": 69952,
+       "enemy_id_name": "Goblin King",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69968,
+       "enemy_id_name": "Goblin Bomber",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69984,
+       "enemy_id_name": "Shadow Goblin Leader",
+       "em_category": 1024,
+       "em_category_names": [
+        "EM_CATEGORY_CURSE"
+       ]
+      },
+      {
+       "enemy_id": 544784,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 544785,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 544786,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 544787,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 544788,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 544789,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 544790,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 544791,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 544792,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 544793,
+       "enemy_id_name": "Goblin Fighter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66048,
+       "enemy_id_name": "Wolf",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 66049,
+       "enemy_id_name": "Direwolf",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 66053,
+       "enemy_id_name": "Grimwarg",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 66054,
+       "enemy_id_name": "Shadow Wolf",
+       "em_category": 1024,
+       "em_category_names": [
+        "EM_CATEGORY_CURSE"
+       ]
+      },
+      {
+       "enemy_id": 66055,
+       "enemy_id_name": "Alchemized Wolf",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 66056,
+       "enemy_id_name": "Damned Wolf",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 66304,
+       "enemy_id_name": "Skeleton",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66305,
+       "enemy_id_name": "Skeleton Knight",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66306,
+       "enemy_id_name": "Skeleton Warrior",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66310,
+       "enemy_id_name": "Living Armor",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 66312,
+       "enemy_id_name": "Skeleton Mage",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66313,
+       "enemy_id_name": "Skeleton Sorcerer",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66320,
+       "enemy_id_name": "Death Knight",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 66321,
+       "enemy_id_name": "Ghost Mail",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 66322,
+       "enemy_id_name": "Alchemized Skeleton",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 66323,
+       "enemy_id_name": "Skull Lord",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 479520,
+       "enemy_id_name": "Skeleton Mage",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 479521,
+       "enemy_id_name": "Skeleton Mage",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 479536,
+       "enemy_id_name": "Skeleton Sorcerer",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 479537,
+       "enemy_id_name": "Skeleton Sorcerer",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66560,
+       "enemy_id_name": "Saurian",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66561,
+       "enemy_id_name": "Giant Saurian",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66576,
+       "enemy_id_name": "Sulfur Saurian",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66577,
+       "enemy_id_name": "Giant Sulfur Saurian",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66640,
+       "enemy_id_name": "Rock Saurian",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66641,
+       "enemy_id_name": "Rock Saurian Spinel",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66656,
+       "enemy_id_name": "Blue Newt",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66816,
+       "enemy_id_name": "Undead",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66817,
+       "enemy_id_name": "Undead",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66818,
+       "enemy_id_name": "Stout Undead",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66819,
+       "enemy_id_name": "Sword Undead",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66820,
+       "enemy_id_name": "Warrior Undead",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66825,
+       "enemy_id_name": "Mudman",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 66832,
+       "enemy_id_name": "Sludgeman",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 66833,
+       "enemy_id_name": "Frost Corpse Punisher",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66834,
+       "enemy_id_name": "Frost Corpse Torturer",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 67072,
+       "enemy_id_name": "Harpy",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 67073,
+       "enemy_id_name": "Snow Harpy",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 67078,
+       "enemy_id_name": "Alchemized Harpy",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 67079,
+       "enemy_id_name": "Shadow Harpy",
+       "em_category": 1024,
+       "em_category_names": [
+        "EM_CATEGORY_CURSE"
+       ]
+      },
+      {
+       "enemy_id": 67584,
+       "enemy_id_name": "Worm",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67600,
+       "enemy_id_name": "Leech",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67840,
+       "enemy_id_name": "Slime",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67841,
+       "enemy_id_name": "Deep Slime",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67842,
+       "enemy_id_name": "Ooze",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67843,
+       "enemy_id_name": "Glutton Ooze",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67856,
+       "enemy_id_name": "Blob",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 69632,
+       "enemy_id_name": "Rogue Fighter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69633,
+       "enemy_id_name": "Rogue Seeker",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69634,
+       "enemy_id_name": "Rogue Hunter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69635,
+       "enemy_id_name": "Rogue Healer",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69636,
+       "enemy_id_name": "Rogue Defender",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69637,
+       "enemy_id_name": "Rogue Mage",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69638,
+       "enemy_id_name": "Rogue Warrior",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69648,
+       "enemy_id_name": "Banded Fighter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69649,
+       "enemy_id_name": "Banded Seeker",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69650,
+       "enemy_id_name": "Banded Hunter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69651,
+       "enemy_id_name": "Banded Healer",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69652,
+       "enemy_id_name": "Banded Defender",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69653,
+       "enemy_id_name": "Banded Mage",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69654,
+       "enemy_id_name": "Banded Warrior",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69664,
+       "enemy_id_name": "Mergan Fighter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69665,
+       "enemy_id_name": "Mergan Seeker",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69666,
+       "enemy_id_name": "Mergan Hunter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69667,
+       "enemy_id_name": "Mergan Healer",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69668,
+       "enemy_id_name": "Mergan Defender",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69669,
+       "enemy_id_name": "Mergan Mage",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69670,
+       "enemy_id_name": "Mergan Warrior",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69671,
+       "enemy_id_name": "Mergan Element Archer",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69672,
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69680,
+       "enemy_id_name": "Mist Fighter",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 69681,
+       "enemy_id_name": "Mist Hunter",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 69682,
+       "enemy_id_name": "Mist Priest",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 69683,
+       "enemy_id_name": "Mist Sorcerer",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 69684,
+       "enemy_id_name": "Mist Warrior",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 69685,
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 69696,
+       "enemy_id_name": "Iris",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69697,
+       "enemy_id_name": "Diamantes",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69698,
+       "enemy_id_name": "Leo",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69699,
+       "enemy_id_name": "???",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69712,
+       "enemy_id_name": "Pawn Fighter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69713,
+       "enemy_id_name": "Pawn Seeker",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69714,
+       "enemy_id_name": "Pawn Hunter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69715,
+       "enemy_id_name": "Pawn Healer",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69716,
+       "enemy_id_name": "Pawn Defender",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69717,
+       "enemy_id_name": "Pawn Mage",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69718,
+       "enemy_id_name": "Pawn Warrior",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69719,
+       "enemy_id_name": "Pawn Element Archer",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69720,
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 70144,
+       "enemy_id_name": "Killer Bee",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 86016,
+       "enemy_id_name": "Cyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86017,
+       "enemy_id_name": "Cyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86018,
+       "enemy_id_name": "Armored Cyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86019,
+       "enemy_id_name": "Armored Cyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86048,
+       "enemy_id_name": "Colossus",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86064,
+       "enemy_id_name": "Grand Ent",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86065,
+       "enemy_id_name": "Ent",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86080,
+       "enemy_id_name": "Troll",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86081,
+       "enemy_id_name": "Mole Troll",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 545040,
+       "enemy_id_name": "Cyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 545041,
+       "enemy_id_name": "Cyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 545042,
+       "enemy_id_name": "Cyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 545043,
+       "enemy_id_name": "Cyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 545044,
+       "enemy_id_name": "Cyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 458817,
+       "enemy_id_name": "Colossus",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 458818,
+       "enemy_id_name": "Colossus",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 460048,
+       "enemy_id_name": "Grand Ent",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 524800,
+       "enemy_id_name": "Grand Ent",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 459792,
+       "enemy_id_name": "Mole Troll",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86272,
+       "enemy_id_name": "Golem",
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 86274,
+       "enemy_id_name": "Goliath",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 86275,
+       "enemy_id_name": "Damned Golem",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 86276,
+       "enemy_id_name": "Geo Golem",
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 86528,
+       "enemy_id_name": "Chimera",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 86530,
+       "enemy_id_name": "White Chimera",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 86531,
+       "enemy_id_name": "Shadow Chimera",
+       "em_category": 1024,
+       "em_category_names": [
+        "EM_CATEGORY_CURSE"
+       ]
+      },
+      {
+       "enemy_id": 460800,
+       "enemy_id_name": "Chimera",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 460816,
+       "enemy_id_name": "White Chimera",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 86784,
+       "enemy_id_name": "Griffin",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 86785,
+       "enemy_id_name": "Cockatrice",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 86786,
+       "enemy_id_name": "Sphinx",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 86787,
+       "enemy_id_name": "Black Griffin",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 86788,
+       "enemy_id_name": "Alchemized Griffin",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 86789,
+       "enemy_id_name": "Nightmare",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 460288,
+       "enemy_id_name": "Griffin",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 460304,
+       "enemy_id_name": "Black Griffin",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 460544,
+       "enemy_id_name": "Sphinx",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 87056,
+       "enemy_id_name": "Crystal Eye",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 87057,
+       "enemy_id_name": "Ruby Eye",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 87058,
+       "enemy_id_name": "Lapis Eye",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 87059,
+       "enemy_id_name": "Emerald Eye",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 87072,
+       "enemy_id_name": "Alchemy Eye",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 87296,
+       "enemy_id_name": "Ogre",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 87298,
+       "enemy_id_name": "Dread Ape",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 87299,
+       "enemy_id_name": "Ghoul",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 87300,
+       "enemy_id_name": "Brute Ape",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 87301,
+       "enemy_id_name": "Silver Roar",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 459264,
+       "enemy_id_name": "Ghoul",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 87552,
+       "enemy_id_name": "Wight",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 87556,
+       "enemy_id_name": "Witch",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 87557,
+       "enemy_id_name": "Empress Ghost",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 87808,
+       "enemy_id_name": "Drake",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 87809,
+       "enemy_id_name": "Wyrm",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 87811,
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 87812,
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 87815,
+       "enemy_id_name": "Lindwurm",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 87816,
+       "enemy_id_name": "Angules",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 87817,
+       "enemy_id_name": "Behemoth",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 87824,
+       "enemy_id_name": "Mist Drake",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 87825,
+       "enemy_id_name": "Mist Wyrm",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 461056,
+       "enemy_id_name": "Drake",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 461072,
+       "enemy_id_name": "Wyrm",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 461088,
+       "enemy_id_name": "Angules",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 461104,
+       "enemy_id_name": "Behemoth",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 461120,
+       "enemy_id_name": "Lindwurm",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 88064,
+       "enemy_id_name": "Orc Soldier",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 88065,
+       "enemy_id_name": "Orc Aimer",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 88066,
+       "enemy_id_name": "Orc Banger",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 88080,
+       "enemy_id_name": "Orc Battler",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 88081,
+       "enemy_id_name": "Orc Bringer",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 88082,
+       "enemy_id_name": "Orc Trooper",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 88096,
+       "enemy_id_name": "Captain Orc",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 88112,
+       "enemy_id_name": "General Orc",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 88128,
+       "enemy_id_name": "Mogok",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 88144,
+       "enemy_id_name": "Gigant Machina",
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 544768,
+       "enemy_id_name": "Orc Soldier",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 544769,
+       "enemy_id_name": "Orc Soldier",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 544770,
+       "enemy_id_name": "Orc Soldier",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 544771,
+       "enemy_id_name": "Orc Soldier",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 544772,
+       "enemy_id_name": "Captain Orc",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 463872,
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 98304,
+       "enemy_id_name": "Rabbit",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 98816,
+       "enemy_id_name": "Buck",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 98817,
+       "enemy_id_name": "Doe",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 99072,
+       "enemy_id_name": "Ox",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 99329,
+       "enemy_id_name": "Giant Rat",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 99840,
+       "enemy_id_name": "Boar",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 99841,
+       "enemy_id_name": "Pig",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 99842,
+       "enemy_id_name": "Piglet",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 100352,
+       "enemy_id_name": "Spider",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 99843,
+       "enemy_id_name": "Pig",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 99844,
+       "enemy_id_name": "Piglet",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 132098,
+       "enemy_id_name": "Zuhl",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 132352,
+       "enemy_id_name": "Diamantes",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 135168,
+       "enemy_id_name": "The White Dragon",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 135169,
+       "enemy_id_name": "Elder Dragon",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 135170,
+       "enemy_id_name": "Golgorran",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 463616,
+       "enemy_id_name": "Zuhl",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 525056,
+       "enemy_id_name": "Zuhl",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 463104,
+       "enemy_id_name": "Elder Dragon",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 524288,
+       "enemy_id_name": "Elder Dragon",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 524544,
+       "enemy_id_name": "Golgorran",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 196864,
+       "enemy_id_name": "Unspeakable Meat",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 196865,
+       "enemy_id_name": "Giant Unspeakable Meat",
+       "em_category": 8192,
+       "em_category_names": [
+        "EM_CATEGORY_ALCHEMY"
+       ]
+      },
+      {
+       "enemy_id": 65872,
+       "enemy_id_name": "Pixie",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65873,
+       "enemy_id_name": "Pixie Biff",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65874,
+       "enemy_id_name": "Pixie Din",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65875,
+       "enemy_id_name": "Pixie Pow",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65877,
+       "enemy_id_name": "Pixie Jabber",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65888,
+       "enemy_id_name": "Infected Hobgoblin",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 65889,
+       "enemy_id_name": "Infected Hobgoblin Fighter",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 65890,
+       "enemy_id_name": "Infected Sling Hobgoblin",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 65904,
+       "enemy_id_name": "Severely Infected Pixie",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 65905,
+       "enemy_id_name": "Severely Infected Pixie",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 65906,
+       "enemy_id_name": "Severely Infected Pixie",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 65920,
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65936,
+       "enemy_id_name": "High Pixie Biff",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65937,
+       "enemy_id_name": "High Pixie Zolda",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65938,
+       "enemy_id_name": "High Pixie Pow",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 65941,
+       "enemy_id_name": "Pixie King",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66051,
+       "enemy_id_name": "Warg",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 66057,
+       "enemy_id_name": "Infected Direwolf",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 66064,
+       "enemy_id_name": "Green Guardian",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 66065,
+       "enemy_id_name": "Bolt Grimwarg",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 66080,
+       "enemy_id_name": "Severely Infected Warg",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 66311,
+       "enemy_id_name": "Skeleton Brute",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66324,
+       "enemy_id_name": "Flame Skeleton",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66325,
+       "enemy_id_name": "Frost Skeleton",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66326,
+       "enemy_id_name": "Bolt Skeleton",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66327,
+       "enemy_id_name": "Lux Skeleton",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66328,
+       "enemy_id_name": "Dark Skeleton",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66336,
+       "enemy_id_name": "Flame Skeleton Brute",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66337,
+       "enemy_id_name": "Frost Skeleton Brute",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66338,
+       "enemy_id_name": "Bolt Skeleton Brute",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66339,
+       "enemy_id_name": "Lux Skeleton Brute",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66340,
+       "enemy_id_name": "Dark Skeleton Brute",
+       "em_category": 32,
+       "em_category_names": [
+        "EM_CATEGORY_SKELETON"
+       ]
+      },
+      {
+       "enemy_id": 66657,
+       "enemy_id_name": "Large Newt",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66608,
+       "enemy_id_name": "Saurian Sage",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66609,
+       "enemy_id_name": "Giant Saurian Sage",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 66824,
+       "enemy_id_name": "Eliminator",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66835,
+       "enemy_id_name": "Flame Corpse Punisher",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66836,
+       "enemy_id_name": "Bolt Corpse Punisher",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66837,
+       "enemy_id_name": "Lux Corpse Punisher",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66838,
+       "enemy_id_name": "Dark Corpse Punisher",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66839,
+       "enemy_id_name": "Flame Corpse Torturer",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66840,
+       "enemy_id_name": "Bolt Corpse Torturer",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66841,
+       "enemy_id_name": "Lux Corpse Torturer",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66848,
+       "enemy_id_name": "Dark Corpse Torturer",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 66864,
+       "enemy_id_name": "Eliminator Slay",
+       "em_category": 16,
+       "em_category_names": [
+        "EM_CATEGORY_ZOMBIE"
+       ]
+      },
+      {
+       "enemy_id": 67075,
+       "enemy_id_name": "Gargoyle",
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 67077,
+       "enemy_id_name": "Siren",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 67088,
+       "enemy_id_name": "Strix",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 67089,
+       "enemy_id_name": "Stymphalídes",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 67090,
+       "enemy_id_name": "Infected Snow Harpy",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 67092,
+       "enemy_id_name": "Severely Infected Stymphalídes",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 67616,
+       "enemy_id_name": "ヨロイムシ",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 67617,
+       "enemy_id_name": "ヨロイムシ",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 67844,
+       "enemy_id_name": "Aqua Jelly",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67845,
+       "enemy_id_name": "Pyro Slime",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67846,
+       "enemy_id_name": "Freezing Slime",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67847,
+       "enemy_id_name": "Electric Slime",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67848,
+       "enemy_id_name": "Photon Slime",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67849,
+       "enemy_id_name": "Dim Slime",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67857,
+       "enemy_id_name": "Acid Blob",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 67872,
+       "enemy_id_name": "Oil Jelly",
+       "em_category": 256,
+       "em_category_names": [
+        "EM_CATEGORY_SOFT_BODY"
+       ]
+      },
+      {
+       "enemy_id": 69728,
+       "enemy_id_name": "Finde Fighter",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 69729,
+       "enemy_id_name": "Finde Seeker",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 69730,
+       "enemy_id_name": "Finde Hunter",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 69731,
+       "enemy_id_name": "Finde Priest",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 69732,
+       "enemy_id_name": "Finde Defender",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 69733,
+       "enemy_id_name": "Finde Sorcerer",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 69734,
+       "enemy_id_name": "Finde Warrior",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 69735,
+       "enemy_id_name": "Finde Element Archer",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 69744,
+       "enemy_id_name": "Scarlet Fighter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69745,
+       "enemy_id_name": "Scarlet Seeker",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69746,
+       "enemy_id_name": "Scarlet Hunter",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69747,
+       "enemy_id_name": "Scarlet Healer",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69748,
+       "enemy_id_name": "Scarlet Defender",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69749,
+       "enemy_id_name": "Scarlet Mage",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 69750,
+       "enemy_id_name": "Scarlet Warrior",
+       "em_category": 4096,
+       "em_category_names": [
+        "EM_CATEGORY_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 70160,
+       "enemy_id_name": "Moth",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 70161,
+       "enemy_id_name": "Moth",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 70400,
+       "enemy_id_name": "Mandragora",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 70401,
+       "enemy_id_name": "Mandragora",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 86032,
+       "enemy_id_name": "Gorecyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86034,
+       "enemy_id_name": "Infected Gorecyclops",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 86039,
+       "enemy_id_name": "Severely Infected Gorecyclops",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 86066,
+       "enemy_id_name": "Phindymian Ent",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 458832,
+       "enemy_id_name": "Gorecyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 458833,
+       "enemy_id_name": "Gorecyclops",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 458848,
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 458849,
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 460064,
+       "enemy_id_name": "Phindymian Ent",
+       "em_category": 128,
+       "em_category_names": [
+        "EM_CATEGORY_GIANT"
+       ]
+      },
+      {
+       "enemy_id": 86277,
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 86529,
+       "enemy_id_name": "Gorechimera",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 86544,
+       "enemy_id_name": "Manticore",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 460832,
+       "enemy_id_name": "Gorechimera",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 460848,
+       "enemy_id_name": "Manticore",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 86790,
+       "enemy_id_name": "Infected Griffin",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 86800,
+       "enemy_id_name": "Severely Infected Griffin",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 86816,
+       "enemy_id_name": "White Griffin",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 86817,
+       "enemy_id_name": "Bifrest",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 460325,
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 460326,
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 460320,
+       "enemy_id_name": "White Griffin",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 460352,
+       "enemy_id_name": "Bifrest",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 460353,
+       "enemy_id_name": "Bifrest",
+       "em_category": 64,
+       "em_category_names": [
+        "EM_CATEGORY_WINGED"
+       ]
+      },
+      {
+       "enemy_id": 87040,
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 87041,
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 70656,
+       "enemy_id_name": "Maneater",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 70672,
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 70673,
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 70912,
+       "enemy_id_name": "Foot-Biter",
+       "em_category": 2,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN"
+       ]
+      },
+      {
+       "enemy_id": 87302,
+       "enemy_id_name": "Spineback",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 459280,
+       "enemy_id_name": "Spineback",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 459281,
+       "enemy_id_name": "Spineback",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 87303,
+       "enemy_id_name": "Little Spine",
+       "em_category": 8,
+       "em_category_names": [
+        "EM_CATEGORY_KIZIN"
+       ]
+      },
+      {
+       "enemy_id": 87568,
+       "enemy_id_name": "Medusa",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 87584,
+       "enemy_id_name": "Ghost",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 87814,
+       "enemy_id_name": "Cursed Dragon",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 87826,
+       "enemy_id_name": "Infected Behemoth",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 87831,
+       "enemy_id_name": "Severely Infected Behemoth",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 87840,
+       "enemy_id_name": "Tarasque",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 87841,
+       "enemy_id_name": "Wisened Tarasque",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 525824,
+       "enemy_id_name": "Wisened Tarasque",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 139265,
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 525312,
+       "enemy_id_name": "Spirit Dragon Willmia",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 461136,
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 88083,
+       "enemy_id_name": "Infected Orc Soldier",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 88145,
+       "enemy_id_name": "Frost Machina",
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 88320,
+       "enemy_id_name": "Grigori",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 88336,
+       "enemy_id_name": "Severely Infected Demon",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 88352,
+       "enemy_id_name": "Bearded Grigori",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 98560,
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 100096,
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 102400,
+       "enemy_id_name": "Chicken",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 102401,
+       "enemy_id_name": "Chicken",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 102656,
+       "enemy_id_name": "Goat",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 102912,
+       "enemy_id_name": "Frog",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 102913,
+       "enemy_id_name": "Frog",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 103168,
+       "enemy_id_name": "Wild Boar",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 103169,
+       "enemy_id_name": "Wild Boar",
+       "em_category": 4,
+       "em_category_names": [
+        "EM_CATEGORY_BEAST"
+       ]
+      },
+      {
+       "enemy_id": 132099,
+       "enemy_id_name": "Altered Zuhl",
+       "em_category": 32768,
+       "em_category_names": [
+        "EM_CATEGORY_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 132609,
+       "enemy_id_name": "Scourge",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 463632,
+       "enemy_id_name": "Scourge",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 132615,
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 132864,
+       "enemy_id_name": "Black Knight",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 1048836,
+       "enemy_id_name": "Black Knight",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 525568,
+       "enemy_id_name": "Black Knight Phantom",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 525569,
+       "enemy_id_name": "Black Knight",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 525570,
+       "enemy_id_name": "Black Knight",
+       "em_category": 512,
+       "em_category_names": [
+        "EM_CATEGORY_GHOST"
+       ]
+      },
+      {
+       "enemy_id": 135171,
+       "enemy_id_name": "Phantasmic Great Dragon",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 139264,
+       "enemy_id_name": "Spirit Dragon Willmia",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      },
+      {
+       "enemy_id": 88084,
+       "enemy_id_name": "Infected Orc Aimer",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 88085,
+       "enemy_id_name": "Infected Orc Banger",
+       "em_category": 65536,
+       "em_category_names": [
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 544777,
+       "enemy_id_name": "Goblin Orc",
+       "em_category": 131070,
+       "em_category_names": [
+        "EM_CATEGORY_INIT",
+        "EM_CATEGORY_DEMI_HUMAN",
+        "EM_CATEGORY_BEAST",
+        "EM_CATEGORY_KIZIN",
+        "EM_CATEGORY_ZOMBIE",
+        "EM_CATEGORY_SKELETON",
+        "EM_CATEGORY_WINGED",
+        "EM_CATEGORY_GIANT",
+        "EM_CATEGORY_SOFT_BODY",
+        "EM_CATEGORY_GHOST",
+        "EM_CATEGORY_CURSE",
+        "EM_CATEGORY_ART_EVIL",
+        "EM_CATEGORY_HUMAN",
+        "EM_CATEGORY_ALCHEMY",
+        "EM_CATEGORY_DRAGON",
+        "EM_CATEGORY_EVIL",
+        "EM_CATEGORY_EROSION"
+       ]
+      },
+      {
+       "enemy_id": 196868,
+       "enemy_id_name": "祈りの竜晶",
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 196869,
+       "enemy_id_name": "うめきの竜晶",
+       "em_category": 2048,
+       "em_category_names": [
+        "EM_CATEGORY_ART_EVIL"
+       ]
+      },
+      {
+       "enemy_id": 1048837,
+       "enemy_id_name": "Spirit Dragon Willmia",
+       "em_category": 16384,
+       "em_category_names": [
+        "EM_CATEGORY_DRAGON"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+enriched	3718
+unnamed	quest	0	14	lot\st0203_00m00n\scr\st0203\etc\st0203_00m00n_p21.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+unnamed	quest	70020001	1	st0203\scr\st0203\etc\st0203_p.gpl	data.class.layout_group_param_list.V64.groups[4].quest_no
+class	rCollision	2
+class	rEffectAnim	3
+class	rEffectList	8
+class	rEffectProvider	1
+class	rGUIMessage	1
+class	rLayout	12
+class	rLayoutGroupParamList	4
+class	rMaterial	6
+class	rModel	6
+class	rMsgSet	1
+class	rNavigationMesh	1
+class	rScenario	2
+class	rScheduler	5
+class	rSoundAreaInfo	1
+class	rSoundBank	9
+class	rSoundRequest	8
+class	rSoundReverb	1
+class	rSoundSequenceSe	4
+class	rSoundSourceMSADPCM	112
+class	rSoundStreamRequest	2
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	50
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	6
+exported	249

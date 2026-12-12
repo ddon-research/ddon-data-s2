@@ -1,0 +1,172 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ec47fad73972c3d2d2ab42dc217a594c855763dd01e88e232f73e42de639bdca"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2420034034,
+       "hash_b": 3628714904,
+       "name": "myroom_menu_talk",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 314523845,
+       "hash_b": 4096821755,
+       "name": "myroom_menu_party",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 543796475,
+       "hash_b": 2095387499,
+       "name": "myroom_menu_room",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2375324847,
+       "hash_b": 2554221507,
+       "name": "myroom_menu_present",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 531246824,
+       "hash_b": 1455789422,
+       "name": "myroom_menu_partner_reset",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 477592329,
+       "hash_b": 1004707078,
+       "name": "myroom_om_text_esa",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4056742104,
+       "hash_b": 2750618537,
+       "name": "myroom_edit_ok",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 184335815,
+       "hash_b": 2635143885,
+       "name": "myroom_edit_ng",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2138966898,
+       "hash_b": 3282915309,
+       "name": "myroom_menu_partner_reset_error",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 936943344,
+       "hash_b": 734273468,
+       "name": "myroom_edit_alert",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1418731034,
+       "hash_b": 238279076,
+       "name": "myroom_menu_pawn_quest",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 552025871,
+       "hash_b": 2199601058,
+       "name": "myroom_pawn_quest_order",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3949883524,
+       "hash_b": 1177955549,
+       "name": "myroom_pawn_quest_disp_ui",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 348351844,
+       "hash_b": 75518578,
+       "name": "myroom_pawn_quest_no_order",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 475155861,
+       "hash_b": 2297085626,
+       "name": "myroom_menu_pwan_quest_talk",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2081734226,
+       "hash_b": 2522391159,
+       "name": "myroom_menu_pawn_quest_clear",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Talk",
+      "Party Management",
+      "Room Management",
+      "Give Present",
+      "Dismiss Partner Pawn",
+      "エサをあげますか？",
+      "It looks good on you",
+      "I prefer your previous hairstyle",
+      "リワードがあるときは解除できません",
+      "<COL AA1414>Final Confirmation</COL>\r\n\r\nWhen changing to the original hairstyle or\r\nanother hairstyle, it has to be changed at\r\nthe Beauty Salon (paid).\r\n\r\nAre you sure you want to change it?",
+      "Grant Request",
+      "All right, I got it",
+      "Let's hear the details",
+      "Maybe later",
+      "お願いについて",
+      "Reminisce"
+     ]
+    }
+   }
+  }
+ }
+}

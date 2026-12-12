@@ -1,0 +1,1122 @@
+{
+ "class": "rEffect2D",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "effect2_d": {
+    "V20120306": {
+     "base_fps": 30.0,
+     "header_3214": 0,
+     "header_3218": 0,
+     "header_321c": 0,
+     "params": {
+      "unit": {
+       "modes": {
+        "draw_mode": 1,
+        "entry_type": 0,
+        "unit_option_flag": 0
+       },
+       "draw_priority": 0,
+       "rt_base_map_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 255
+       },
+       "rt_normal_map_color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 255
+       },
+       "rt_normal_slope": 0.2,
+       "rt_normal_mip_map_scale": 1.0,
+       "scene": {
+        "scene_w": 0,
+        "scene_h": 0
+       },
+       "view": {
+        "rt_normal_map_convert": 0,
+        "rt_mask_map_alpha": 0,
+        "draw_view": 1
+       },
+       "color": {
+        "color_blend_rate": 0,
+        "color_id": 0,
+        "u_screen_adapted_flag": 0,
+        "unit_0723": 0
+       },
+       "path_offsets": [
+        {
+         "first": 0,
+         "second": 0
+        },
+        {
+         "first": 0,
+         "second": 0
+        },
+        {
+         "first": 0,
+         "second": 0
+        }
+       ],
+       "culling": [0.0, 0.0, 0.0, 0.0],
+       "rt_paths": [
+        "",
+        "",
+        ""
+       ],
+       "back_paths": [
+        "",
+        "",
+        ""
+       ]
+      },
+      "entries": [
+       {
+        "generator": {
+         "Single": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "particle_num": 1,
+          "random_no": -1,
+          "ofs": [640.0, 360.0, 0.0],
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "generator_option_flag": 0,
+          "parent_no": -1,
+          "range": [
+           {
+            "s": 200.0,
+            "r": 0.0
+           },
+           {
+            "s": 300.0,
+            "r": 0.0
+           }
+          ],
+          "range_modes": {
+           "range_type": 0,
+           "range_dir_type": 1,
+           "range_option_flag": 0,
+           "generator_0853": 0
+          },
+          "range_divide_num": 4,
+          "range_dir_blend_rate": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "keyframe_range_param_offset": 0,
+          "angle": {
+           "s": 0.0,
+           "r": 0.0
+          }
+         }
+        },
+        "particle": {
+         "Sprite": {
+          "common": {
+           "draw_target_param": [
+            {
+             "particle_option_flag": 0,
+             "blend_state": 1
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            }
+           ],
+           "modes": {
+            "color_flag": 0,
+            "color_correct_type": 0,
+            "shader_type": 0,
+            "keyframe_pat_speed_param_flag": 0,
+            "extract_line_pos_flag": 0,
+            "p_scale_adapted_flag": 0,
+            "p_common_051a": 0,
+            "p_common_081b": 0
+           },
+           "scale_add_coef": 1.0,
+           "color": [
+            {
+             "r": 99,
+             "g": 76,
+             "b": 53,
+             "a": 120
+            },
+            {
+             "r": 99,
+             "g": 76,
+             "b": 53,
+             "a": 120
+            }
+           ],
+           "intensity": {
+            "s": 0.1,
+            "r": 0.1
+           },
+           "scale": {
+            "s": 2.0,
+            "r": 0.0
+           },
+           "scale_add": {
+            "s": 0.4,
+            "r": 0.0
+           }
+          },
+          "common_keys": {
+           "p_common_164a": 0,
+           "p_common_324c": 0
+          },
+          "fields": {
+           "pat_ranges": {
+            "seq_no_min": 3,
+            "seq_no_range": 0,
+            "pat_no_min": 0,
+            "pat_no_range": 0
+           },
+           "pat_anim": {
+            "anim_flag": 3072,
+            "p_pat_common_1656": 0
+           },
+           "pat_speed": 0.0,
+           "pat_no_max": 0.0,
+           "pat_center": {
+            "x": 128,
+            "y": 128
+           },
+           "p_prim_common_3268": [0.0, 0.0],
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm04_00_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm04_00",
+           "scale_x": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "scale_add_x": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "scale_y": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "scale_add_y": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle": {
+            "s": -3.1415927,
+            "r": 6.2831855
+           },
+           "angle_add": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle_add_coef": 1.0,
+           "angle_add_random_reverse": 0
+          }
+         }
+        },
+        "life": {
+         "FrameAlpha": {
+          "appear_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 10,
+           "r": 0
+          },
+          "keep_hold_flag": 0,
+          "keep_hold_frame": 0
+         }
+        },
+        "moves": {
+         "Mul": {
+          "rot": {
+           "s": -1.5707964,
+           "r": 0.0
+          },
+          "speed": {
+           "s": 70.0,
+           "r": 0.0
+          },
+          "gravity_x": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "gravity_y": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "m_common_322c": 0,
+          "rate": {
+           "s": 0.8,
+           "r": 0.0
+          },
+          "move_3238": 0,
+          "move_323c": 0
+         }
+        }
+       },
+       {
+        "generator": {
+         "Loop": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "particle_num": 4,
+          "random_no": -1,
+          "ofs": [640.0, 360.0, 0.0],
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num": {
+           "s": 4,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "generator_option_flag": 0,
+          "parent_no": -1,
+          "range": [
+           {
+            "s": 200.0,
+            "r": 0.0
+           },
+           {
+            "s": 300.0,
+            "r": 0.0
+           }
+          ],
+          "range_modes": {
+           "range_type": 3,
+           "range_dir_type": 1,
+           "range_option_flag": 0,
+           "generator_0853": 0
+          },
+          "range_divide_num": 4,
+          "range_dir_blend_rate": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "keyframe_range_param_offset": 0,
+          "angle": {
+           "s": -0.94247776,
+           "r": 0.0
+          }
+         }
+        },
+        "particle": {
+         "Sprite": {
+          "common": {
+           "draw_target_param": [
+            {
+             "particle_option_flag": 0,
+             "blend_state": 1
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            }
+           ],
+           "modes": {
+            "color_flag": 0,
+            "color_correct_type": 0,
+            "shader_type": 0,
+            "keyframe_pat_speed_param_flag": 0,
+            "extract_line_pos_flag": 0,
+            "p_scale_adapted_flag": 0,
+            "p_common_051a": 0,
+            "p_common_081b": 0
+           },
+           "scale_add_coef": 0.8,
+           "color": [
+            {
+             "r": 99,
+             "g": 76,
+             "b": 53,
+             "a": 100
+            },
+            {
+             "r": 99,
+             "g": 76,
+             "b": 53,
+             "a": 100
+            }
+           ],
+           "intensity": {
+            "s": 0.1,
+            "r": 0.1
+           },
+           "scale": {
+            "s": 2.0,
+            "r": 0.0
+           },
+           "scale_add": {
+            "s": 0.35,
+            "r": 0.0
+           }
+          },
+          "common_keys": {
+           "p_common_164a": 0,
+           "p_common_324c": 0
+          },
+          "fields": {
+           "pat_ranges": {
+            "seq_no_min": 3,
+            "seq_no_range": 0,
+            "pat_no_min": 0,
+            "pat_no_range": 0
+           },
+           "pat_anim": {
+            "anim_flag": 3072,
+            "p_pat_common_1656": 0
+           },
+           "pat_speed": 0.0,
+           "pat_no_max": 0.0,
+           "pat_center": {
+            "x": 128,
+            "y": 128
+           },
+           "p_prim_common_3268": [0.0, 0.0],
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm04_00_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm04_00",
+           "scale_x": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "scale_add_x": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "scale_y": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "scale_add_y": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle": {
+            "s": -3.1415927,
+            "r": 6.2831855
+           },
+           "angle_add": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle_add_coef": 1.0,
+           "angle_add_random_reverse": 0
+          }
+         }
+        },
+        "life": {
+         "FrameAlpha": {
+          "appear_frame": {
+           "s": 7,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 33,
+           "r": 0
+          },
+          "keep_hold_flag": 0,
+          "keep_hold_frame": 0
+         }
+        },
+        "moves": {
+         "Mul": {
+          "rot": {
+           "s": -1.5707964,
+           "r": 0.0
+          },
+          "speed": {
+           "s": 70.0,
+           "r": 0.0
+          },
+          "gravity_x": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "gravity_y": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "m_common_322c": 0,
+          "rate": {
+           "s": 0.8,
+           "r": 0.0
+          },
+          "move_3238": 0,
+          "move_323c": 0
+         }
+        }
+       },
+       {
+        "generator": {
+         "Loop": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "particle_num": 3,
+          "random_no": -1,
+          "ofs": [640.0, 360.0, 0.0],
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num": {
+           "s": 3,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "generator_option_flag": 0,
+          "parent_no": -1,
+          "range": [
+           {
+            "s": 400.0,
+            "r": 0.0
+           },
+           {
+            "s": 200.0,
+            "r": 0.0
+           }
+          ],
+          "range_modes": {
+           "range_type": 3,
+           "range_dir_type": 1,
+           "range_option_flag": 0,
+           "generator_0853": 0
+          },
+          "range_divide_num": 3,
+          "range_dir_blend_rate": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "keyframe_range_param_offset": 0,
+          "angle": {
+           "s": -3.1415927,
+           "r": 6.2831855
+          }
+         }
+        },
+        "particle": {
+         "Sprite": {
+          "common": {
+           "draw_target_param": [
+            {
+             "particle_option_flag": 0,
+             "blend_state": 1
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            }
+           ],
+           "modes": {
+            "color_flag": 0,
+            "color_correct_type": 0,
+            "shader_type": 0,
+            "keyframe_pat_speed_param_flag": 0,
+            "extract_line_pos_flag": 0,
+            "p_scale_adapted_flag": 0,
+            "p_common_051a": 0,
+            "p_common_081b": 0
+           },
+           "scale_add_coef": 0.8,
+           "color": [
+            {
+             "r": 99,
+             "g": 76,
+             "b": 53,
+             "a": 160
+            },
+            {
+             "r": 99,
+             "g": 76,
+             "b": 53,
+             "a": 160
+            }
+           ],
+           "intensity": {
+            "s": 0.05,
+            "r": 0.1
+           },
+           "scale": {
+            "s": 3.0,
+            "r": 0.0
+           },
+           "scale_add": {
+            "s": 0.12,
+            "r": 0.0
+           }
+          },
+          "common_keys": {
+           "p_common_164a": 0,
+           "p_common_324c": 0
+          },
+          "fields": {
+           "pat_ranges": {
+            "seq_no_min": 2,
+            "seq_no_range": 0,
+            "pat_no_min": 0,
+            "pat_no_range": 0
+           },
+           "pat_anim": {
+            "anim_flag": 3072,
+            "p_pat_common_1656": 0
+           },
+           "pat_speed": 0.0,
+           "pat_no_max": 0.0,
+           "pat_center": {
+            "x": 128,
+            "y": 128
+           },
+           "p_prim_common_3268": [0.0, 0.0],
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm04_00_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm04_00",
+           "scale_x": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "scale_add_x": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "scale_y": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "scale_add_y": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle": {
+            "s": -3.1415927,
+            "r": 6.2831855
+           },
+           "angle_add": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle_add_coef": 1.0,
+           "angle_add_random_reverse": 0
+          }
+         }
+        },
+        "life": {
+         "FrameAlpha": {
+          "appear_frame": {
+           "s": 15,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_hold_flag": 1,
+          "keep_hold_frame": 0
+         }
+        },
+        "moves": {
+         "Mul": {
+          "rot": {
+           "s": -1.5707964,
+           "r": 0.0
+          },
+          "speed": {
+           "s": 40.0,
+           "r": 0.0
+          },
+          "gravity_x": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "gravity_y": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "m_common_322c": 0,
+          "rate": {
+           "s": 0.8,
+           "r": 0.0
+          },
+          "move_3238": 0,
+          "move_323c": 0
+         }
+        }
+       },
+       {
+        "generator": {
+         "Loop": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "particle_num": 1,
+          "random_no": -1,
+          "ofs": [640.0, 360.0, 0.0],
+          "wait_frame": {
+           "s": 30,
+           "r": 0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 59,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "generator_option_flag": 0,
+          "parent_no": -1,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "range_modes": {
+           "range_type": 0,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "generator_0853": 0
+          },
+          "range_divide_num": 0,
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "keyframe_range_param_offset": 0,
+          "angle": {
+           "s": 0.0,
+           "r": 0.0
+          }
+         }
+        },
+        "particle": {
+         "Sprite": {
+          "common": {
+           "draw_target_param": [
+            {
+             "particle_option_flag": 0,
+             "blend_state": 1
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            }
+           ],
+           "modes": {
+            "color_flag": 0,
+            "color_correct_type": 0,
+            "shader_type": 0,
+            "keyframe_pat_speed_param_flag": 0,
+            "extract_line_pos_flag": 0,
+            "p_scale_adapted_flag": 0,
+            "p_common_051a": 0,
+            "p_common_081b": 0
+           },
+           "scale_add_coef": 1.0,
+           "color": [
+            {
+             "r": 127,
+             "g": 127,
+             "b": 127,
+             "a": 60
+            },
+            {
+             "r": 127,
+             "g": 127,
+             "b": 127,
+             "a": 60
+            }
+           ],
+           "intensity": {
+            "s": 0.1,
+            "r": 0.2
+           },
+           "scale": {
+            "s": 1.05,
+            "r": 0.0
+           },
+           "scale_add": {
+            "s": 0.004,
+            "r": 0.0
+           }
+          },
+          "common_keys": {
+           "p_common_164a": 0,
+           "p_common_324c": 0
+          },
+          "fields": {
+           "pat_ranges": {
+            "seq_no_min": 0,
+            "seq_no_range": 0,
+            "pat_no_min": 0,
+            "pat_no_range": 0
+           },
+           "pat_anim": {
+            "anim_flag": 1024,
+            "p_pat_common_1656": 0
+           },
+           "pat_speed": 0.0,
+           "pat_no_max": 0.0,
+           "pat_center": {
+            "x": 256,
+            "y": 128
+           },
+           "p_prim_common_3268": [0.0, 0.0],
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm20_01_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm20_01",
+           "scale_x": {
+            "s": 3.0,
+            "r": 0.0
+           },
+           "scale_add_x": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "scale_y": {
+            "s": 3.0,
+            "r": 0.0
+           },
+           "scale_add_y": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle_add": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle_add_coef": 1.0,
+           "angle_add_random_reverse": 0
+          }
+         }
+        },
+        "life": {
+         "FrameAlpha": {
+          "appear_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 15,
+           "r": 0
+          },
+          "keep_hold_flag": 0,
+          "keep_hold_frame": 0
+         }
+        },
+        "moves": "None"
+       },
+       {
+        "generator": {
+         "Single": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "particle_num": 1,
+          "random_no": -1,
+          "ofs": [640.0, 360.0, 0.0],
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "generator_option_flag": 0,
+          "parent_no": -1,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "range_modes": {
+           "range_type": 0,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "generator_0853": 0
+          },
+          "range_divide_num": 0,
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "keyframe_range_param_offset": 0,
+          "angle": {
+           "s": 0.0,
+           "r": 0.0
+          }
+         }
+        },
+        "particle": {
+         "Sprite": {
+          "common": {
+           "draw_target_param": [
+            {
+             "particle_option_flag": 0,
+             "blend_state": 1
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            },
+            {
+             "particle_option_flag": 0,
+             "blend_state": 0
+            }
+           ],
+           "modes": {
+            "color_flag": 0,
+            "color_correct_type": 0,
+            "shader_type": 0,
+            "keyframe_pat_speed_param_flag": 0,
+            "extract_line_pos_flag": 0,
+            "p_scale_adapted_flag": 0,
+            "p_common_051a": 0,
+            "p_common_081b": 0
+           },
+           "scale_add_coef": 1.0,
+           "color": [
+            {
+             "r": 102,
+             "g": 102,
+             "b": 102,
+             "a": 230
+            },
+            {
+             "r": 102,
+             "g": 102,
+             "b": 102,
+             "a": 230
+            }
+           ],
+           "intensity": {
+            "s": 0.9,
+            "r": 0.0
+           },
+           "scale": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "scale_add": {
+            "s": 0.0,
+            "r": 0.0
+           }
+          },
+          "common_keys": {
+           "p_common_164a": 0,
+           "p_common_324c": 0
+          },
+          "fields": {
+           "pat_ranges": {
+            "seq_no_min": 0,
+            "seq_no_range": 0,
+            "pat_no_min": 0,
+            "pat_no_range": 0
+           },
+           "pat_anim": {
+            "anim_flag": 1024,
+            "p_pat_common_1656": 0
+           },
+           "pat_speed": 0.0,
+           "pat_no_max": 0.0,
+           "pat_center": {
+            "x": 256,
+            "y": 128
+           },
+           "p_prim_common_3268": [0.0, 0.0],
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm20_01_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm20_01",
+           "scale_x": {
+            "s": 3.0,
+            "r": 0.0
+           },
+           "scale_add_x": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "scale_y": {
+            "s": 3.0,
+            "r": 0.0
+           },
+           "scale_add_y": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle_add": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "angle_add_coef": 1.0,
+           "angle_add_random_reverse": 0
+          }
+         }
+        },
+        "life": {
+         "FrameAlpha": {
+          "appear_frame": {
+           "s": 25,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_hold_flag": 1,
+          "keep_hold_frame": 0
+         }
+        },
+        "moves": "None"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

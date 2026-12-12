@@ -1,0 +1,10 @@
+enriched	121
+unnamed	item	0	1	equip_preset_job05\obj\pl\pl000000\edit\preset\equip\job05.equip_preset	data.tbl2.equip_preset.V7.records[0].item_id
+class	rDDOModelMontage	16
+class	rDeformWeightMap	4
+class	rEquipPreset	1
+class	rMaterial	16
+class	rModel	16
+class	rRenderTargetTexture	1
+class	rTexture	55
+exported	109

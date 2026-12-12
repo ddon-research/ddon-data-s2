@@ -1,0 +1,60 @@
+{
+ "class": "rEquipPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset": {
+    "V7": {
+     "records": [
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 98,
+       "item_id_name": "Cavalry Arms",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 664,
+       "item_id_name": "Faith Jacket",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 983,
+       "item_id_name": "Special Bracers",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 497,
+       "item_id_name": "Two Hands",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 687,
+       "item_id_name": "Ninja Bottoms",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 997,
+       "item_id_name": "Limber Metal Hose",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 514,
+       "item_id_name": "Brown Cape",
+       "item_id_description": ""
+      }
+     ]
+    }
+   }
+  }
+ }
+}

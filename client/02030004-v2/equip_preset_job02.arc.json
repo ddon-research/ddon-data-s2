@@ -1,0 +1,536 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\obj_b_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_00",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\ac260001_00",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDCube0_CM",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_01",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\wl250026_01",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ac\\ac260001\\model\\ac260001_01",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\ac260001_01",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_1_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_1_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_1_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_1_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_0_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_0_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_0_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_0_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_01",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\al230002_01",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\al\\al230002\\model\\al230002_00",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\al230002_00",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wl\\wl250026\\model\\wl250026_00",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\wl250026_00",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_01",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\aa200002_01",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_00",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\wb240011_00",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\aa\\aa200002\\model\\aa200002_00",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\aa200002_00",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_01_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_01_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_01_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_01_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wb\\wb240011\\model\\wb240011_01",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\wb240011_01",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp305\\wp305000\\model\\wp305000",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp305\\wp305000\\model\\wp305000_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp305\\wp305000\\model\\wp305000_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp305\\wp305000\\model\\wp305000_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp305\\wp305000\\model\\wp305000_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp305\\wp305000\\model\\wp305000_e_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp305\\wp305000\\model\\wp305000",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp305\\wp305000\\model\\wp305000",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "rom\\wp\\wp305000",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_0_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_0_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_0_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_0_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_2_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_2_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_2_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_2_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_1_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_1_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_1_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_1_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_3_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_3_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_3_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_3_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_01",
+   "type_id": 1772471608,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_01",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\ab210046_01",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_00",
+   "type_id": 1772471608,
+   "quality": 2
+  },
+  {
+   "path": "obj\\ab\\ab210046\\model\\ab210046_00",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\ab210046_00",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\equip\\job02",
+   "type_id": 1896271990,
+   "quality": 2
+  }
+ ]
+}

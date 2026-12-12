@@ -1,0 +1,136 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 890,
+     "polygon_num": 847,
+     "texture_num": 0,
+     "bounding_sphere": [0.03152275, 26.32902, 0.0, 29.73273],
+     "bounding_box": [-16.550732, -0.000012, -18.582655, 0.0, 16.613777, 52.65805, 18.582655, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [
+      {
+       "no": 0,
+       "parent": 255,
+       "symmetry": 0,
+       "reserved": 0,
+       "radius": 0.0,
+       "length": 52.039932,
+       "offset": [0.0, 52.039932, 0.0],
+       "local": [7.54979e-8, -1.0, 0.0, 0.0, 1.0, 7.54979e-8, 0.0, 0.0, -0.0, 0.0, 1.0, 0.0, 0.0, 52.039932, 0.0, 1.0],
+       "inverse": [5.378524e-6, 71.24071, 0.0, 0.0, -71.24071, 5.378524e-6, 0.0, 0.0, 0.0, 0.0, 71.24071, 0.0, 52.039944, -16.550735, -18.582655, 1.0]
+      },
+      {
+       "no": 1,
+       "parent": 0,
+       "symmetry": 1,
+       "reserved": 0,
+       "radius": 25.509924,
+       "length": 30.589235,
+       "offset": [30.589235, -0.0, 0.0],
+       "local": [7.54979e-8, 1.0, 0.0, 0.0, -1.0, 7.54979e-8, 0.0, 0.0, 0.0, -0.0, 1.0, 0.0, 30.589235, -0.0, 0.0, 1.0],
+       "inverse": [71.24071, 0.0, 0.0, 0.0, 0.0, 71.24071, 0.0, 0.0, 0.0, 0.0, 71.24071, 0.0, -16.550734, -21.450708, -18.582655, 1.0]
+      }
+     ],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.031520844, 4.8783226, 0.0, 36.2423]
+      }
+     ],
+     "materials": [
+      "OBJ_OM_low__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 4128,
+       "vertex_num": 343,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 1,
+       "alphapri": 0,
+       "vertex_stride": 12,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": true,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2962763795,
+       "index_ofs": 0,
+       "index_num": 1197,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 2,
+       "min_index": 0,
+       "max_index": 342,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 1,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.013623238, -1.3786774, 0.0, 26.412426],
+         "aabb": [-16.550734, -21.450708, -18.582655, 0.0, 16.523487, 18.693354, 18.582655, 0.0],
+         "obb": [-0.019931944, 0.9995927, 0.020423088, 0.0, 0.32108653, -0.012945268, 0.9469614, 0.0, 0.94684005, 0.02543236, -0.32069775, 0.0, 0.117407314, -1.3795924, -0.26307768, 1.0, 20.445614, 17.597057, 16.17053, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 65015,
+       "vertex_num": 547,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 1,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 4116,
+       "inputlayout": 2835001368,
+       "index_ofs": 1197,
+       "index_num": 1344,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 546,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 1,
+         "reserved": [0, 0, 0],
+         "sphere": [0.031520844, 4.8783226, 0.0, 29.73273],
+         "aabb": [-16.550734, -21.450708, -18.582655, 0.0, 16.613775, 31.207354, 18.582655, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.031520844, 4.8783226, 0.0, 1.0, 16.582254, 26.329031, 18.582655, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:15056-bytes:sha256-of-text:72c479770537e9bf",
+     "indices": "omitted:base64:5082-bytes:sha256-of-text:3a74fd7ec45ea08a"
+    }
+   }
+  }
+ }
+}

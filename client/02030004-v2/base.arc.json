@@ -1,0 +1,146 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "fade\\NullWhite",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "fade\\fade_in",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "fade\\white_in",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\etc\\ability_gain_table",
+   "type_id": 976164631,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\job02",
+   "type_id": 1872280229,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\job05",
+   "type_id": 1872280229,
+   "quality": 2
+  },
+  {
+   "path": "etc\\ddo_texture_detail",
+   "type_id": 1868748149,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\baseStatus",
+   "type_id": 1078391265,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\job09",
+   "type_id": 1872280229,
+   "quality": 2
+  },
+  {
+   "path": "fade\\fade_out",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "fade\\white_out",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "param\\common",
+   "type_id": 844803237,
+   "quality": 2
+  },
+  {
+   "path": "event\\event_list",
+   "type_id": 959750586,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\base",
+   "type_id": 751624955,
+   "quality": 2
+  },
+  {
+   "path": "etc\\itemlist",
+   "type_id": 359893203,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\job07",
+   "type_id": 1872280229,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\job08",
+   "type_id": 1872280229,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\etc\\stamina_gain_table",
+   "type_id": 976164631,
+   "quality": 2
+  },
+  {
+   "path": "scr\\stage_list",
+   "type_id": 558901313,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\job01",
+   "type_id": 1872280229,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\etc\\abilityinfo",
+   "type_id": 1189804791,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\job06",
+   "type_id": 1872280229,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\etc\\hp_gain_table",
+   "type_id": 976164631,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\etc\\lostTimer_gain_table",
+   "type_id": 976164631,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\pmparam",
+   "type_id": 1368919039,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\job03",
+   "type_id": 1872280229,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\param\\jobleveluptbl\\job04",
+   "type_id": 1872280229,
+   "quality": 2
+  },
+  {
+   "path": "param\\preset",
+   "type_id": 1630537847,
+   "quality": 2
+  }
+ ]
+}

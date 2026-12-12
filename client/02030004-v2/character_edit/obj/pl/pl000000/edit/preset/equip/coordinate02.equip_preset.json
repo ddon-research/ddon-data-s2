@@ -1,0 +1,52 @@
+{
+ "class": "rEquipPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset": {
+    "V7": {
+     "records": [
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 9584,
+       "item_id_name": "Emblem Belt",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 499,
+       "item_id_name": "Tunic",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 509,
+       "item_id_name": "Denim Hose",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

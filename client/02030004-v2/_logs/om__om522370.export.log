@@ -1,0 +1,14 @@
+enriched	26
+class	rCollision	2
+class	rEffectAnim	6
+class	rEffectList	2
+class	rEffectProvider	1
+class	rMaterial	6
+class	rModel	6
+class	rObjCollision	1
+class	rRigidBody	1
+class	rSoundBank	1
+class	rSoundRequest	1
+class	rSoundSourceMSADPCM	2
+class	rTexture	12
+exported	41

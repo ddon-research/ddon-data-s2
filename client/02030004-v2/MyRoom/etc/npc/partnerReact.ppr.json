@@ -1,0 +1,576 @@
+{
+ "class": "rPartnerReactParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "partner_react_param": {
+    "V4": {
+     "records": [
+      {
+       "is_nml_act": true,
+       "act_no": 222,
+       "npc_mot_no": 2,
+       "npc_mot_no2": 1,
+       "npc_mot_no3": 5,
+       "npc_mot_no4": 5
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 0,
+       "npc_mot_no": 2,
+       "npc_mot_no2": 1,
+       "npc_mot_no3": 5,
+       "npc_mot_no4": 5
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 1,
+       "npc_mot_no": 2,
+       "npc_mot_no2": 1,
+       "npc_mot_no3": 5,
+       "npc_mot_no4": 5
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 2,
+       "npc_mot_no": 2,
+       "npc_mot_no2": 1,
+       "npc_mot_no3": 5,
+       "npc_mot_no4": 5
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 3,
+       "npc_mot_no": 2,
+       "npc_mot_no2": 1,
+       "npc_mot_no3": 8,
+       "npc_mot_no4": 8
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 4,
+       "npc_mot_no": 2,
+       "npc_mot_no2": 1,
+       "npc_mot_no3": 5,
+       "npc_mot_no4": 5
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 5,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 5,
+       "npc_mot_no4": 3
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 6,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 16,
+       "npc_mot_no3": 9,
+       "npc_mot_no4": 12
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 7,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 7,
+       "npc_mot_no4": 57
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 8,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 16,
+       "npc_mot_no3": 9,
+       "npc_mot_no4": 58
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 9,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 7,
+       "npc_mot_no4": 19
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 10,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 4,
+       "npc_mot_no3": 9,
+       "npc_mot_no4": 22
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 11,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 16,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 23
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 12,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 17,
+       "npc_mot_no4": 24
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 14,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 7,
+       "npc_mot_no4": 26
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 15,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 21,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 27
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 16,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 21,
+       "npc_mot_no3": 13,
+       "npc_mot_no4": 28
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 17,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 29
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 18,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 21,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 22
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 19,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 21,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 27
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 20,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 21,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 23
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 21,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 8,
+       "npc_mot_no4": 8
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 22,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 7,
+       "npc_mot_no4": 30
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 23,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 7,
+       "npc_mot_no4": 31
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 24,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 7,
+       "npc_mot_no4": 31
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 25,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 7,
+       "npc_mot_no4": 32
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 26,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 21,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 33
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 27,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 34
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 28,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 35
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 30,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 21,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 36
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 31,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 21,
+       "npc_mot_no3": 9,
+       "npc_mot_no4": 22
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 32,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 37
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 33,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 38
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 34,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 38
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 35,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 17,
+       "npc_mot_no4": 40
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 36,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 17,
+       "npc_mot_no4": 40
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 37,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 17,
+       "npc_mot_no4": 32
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 38,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 17,
+       "npc_mot_no4": 40
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 40,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 41
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 41,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 16,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 23
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 42,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 7,
+       "npc_mot_no4": 57
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 43,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 16,
+       "npc_mot_no3": 9,
+       "npc_mot_no4": 58
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 45,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 42
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 48,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 7,
+       "npc_mot_no4": 19
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 49,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 39
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 60,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 43
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 62,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 11,
+       "npc_mot_no4": 44
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 64,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 11,
+       "npc_mot_no4": 44
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 66,
+       "npc_mot_no": 0,
+       "npc_mot_no2": 0,
+       "npc_mot_no3": 0,
+       "npc_mot_no4": 0
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 70,
+       "npc_mot_no": 0,
+       "npc_mot_no2": 0,
+       "npc_mot_no3": 0,
+       "npc_mot_no4": 0
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 72,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 17,
+       "npc_mot_no4": 44
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 74,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 17,
+       "npc_mot_no4": 46
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 76,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 17,
+       "npc_mot_no4": 46
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 78,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 47
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 80,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 47
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 82,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 11,
+       "npc_mot_no4": 48
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 84,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 11,
+       "npc_mot_no4": 48
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 86,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 49
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 88,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 14,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 49
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 90,
+       "npc_mot_no": 59,
+       "npc_mot_no2": 6,
+       "npc_mot_no3": 11,
+       "npc_mot_no4": 50
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 92,
+       "npc_mot_no": 0,
+       "npc_mot_no2": 0,
+       "npc_mot_no3": 0,
+       "npc_mot_no4": 0
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 94,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 51
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 96,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 52
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 98,
+       "npc_mot_no": 0,
+       "npc_mot_no2": 0,
+       "npc_mot_no3": 0,
+       "npc_mot_no4": 0
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 100,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 4,
+       "npc_mot_no3": 13,
+       "npc_mot_no4": 22
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 102,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 53
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 104,
+       "npc_mot_no": 60,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 54
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 108,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 18,
+       "npc_mot_no4": 55
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 110,
+       "npc_mot_no": 2,
+       "npc_mot_no2": 1,
+       "npc_mot_no3": 5,
+       "npc_mot_no4": 5
+      },
+      {
+       "is_nml_act": false,
+       "act_no": 112,
+       "npc_mot_no": 15,
+       "npc_mot_no2": 20,
+       "npc_mot_no3": 10,
+       "npc_mot_no4": 56
+      }
+     ]
+    }
+   }
+  }
+ }
+}

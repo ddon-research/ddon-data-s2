@@ -1,0 +1,25 @@
+enriched	339
+unnamed	item	0	2	MyRoom\etc\npc\roomwear.rwr	data.tbl2.room_wear_param.V1.records[0].item
+class	rAnimalData	1
+class	rEmoteGroup	1
+class	rFurnitureData	1
+class	rFurnitureGroup	1
+class	rFurnitureItem	1
+class	rFurnitureLayout	1
+class	rGUIMessage	4
+class	rMaterial	1
+class	rModel	1
+class	rMotionList	1
+class	rMyRoomActParam	1
+class	rNPCEmoMyRoom	1
+class	rNPCMotMyRoom	1
+class	rPartnerPawnTalk	1
+class	rPartnerReactParam	1
+class	rPawnQuestTalk	1
+class	rRenderTargetTexture	1
+class	rRoomWearParam	1
+class	rSoundBank	1
+class	rSoundRequest	1
+class	rSoundSourceMSADPCM	1
+class	rTexture	4
+exported	28

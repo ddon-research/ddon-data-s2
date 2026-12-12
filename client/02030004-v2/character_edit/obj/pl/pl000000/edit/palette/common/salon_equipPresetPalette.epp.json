@@ -1,0 +1,24 @@
+{
+ "class": "rEquipPresetPalette",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset_palette": {
+    "V34": {
+     "records": [
+      {
+       "icon_no": 0,
+       "release_version": 0,
+       "flag": 0,
+       "preset_tag_id": 0,
+       "preset_option": 2,
+       "icon_id": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

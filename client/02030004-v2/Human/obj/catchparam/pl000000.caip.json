@@ -1,0 +1,135 @@
+{
+ "class": "rCaughtInfoParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "caught_info_param": {
+    "V15": {
+     "records": [
+      {
+       "catch_type": 2,
+       "catch_type_name": "CATCH_TYPE_CYCLOPS",
+       "caught_action_tbl_no": 1,
+       "const_offset_pos": [-20.0, -65.0, -50.0],
+       "const_offset_angle": [56.0, 32.0, 55.0]
+      },
+      {
+       "catch_type": 7,
+       "catch_type_name": "CATCH_TYPE_HARPY",
+       "caught_action_tbl_no": 1,
+       "const_offset_pos": [0.0, -150.0, 0.0],
+       "const_offset_angle": [0.0, 0.0, 0.0]
+      },
+      {
+       "catch_type": 8,
+       "catch_type_name": "CATCH_TYPE_ORC",
+       "caught_action_tbl_no": 5,
+       "const_offset_pos": [0.0, 0.0, 180.0],
+       "const_offset_angle": [0.0, 180.0, 0.0]
+      },
+      {
+       "catch_type": 6,
+       "catch_type_name": "CATCH_TYPE_UNDEAD",
+       "caught_action_tbl_no": 4,
+       "const_offset_pos": [0.0, 0.0, 90.0],
+       "const_offset_angle": [0.0, 135.0, 0.0]
+      },
+      {
+       "catch_type": 9,
+       "catch_type_name": "CATCH_TYPE_SKELTON",
+       "caught_action_tbl_no": 5,
+       "const_offset_pos": [0.0, 0.0, 70.0],
+       "const_offset_angle": [0.0, 0.0, 0.0]
+      },
+      {
+       "catch_type": 3,
+       "catch_type_name": "CATCH_TYPE_OGRE",
+       "caught_action_tbl_no": 1,
+       "const_offset_pos": [66.0, -70.0, -64.0],
+       "const_offset_angle": [30.0, -91.0, -61.0]
+      },
+      {
+       "catch_type": 5,
+       "catch_type_name": "CATCH_TYPE_GOLEM",
+       "caught_action_tbl_no": 1,
+       "const_offset_pos": [-20.0, -65.0, -50.0],
+       "const_offset_angle": [56.0, 32.0, 55.0]
+      },
+      {
+       "catch_type": 11,
+       "catch_type_name": "CATCH_TYPE_SYMBOL_DRAGON",
+       "caught_action_tbl_no": 1,
+       "const_offset_pos": [-133.0, -50.0, -23.0],
+       "const_offset_angle": [-21.2, -173.0, 97.0]
+      },
+      {
+       "catch_type": 13,
+       "catch_type_name": "CATCH_TYPE_CHIMERA",
+       "caught_action_tbl_no": 5,
+       "const_offset_pos": [20.0, 0.0, 210.0],
+       "const_offset_angle": [0.0, 45.0, 0.0]
+      },
+      {
+       "catch_type": 12,
+       "catch_type_name": "CATCH_TYPE_GOLD_DRAGON",
+       "caught_action_tbl_no": 1,
+       "const_offset_pos": [-133.0, -50.0, -23.0],
+       "const_offset_angle": [-21.2, -173.0, 97.0]
+      },
+      {
+       "catch_type": 10,
+       "catch_type_name": "CATCH_TYPE_BIND_ANCHOR",
+       "caught_action_tbl_no": 7,
+       "const_offset_pos": [0.0, 0.0, 0.0],
+       "const_offset_angle": [0.0, 0.0, 0.0]
+      },
+      {
+       "catch_type": 16,
+       "catch_type_name": "CATCH_TYPE_ELIMINATOR",
+       "caught_action_tbl_no": 5,
+       "const_offset_pos": [0.0, 0.0, 70.0],
+       "const_offset_angle": [0.0, 0.0, 0.0]
+      },
+      {
+       "catch_type": 15,
+       "catch_type_name": "CATCH_TYPE_GARGOYLE",
+       "caught_action_tbl_no": 1,
+       "const_offset_pos": [0.0, -120.0, 20.0],
+       "const_offset_angle": [0.0, -180.0, 0.0]
+      },
+      {
+       "catch_type": 18,
+       "catch_type_name": "CATCH_TYPE_02_00_BOSS",
+       "caught_action_tbl_no": 1,
+       "const_offset_pos": [20.0, -40.0, -80.0],
+       "const_offset_angle": [56.0, 32.0, 55.0]
+      },
+      {
+       "catch_type": 19,
+       "catch_type_name": "CATCH_TYPE_MEDUSA",
+       "caught_action_tbl_no": 1,
+       "const_offset_pos": [0.0, -110.0, 20.611],
+       "const_offset_angle": [0.858, 180.0, 0.0]
+      },
+      {
+       "catch_type": 20,
+       "catch_type_name": "CATCH_TYPE_ALLIGATOR_SAURIAN",
+       "caught_action_tbl_no": 5,
+       "const_offset_pos": [0.0, 0.0, 320.0],
+       "const_offset_angle": [0.0, 0.0, 0.0]
+      },
+      {
+       "catch_type": 21,
+       "catch_type_name": "CATCH_TYPE_BLACK_KNIGHT",
+       "caught_action_tbl_no": 4,
+       "const_offset_pos": [20.0, 0.0, 100.0],
+       "const_offset_angle": [0.0, 180.0, 0.0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "class": "rEquipPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset": {
+    "V7": {
+     "records": [
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 126,
+       "item_id_name": "Primus",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 520,
+       "item_id_name": "Sorel Helm",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 546,
+       "item_id_name": "Solemn Armor",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 986,
+       "item_id_name": "Noblewoman's Corset",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 598,
+       "item_id_name": "Solemn Arms",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 572,
+       "item_id_name": "Solemn Legs",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 997,
+       "item_id_name": "Limber Metal Hose",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 1012,
+       "item_id_name": "Wiseman Cloak",
+       "item_id_description": ""
+      }
+     ]
+    }
+   }
+  }
+ }
+}

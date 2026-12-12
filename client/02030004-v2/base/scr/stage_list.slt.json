@@ -1,0 +1,3640 @@
+{
+ "class": "rStageList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_list": {
+    "V34": {
+     "stages": [
+      {
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 0,
+       "message_id_text": "Lestania",
+       "version": 256
+      },
+      {
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 1,
+       "message_id_text": "The White Dragon Temple",
+       "version": 256
+      },
+      {
+       "stage_no": 201,
+       "stage_no_name": "Audience Chamber",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 2,
+       "message_id_text": "Audience Chamber",
+       "version": 256
+      },
+      {
+       "stage_no": 202,
+       "stage_no_name": "Craft Room",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 3,
+       "message_id_text": "Craft Room",
+       "version": 8224
+      },
+      {
+       "stage_no": 203,
+       "stage_no_name": "Cave Harbor",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 4,
+       "message_id_text": "Cave Harbor",
+       "version": 256
+      },
+      {
+       "stage_no": 300,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 5,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 301,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 6,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 302,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 7,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 303,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 8,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 304,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 9,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 305,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 10,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 306,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 11,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 307,
+       "stage_no_name": "Flavell's Shop",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 12,
+       "message_id_text": "Flavell's Shop",
+       "version": 256
+      },
+      {
+       "stage_no": 308,
+       "stage_no_name": "Lone House in the Forest",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 13,
+       "message_id_text": "Lone House in the Forest",
+       "version": 256
+      },
+      {
+       "stage_no": 310,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 14,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 311,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 15,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 312,
+       "stage_no_name": "Pedro's General Store",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 16,
+       "message_id_text": "Pedro's General Store",
+       "version": 256
+      },
+      {
+       "stage_no": 313,
+       "stage_no_name": "Yanks' Weapon Shop",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 17,
+       "message_id_text": "Yanks' Weapon Shop",
+       "version": 512
+      },
+      {
+       "stage_no": 314,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 18,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 315,
+       "stage_no_name": "Ivan's Lodge",
+       "stage_no_area_name": "Mysree Grove",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 19,
+       "message_id_text": "Ivan's Lodge",
+       "version": 256
+      },
+      {
+       "stage_no": 321,
+       "stage_no_name": "Eterna's Outfitter",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 20,
+       "message_id_text": "Eterna's Outfitter",
+       "version": 256
+      },
+      {
+       "stage_no": 322,
+       "stage_no_name": "White Deer Inn",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 21,
+       "message_id_text": "White Deer Inn",
+       "version": 256
+      },
+      {
+       "stage_no": 330,
+       "stage_no_name": "Black Grape Inn",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 22,
+       "message_id_text": "Black Grape Inn",
+       "version": 256
+      },
+      {
+       "stage_no": 331,
+       "stage_no_name": "Sea Dragon Inn",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 23,
+       "message_id_text": "Sea Dragon Inn",
+       "version": 256
+      },
+      {
+       "stage_no": 340,
+       "stage_no_name": "Supply Store",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 24,
+       "message_id_text": "Supply Store",
+       "version": 256
+      },
+      {
+       "stage_no": 341,
+       "stage_no_name": "Forest Ruins Cellar",
+       "stage_no_area_name": "Mysree Grove",
+       "stage_type": 4,
+       "recommend_level": 35,
+       "message_id": 25,
+       "message_id_text": "Forest Ruins Cellar",
+       "version": 256
+      },
+      {
+       "stage_no": 342,
+       "stage_no_name": "Abandoned House Cellar",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 4,
+       "message_id": 26,
+       "message_id_text": "Abandoned House Cellar",
+       "version": 256
+      },
+      {
+       "stage_no": 343,
+       "stage_no_name": "Supply Store Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 28,
+       "message_id": 27,
+       "message_id_text": "Supply Store Ruins",
+       "version": 256
+      },
+      {
+       "stage_no": 344,
+       "stage_no_name": "Wine Cellar Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 29,
+       "message_id": 28,
+       "message_id_text": "Wine Cellar Ruins",
+       "version": 256
+      },
+      {
+       "stage_no": 345,
+       "stage_no_name": "Lighthouse Underground Stores",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 48,
+       "message_id": 29,
+       "message_id_text": "Lighthouse Underground Stores",
+       "version": 258
+      },
+      {
+       "stage_no": 350,
+       "stage_no_name": "Seaside Cellar",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 4,
+       "recommend_level": 14,
+       "message_id": 30,
+       "message_id_text": "Seaside Cellar",
+       "version": 256
+      },
+      {
+       "stage_no": 351,
+       "stage_no_name": "Beach Underground Stores",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 4,
+       "recommend_level": 19,
+       "message_id": 31,
+       "message_id_text": "Beach Underground Stores",
+       "version": 256
+      },
+      {
+       "stage_no": 352,
+       "stage_no_name": "Underground Stores",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 32,
+       "message_id_text": "Underground Stores",
+       "version": 256
+      },
+      {
+       "stage_no": 353,
+       "stage_no_name": "Cell",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 33,
+       "message_id_text": "Cell",
+       "version": 256
+      },
+      {
+       "stage_no": 354,
+       "stage_no_name": "Ruins Site Cellar",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 47,
+       "message_id": 34,
+       "message_id_text": "Ruins Site Cellar",
+       "version": 258
+      },
+      {
+       "stage_no": 355,
+       "stage_no_name": "Plains Abandoned House Cellar",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 14,
+       "message_id": 35,
+       "message_id_text": "Plains Abandoned House Cellar",
+       "version": 256
+      },
+      {
+       "stage_no": 356,
+       "stage_no_name": "Ruins Cellar",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 37,
+       "message_id": 36,
+       "message_id_text": "Ruins Cellar",
+       "version": 256
+      },
+      {
+       "stage_no": 357,
+       "stage_no_name": "Dry Underground Stores",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 38,
+       "message_id": 37,
+       "message_id_text": "Dry Underground Stores",
+       "version": 256
+      },
+      {
+       "stage_no": 358,
+       "stage_no_name": "Ruins Site Cellar",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 4,
+       "recommend_level": 48,
+       "message_id": 38,
+       "message_id_text": "Ruins Site Cellar",
+       "version": 258
+      },
+      {
+       "stage_no": 360,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 39,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 361,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 40,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 362,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 41,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 363,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 42,
+       "message_id_text": "House",
+       "version": 256
+      },
+      {
+       "stage_no": 364,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 43,
+       "message_id_text": "House",
+       "version": 257
+      },
+      {
+       "stage_no": 365,
+       "stage_no_name": "Lighthouse Keeper's House",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 44,
+       "message_id_text": "Lighthouse Keeper's House",
+       "version": 256
+      },
+      {
+       "stage_no": 370,
+       "stage_no_name": "Singing Winds Inn",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 45,
+       "message_id_text": "Singing Winds Inn",
+       "version": 256
+      },
+      {
+       "stage_no": 371,
+       "stage_no_name": "Raul's Arms and Armor Workshop",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 46,
+       "message_id_text": "Raul's Arms and Armor Workshop",
+       "version": 256
+      },
+      {
+       "stage_no": 372,
+       "stage_no_name": "Brandon's Armor Shop",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 47,
+       "message_id_text": "Brandon's Armor Shop",
+       "version": 512
+      },
+      {
+       "stage_no": 373,
+       "stage_no_name": "Lone House in the Valley",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 48,
+       "message_id_text": "Lone House in the Valley",
+       "version": 256
+      },
+      {
+       "stage_no": 380,
+       "stage_no_name": "Red Crystal Inn",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 49,
+       "message_id_text": "Red Crystal Inn",
+       "version": 256
+      },
+      {
+       "stage_no": 381,
+       "stage_no_name": "Sleeping Wolf Inn",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 50,
+       "message_id_text": "Sleeping Wolf Inn",
+       "version": 257
+      },
+      {
+       "stage_no": 600,
+       "stage_no_name": "Casey's General Store",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 51,
+       "message_id_text": "Casey's General Store",
+       "version": 258
+      },
+      {
+       "stage_no": 601,
+       "stage_no_name": "Hermit's House",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 52,
+       "message_id_text": "Hermit's House",
+       "version": 258
+      },
+      {
+       "stage_no": 602,
+       "stage_no_name": "Specialist Trading Post",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 53,
+       "message_id_text": "Specialist Trading Post",
+       "version": 258
+      },
+      {
+       "stage_no": 610,
+       "stage_no_name": "Oswald's Armor Shop",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 54,
+       "message_id_text": "Oswald's Armor Shop",
+       "version": 512
+      },
+      {
+       "stage_no": 611,
+       "stage_no_name": "Mergodan Residence",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 50,
+       "message_id": 55,
+       "message_id_text": "Mergodan Residence",
+       "version": 258
+      },
+      {
+       "stage_no": 612,
+       "stage_no_name": "Mergodan Residence",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 53,
+       "message_id": 56,
+       "message_id_text": "Mergodan Residence",
+       "version": 258
+      },
+      {
+       "stage_no": 613,
+       "stage_no_name": "Old Capital Ruins",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 47,
+       "message_id": 57,
+       "message_id_text": "Old Capital Ruins",
+       "version": 258
+      },
+      {
+       "stage_no": 620,
+       "stage_no_name": "Golden Tankard Inn",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 58,
+       "message_id_text": "Golden Tankard Inn",
+       "version": 258
+      },
+      {
+       "stage_no": 621,
+       "stage_no_name": "An Alchemist's Home",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 51,
+       "message_id": 59,
+       "message_id_text": "An Alchemist's Home",
+       "version": 258
+      },
+      {
+       "stage_no": 622,
+       "stage_no_name": "Theodor's Alchemy Workshop",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 60,
+       "message_id_text": "Theodor's Alchemy Workshop",
+       "version": 258
+      },
+      {
+       "stage_no": 623,
+       "stage_no_name": "Elixir Refining Chamber",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 53,
+       "message_id": 61,
+       "message_id_text": "Elixir Refining Chamber",
+       "version": 258
+      },
+      {
+       "stage_no": 624,
+       "stage_no_name": "Old Capital Ruins",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 47,
+       "message_id": 62,
+       "message_id_text": "Old Capital Ruins",
+       "version": 258
+      },
+      {
+       "stage_no": 400,
+       "stage_no_name": "Gritten Fort",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 63,
+       "message_id_text": "Gritten Fort",
+       "version": 256
+      },
+      {
+       "stage_no": 401,
+       "stage_no_name": "Glowworm Cave",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 17,
+       "message_id": 64,
+       "message_id_text": "Glowworm Cave",
+       "version": 256
+      },
+      {
+       "stage_no": 402,
+       "stage_no_name": "Gardnox Fortress",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 44,
+       "message_id": 65,
+       "message_id_text": "Gardnox Fortress",
+       "version": 257
+      },
+      {
+       "stage_no": 403,
+       "stage_no_name": "Dreed Castle",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 35,
+       "message_id": 66,
+       "message_id_text": "Dreed Castle",
+       "version": 256
+      },
+      {
+       "stage_no": 404,
+       "stage_no_name": "Erte Deenan",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 42,
+       "message_id": 67,
+       "message_id_text": "Erte Deenan",
+       "version": 257
+      },
+      {
+       "stage_no": 405,
+       "stage_no_name": "Gritten Fort",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 68,
+       "message_id_text": "Gritten Fort",
+       "version": 256
+      },
+      {
+       "stage_no": 406,
+       "stage_no_name": "Volden Large Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 28,
+       "message_id": 69,
+       "message_id_text": "Volden Large Tunnels",
+       "version": 256
+      },
+      {
+       "stage_no": 407,
+       "stage_no_name": "Dragon's Nest",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 70,
+       "message_id_text": "Dragon's Nest",
+       "version": 256
+      },
+      {
+       "stage_no": 408,
+       "stage_no_name": "Temple of Purification",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 38,
+       "message_id": 71,
+       "message_id_text": "Temple of Purification",
+       "version": 256
+      },
+      {
+       "stage_no": 409,
+       "stage_no_name": "The Golden Palace",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 72,
+       "message_id_text": "The Golden Palace",
+       "version": 259
+      },
+      {
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 50,
+       "message_id": 73,
+       "message_id_text": "Mergoda Ruins: Lower Level",
+       "version": 258
+      },
+      {
+       "stage_no": 411,
+       "stage_no_name": "Mergoda Security District",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 4,
+       "recommend_level": 49,
+       "message_id": 74,
+       "message_id_text": "Mergoda Security District",
+       "version": 258
+      },
+      {
+       "stage_no": 412,
+       "stage_no_name": "Pawn Cathedral",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 75,
+       "message_id_text": "Pawn Cathedral",
+       "version": 256
+      },
+      {
+       "stage_no": 413,
+       "stage_no_name": "Ancient Place of Rituals",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 18,
+       "message_id": 76,
+       "message_id_text": "Ancient Place of Rituals",
+       "version": 256
+      },
+      {
+       "stage_no": 414,
+       "stage_no_name": "Kinoza Mineral Springs",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 77,
+       "message_id_text": "Kinoza Mineral Springs",
+       "version": 257
+      },
+      {
+       "stage_no": 415,
+       "stage_no_name": "Temple of Purification South Chamber",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 46,
+       "message_id": 78,
+       "message_id_text": "Temple of Purification South Chamber",
+       "version": 258
+      },
+      {
+       "stage_no": 416,
+       "stage_no_name": "Ancient Place of Rituals",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 79,
+       "message_id_text": "Ancient Place of Rituals",
+       "version": 257
+      },
+      {
+       "stage_no": 417,
+       "stage_no_name": "Gritten Fort",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 80,
+       "message_id_text": "Gritten Fort",
+       "version": 256
+      },
+      {
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 52,
+       "message_id": 81,
+       "message_id_text": "Mergoda Ruins: Royal Palace Level",
+       "version": 258
+      },
+      {
+       "stage_no": 500,
+       "stage_no_name": "Hidell Catacombs",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 13,
+       "message_id": 82,
+       "message_id_text": "Hidell Catacombs",
+       "version": 256
+      },
+      {
+       "stage_no": 501,
+       "stage_no_name": "Abandoned Boneyard",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 83,
+       "message_id_text": "Abandoned Boneyard",
+       "version": 256
+      },
+      {
+       "stage_no": 502,
+       "stage_no_name": "Blocked Passage",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 18,
+       "message_id": 84,
+       "message_id_text": "Blocked Passage",
+       "version": 256
+      },
+      {
+       "stage_no": 503,
+       "stage_no_name": "Small Cave Tombs",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 10,
+       "message_id": 85,
+       "message_id_text": "Small Cave Tombs",
+       "version": 256
+      },
+      {
+       "stage_no": 504,
+       "stage_no_name": "Abandoned Underground Passage",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 38,
+       "message_id": 86,
+       "message_id_text": "Abandoned Underground Passage",
+       "version": 256
+      },
+      {
+       "stage_no": 505,
+       "stage_no_name": "Catacombs",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 38,
+       "message_id": 87,
+       "message_id_text": "Catacombs",
+       "version": 256
+      },
+      {
+       "stage_no": 506,
+       "stage_no_name": "Betland Cemetery",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 40,
+       "message_id": 88,
+       "message_id_text": "Betland Cemetery",
+       "version": 256
+      },
+      {
+       "stage_no": 507,
+       "stage_no_name": "Dead Lord's Labyrinth",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 60,
+       "message_id": 89,
+       "message_id_text": "Dead Lord's Labyrinth",
+       "version": 259
+      },
+      {
+       "stage_no": 508,
+       "stage_no_name": "Shrine of Resentment",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 48,
+       "message_id": 90,
+       "message_id_text": "Shrine of Resentment",
+       "version": 258
+      },
+      {
+       "stage_no": 509,
+       "stage_no_name": "Empty Chapel",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 50,
+       "message_id": 91,
+       "message_id_text": "Empty Chapel",
+       "version": 258
+      },
+      {
+       "stage_no": 510,
+       "stage_no_name": "Hobolic Cave",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 92,
+       "message_id_text": "Hobolic Cave",
+       "version": 256
+      },
+      {
+       "stage_no": 511,
+       "stage_no_name": "Miners' Secret Route",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 27,
+       "message_id": 93,
+       "message_id_text": "Miners' Secret Route",
+       "version": 256
+      },
+      {
+       "stage_no": 512,
+       "stage_no_name": "Forest People's Tunnel",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 41,
+       "message_id": 94,
+       "message_id_text": "Forest People's Tunnel",
+       "version": 257
+      },
+      {
+       "stage_no": 513,
+       "stage_no_name": "Roaring Tide Cave",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 4,
+       "recommend_level": 33,
+       "message_id": 95,
+       "message_id_text": "Roaring Tide Cave",
+       "version": 256
+      },
+      {
+       "stage_no": 514,
+       "stage_no_name": "Howling Wind Cave",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 33,
+       "message_id": 96,
+       "message_id_text": "Howling Wind Cave",
+       "version": 256
+      },
+      {
+       "stage_no": 515,
+       "stage_no_name": "Cliff Tunnels",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 31,
+       "message_id": 97,
+       "message_id_text": "Cliff Tunnels",
+       "version": 256
+      },
+      {
+       "stage_no": 516,
+       "stage_no_name": "Volden Narrow Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 23,
+       "message_id": 98,
+       "message_id_text": "Volden Narrow Tunnels",
+       "version": 256
+      },
+      {
+       "stage_no": 517,
+       "stage_no_name": "Bandit Hideout",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 35,
+       "message_id": 99,
+       "message_id_text": "Bandit Hideout",
+       "version": 256
+      },
+      {
+       "stage_no": 518,
+       "stage_no_name": "Fiend's Cavern",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 26,
+       "message_id": 100,
+       "message_id_text": "Fiend's Cavern",
+       "version": 256
+      },
+      {
+       "stage_no": 519,
+       "stage_no_name": "Southern Wall Fissure",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 24,
+       "message_id": 101,
+       "message_id_text": "Southern Wall Fissure",
+       "version": 256
+      },
+      {
+       "stage_no": 520,
+       "stage_no_name": "Secret Bowmaker's Home",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 102,
+       "message_id_text": "Secret Bowmaker's Home",
+       "version": 257
+      },
+      {
+       "stage_no": 521,
+       "stage_no_name": "Le Karvas Patiro",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 103,
+       "message_id_text": "Le Karvas Patiro",
+       "version": 257
+      },
+      {
+       "stage_no": 522,
+       "stage_no_name": "Le Karvas Lotana",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 104,
+       "message_id_text": "Le Karvas Lotana",
+       "version": 257
+      },
+      {
+       "stage_no": 523,
+       "stage_no_name": "Le Karvas Salto",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 44,
+       "message_id": 105,
+       "message_id_text": "Le Karvas Salto",
+       "version": 257
+      },
+      {
+       "stage_no": 524,
+       "stage_no_name": "Le Karvas Arma",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 45,
+       "message_id": 106,
+       "message_id_text": "Le Karvas Arma",
+       "version": 257
+      },
+      {
+       "stage_no": 525,
+       "stage_no_name": "Dark Green Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "stage_type": 4,
+       "recommend_level": 35,
+       "message_id": 107,
+       "message_id_text": "Dark Green Terrace",
+       "version": 256
+      },
+      {
+       "stage_no": 526,
+       "stage_no_name": "Sacred Spring Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "stage_type": 4,
+       "recommend_level": 38,
+       "message_id": 108,
+       "message_id_text": "Sacred Spring Terrace",
+       "version": 256
+      },
+      {
+       "stage_no": 527,
+       "stage_no_name": "Greenleaf Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "stage_type": 4,
+       "recommend_level": 40,
+       "message_id": 109,
+       "message_id_text": "Greenleaf Terrace",
+       "version": 256
+      },
+      {
+       "stage_no": 528,
+       "stage_no_name": "Sunset Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 41,
+       "message_id": 110,
+       "message_id_text": "Sunset Terrace",
+       "version": 257
+      },
+      {
+       "stage_no": 529,
+       "stage_no_name": "Moonlight Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 42,
+       "message_id": 111,
+       "message_id_text": "Moonlight Terrace",
+       "version": 257
+      },
+      {
+       "stage_no": 530,
+       "stage_no_name": "Dreed Drainage Channels",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 112,
+       "message_id_text": "Dreed Drainage Channels",
+       "version": 256
+      },
+      {
+       "stage_no": 531,
+       "stage_no_name": "Cesspool",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 113,
+       "message_id_text": "Cesspool",
+       "version": 256
+      },
+      {
+       "stage_no": 532,
+       "stage_no_name": "Underground Side Entrance",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 114,
+       "message_id_text": "Underground Side Entrance",
+       "version": 256
+      },
+      {
+       "stage_no": 533,
+       "stage_no_name": "Foul Water Channel",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 42,
+       "message_id": 115,
+       "message_id_text": "Foul Water Channel",
+       "version": 257
+      },
+      {
+       "stage_no": 534,
+       "stage_no_name": "North Drainage Channel",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 116,
+       "message_id_text": "North Drainage Channel",
+       "version": 256
+      },
+      {
+       "stage_no": 535,
+       "stage_no_name": "Knights' Old Route",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 36,
+       "message_id": 117,
+       "message_id_text": "Knights' Old Route",
+       "version": 256
+      },
+      {
+       "stage_no": 536,
+       "stage_no_name": "Balcony",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 118,
+       "message_id_text": "Balcony",
+       "version": 256
+      },
+      {
+       "stage_no": 537,
+       "stage_no_name": "Purified Water Section",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 119,
+       "message_id_text": "Purified Water Section",
+       "version": 256
+      },
+      {
+       "stage_no": 538,
+       "stage_no_name": "Knights' Old Storehouse",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 43,
+       "message_id": 120,
+       "message_id_text": "Knights' Old Storehouse",
+       "version": 257
+      },
+      {
+       "stage_no": 539,
+       "stage_no_name": "Lakeside Cellar",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 39,
+       "message_id": 121,
+       "message_id_text": "Lakeside Cellar",
+       "version": 256
+      },
+      {
+       "stage_no": 540,
+       "stage_no_name": "Fort's Old Well",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 122,
+       "message_id_text": "Fort's Old Well",
+       "version": 256
+      },
+      {
+       "stage_no": 541,
+       "stage_no_name": "Tel's Withered Well",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 5,
+       "message_id": 123,
+       "message_id_text": "Tel's Withered Well",
+       "version": 256
+      },
+      {
+       "stage_no": 542,
+       "stage_no_name": "Village's Abandoned Well",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 124,
+       "message_id_text": "Village's Abandoned Well",
+       "version": 256
+      },
+      {
+       "stage_no": 543,
+       "stage_no_name": "旧鉱泉湧き口〈128〉",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 125,
+       "message_id_text": "旧鉱泉湧き口〈128〉",
+       "version": 256
+      },
+      {
+       "stage_no": 544,
+       "stage_no_name": "Common Waterhole",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 126,
+       "message_id_text": "Common Waterhole",
+       "version": 257
+      },
+      {
+       "stage_no": 545,
+       "stage_no_name": "Decaying Well",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 44,
+       "message_id": 127,
+       "message_id_text": "Decaying Well",
+       "version": 257
+      },
+      {
+       "stage_no": 546,
+       "stage_no_name": "Keening Well",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 46,
+       "message_id": 128,
+       "message_id_text": "Keening Well",
+       "version": 258
+      },
+      {
+       "stage_no": 547,
+       "stage_no_name": "Sage's Old Well",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 4,
+       "recommend_level": 48,
+       "message_id": 129,
+       "message_id_text": "Sage's Old Well",
+       "version": 258
+      },
+      {
+       "stage_no": 548,
+       "stage_no_name": "Lighthouse Old Well",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 4,
+       "recommend_level": 12,
+       "message_id": 130,
+       "message_id_text": "Lighthouse Old Well",
+       "version": 256
+      },
+      {
+       "stage_no": 549,
+       "stage_no_name": "Abandoned Well on Hidell Road",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 6,
+       "message_id": 131,
+       "message_id_text": "Abandoned Well on Hidell Road",
+       "version": 256
+      },
+      {
+       "stage_no": 550,
+       "stage_no_name": "Training Chapel",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 3,
+       "message_id": 132,
+       "message_id_text": "Training Chapel",
+       "version": 256
+      },
+      {
+       "stage_no": 551,
+       "stage_no_name": "Valley Chapel",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 32,
+       "message_id": 133,
+       "message_id_text": "Valley Chapel",
+       "version": 256
+      },
+      {
+       "stage_no": 552,
+       "stage_no_name": "Mysree Grove Shrine",
+       "stage_no_area_name": "Mysree Grove",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 134,
+       "message_id_text": "Mysree Grove Shrine",
+       "version": 256
+      },
+      {
+       "stage_no": 553,
+       "stage_no_name": "Summit Chapel",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 30,
+       "message_id": 135,
+       "message_id_text": "Summit Chapel",
+       "version": 256
+      },
+      {
+       "stage_no": 554,
+       "stage_no_name": "Zandora Wastelands Shrine",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 136,
+       "message_id_text": "Zandora Wastelands Shrine",
+       "version": 258
+      },
+      {
+       "stage_no": 560,
+       "stage_no_name": "The Rift",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 137,
+       "message_id_text": "The Rift",
+       "version": 256
+      },
+      {
+       "stage_no": 562,
+       "stage_no_name": "The Rift",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 138,
+       "message_id_text": "The Rift",
+       "version": 256
+      },
+      {
+       "stage_no": 570,
+       "stage_no_name": "The Ark",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 139,
+       "message_id_text": "The Ark",
+       "version": 512
+      },
+      {
+       "stage_no": 571,
+       "stage_no_name": "The Second Ark",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 45,
+       "message_id": 140,
+       "message_id_text": "The Second Ark",
+       "version": 258
+      },
+      {
+       "stage_no": 572,
+       "stage_no_name": "The Third Ark",
+       "stage_type": 4,
+       "recommend_level": 50,
+       "message_id": 141,
+       "message_id_text": "The Third Ark",
+       "version": 258
+      },
+      {
+       "stage_no": 573,
+       "stage_no_name": "The Ark",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 16,
+       "message_id": 142,
+       "message_id_text": "The Ark",
+       "version": 256
+      },
+      {
+       "stage_no": 574,
+       "stage_no_name": "The Second Ark",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 46,
+       "message_id": 143,
+       "message_id_text": "The Second Ark",
+       "version": 258
+      },
+      {
+       "stage_no": 575,
+       "stage_no_name": "The Third Ark",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 50,
+       "message_id": 144,
+       "message_id_text": "The Third Ark",
+       "version": 258
+      },
+      {
+       "stage_no": 580,
+       "stage_no_name": "Lakebottom Connecting Passage",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 52,
+       "message_id": 145,
+       "message_id_text": "Lakebottom Connecting Passage",
+       "version": 258
+      },
+      {
+       "stage_no": 581,
+       "stage_no_name": "War Demons' Hideout",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 45,
+       "message_id": 146,
+       "message_id_text": "War Demons' Hideout",
+       "version": 257
+      },
+      {
+       "stage_no": 582,
+       "stage_no_name": "Dreed Waterway Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 35,
+       "message_id": 147,
+       "message_id_text": "Dreed Waterway Ruins",
+       "version": 256
+      },
+      {
+       "stage_no": 583,
+       "stage_no_name": "Kinoza Flood Control Channel",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 21,
+       "message_id": 148,
+       "message_id_text": "Kinoza Flood Control Channel",
+       "version": 256
+      },
+      {
+       "stage_no": 584,
+       "stage_no_name": "Lynwood Underground Waterway",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 20,
+       "message_id": 149,
+       "message_id_text": "Lynwood Underground Waterway",
+       "version": 256
+      },
+      {
+       "stage_no": 585,
+       "stage_no_name": "Knights' Old Guardhouse",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 30,
+       "message_id": 150,
+       "message_id_text": "Knights' Old Guardhouse",
+       "version": 256
+      },
+      {
+       "stage_no": 586,
+       "stage_no_name": "Betland Underground Passage",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 44,
+       "message_id": 151,
+       "message_id_text": "Betland Underground Passage",
+       "version": 257
+      },
+      {
+       "stage_no": 587,
+       "stage_no_name": "Tegor Flood Control Channel",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 50,
+       "message_id": 152,
+       "message_id_text": "Tegor Flood Control Channel",
+       "version": 258
+      },
+      {
+       "stage_no": 588,
+       "stage_no_name": "Mergoda Flood Channels",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 4,
+       "recommend_level": 53,
+       "message_id": 153,
+       "message_id_text": "Mergoda Flood Channels",
+       "version": 258
+      },
+      {
+       "stage_no": 589,
+       "stage_no_name": "Blue Waterway",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 43,
+       "message_id": 154,
+       "message_id_text": "Blue Waterway",
+       "version": 257
+      },
+      {
+       "stage_no": 590,
+       "stage_no_name": "Mysree Limestone Cave",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 32,
+       "message_id": 155,
+       "message_id_text": "Mysree Limestone Cave",
+       "version": 256
+      },
+      {
+       "stage_no": 591,
+       "stage_no_name": "Demon's Den",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 16,
+       "message_id": 156,
+       "message_id_text": "Demon's Den",
+       "version": 256
+      },
+      {
+       "stage_no": 592,
+       "stage_no_name": "Hunters' Secret Passage",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 5,
+       "message_id": 157,
+       "message_id_text": "Hunters' Secret Passage",
+       "version": 256
+      },
+      {
+       "stage_no": 700,
+       "stage_no_name": "Sacred Tree Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 41,
+       "message_id": 158,
+       "message_id_text": "Sacred Tree Terrace",
+       "version": 257
+      },
+      {
+       "stage_no": 701,
+       "stage_no_name": "Divine Blossom Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 43,
+       "message_id": 159,
+       "message_id_text": "Divine Blossom Terrace",
+       "version": 257
+      },
+      {
+       "stage_no": 710,
+       "stage_no_name": "Old Underground Laboratory",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 4,
+       "recommend_level": 48,
+       "message_id": 160,
+       "message_id_text": "Old Underground Laboratory",
+       "version": 258
+      },
+      {
+       "stage_no": 720,
+       "stage_no_name": "Sealed Old Well",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 30,
+       "message_id": 161,
+       "message_id_text": "Sealed Old Well",
+       "version": 256
+      },
+      {
+       "stage_no": 721,
+       "stage_no_name": "Partly-Dug Well",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 28,
+       "message_id": 162,
+       "message_id_text": "Partly-Dug Well",
+       "version": 256
+      },
+      {
+       "stage_no": 722,
+       "stage_no_name": "Groaning Old Well",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 40,
+       "message_id": 163,
+       "message_id_text": "Groaning Old Well",
+       "version": 256
+      },
+      {
+       "stage_no": 723,
+       "stage_no_name": "Neophyte's Cellar",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 4,
+       "recommend_level": 48,
+       "message_id": 164,
+       "message_id_text": "Neophyte's Cellar",
+       "version": 258
+      },
+      {
+       "stage_no": 724,
+       "stage_no_name": "Water Channel Ruins",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 47,
+       "message_id": 165,
+       "message_id_text": "Water Channel Ruins",
+       "version": 258
+      },
+      {
+       "stage_no": 725,
+       "stage_no_name": "Deep Water's Edge",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 166,
+       "message_id_text": "Deep Water's Edge",
+       "version": 257
+      },
+      {
+       "stage_no": 726,
+       "stage_no_name": "Bower Old Well",
+       "stage_no_area_name": "Mysree Grove",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 167,
+       "message_id_text": "Bower Old Well",
+       "version": 256
+      },
+      {
+       "stage_no": 727,
+       "stage_no_name": "Fairy's Withered Well",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 168,
+       "message_id_text": "Fairy's Withered Well",
+       "version": 257
+      },
+      {
+       "stage_no": 730,
+       "stage_no_name": "Underground Crypt",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 45,
+       "message_id": 169,
+       "message_id_text": "Underground Crypt",
+       "version": 257
+      },
+      {
+       "stage_no": 0,
+       "stage_no_name": "st0000 テストステージ〈174〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 170,
+       "message_id_text": "st0000 テストステージ〈174〉",
+       "version": 256
+      },
+      {
+       "stage_no": 1,
+       "stage_no_name": "st0001 裏読み検証ステージ〈175〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 171,
+       "message_id_text": "st0001 裏読み検証ステージ〈175〉",
+       "version": 256
+      },
+      {
+       "stage_no": 2,
+       "stage_no_name": "st0002 ランダム検証ステージ〈176〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 172,
+       "message_id_text": "st0002 ランダム検証ステージ〈176〉",
+       "version": 256
+      },
+      {
+       "stage_no": 3,
+       "stage_no_name": "st0003 カスタム検証ステージ〈177〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 173,
+       "message_id_text": "st0003 カスタム検証ステージ〈177〉",
+       "version": 256
+      },
+      {
+       "stage_no": 4,
+       "stage_no_name": "st0004 旧パーツ編集ステージ〈178〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 174,
+       "message_id_text": "st0004 旧パーツ編集ステージ〈178〉",
+       "version": 256
+      },
+      {
+       "stage_no": 5,
+       "stage_no_name": "st0005 旧サウンド検証部屋〈179〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 175,
+       "message_id_text": "st0005 旧サウンド検証部屋〈179〉",
+       "version": 256
+      },
+      {
+       "stage_no": 6,
+       "stage_no_name": "st0006 ワールドオフセット動作確認部屋〈180〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 176,
+       "message_id_text": "st0006 ワールドオフセット動作確認部屋〈180〉",
+       "version": 256
+      },
+      {
+       "stage_no": 7,
+       "stage_no_name": "st0007 効果マテリアル部屋〈181〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 177,
+       "message_id_text": "st0007 効果マテリアル部屋〈181〉",
+       "version": 256
+      },
+      {
+       "stage_no": 8,
+       "stage_no_name": "st0008 ＡＩ検証部屋〈182〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 178,
+       "message_id_text": "st0008 ＡＩ検証部屋〈182〉",
+       "version": 256
+      },
+      {
+       "stage_no": 9,
+       "stage_no_name": "st0009 天候検証ステージ〈183〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 179,
+       "message_id_text": "st0009 天候検証ステージ〈183〉",
+       "version": 256
+      },
+      {
+       "stage_no": 10,
+       "stage_no_name": "st0010 背景検証部屋〈184〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 180,
+       "message_id_text": "st0010 背景検証部屋〈184〉",
+       "version": 256
+      },
+      {
+       "stage_no": 11,
+       "stage_no_name": "st0011 パーツ編集ステージ（skyあり）〈185〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 181,
+       "message_id_text": "st0011 パーツ編集ステージ（skyあり）〈185〉",
+       "version": 256
+      },
+      {
+       "stage_no": 12,
+       "stage_no_name": "st0012 パーツ編集ステージ（skyなし）〈186〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 182,
+       "message_id_text": "st0012 パーツ編集ステージ（skyなし）〈186〉",
+       "version": 256
+      },
+      {
+       "stage_no": 13,
+       "stage_no_name": "st0013 クライム検証部屋〈187〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 183,
+       "message_id_text": "st0013 クライム検証部屋〈187〉",
+       "version": 256
+      },
+      {
+       "stage_no": 14,
+       "stage_no_name": "st0014 サウンド検証部屋2〈188〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 184,
+       "message_id_text": "st0014 サウンド検証部屋2〈188〉",
+       "version": 256
+      },
+      {
+       "stage_no": 15,
+       "stage_no_name": "st0015 モデル基準部屋（フィールド）〈189〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 185,
+       "message_id_text": "st0015 モデル基準部屋（フィールド）〈189〉",
+       "version": 256
+      },
+      {
+       "stage_no": 16,
+       "stage_no_name": "st0016 モデル基準部屋（ダンジョン）〈190〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 186,
+       "message_id_text": "st0016 モデル基準部屋（ダンジョン）〈190〉",
+       "version": 256
+      },
+      {
+       "stage_no": 17,
+       "stage_no_name": "st0017 イベント検証部屋〈191〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 187,
+       "message_id_text": "st0017 イベント検証部屋〈191〉",
+       "version": 256
+      },
+      {
+       "stage_no": 18,
+       "stage_no_name": "st0018 ＯＭ検証部屋〈192〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 188,
+       "message_id_text": "st0018 ＯＭ検証部屋〈192〉",
+       "version": 256
+      },
+      {
+       "stage_no": 20,
+       "stage_no_name": "st0020 テスト部屋（松田）〈193〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 189,
+       "message_id_text": "st0020 テスト部屋（松田）〈193〉",
+       "version": 256
+      },
+      {
+       "stage_no": 21,
+       "stage_no_name": "st0021 テスト部屋（Ｋ２吉田）〈194〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 190,
+       "message_id_text": "st0021 テスト部屋（Ｋ２吉田）〈194〉",
+       "version": 256
+      },
+      {
+       "stage_no": 22,
+       "stage_no_name": "st0022 テスト部屋（Ｋ２近藤）〈195〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 191,
+       "message_id_text": "st0022 テスト部屋（Ｋ２近藤）〈195〉",
+       "version": 256
+      },
+      {
+       "stage_no": 23,
+       "stage_no_name": "st0023 テスト部屋（藤川）〈196〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 192,
+       "message_id_text": "st0023 テスト部屋（藤川）〈196〉",
+       "version": 256
+      },
+      {
+       "stage_no": 24,
+       "stage_no_name": "st0024 テスト部屋（西増）〈197〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 193,
+       "message_id_text": "st0024 テスト部屋（西増）〈197〉",
+       "version": 256
+      },
+      {
+       "stage_no": 25,
+       "stage_no_name": "st0025 テスト部屋（北垣内）〈198〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 194,
+       "message_id_text": "st0025 テスト部屋（北垣内）〈198〉",
+       "version": 256
+      },
+      {
+       "stage_no": 26,
+       "stage_no_name": "st0026 テスト部屋（向井）〈199〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 195,
+       "message_id_text": "st0026 テスト部屋（向井）〈199〉",
+       "version": 256
+      },
+      {
+       "stage_no": 27,
+       "stage_no_name": "st0027 テスト部屋（大宅）〈200〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 196,
+       "message_id_text": "st0027 テスト部屋（大宅）〈200〉",
+       "version": 256
+      },
+      {
+       "stage_no": 28,
+       "stage_no_name": "st0028 テスト部屋（浦郷）〈201〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 197,
+       "message_id_text": "st0028 テスト部屋（浦郷）〈201〉",
+       "version": 256
+      },
+      {
+       "stage_no": 29,
+       "stage_no_name": "st0029 テスト部屋（渡辺）〈202〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 198,
+       "message_id_text": "st0029 テスト部屋（渡辺）〈202〉",
+       "version": 256
+      },
+      {
+       "stage_no": 30,
+       "stage_no_name": "st0030 テスト部屋（ジュンウェイ）〈203〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 199,
+       "message_id_text": "st0030 テスト部屋（ジュンウェイ）〈203〉",
+       "version": 512
+      },
+      {
+       "stage_no": 31,
+       "stage_no_name": "st0031 テスト部屋（川崎）〈204〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 200,
+       "message_id_text": "st0031 テスト部屋（川崎）〈204〉",
+       "version": 256
+      },
+      {
+       "stage_no": 32,
+       "stage_no_name": "st0032 テスト部屋（坂本）〈205〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 201,
+       "message_id_text": "st0032 テスト部屋（坂本）〈205〉",
+       "version": 256
+      },
+      {
+       "stage_no": 33,
+       "stage_no_name": "st0033 テスト部屋（山本(高)）〈206〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 202,
+       "message_id_text": "st0033 テスト部屋（山本(高)）〈206〉",
+       "version": 256
+      },
+      {
+       "stage_no": 34,
+       "stage_no_name": "st0034 テスト部屋（坂野）〈207〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 203,
+       "message_id_text": "st0034 テスト部屋（坂野）〈207〉",
+       "version": 256
+      },
+      {
+       "stage_no": 35,
+       "stage_no_name": "st0035 テスト部屋（浜島）〈208〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 204,
+       "message_id_text": "st0035 テスト部屋（浜島）〈208〉",
+       "version": 256
+      },
+      {
+       "stage_no": 36,
+       "stage_no_name": "st0036 テスト部屋（田村）〈209〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 205,
+       "message_id_text": "st0036 テスト部屋（田村）〈209〉",
+       "version": 256
+      },
+      {
+       "stage_no": 37,
+       "stage_no_name": "st0037 テスト部屋（伊藤(軍曹)）〈210〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 206,
+       "message_id_text": "st0037 テスト部屋（伊藤(軍曹)）〈210〉",
+       "version": 256
+      },
+      {
+       "stage_no": 38,
+       "stage_no_name": "st0038 テスト部屋（品川）〈211〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 207,
+       "message_id_text": "st0038 テスト部屋（品川）〈211〉",
+       "version": 256
+      },
+      {
+       "stage_no": 39,
+       "stage_no_name": "st0039 テスト部屋（今野）〈212〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 208,
+       "message_id_text": "st0039 テスト部屋（今野）〈212〉",
+       "version": 256
+      },
+      {
+       "stage_no": 40,
+       "stage_no_name": "st0040 テスト部屋（市川）〈213〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 209,
+       "message_id_text": "st0040 テスト部屋（市川）〈213〉",
+       "version": 256
+      },
+      {
+       "stage_no": 41,
+       "stage_no_name": "st0041 テスト部屋（レイドボス）〈214〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 210,
+       "message_id_text": "st0041 テスト部屋（レイドボス）〈214〉",
+       "version": 256
+      },
+      {
+       "stage_no": 42,
+       "stage_no_name": "st0042 テスト部屋（樫本）〈215〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 211,
+       "message_id_text": "st0042 テスト部屋（樫本）〈215〉",
+       "version": 256
+      },
+      {
+       "stage_no": 43,
+       "stage_no_name": "st0043 テスト部屋（中谷）〈216〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 212,
+       "message_id_text": "st0043 テスト部屋（中谷）〈216〉",
+       "version": 256
+      },
+      {
+       "stage_no": 44,
+       "stage_no_name": "st0044 テスト部屋（馬来）〈217〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 213,
+       "message_id_text": "st0044 テスト部屋（馬来）〈217〉",
+       "version": 256
+      },
+      {
+       "stage_no": 45,
+       "stage_no_name": "st0045 テスト部屋（石橋）〈218〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 214,
+       "message_id_text": "st0045 テスト部屋（石橋）〈218〉",
+       "version": 256
+      },
+      {
+       "stage_no": 46,
+       "stage_no_name": "st0046 テスト部屋（上田）〈219〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 215,
+       "message_id_text": "st0046 テスト部屋（上田）〈219〉",
+       "version": 256
+      },
+      {
+       "stage_no": 50,
+       "stage_no_name": "st0050 企画検証部屋 00〈220〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 216,
+       "message_id_text": "st0050 企画検証部屋 00〈220〉",
+       "version": 256
+      },
+      {
+       "stage_no": 51,
+       "stage_no_name": "st0051 企画検証部屋 01〈221〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 217,
+       "message_id_text": "st0051 企画検証部屋 01〈221〉",
+       "version": 256
+      },
+      {
+       "stage_no": 52,
+       "stage_no_name": "st0052 企画検証部屋 02〈222〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 218,
+       "message_id_text": "st0052 企画検証部屋 02〈222〉",
+       "version": 256
+      },
+      {
+       "stage_no": 53,
+       "stage_no_name": "st0053 企画検証部屋 03〈223〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 219,
+       "message_id_text": "st0053 企画検証部屋 03〈223〉",
+       "version": 256
+      },
+      {
+       "stage_no": 54,
+       "stage_no_name": "st0054 企画検証部屋 04〈224〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 220,
+       "message_id_text": "st0054 企画検証部屋 04〈224〉",
+       "version": 256
+      },
+      {
+       "stage_no": 55,
+       "stage_no_name": "st0055 企画検証部屋 05〈225〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 221,
+       "message_id_text": "st0055 企画検証部屋 05〈225〉",
+       "version": 256
+      },
+      {
+       "stage_no": 56,
+       "stage_no_name": "st0056 企画検証部屋 06〈226〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 222,
+       "message_id_text": "st0056 企画検証部屋 06〈226〉",
+       "version": 256
+      },
+      {
+       "stage_no": 57,
+       "stage_no_name": "st0057 企画検証部屋 07〈227〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 223,
+       "message_id_text": "st0057 企画検証部屋 07〈227〉",
+       "version": 256
+      },
+      {
+       "stage_no": 58,
+       "stage_no_name": "st0058 企画検証部屋 08〈228〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 224,
+       "message_id_text": "st0058 企画検証部屋 08〈228〉",
+       "version": 256
+      },
+      {
+       "stage_no": 59,
+       "stage_no_name": "st0059 企画検証部屋 09〈229〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 225,
+       "message_id_text": "st0059 企画検証部屋 09〈229〉",
+       "version": 256
+      },
+      {
+       "stage_no": 101,
+       "stage_no_name": "Battlefield outside Gritten Fort",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 226,
+       "message_id_text": "Battlefield outside Gritten Fort",
+       "version": 256
+      },
+      {
+       "stage_no": 728,
+       "stage_no_name": "旧水汲み場〈231〉",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 227,
+       "message_id_text": "旧水汲み場〈231〉",
+       "version": 256
+      },
+      {
+       "stage_no": 150,
+       "stage_no_name": "ムービー再生部屋 (st0150)〈232〉",
+       "stage_type": 0,
+       "recommend_level": 0,
+       "message_id": 228,
+       "message_id_text": "ムービー再生部屋 (st0150)〈232〉",
+       "version": 256
+      },
+      {
+       "stage_no": 160,
+       "stage_no_name": "キャラエディット部屋(st0160)〈233〉",
+       "stage_type": 0,
+       "recommend_level": 0,
+       "message_id": 229,
+       "message_id_text": "キャラエディット部屋(st0160)〈233〉",
+       "version": 256
+      },
+      {
+       "stage_no": 19,
+       "stage_no_name": "st0019 パーツダンジョン検証部屋〈234〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 230,
+       "message_id_text": "st0019 パーツダンジョン検証部屋〈234〉",
+       "version": 256
+      },
+      {
+       "stage_no": 60,
+       "stage_no_name": "st0060 OM検証部屋（機能ありOM）〈235〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 231,
+       "message_id_text": "st0060 OM検証部屋（機能ありOM）〈235〉",
+       "version": 256
+      },
+      {
+       "stage_no": 61,
+       "stage_no_name": "st0061 OM検証部屋（機能なしOM）〈236〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 232,
+       "message_id_text": "st0061 OM検証部屋（機能なしOM）〈236〉",
+       "version": 256
+      },
+      {
+       "stage_no": 625,
+       "stage_no_name": "Mergoda Residential Area",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 233,
+       "message_id_text": "Mergoda Residential Area",
+       "version": 258
+      },
+      {
+       "stage_no": 731,
+       "stage_no_name": "Hidell Catacombs Depths",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 28,
+       "message_id": 234,
+       "message_id_text": "Hidell Catacombs Depths",
+       "version": 256
+      },
+      {
+       "stage_no": 732,
+       "stage_no_name": "Hidell Catacombs Innermost Depths",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 30,
+       "message_id": 235,
+       "message_id_text": "Hidell Catacombs Innermost Depths",
+       "version": 256
+      },
+      {
+       "stage_no": 576,
+       "stage_no_name": "The Ark",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 236,
+       "message_id_text": "The Ark",
+       "version": 256
+      },
+      {
+       "stage_no": 62,
+       "stage_no_name": "st0062 シェーダー回収部屋１〈241〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 237,
+       "message_id_text": "st0062 シェーダー回収部屋１〈241〉",
+       "version": 256
+      },
+      {
+       "stage_no": 63,
+       "stage_no_name": "st0063 シェーダー回収部屋２〈242〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 238,
+       "message_id_text": "st0063 シェーダー回収部屋２〈242〉",
+       "version": 256
+      },
+      {
+       "stage_no": 64,
+       "stage_no_name": "st0064 シェーダー回収部屋３〈243〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 239,
+       "message_id_text": "st0064 シェーダー回収部屋３〈243〉",
+       "version": 256
+      },
+      {
+       "stage_no": 47,
+       "stage_no_name": "st0047 テスト部屋（成田）〈244〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 240,
+       "message_id_text": "st0047 テスト部屋（成田）〈244〉",
+       "version": 256
+      },
+      {
+       "stage_no": 419,
+       "stage_no_name": "Ancient Place of Rituals",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 241,
+       "message_id_text": "Ancient Place of Rituals",
+       "version": 259
+      },
+      {
+       "stage_no": 421,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 242,
+       "message_id_text": "Mergoda Ruins: Royal Palace Level",
+       "version": 259
+      },
+      {
+       "stage_no": 422,
+       "stage_no_name": "The Golden Palace",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 243,
+       "message_id_text": "The Golden Palace",
+       "version": 259
+      },
+      {
+       "stage_no": 702,
+       "stage_no_name": "青静の遺跡〈290〉",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 244,
+       "message_id_text": "青静の遺跡〈290〉",
+       "version": 259
+      },
+      {
+       "stage_no": 733,
+       "stage_no_name": "冥き大地下墓地〈293〉",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 245,
+       "message_id_text": "冥き大地下墓地〈293〉",
+       "version": 259
+      },
+      {
+       "stage_no": 423,
+       "stage_no_name": "Gritten Fort",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 246,
+       "message_id_text": "Gritten Fort",
+       "version": 256
+      },
+      {
+       "stage_no": 65,
+       "stage_no_name": "パブ用ステージ〈303〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 247,
+       "message_id_text": "パブ用ステージ〈303〉",
+       "version": 256
+      },
+      {
+       "stage_no": 151,
+       "stage_no_name": "エンディング用部屋〈304〉",
+       "stage_type": 0,
+       "recommend_level": 0,
+       "message_id": 248,
+       "message_id_text": "エンディング用部屋〈304〉",
+       "version": 258
+      },
+      {
+       "stage_no": 70,
+       "stage_no_name": "st0070 ポーンダンジョン処理計測部屋〈305〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 249,
+       "message_id_text": "st0070 ポーンダンジョン処理計測部屋〈305〉",
+       "version": 256
+      },
+      {
+       "stage_no": 71,
+       "stage_no_name": "st0071 アーク処理計測部屋〈306〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 250,
+       "message_id_text": "st0071 アーク処理計測部屋〈306〉",
+       "version": 256
+      },
+      {
+       "stage_no": 48,
+       "stage_no_name": "st0048 テスト部屋（矢萩）〈307〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 251,
+       "message_id_text": "st0048 テスト部屋（矢萩）〈307〉",
+       "version": 256
+      },
+      {
+       "stage_no": 424,
+       "stage_no_name": "Mergoda Security District",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 252,
+       "message_id_text": "Mergoda Security District",
+       "version": 258
+      },
+      {
+       "stage_no": 800,
+       "stage_no_name": "Infected Den",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 56,
+       "message_id": 253,
+       "message_id_text": "Infected Den",
+       "version": 512
+      },
+      {
+       "stage_no": 801,
+       "stage_no_name": "Expedition Garrison",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 254,
+       "message_id_text": "Expedition Garrison",
+       "version": 512
+      },
+      {
+       "stage_no": 802,
+       "stage_no_name": "Cesspool of Filth",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 60,
+       "message_id": 255,
+       "message_id_text": "Cesspool of Filth",
+       "version": 512
+      },
+      {
+       "stage_no": 803,
+       "stage_no_name": "Waterfall Echo Cavern",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 68,
+       "message_id": 256,
+       "message_id_text": "Waterfall Echo Cavern",
+       "version": 513
+      },
+      {
+       "stage_no": 804,
+       "stage_no_name": "Picturesque Grotto",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 60,
+       "message_id": 257,
+       "message_id_text": "Picturesque Grotto",
+       "version": 512
+      },
+      {
+       "stage_no": 805,
+       "stage_no_name": "Infected Den Depths",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 65,
+       "message_id": 258,
+       "message_id_text": "Infected Den Depths",
+       "version": 512
+      },
+      {
+       "stage_no": 806,
+       "stage_no_name": "Fungal Colony Caves",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 68,
+       "message_id": 259,
+       "message_id_text": "Fungal Colony Caves",
+       "version": 513
+      },
+      {
+       "stage_no": 820,
+       "stage_no_name": "Knights' Depot Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 62,
+       "message_id": 260,
+       "message_id_text": "Knights' Depot Ruins",
+       "version": 513
+      },
+      {
+       "stage_no": 821,
+       "stage_no_name": "Frigid Ancient Passage",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 60,
+       "message_id": 261,
+       "message_id_text": "Frigid Ancient Passage",
+       "version": 512
+      },
+      {
+       "stage_no": 822,
+       "stage_no_name": "Crypt of Murmurs",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 63,
+       "message_id": 262,
+       "message_id_text": "Crypt of Murmurs",
+       "version": 512
+      },
+      {
+       "stage_no": 823,
+       "stage_no_name": "Dreed Connecting Passage",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 62,
+       "message_id": 263,
+       "message_id_text": "Dreed Connecting Passage",
+       "version": 513
+      },
+      {
+       "stage_no": 824,
+       "stage_no_name": "Moltova Ruins",
+       "stage_no_area_name": "Breya Coast",
+       "stage_type": 4,
+       "recommend_level": 60,
+       "message_id": 264,
+       "message_id_text": "Moltova Ruins",
+       "version": 512
+      },
+      {
+       "stage_no": 825,
+       "stage_no_name": "Gardnox Wastewater Tunnel",
+       "stage_no_area_name": "Northern Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 65,
+       "message_id": 265,
+       "message_id_text": "Gardnox Wastewater Tunnel",
+       "version": 513
+      },
+      {
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 266,
+       "message_id_text": "Bloodbane Isle",
+       "version": 512
+      },
+      {
+       "stage_no": 111,
+       "stage_no_name": "Bloodbane Isle Precipice",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 267,
+       "message_id_text": "Bloodbane Isle Precipice",
+       "version": 513
+      },
+      {
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 268,
+       "message_id_text": "Bloodbane Isle Summit",
+       "version": 513
+      },
+      {
+       "stage_no": 910,
+       "stage_no_name": "Protectors' Hut",
+       "stage_no_area_name": "Elan Water Grove",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 269,
+       "message_id_text": "Protectors' Hut",
+       "version": 8224
+      },
+      {
+       "stage_no": 920,
+       "stage_no_name": "Morfall Centrum",
+       "stage_no_area_name": "Morrow Forest",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 270,
+       "message_id_text": "Morfall Centrum",
+       "version": 8224
+      },
+      {
+       "stage_no": 930,
+       "stage_no_name": "Dana Centrum",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 271,
+       "message_id_text": "Dana Centrum",
+       "version": 8224
+      },
+      {
+       "stage_no": 940,
+       "stage_no_name": "Leo's Hideout",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 64,
+       "message_id": 272,
+       "message_id_text": "Leo's Hideout",
+       "version": 513
+      },
+      {
+       "stage_no": 210,
+       "stage_no_name": "Clan Hall",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 273,
+       "message_id_text": "Clan Hall",
+       "version": 8224
+      },
+      {
+       "stage_no": 211,
+       "stage_no_name": "Arisen's Room",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 274,
+       "message_id_text": "Arisen's Room",
+       "version": 512
+      },
+      {
+       "stage_no": 212,
+       "stage_no_name": "Training Room",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 275,
+       "message_id_text": "Training Room",
+       "version": 512
+      },
+      {
+       "stage_no": 213,
+       "stage_no_name": "Mayleaf's Bedroom",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 276,
+       "message_id_text": "Mayleaf's Bedroom",
+       "version": 512
+      },
+      {
+       "stage_no": 80,
+       "stage_no_name": "st0080 40/50しがみつき段差〈351〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 277,
+       "message_id_text": "st0080 40/50しがみつき段差〈351〉",
+       "version": 512
+      },
+      {
+       "stage_no": 81,
+       "stage_no_name": "st0081 40/50クライム段差〈352〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 278,
+       "message_id_text": "st0081 40/50クライム段差〈352〉",
+       "version": 512
+      },
+      {
+       "stage_no": 82,
+       "stage_no_name": "st0082 40/40しがみつき円柱〈353〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 279,
+       "message_id_text": "st0082 40/40しがみつき円柱〈353〉",
+       "version": 512
+      },
+      {
+       "stage_no": 83,
+       "stage_no_name": "st0083 40/40クライム円柱〈354〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 280,
+       "message_id_text": "st0083 40/40クライム円柱〈354〉",
+       "version": 512
+      },
+      {
+       "stage_no": 84,
+       "stage_no_name": "st0084 50/50しがみつき中央段差〈355〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 281,
+       "message_id_text": "st0084 50/50しがみつき中央段差〈355〉",
+       "version": 512
+      },
+      {
+       "stage_no": 85,
+       "stage_no_name": "st0085 60/30細長〈356〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 282,
+       "message_id_text": "st0085 60/30細長〈356〉",
+       "version": 512
+      },
+      {
+       "stage_no": 86,
+       "stage_no_name": "st0086 60/30細長段差〈357〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 283,
+       "message_id_text": "st0086 60/30細長段差〈357〉",
+       "version": 512
+      },
+      {
+       "stage_no": 87,
+       "stage_no_name": "st0087 10～12谷間〈358〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 284,
+       "message_id_text": "st0087 10～12谷間〈358〉",
+       "version": 512
+      },
+      {
+       "stage_no": 88,
+       "stage_no_name": "st0088 二重床・スロープ〈359〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 285,
+       "message_id_text": "st0088 二重床・スロープ〈359〉",
+       "version": 512
+      },
+      {
+       "stage_no": 89,
+       "stage_no_name": "st0089 細長柱〈360〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 286,
+       "message_id_text": "st0089 細長柱〈360〉",
+       "version": 512
+      },
+      {
+       "stage_no": 430,
+       "stage_no_name": "Vortex of Stagnation",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 287,
+       "message_id_text": "Vortex of Stagnation",
+       "version": 513
+      },
+      {
+       "stage_no": 431,
+       "stage_no_name": "Vortex of Stagnation",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 288,
+       "message_id_text": "Vortex of Stagnation",
+       "version": 513
+      },
+      {
+       "stage_no": 840,
+       "stage_no_name": "Pit of Screams",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 4,
+       "recommend_level": 70,
+       "message_id": 289,
+       "message_id_text": "Pit of Screams",
+       "version": 513
+      },
+      {
+       "stage_no": 841,
+       "stage_no_name": "Forsaken Well",
+       "stage_no_area_name": "Dowe Valley",
+       "stage_type": 4,
+       "recommend_level": 68,
+       "message_id": 290,
+       "message_id_text": "Forsaken Well",
+       "version": 513
+      },
+      {
+       "stage_no": 842,
+       "stage_no_name": "Dried Well by the Tower",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 63,
+       "message_id": 291,
+       "message_id_text": "Dried Well by the Tower",
+       "version": 512
+      },
+      {
+       "stage_no": 860,
+       "stage_no_name": "Farana Ruins",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 70,
+       "message_id": 292,
+       "message_id_text": "Farana Ruins",
+       "version": 8224
+      },
+      {
+       "stage_no": 861,
+       "stage_no_name": "聖河の遺跡〈367〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 78,
+       "message_id": 293,
+       "message_id_text": "聖河の遺跡〈367〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 862,
+       "stage_no_name": "Nebula Temple",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 4,
+       "recommend_level": 70,
+       "message_id": 294,
+       "message_id_text": "Nebula Temple",
+       "version": 8224
+      },
+      {
+       "stage_no": 863,
+       "stage_no_name": "アンビュロス大遺跡 〈369〉",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 295,
+       "message_id_text": "アンビュロス大遺跡 〈369〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 296,
+       "message_id_text": "Farana Plains",
+       "version": 8224
+      },
+      {
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 297,
+       "message_id_text": "Elan Water Grove",
+       "version": 8224
+      },
+      {
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 298,
+       "message_id_text": "Kingal Canyon",
+       "version": 8224
+      },
+      {
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 299,
+       "message_id_text": "Morrow Forest",
+       "version": 8224
+      },
+      {
+       "stage_no": 433,
+       "stage_no_name": "Shadolean Great Temple",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 300,
+       "message_id_text": "Shadolean Great Temple",
+       "version": 8224
+      },
+      {
+       "stage_no": 432,
+       "stage_no_name": "Shadolean Great Temple",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 301,
+       "message_id_text": "Shadolean Great Temple",
+       "version": 8224
+      },
+      {
+       "stage_no": 921,
+       "stage_no_name": "Grindua Centrum",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 1,
+       "recommend_level": 0,
+       "message_id": 302,
+       "message_id_text": "Grindua Centrum",
+       "version": 8224
+      },
+      {
+       "stage_no": 950,
+       "stage_no_name": "Sauzanel Infected Woods",
+       "stage_no_area_name": "Morrow Forest",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 303,
+       "message_id_text": "Sauzanel Infected Woods",
+       "version": 8224
+      },
+      {
+       "stage_no": 434,
+       "stage_no_name": "聖雫の間〈379〉",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 304,
+       "message_id_text": "聖雫の間〈379〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 435,
+       "stage_no_name": "精霊竜のねぐら〈380〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 78,
+       "message_id": 305,
+       "message_id_text": "精霊竜のねぐら〈380〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 436,
+       "stage_no_name": "精霊竜のねぐら〈381〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 306,
+       "message_id_text": "精霊竜のねぐら〈381〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 880,
+       "stage_no_name": "始まりの洞〈382〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 307,
+       "message_id_text": "始まりの洞〈382〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 881,
+       "stage_no_name": "始まりの洞〈383〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 308,
+       "message_id_text": "始まりの洞〈383〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 882,
+       "stage_no_name": "始まりの洞　集いの間　〈384〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 309,
+       "message_id_text": "始まりの洞　集いの間　〈384〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 883,
+       "stage_no_name": "Vegasa Corridor",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 310,
+       "message_id_text": "Vegasa Corridor",
+       "version": 8240
+      },
+      {
+       "stage_no": 884,
+       "stage_no_name": "Valtable Hall",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 311,
+       "message_id_text": "Valtable Hall",
+       "version": 8240
+      },
+      {
+       "stage_no": 885,
+       "stage_no_name": "追憶の枝〈387〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 312,
+       "message_id_text": "追憶の枝〈387〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 886,
+       "stage_no_name": "懐旧の枝〈388〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 313,
+       "message_id_text": "懐旧の枝〈388〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 887,
+       "stage_no_name": "悔恨の枝〈389〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 314,
+       "message_id_text": "悔恨の枝〈389〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 888,
+       "stage_no_name": "静慮の枝〈390〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 315,
+       "message_id_text": "静慮の枝〈390〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 901,
+       "stage_no_name": "知恵の小塔〈397〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 80,
+       "message_id": 316,
+       "message_id_text": "知恵の小塔〈397〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 905,
+       "stage_no_name": "イヴァノスの塔〈400〉",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 3,
+       "recommend_level": 75,
+       "message_id": 317,
+       "message_id_text": "イヴァノスの塔〈400〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 911,
+       "stage_no_name": "Spirit Arts Hut",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 318,
+       "message_id_text": "Spirit Arts Hut",
+       "version": 8224
+      },
+      {
+       "stage_no": 912,
+       "stage_no_name": "緑夜の庵〈402〉",
+       "stage_no_area_name": "Morrow Forest",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 319,
+       "message_id_text": "緑夜の庵〈402〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 951,
+       "stage_no_name": "ノーザナス侵林〈403〉",
+       "stage_no_area_name": "Morrow Forest",
+       "stage_type": 4,
+       "recommend_level": 78,
+       "message_id": 320,
+       "message_id_text": "ノーザナス侵林〈403〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 952,
+       "stage_no_name": "ディプニエ大侵林〈404〉",
+       "stage_no_area_name": "Morrow Forest",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 321,
+       "message_id_text": "ディプニエ大侵林〈404〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 565,
+       "stage_no_name": "The Rift's Inner Depths",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 65,
+       "message_id": 322,
+       "message_id_text": "The Rift's Inner Depths",
+       "version": 513
+      },
+      {
+       "stage_no": 577,
+       "stage_no_name": "The Ark's Lower Level",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 57,
+       "message_id": 323,
+       "message_id_text": "The Ark's Lower Level",
+       "version": 512
+      },
+      {
+       "stage_no": 807,
+       "stage_no_name": "The Tunnel across the Bridge",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 65,
+       "message_id": 324,
+       "message_id_text": "The Tunnel across the Bridge",
+       "version": 513
+      },
+      {
+       "stage_no": 808,
+       "stage_no_name": "Sunlit Underground Cave",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 63,
+       "message_id": 325,
+       "message_id_text": "Sunlit Underground Cave",
+       "version": 513
+      },
+      {
+       "stage_no": 809,
+       "stage_no_name": "Scorching Blocked Passage",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 63,
+       "message_id": 326,
+       "message_id_text": "Scorching Blocked Passage",
+       "version": 512
+      },
+      {
+       "stage_no": 810,
+       "stage_no_name": "Manun Village",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 327,
+       "message_id_text": "Manun Village",
+       "version": 8240
+      },
+      {
+       "stage_no": 812,
+       "stage_no_name": "Danandell Cave",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 68,
+       "message_id": 328,
+       "message_id_text": "Danandell Cave",
+       "version": 8224
+      },
+      {
+       "stage_no": 813,
+       "stage_no_name": "Path to Morrow",
+       "stage_no_area_name": "Elan Water Grove",
+       "stage_type": 4,
+       "recommend_level": 68,
+       "message_id": 329,
+       "message_id_text": "Path to Morrow",
+       "version": 8224
+      },
+      {
+       "stage_no": 814,
+       "stage_no_name": "Dancing Rainbow Cave",
+       "stage_no_area_name": "Elan Water Grove",
+       "stage_type": 4,
+       "recommend_level": 70,
+       "message_id": 330,
+       "message_id_text": "Dancing Rainbow Cave",
+       "version": 8224
+      },
+      {
+       "stage_no": 815,
+       "stage_no_name": "Jungle Limestone Caves",
+       "stage_no_area_name": "Elan Water Grove",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 331,
+       "message_id_text": "Jungle Limestone Caves",
+       "version": 8224
+      },
+      {
+       "stage_no": 816,
+       "stage_no_name": "侵鬼の洞穴〈417〉",
+       "stage_no_area_name": "Morrow Forest",
+       "stage_type": 4,
+       "recommend_level": 70,
+       "message_id": 332,
+       "message_id_text": "侵鬼の洞穴〈417〉",
+       "version": 8224
+      },
+      {
+       "stage_no": 817,
+       "stage_no_name": "Morrow Cavern",
+       "stage_no_area_name": "Morrow Forest",
+       "stage_type": 4,
+       "recommend_level": 73,
+       "message_id": 333,
+       "message_id_text": "Morrow Cavern",
+       "version": 8224
+      },
+      {
+       "stage_no": 826,
+       "stage_no_name": "ダナウィンの挑堂〈419〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 68,
+       "message_id": 334,
+       "message_id_text": "ダナウィンの挑堂〈419〉",
+       "version": 8224
+      },
+      {
+       "stage_no": 827,
+       "stage_no_name": "Magusas Ancient Watercourse",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 73,
+       "message_id": 335,
+       "message_id_text": "Magusas Ancient Watercourse",
+       "version": 8224
+      },
+      {
+       "stage_no": 829,
+       "stage_no_name": "ハディン地下古道〈422〉",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 4,
+       "recommend_level": 78,
+       "message_id": 336,
+       "message_id_text": "ハディン地下古道〈422〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 830,
+       "stage_no_name": "Ancient Underground Channels",
+       "stage_no_area_name": "Zandora Wastelands",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 337,
+       "message_id_text": "Ancient Underground Channels",
+       "version": 513
+      },
+      {
+       "stage_no": 843,
+       "stage_no_name": "Secret Proving Ground",
+       "stage_no_area_name": "Mergoda Ruins",
+       "stage_type": 4,
+       "recommend_level": 68,
+       "message_id": 338,
+       "message_id_text": "Secret Proving Ground",
+       "version": 513
+      },
+      {
+       "stage_no": 844,
+       "stage_no_name": "Wisteria Arbor Withering Well",
+       "stage_no_area_name": "Elan Water Grove",
+       "stage_type": 4,
+       "recommend_level": 73,
+       "message_id": 339,
+       "message_id_text": "Wisteria Arbor Withering Well",
+       "version": 8224
+      },
+      {
+       "stage_no": 845,
+       "stage_no_name": "Stream Alley",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 68,
+       "message_id": 340,
+       "message_id_text": "Stream Alley",
+       "version": 513
+      },
+      {
+       "stage_no": 850,
+       "stage_no_name": "Misty Illusion Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "stage_type": 4,
+       "recommend_level": 63,
+       "message_id": 341,
+       "message_id_text": "Misty Illusion Terrace",
+       "version": 512
+      },
+      {
+       "stage_no": 851,
+       "stage_no_name": "Heavenly Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "stage_type": 4,
+       "recommend_level": 68,
+       "message_id": 342,
+       "message_id_text": "Heavenly Terrace",
+       "version": 513
+      },
+      {
+       "stage_no": 865,
+       "stage_no_name": "Grinmel Ruins",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 4,
+       "recommend_level": 73,
+       "message_id": 343,
+       "message_id_text": "Grinmel Ruins",
+       "version": 8224
+      },
+      {
+       "stage_no": 870,
+       "stage_no_name": "Ancient Burial Mound",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 70,
+       "message_id": 344,
+       "message_id_text": "Ancient Burial Mound",
+       "version": 513
+      },
+      {
+       "stage_no": 871,
+       "stage_no_name": "Penitentiary",
+       "stage_no_area_name": "Betland Plains",
+       "stage_type": 4,
+       "recommend_level": 63,
+       "message_id": 345,
+       "message_id_text": "Penitentiary",
+       "version": 512
+      },
+      {
+       "stage_no": 872,
+       "stage_no_name": "Mysterious Mausoleum",
+       "stage_no_area_name": "Eastern Zandora",
+       "stage_type": 4,
+       "recommend_level": 65,
+       "message_id": 346,
+       "message_id_text": "Mysterious Mausoleum",
+       "version": 513
+      },
+      {
+       "stage_no": 113,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 347,
+       "message_id_text": "Bloodbane Isle",
+       "version": 512
+      },
+      {
+       "stage_no": 913,
+       "stage_no_name": "ダナ族長の家〈434〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 348,
+       "message_id_text": "ダナ族長の家〈434〉",
+       "version": 8224
+      },
+      {
+       "stage_no": 914,
+       "stage_no_name": "Morfall Chieftan's Home",
+       "stage_no_area_name": "Morrow Forest",
+       "stage_type": 3,
+       "recommend_level": 0,
+       "message_id": 349,
+       "message_id_text": "Morfall Chieftan's Home",
+       "version": 8224
+      },
+      {
+       "stage_no": 66,
+       "stage_no_name": "st0066 OM検証部屋ver2.0（機能ありOM）〈437〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 350,
+       "message_id_text": "st0066 OM検証部屋ver2.0（機能ありOM）〈437〉",
+       "version": 512
+      },
+      {
+       "stage_no": 67,
+       "stage_no_name": "st0067 OM検証部屋ver2.0（機能なしOM）〈438〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 351,
+       "message_id_text": "st0067 OM検証部屋ver2.0（機能なしOM）〈438〉",
+       "version": 512
+      },
+      {
+       "stage_no": 818,
+       "stage_no_name": "Elan Quarry Cave",
+       "stage_no_area_name": "Elan Water Grove",
+       "stage_type": 4,
+       "recommend_level": 78,
+       "message_id": 352,
+       "message_id_text": "Elan Quarry Cave",
+       "version": 8240
+      },
+      {
+       "stage_no": 831,
+       "stage_no_name": "タラーテ集水路〈440〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 353,
+       "message_id_text": "タラーテ集水路〈440〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 437,
+       "stage_no_name": "Volden Large Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 354,
+       "message_id_text": "Volden Large Tunnels",
+       "version": 512
+      },
+      {
+       "stage_no": 832,
+       "stage_no_name": "Gurgling Meditation Temple",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 355,
+       "message_id_text": "Gurgling Meditation Temple",
+       "version": 8224
+      },
+      {
+       "stage_no": 114,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 356,
+       "message_id_text": "Bloodbane Isle Summit",
+       "version": 513
+      },
+      {
+       "stage_no": 960,
+       "stage_no_name": "The Foreigner's Cave",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 357,
+       "message_id_text": "The Foreigner's Cave",
+       "version": 8240
+      },
+      {
+       "stage_no": 866,
+       "stage_no_name": "古代地下宮〈448〉",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 4,
+       "recommend_level": 80,
+       "message_id": 358,
+       "message_id_text": "古代地下宮〈448〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 867,
+       "stage_no_name": "The Foreigner's Remains",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 359,
+       "message_id_text": "The Foreigner's Remains",
+       "version": 8240
+      },
+      {
+       "stage_no": 906,
+       "stage_no_name": "The Foreigner's Tower",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 360,
+       "message_id_text": "The Foreigner's Tower",
+       "version": 8240
+      },
+      {
+       "stage_no": 819,
+       "stage_no_name": "旧船頭寄合所〈451〉",
+       "stage_no_area_name": "Elan Water Grove",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 361,
+       "message_id_text": "旧船頭寄合所〈451〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 438,
+       "stage_no_name": "Ancient Place of Rituals",
+       "stage_no_area_name": "Mysree Forest",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 362,
+       "message_id_text": "Ancient Place of Rituals",
+       "version": 512
+      },
+      {
+       "stage_no": 847,
+       "stage_no_name": "タラーテ集水路〈454〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 363,
+       "message_id_text": "タラーテ集水路〈454〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 439,
+       "stage_no_name": "Shadolean Great Temple",
+       "stage_no_area_name": "Kingal Canyon",
+       "stage_type": 4,
+       "recommend_level": 75,
+       "message_id": 364,
+       "message_id_text": "Shadolean Great Temple",
+       "version": 8224
+      },
+      {
+       "stage_no": 889,
+       "stage_no_name": "歪みの樹冠〈458〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 365,
+       "message_id_text": "歪みの樹冠〈458〉",
+       "version": 8240
+      },
+      {
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 2,
+       "recommend_level": 0,
+       "message_id": 366,
+       "message_id_text": "Farana Plains",
+       "version": 8224
+      },
+      {
+       "stage_no": 9001,
+       "stage_no_name": "クラン拠点ボードクエスト用検証部屋〈460〉",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 367,
+       "message_id_text": "クラン拠点ボードクエスト用検証部屋〈460〉",
+       "version": 8224
+      },
+      {
+       "stage_no": 907,
+       "stage_no_name": "The Foreigner's Tower",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 368,
+       "message_id_text": "The Foreigner's Tower",
+       "version": 8240
+      },
+      {
+       "stage_no": 873,
+       "stage_no_name": "The Foreigner's Underground Tomb",
+       "stage_no_area_name": "Hidell Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 369,
+       "message_id_text": "The Foreigner's Underground Tomb",
+       "version": 8240
+      },
+      {
+       "stage_no": 890,
+       "stage_no_name": "始まりの洞〈472〉",
+       "stage_no_area_name": "Farana Plains",
+       "stage_type": 4,
+       "recommend_level": 0,
+       "message_id": 370,
+       "message_id_text": "始まりの洞〈472〉",
+       "version": 8240
+      }
+     ]
+    }
+   }
+  }
+ }
+}

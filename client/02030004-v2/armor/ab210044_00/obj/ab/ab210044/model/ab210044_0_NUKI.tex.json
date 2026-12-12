@@ -1,0 +1,32 @@
+{
+ "class": "rTexture",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "texture": {
+   "V209d": {
+    "header": {
+     "attr": 0,
+     "prebias": 0,
+     "type": 2,
+     "type_name": "TT_2D",
+     "level_count": 9,
+     "width": 512,
+     "height": 512,
+     "array_count": 1,
+     "format": 20,
+     "format_name": "FORMAT_BC1_UNORM_SRGB",
+     "depth": 1,
+     "auto_resize": false,
+     "render_target": false,
+     "use_vtf": false
+    },
+    "pixels": {
+     "file": "ab210044_0_NUKI.tex.pixels",
+     "lengths": [131072, 32768, 8192, 2048, 512, 128, 32, 8, 8]
+    }
+   }
+  }
+ }
+}

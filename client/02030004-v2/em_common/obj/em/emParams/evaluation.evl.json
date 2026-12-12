@@ -1,0 +1,65 @@
+{
+ "class": "rEvaluationTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "evaluation_table": {
+    "V4": {
+     "records": [
+      {
+       "evalution_category": 1,
+       "evalution_category_max": 50,
+       "evalution_category_dec_per": 0.15,
+       "evalution_category_hosei": 50.0,
+       "evalution_category_eizoku_hosei": 25.0
+      },
+      {
+       "evalution_category": 12,
+       "evalution_category_max": 100,
+       "evalution_category_dec_per": 0.15,
+       "evalution_category_hosei": 100.0,
+       "evalution_category_eizoku_hosei": 50.0
+      },
+      {
+       "evalution_category": 4,
+       "evalution_category_max": 50,
+       "evalution_category_dec_per": 0.0,
+       "evalution_category_hosei": 1.0,
+       "evalution_category_eizoku_hosei": 1.0
+      },
+      {
+       "evalution_category": 6,
+       "evalution_category_max": 150,
+       "evalution_category_dec_per": 0.0,
+       "evalution_category_hosei": 1.0,
+       "evalution_category_eizoku_hosei": 1.0
+      },
+      {
+       "evalution_category": 13,
+       "evalution_category_max": 100,
+       "evalution_category_dec_per": 0.0,
+       "evalution_category_hosei": 0.9,
+       "evalution_category_eizoku_hosei": 0.9
+      },
+      {
+       "evalution_category": 5,
+       "evalution_category_max": 500,
+       "evalution_category_dec_per": 0.0,
+       "evalution_category_hosei": 1.0,
+       "evalution_category_eizoku_hosei": 1.0
+      },
+      {
+       "evalution_category": 14,
+       "evalution_category_max": 100,
+       "evalution_category_dec_per": 0.0,
+       "evalution_category_hosei": 1.0,
+       "evalution_category_eizoku_hosei": 1.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,674 @@
+{
+ "class": "rFullbodyIKHuman2",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "fullbody_ik_human2": {
+    "V15": {
+     "minor_version": 0,
+     "objects": [
+      {
+       "dti": 1855131928,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mPri",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mIteration",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mUpperBodyRotRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mUpperBodyTransRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mUpperBodySyncRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mLowerBodyRotRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mLowerBodyTransRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mLowerBodySyncRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mHeadLookAtRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mUpperBodyLookAtRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mLowerBodyLookAtRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mWaistHeightLimit",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mRCollarRotBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mLCollarRotBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mRCollarUpBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mRCollarDownBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mRCollarFrontBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mRCollarBackBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mLCollarUpBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mLCollarDownBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mLCollarFrontBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mLCollarBackBlend",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mSpineUpperRotRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mSpine0RotRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mSpine1RotRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mSpine2RotRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mSpine3RotRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mSpine4RotRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "JointAssign",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1218134066,
+       "init": false,
+       "properties": [
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mFBIKJntNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mTargetJntNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mEffOffset",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mRotate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rFullbodyIKHuman2",
+      "JointAssign": [
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 0,
+        "mRotate": false,
+        "mTargetJntNo": 0
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 11,
+        "mRotate": false,
+        "mTargetJntNo": 6
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 12,
+        "mRotate": false,
+        "mTargetJntNo": 7
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 13,
+        "mRotate": true,
+        "mTargetJntNo": 8
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 21,
+        "mRotate": false,
+        "mTargetJntNo": 10
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 22,
+        "mRotate": false,
+        "mTargetJntNo": 11
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 23,
+        "mRotate": true,
+        "mTargetJntNo": 12
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 30,
+        "mRotate": false,
+        "mTargetJntNo": 14
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 31,
+        "mRotate": false,
+        "mTargetJntNo": 15
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 32,
+        "mRotate": true,
+        "mTargetJntNo": 16
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 40,
+        "mRotate": false,
+        "mTargetJntNo": 18
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 41,
+        "mRotate": false,
+        "mTargetJntNo": 19
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 42,
+        "mRotate": true,
+        "mTargetJntNo": 20
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 51,
+        "mRotate": false,
+        "mTargetJntNo": 4
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 50,
+        "mRotate": false,
+        "mTargetJntNo": 3
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 10,
+        "mRotate": false,
+        "mTargetJntNo": 5
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 20,
+        "mRotate": false,
+        "mTargetJntNo": 9
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 60,
+        "mRotate": false,
+        "mTargetJntNo": 1
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 61,
+        "mRotate": false,
+        "mTargetJntNo": 2
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 62,
+        "mRotate": false,
+        "mTargetJntNo": 255
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 63,
+        "mRotate": false,
+        "mTargetJntNo": 255
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 64,
+        "mRotate": false,
+        "mTargetJntNo": 255
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 1,
+        "mRotate": false,
+        "mTargetJntNo": 1
+       },
+       {
+        "$class": "rFullbodyIKHuman2::JointAssign",
+        "mEffOffset": [0.0, 0.0, 0.0, 0.0],
+        "mFBIKJntNo": 3,
+        "mRotate": false,
+        "mTargetJntNo": 13
+       }
+      ],
+      "mHeadLookAtRate": 0.8,
+      "mIteration": 30,
+      "mLCollarBackBlend": 0.5,
+      "mLCollarDownBlend": 0.3,
+      "mLCollarFrontBlend": 0.5,
+      "mLCollarRotBlend": 0.3,
+      "mLCollarUpBlend": 1.0,
+      "mLowerBodyLookAtRate": 0.002,
+      "mLowerBodyRotRate": 0.2,
+      "mLowerBodySyncRate": 0.5,
+      "mLowerBodyTransRate": 0.1,
+      "mPri": 10000,
+      "mQuality": 2,
+      "mRCollarBackBlend": 0.5,
+      "mRCollarDownBlend": 0.3,
+      "mRCollarFrontBlend": 0.5,
+      "mRCollarRotBlend": 0.3,
+      "mRCollarUpBlend": 1.0,
+      "mSpine0RotRate": 4.0,
+      "mSpine1RotRate": 3.0,
+      "mSpine2RotRate": 2.0,
+      "mSpine3RotRate": 1.0,
+      "mSpine4RotRate": 0.0,
+      "mSpineUpperRotRate": 0.0,
+      "mUpperBodyLookAtRate": 0.02,
+      "mUpperBodyRotRate": 0.2,
+      "mUpperBodySyncRate": 0.5,
+      "mUpperBodyTransRate": 0.1,
+      "mWaistHeightLimit": -1000.0
+     }
+    }
+   }
+  }
+ }
+}

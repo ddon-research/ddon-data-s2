@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "おや、なんでしょう？\r\nこの私を見て、声をかけずには\r\nいられなかったと――？\r\nそのお気持ち、理解できますとも",
+      "ごきげんよう、覚者殿\r\n本日も良き旅を――",
+      "我が主はいずこへ？\r\n全く、この私を置いてゆくとは――",
+      "この世には様々な覚者殿がいらっしゃるのですね\r\nそれぞれに色があり――\r\nそれぞれに美しい",
+      "この荘厳な拠点は悪くありませんが――\r\nささやかながら居心地の良い主の自室も\r\n私は好きですよ"
+     ]
+    }
+   }
+  }
+ }
+}

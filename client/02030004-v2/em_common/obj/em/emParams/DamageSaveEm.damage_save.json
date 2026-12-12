@@ -1,0 +1,22 @@
+{
+ "class": "rDamageSaveEmLvParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "damage_save_em_lv_param": {
+    "V2": {
+     "records": [
+      {
+       "key_lv": 61,
+       "save_param_a": 210.0,
+       "save_param_b": 3.0,
+       "save_param_c": 30.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

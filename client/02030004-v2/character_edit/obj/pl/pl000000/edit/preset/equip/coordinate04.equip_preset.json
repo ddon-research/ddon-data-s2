@@ -1,0 +1,60 @@
+{
+ "class": "rEquipPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset": {
+    "V7": {
+     "records": [
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 740,
+       "item_id_name": "Circlet of Wisdom",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 761,
+       "item_id_name": "Sorcerer's Coat",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 8628,
+       "item_id_name": "Steady Vest",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 466,
+       "item_id_name": "Bronze Bangles",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 788,
+       "item_id_name": "Pleats of Sorcery",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 998,
+       "item_id_name": "Gurkha Gaiters",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 9749,
+       "item_id_name": "Cloak of Vows",
+       "item_id_description": ""
+      }
+     ]
+    }
+   }
+  }
+ }
+}

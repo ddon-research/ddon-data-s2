@@ -1,0 +1,216 @@
+{
+ "class": "rCraftElementExp",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "craft_element_exp": {
+    "V1": {
+     "records": [
+      {
+       "exp": 0,
+       "price": 0
+      },
+      {
+       "exp": 8,
+       "price": 1
+      },
+      {
+       "exp": 120,
+       "price": 1
+      },
+      {
+       "exp": 240,
+       "price": 1
+      },
+      {
+       "exp": 400,
+       "price": 1
+      },
+      {
+       "exp": 800,
+       "price": 1
+      },
+      {
+       "exp": 1400,
+       "price": 1
+      },
+      {
+       "exp": 2150,
+       "price": 1
+      },
+      {
+       "exp": 3050,
+       "price": 1
+      },
+      {
+       "exp": 4100,
+       "price": 1
+      },
+      {
+       "exp": 5300,
+       "price": 1
+      },
+      {
+       "exp": 6600,
+       "price": 1
+      },
+      {
+       "exp": 8000,
+       "price": 1
+      },
+      {
+       "exp": 9500,
+       "price": 1
+      },
+      {
+       "exp": 11000,
+       "price": 1
+      },
+      {
+       "exp": 13000,
+       "price": 1
+      },
+      {
+       "exp": 15000,
+       "price": 1
+      },
+      {
+       "exp": 17500,
+       "price": 1
+      },
+      {
+       "exp": 20000,
+       "price": 1
+      },
+      {
+       "exp": 23000,
+       "price": 1
+      },
+      {
+       "exp": 27000,
+       "price": 1
+      },
+      {
+       "exp": 29500,
+       "price": 1
+      },
+      {
+       "exp": 32500,
+       "price": 1
+      },
+      {
+       "exp": 36000,
+       "price": 1
+      },
+      {
+       "exp": 39500,
+       "price": 1
+      },
+      {
+       "exp": 43500,
+       "price": 1
+      },
+      {
+       "exp": 47000,
+       "price": 1
+      },
+      {
+       "exp": 51000,
+       "price": 1
+      },
+      {
+       "exp": 55000,
+       "price": 1
+      },
+      {
+       "exp": 60000,
+       "price": 1
+      },
+      {
+       "exp": 63000,
+       "price": 1
+      },
+      {
+       "exp": 67461,
+       "price": 1
+      },
+      {
+       "exp": 72101,
+       "price": 1
+      },
+      {
+       "exp": 76927,
+       "price": 1
+      },
+      {
+       "exp": 81946,
+       "price": 1
+      },
+      {
+       "exp": 87165,
+       "price": 1
+      },
+      {
+       "exp": 92593,
+       "price": 1
+      },
+      {
+       "exp": 98239,
+       "price": 1
+      },
+      {
+       "exp": 104110,
+       "price": 1
+      },
+      {
+       "exp": 110216,
+       "price": 1
+      },
+      {
+       "exp": 116566,
+       "price": 1
+      },
+      {
+       "exp": 123170,
+       "price": 1
+      },
+      {
+       "exp": 130039,
+       "price": 1
+      },
+      {
+       "exp": 137182,
+       "price": 1
+      },
+      {
+       "exp": 144611,
+       "price": 1
+      },
+      {
+       "exp": 152337,
+       "price": 1
+      },
+      {
+       "exp": 160372,
+       "price": 1
+      },
+      {
+       "exp": 168728,
+       "price": 1
+      },
+      {
+       "exp": 177419,
+       "price": 1
+      },
+      {
+       "exp": 186457,
+       "price": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

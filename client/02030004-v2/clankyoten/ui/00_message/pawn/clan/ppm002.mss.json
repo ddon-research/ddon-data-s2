@@ -1,0 +1,394 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 20230,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 68,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 537273,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20231,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 69,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 537275,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20232,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 70,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 575317,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20233,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 71,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 537278,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20235,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 72,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 537279,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20237,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 73,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538894,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20238,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 74,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538895,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20239,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 74,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538896,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20240,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 74,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 538897,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20241,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 78,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538898,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20242,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 78,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538899,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20243,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 78,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538900,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20244,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 75,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538901,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20245,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 76,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538902,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20246,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538903,
+         "gmd_index": 14,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20247,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538904,
+         "gmd_index": 15,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20248,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538905,
+         "gmd_index": 16,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20249,
+       "npc_id": 5119,
+       "npc_id_name": "クラン自分ポーン_シャイ〈1004〉",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538906,
+         "gmd_index": 17,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

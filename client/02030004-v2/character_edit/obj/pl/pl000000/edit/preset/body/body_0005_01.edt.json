@@ -1,0 +1,418 @@
+{
+ "class": "rCharacterEdit",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "character_edit": {
+    "V23": {
+     "version": 0,
+     "unit_type": 0,
+     "flag": 0,
+     "body_type": 1,
+     "hair": 52,
+     "beard": 18,
+     "makeup": 3,
+     "scar": 0,
+     "voice": 0,
+     "voice_pitch": 0,
+     "race": 0,
+     "personality": 0,
+     "speech_freq": 0,
+     "eye_preset_no": 8,
+     "nose_preset_no": 7,
+     "mouth_preset_no": 3,
+     "eyebrow_tex_no": 3,
+     "color_skin": 0,
+     "color_hair": 59,
+     "color_beard": 0,
+     "color_eyebrow": 59,
+     "color_r_eye": 20,
+     "color_l_eye": 20,
+     "color_makeup": 0,
+     "values": {
+      "mSokutoubu": {
+       "value": -0.333333,
+       "min": -1.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mHitai": {
+       "value": -0.157088,
+       "min": -1.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mMimijyouge": {
+       "value": 0.221839,
+       "min": -0.6,
+       "max": 0.9,
+       "div": 200
+      },
+      "mKannkaku": {
+       "value": -0.3,
+       "min": -0.7,
+       "max": 0.7,
+       "div": 200
+      },
+      "mMabisasijyouge": {
+       "value": 0.012452,
+       "min": -0.65,
+       "max": 0.65,
+       "div": 200
+      },
+      "mHanakuchijyouge": {
+       "value": -0.61341,
+       "min": -0.75,
+       "max": 0.8,
+       "div": 200
+      },
+      "mAgosakihaba": {
+       "value": -0.758621,
+       "min": -1.0,
+       "max": 0.8,
+       "div": 200
+      },
+      "mAgozengo": {
+       "value": -0.121481,
+       "min": -0.5,
+       "max": 0.9,
+       "div": 200
+      },
+      "mAgosakijyouge": {
+       "value": -0.255172,
+       "min": -0.6,
+       "max": 0.6,
+       "div": 200
+      },
+      "mHitomiookisa": {
+       "value": 0.17931,
+       "min": -1.0,
+       "max": 0.9,
+       "div": 200
+      },
+      "mMeookisa": {
+       "value": -0.032567,
+       "min": -0.7,
+       "max": 0.6,
+       "div": 200
+      },
+      "mMekaiten": {
+       "value": 0.079365,
+       "min": -0.5,
+       "max": 0.5,
+       "div": 200
+      },
+      "mMayukaiten": {
+       "value": 0.065134,
+       "min": -1.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mMimiookisa": {
+       "value": -0.6,
+       "min": -0.6,
+       "max": 0.6,
+       "div": 200
+      },
+      "mMimimuki": {
+       "value": 0.227969,
+       "min": 0.0,
+       "max": 0.85,
+       "div": 200
+      },
+      "mElfmimi": {
+       "value": 0.0,
+       "min": 0.0,
+       "max": 0.9,
+       "div": 200
+      },
+      "mMikentakasa": {
+       "value": -0.362069,
+       "min": -0.7,
+       "max": 0.7,
+       "div": 200
+      },
+      "mMikenhaba": {
+       "value": -0.37433,
+       "min": -0.7,
+       "max": 1.0,
+       "div": 200
+      },
+      "mHohoboneryou": {
+       "value": -0.173946,
+       "min": -0.4,
+       "max": 0.6,
+       "div": 200
+      },
+      "mHohobonejyouge": {
+       "value": 0.0,
+       "min": -1.0,
+       "max": 0.8,
+       "div": 200
+      },
+      "mHohoniku": {
+       "value": -0.033333,
+       "min": -0.5,
+       "max": 0.9,
+       "div": 200
+      },
+      "mErahonejyouge": {
+       "value": -0.034483,
+       "min": -1.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mErahonehaba": {
+       "value": -0.726437,
+       "min": -0.8,
+       "max": 0.8,
+       "div": 200
+      },
+      "mHanajyouge": {
+       "value": -0.489272,
+       "min": -0.9,
+       "max": 0.7,
+       "div": 200
+      },
+      "mHanahaba": {
+       "value": -0.244061,
+       "min": -0.45,
+       "max": 0.8,
+       "div": 200
+      },
+      "mHanatakasa": {
+       "value": -0.137931,
+       "min": -0.8,
+       "max": 0.8,
+       "div": 200
+      },
+      "mHanakakudo": {
+       "value": 0.3,
+       "min": -0.7,
+       "max": 0.7,
+       "div": 200
+      },
+      "mKuchihaba": {
+       "value": -0.591954,
+       "min": -1.0,
+       "max": 0.5,
+       "div": 200
+      },
+      "mKuchiatsusa": {
+       "value": -0.20046,
+       "min": -0.48,
+       "max": 0.8,
+       "div": 200
+      },
+      "mEyebrowUVOffsetX": {
+       "value": 0.00556,
+       "min": -0.1,
+       "max": 0.13,
+       "div": 200
+      },
+      "mEyebrowUVOffsetY": {
+       "value": -0.038851,
+       "min": -0.06,
+       "max": 0.06,
+       "div": 200
+      },
+      "mWrinkle": {
+       "value": 0.0,
+       "min": 0.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mWrinkleAlbedoBlendRate": {
+       "value": 0.0,
+       "min": 0.0,
+       "max": 0.7,
+       "div": 200
+      },
+      "mWrinkleDetailNormalPower": {
+       "value": 0.0,
+       "min": 0.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mMuscleAlbedoBlendRate": {
+       "value": 0.0,
+       "min": 0.0,
+       "max": 0.35,
+       "div": 200
+      },
+      "mMuscleDetailNormalPower": {
+       "value": 0.0,
+       "min": 0.0,
+       "max": 0.6,
+       "div": 200
+      },
+      "mHeight": {
+       "value": 167.0,
+       "min": 140.0,
+       "max": 210.0,
+       "div": 140
+      },
+      "mHeightScaleArmRateP": {
+       "value": 0.7,
+       "min": 0.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mHeightScaleArmRateM": {
+       "value": 0.7,
+       "min": 0.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mHeightScaleLegRateP": {
+       "value": 0.7,
+       "min": 0.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mHeightScaleLegRateM": {
+       "value": 0.7,
+       "min": 0.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mHeightScaleBodyRateP": {
+       "value": 0.8,
+       "min": 0.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mHeightScaleBodyRateM": {
+       "value": 0.8,
+       "min": 0.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mHeadSize": {
+       "value": 1.003955,
+       "min": 0.92,
+       "max": 1.07,
+       "div": 200
+      },
+      "mHeadRateP": {
+       "value": 1.1,
+       "min": 0.0,
+       "max": 1.2,
+       "div": 200
+      },
+      "mHeadRateM": {
+       "value": 0.2,
+       "min": 0.0,
+       "max": 0.65,
+       "div": 200
+      },
+      "mNeckOffset": {
+       "value": -1.552239,
+       "min": -2.0,
+       "max": 2.0,
+       "div": 200
+      },
+      "mNeckScale": {
+       "value": 0.614925,
+       "min": 0.2,
+       "max": 1.0,
+       "div": 200
+      },
+      "mUpperBodyScaleX": {
+       "value": 0.830597,
+       "min": 0.8,
+       "max": 1.0,
+       "div": 200
+      },
+      "mUpperBodyScaleZ": {
+       "value": 0.8,
+       "min": 0.6,
+       "max": 1.0,
+       "div": 200
+      },
+      "mBellySize": {
+       "value": 1.014552,
+       "min": 0.85,
+       "max": 1.2,
+       "div": 200
+      },
+      "mTeatScale": {
+       "value": 1.365112,
+       "min": 1.0,
+       "max": 1.85,
+       "div": 200
+      },
+      "mTekubiSize": {
+       "value": 0.869643,
+       "min": 0.8,
+       "max": 1.05,
+       "div": 200
+      },
+      "mTekubiOffset": {
+       "value": 0.0,
+       "min": -6.0,
+       "max": 10.0,
+       "div": 200
+      },
+      "mArmScaleYZ": {
+       "value": 0.8,
+       "min": 0.5,
+       "max": 1.3,
+       "div": 200
+      },
+      "mKoshiOffset": {
+       "value": -0.8,
+       "min": -7.0,
+       "max": 2.5,
+       "div": 200
+      },
+      "mKoshiSize": {
+       "value": -0.073881,
+       "min": -0.2,
+       "max": 0.45,
+       "div": 200
+      },
+      "mKoshiScale": {
+       "value": 0.98153,
+       "min": 0.75,
+       "max": 1.3,
+       "div": 200
+      },
+      "mThighScale": {
+       "value": 0.992612,
+       "min": 0.9,
+       "max": 1.153,
+       "div": 200
+      },
+      "mAnkleOffset": {
+       "value": -0.9,
+       "min": -1.3,
+       "max": 1.0,
+       "div": 200
+      },
+      "mFat": {
+       "value": -0.544776,
+       "min": -1.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mMuscle": {
+       "value": 0.0,
+       "min": 0.0,
+       "max": 1.0,
+       "div": 200
+      },
+      "mMotionFilter": {
+       "value": 0.0,
+       "min": -1.0,
+       "max": 1.0,
+       "div": 200
+      }
+     }
+    }
+   }
+  }
+ }
+}

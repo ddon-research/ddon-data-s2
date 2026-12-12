@@ -1,0 +1,7 @@
+enriched	6627
+unnamed	stage	811	6	FieldArea001_marker\etc\FieldArea\FieldArea001_adjoin.faa	data.class.field_area_adjoin_list.V2.adjoins[243].destination_stage_no
+unnamed	quest	0	1854	FieldArea001_marker\etc\FieldArea\FieldArea001_adjoin.faa	data.class.field_area_adjoin_list.V2.adjoins[0].positions[0].quest_id
+unnamed	quest	70020001	412	FieldArea004_marker\etc\FieldArea\FieldArea004_adjoin.faa	data.class.field_area_adjoin_list.V2.adjoins[0].positions[0].quest_id
+class	rFieldAreaAdjoinList	5
+class	rFieldAreaMarkerInfo	16
+exported	21

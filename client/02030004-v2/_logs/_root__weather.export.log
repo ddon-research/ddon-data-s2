@@ -1,0 +1,13 @@
+enriched	66
+class	rEffectList	2
+class	rEffectProvider	1
+class	rFreeF32Tbl	1
+class	rMaterial	1
+class	rModel	1
+class	rRenderTargetTexture	2
+class	rSoundBank	5
+class	rSoundRequest	5
+class	rSoundSourceMSADPCM	15
+class	rTexture	5
+class	rWeatherInfoTbl	1
+exported	39

@@ -1,0 +1,40 @@
+{
+ "class": "rEquipPresetPalette",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset_palette": {
+    "V34": {
+     "records": [
+      {
+       "icon_no": 0,
+       "release_version": 0,
+       "flag": 0,
+       "preset_tag_id": 4284001112,
+       "preset_option": 1,
+       "icon_id": 5
+      },
+      {
+       "icon_no": 0,
+       "release_version": 0,
+       "flag": 0,
+       "preset_tag_id": 2287967182,
+       "preset_option": 0,
+       "icon_id": 2
+      },
+      {
+       "icon_no": 0,
+       "release_version": 0,
+       "flag": 0,
+       "preset_tag_id": 372969069,
+       "preset_option": 0,
+       "icon_id": 3
+      }
+     ]
+    }
+   }
+  }
+ }
+}

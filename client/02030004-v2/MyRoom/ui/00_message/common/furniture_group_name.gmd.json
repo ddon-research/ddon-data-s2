@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b1d93490ef05a3115d0db95f52d6eea49f01763218aaee5bb97f3e9ae291d2a6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 418188484,
+       "hash_b": 3737738995,
+       "name": "FURNITURE_GROUP_NAME_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4144063555,
+       "hash_b": 250497249,
+       "name": "FURNITURE_GROUP_NAME_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 460701185,
+       "hash_b": 1091353327,
+       "name": "FURNITURE_GROUP_NAME_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4087919372,
+       "hash_b": 1976656516,
+       "name": "FURNITURE_GROUP_NAME_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 474274699,
+       "hash_b": 2784392342,
+       "name": "FURNITURE_GROUP_NAME_7",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4210761106,
+       "hash_b": 2209297998,
+       "name": "FURNITURE_GROUP_NAME_8",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 378521552,
+       "hash_b": 3427648576,
+       "name": "FURNITURE_GROUP_NAME_9",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1790770674,
+       "hash_b": 2061405575,
+       "name": "FURNITURE_GROUP_NAME_10",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2627643459,
+       "hash_b": 3850752851,
+       "name": "FURNITURE_GROUP_NAME_11",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Study",
+      "Kitchen",
+      "Bed",
+      "Table",
+      "Bath",
+      "Interior Decoration",
+      "Furniture",
+      "Loungewear",
+      "Garden Furniture"
+     ]
+    }
+   }
+  }
+ }
+}

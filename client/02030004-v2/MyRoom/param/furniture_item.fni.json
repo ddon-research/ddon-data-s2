@@ -1,0 +1,646 @@
+{
+ "class": "rFurnitureItem",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "furniture_item": {
+    "V1": {
+     "records": [
+      {
+       "item_id": 11760,
+       "item_id_name": "Arisen's Desk",
+       "item_id_description": "自室に備え付けられている家具",
+       "layout_id": 1,
+       "om_id": 502930
+      },
+      {
+       "item_id": 13225,
+       "item_id_name": "Mini Table",
+       "item_id_description": "書斎の机に隣接して設置できるミニテーブル",
+       "layout_id": 2,
+       "om_id": 502931
+      },
+      {
+       "item_id": 13226,
+       "item_id_name": "Cabinet",
+       "item_id_description": "書斎に設置できるキャビネット",
+       "layout_id": 3,
+       "om_id": 502932
+      },
+      {
+       "item_id": 13227,
+       "item_id_name": "Crimson Carpet",
+       "item_id_description": "書斎に設置できる深紅の絨毯",
+       "layout_id": 4,
+       "om_id": 502933
+      },
+      {
+       "item_id": 13228,
+       "item_id_name": "単品の椅子〈13228〉",
+       "item_id_description": "",
+       "layout_id": 5,
+       "om_id": 502934
+      },
+      {
+       "item_id": 13229,
+       "item_id_name": "Bookshelves",
+       "item_id_description": "書斎に設置できる本棚",
+       "layout_id": 6,
+       "om_id": 502935
+      },
+      {
+       "item_id": 13230,
+       "item_id_name": "Dining Table",
+       "item_id_description": "自室に備え付けられている家具",
+       "layout_id": 7,
+       "om_id": 502936
+      },
+      {
+       "item_id": 13231,
+       "item_id_name": "Brick Cooking Station",
+       "item_id_description": "キッチンに設置できるレンガ造りの調理設備",
+       "layout_id": 8,
+       "om_id": 502939
+      },
+      {
+       "item_id": 13232,
+       "item_id_name": "Dinner Set",
+       "item_id_description": "キッチンに設置できる食事セット",
+       "layout_id": 9,
+       "om_id": 502937
+      },
+      {
+       "item_id": 13233,
+       "item_id_name": "Lestanian Puppet - Orc",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになったパペット\r\nキッチンのイスに座らせられるサイズ",
+       "layout_id": 10,
+       "om_id": 502955
+      },
+      {
+       "item_id": 13234,
+       "item_id_name": "Lestanian Puppet - Mogok",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになったパペット\r\nキッチンのイスに座らせられるサイズ",
+       "layout_id": 11,
+       "om_id": 502956
+      },
+      {
+       "item_id": 13235,
+       "item_id_name": "Foodstuff Storage Rack",
+       "item_id_description": "キッチンに設置できる食材収納ラック",
+       "layout_id": 12,
+       "om_id": 502938
+      },
+      {
+       "item_id": 13236,
+       "item_id_name": "Cookware Set",
+       "item_id_description": "キッチンに設置できる調理器具セット",
+       "layout_id": 13,
+       "om_id": 502940
+      },
+      {
+       "item_id": 13237,
+       "item_id_name": "Single Bed",
+       "item_id_description": "自室に備え付けられている家具",
+       "layout_id": 14,
+       "om_id": 502941
+      },
+      {
+       "item_id": 13238,
+       "item_id_name": "Gorgeous Bed",
+       "item_id_description": "寝返りをうっても平気なサイズのベッド\r\n天蓋付きのゆったりサイズで安眠を約束してくれる",
+       "layout_id": 14,
+       "om_id": 502942
+      },
+      {
+       "item_id": 13239,
+       "item_id_name": "Lestanian Puppet - Cyclops",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになったパペット\r\nベッドに置くのにちょうど良いサイズ",
+       "layout_id": 15,
+       "om_id": 502943
+      },
+      {
+       "item_id": 13240,
+       "item_id_name": "Lestanian Puppet - Tower",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになったパペット\r\n何段にも積み上げられる絶妙なバランスが持ち味",
+       "layout_id": 34,
+       "om_id": 502957
+      },
+      {
+       "item_id": 13241,
+       "item_id_name": "Moody Lamp - Natural",
+       "item_id_description": "室内を優しい光で照らすルームランプ",
+       "layout_id": 17,
+       "om_id": 502945
+      },
+      {
+       "item_id": 13242,
+       "item_id_name": "Moody Lamp - Ice",
+       "item_id_description": "室内を清涼感のある光で照らすルームランプ",
+       "layout_id": 17,
+       "om_id": 502946
+      },
+      {
+       "item_id": 13243,
+       "item_id_name": "Moody Lamp - Berry",
+       "item_id_description": "室内を明るい光で照らすルームランプ",
+       "layout_id": 17,
+       "om_id": 502947
+      },
+      {
+       "item_id": 13244,
+       "item_id_name": "Table",
+       "item_id_description": "自室に備え付けられている家具",
+       "layout_id": 18,
+       "om_id": 502948
+      },
+      {
+       "item_id": 13245,
+       "item_id_name": "Light Meal Set",
+       "item_id_description": "テーブルに設置できる食事セット",
+       "layout_id": 19,
+       "om_id": 502949
+      },
+      {
+       "item_id": 13246,
+       "item_id_name": "Chest",
+       "item_id_description": "",
+       "layout_id": 20,
+       "om_id": 502950
+      },
+      {
+       "item_id": 13247,
+       "item_id_name": "Lestanian Puppet - Giant Cyclops",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになったパペット\r\nチェストの上に置ける大きめサイズ",
+       "layout_id": 21,
+       "om_id": 502944
+      },
+      {
+       "item_id": 13248,
+       "item_id_name": "Closet",
+       "item_id_description": "チェストの横に設置できるクローゼット",
+       "layout_id": 22,
+       "om_id": 502951
+      },
+      {
+       "item_id": 13251,
+       "item_id_name": "Bath",
+       "item_id_description": "",
+       "layout_id": 25,
+       "om_id": 502953
+      },
+      {
+       "item_id": 13252,
+       "item_id_name": "Bath - Abundance Hot Tub",
+       "item_id_description": "キノザ鉱泉の≪豊穣の泉≫の効能が楽しめるお風呂",
+       "layout_id": 25,
+       "om_id": 502954
+      },
+      {
+       "item_id": 13253,
+       "item_id_name": "Bath - Vitality Hot Tub",
+       "item_id_description": "キノザ鉱泉の≪活力の泉≫の効能が楽しめるお風呂",
+       "layout_id": 25,
+       "om_id": 502958
+      },
+      {
+       "item_id": 13792,
+       "item_id_name": "Bath - Premium Hot Tub",
+       "item_id_description": "キノザ鉱泉の≪豊穣の泉≫と≪活力の泉≫の効能が\r\n一度に楽しめる特別なお風呂",
+       "layout_id": 25,
+       "om_id": 502959
+      },
+      {
+       "item_id": 14248,
+       "item_id_name": "Halloween Carnival",
+       "item_id_description": "トリック・オア・トリート！\r\n室内をハロウィン気分で盛り上げる飾り",
+       "layout_id": 26,
+       "om_id": 503043
+      },
+      {
+       "item_id": 14249,
+       "item_id_name": "Moody Lamp - Pumpkin",
+       "item_id_description": "室内をハッピーな光で照らすルームランプ",
+       "layout_id": 17,
+       "om_id": 503044
+      },
+      {
+       "item_id": 14250,
+       "item_id_name": "Pumpkin Puppet - Giant Cyclops",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになった特殊なパペット\r\nチェストの上に置ける大きめサイズ",
+       "layout_id": 21,
+       "om_id": 503045
+      },
+      {
+       "item_id": 14251,
+       "item_id_name": "Pumpkin Puppet - Cyclops",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになった特殊なパペット\r\nベッドに置くのにちょうど良いサイズ",
+       "layout_id": 15,
+       "om_id": 503046
+      },
+      {
+       "item_id": 14252,
+       "item_id_name": "Pumpkin Carpet",
+       "item_id_description": "書斎に設置できるハロウィンカーペット",
+       "layout_id": 4,
+       "om_id": 503047
+      },
+      {
+       "item_id": 14254,
+       "item_id_name": "1st Anniversary Moody Lamp",
+       "item_id_description": "1周年を祝うルームランプ",
+       "layout_id": 17,
+       "om_id": 503048
+      },
+      {
+       "item_id": 14255,
+       "item_id_name": "1st Anniversary Cake",
+       "item_id_description": "1周年を祝う豪華なケーキ",
+       "layout_id": 19,
+       "om_id": 503049
+      },
+      {
+       "item_id": 14256,
+       "item_id_name": "1st Anniversary Decoration",
+       "item_id_description": "1周年を祝う飾り",
+       "layout_id": 26,
+       "om_id": 503050
+      },
+      {
+       "item_id": 16112,
+       "item_id_name": "Holiday Season Decoration",
+       "item_id_description": "ホリデーシーズンを堪能できる飾り",
+       "layout_id": 26,
+       "om_id": 503052
+      },
+      {
+       "item_id": 16113,
+       "item_id_name": "Christmas Tree",
+       "item_id_description": "クリスマス家具",
+       "layout_id": 27,
+       "om_id": 503053
+      },
+      {
+       "item_id": 16114,
+       "item_id_name": "Little Frost",
+       "item_id_description": "クリスマス家具",
+       "layout_id": 28,
+       "om_id": 503054
+      },
+      {
+       "item_id": 16122,
+       "item_id_name": "Arisen's Loungewear (Type 1)",
+       "item_id_description": "覚者が自室でくつろぐための部屋着",
+       "layout_id": 29,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16123,
+       "item_id_name": "Arisen's Loungewear (Type 2)",
+       "item_id_description": "覚者が自室でくつろぐための部屋着",
+       "layout_id": 29,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16124,
+       "item_id_name": "Arisen's Loungewear (Type 3)",
+       "item_id_description": "覚者が自室でくつろぐための部屋着",
+       "layout_id": 29,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16125,
+       "item_id_name": "Servant's Loungewear (Type 1)",
+       "item_id_description": "パートナーポーンが\r\n自室でくつろぐための部屋着",
+       "layout_id": 30,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16126,
+       "item_id_name": "Servant's Loungewear (Type 2)",
+       "item_id_description": "パートナーポーンが\r\n自室でくつろぐための部屋着",
+       "layout_id": 30,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16127,
+       "item_id_name": "Servant's Loungewear (Type 3)",
+       "item_id_description": "パートナーポーンが\r\n自室でくつろぐための部屋着",
+       "layout_id": 30,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16128,
+       "item_id_name": "Servant's Bathing Clothes (Type 1)",
+       "item_id_description": "パートナーポーンが\r\nお風呂でくつろぐための湯浴み着",
+       "layout_id": 31,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16129,
+       "item_id_name": "Servant's Bathing Clothes (Type 2)",
+       "item_id_description": "パートナーポーンが\r\nお風呂でくつろぐための湯浴み着",
+       "layout_id": 31,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16130,
+       "item_id_name": "Servant's Bathing Clothes (Type 3)",
+       "item_id_description": "パートナーポーンが\r\nお風呂でくつろぐための湯浴み着",
+       "layout_id": 31,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16131,
+       "item_id_name": "Servant's Sleepwear (Type 1)",
+       "item_id_description": "パートナーポーンが\r\nベッドでくつろぐための寝巻き",
+       "layout_id": 32,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16132,
+       "item_id_name": "Servant's Sleepwear (Type 2)",
+       "item_id_description": "パートナーポーンが\r\nベッドでくつろぐための寝巻き",
+       "layout_id": 32,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16133,
+       "item_id_name": "Servant's Sleepwear (Type 3)",
+       "item_id_description": "パートナーポーンが\r\nベッドでくつろぐための寝巻き",
+       "layout_id": 32,
+       "om_id": 999999
+      },
+      {
+       "item_id": 16134,
+       "item_id_name": "Jukebox",
+       "item_id_description": "シークレットアビリティを\r\n再生することができる家具",
+       "layout_id": 3,
+       "om_id": 503051
+      },
+      {
+       "item_id": 16167,
+       "item_id_name": "Room Light - Chandelier",
+       "item_id_description": "シャンデリアタイプのルームライト",
+       "layout_id": 35,
+       "om_id": 503104
+      },
+      {
+       "item_id": 16168,
+       "item_id_name": "Room Light - Sunrise",
+       "item_id_description": "明るいタイプのルームライト",
+       "layout_id": 35,
+       "om_id": 503105
+      },
+      {
+       "item_id": 16169,
+       "item_id_name": "Room Light - Ocean",
+       "item_id_description": "クールなタイプのルームライト",
+       "layout_id": 35,
+       "om_id": 503106
+      },
+      {
+       "item_id": 16170,
+       "item_id_name": "Elegant Carpet",
+       "item_id_description": "書斎に設置できる\r\nエレガントなカーペット",
+       "layout_id": 4,
+       "om_id": 502990
+      },
+      {
+       "item_id": 16171,
+       "item_id_name": "Exotic Carpet",
+       "item_id_description": "書斎に設置できる\r\nエキゾチックなカーペット",
+       "layout_id": 4,
+       "om_id": 502991
+      },
+      {
+       "item_id": 16172,
+       "item_id_name": "Gorgeous Carpet",
+       "item_id_description": "書斎に設置できる\r\nゴージャスなカーペット",
+       "layout_id": 4,
+       "om_id": 502992
+      },
+      {
+       "item_id": 16173,
+       "item_id_name": "Classic Carpet",
+       "item_id_description": "書斎に設置できる\r\nクラシックなカーペット",
+       "layout_id": 4,
+       "om_id": 502993
+      },
+      {
+       "item_id": 16174,
+       "item_id_name": "風格のある机〈16174〉",
+       "item_id_description": "風格のある者が座るにふさわしい\r\n椅子を備えた家具",
+       "layout_id": 1,
+       "om_id": 503113
+      },
+      {
+       "item_id": 16175,
+       "item_id_name": "Dining Table - Rose",
+       "item_id_description": "情熱的な色のダイニングテーブル",
+       "layout_id": 7,
+       "om_id": 503108
+      },
+      {
+       "item_id": 16176,
+       "item_id_name": "Dining Table - Ocean",
+       "item_id_description": "神秘的な色のダイニングテーブル",
+       "layout_id": 7,
+       "om_id": 503109
+      },
+      {
+       "item_id": 16177,
+       "item_id_name": "Dining - Flower Pot",
+       "item_id_description": "ダイニングを彩るフラワーポット",
+       "layout_id": 36,
+       "om_id": 503107
+      },
+      {
+       "item_id": 16178,
+       "item_id_name": "Gorgeous Bed - Ice",
+       "item_id_description": "寝返りをうっても平気なサイズのベッド\r\n天蓋付きのゆったりサイズで安眠を約束してくれる",
+       "layout_id": 14,
+       "om_id": 503100
+      },
+      {
+       "item_id": 16179,
+       "item_id_name": "Gorgeous Bed - Berry",
+       "item_id_description": "寝返りをうっても平気なサイズのベッド\r\n天蓋付きのゆったりサイズで安眠を約束してくれる",
+       "layout_id": 14,
+       "om_id": 503102
+      },
+      {
+       "item_id": 16180,
+       "item_id_name": "Gorgeous Bed - Mint",
+       "item_id_description": "寝返りをうっても平気なサイズのベッド\r\n天蓋付きのゆったりサイズで安眠を約束してくれる",
+       "layout_id": 14,
+       "om_id": 503101
+      },
+      {
+       "item_id": 16181,
+       "item_id_name": "Puppet - Mandragora",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになったパペット\r\nベッドに置くのにちょうど良いサイズ",
+       "layout_id": 15,
+       "om_id": 503114
+      },
+      {
+       "item_id": 16182,
+       "item_id_name": "Puppet - Giant Mandragora",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになったパペット\r\nチェストの上に置ける大きめサイズ",
+       "layout_id": 21,
+       "om_id": 503115
+      },
+      {
+       "item_id": 16183,
+       "item_id_name": "パペット・埋もれマンドラゴラ大〈16183〉",
+       "item_id_description": "レスタニアの職人の協力によって\r\n作成できるようになったパペット\r\nチェストの上に置ける大きめサイズ",
+       "layout_id": 21,
+       "om_id": 503116
+      },
+      {
+       "item_id": 16184,
+       "item_id_name": "Sealed Crystal Tree",
+       "item_id_description": "フィンダム拠点に設置されている\r\nモノリスのレプリカ",
+       "layout_id": 27,
+       "om_id": 522661
+      },
+      {
+       "item_id": 16185,
+       "item_id_name": "解放された樹晶〈16185〉",
+       "item_id_description": "フィンダム拠点に設置されている\r\nモノリスのレプリカだが強力な力が宿っている",
+       "layout_id": 27,
+       "om_id": 522662
+      },
+      {
+       "item_id": 16186,
+       "item_id_name": "Moody Lamp - Mint",
+       "item_id_description": "室内を安らぐ光で照らすルームランプ",
+       "layout_id": 17,
+       "om_id": 503103
+      },
+      {
+       "item_id": 16187,
+       "item_id_name": "Table - Rose",
+       "item_id_description": "情熱的な色のテーブル",
+       "layout_id": 18,
+       "om_id": 503111
+      },
+      {
+       "item_id": 16188,
+       "item_id_name": "Table - Ocean",
+       "item_id_description": "神秘的な色のテーブル",
+       "layout_id": 18,
+       "om_id": 503112
+      },
+      {
+       "item_id": 16190,
+       "item_id_name": "Table - Flower Pot",
+       "item_id_description": "テーブルを彩るフラワーポット",
+       "layout_id": 37,
+       "om_id": 503110
+      },
+      {
+       "item_id": 16727,
+       "item_id_name": "Lestania Weather Forecast",
+       "item_id_description": "レスタニア天気予報",
+       "layout_id": 38,
+       "om_id": 522980
+      },
+      {
+       "item_id": 16745,
+       "item_id_name": "Valentine Carpet",
+       "item_id_description": "ハートがかわいいカーペット",
+       "layout_id": 4,
+       "om_id": 503173
+      },
+      {
+       "item_id": 16746,
+       "item_id_name": "White Carpet",
+       "item_id_description": "ハートがかわいいカーペット",
+       "layout_id": 4,
+       "om_id": 503178
+      },
+      {
+       "item_id": 16747,
+       "item_id_name": "Valentine Angel",
+       "item_id_description": "エンジェルがアクセントのハッピーな飾り",
+       "layout_id": 26,
+       "om_id": 503180
+      },
+      {
+       "item_id": 16748,
+       "item_id_name": "White Angel",
+       "item_id_description": "エンジェルがアクセントのハッピーな飾り",
+       "layout_id": 26,
+       "om_id": 503181
+      },
+      {
+       "item_id": 16749,
+       "item_id_name": "Dining Table - Bitter",
+       "item_id_description": "ビターな色合いのダイニングテーブル",
+       "layout_id": 7,
+       "om_id": 503174
+      },
+      {
+       "item_id": 16750,
+       "item_id_name": "Dining Table - White",
+       "item_id_description": "スィートな色合いのダイニングテーブル",
+       "layout_id": 7,
+       "om_id": 503179
+      },
+      {
+       "item_id": 16751,
+       "item_id_name": "Valentine Cushion",
+       "item_id_description": "ハートがかわいいクッション",
+       "layout_id": 15,
+       "om_id": 503172
+      },
+      {
+       "item_id": 16752,
+       "item_id_name": "White Cushion",
+       "item_id_description": "ハートがかわいいクッション",
+       "layout_id": 15,
+       "om_id": 503177
+      },
+      {
+       "item_id": 16753,
+       "item_id_name": "Moody Lamp - Valentine",
+       "item_id_description": "ハートがかわいいシェードランプ",
+       "layout_id": 17,
+       "om_id": 503171
+      },
+      {
+       "item_id": 16754,
+       "item_id_name": "Moody Lamp - White",
+       "item_id_description": "ハートがかわいいシェードランプ",
+       "layout_id": 17,
+       "om_id": 503176
+      },
+      {
+       "item_id": 16755,
+       "item_id_name": "Chocolate Fountain",
+       "item_id_description": "マンドラゴラが添えられた\r\nチョコレートファウンテン",
+       "layout_id": 19,
+       "om_id": 503170
+      },
+      {
+       "item_id": 16756,
+       "item_id_name": "White Fountain",
+       "item_id_description": "マンドラゴラが添えられた\r\nホワイトチョコレートファウンテン",
+       "layout_id": 19,
+       "om_id": 503175
+      },
+      {
+       "item_id": 17105,
+       "item_id_name": "PlayStation® Awards Trophy",
+       "item_id_description": "DDON was awarded\r\na commemorative trophy.",
+       "layout_id": 27,
+       "om_id": 503055
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,394 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 19911,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 68,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 524104,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19912,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 69,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 524114,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19913,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 70,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 524115,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19914,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 71,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 524116,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19915,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 72,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 524117,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19916,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 73,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 524118,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19917,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 74,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 524119,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20132,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 74,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 532370,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20136,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 74,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 532400,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20130,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 78,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 531276,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20141,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 78,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 532415,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20142,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 78,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 532416,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19918,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 75,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 524120,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19919,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 76,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 524121,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19870,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 523102,
+         "gmd_index": 14,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20134,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 532375,
+         "gmd_index": 15,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 19871,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 523103,
+         "gmd_index": 16,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20147,
+       "npc_id": 5118,
+       "npc_id_name": "クラン自分ポーン_ノーマル〈1003〉",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 532417,
+         "gmd_index": 17,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

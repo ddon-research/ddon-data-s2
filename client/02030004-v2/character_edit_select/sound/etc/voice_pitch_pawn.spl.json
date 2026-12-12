@@ -1,0 +1,124 @@
+{
+ "class": "rSndPitchLimit",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "snd_pitch_limit": {
+    "V1": {
+     "records": [
+      {
+       "voice_type": 1,
+       "sex": 0,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 2,
+       "sex": 0,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 3,
+       "sex": 0,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 4,
+       "sex": 0,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 5,
+       "sex": 0,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 6,
+       "sex": 0,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 7,
+       "sex": 0,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 1,
+       "sex": 1,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 2,
+       "sex": 1,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 3,
+       "sex": 1,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 4,
+       "sex": 1,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 5,
+       "sex": 1,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 6,
+       "sex": 1,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 7,
+       "sex": 1,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 8,
+       "sex": 0,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 9,
+       "sex": 0,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 8,
+       "sex": 1,
+       "limit_upper": 120,
+       "limit_downer": -120
+      },
+      {
+       "voice_type": 9,
+       "sex": 1,
+       "limit_upper": 120,
+       "limit_downer": -120
+      }
+     ]
+    }
+   }
+  }
+ }
+}

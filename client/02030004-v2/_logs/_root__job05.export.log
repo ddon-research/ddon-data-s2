@@ -1,0 +1,20 @@
+enriched	204
+class	rAdjustParam	1
+class	rCameraParamList	1
+class	rEffectAnim	16
+class	rEffectList	51
+class	rEffectProvider	1
+class	rJumpParamTbl	1
+class	rMagicChantParam	1
+class	rMaterial	8
+class	rModel	8
+class	rMotionList	2
+class	rMotionParam	2
+class	rObjCollision	1
+class	rShlParamList	1
+class	rSoundBank	4
+class	rSoundRequest	1
+class	rSoundSourceMSADPCM	26
+class	rStaminaDecTbl	1
+class	rTexture	42
+exported	168

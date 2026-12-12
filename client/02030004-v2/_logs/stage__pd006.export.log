@@ -1,0 +1,19 @@
+enriched	23290
+unnamed	quest	0	2	pd006_00\scr\pd\pd006\etc\pd006_00m00n_p03.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+class	rCollision	40
+class	rEffectAnim	40
+class	rEffectList	18
+class	rEffectProvider	20
+class	rLayout	64
+class	rMaterial	52
+class	rModel	52
+class	rNavigationMesh	20
+class	rScheduler	40
+class	rSoundAreaInfo	20
+class	rSoundBank	88
+class	rSoundRequest	68
+class	rSoundSequenceSe	4
+class	rSoundSourceMSADPCM	984
+class	rTexture	900
+class	rZone	106
+exported	2516

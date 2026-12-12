@@ -1,0 +1,944 @@
+{
+ "class": "rFieldAreaAdjoinList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_adjoin_list": {
+    "V2": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "adjoins": [
+      {
+       "destination_stage_no": 910,
+       "destination_stage_no_name": "Protectors' Hut",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 910,
+       "next_stage_no_name": "Protectors' Hut",
+       "next_stage_no_area_name": "Elan Water Grove",
+       "positions": [
+        {
+         "pos": [-52759.297, 6193.7007, 55389.992],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 920,
+       "destination_stage_no_name": "Morfall Centrum",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 920,
+       "next_stage_no_name": "Morfall Centrum",
+       "next_stage_no_area_name": "Morrow Forest",
+       "positions": [
+        {
+         "pos": [-61000.0, -350.0, -33000.0],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 930,
+       "destination_stage_no_name": "Dana Centrum",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 930,
+       "next_stage_no_name": "Dana Centrum",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-46500.0, -350.0, -15550.0],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 860,
+       "destination_stage_no_name": "Farana Ruins",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 860,
+       "next_stage_no_name": "Farana Ruins",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-16950.076, 3900.8394, 39688.86],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 861,
+       "destination_stage_no_name": "聖河の遺跡〈367〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 861,
+       "next_stage_no_name": "聖河の遺跡〈367〉",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-23950.945, 488.922, -26962.85],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 862,
+       "destination_stage_no_name": "Nebula Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 862,
+       "next_stage_no_name": "Nebula Temple",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [17103.0, 3198.0, -40202.0],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 863,
+       "destination_stage_no_name": "アンビュロス大遺跡 〈369〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 863,
+       "next_stage_no_name": "アンビュロス大遺跡 〈369〉",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [37683.0, 7602.0, -79188.0],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 433,
+       "destination_stage_no_name": "Shadolean Great Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 433,
+       "next_stage_no_name": "Shadolean Great Temple",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [54680.098, 2242.8276, -75792.93],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 432,
+       "destination_stage_no_name": "Shadolean Great Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 432,
+       "next_stage_no_name": "Shadolean Great Temple",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [54680.098, 2242.8276, -75792.93],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 921,
+       "destination_stage_no_name": "Grindua Centrum",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 921,
+       "next_stage_no_name": "Grindua Centrum",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [18332.7, 953.3, -52195.2],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 950,
+       "destination_stage_no_name": "Sauzanel Infected Woods",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 950,
+       "next_stage_no_name": "Sauzanel Infected Woods",
+       "next_stage_no_area_name": "Morrow Forest",
+       "positions": [
+        {
+         "pos": [-74259.76, 2019.1106, -57155.81],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 434,
+       "destination_stage_no_name": "聖雫の間〈379〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 434,
+       "next_stage_no_name": "聖雫の間〈379〉",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [7967.308, 773.5647, -96716.04],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 435,
+       "destination_stage_no_name": "精霊竜のねぐら〈380〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 880,
+       "destination_stage_no_name": "始まりの洞〈382〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 881,
+       "destination_stage_no_name": "始まりの洞〈383〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 882,
+       "destination_stage_no_name": "始まりの洞　集いの間　〈384〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 883,
+       "destination_stage_no_name": "Vegasa Corridor",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 884,
+       "destination_stage_no_name": "Valtable Hall",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 885,
+       "destination_stage_no_name": "追憶の枝〈387〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 886,
+       "destination_stage_no_name": "懐旧の枝〈388〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 887,
+       "destination_stage_no_name": "悔恨の枝〈389〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 888,
+       "destination_stage_no_name": "静慮の枝〈390〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 901,
+       "destination_stage_no_name": "知恵の小塔〈397〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 901,
+       "next_stage_no_name": "知恵の小塔〈397〉",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-4813.54, 2730.3718, -11958.792],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-4388.2383, 6355.371, -11998.671],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 905,
+       "destination_stage_no_name": "イヴァノスの塔〈400〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 905,
+       "next_stage_no_name": "イヴァノスの塔〈400〉",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [16098.334, 8229.5205, -89111.26],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [15896.241, 11854.5205, -89473.31],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 911,
+       "destination_stage_no_name": "Spirit Arts Hut",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 911,
+       "next_stage_no_name": "Spirit Arts Hut",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-51150.0, 3100.0, -12900.0],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 912,
+       "destination_stage_no_name": "緑夜の庵〈402〉",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 912,
+       "next_stage_no_name": "緑夜の庵〈402〉",
+       "next_stage_no_area_name": "Morrow Forest",
+       "positions": [
+        {
+         "pos": [-92362.336, 4775.589, -81680.19],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 951,
+       "destination_stage_no_name": "ノーザナス侵林〈403〉",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 951,
+       "next_stage_no_name": "ノーザナス侵林〈403〉",
+       "next_stage_no_area_name": "Morrow Forest",
+       "positions": [
+        {
+         "pos": [-55742.875, 1517.7888, -79068.195],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 952,
+       "destination_stage_no_name": "ディプニエ大侵林〈404〉",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 952,
+       "next_stage_no_name": "ディプニエ大侵林〈404〉",
+       "next_stage_no_area_name": "Morrow Forest",
+       "positions": [
+        {
+         "pos": [-91016.39, 1835.5858, -63463.03],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 810,
+       "destination_stage_no_name": "Manun Village",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 810,
+       "next_stage_no_name": "Manun Village",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [35372.35, 5634.6445, 29893.678],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 811,
+       "next_stage_no": 811,
+       "positions": [
+        {
+         "pos": [30774.96, 1577.0924, 45561.273],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 812,
+       "destination_stage_no_name": "Danandell Cave",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-24463.613, -85.519684, -9421.293],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 813,
+       "destination_stage_no_name": "Path to Morrow",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 813,
+       "next_stage_no_name": "Path to Morrow",
+       "next_stage_no_area_name": "Elan Water Grove",
+       "positions": [
+        {
+         "pos": [-98734.875, 3166.559, 5632.582],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-91822.19, 408.1286, -20810.47],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 814,
+       "destination_stage_no_name": "Dancing Rainbow Cave",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 814,
+       "next_stage_no_name": "Dancing Rainbow Cave",
+       "next_stage_no_area_name": "Elan Water Grove",
+       "positions": [
+        {
+         "pos": [-105036.55, 3839.0234, 35809.93],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-105016.95, 5547.158, 22375.326],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 815,
+       "destination_stage_no_name": "Jungle Limestone Caves",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 815,
+       "next_stage_no_name": "Jungle Limestone Caves",
+       "next_stage_no_area_name": "Elan Water Grove",
+       "positions": [
+        {
+         "pos": [-78381.74, 6649.8433, 79058.27],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 816,
+       "destination_stage_no_name": "侵鬼の洞穴〈417〉",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 816,
+       "next_stage_no_name": "侵鬼の洞穴〈417〉",
+       "next_stage_no_area_name": "Morrow Forest",
+       "positions": [
+        {
+         "pos": [-88742.8, 1659.0165, -28800.957],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 817,
+       "destination_stage_no_name": "Morrow Cavern",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 817,
+       "next_stage_no_name": "Morrow Cavern",
+       "next_stage_no_area_name": "Morrow Forest",
+       "positions": [
+        {
+         "pos": [-102263.875, 6054.647, -33948.445],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 826,
+       "destination_stage_no_name": "ダナウィンの挑堂〈419〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 826,
+       "next_stage_no_name": "ダナウィンの挑堂〈419〉",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-64860.887, 1359.0724, -9814.03],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 827,
+       "destination_stage_no_name": "Magusas Ancient Watercourse",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 827,
+       "next_stage_no_name": "Magusas Ancient Watercourse",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [21263.0, 3600.0, 13162.0],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 829,
+       "destination_stage_no_name": "ハディン地下古道〈422〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 829,
+       "next_stage_no_name": "ハディン地下古道〈422〉",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [20713.287, 1315.2, -79352.445],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 844,
+       "destination_stage_no_name": "Wisteria Arbor Withering Well",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 844,
+       "next_stage_no_name": "Wisteria Arbor Withering Well",
+       "next_stage_no_area_name": "Elan Water Grove",
+       "positions": [
+        {
+         "pos": [-88405.72, 6798.3804, 53484.992],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 865,
+       "destination_stage_no_name": "Grinmel Ruins",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 865,
+       "next_stage_no_name": "Grinmel Ruins",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [44910.7, 2251.0, -47334.9],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 913,
+       "destination_stage_no_name": "ダナ族長の家〈434〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 913,
+       "next_stage_no_name": "ダナ族長の家〈434〉",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-41000.0, 170.0, -16950.0],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 914,
+       "destination_stage_no_name": "Morfall Chieftan's Home",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 914,
+       "next_stage_no_name": "Morfall Chieftan's Home",
+       "next_stage_no_area_name": "Morrow Forest",
+       "positions": [
+        {
+         "pos": [-59758.7, -200.0, -38832.2],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 818,
+       "destination_stage_no_name": "Elan Quarry Cave",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 818,
+       "next_stage_no_name": "Elan Quarry Cave",
+       "next_stage_no_area_name": "Elan Water Grove",
+       "positions": [
+        {
+         "pos": [-55777.984, 7995.0933, 46204.01],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 831,
+       "destination_stage_no_name": "タラーテ集水路〈440〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 831,
+       "next_stage_no_name": "タラーテ集水路〈440〉",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [34449.73, 11749.772, 39560.637],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 866,
+       "destination_stage_no_name": "古代地下宮〈448〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 866,
+       "next_stage_no_name": "古代地下宮〈448〉",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [535.87915, 4175.0, -49324.53],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 819,
+       "destination_stage_no_name": "旧船頭寄合所〈451〉",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 819,
+       "next_stage_no_name": "旧船頭寄合所〈451〉",
+       "next_stage_no_area_name": "Elan Water Grove",
+       "positions": [
+        {
+         "pos": [-74304.62, 3665.6038, 15789.649],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 847,
+       "destination_stage_no_name": "タラーテ集水路〈454〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 831,
+       "next_stage_no_name": "タラーテ集水路〈440〉",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [34449.73, 11749.772, 39560.637],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 439,
+       "destination_stage_no_name": "Shadolean Great Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 439,
+       "next_stage_no_name": "Shadolean Great Temple",
+       "next_stage_no_area_name": "Kingal Canyon",
+       "positions": [
+        {
+         "pos": [54680.098, 2242.8276, -75792.93],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      },
+      {
+       "destination_stage_no": 890,
+       "destination_stage_no_name": "始まりの洞〈472〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 883,
+       "next_stage_no_name": "Vegasa Corridor",
+       "next_stage_no_area_name": "Farana Plains",
+       "positions": [
+        {
+         "pos": [-10618.7295, 1285.9999, -35606.094],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-11511.217, 1458.4999, -63613.137],
+         "quest_id": 0,
+         "flag_id": 0
+        },
+        {
+         "pos": [-37495.125, 261.4999, -51995.77],
+         "quest_id": 0,
+         "flag_id": 0
+        }
+       ],
+       "priority": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

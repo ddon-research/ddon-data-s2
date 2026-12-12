@@ -1,0 +1,80 @@
+{
+ "class": "rCraftCapPass",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "craft_cap_pass": {
+    "V2": {
+     "records": [
+      {
+       "recipe_id": 1406,
+       "start_lv": 8,
+       "lv_cap": 16,
+       "ver": 100,
+       "round": 1,
+       "type_": 1
+      },
+      {
+       "recipe_id": 1488,
+       "start_lv": 16,
+       "lv_cap": 21,
+       "ver": 110,
+       "round": 2,
+       "type_": 1
+      },
+      {
+       "recipe_id": 1490,
+       "start_lv": 21,
+       "lv_cap": 26,
+       "ver": 120,
+       "round": 3,
+       "type_": 1
+      },
+      {
+       "recipe_id": 1523,
+       "start_lv": 26,
+       "lv_cap": 31,
+       "ver": 130,
+       "round": 4,
+       "type_": 1
+      },
+      {
+       "recipe_id": 1841,
+       "start_lv": 31,
+       "lv_cap": 36,
+       "ver": 200,
+       "round": 5,
+       "type_": 1
+      },
+      {
+       "recipe_id": 1903,
+       "start_lv": 36,
+       "lv_cap": 41,
+       "ver": 210,
+       "round": 6,
+       "type_": 1
+      },
+      {
+       "recipe_id": 2282,
+       "start_lv": 41,
+       "lv_cap": 46,
+       "ver": 220,
+       "round": 7,
+       "type_": 1
+      },
+      {
+       "recipe_id": 2283,
+       "start_lv": 46,
+       "lv_cap": 51,
+       "ver": 230,
+       "round": 8,
+       "type_": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

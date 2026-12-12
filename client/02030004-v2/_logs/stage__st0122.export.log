@@ -1,0 +1,44 @@
+enriched	8548
+unnamed	quest	0	173	lot\st0122_00m00n\scr\st0122\etc\st0122_00m00n_p21.lot	data.class.stage_layout.V117.records[0].info.OmWarp.text_quest_no
+unnamed	quest	70022001	4	lot\st0122_00m00n\scr\st0122\etc\st0122_00m00n_p02.lot	data.class.stage_layout.V117.records[0].info.OmBlock.quest_id
+unnamed	item	0	6	lot\st0122_10m25n\scr\st0122\etc\st0122_10m25n_p237.lot	data.class.stage_layout.V117.records[0].info.OmCtrl.key_item_no
+unnamed	npc	0	2	st0122\ui\00_message\examine_message\stage\stage_examine_st0122.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	message	0	1	st0122\ui\00_message\examine_message\stage\stage_examine_st0122.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	1	st0122\ui\00_message\examine_message\stage\stage_examine_st0122.mss	data.class.msg_set.V3.groups[1].messages[0].gmd_index
+class	rCollision	140
+class	rEffectAnim	5
+class	rEffectList	7
+class	rEffectProvider	1
+class	rGUIMessage	1
+class	rGrass	6
+class	rLayout	350
+class	rLayoutGroupParamList	5
+class	rLocationData	1
+class	rMaterial	21
+class	rModel	21
+class	rMsgSet	1
+class	rNavigationMesh	1
+class	rPlantTree	1
+class	rRenderTargetTexture	2
+class	rScenario	11
+class	rScheduler	5
+class	rSky	1
+class	rSoundAreaInfo	1
+class	rSoundBank	22
+class	rSoundRequest	20
+class	rSoundReverb	1
+class	rSoundSequenceSe	9
+class	rSoundSourceMSADPCM	271
+class	rSoundStreamRequest	2
+class	rStageInfo	1
+class	rStageJoint	1
+class	rStarCatalog	1
+class	rStartPos	1
+class	rTexture	102
+class	rWeatherEffectParam	3
+class	rWeatherFogInfo	3
+class	rWeatherParamEfcInfo	1
+class	rWeatherParamInfoTbl	1
+class	rWeatherStageInfo	1
+class	rZone	8
+exported	1029

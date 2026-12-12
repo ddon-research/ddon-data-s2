@@ -1,0 +1,54 @@
+enriched	5175
+unnamed	quest	0	71	lot\st0406_00m00n\scr\st0406\etc\st0406_00m00n_p20.lot	data.class.stage_layout.V117.records[4].info.OmWarp.text_quest_no
+unnamed	npc	0	7	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	message	0	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[0].messages[1].gmd_index
+unnamed	message	2	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[0].messages[2].gmd_index
+unnamed	message	3	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[1].messages[0].gmd_index
+unnamed	message	4	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[1].messages[1].gmd_index
+unnamed	message	5	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[1].messages[2].gmd_index
+unnamed	message	6	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[1].messages[3].gmd_index
+unnamed	message	7	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[1].messages[4].gmd_index
+unnamed	message	8	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[2].messages[0].gmd_index
+unnamed	message	9	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[2].messages[1].gmd_index
+unnamed	message	10	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[2].messages[2].gmd_index
+unnamed	message	11	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[2].messages[3].gmd_index
+unnamed	message	12	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[2].messages[4].gmd_index
+unnamed	message	13	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[3].messages[0].gmd_index
+unnamed	message	14	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[3].messages[1].gmd_index
+unnamed	message	15	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[4].messages[0].gmd_index
+unnamed	message	16	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[4].messages[1].gmd_index
+unnamed	message	17	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[4].messages[2].gmd_index
+unnamed	message	18	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[5].messages[0].gmd_index
+unnamed	message	19	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[5].messages[1].gmd_index
+unnamed	message	20	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[6].messages[0].gmd_index
+unnamed	message	21	1	st0406\ui\00_message\examine_message\stage\stage_examine_st0406.mss	data.class.msg_set.V3.groups[6].messages[1].gmd_index
+class	rCollision	2
+class	rEffectAnim	5
+class	rEffectList	12
+class	rEffectProvider	1
+class	rEffectStrip	1
+class	rGUIMessage	1
+class	rLayout	61
+class	rLayoutGroupParamList	4
+class	rLocationData	1
+class	rMaterial	20
+class	rModel	20
+class	rMsgSet	1
+class	rNavigationMesh	1
+class	rScenario	1
+class	rScheduler	5
+class	rSoundAreaInfo	1
+class	rSoundBank	11
+class	rSoundRequest	9
+class	rSoundReverb	1
+class	rSoundSequenceSe	1
+class	rSoundSourceMSADPCM	120
+class	rSoundStreamRequest	2
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	46
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	8
+exported	339

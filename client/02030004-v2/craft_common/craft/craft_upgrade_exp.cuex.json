@@ -1,0 +1,34 @@
+{
+ "class": "rCraftUpGradeExp",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "craft_up_grade_exp": {
+    "V1": {
+     "records": [
+      {
+       "exp_max": 0
+      },
+      {
+       "exp_max": 350
+      },
+      {
+       "exp_max": 700
+      },
+      {
+       "exp_max": 1000
+      },
+      {
+       "exp_max": 1500
+      },
+      {
+       "exp_max": 800
+      }
+     ]
+    }
+   }
+  }
+ }
+}

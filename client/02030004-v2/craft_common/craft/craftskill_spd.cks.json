@@ -1,0 +1,500 @@
+{
+ "class": "rCraftSkillSpd",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "craft_skill_spd": {
+    "V3": {
+     "records": [
+      {
+       "spd_rate1": 1000,
+       "spd_rate2": 995
+      },
+      {
+       "spd_rate1": 992,
+       "spd_rate2": 990
+      },
+      {
+       "spd_rate1": 989,
+       "spd_rate2": 985
+      },
+      {
+       "spd_rate1": 979,
+       "spd_rate2": 980
+      },
+      {
+       "spd_rate1": 969,
+       "spd_rate2": 975
+      },
+      {
+       "spd_rate1": 958,
+       "spd_rate2": 970
+      },
+      {
+       "spd_rate1": 948,
+       "spd_rate2": 965
+      },
+      {
+       "spd_rate1": 938,
+       "spd_rate2": 960
+      },
+      {
+       "spd_rate1": 927,
+       "spd_rate2": 955
+      },
+      {
+       "spd_rate1": 917,
+       "spd_rate2": 950
+      },
+      {
+       "spd_rate1": 907,
+       "spd_rate2": 945
+      },
+      {
+       "spd_rate1": 897,
+       "spd_rate2": 940
+      },
+      {
+       "spd_rate1": 886,
+       "spd_rate2": 935
+      },
+      {
+       "spd_rate1": 876,
+       "spd_rate2": 930
+      },
+      {
+       "spd_rate1": 866,
+       "spd_rate2": 925
+      },
+      {
+       "spd_rate1": 855,
+       "spd_rate2": 920
+      },
+      {
+       "spd_rate1": 845,
+       "spd_rate2": 915
+      },
+      {
+       "spd_rate1": 835,
+       "spd_rate2": 910
+      },
+      {
+       "spd_rate1": 824,
+       "spd_rate2": 905
+      },
+      {
+       "spd_rate1": 814,
+       "spd_rate2": 900
+      },
+      {
+       "spd_rate1": 804,
+       "spd_rate2": 895
+      },
+      {
+       "spd_rate1": 794,
+       "spd_rate2": 890
+      },
+      {
+       "spd_rate1": 783,
+       "spd_rate2": 885
+      },
+      {
+       "spd_rate1": 773,
+       "spd_rate2": 880
+      },
+      {
+       "spd_rate1": 763,
+       "spd_rate2": 875
+      },
+      {
+       "spd_rate1": 752,
+       "spd_rate2": 870
+      },
+      {
+       "spd_rate1": 742,
+       "spd_rate2": 865
+      },
+      {
+       "spd_rate1": 732,
+       "spd_rate2": 860
+      },
+      {
+       "spd_rate1": 721,
+       "spd_rate2": 855
+      },
+      {
+       "spd_rate1": 711,
+       "spd_rate2": 850
+      },
+      {
+       "spd_rate1": 700,
+       "spd_rate2": 839
+      },
+      {
+       "spd_rate1": 696,
+       "spd_rate2": 828
+      },
+      {
+       "spd_rate1": 693,
+       "spd_rate2": 817
+      },
+      {
+       "spd_rate1": 690,
+       "spd_rate2": 806
+      },
+      {
+       "spd_rate1": 686,
+       "spd_rate2": 795
+      },
+      {
+       "spd_rate1": 683,
+       "spd_rate2": 784
+      },
+      {
+       "spd_rate1": 680,
+       "spd_rate2": 773
+      },
+      {
+       "spd_rate1": 676,
+       "spd_rate2": 762
+      },
+      {
+       "spd_rate1": 673,
+       "spd_rate2": 751
+      },
+      {
+       "spd_rate1": 670,
+       "spd_rate2": 740
+      },
+      {
+       "spd_rate1": 667,
+       "spd_rate2": 729
+      },
+      {
+       "spd_rate1": 663,
+       "spd_rate2": 718
+      },
+      {
+       "spd_rate1": 660,
+       "spd_rate2": 707
+      },
+      {
+       "spd_rate1": 657,
+       "spd_rate2": 696
+      },
+      {
+       "spd_rate1": 653,
+       "spd_rate2": 685
+      },
+      {
+       "spd_rate1": 650,
+       "spd_rate2": 674
+      },
+      {
+       "spd_rate1": 647,
+       "spd_rate2": 663
+      },
+      {
+       "spd_rate1": 643,
+       "spd_rate2": 652
+      },
+      {
+       "spd_rate1": 640,
+       "spd_rate2": 641
+      },
+      {
+       "spd_rate1": 637,
+       "spd_rate2": 630
+      },
+      {
+       "spd_rate1": 634,
+       "spd_rate2": 619
+      },
+      {
+       "spd_rate1": 630,
+       "spd_rate2": 608
+      },
+      {
+       "spd_rate1": 627,
+       "spd_rate2": 597
+      },
+      {
+       "spd_rate1": 624,
+       "spd_rate2": 586
+      },
+      {
+       "spd_rate1": 620,
+       "spd_rate2": 575
+      },
+      {
+       "spd_rate1": 617,
+       "spd_rate2": 564
+      },
+      {
+       "spd_rate1": 614,
+       "spd_rate2": 553
+      },
+      {
+       "spd_rate1": 610,
+       "spd_rate2": 542
+      },
+      {
+       "spd_rate1": 607,
+       "spd_rate2": 531
+      },
+      {
+       "spd_rate1": 604,
+       "spd_rate2": 520
+      },
+      {
+       "spd_rate1": 601,
+       "spd_rate2": 509
+      },
+      {
+       "spd_rate1": 597,
+       "spd_rate2": 498
+      },
+      {
+       "spd_rate1": 594,
+       "spd_rate2": 487
+      },
+      {
+       "spd_rate1": 591,
+       "spd_rate2": 476
+      },
+      {
+       "spd_rate1": 587,
+       "spd_rate2": 465
+      },
+      {
+       "spd_rate1": 584,
+       "spd_rate2": 454
+      },
+      {
+       "spd_rate1": 581,
+       "spd_rate2": 443
+      },
+      {
+       "spd_rate1": 577,
+       "spd_rate2": 432
+      },
+      {
+       "spd_rate1": 574,
+       "spd_rate2": 421
+      },
+      {
+       "spd_rate1": 571,
+       "spd_rate2": 410
+      },
+      {
+       "spd_rate1": 568,
+       "spd_rate2": 399
+      },
+      {
+       "spd_rate1": 564,
+       "spd_rate2": 388
+      },
+      {
+       "spd_rate1": 561,
+       "spd_rate2": 377
+      },
+      {
+       "spd_rate1": 558,
+       "spd_rate2": 366
+      },
+      {
+       "spd_rate1": 554,
+       "spd_rate2": 355
+      },
+      {
+       "spd_rate1": 551,
+       "spd_rate2": 344
+      },
+      {
+       "spd_rate1": 548,
+       "spd_rate2": 333
+      },
+      {
+       "spd_rate1": 544,
+       "spd_rate2": 322
+      },
+      {
+       "spd_rate1": 541,
+       "spd_rate2": 311
+      },
+      {
+       "spd_rate1": 538,
+       "spd_rate2": 300
+      },
+      {
+       "spd_rate1": 535,
+       "spd_rate2": 289
+      },
+      {
+       "spd_rate1": 531,
+       "spd_rate2": 278
+      },
+      {
+       "spd_rate1": 528,
+       "spd_rate2": 267
+      },
+      {
+       "spd_rate1": 525,
+       "spd_rate2": 256
+      },
+      {
+       "spd_rate1": 521,
+       "spd_rate2": 245
+      },
+      {
+       "spd_rate1": 518,
+       "spd_rate2": 234
+      },
+      {
+       "spd_rate1": 515,
+       "spd_rate2": 223
+      },
+      {
+       "spd_rate1": 511,
+       "spd_rate2": 212
+      },
+      {
+       "spd_rate1": 508,
+       "spd_rate2": 201
+      },
+      {
+       "spd_rate1": 505,
+       "spd_rate2": 190
+      },
+      {
+       "spd_rate1": 502,
+       "spd_rate2": 179
+      },
+      {
+       "spd_rate1": 498,
+       "spd_rate2": 168
+      },
+      {
+       "spd_rate1": 495,
+       "spd_rate2": 157
+      },
+      {
+       "spd_rate1": 492,
+       "spd_rate2": 146
+      },
+      {
+       "spd_rate1": 488,
+       "spd_rate2": 135
+      },
+      {
+       "spd_rate1": 485,
+       "spd_rate2": 124
+      },
+      {
+       "spd_rate1": 482,
+       "spd_rate2": 113
+      },
+      {
+       "spd_rate1": 478,
+       "spd_rate2": 102
+      },
+      {
+       "spd_rate1": 475,
+       "spd_rate2": 88
+      },
+      {
+       "spd_rate1": 472,
+       "spd_rate2": 87
+      },
+      {
+       "spd_rate1": 469,
+       "spd_rate2": 87
+      },
+      {
+       "spd_rate1": 465,
+       "spd_rate2": 86
+      },
+      {
+       "spd_rate1": 462,
+       "spd_rate2": 86
+      },
+      {
+       "spd_rate1": 459,
+       "spd_rate2": 85
+      },
+      {
+       "spd_rate1": 455,
+       "spd_rate2": 85
+      },
+      {
+       "spd_rate1": 452,
+       "spd_rate2": 84
+      },
+      {
+       "spd_rate1": 449,
+       "spd_rate2": 84
+      },
+      {
+       "spd_rate1": 445,
+       "spd_rate2": 83
+      },
+      {
+       "spd_rate1": 442,
+       "spd_rate2": 83
+      },
+      {
+       "spd_rate1": 439,
+       "spd_rate2": 82
+      },
+      {
+       "spd_rate1": 436,
+       "spd_rate2": 82
+      },
+      {
+       "spd_rate1": 432,
+       "spd_rate2": 81
+      },
+      {
+       "spd_rate1": 429,
+       "spd_rate2": 81
+      },
+      {
+       "spd_rate1": 426,
+       "spd_rate2": 80
+      },
+      {
+       "spd_rate1": 422,
+       "spd_rate2": 80
+      },
+      {
+       "spd_rate1": 419,
+       "spd_rate2": 79
+      },
+      {
+       "spd_rate1": 416,
+       "spd_rate2": 79
+      },
+      {
+       "spd_rate1": 412,
+       "spd_rate2": 78
+      },
+      {
+       "spd_rate1": 409,
+       "spd_rate2": 78
+      },
+      {
+       "spd_rate1": 406,
+       "spd_rate2": 77
+      },
+      {
+       "spd_rate1": 400,
+       "spd_rate2": 40
+      }
+     ]
+    }
+   }
+  }
+ }
+}

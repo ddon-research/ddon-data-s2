@@ -1,0 +1,135 @@
+enriched	11514
+unnamed	quest	0	6688	n0001\ui\00_message\npc\base\n0001.smc	data.class.situation_msg_ctrl.V2.array[0].start_quest_id
+unnamed	npc	0	1	npc_common\etc\npc\npc.nll	data.class.npc_ledger_list.V6.items[551].npc_id
+unnamed	npc	5000	7	n5000\ui\00_message\npc\base\n5000.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	npc	5001	7	n5001\ui\00_message\npc\base\n5001.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	npc	5002	1	npc_common\etc\npc\npc.nll	data.class.npc_ledger_list.V6.items[653].npc_id
+unnamed	message	0	561	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	552	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[1].messages[0].gmd_index
+unnamed	message	2	551	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[2].messages[0].gmd_index
+unnamed	message	3	496	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[2].messages[1].gmd_index
+unnamed	message	4	362	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[3].messages[0].gmd_index
+unnamed	message	5	317	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[4].messages[0].gmd_index
+unnamed	message	6	155	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[5].messages[0].gmd_index
+unnamed	message	7	131	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[6].messages[0].gmd_index
+unnamed	message	8	114	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[7].messages[0].gmd_index
+unnamed	message	9	104	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[8].messages[0].gmd_index
+unnamed	message	10	95	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[9].messages[0].gmd_index
+unnamed	message	11	84	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[10].messages[0].gmd_index
+unnamed	message	12	82	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[11].messages[0].gmd_index
+unnamed	message	13	79	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[12].messages[0].gmd_index
+unnamed	message	14	63	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[13].messages[0].gmd_index
+unnamed	message	15	56	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[14].messages[0].gmd_index
+unnamed	message	16	49	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[15].messages[0].gmd_index
+unnamed	message	17	46	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[16].messages[0].gmd_index
+unnamed	message	18	45	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[17].messages[0].gmd_index
+unnamed	message	19	43	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[18].messages[0].gmd_index
+unnamed	message	20	42	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[19].messages[0].gmd_index
+unnamed	message	21	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[19].messages[1].gmd_index
+unnamed	message	22	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[20].messages[0].gmd_index
+unnamed	message	23	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[20].messages[1].gmd_index
+unnamed	message	24	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[21].messages[0].gmd_index
+unnamed	message	25	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[21].messages[1].gmd_index
+unnamed	message	26	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[22].messages[0].gmd_index
+unnamed	message	27	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[22].messages[1].gmd_index
+unnamed	message	28	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[23].messages[0].gmd_index
+unnamed	message	29	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[23].messages[1].gmd_index
+unnamed	message	30	40	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[24].messages[0].gmd_index
+unnamed	message	31	39	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[25].messages[0].gmd_index
+unnamed	message	32	38	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[26].messages[0].gmd_index
+unnamed	message	33	38	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[27].messages[0].gmd_index
+unnamed	message	34	38	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[27].messages[1].gmd_index
+unnamed	message	35	38	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[28].messages[0].gmd_index
+unnamed	message	36	36	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[29].messages[0].gmd_index
+unnamed	message	37	35	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[30].messages[0].gmd_index
+unnamed	message	38	34	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[31].messages[0].gmd_index
+unnamed	message	39	34	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[32].messages[0].gmd_index
+unnamed	message	40	34	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[32].messages[1].gmd_index
+unnamed	message	41	32	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[33].messages[0].gmd_index
+unnamed	message	42	32	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[34].messages[0].gmd_index
+unnamed	message	43	31	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[35].messages[0].gmd_index
+unnamed	message	44	29	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[35].messages[1].gmd_index
+unnamed	message	45	27	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[36].messages[0].gmd_index
+unnamed	message	46	26	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[37].messages[0].gmd_index
+unnamed	message	47	26	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[38].messages[0].gmd_index
+unnamed	message	48	25	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[39].messages[0].gmd_index
+unnamed	message	49	25	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[40].messages[0].gmd_index
+unnamed	message	50	24	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[41].messages[0].gmd_index
+unnamed	message	51	23	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[41].messages[1].gmd_index
+unnamed	message	52	23	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[42].messages[0].gmd_index
+unnamed	message	53	22	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[43].messages[0].gmd_index
+unnamed	message	54	21	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[44].messages[0].gmd_index
+unnamed	message	55	21	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[45].messages[0].gmd_index
+unnamed	message	56	21	n0001\ui\00_message\npc\base\n0001.mss	data.class.msg_set.V3.groups[46].messages[0].gmd_index
+unnamed	message	57	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[39].messages[0].gmd_index
+unnamed	message	58	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[39].messages[1].gmd_index
+unnamed	message	59	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[40].messages[0].gmd_index
+unnamed	message	60	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[40].messages[1].gmd_index
+unnamed	message	61	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[41].messages[0].gmd_index
+unnamed	message	62	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[41].messages[1].gmd_index
+unnamed	message	63	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[42].messages[0].gmd_index
+unnamed	message	64	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[42].messages[1].gmd_index
+unnamed	message	65	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[43].messages[0].gmd_index
+unnamed	message	66	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[43].messages[1].gmd_index
+unnamed	message	67	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[44].messages[0].gmd_index
+unnamed	message	68	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[44].messages[1].gmd_index
+unnamed	message	69	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[45].messages[0].gmd_index
+unnamed	message	70	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[46].messages[0].gmd_index
+unnamed	message	71	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[47].messages[0].gmd_index
+unnamed	message	72	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[48].messages[0].gmd_index
+unnamed	message	73	20	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[48].messages[1].gmd_index
+unnamed	message	74	19	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[49].messages[0].gmd_index
+unnamed	message	75	19	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[50].messages[0].gmd_index
+unnamed	message	76	17	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[51].messages[0].gmd_index
+unnamed	message	77	17	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[51].messages[1].gmd_index
+unnamed	message	78	15	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[52].messages[0].gmd_index
+unnamed	message	79	14	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[53].messages[0].gmd_index
+unnamed	message	80	14	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[54].messages[0].gmd_index
+unnamed	message	81	13	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[55].messages[0].gmd_index
+unnamed	message	82	12	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[55].messages[1].gmd_index
+unnamed	message	83	12	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[56].messages[0].gmd_index
+unnamed	message	84	12	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[56].messages[1].gmd_index
+unnamed	message	85	9	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[57].messages[0].gmd_index
+unnamed	message	86	9	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[57].messages[1].gmd_index
+unnamed	message	87	8	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[58].messages[0].gmd_index
+unnamed	message	88	7	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[58].messages[1].gmd_index
+unnamed	message	89	6	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[59].messages[0].gmd_index
+unnamed	message	90	5	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[59].messages[1].gmd_index
+unnamed	message	91	5	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[60].messages[0].gmd_index
+unnamed	message	92	4	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[61].messages[0].gmd_index
+unnamed	message	93	4	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[61].messages[1].gmd_index
+unnamed	message	94	3	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[62].messages[0].gmd_index
+unnamed	message	95	3	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[63].messages[0].gmd_index
+unnamed	message	96	2	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[64].messages[0].gmd_index
+unnamed	message	97	1	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[65].messages[0].gmd_index
+unnamed	message	98	1	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[66].messages[0].gmd_index
+unnamed	message	99	1	n0003\ui\00_message\npc\base\n0003.mss	data.class.msg_set.V3.groups[66].messages[1].gmd_index
+unnamed	message	248	1	npc_common\etc\npc\npc.nll	data.class.npc_ledger_list.V6.items[248].name_id
+unnamed	message	249	1	npc_common\etc\npc\npc.nll	data.class.npc_ledger_list.V6.items[249].name_id
+unnamed	message	551	1	npc_common\etc\npc\npc.nll	data.class.npc_ledger_list.V6.items[551].name_id
+unnamed	message	653	1	npc_common\etc\npc\npc.nll	data.class.npc_ledger_list.V6.items[653].name_id
+class	rCharacterEdit	392
+class	rEffectAnim	2
+class	rEffectList	1
+class	rEffectProvider	1
+class	rGUIMessage	563
+class	rHeadCtrl	5
+class	rHumanEnemyParam	20
+class	rMotionList	19
+class	rMotionParam	17
+class	rMsgSet	561
+class	rNpcConstItem	1
+class	rNpcCustomSkill	1
+class	rNpcEditData	415
+class	rNpcIsNoSetPS3	1
+class	rNpcIsUseJobParamEx	1
+class	rNpcLedgerList	1
+class	rNpcMeetingPlace	1
+class	rSituationMsgCtrl	561
+class	rSoundBank	56
+class	rSoundRequest	55
+class	rSoundSourceMSADPCM	788
+class	rSoundStreamRequest	55
+class	rTexture	2
+class	rkThinkData	10
+exported	3529

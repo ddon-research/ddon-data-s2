@@ -1,0 +1,44 @@
+enriched	1083
+unnamed	quest	0	65	lot\st0821_00m00n\scr\st0821\etc\st0821_00m00n_p208.lot	data.class.stage_layout.V117.records[0].info.OmText.text_quest_no
+unnamed	item	0	4	lot\st0821_00m00n\scr\st0821\etc\st0821_00m00n_p25.lot	data.class.stage_layout.V117.records[0].info.OmCtrl.key_item_no
+unnamed	npc	0	2	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[0].npc_id
+unnamed	area	0	1	st0821\scr\st0821\etc\st0821.sca	data.class.stage_custom.V9.areas[5].area_no
+unnamed	area	20	1	st0821\scr\st0821\etc\st0821.sca	data.class.stage_custom.V9.areas[0].area_no
+unnamed	area	25	1	st0821\scr\st0821\etc\st0821.sca	data.class.stage_custom.V9.areas[8].area_no
+unnamed	area	28	1	st0821\scr\st0821\etc\st0821.sca	data.class.stage_custom.V9.areas[6].area_no
+unnamed	area	31	2	st0821\scr\st0821\etc\st0821.sca	data.class.stage_custom.V9.areas[4].area_no
+unnamed	stage_area	11	5	st0821\scr\pd\pd003\etc\pd003_00_s.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	stage_area	12	6	st0821\scr\pd\pd003\etc\pd003_20_p.gpl	data.class.layout_group_param_list.V64.groups[0].ids[0].area
+unnamed	message	0	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[0].messages[0].gmd_index
+unnamed	message	1	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[0].messages[1].gmd_index
+unnamed	message	2	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[0].messages[2].gmd_index
+unnamed	message	3	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[0].messages[3].gmd_index
+unnamed	message	4	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[1].messages[0].gmd_index
+unnamed	message	5	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[1].messages[1].gmd_index
+unnamed	message	6	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[1].messages[2].gmd_index
+unnamed	message	7	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[1].messages[3].gmd_index
+unnamed	message	8	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[1].messages[4].gmd_index
+unnamed	message	9	1	st0821\ui\00_message\examine_message\stage\stage_examine_st0821.mss	data.class.msg_set.V3.groups[1].messages[5].gmd_index
+class	rGUIMessage	1
+class	rLayout	61
+class	rLayoutGroupParamList	14
+class	rMsgSet	1
+class	rScenario	1
+class	rScheduler	3
+class	rSoundAreaInfo	1
+class	rSoundBank	11
+class	rSoundRequest	8
+class	rSoundReverb	1
+class	rSoundSequenceSe	2
+class	rSoundSourceMSADPCM	137
+class	rSoundStreamRequest	2
+class	rStageConnect	1
+class	rStageCustom	1
+class	rStageCustomPartsEx	1
+class	rStageInfo	1
+class	rStartPos	1
+class	rTexture	2
+class	rWeatherEffectParam	1
+class	rWeatherStageInfo	1
+class	rZone	4
+exported	256

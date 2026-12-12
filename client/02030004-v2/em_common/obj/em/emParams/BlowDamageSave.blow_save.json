@@ -1,0 +1,20 @@
+{
+ "class": "rBlowSaveEmLvParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "blow_save_em_lv_param": {
+    "V2": {
+     "records": [
+      {
+       "key_lv": 61,
+       "save_rate": 1.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

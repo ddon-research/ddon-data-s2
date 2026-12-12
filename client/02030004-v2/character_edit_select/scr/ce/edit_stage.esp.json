@@ -1,0 +1,185 @@
+{
+ "class": "rEditStageParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "edit_stage_param": {
+    "V12": {
+     "infos": [
+      {
+       "model_sdl": "scr\\lb\\lb001\\sdl\\lb001_m00",
+       "filter_sdl": "scr\\ce\\ce000\\sdl\\ce000_f00",
+       "light_sdl": "scr\\ce\\ce000\\sdl\\ce000_l00",
+       "om_list_sdl": "scr\\ce\\ce000\\sdl\\ce000_o00",
+       "reverb": 1101,
+       "pl_pos": [1300.0, 9165.0, 4.0],
+       "pl_rot_y": 92.0,
+       "weather_stage_info": "scr\\sky\\w_st_def",
+       "weather_param_info": "scr\\sky\\w_param_def",
+       "weather_data": [
+        {
+         "weather_id": 1,
+         "hour": 12,
+         "minite": 0
+        },
+        {
+         "weather_id": 1,
+         "hour": 20,
+         "minite": 15
+        }
+       ],
+       "sky_wep": 4723962139443845824,
+       "sky_wep_path": "effect\\wep\\w_st0201",
+       "room_wep": 0,
+       "epv": 1304103946948134149,
+       "epv_path": "effect\\epv\\st\\st\\st0160\\p_ce000_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "flag": 0
+      },
+      {
+       "model_sdl": "scr\\ce\\ce002\\sdl\\ce002_m00",
+       "filter_sdl": "scr\\ce\\ce002\\sdl\\ce002_f00",
+       "light_sdl": "scr\\ce\\ce002\\sdl\\ce002_l00",
+       "om_list_sdl": "scr\\ce\\ce002\\sdl\\ce002_o00",
+       "reverb": 1102,
+       "pl_pos": [-101881.0, 2900.0, 30799.666],
+       "pl_rot_y": 84.0,
+       "weather_stage_info": "scr\\sky\\w_st_ce_def",
+       "weather_param_info": "scr\\sky\\w_param_def",
+       "weather_data": [
+        {
+         "weather_id": 1,
+         "hour": 10,
+         "minite": 30
+        },
+        {
+         "weather_id": 1,
+         "hour": 20,
+         "minite": 0
+        }
+       ],
+       "sky_wep": 4723962141030042771,
+       "sky_wep_path": "effect\\wep\\w_sky_def",
+       "room_wep": 0,
+       "epv": 1304103949241623136,
+       "epv_path": "effect\\epv\\st\\st\\st0160\\p_ce001_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "flag": 1
+      },
+      {
+       "model_sdl": "scr\\ce\\ce003\\sdl\\ce003_m00",
+       "filter_sdl": "scr\\ce\\ce003\\sdl\\ce003_f00",
+       "light_sdl": "scr\\ce\\ce003\\sdl\\ce003_l00",
+       "om_list_sdl": "scr\\ce\\ce003\\sdl\\ce003_o00",
+       "reverb": 1103,
+       "pl_pos": [-221870.22, 288.0, -80926.945],
+       "pl_rot_y": -40.0,
+       "weather_stage_info": "scr\\sky\\w_st_ce_def",
+       "weather_param_info": "scr\\sky\\w_param_def",
+       "weather_data": [
+        {
+         "weather_id": 1,
+         "hour": 12,
+         "minite": 0
+        },
+        {
+         "weather_id": 1,
+         "hour": 19,
+         "minite": 0
+        }
+       ],
+       "sky_wep": 4723962141030042771,
+       "sky_wep_path": "effect\\wep\\w_sky_def",
+       "room_wep": 0,
+       "epv": 1304103949532302734,
+       "epv_path": "effect\\epv\\st\\st\\st0160\\p_ce002_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "flag": 1
+      },
+      {
+       "model_sdl": "scr\\rm\\rm000\\sdl\\rm000_m01",
+       "filter_sdl": "scr\\ce\\ce001\\sdl\\ce001_f00",
+       "light_sdl": "scr\\ce\\ce001\\sdl\\ce001_l01",
+       "om_list_sdl": "",
+       "reverb": 1104,
+       "pl_pos": [200.0, 0.0, 45.0],
+       "pl_rot_y": 25.0,
+       "weather_stage_info": "scr\\sky\\w_st_no_sky",
+       "weather_param_info": "scr\\sky\\w_param_def",
+       "weather_data": [
+        {
+         "weather_id": 1,
+         "hour": 12,
+         "minite": 0
+        },
+        {
+         "weather_id": 1,
+         "hour": 0,
+         "minite": 0
+        }
+       ],
+       "sky_wep": 0,
+       "room_wep": 0,
+       "epv": 1304103946724502251,
+       "epv_path": "effect\\epv\\st\\st\\st0160\\p_ce003_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "flag": 0
+      },
+      {
+       "model_sdl": "scr\\ce\\ce004\\sdl\\ce004_m00",
+       "filter_sdl": "scr\\ce\\ce004\\sdl\\ce004_f00",
+       "light_sdl": "scr\\ce\\ce004\\sdl\\ce004_l00",
+       "om_list_sdl": "scr\\ce\\ce004\\sdl\\ce004_o00",
+       "reverb": 1101,
+       "pl_pos": [-614.6693, 322.0, -8290.496],
+       "pl_rot_y": 0.0,
+       "weather_stage_info": "scr\\sky\\w_st_no_sky",
+       "weather_param_info": "scr\\sky\\w_param_def",
+       "weather_data": [
+        {
+         "weather_id": 1,
+         "hour": 12,
+         "minite": 0
+        },
+        {
+         "weather_id": 1,
+         "hour": 12,
+         "minite": 0
+        }
+       ],
+       "sky_wep": 0,
+       "room_wep": 0,
+       "epv": 1304103948950819410,
+       "epv_path": "effect\\epv\\st\\st\\st0160\\p_ce004_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "flag": 0
+      }
+     ],
+     "lists": [
+      {
+       "list_tbl": [0, 1, 2, 3, -1, -1, -1, -1]
+      },
+      {
+       "list_tbl": [4, 0, 1, 2, 3, -1, -1, -1]
+      },
+      {
+       "list_tbl": [3, 0, 1, 2, -1, -1, -1, -1]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

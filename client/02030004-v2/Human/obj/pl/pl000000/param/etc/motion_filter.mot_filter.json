@@ -1,0 +1,31 @@
+{
+ "class": "rMotionFilter",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "motion_filter": {
+    "V2": {
+     "records": [
+      {
+       "min": -1.0,
+       "middle": 0.0,
+       "max": 0.5
+      },
+      {
+       "min": -1.0,
+       "middle": -0.5,
+       "max": 0.25
+      },
+      {
+       "min": -0.25,
+       "middle": 0.0,
+       "max": 0.5
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+enriched	432
+class	rAdjustParam	1
+class	rBakeJoint	4
+class	rCatchInfoParam	1
+class	rCaughtInfoParam	1
+class	rChildRegionStatusParam	1
+class	rCnsIK	4
+class	rCnsTinyChain	1
+class	rEffectAnim	18
+class	rEffectList	61
+class	rEffectProvider	1
+class	rFullbodyIKHuman2	1
+class	rGrassWind	2
+class	rHeadCtrl	1
+class	rIKCtrl	2
+class	rJointEx2	1
+class	rJointInfo	1
+class	rJointOrder	1
+class	rJumpParamTbl	1
+class	rLegCtrl	1
+class	rMaterial	26
+class	rModel	26
+class	rMotionFilter	1
+class	rMotionList	8
+class	rMotionParam	7
+class	rObjCollision	3
+class	rOcdStatusParamRes	2
+class	rParentRegionStatusParam	1
+class	rShakeCtrl	2
+class	rSoundBank	4
+class	rSoundMotionSe	1
+class	rSoundRequest	1
+class	rSoundSourceMSADPCM	75
+class	rStaminaDecTbl	1
+class	rTexture	100
+class	rWeaponOffset	3
+exported	365

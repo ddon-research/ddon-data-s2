@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 240,
+     "polygon_num": 288,
+     "texture_num": 0,
+     "bounding_sphere": [-1.1344404, -3.3190994, -1.4078197, 39.816917],
+     "bounding_box": [-27.69993, -36.29783, -25.41817, 0.0, 25.43105, 29.65963, 22.602531, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-1.1344404, -3.3190994, -1.4078197, 48.680786]
+      }
+     ],
+     "materials": [
+      "VFX002M_AlNoSpE__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 240,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 28,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 1236594729,
+       "index_ofs": 0,
+       "index_num": 864,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 239,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-1.1344404, -3.3190994, -1.4078197, 39.816917],
+         "aabb": [-27.69993, -36.29783, -25.41817, 0.0, 25.43105, 29.65963, 22.602531, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -1.1344404, -3.3190994, -1.4078197, 1.0, 26.56549, 32.97873, 24.010351, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:6720-bytes:sha256-of-text:e22d4f3d0995b883",
+     "indices": "omitted:base64:1728-bytes:sha256-of-text:169d103137733f22"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+enriched	539
+unnamed	flags	0	84	EM022000\obj\em\em022000\params\em022000.sri2	data.tbl2.shot_req_info2.V9.records[0].data_elems_0_shot_flag
+class	rAIPawnEmParam	1
+class	rAISensor	1
+class	rBitTable	1
+class	rCameraParamList	1
+class	rCharParamEnemy	1
+class	rChildRegionStatusParamList	1
+class	rCnsTinyChain	1
+class	rDDOModelMontageEm	1
+class	rEffectAnim	19
+class	rEffectList	90
+class	rEffectProvider	2
+class	rEmDmgTimerTbl	1
+class	rEmLvUpParam	1
+class	rEmWeakSafe	1
+class	rEmWorkRateTable	1
+class	rEnemyStatusChange	1
+class	rHeadCtrl	1
+class	rIKCtrl	1
+class	rJointInfo	1
+class	rMaterial	42
+class	rModel	42
+class	rMotionList	4
+class	rMotionParam	4
+class	rObjCollision	3
+class	rOcdImmuneParamRes	1
+class	rOcdStatusParamRes	1
+class	rParentRegionStatusParam	1
+class	rRageTable	1
+class	rReaction	1
+class	rRenderTargetTexture	1
+class	rShlParamList	1
+class	rShotReqInfo2	1
+class	rSoundBank	5
+class	rSoundMotionSe	1
+class	rSoundRequest	3
+class	rSoundSourceMSADPCM	120
+class	rTexture	112
+class	rVibration	1
+class	rkThinkData	1
+exported	473

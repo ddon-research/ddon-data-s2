@@ -1,0 +1,22 @@
+{
+ "class": "rDamageSpecialAdj",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "damage_special_adj": {
+    "V2": {
+     "records": [
+      {
+       "damage_rate": 1.0
+      },
+      {
+       "damage_rate": 0.5
+      }
+     ]
+    }
+   }
+  }
+ }
+}

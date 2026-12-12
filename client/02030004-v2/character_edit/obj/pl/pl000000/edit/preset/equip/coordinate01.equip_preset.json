@@ -1,0 +1,50 @@
+{
+ "class": "rEquipPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "equip_preset": {
+    "V7": {
+     "records": [
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 490,
+       "item_id_name": "Supply Vest",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 493,
+       "item_id_name": "Supply Bottoms",
+       "item_id_description": ""
+      },
+      {
+       "item_id": 0
+      },
+      {
+       "item_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

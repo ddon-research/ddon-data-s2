@@ -1,0 +1,28 @@
+{
+ "class": "rErosionRegionScaleChange",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "erosion_region_scale_change": {
+    "V1": {
+     "records": [
+      {
+       "init_scale": [0.0, 0.0, 0.0],
+       "change_frame": 0.0
+      },
+      {
+       "init_scale": [0.5, 0.3, 0.5],
+       "change_frame": 10.0
+      },
+      {
+       "init_scale": [0.5, 0.5, 0.5],
+       "change_frame": 10.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

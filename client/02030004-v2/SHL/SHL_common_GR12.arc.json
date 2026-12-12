@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "param\\common",
+   "type_id": 844803237,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\hm_common",
+   "type_id": 429676224,
+   "quality": 2
+  }
+ ]
+}

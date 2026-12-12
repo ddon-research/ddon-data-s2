@@ -1,0 +1,394 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 20366,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 68,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538979,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20367,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 69,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538980,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20368,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 70,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538981,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20369,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 71,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538982,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20370,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 72,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538983,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20371,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 73,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538984,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20372,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 74,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538985,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20373,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 74,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538986,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20374,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 74,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538987,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20375,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 78,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538988,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20376,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 78,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538989,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20377,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 78,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538990,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20378,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 75,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538991,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20379,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 76,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538992,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20380,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538993,
+         "gmd_index": 14,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20381,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538994,
+         "gmd_index": 15,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20382,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538995,
+         "gmd_index": 16,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20383,
+       "npc_id": 5124,
+       "npc_id_name": "クラン自分ポーン_ワイルド〈1009〉",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 538996,
+         "gmd_index": 17,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

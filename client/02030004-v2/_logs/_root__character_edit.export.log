@@ -1,0 +1,13 @@
+enriched	941
+unnamed	item	0	27	character_edit\obj\pl\pl000000\edit\preset\equip\coordinate01.equip_preset	data.tbl2.equip_preset.V7.records[0].item_id
+class	rCharacterEdit	30
+class	rDDOModelMontage	84
+class	rDeformWeightMap	73
+class	rEquipPreset	8
+class	rEquipPresetPalette	3
+class	rFacialEditJointPreset	84
+class	rMaterial	186
+class	rModel	186
+class	rRenderTargetTexture	1
+class	rTexture	443
+exported	1098

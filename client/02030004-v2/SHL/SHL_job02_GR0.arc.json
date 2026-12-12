@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\pl\\pl000000\\param\\shellparam\\job02",
+   "type_id": 844803237,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job02\\cs02\\cs02",
+   "type_id": 429676224,
+   "quality": 2
+  }
+ ]
+}

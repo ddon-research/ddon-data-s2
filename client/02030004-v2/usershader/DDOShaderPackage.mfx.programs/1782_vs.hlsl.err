@@ -1,5 +1,0 @@
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1782_vs.hlsl(2234,5-40): warning X3206: implicit truncation of vector type
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1782_vs.hlsl(1197,17-27): error X4502: invalid vs_3_0 output semantic 'Direction'
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1782_vs.hlsl(2230,82-92): error X4502: invalid vs_3_0 input semantic 'Direction'
-
-compilation failed; no code produced

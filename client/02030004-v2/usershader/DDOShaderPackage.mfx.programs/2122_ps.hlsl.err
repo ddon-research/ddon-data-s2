@@ -1,2 +1,0 @@
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2122_ps.hlsl(2242,31-90): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them
-

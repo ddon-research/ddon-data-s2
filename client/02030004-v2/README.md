@@ -19,15 +19,16 @@ empty (`null`) fields are left out. It is for review: nothing here is committed 
   version, entries with path, type id and quality), the one `pack` takes.
 - `sa/DX9/{root,launcher}/sc/DX9/*.spkg.json`: the shader packages as schema documents, and beside
   them `.programs/` (`programs.json` with each program's constants and material table, and the
-  `fxc /dumpbin` disassembly `.asm`), `.hlsl/` (the decompiled HLSL, `hlsl.json`, fxc's `.err`
-  messages) and `.wgsl/` (each program translated by naga and validated).
+  `fxc /dumpbin` disassembly `.asm`) and `.hlsl/` (the decompiled HLSL and `hlsl.json`): the HLSL
+  is the format the game's shaders are written in.
 - `usershader/DDOShaderPackage.mfx.json` (the effect file, `rShader2`), `.tree.hlsl` and
   `.d3d9.hlsl` (every function from its statement tree), and `.programs/` (each pass stage's
   Direct3D 9 program, `programs.tsv`, `compiled.tsv`).
 - `system/`: the loose files under `nativePC/system` (fonts' and help's textures, one model and
   material).
-- `_logs/`: each batch's `extract` and `export` output, the shader commands' output, and
-  `batches.jsonl` (per batch: exit codes, sidecars dropped, blobs cut, seconds).
+- Not here: the run logs (each batch's `extract` and `export` output, the shader commands' output,
+  fxc's messages per program, and `batches.jsonl`). They stay in the export's work folder
+  (`D:/ddon-dump-work/<run>/logs`) and are not part of the dump.
 - Beside this folder: `02030004-v2-entries.tsv` (every archive entry: archive, entry, class,
   extension, size, result, reason), `02030004-v2-classes.tsv` (per class and extension: entries,
   bytes, exported, failed, not read) and `02030004-v2-failures.tsv` (each entry not exported, with
@@ -85,7 +86,7 @@ document with any names carries `"enriched": true` in its envelope. Fields whose
 ```
 
 A value the client's tables do not name is written raw with no name beside it; the export log
-lists it on an `unnamed` line (`_logs/*.export.log`).
+lists it on an `unnamed` line (`*.export.log`, in the run logs kept outside the dump).
 
 ## Counts
 
@@ -95,22 +96,23 @@ lists it on an `unnamed` line (`_logs/*.export.log`).
 - Not read: 827 nested `ARCS` archives (resource-id lists, 80 to 300 bytes) for which no manifest
   was written, and 3 entries of the unregistered class hash `0x53dec7d3` (`obj/em/*/le/*.53dec7d3`).
 - 1,965,066 names resolved beside their values; 3,470 values the client's tables do not name
-  (the `unnamed` lines in `_logs/*.export.log`).
-- 354,051 files, 3.39 GiB on disk: 126,001 files and 228,050 symbolic links. Expanded, the
-  documents are 7.48 GiB with the one-space indent (9.84 GiB with two spaces, 21.88 GiB before the
-  numeric arrays were elided). The largest kinds on disk: `.sbc.json` (collision, 0.86 GiB),
+  (the `unnamed` lines in the export logs).
+- 342,252 files, 3.35 GiB on disk: 114,555 files and 227,697 symbolic links. Expanded, the
+  documents are 7.45 GiB with the one-space indent (before the run logs, fxc's messages and the
+  WGSL translations were taken out: 9.84 GiB with two spaces, 21.88 GiB before the numeric arrays
+  were elided). The largest kinds on disk: `.sbc.json` (collision, 0.86 GiB),
   `.nav.json` (0.41 GiB), `.lmt.json` (motions, 0.36 GiB), `.efl.json` (effects, 0.32 GiB).
 
 ### Copies as symbolic links
 
-228,050 files (4.10 GiB) are byte-identical to another file of the dump: the same effect list,
+227,697 files (4.09 GiB) are byte-identical to another file of the dump: the same effect list,
 motion, collision or parameter file shipped in every enemy's or stage's archive (an effect list
 such as `l_cm001_54.efl.json` sits in each of the `EM*` archives; `t_cm00_00.ean.json` 1,269
 times). Of each group of identical files, the first by path (`/`-separated, in byte order) is
 kept as a file and every other copy is a relative symbolic link to it, such as
 `EM/EM010101/effect/efl/cm/cm000/l_cm001_54.efl.json` → `../../../../../EM010100/effect/efl/cm/cm000/l_cm001_54.efl.json`.
 Every path of the index still holds its document; reading it through the link gives the same
-bytes. The README, the `.tsv` tables and `_logs/` are never links, and empty files stay files.
+bytes. The README and the `.tsv` tables are never links, and empty files stay files.
 The largest savings: `.efl.json` 13,621 links (0.98 GiB), `.sbc.json` 824 (0.53 GiB), `.lmt.json`
 869 (0.53 GiB), `.pen.json` 303 (0.28 GiB), `.mod.json` 9,172 (0.21 GiB).
 
@@ -119,21 +121,21 @@ out as links on Windows, turn on Developer Mode (Settings > System > For develop
 `git clone -c core.symlinks=true …`; without it, Git for Windows checks each link out as a small
 text file holding its target. To have plain files instead, run `dump-compact expand <this folder>`
 after cloning, with links or without: it replaces each link, and each text file holding a link's
-target, with a copy of the file it names (7.48 GiB in all). `dump-compact` is
+target, with a copy of the file it names (7.45 GiB in all). `dump-compact` is
 `specs/039-season2-server/research/scripts/client-dump-2/dump-compact/` in the reconstructor
 repository (`cargo build --release`).
 
 ### Shaders
 
-| Input | Programs | Decompiled to HLSL | fxc compiles back instruction-identical | naga validates (WGSL) |
-| --- | --- | --- | --- | --- |
-| `root.spkg` | 3,104 (1,692 vs, 1,412 ps) | 3,104 | 140 (2,964 differ, most in `def` constants' operands) | 3,104 |
-| `launcher.spkg` | 36 (12 vs, 24 ps) | 36 | 13 (23 differ) | 36 |
+| Input | Programs | Decompiled to HLSL | fxc compiles back instruction-identical |
+| --- | --- | --- | --- |
+| `root.spkg` | 3,104 (1,692 vs, 1,412 ps) | 3,104 | 140 (2,964 differ, most in `def` constants' operands) |
+| `launcher.spkg` | 36 (12 vs, 24 ps) | 36 | 13 (23 differ) |
 
 `DDOShaderPackage.mfx`: 1,815 functions written as HLSL in both dialects, 0 refused; 496 pass
 stages give 300 distinct programs, 0 refused; fxc compiles 144 of the 300 (the rest fail on
 semantics the effect names that shader model 3 refuses, such as `ScreenPosition` and
-`UV_Primary`: see `_logs/shader.mfx.programs.log`), 15 instruction-identical to a package program.
+`UV_Primary`; fxc's messages stay with the run logs), 15 instruction-identical to a package program.
 "Differs" is the explorer's own compare of the recompiled program with the original; it is not a
 refusal, the HLSL is written either way.
 
@@ -145,7 +147,6 @@ ddon-client-explorer extract <archive or folder> <work>          # per batch, in
 ddon-client-explorer export --to json --enrich D:/DDON_02030004/nativePC/rom --out <staging> <work>
 ddon-client-explorer shader extract --disasm --fxc <fxc> --client D:/DDON_02030004/nativePC -o <pkg>.programs <pkg>.spkg
 ddon-client-explorer shader hlsl --fxc <fxc> -o <pkg>.hlsl <pkg>.spkg
-ddon-client-explorer shader naga -o <pkg>.wgsl <pkg>.spkg
 ddon-client-explorer export --to json --enrich D:/DDON_02030004/nativePC/rom --out usershader D:/DDON_02030004/nativePC/usershader
 ddon-client-explorer shader source --dialect tree|d3d9 -o DDOShaderPackage.mfx.<dialect>.hlsl DDOShaderPackage.mfx
 ddon-client-explorer shader programs --fxc <fxc> --package root.spkg -o DDOShaderPackage.mfx.programs DDOShaderPackage.mfx
@@ -159,7 +160,8 @@ dump-compact verify <this folder> <copy> 0                       # every documen
 
 `<fxc>` is the Windows 10 SDK's `10.0.22621.0/x64/fxc.exe`. The batches: one per archive under `EM`
 and `om`, one per folder under `stage`, one per other top-level folder, one per top-level archive,
-and `sa`; 2,603 batches, eight at a time, 798 s. The driver, the shader script and the index script
+and `sa`; 2,603 batches, eight at a time, 798 s. The driver writes every command's log and fxc's
+messages to the work folder's `logs/`, never into the dump. The driver, the shader script and the index script
 are in the reconstructor repository under
 `specs/039-season2-server/research/scripts/client-dump-1/`, `client-dump-3/` and `client-dump-4/`.
 

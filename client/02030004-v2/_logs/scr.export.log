@@ -1,6 +1,0 @@
-enriched	333
-unnamed	stage	-1	314	lm\landMarkField01\scr\lm\landMarkField01.fmd	data.class.field_map_data.V18.data[0].stage_no
-unnamed	quest	0	2	lm\landMarkField01\scr\lm\landMarkField01.fmd	data.class.field_map_data.V18.data[86].quest_id
-class	rFieldMapData	3
-class	rMapSpotData	13
-exported	16

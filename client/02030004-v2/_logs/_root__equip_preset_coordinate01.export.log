@@ -1,9 +1,0 @@
-enriched	46
-unnamed	item	0	8	equip_preset_coordinate01\obj\pl\pl000000\edit\preset\equip\coordinate01.equip_preset	data.tbl2.equip_preset.V7.records[0].item_id
-class	rDDOModelMontage	4
-class	rEquipPreset	1
-class	rMaterial	4
-class	rModel	4
-class	rRenderTargetTexture	1
-class	rTexture	21
-exported	35

@@ -1,6 +1,0 @@
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1824_ps.hlsl(2297,11-51): warning X3206: implicit truncation of vector type
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1824_ps.hlsl(2343,16-80): warning X3206: implicit truncation of vector type
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1824_ps.hlsl(2368,98-107): error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1824_ps.hlsl(2368,98-107): error X4502: invalid ps_3_0 input semantic 'POSITION'
-
-compilation failed; no code produced

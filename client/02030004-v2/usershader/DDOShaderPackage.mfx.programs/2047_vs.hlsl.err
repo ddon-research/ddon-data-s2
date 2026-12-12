@@ -1,4 +1,0 @@
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2047_vs.hlsl(1529,22-36): error X4502: invalid vs_3_0 output semantic 'PositionNoise'
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2047_vs.hlsl(1530,22-33): error X4502: invalid vs_3_0 output semantic 'ColorNoise'
-
-compilation failed; no code produced

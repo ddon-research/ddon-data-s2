@@ -1,5 +1,0 @@
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1576_ps.hlsl(275,21-30): error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1576_ps.hlsl(275,21-30): error X4502: invalid ps_3_0 input semantic 'POSITION'
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1576_ps.hlsl(276,20-32): error X4502: invalid ps_3_0 input semantic 'WorldNormal'
-
-compilation failed; no code produced

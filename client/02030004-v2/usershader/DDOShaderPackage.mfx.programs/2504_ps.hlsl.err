@@ -1,4 +1,0 @@
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2504_ps.hlsl(1831,22-36): error X4502: invalid ps_3_0 input semantic 'WorldPosition'
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2504_ps.hlsl(1833,19-32): error X4502: invalid ps_3_0 input semantic 'TexcoordNear'
-
-compilation failed; no code produced

@@ -1,6 +1,0 @@
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2327_ps.hlsl(2570,30-75): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2327_ps.hlsl(1649,23-32): error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2327_ps.hlsl(1649,23-32): error X4502: invalid ps_3_0 input semantic 'POSITION'
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2327_ps.hlsl(1650,22-35): error X4502: invalid ps_3_0 input semantic 'ViewPosition'
-
-compilation failed; no code produced

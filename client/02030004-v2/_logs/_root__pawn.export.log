@@ -1,8 +1,0 @@
-enriched	152
-unnamed	flags	0	30	pawn\pw\pw_act_sw_00.pas	data.tbl2.a_i_pawn_act_no_switch.V5.records[13].type_flag[0]
-class	rAIPawnActNoSwitch	11
-class	rAISensor	2
-class	rPawnAIAction	1
-class	rPriorityThink	1
-class	rkThinkData	1
-exported	16

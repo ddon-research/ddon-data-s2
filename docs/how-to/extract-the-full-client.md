@@ -37,7 +37,7 @@ The commands are PowerShell. They write `ddon-client-explorer`: run them from th
 
     A texture's document comes with its pixels in a `.pixels` file beside it.
 
-4. **Decompile the shaders.** For each shader package, the programs with their disassembly, the decompiled HLSL and its WGSL translation:
+4. **Decompile the shaders.** For each shader package, the programs with their disassembly and the decompiled HLSL, the format the game's shaders are written in. `shader hlsl` writes fxc's messages for each program beside its `.hlsl` as `.err`; move them to the work folder with the logs, since they describe the run, not the shader:
 
     ```powershell
     foreach ($pkg in "root", "launcher") {
@@ -45,7 +45,8 @@ The commands are PowerShell. They write `ddon-client-explorer`: run them from th
         $out = "$T\sa\DX9\$pkg\sc\DX9\$pkg.spkg"
         ddon-client-explorer shader extract --disasm --fxc $FXC --client $N -o "$out.programs" $spkg
         ddon-client-explorer shader hlsl --fxc $FXC -o "$out.hlsl" $spkg
-        ddon-client-explorer shader naga -o "$out.wgsl" $spkg
+        New-Item -ItemType Directory -Force "$W\logs\fxc\$pkg" | Out-Null
+        Move-Item "$out.hlsl\*.err" "$W\logs\fxc\$pkg"
     }
     ```
 
@@ -56,11 +57,15 @@ The commands are PowerShell. They write `ddon-client-explorer`: run them from th
     ddon-client-explorer shader source --dialect tree -o "$T\usershader\DDOShaderPackage.mfx.tree.hlsl" $mfx
     ddon-client-explorer shader source --dialect d3d9 -o "$T\usershader\DDOShaderPackage.mfx.d3d9.hlsl" $mfx
     ddon-client-explorer shader programs --fxc $FXC --package "$W\sa\DX9\root\sc\DX9\root.spkg" -o "$T\usershader\DDOShaderPackage.mfx.programs" $mfx
+    New-Item -ItemType Directory -Force "$W\logs\fxc\mfx" | Out-Null
+    Move-Item "$T\usershader\DDOShaderPackage.mfx.programs\*.err" "$W\logs\fxc\mfx"
     ```
 
-5. **Remove the work folder** once the exports are done: `Remove-Item -Recurse $W`.
+    To keep a command's output, redirect it into the same folder (`*> "$W\logs\<name>.log"`): the logs belong to the run, and `$T` holds the game's data only.
 
-The result is about 354,000 documents and other files and about 70 GB: 22 GB of documents as the published dump had them before its numeric arrays were elided, about 8 GB more for the inline byte fields it cut (5.9 GB of bytes, written as base64), and 40 GB of pixels. The published dump was made with these commands, split into 2,603 batches (one per archive under `EM` and `om`, one per folder under `stage`, one per other top-level folder, one per top-level archive) run eight at a time: about 11 minutes on a 16-core machine. Unlike the published dump, every document is whole, so `import` and `pack` can read it back.
+5. **Remove the extracted entries** once the exports are done: `Remove-Item -Recurse "$W\rom", "$W\sa"`. Keep `$W\logs` as long as you want the run's record.
+
+The result is about 342,000 documents and other files and about 70 GB: 22 GB of documents as the published dump had them before its numeric arrays were elided, about 8 GB more for the inline byte fields it cut (5.9 GB of bytes, written as base64), and 40 GB of pixels. The published dump was made with these commands, split into 2,603 batches (one per archive under `EM` and `om`, one per folder under `stage`, one per other top-level folder, one per top-level archive) run eight at a time: about 11 minutes on a 16-core machine. Unlike the published dump, every document is whole, so `import` and `pack` can read it back.
 
 ## If you use the published dump instead
 

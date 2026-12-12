@@ -1,6 +1,0 @@
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1635_ps.hlsl(2350,9-80): warning X3206: implicit truncation of vector type
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1635_ps.hlsl(2366,9-74): warning X3206: implicit truncation of vector type
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1635_ps.hlsl(2369,21-80): warning X3206: implicit truncation of vector type
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1635_ps.hlsl(2337,5-23): error X3548: in ps_3_0 uints can only be used with known-positive values, use int if possible
-
-compilation failed; no code produced

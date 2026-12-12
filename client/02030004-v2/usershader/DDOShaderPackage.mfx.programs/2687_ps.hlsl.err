@@ -1,5 +1,0 @@
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2687_ps.hlsl(2232,5-30): warning X3206: implicit truncation of vector type
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2687_ps.hlsl(2229,29-89): warning X3576: semantics in type overridden by variable/function or enclosing type
-D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2687_ps.hlsl(276,20-32): error X4502: invalid ps_3_0 input semantic 'WorldNormal'
-
-compilation failed; no code produced

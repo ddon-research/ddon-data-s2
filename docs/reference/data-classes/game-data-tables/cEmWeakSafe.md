@@ -42,3 +42,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rEmWeakSafe`](../../resource-classes/game-data-tables/rEmWeakSafe.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEmWeakSafe`](../../resource-classes/game-data-tables/rEmWeakSafe.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010508/obj/em/em010508/params/em010508.wallmaria.json`](/client/02030004-v2/EM/EM010508/obj/em/em010508/params/em010508.wallmaria.json).

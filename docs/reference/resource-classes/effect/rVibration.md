@@ -129,3 +129,5 @@ No value source: the reconstruction's own `load` ran over 165 files of this clas
 | `nativePC/rom/EM/EM010302/obj/em/emParams/em_common.vib` | 1,808 | `EM/EM010302/obj/em/emParams` |
 | `em_common.arc:obj\em\emParams\em_common` | 392 packed, 1,808 unpacked | `nativePC/rom` |
 | `game_common.arc:event\event` | 136 packed, 480 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010302/obj/em/emParams/em_common.vib.json`](/client/02030004-v2/EM/EM010302/obj/em/emParams/em_common.vib.json).

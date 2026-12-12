@@ -149,3 +149,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/SHL/SHL_job06_GR13/effect/efs/cm/r_cm000_10.efs` | 332 | `SHL/SHL_job06_GR13/effect/efs/cm` |
 | `nativePC/rom/stage/pd002/pd002_ver2_09/effect/efs/st/r_st0406_00.efs` | 300 | `stage/pd002/pd002_ver2_09/effect/efs/st` |
 | `job06_cs11.arc:effect\efs\cm\r_cm000_10` | 152 packed, 332 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/SHL/SHL_job06_GR13/effect/efs/cm/r_cm000_10.efs.json`](/client/02030004-v2/SHL/SHL_job06_GR13/effect/efs/cm/r_cm000_10.efs.json).

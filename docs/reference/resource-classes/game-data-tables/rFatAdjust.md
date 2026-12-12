@@ -152,3 +152,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust` | 316 | `character_edit_common/obj/pl/pl000000/edit/preset/body` |
 | `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/job.fat_adjust` | 316 | `character_edit_common/obj/pl/pl000000/edit/preset/body` |
 | `character_edit_common.arc:obj\pl\pl000000\edit\preset\body\event` | 32 packed, 316 unpacked | `.` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust.json`](/client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust.json).

@@ -36,3 +36,7 @@ No field holds a printed value.
 - The resource class: [`rReplaceWardGmdList`](../../resource-classes/gui-and-text/rReplaceWardGmdList.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rReplaceWardGmdList`](../../resource-classes/gui-and-text/rReplaceWardGmdList.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist.json`](/client/02030004-v2/ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist.json).

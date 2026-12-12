@@ -168,3 +168,5 @@ The PC files are 32-bit XFS databases; the host widens them with `xfs::to_ps4` a
 | `nativePC/rom/sound/mt/mt_attri/sound/se/mt/mt_atribase.aser` | 8,036 | `sound/mt/mt_attri/sound/se/mt` |
 | `nativePC/rom/sound/sound_game_common/sound/se/mt/mt_atribase.aser` | 8,036 | `sound/sound_game_common/sound/se/mt` |
 | `sound/sound_game_common.arc:sound\se\mt\mt_atribase` | 528 packed, 8,036 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/mt/mt_attri/sound/se/mt/mt_atribase.aser.json`](/client/02030004-v2/sound/mt/mt_attri/sound/se/mt/mt_atribase.aser.json).

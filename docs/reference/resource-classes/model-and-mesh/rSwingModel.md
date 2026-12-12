@@ -139,3 +139,5 @@ No value source: the reconstruction's own `load` ran over 206 files of this clas
 | `nativePC/rom/om/om500000/obj/om/om500000/etc/om500000_s00.swm` | 16,204 | `om/om500000/obj/om/om500000/etc` |
 | `nativePC/rom/om/om500240/obj/om/om500240/etc/om500240_s00.swm` | 46,352 | `om/om500240/obj/om/om500240/etc` |
 | `om/om500000.arc:obj\om\om500000\etc\om500000_s00` | 928 packed, 16,204 unpacked | `nativePC/rom/om` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/om/om500000/obj/om/om500000/etc/om500000_s00.swm.json`](/client/02030004-v2/om/om500000/obj/om/om500000/etc/om500000_s00.swm.json).

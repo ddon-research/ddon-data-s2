@@ -34,3 +34,7 @@ A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 3, then [cSetInfoCo
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
 - How a stage uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [Layout data classes](layout.md)
+
+## Sample
+
+One [rLayout](../../resource-classes/stage-and-map/rLayout.md) file as a JSON document of the client's text dump, the smallest stage layout file holding a record of this kind (8,513 records in the client's layout files); each record's `info` names its kind (`GeneralPoint`): [`client/02030004-v2/stage/st0100/lot/st0100_50m30n/scr/st0100/etc/st0100_50m30n_t192.lot.json`](/client/02030004-v2/stage/st0100/lot/st0100_50m30n/scr/st0100/etc/st0100_50m30n_t192.lot.json).

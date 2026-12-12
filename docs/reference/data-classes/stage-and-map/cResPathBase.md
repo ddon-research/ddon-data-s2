@@ -29,3 +29,7 @@ No function outside the class's own methods names it.
 - The resource classes: [`rEditStageParam`](../../resource-classes/stage-and-map/rEditStageParam.md), [`rStageCustom`](../../resource-classes/stage-and-map/rStageCustom.md), [`rStageCustomParts`](../../resource-classes/stage-and-map/rStageCustomParts.md), [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md), [`rStageJoint`](../../resource-classes/stage-and-map/rStageJoint.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEditStageParam`](../../resource-classes/stage-and-map/rEditStageParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_select/scr/ce/edit_stage.esp.json`](/client/02030004-v2/character_edit_select/scr/ce/edit_stage.esp.json).

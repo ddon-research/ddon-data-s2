@@ -396,3 +396,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/SHL/SHL_common_GR0/effect/rtt/cm/e_cm000_00.e2d` | 3,456 | `SHL/SHL_common_GR0/effect/rtt/cm` |
 | `nativePC/rom/effect_common/effect/rtt/cm/e_cm000_11.e2d` | 5,120 | `effect_common/effect/rtt/cm` |
 | `effect_common.arc:effect\rtt\cm\e_cm000_00` | 456 packed, 3,456 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/SHL/SHL_common_GR0/effect/rtt/cm/e_cm000_00.e2d.json`](/client/02030004-v2/SHL/SHL_common_GR0/effect/rtt/cm/e_cm000_00.e2d.json).

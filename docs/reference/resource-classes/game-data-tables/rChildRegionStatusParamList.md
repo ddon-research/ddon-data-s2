@@ -158,3 +158,5 @@ The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)), here nested one level; t
 | `EM/EM010100.arc:obj\em\em010100\params\em010100` | 112 packed, 676 unpacked | `EM` |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.rsl.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.rsl.json).

@@ -119,3 +119,5 @@ The byte size before each list is the size of the PC's 32-bit records; the PS4 b
 | `pawn.arc:obj\npc\npcthink` | 216 packed, 4,048 unpacked | `.` |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM011006/obj/em/emParams/thinkhm_warrior.pen.json`](/client/02030004-v2/EM/EM011006/obj/em/emParams/thinkhm_warrior.pen.json).

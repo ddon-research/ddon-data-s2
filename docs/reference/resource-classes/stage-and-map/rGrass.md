@@ -269,3 +269,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/stage/st0100/st0100_22/scr/fd/model/grass/ja011_00.grs` | 43,850 | `stage/st0100/st0100_22/scr/fd/model/grass` |
 | `nativePC/rom/stage/pd002/pd002_ver2_14/scr/pd/pd002/model/grass/pd002_01_00.grs` | 93,355 | `stage/pd002/pd002_ver2_14/scr/pd/pd002/model/grass` |
 | `stage/edit/character_edit_000.arc:scr\lb\lb001\model\grass\lb001_00` | 4,040 packed, 14,171 unpacked | `nativePC/rom/stage/edit` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0100/st0100_22/scr/fd/model/grass/ja011_00.grs.json`](/client/02030004-v2/stage/st0100/st0100_22/scr/fd/model/grass/ja011_00.grs.json).

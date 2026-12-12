@@ -219,3 +219,5 @@ The PS4 layout also has a padding word the PC one lacks: `HEADER`'s `padding1` a
 | `nativePC/rom/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00.mrl` | 928 | `EM/EM010100/effect/mod/cm/m_cm01_00` |
 | `nativePC/rom/om/om507590/obj/om/om507590/model/om507590.mrl` | 1,024 | `om/om507590/obj/om/om507590/model` |
 | `MyRoom.arc:obj\om\om602013\model\om602013` | 760 packed, 1,648 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00.mrl.json`](/client/02030004-v2/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00.mrl.json).

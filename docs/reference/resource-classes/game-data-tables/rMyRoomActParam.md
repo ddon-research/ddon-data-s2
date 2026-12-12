@@ -180,3 +180,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `MyRoom.arc:etc\npc\myRoomAct` | 472 packed, 1,108 unpacked | `.` |
 
 **See also:** how the game uses this class in [My Room](../../../explanation/features/my-room.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/MyRoom/etc/npc/myRoomAct.mra.json`](/client/02030004-v2/MyRoom/etc/npc/myRoomAct.mra.json).

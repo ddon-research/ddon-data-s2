@@ -165,3 +165,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `game_common.arc:etc\jobMasterCtrl` | 176 packed, 368 unpacked | `.` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/etc/jobMasterCtrl.jmc.json`](/client/02030004-v2/game_common/etc/jobMasterCtrl.jmc.json).

@@ -48,3 +48,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rEmStatusAdj`](../../resource-classes/game-data-tables/rEmStatusAdj.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEmStatusAdj`](../../resource-classes/game-data-tables/rEmStatusAdj.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa.json`](/client/02030004-v2/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa.json).

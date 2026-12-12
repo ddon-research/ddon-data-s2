@@ -320,3 +320,5 @@ The PC files are 32-bit XFS; the host rewrites them to the PS4's 64-bit layout a
 | `base.arc:param\common` | 3,512 packed, 38,857 unpacked | `.` |
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010103/obj/em/em010103/params/em_010103_00.shl.json`](/client/02030004-v2/EM/EM010103/obj/em/em010103/params/em_010103_00.shl.json).

@@ -50,3 +50,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rShotReqInfo`](../../resource-classes/game-data-tables/rShotReqInfo.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rShotReqInfo`](../../resource-classes/game-data-tables/rShotReqInfo.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010103/obj/em/em010103/params/em010103.sri.json`](/client/02030004-v2/EM/EM010103/obj/em/em010103/params/em010103.sri.json).

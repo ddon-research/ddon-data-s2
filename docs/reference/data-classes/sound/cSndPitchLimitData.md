@@ -52,3 +52,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rSndPitchLimit`](../../resource-classes/sound/rSndPitchLimit.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rSndPitchLimit`](../../resource-classes/sound/rSndPitchLimit.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_select/sound/etc/voice_pitch.spl.json`](/client/02030004-v2/character_edit_select/sound/etc/voice_pitch.spl.json).

@@ -40,3 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rEmWorkRateTable`](../../resource-classes/game-data-tables/rEmWorkRateTable.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEmWorkRateTable`](../../resource-classes/game-data-tables/rEmWorkRateTable.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010211/obj/em/em010211/params/em010211.ewk.json`](/client/02030004-v2/EM/EM010211/obj/em/em010211/params/em010211.ewk.json).

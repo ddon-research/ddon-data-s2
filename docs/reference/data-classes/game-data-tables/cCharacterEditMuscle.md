@@ -39,3 +39,7 @@ No field holds a printed value.
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).
+
+## Sample
+
+A file of [`rCharacterEditMuscle`](../../resource-classes/game-data-tables/rCharacterEditMuscle.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/preset/body/human_f_muscle.edt_muscle.json`](/client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/preset/body/human_f_muscle.edt_muscle.json).

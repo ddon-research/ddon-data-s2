@@ -56,3 +56,7 @@ No value source: the reconstruction's own `load` ran over no file of this class,
 <!-- data-model:statistics end -->
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

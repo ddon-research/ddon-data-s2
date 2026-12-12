@@ -165,3 +165,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `ui/uGUICharacter.arc:craft\craf_cap` | 96 packed, 104 unpacked | `ui` |
 
 **See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/craft_common/craft/craf_cap.ccp.json`](/client/02030004-v2/craft_common/craft/craf_cap.ccp.json).

@@ -235,3 +235,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/mar
 | `marker/st0100_marker.arc:scr\st0100\etc\st0100_adjoin` | 3,408 packed, 6,403 unpacked | `nativePC/rom/marker` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/marker/st0100_marker/scr/st0100/etc/st0100_adjoin.sal.json`](/client/02030004-v2/marker/st0100_marker/scr/st0100/etc/st0100_adjoin.sal.json).

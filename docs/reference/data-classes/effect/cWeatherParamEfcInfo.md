@@ -41,3 +41,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).
+
+## Sample
+
+A file of [`rWeatherParamEfcInfo`](../../resource-classes/effect/rWeatherParamEfcInfo.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/edit/character_edit_000/effect/wep/w_st0201.wte.json`](/client/02030004-v2/stage/edit/character_edit_000/effect/wep/w_st0201.wte.json).

@@ -32,3 +32,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 - The resource class: [`rEnemyGroup`](../../resource-classes/game-data-tables/rEnemyGroup.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEnemyGroup`](../../resource-classes/game-data-tables/rEnemyGroup.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/enemy_group.emg.json`](/client/02030004-v2/game_common/param/enemy_group.emg.json).

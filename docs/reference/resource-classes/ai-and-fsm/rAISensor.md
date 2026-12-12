@@ -179,3 +179,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `pawn.arc:pw\sensor` | 56 packed, 124 unpacked | `.` |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/params/em0101.sn2.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/params/em0101.sn2.json).

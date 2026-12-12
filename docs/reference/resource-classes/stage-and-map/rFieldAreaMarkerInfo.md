@@ -182,3 +182,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Fie
 | `quest/q00000003.arc:quest\00000003\fa001_marker_npc` | 96 packed, 136 unpacked | `nativePC/rom/quest` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_marker_ect.fmi.json`](/client/02030004-v2/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_marker_ect.fmi.json).

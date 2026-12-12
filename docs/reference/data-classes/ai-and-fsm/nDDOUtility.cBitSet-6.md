@@ -31,3 +31,7 @@ The reconstruction's own `load` ran over 368 files of the resource classes that 
 - The resource classes: [`rAIPawnActNoSwitch`](../../resource-classes/ai-and-fsm/rAIPawnActNoSwitch.md), [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rAIPawnActNoSwitch`](../../resource-classes/ai-and-fsm/rAIPawnActNoSwitch.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/pawn/pw/pw_act_sw_00.pas.json`](/client/02030004-v2/pawn/pw/pw_act_sw_00.pas.json).

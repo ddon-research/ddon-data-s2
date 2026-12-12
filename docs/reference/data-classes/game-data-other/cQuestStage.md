@@ -34,3 +34,7 @@ No function outside the class's own methods names it.
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md).
+
+## Sample
+
+A file of [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/quest/q00000001/quest/00000001/q00000001_st0101.qst.json`](/client/02030004-v2/quest/q00000001/quest/00000001/q00000001_st0101.qst.json).

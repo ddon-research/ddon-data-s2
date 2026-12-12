@@ -201,3 +201,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/gam
 | `game_common.arc:ui\00_param\cycle_quest\cycle_quest_info` | 224 packed, 1,060 unpacked | `.` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Entry board, quick party and raids](../../../explanation/features/entry-board.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/ui/00_param/cycle_quest/cycle_quest_info.cqi.json`](/client/02030004-v2/game_common/ui/00_param/cycle_quest/cycle_quest_info.cqi.json).

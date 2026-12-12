@@ -49,3 +49,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+## Sample
+
+A file of [`rGUIDogmaOrb`](../../resource-classes/gui-and-text/rGUIDogmaOrb.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm.json`](/client/02030004-v2/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm.json).

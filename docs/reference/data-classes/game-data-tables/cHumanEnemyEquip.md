@@ -61,3 +61,7 @@ The names come from the game's message files (`item_name.gmd`), joined to the id
 - The resource class: [`rHumanEnemyEquip`](../../resource-classes/game-data-tables/rHumanEnemyEquip.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rHumanEnemyEquip`](../../resource-classes/game-data-tables/rHumanEnemyEquip.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/hmem/equiplist.hmeq.json`](/client/02030004-v2/game_common/param/hmem/equiplist.hmeq.json).

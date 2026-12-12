@@ -40,3 +40,7 @@ The reconstruction's own `load` ran over 373 files of the resource classes that 
 - The resource class: [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/params/em0101.sn2.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/params/em0101.sn2.json).

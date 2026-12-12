@@ -42,3 +42,7 @@ The names come from the game's message files (`item_name.gmd`), joined to the id
 - The resource class: [`rGatheringItem`](../../resource-classes/game-data-tables/rGatheringItem.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rGatheringItem`](../../resource-classes/game-data-tables/rGatheringItem.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/gathering_item.gat.json`](/client/02030004-v2/game_common/param/gathering_item.gat.json).

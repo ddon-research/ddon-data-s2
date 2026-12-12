@@ -37,3 +37,7 @@ No field holds a printed value.
 - The resource class: [`rAnimalData`](../../resource-classes/game-data-tables/rAnimalData.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rAnimalData`](../../resource-classes/game-data-tables/rAnimalData.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/MyRoom/scr/st0211/etc/st0211.aml.json`](/client/02030004-v2/MyRoom/scr/st0211/etc/st0211.aml.json).

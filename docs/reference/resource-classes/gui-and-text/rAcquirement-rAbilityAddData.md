@@ -79,3 +79,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `ui/uGUICharacter.arc:ui\00_param\skill_ability\ability_add_data` | 2,248 packed, 19,054 unpacked | `ui` |
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/uGUICharacter/ui/00_param/skill_ability/ability_add_data.aad.json`](/client/02030004-v2/ui/uGUICharacter/ui/00_param/skill_ability/ability_add_data.aad.json).

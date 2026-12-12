@@ -154,3 +154,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `MyRoom.arc:etc\npc\partnerReact` | 360 packed, 918 unpacked | rom root |
 
 **See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/MyRoom/etc/npc/partnerReact.ppr.json`](/client/02030004-v2/MyRoom/etc/npc/partnerReact.ppr.json).

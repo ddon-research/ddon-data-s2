@@ -162,3 +162,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM010103/obj/em/em010103/params/em010103.sri` | 1,100 | `EM/EM010103/obj/em/em010103/params` |
 | `nativePC/rom/EM/EM015830/obj/em/em015830/params/em015830.sri` | 134 | `EM/EM015830/obj/em/em015830/params` |
 | `EM/EM010103.arc:obj\em\em010103\params\em010103` | 48 packed, 1,100 unpacked | `EM` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010103/obj/em/em010103/params/em010103.sri.json`](/client/02030004-v2/EM/EM010103/obj/em/em010103/params/em010103.sri.json).

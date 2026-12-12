@@ -125,3 +125,5 @@ No file holds a record.
 | `ui/gui_cmn.arc:ui\00_param\chat_macro` | 16 packed, 8 unpacked | `ui` |
 
 **See also:** how the game uses this class in [Friends, mail, chat and the Caplink](../../../explanation/features/social.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/gui_cmn/ui/00_param/chat_macro.tcm.json`](/client/02030004-v2/ui/gui_cmn/ui/00_param/chat_macro.tcm.json).

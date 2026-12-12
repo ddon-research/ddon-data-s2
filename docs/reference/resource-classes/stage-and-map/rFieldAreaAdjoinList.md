@@ -193,3 +193,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Fie
 | `FieldArea/FieldArea001_marker.arc:etc\FieldArea\FieldArea001_adjoin` | 3,144 packed, 9,227 unpacked | `nativePC/rom/FieldArea` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_adjoin.faa.json`](/client/02030004-v2/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_adjoin.faa.json).

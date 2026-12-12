@@ -150,3 +150,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cha
 | `character_edit_common.arc:obj\pl\pl000000\edit\preset\face\facial_normal_joint` | 904 packed, 2,608 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset.json`](/client/02030004-v2/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset.json).

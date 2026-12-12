@@ -263,3 +263,5 @@ The PC subresource offsets are `u32`; the PS4 load reads `uintptr`, 8 bytes. The
 | `nativePC/rom/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00_BM.tex` | 2,776 | `EM/EM010100/effect/mod/cm/m_cm01_00` |
 | `nativePC/rom/stage/pd002/pd002_ver2_03/scr/pd/pd002/model/pd002_rock01_NM.tex` | 1,398,168 | `stage/pd002/pd002_ver2_03/scr/pd/pd002/model` |
 | `MyRoom.arc:obj\om\om602013\model\om602013_NM` | 72,232 packed, 87,440 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00_BM.tex.json`](/client/02030004-v2/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00_BM.tex.json).

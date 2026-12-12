@@ -141,3 +141,5 @@ The size at 0x0c is the PS4's buffer size, built from the PS4 sizes of `Tree` an
 | `nativePC/rom/stage/st0100/st0100_00/scr/st0100/etc/st0100_ma000.plt` | 120,580 | `stage/st0100/st0100_00/scr/st0100/etc` |
 | `nativePC/rom/stage/st0100/st0100_22/scr/st0100/etc/st0100_ja011.plt` | 5,172 | `stage/st0100/st0100_22/scr/st0100/etc` |
 | `stage/st0100/st0100_00.arc:scr\st0100\etc\st0100_ma000` | 55,736 packed, 120,580 unpacked | `nativePC/rom/stage/st0100` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0100/st0100_00/scr/st0100/etc/st0100_ma000.plt.json`](/client/02030004-v2/stage/st0100/st0100_00/scr/st0100/etc/st0100_ma000.plt.json).

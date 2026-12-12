@@ -137,3 +137,5 @@ The PC files are 32-bit XFS; the host rewrites them to the PS4's 64-bit layout a
 | `nativePC/rom/game_common/obj/pl/pl000000/param/bowparam/job03_bow_param.bap` | 42,151 | `game_common/obj/pl/pl000000/param/bowparam` |
 | `nativePC/rom/game_common/obj/pl/pl000000/param/bowparam/job08_bow_param.bap` | 48,223 | `game_common/obj/pl/pl000000/param/bowparam` |
 | `game_common.arc:obj\pl\pl000000\param\bowparam\job03_bow_param` | 4,136 packed, 42,151 unpacked | `.` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/obj/pl/pl000000/param/bowparam/job03_bow_param.bap.json`](/client/02030004-v2/game_common/obj/pl/pl000000/param/bowparam/job03_bow_param.bap.json).

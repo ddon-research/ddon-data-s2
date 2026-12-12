@@ -45,3 +45,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).
+
+## Sample
+
+A file of [`rNpcIsUseJobParamEx`](../../resource-classes/game-data-tables/rNpcIsUseJobParamEx.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/npc/npc_common/etc/npc/NPCUseJobParam.ujp.json`](/client/02030004-v2/npc/npc_common/etc/npc/NPCUseJobParam.ujp.json).

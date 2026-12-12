@@ -42,3 +42,7 @@ The base class of the sound sources: a wave held in a buffer or read from its fi
 ## Algorithms
 
 PC sources are RIFF WAVE in Microsoft ADPCM; PS4 sources are ATRAC9 (see [rSoundSourceMSADPCM](rSoundSourceMSADPCM.md)).
+
+## Sample files
+
+No file is of this class alone. On the PC client its files are of the subclass `rSoundSourceMSADPCM`, for example [`client/02030004-v2/EM/EM011000/sound/se/hm/vo/em011000/wave/a/em011000_vo_a_dia4.xsew.json`](/client/02030004-v2/EM/EM011000/sound/se/hm/vo/em011000/wave/a/em011000_vo_a_dia4.xsew.json).

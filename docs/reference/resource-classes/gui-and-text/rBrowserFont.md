@@ -92,3 +92,5 @@ No value source: the reconstruction's own `load` ran over 2 files of this class,
 | `nativePC/rom/launcher/ui/l_uGUITitle/etc/browser/fontjpn00.bft` | 2,097,160 | `launcher/ui/l_uGUITitle/etc/browser` |
 | `nativePC/rom/launcher/ui/l_uGUITitle/etc/browser/fontjpn01.bft` | 2,097,160 | `launcher/ui/l_uGUITitle/etc/browser` |
 | `launcher/ui/l_uGUITitle.arc:etc\browser\fontjpn01` | 836,656 packed, 2,097,160 unpacked | `launcher/ui` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/launcher/ui/l_uGUITitle/etc/browser/fontjpn00.bft.json`](/client/02030004-v2/launcher/ui/l_uGUITitle/etc/browser/fontjpn00.bft.json).

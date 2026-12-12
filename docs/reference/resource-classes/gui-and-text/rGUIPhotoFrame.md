@@ -32,3 +32,7 @@ A photo frame for the GUI, by its name *([inferred](../../glossary.md#inferred):
 ## Algorithms
 
 The DTI id is the class name's CRC-32 with the final inversion left out (JAMCRC), masked to 31 bits; for this name it gives `0x689cd6d5`, the id in the file.
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

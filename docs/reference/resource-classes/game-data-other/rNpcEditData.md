@@ -116,3 +116,5 @@ No value source: the reconstruction's own `load` ran over no file of this class,
 | `npc/n0002.arc:obj\np\np400000\edit\n0002_00` | 32 packed, 80 unpacked | `npc` |
 
 **See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/event/st0100/st0100ev105/obj/np/np400000/edit/n0020_00.ned.json`](/client/02030004-v2/event/st0100/st0100ev105/obj/np/np400000/edit/n0020_00.ned.json).

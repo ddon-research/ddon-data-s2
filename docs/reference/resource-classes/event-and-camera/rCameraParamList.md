@@ -210,3 +210,5 @@ The PC files are 32-bit XFS databases; the host widens them with `xfs::to_ps4` a
 | `nativePC/rom/EM/EM010205/camera/cam/em/em010205.cpl` | 9,405 | `EM/EM010205/camera/cam/em` |
 | `nativePC/rom/event/st0201/st0201ev130/event/st0201/ev130/fsm/st0201ev130.cpl` | 7,045 | `event/st0201/st0201ev130/event/st0201/ev130/fsm` |
 | `camera.arc:camera\cam\template` | 2,896 packed, 33,975 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010205/camera/cam/em/em010205.cpl.json`](/client/02030004-v2/EM/EM010205/camera/cam/em/em010205.cpl.json).

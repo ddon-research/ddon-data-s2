@@ -148,3 +148,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `ui/uGUIArisenCard.arc:ui\00_param\AchievementTotalInfo` | 32 packed, 28 unpacked | `ui` |
 
 **See also:** how the game uses this class in [Achievements, stamps and rankings](../../../explanation/features/achievements.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach.json`](/client/02030004-v2/ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach.json).

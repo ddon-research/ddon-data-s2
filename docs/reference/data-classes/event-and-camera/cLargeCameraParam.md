@@ -70,3 +70,7 @@ The names come from the game's message files (`enemy_name.gmd`), joined to the i
 - The resource class: [`rLargeCameraParam`](../../resource-classes/event-and-camera/rLargeCameraParam.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rLargeCameraParam`](../../resource-classes/event-and-camera/rLargeCameraParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/camera/param/em_large_camera.lcp.json`](/client/02030004-v2/camera/param/em_large_camera.lcp.json).

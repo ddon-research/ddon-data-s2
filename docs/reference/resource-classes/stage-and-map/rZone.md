@@ -261,3 +261,5 @@ The [census](../../glossary.md#census) records the PC files as 32-bit XFS, which
 | `stage/pd000/pd000_00.arc:scr\pd\pd000\etc\pd000_light00` | 440 packed, 1,049 unpacked | `nativePC/rom/stage/pd000` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md) and [Weather and time](../../../explanation/features/weather.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/om/om502530/obj/om/om502530/etc/tri_om502530.zon.json`](/client/02030004-v2/om/om502530/obj/om/om502530/etc/tri_om502530.zon.json).

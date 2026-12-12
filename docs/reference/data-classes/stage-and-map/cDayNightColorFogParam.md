@@ -56,3 +56,7 @@ The reconstruction's own `load` ran over 154 files of the resource classes that 
 - The resource class: [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0500/st0500/scr/pd/pd000/etc/pd000_ver2.scpx.json`](/client/02030004-v2/stage/st0500/st0500/scr/pd/pd000/etc/pd000_ver2.scpx.json).

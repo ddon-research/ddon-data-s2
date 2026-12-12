@@ -42,3 +42,7 @@ The names come from the game's message files (`spot_name.gmd`), joined to the id
 - The resource class: [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_01.amsd.json`](/client/02030004-v2/ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_01.amsd.json).

@@ -171,3 +171,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/keycustom/key_custom/keycustom/key_custom_preset00.kcp` | 3,258 | `keycustom/key_custom/keycustom` |
 | `nativePC/rom/keycustom/key_preset00/keycustom/key_job03_preset00.kcp` | 346 | `keycustom/key_preset00/keycustom` |
 | `keycustom/key_custom.arc:keycustom\key_custom_preset00` | 792 packed, 3,258 unpacked | `keycustom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/keycustom/key_custom/keycustom/key_custom_preset00.kcp.json`](/client/02030004-v2/keycustom/key_custom/keycustom/key_custom_preset00.kcp.json).

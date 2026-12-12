@@ -146,3 +146,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `nativePC/rom/EM/EM010205/obj/em/em010204/model/em010204.jex2` | 264 | `EM/EM010205/obj/em/em010204/model` |
 | `nativePC/rom/EM/EM015310/obj/em/em015306/model/em015306.jex2` | 520 | `EM/EM015310/obj/em/em015306/model` |
 | `Human.arc:obj\pl\pl000000\model\pl000000` | 40 packed, 136 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010205/obj/em/em010204/model/em010204.jex2.json`](/client/02030004-v2/EM/EM010205/obj/em/em010204/model/em010204.jex2.json).

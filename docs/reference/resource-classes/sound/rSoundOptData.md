@@ -136,3 +136,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sou
 | --- | --- | --- |
 | `nativePC/rom/sound/sound_common/sound/set/option.sot` | 488 | `sound/sound_common/sound/set` |
 | `sound/sound_common.arc:sound\set\option` | 152 packed, 488 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_common/sound/set/option.sot.json`](/client/02030004-v2/sound/sound_common/sound/set/option.sot.json).

@@ -120,3 +120,5 @@ No value source: the reconstruction's own `load` ran over no file of this class,
 | `nativePC/rom/stage/st0200/st0200/scr/lb/lb000/etc/lb000_occ00_0.occ` | 12 | `stage/st0200/st0200/scr/lb/lb000/etc` |
 | `nativePC/rom/stage/st0411/st0411/scr/rm/rm111/etc/rm111_occ00_3.occ` | 142 | `stage/st0411/st0411/scr/rm/rm111/etc` |
 | `stage/st0200/st0200.arc:scr\lb\lb000\etc\lb000_occ00_0` | 16 packed, 12 unpacked | `nativePC/rom/stage/st0200` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0200/st0200/scr/lb/lb000/etc/lb000_occ00_0.occ.json`](/client/02030004-v2/stage/st0200/st0200/scr/lb/lb000/etc/lb000_occ00_0.occ.json).

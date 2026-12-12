@@ -52,3 +52,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rEmSoundTable`](../../resource-classes/sound/rEmSoundTable.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEmSoundTable`](../../resource-classes/sound/rEmSoundTable.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010211/obj/em/em010211/params/em010211.esn.json`](/client/02030004-v2/EM/EM010211/obj/em/em010211/params/em010211.esn.json).

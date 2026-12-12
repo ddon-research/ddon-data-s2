@@ -44,3 +44,7 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - The resource class: [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0565/st0565/scr/st0565/etc/st0565.scc.json`](/client/02030004-v2/stage/st0565/st0565/scr/st0565/etc/st0565.scc.json).

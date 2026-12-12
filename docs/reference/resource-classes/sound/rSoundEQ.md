@@ -132,3 +132,5 @@ No value source: the reconstruction's own `load` ran over 1 file of this class, 
 | --- | --- | --- |
 | `nativePC/rom/sound/sound_common/sound/set/eq/snd_int_eq_list.equr` | 624 | `sound/sound_common/sound/set/eq` |
 | `sound/sound_common.arc:sound\set\eq\snd_int_eq_list` | 120 packed, 624 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_common/sound/set/eq/snd_int_eq_list.equr.json`](/client/02030004-v2/sound/sound_common/sound/set/eq/snd_int_eq_list.equr.json).

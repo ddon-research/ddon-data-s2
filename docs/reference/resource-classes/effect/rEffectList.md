@@ -961,3 +961,5 @@ rEffectList has 12 resource neighbours, too many for one diagram; the category g
 | `nativePC/rom/EM/EM010100/effect/efl/cm/cm000/l_cm001_53.efl` | 1,616 | `EM/EM010100/effect/efl/cm/cm000` |
 | `nativePC/rom/SHL/SHL_job03_GR5/effect/efl/pl/pl0003/l_pl0003_06.efl` | 12,896 | `SHL/SHL_job03_GR5/effect/efl/pl/pl0003` |
 | `Human.arc:effect\efl\cm\cm000\l_cm006_02` | 1,176 packed, 8,672 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/effect/efl/cm/cm000/l_cm001_53.efl.json`](/client/02030004-v2/EM/EM010100/effect/efl/cm/cm000/l_cm001_53.efl.json).

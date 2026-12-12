@@ -149,3 +149,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | --- | --- | --- |
 | `nativePC/rom/ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt` | 1,272 | `ui/uGUIKeyConfig/ui/00_param` |
 | `ui/uGUIKeyConfig.arc:ui\00_param\KeyConfigTextTable` | 512 packed, 1,272 unpacked | `ui` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt.json`](/client/02030004-v2/ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt.json).

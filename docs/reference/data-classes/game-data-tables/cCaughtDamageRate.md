@@ -37,3 +37,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rCaughtDamageRateTbl`](../../resource-classes/game-data-tables/rCaughtDamageRateTbl.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rCaughtDamageRateTbl`](../../resource-classes/game-data-tables/rCaughtDamageRateTbl.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/caughtdamageratetbl.cdrt.json`](/client/02030004-v2/game_common/param/caughtdamageratetbl.cdrt.json).

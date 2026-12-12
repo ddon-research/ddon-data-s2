@@ -164,3 +164,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sou
 | --- | --- | --- |
 | `nativePC/rom/sound/sound_game_common/sound/stream/bgm/bgm_battle/sound_boss_bgm.sbb` | 2,764 | `sound/sound_game_common/sound/stream/bgm/bgm_battle` |
 | `sound/sound_game_common.arc:sound\stream\bgm\bgm_battle\sound_boss_bgm` | 480 packed, 2,764 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_game_common/sound/stream/bgm/bgm_battle/sound_boss_bgm.sbb.json`](/client/02030004-v2/sound/sound_game_common/sound/stream/bgm/bgm_battle/sound_boss_bgm.sbb.json).

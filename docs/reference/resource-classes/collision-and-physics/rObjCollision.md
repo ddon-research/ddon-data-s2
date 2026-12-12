@@ -124,3 +124,5 @@ Green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from
 | `nativePC/rom/EM/EM010100/obj/em/em010100/collision/em010100.col` | 2,053 | `EM/EM010100/obj/em/em010100/collision` |
 | `nativePC/rom/SHL/SHL_job10_GR4/obj/pl/pl000000/collision/job10/cs03/cs03.col` | 6,643 | `SHL/SHL_job10_GR4/obj/pl/pl000000/collision/job10/cs03` |
 | `game_common.arc:obj\pl\pl000000\collision\hm_common` | 2,888 packed, 66,342 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/collision/em010100.col.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/collision/em010100.col.json).

@@ -134,3 +134,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Hum
 | --- | --- | --- |
 | `nativePC/rom/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter` | 44 | `Human/obj/pl/pl000000/param/etc` |
 | `Human.arc:obj\pl\pl000000\param\etc\motion_filter` | 32 packed, 44 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter.json`](/client/02030004-v2/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter.json).

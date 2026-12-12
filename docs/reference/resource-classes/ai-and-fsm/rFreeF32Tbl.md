@@ -113,3 +113,5 @@ No value source: the reconstruction's own `load` ran over 2 files of this class,
 | `nativePC/rom/game_common/pw/pw_info.f2p` | 1,592 | `game_common/pw` |
 | `nativePC/rom/weather/scr/sky/weather_info.f2p` | 56 | `weather/scr/sky` |
 | `weather.arc:scr\sky\weather_info` | 56 packed, 56 unpacked | `.` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/pw/pw_info.f2p.json`](/client/02030004-v2/game_common/pw/pw_info.f2p.json).

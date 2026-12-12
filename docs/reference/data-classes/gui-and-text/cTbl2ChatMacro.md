@@ -35,3 +35,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Friends, mail, chat and the Caplink](../../../explanation/features/social.md).
+
+## Sample
+
+A file of [`rTbl2ChatMacro`](../../resource-classes/gui-and-text/rTbl2ChatMacro.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/gui_cmn/ui/00_param/chat_macro.tcm.json`](/client/02030004-v2/ui/gui_cmn/ui/00_param/chat_macro.tcm.json).

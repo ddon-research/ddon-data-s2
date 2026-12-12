@@ -149,3 +149,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM015815/obj/em/em015813/params/em015813.dtt` | 32 | `EM/EM015815/obj/em/em015813/params` |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.dtt.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.dtt.json).

@@ -135,3 +135,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/col
 | `nativePC/rom/collision_common/etc/collision/fix.push_rate` | 152 | `collision_common/etc/collision` |
 | `nativePC/rom/collision_common/etc/collision/move_move.push_rate` | 152 | `collision_common/etc/collision` |
 | `collision_common.arc:etc\collision\stop_move` | 48 packed, 152 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/collision_common/etc/collision/fix.push_rate.json`](/client/02030004-v2/collision_common/etc/collision/fix.push_rate.json).

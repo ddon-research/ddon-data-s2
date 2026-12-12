@@ -54,3 +54,7 @@ A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 6, then its own rea
 - All layout classes: [Layout data classes](layout.md)
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+## Sample
+
+One [rLayout](../../resource-classes/stage-and-map/rLayout.md) file as a JSON document of the client's text dump, the smallest stage layout file holding a record of this kind (1,191 records in the client's layout files); each record's `info` names its kind (`OmWarp`): [`client/02030004-v2/stage/st0422/lot/st0422_00m00n/scr/st0422/etc/st0422_00m00n_p200.lot.json`](/client/02030004-v2/stage/st0422/lot/st0422_00m00n/scr/st0422/etc/st0422_00m00n_p200.lot.json).

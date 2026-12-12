@@ -135,3 +135,5 @@ Paths are game paths without [extension](../../glossary.md#extension), backslash
 | --- | --- | --- |
 | `nativePC/rom/ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist` | 944 | `ui/gui_cmn/ui/00_param` |
 | `ui/gui_cmn.arc:ui\00_param\same_letter_list` | 640 packed, 944 unpacked | `ui` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist.json`](/client/02030004-v2/ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist.json).

@@ -39,3 +39,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+## Sample
+
+A file of [`rAbilityList`](../../resource-classes/game-data-other/rAbilityList.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/base/obj/pl/pl000000/param/etc/abilityinfo.abl.json`](/client/02030004-v2/base/obj/pl/pl000000/param/etc/abilityinfo.abl.json).

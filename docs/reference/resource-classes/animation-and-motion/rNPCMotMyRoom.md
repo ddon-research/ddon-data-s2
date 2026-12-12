@@ -147,3 +147,5 @@ The declared block size counts in-memory records that hold pointers, so the PC f
 | `MyRoom.arc:etc\npc\NPCMotMyRoom` | 632 packed, 2,819 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [My Room](../../../explanation/features/my-room.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/MyRoom/etc/npc/NPCMotMyRoom.nmm.json`](/client/02030004-v2/MyRoom/etc/npc/NPCMotMyRoom.nmm.json).

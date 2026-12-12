@@ -57,3 +57,7 @@ The reconstruction's own `load` ran over 2,440 files of the resource classes tha
 - The resource classes: [`rGUIMapSetting`](../../resource-classes/stage-and-map/rGUIMapSetting.md), [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md), [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rGUIMapSetting`](../../resource-classes/stage-and-map/rGUIMapSetting.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/02_map/map/field000/field000_m00/ui/02_map/map/field000/field000_m00.gmp.json`](/client/02030004-v2/ui/02_map/map/field000/field000_m00/ui/02_map/map/field000/field000_m00.gmp.json).

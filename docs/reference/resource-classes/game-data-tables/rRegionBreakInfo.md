@@ -44,3 +44,7 @@ A class of 24 bytes (0x18); bases `MtObject`.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | held by | [rParentRegionStatusParam](rParentRegionStatusParam.md) | member `cParentRegionStatusParam::mpBreakInfo` @0x60, created by the record's constructor |
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

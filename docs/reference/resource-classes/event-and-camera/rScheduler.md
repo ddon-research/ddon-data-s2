@@ -317,3 +317,5 @@ The records that hold these slots differ in size between the two layouts; the PS
 | `nativePC/rom/stage/st0424/st0424/scr/sky/st_model_sdl.sdl` | 7,635 | `stage/st0424/st0424/scr/sky` |
 
 **See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md) and [Events, cutscenes and the scenario](../../../explanation/features/events.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/base/fade/fade_in.sdl.json`](/client/02030004-v2/base/fade/fade_in.sdl.json).

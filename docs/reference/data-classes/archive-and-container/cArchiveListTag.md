@@ -39,3 +39,7 @@ The reconstruction's own `load` ran over 256 files of the resource classes that 
 - The resource class: [`rArchiveListArray`](../../resource-classes/archive-and-container/rArchiveListArray.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rArchiveListArray`](../../resource-classes/archive-and-container/rArchiveListArray.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ala/ala/00.ala.json`](/client/02030004-v2/ala/ala/00.ala.json).

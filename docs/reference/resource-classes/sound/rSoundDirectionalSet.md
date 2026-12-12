@@ -134,3 +134,5 @@ The list and curve offsets are pointer-sized: 4 bytes on the PC, 8 on the PS4. T
 | --- | --- | --- |
 | `nativePC/rom/sound/sound_common/sound/set/cv/snd_int_di_set.sdsr` | 344 | `sound/sound_common/sound/set/cv` |
 | `sound/sound_common.arc:sound\set\cv\snd_int_di_set` | 152 packed, 344 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_common/sound/set/cv/snd_int_di_set.sdsr.json`](/client/02030004-v2/sound/sound_common/sound/set/cv/snd_int_di_set.sdsr.json).

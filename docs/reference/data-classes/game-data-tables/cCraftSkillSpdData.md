@@ -48,3 +48,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rCraftSkillSpd`](../../resource-classes/game-data-tables/rCraftSkillSpd.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rCraftSkillSpd`](../../resource-classes/game-data-tables/rCraftSkillSpd.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/craft_common/craft/craftskill_spd.cks.json`](/client/02030004-v2/craft_common/craft/craftskill_spd.cks.json).

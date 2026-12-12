@@ -178,3 +178,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/scr
 | `ui/gui_cmn.arc:scr\st0100\etc\st0100` | 2,560 packed, 4,194 unpacked | `nativePC/rom/ui` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/scr/lm/landMarkField01/scr/lm/landMarkField01.fmd.json`](/client/02030004-v2/scr/lm/landMarkField01/scr/lm/landMarkField01.fmd.json).

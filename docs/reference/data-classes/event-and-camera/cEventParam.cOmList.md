@@ -39,3 +39,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Events, cutscenes and the scenario](../../../explanation/features/events.md).
+
+## Sample
+
+A file of [`rEventParam`](../../resource-classes/event-and-camera/rEventParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/base/event/event_list.evp.json`](/client/02030004-v2/base/event/event_list.evp.json).

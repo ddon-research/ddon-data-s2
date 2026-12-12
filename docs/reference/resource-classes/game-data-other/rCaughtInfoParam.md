@@ -148,3 +148,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `Human.arc:obj\catchparam\pl000000` | 208 packed, 552 unpacked | `.` |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/catchparam/em_goblin_s.caip.json`](/client/02030004-v2/EM/EM010100/obj/catchparam/em_goblin_s.caip.json).

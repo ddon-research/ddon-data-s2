@@ -152,3 +152,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sou
 | --- | --- | --- |
 | `nativePC/rom/sound/sound_game_common/sound/se/hm/hm_offset.spo` | 138 | `sound/sound_game_common/sound/se/hm` |
 | `sound/sound_game_common.arc:sound\se\hm\hm_offset` | 64 packed, 138 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_game_common/sound/se/hm/hm_offset.spo.json`](/client/02030004-v2/sound/sound_game_common/sound/se/hm/hm_offset.spo.json).

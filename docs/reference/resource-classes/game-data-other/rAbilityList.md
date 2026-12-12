@@ -163,3 +163,5 @@ The declared buffer size is the PC's: its records hold 32-bit pointers, so the P
 | `base.arc:obj\pl\pl000000\param\etc\abilityinfo` | 3,336 packed, 37,220 unpacked | `.` |
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/base/obj/pl/pl000000/param/etc/abilityinfo.abl.json`](/client/02030004-v2/base/obj/pl/pl000000/param/etc/abilityinfo.abl.json).

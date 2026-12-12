@@ -198,3 +198,5 @@ Green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from
 | `stage/st0500/st0500.arc:scr\st0500\etc\st0500` | 80 packed, 96 unpacked | `nativePC/rom/stage/st0500` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0500/st0500/scr/st0500/etc/st0500.sca.json`](/client/02030004-v2/stage/st0500/st0500/scr/st0500/etc/st0500.sca.json).

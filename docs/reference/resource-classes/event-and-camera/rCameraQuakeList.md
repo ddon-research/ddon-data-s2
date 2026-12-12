@@ -96,3 +96,5 @@ The PC file is a 32-bit XFS database; the host widens it with `xfs::to_ps4` at s
 | --- | --- | --- |
 | `nativePC/rom/camera/camera/cam_quake.cql` | 37,795 | `camera/camera` |
 | `camera.arc:camera\cam_quake` | 2,968 packed, 37,795 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/camera/camera/cam_quake.cql.json`](/client/02030004-v2/camera/camera/cam_quake.cql.json).

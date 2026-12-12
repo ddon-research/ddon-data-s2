@@ -164,3 +164,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/tut
 | `tutorial_guide.arc:ui\00_param\tutorial_guide\tutorial_guide_list` | 1,584 packed, 3,492 unpacked | `.` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Tutorials and guides](../../../explanation/features/tutorials.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/tutorial_guide/ui/00_param/tutorial_guide/tutorial_guide_list.tlt.json`](/client/02030004-v2/tutorial_guide/ui/00_param/tutorial_guide/tutorial_guide_list.tlt.json).

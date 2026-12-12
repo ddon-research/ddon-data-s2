@@ -148,3 +148,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row: `u32` version, `u32` record cou
 | `MyRoom.arc:scr\st0211\etc\st0211` | 296 packed, 344 unpacked | rom root |
 
 **See also:** how the game uses this class in [My Room](../../../explanation/features/my-room.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/MyRoom/scr/st0211/etc/st0211.aml.json`](/client/02030004-v2/MyRoom/scr/st0211/etc/st0211.aml.json).

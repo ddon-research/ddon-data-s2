@@ -188,3 +188,5 @@ The PC file is 32-bit XFS; the host rewrites it to the PS4's 64-bit layout at st
 | `om/om_game_common.arc:obj\om\omkey` | 920 packed, 3,591 unpacked | `om` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/om/om_game_common/obj/om/omkey.omk.json`](/client/02030004-v2/om/om_game_common/obj/om/omkey.omk.json).

@@ -41,3 +41,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rMotionFilter`](../../resource-classes/animation-and-motion/rMotionFilter.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rMotionFilter`](../../resource-classes/animation-and-motion/rMotionFilter.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter.json`](/client/02030004-v2/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter.json).

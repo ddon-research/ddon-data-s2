@@ -127,3 +127,5 @@ No value source: the reconstruction's own `load` ran over 260 files of this clas
 | `nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl` | 64 | `EM/EM010100/obj/em/em010100/ik` |
 | `nativePC/rom/EM/EM015814/obj/em/em015800/ik/em015800.ikctrl` | 64 | `EM/EM015814/obj/em/em015800/ik` |
 | `Human.arc:obj\pl\pl000000\ik\human_no_fbik` | 48 packed, 64 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl.json).

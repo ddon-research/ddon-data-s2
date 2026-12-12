@@ -36,3 +36,7 @@ The reconstruction's own `load` ran over 17 files of the resource classes that h
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+## Sample
+
+A file of [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_01.amsd.json`](/client/02030004-v2/ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_01.amsd.json).

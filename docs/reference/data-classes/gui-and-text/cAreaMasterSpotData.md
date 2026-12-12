@@ -63,3 +63,7 @@ The names come from the game's message files (`spot_name.gmd`, `stage_list.gmd`)
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+## Sample
+
+A file of [`rAreaMasterSpotData`](../../resource-classes/gui-and-text/rAreaMasterSpotData.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/uGUIAreaMaster/ui/00_param/master/am_spot_01.ams.json`](/client/02030004-v2/ui/uGUIAreaMaster/ui/00_param/master/am_spot_01.ams.json).

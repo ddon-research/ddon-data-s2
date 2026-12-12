@@ -35,3 +35,7 @@ The table also carries `mUParam32[4]` and `mUParam64[2]` of its own.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | held by | [rObjCollision](rObjCollision.md) | member `rObjCollision::mpCollNode` @0x78 |
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

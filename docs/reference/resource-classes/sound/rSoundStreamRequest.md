@@ -301,3 +301,5 @@ The request's offsets are pointer-sized: 4 bytes on the PC, 8 on the PS4. The ho
 | `menu.arc:sound\stream\ev\se\st0101\ev070\st0101ev070` | 176 packed, 849 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md), [NPCs and dialogue](../../../explanation/features/npcs.md) and [Events, cutscenes and the scenario](../../../explanation/features/events.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/event/st0100/st0100ev055/sound/stream/bgm/bgm_lobby/bgm_lobby.stqr.json`](/client/02030004-v2/event/st0100/st0100ev055/sound/stream/bgm/bgm_lobby/bgm_lobby.stqr.json).

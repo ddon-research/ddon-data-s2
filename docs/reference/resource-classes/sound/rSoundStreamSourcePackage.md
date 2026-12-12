@@ -45,3 +45,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | base | [rSoundSource](rSoundSource.md) | its base class |
 | held by | [rSoundStreamRequest](rSoundStreamRequest.md) | member `mpStreamSourcePackage` at 0xf0; created in its load |
 | requested by | [rScheduler](../event-and-camera/rScheduler.md), [rSoundAreaInfo](rSoundAreaInfo.md), [rStageInfo](../stage-and-map/rStageInfo.md), [rZone](../stage-and-map/rZone.md) | inner resources through their stream requests (placeholders) |
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

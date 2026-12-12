@@ -167,3 +167,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/EM/EM010100/effect/tex/cm/t_cm00_00.ean` | 2,424 | `EM/EM010100/effect/tex/cm` |
 | `nativePC/rom/EM/EM018401/effect/tex/cm/t_cm09_00.ean` | 1,616 | `EM/EM018401/effect/tex/cm` |
 | `Human.arc:effect\tex\cm\t_cm00_00` | 608 packed, 2,424 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/effect/tex/cm/t_cm00_00.ean.json`](/client/02030004-v2/EM/EM010100/effect/tex/cm/t_cm00_00.ean.json).

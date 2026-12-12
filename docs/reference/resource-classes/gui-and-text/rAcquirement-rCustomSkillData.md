@@ -82,3 +82,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `skill/custom_skill_data_01.arc:ui\00_param\skill_ability\costom_skill_data_01` | 552 packed, 1,268 unpacked | `skill` |
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/skill/custom_skill_data_01/ui/00_param/skill_ability/costom_skill_data_01.csd.json`](/client/02030004-v2/skill/custom_skill_data_01/ui/00_param/skill_ability/costom_skill_data_01.csd.json).

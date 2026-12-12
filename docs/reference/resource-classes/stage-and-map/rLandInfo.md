@@ -177,3 +177,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/gam
 | `game_common.arc:scr\land_list` | 64 packed, 104 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/scr/land_list.lai.json`](/client/02030004-v2/game_common/scr/land_list.lai.json).

@@ -218,3 +218,7 @@ And 35 fields more.
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).
+
+## Sample
+
+A file of [`rAttackParam`](../../resource-classes/game-data-tables/rAttackParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010160/obj/em/em010160/collision/em010160_level0.atk.json`](/client/02030004-v2/EM/EM010160/obj/em/em010160/collision/em010160_level0.atk.json).

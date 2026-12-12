@@ -146,3 +146,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/param/shl_limit.slm` | 416 | `game_common/param` |
 | `game_common.arc:param\shl_limit` | 64 packed, 416 unpacked | rom root |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/shl_limit.slm.json`](/client/02030004-v2/game_common/param/shl_limit.slm.json).

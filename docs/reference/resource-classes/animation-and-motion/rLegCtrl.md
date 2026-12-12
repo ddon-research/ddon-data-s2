@@ -144,3 +144,5 @@ No value source: the reconstruction's own `load` ran over 246 files of this clas
 | `nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl` | 89 | `EM/EM010100/obj/em/em010100/ik` |
 | `nativePC/rom/EM/EM015820/obj/em/em015800/ik/em015800.leg_ctrl` | 89 | `EM/EM015820/obj/em/em015800/ik` |
 | `Human.arc:obj\pl\pl000000\ik\human` | 56 packed, 89 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl.json).

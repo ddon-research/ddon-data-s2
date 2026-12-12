@@ -169,3 +169,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cla
 | `npc/n0001.arc:ui\00_message\npc\base\n0001` | 240 packed, 670 unpacked | `npc` |
 
 **See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md#the-resources) and [Tutorials and guides](../../../explanation/features/tutorials.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/clankyoten/ui/00_message/pawn/clan/ppm001.smc.json`](/client/02030004-v2/clankyoten/ui/00_message/pawn/clan/ppm001.smc.json).

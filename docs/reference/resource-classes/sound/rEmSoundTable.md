@@ -143,3 +143,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.esn` | 76 | `EM/EM010211/obj/em/em010211/params` |
 | `nativePC/rom/EM/EM015104/obj/em/em015104/params/em015104.esn` | 314 | `EM/EM015104/obj/em/em015104/params` |
 | `EM/EM010211.arc:obj\em\em010211\params\em010211` | 40 packed, 76 unpacked | `nativePC/rom/EM` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010211/obj/em/em010211/params/em010211.esn.json`](/client/02030004-v2/EM/EM010211/obj/em/em010211/params/em010211.esn.json).

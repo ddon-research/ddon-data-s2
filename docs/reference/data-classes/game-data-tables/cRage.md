@@ -60,3 +60,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rRageTable`](../../resource-classes/game-data-tables/rRageTable.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rRageTable`](../../resource-classes/game-data-tables/rRageTable.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM015000/obj/em/em015000/params/em015000.rag.json`](/client/02030004-v2/EM/EM015000/obj/em/em015000/params/em015000.rag.json).

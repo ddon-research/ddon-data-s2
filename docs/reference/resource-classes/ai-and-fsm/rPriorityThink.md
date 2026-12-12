@@ -131,3 +131,5 @@ Not a layout difference the host can translate: the PC file holds an object of a
 | --- | --- | --- |
 | `nativePC/rom/pawn/pw/priothk.ptk` | 26,603 | `pawn/pw` |
 | `pawn.arc:pw\priothk` | 3,544 packed, 26,603 unpacked | `.` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/pawn/pw/priothk.ptk.json`](/client/02030004-v2/pawn/pw/priothk.ptk.json).

@@ -154,3 +154,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa` | 28 | `EM/EM015000/obj/em/emStatus_rage` |
 | `nativePC/rom/EM/EM015500/obj/em/emStatus_rage/EM_OGRE_phy.esa` | 28 | `EM/EM015500/obj/em/emStatus_rage` |
 | `nativePC/rom/EM/EM070410/obj/em/emStatus_rage/EM_CYCLOPS_ma.esa` | 28 | `EM/EM070410/obj/em/emStatus_rage` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa.json`](/client/02030004-v2/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa.json).

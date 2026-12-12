@@ -125,3 +125,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+## Sample
+
+A file of [`rMagicChantParam`](../../resource-classes/game-data-tables/rMagicChantParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM011003/obj/hmem/magic_chant/job04.chant.json`](/client/02030004-v2/EM/EM011003/obj/hmem/magic_chant/job04.chant.json).

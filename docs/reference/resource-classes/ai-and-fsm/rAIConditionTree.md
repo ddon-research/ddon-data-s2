@@ -40,3 +40,7 @@ The tree list is `mpTreeList` (0x78, `TreeInfo**`). Each node class derives from
 ## Algorithms
 
 The DTI id is the class name's CRC-32 with the final inversion left out (JAMCRC), masked to 31 bits; for this name it gives `0x785e6622`, the id found in the files.
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

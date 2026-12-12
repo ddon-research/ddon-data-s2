@@ -232,3 +232,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cla
 | `game_common.arc:ui\00_message\pw\pwtlk03` | 640 packed, 5,782 unpacked | `.` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md), [Pawns](../../../explanation/features/pawns.md), [NPCs and dialogue](../../../explanation/features/npcs.md) and [Events, cutscenes and the scenario](../../../explanation/features/events.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/clankyoten/ui/00_message/pawn/clan/ppm001.mss.json`](/client/02030004-v2/clankyoten/ui/00_message/pawn/clan/ppm001.mss.json).

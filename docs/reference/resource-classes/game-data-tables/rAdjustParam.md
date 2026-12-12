@@ -175,3 +175,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row: a `u32` version compared with `
 | `Human.arc:obj\pl\pl000000\param\adjustparam\hm_com` | 376 packed, 696 unpacked | rom root |
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md), [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/Human/obj/pl/pl000000/param/adjustparam/hm_com.ajp.json`](/client/02030004-v2/Human/obj/pl/pl000000/param/adjustparam/hm_com.ajp.json).

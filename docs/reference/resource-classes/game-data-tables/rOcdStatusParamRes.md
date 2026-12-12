@@ -191,3 +191,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `em_common.arc:obj\em\emParams\ocdCommonParam` | 432 packed, 2,228 unpacked | rom root |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md#status-conditions).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100_status.osp.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100_status.osp.json).

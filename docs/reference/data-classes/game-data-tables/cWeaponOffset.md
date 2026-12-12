@@ -63,3 +63,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).
+
+## Sample
+
+A file of [`rWeaponOffset`](../../resource-classes/game-data-tables/rWeaponOffset.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/Human/obj/pl/pl000000/param/weapon_offset/primary.wpn_ofs.json`](/client/02030004-v2/Human/obj/pl/pl000000/param/weapon_offset/primary.wpn_ofs.json).

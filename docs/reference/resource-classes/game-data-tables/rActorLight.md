@@ -108,3 +108,5 @@ No value source: the reconstruction's own `load` ran over 2 files of this class,
 | `nativePC/rom/game_common/param/actorlight.ali` | 1,684 | `game_common/param` |
 | `nativePC/rom/character_edit_select/param/actorlight.ali` | 1,684 | `character_edit_select/param` |
 | `game_common.arc:param\actorlight` | 248 packed, 1,684 unpacked | rom root |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_select/param/actorlight.ali.json`](/client/02030004-v2/character_edit_select/param/actorlight.ali.json).

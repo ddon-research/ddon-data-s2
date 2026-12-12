@@ -141,3 +141,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/sound/sound_common/sound/set/rv/snd_reverb_list.revr` | 4,812 | `sound/sound_common/sound/set/rv` |
 | `nativePC/rom/stage/st0306/st0306/sound/set/rv/snd_reverb_list.revr` | 4,812 | `stage/st0306/st0306/sound/set/rv` |
 | `stage/pd000/pd000_00.arc:sound\set\rv\snd_reverb_list` | 840 packed, 4,812 unpacked | `nativePC/rom/stage/pd000` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_common/sound/set/rv/snd_reverb_list.revr.json`](/client/02030004-v2/sound/sound_common/sound/set/rv/snd_reverb_list.revr.json).

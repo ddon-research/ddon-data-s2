@@ -188,3 +188,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ala
 | `nativePC/rom/ala/ala/00.ala` | 17,422 | `ala/ala` |
 | `nativePC/rom/launcher/ala/ala_launcher/2a.ala` | 16 | `launcher/ala/ala_launcher` |
 | `ala.arc:ala\00` | 6,448 packed, 17,422 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ala/ala/00.ala.json`](/client/02030004-v2/ala/ala/00.ala.json).

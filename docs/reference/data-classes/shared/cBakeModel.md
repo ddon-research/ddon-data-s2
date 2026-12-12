@@ -90,3 +90,7 @@ The reconstruction's own `load` ran over 2,038 files of the resource classes tha
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).
+
+## Sample
+
+A file of [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/armor/aa200000_00/obj/aa/aa200000/model/aa200000_00.dmt.json`](/client/02030004-v2/armor/aa200000_00/obj/aa/aa200000/model/aa200000_00.dmt.json).

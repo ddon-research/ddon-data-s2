@@ -150,3 +150,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `game_common.arc:quest\QuestSequence` | 1,264 packed, 2,656 unpacked | rom root |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/quest/QuestSequence.qsq.json`](/client/02030004-v2/game_common/quest/QuestSequence.qsq.json).

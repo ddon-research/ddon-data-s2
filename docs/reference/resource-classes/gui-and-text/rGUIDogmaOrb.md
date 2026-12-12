@@ -144,3 +144,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | `ui/uGUIDogmaOrb.arc:ui\00_param\orb_devote\dgmorbres_pawn_2_br1` | 104 packed, 200 unpacked | `ui` |
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm.json`](/client/02030004-v2/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm.json).

@@ -167,3 +167,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `character_edit_common.arc:obj\pl\pl000000\edit\palette\common\eyebrow` | 272 packed, 792 unpacked | rom root |
 
 **See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/palette/common/eyebrow.edt_tex_pal.json`](/client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/palette/common/eyebrow.edt_tex_pal.json).

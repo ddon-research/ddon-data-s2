@@ -163,3 +163,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/scr
 | `scr/msd/st0200.arc:scr\msd\st0200` | 120 packed, 212 unpacked | `nativePC/rom/scr/msd` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/scr/msd/st0200/scr/msd/st0200.msd.json`](/client/02030004-v2/scr/msd/st0200/scr/msd/st0200.msd.json).

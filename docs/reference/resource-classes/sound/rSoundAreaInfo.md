@@ -143,3 +143,5 @@ rSoundAreaInfo has 12 resource neighbours, too many for one diagram; the categor
 | `nativePC/rom/stage/pd000/pd000_00/sound/etc/pd000/pd000_m00.sar` | 368 | `stage/pd000/pd000_00/sound/etc/pd000` |
 | `nativePC/rom/stage/st0424/st0424/sound/etc/st0424/st0424.sar` | 657 | `stage/st0424/st0424/sound/etc/st0424` |
 | `stage/pd000/pd000_00.arc:sound\etc\pd000\pd000_m00` | 128 packed, 368 unpacked | `nativePC/rom/stage/pd000` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/pd000/pd000_00/sound/etc/pd000/pd000_m00.sar.json`](/client/02030004-v2/stage/pd000/pd000_00/sound/etc/pd000/pd000_m00.sar.json).

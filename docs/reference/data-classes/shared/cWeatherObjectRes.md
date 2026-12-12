@@ -30,3 +30,7 @@ No function outside the class's own methods names it.
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).
+
+## Sample
+
+A file of [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0500/st0500/scr/pd/pd000/etc/pd000_ver2.scpx.json`](/client/02030004-v2/stage/st0500/st0500/scr/pd/pd000/etc/pd000_ver2.scpx.json).

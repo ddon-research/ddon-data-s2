@@ -173,3 +173,5 @@ No value source: the reconstruction's own `load` ran over 759 files of this clas
 | `nativePC/rom/EM/EM015600/obj/em/em015600/model/em015600.dwm` | 126,072 | `EM/EM015600/obj/em/em015600/model` |
 | `nativePC/rom/armor/np410000/obj/np/np410000/model/np410000.dwm` | 104,216 | `armor/np410000/obj/np/np410000/model` |
 | `character_edit.arc:obj\hr\hr100031\model\hr100031` | 17,600 packed, 86,276 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM015600/obj/em/em015600/model/em015600.dwm.json`](/client/02030004-v2/EM/EM015600/obj/em/em015600/model/em015600.dwm.json).

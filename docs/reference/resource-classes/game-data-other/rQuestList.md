@@ -261,3 +261,5 @@ The PC files are 32-bit XFS; the host rewrites them to the PS4's 64-bit layout a
 | `quest/q00000001.arc:quest\00000001\q00000001_st0101` | 752 packed, 2,144 unpacked | `quest` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [NPCs and dialogue](../../../explanation/features/npcs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/quest/q00000001/quest/00000001/q00000001_st0101.qst.json`](/client/02030004-v2/quest/q00000001/quest/00000001/q00000001_st0101.qst.json).

@@ -112,3 +112,5 @@ No value source: the reconstruction's own `load` ran over 64 files of this class
 | `title.arc:scr\sky\ddstar` | 95,688 packed, 145,772 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/edit/character_edit_000/scr/sky/ddstar.stc.json`](/client/02030004-v2/stage/edit/character_edit_000/scr/sky/ddstar.stc.json).

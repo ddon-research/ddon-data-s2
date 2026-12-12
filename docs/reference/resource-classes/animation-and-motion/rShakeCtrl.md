@@ -157,3 +157,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl` | 56 | `EM/EM010100/obj/em/em010100/ik` |
 | `nativePC/rom/EM/EM015920/obj/em/em020600/ik/em020600_shake.shake_ctrl` | 236 | `EM/EM015920/obj/em/em020600/ik` |
 | `Human.arc:obj\pl\pl000000\ik\human_damage` | 40 packed, 56 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl.json).

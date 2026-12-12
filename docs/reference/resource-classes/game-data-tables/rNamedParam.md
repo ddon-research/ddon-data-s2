@@ -193,3 +193,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/param/named_param.ndp` | 63,404 | `game_common/param` |
 | `game_common.arc:param\named_param` | 6,824 packed, 63,404 unpacked | rom root |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/named_param.ndp.json`](/client/02030004-v2/game_common/param/named_param.ndp.json).

@@ -32,3 +32,7 @@ No function outside the class's own methods names it.
 - The resource class: [`rCharParamEnemy`](../../resource-classes/game-data-other/rCharParamEnemy.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rCharParamEnemy`](../../resource-classes/game-data-other/rCharParamEnemy.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.cpe.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.cpe.json).

@@ -74,3 +74,7 @@ The reconstruction's own `load` ran over 1,855 files of the resource classes tha
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Events, cutscenes and the scenario](../../../explanation/features/events.md).
+
+## Sample
+
+A file of [`rCameraList`](../../resource-classes/event-and-camera/rCameraList.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/event/st0100/st0100ev055/event/st0100/ev055/list/camera/camera.lcm.json`](/client/02030004-v2/event/st0100/st0100ev055/event/st0100/ev055/list/camera/camera.lcm.json).

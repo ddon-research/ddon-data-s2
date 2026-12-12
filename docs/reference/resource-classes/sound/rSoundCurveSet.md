@@ -129,3 +129,5 @@ The curve references are pointer-sized: 4 bytes on the PC, 8 on the PS4. The hos
 | --- | --- | --- |
 | `nativePC/rom/sound/sound_common/sound/set/cv/snd_int_cv_set.scsr` | 97,604 | `sound/sound_common/sound/set/cv` |
 | `sound/sound_common.arc:sound\set\cv\snd_int_cv_set` | 3,936 packed, 97,604 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_common/sound/set/cv/snd_int_cv_set.scsr.json`](/client/02030004-v2/sound/sound_common/sound/set/cv/snd_int_cv_set.scsr.json).

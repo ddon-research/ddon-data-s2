@@ -159,3 +159,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/tgu
 | `tguide/tutorial_guide_100.arc:ui\00_param\tutorial_guide\tutorial_guide_100` | 48 packed, 60 unpacked | `tguide` |
 
 **See also:** how the game uses this class in [Tutorials and guides](../../../explanation/features/tutorials.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/tguide/tutorial_guide_100/ui/00_param/tutorial_guide/tutorial_guide_100.tdm.json`](/client/02030004-v2/tguide/tutorial_guide_100/ui/00_param/tutorial_guide/tutorial_guide_100.tdm.json).

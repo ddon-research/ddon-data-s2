@@ -150,3 +150,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `nativePC/rom/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.motparam` | 3,336 | `EM/EM010100/obj/em/em010100/motion/em010100_at` |
 | `nativePC/rom/EM/EM011053/obj/pl/pl000000/motion/m0000/m0000_em/m0000_em.motparam` | 3,336 | `EM/EM011053/obj/pl/pl000000/motion/m0000/m0000_em` |
 | `Human.arc:obj\pl\pl000000\motion\m0000\m0000_co\m0000_co` | 128 packed, 3,336 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.motparam.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.motparam.json).

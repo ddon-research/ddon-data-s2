@@ -45,3 +45,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | held by | [rObjCollision](rObjCollision.md) | member `rObjCollision::mpCollIndex` @0x70 |
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

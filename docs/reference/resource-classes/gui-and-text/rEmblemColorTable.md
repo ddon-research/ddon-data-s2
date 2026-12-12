@@ -135,3 +135,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | `ui/menu_cmn.arc:ui\02_clan\emblemColorTable` | 208 packed, 520 unpacked | `ui` |
 
 **See also:** how the game uses this class in [Clans](../../../explanation/features/clans.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/menu_cmn/ui/02_clan/emblemColorTable.ect.json`](/client/02030004-v2/ui/menu_cmn/ui/02_clan/emblemColorTable.ect.json).

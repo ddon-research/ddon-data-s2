@@ -33,3 +33,7 @@ The reconstruction's own `load` ran over 246 files of the resource classes that 
 - The resource class: [`rLegCtrl`](../../resource-classes/animation-and-motion/rLegCtrl.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rLegCtrl`](../../resource-classes/animation-and-motion/rLegCtrl.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl.json).

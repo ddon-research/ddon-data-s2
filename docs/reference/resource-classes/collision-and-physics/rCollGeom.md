@@ -59,3 +59,7 @@ A class of 112 bytes (0x70); bases `MtObject`.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | held by | [rCollNode](rCollNode.md) | member `cCollNode::mpCollGeom`, created in `rCollNode::loadData` |
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

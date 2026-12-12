@@ -49,3 +49,7 @@ The reconstruction's own `load` ran over 16,181 files of the resource classes th
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Stages, travel and the area master](../../../explanation/features/world.md).
+
+## Sample
+
+A file of [`rLayout`](../../resource-classes/stage-and-map/rLayout.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00m00n_s04.lot.json`](/client/02030004-v2/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00m00n_s04.lot.json).

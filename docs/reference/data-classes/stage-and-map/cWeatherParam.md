@@ -44,3 +44,7 @@ The reconstruction's own `load` ran over 64 files of the resource classes that h
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).
+
+## Sample
+
+A file of [`rWeatherParamInfoTbl`](../../resource-classes/stage-and-map/rWeatherParamInfoTbl.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/edit/character_edit_000/scr/sky/w_param_def.wtl.json`](/client/02030004-v2/stage/edit/character_edit_000/scr/sky/w_param_def.wtl.json).

@@ -40,3 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rEmWarpParam`](../../resource-classes/game-data-tables/rEmWarpParam.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEmWarpParam`](../../resource-classes/game-data-tables/rEmWarpParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM020403/obj/em/em020403/params/em020403.ewp.json`](/client/02030004-v2/EM/EM020403/obj/em/em020403/params/em020403.ewp.json).

@@ -118,3 +118,5 @@ No value source: the reconstruction's own `load` ran over 1 file of this class, 
 | --- | --- | --- |
 | `nativePC/rom/lng_jpn/lng/lng_jpn.lrc` | 405,636 | `lng_jpn/lng` |
 | `lng_jpn.arc:lng\lng_jpn` | 183,672 packed, 405,636 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/lng_jpn/lng/lng_jpn.lrc.json`](/client/02030004-v2/lng_jpn/lng/lng_jpn.lrc.json).

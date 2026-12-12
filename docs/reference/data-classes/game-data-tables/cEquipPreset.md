@@ -41,3 +41,7 @@ The names come from the game's message files (`item_name.gmd`), joined to the id
 - The resource class: [`rEquipPreset`](../../resource-classes/game-data-tables/rEquipPreset.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEquipPreset`](../../resource-classes/game-data-tables/rEquipPreset.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit/obj/pl/pl000000/edit/preset/equip/coordinate01.equip_preset.json`](/client/02030004-v2/character_edit/obj/pl/pl000000/edit/preset/equip/coordinate01.equip_preset.json).

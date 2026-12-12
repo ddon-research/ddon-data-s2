@@ -141,3 +141,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Hum
 | `nativePC/rom/Human/obj/pl/pl000000/param/etc/bake_event_high.bjt` | 520 | `Human/obj/pl/pl000000/param/etc` |
 | `nativePC/rom/Human/obj/pl/pl000000/param/etc/bake_ingame_low.bjt` | 520 | `Human/obj/pl/pl000000/param/etc` |
 | `Human.arc:obj\pl\pl000000\param\etc\bake_ingame_npc` | 64 packed, 520 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/Human/obj/pl/pl000000/param/etc/bake_event_high.bjt.json`](/client/02030004-v2/Human/obj/pl/pl000000/param/etc/bake_event_high.bjt.json).

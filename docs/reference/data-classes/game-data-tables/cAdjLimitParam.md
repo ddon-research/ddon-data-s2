@@ -91,3 +91,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).
+
+## Sample
+
+A file of [`rAdjLimitParam`](../../resource-classes/game-data-tables/rAdjLimitParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/etc/dmAdjLimitParam.alp.json`](/client/02030004-v2/game_common/etc/dmAdjLimitParam.alp.json).

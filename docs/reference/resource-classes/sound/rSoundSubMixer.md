@@ -211,3 +211,5 @@ No value source: the reconstruction's own `load` ran over 28 files of this class
 | `nativePC/rom/sound/sound_common/sound/set/submix/smx/mix000_ini.smxr` | 768 | `sound/sound_common/sound/set/submix/smx` |
 | `nativePC/rom/sound/sound_common/sound/set/submix/smx/mix407_demo.smxr` | 148 | `sound/sound_common/sound/set/submix/smx` |
 | `sound/sound_common.arc:sound\set\submix\smx\mix000_ini` | 128 packed, 768 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_common/sound/set/submix/smx/mix000_ini.smxr.json`](/client/02030004-v2/sound/sound_common/sound/set/submix/smx/mix000_ini.smxr.json).

@@ -129,3 +129,5 @@ No value source: the reconstruction's own `load` ran over 17 files of this class
 | `nativePC/rom/sound/sound_battle_common/sound/se/game/hit/em_hit_large.shi` | 1,884 | `sound/sound_battle_common/sound/se/game/hit` |
 | `nativePC/rom/sound/sound_battle_common/sound/se/game/hit/wep302.shi` | 1,884 | `sound/sound_battle_common/sound/se/game/hit` |
 | `sound/sound_battle_common.arc:sound\se\game\hit\wep302` | 432 packed, 1,884 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_battle_common/sound/se/game/hit/em_hit_large.shi.json`](/client/02030004-v2/sound/sound_battle_common/sound/se/game/hit/em_hit_large.shi.json).

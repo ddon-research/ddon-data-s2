@@ -124,3 +124,5 @@ The PC file is a 32-bit XFS database; the host widens it with `xfs::to_ps4` at s
 | --- | --- | --- |
 | `nativePC/rom/sound/sound_common/sound/set/submix/snd_submixer_set.sms` | 16,946 | `sound/sound_common/sound/set/submix` |
 | `sound/sound_common.arc:sound\set\submix\snd_submixer_set` | 1,584 packed, 16,946 unpacked | `nativePC/rom/sound` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_common/sound/set/submix/snd_submixer_set.sms.json`](/client/02030004-v2/sound/sound_common/sound/set/submix/snd_submixer_set.sms.json).

@@ -283,3 +283,5 @@ A `Program`'s `mpElements` is pointer-sized: the PC file holds 4-byte slots, the
 | `Human.arc:sound\se\hm\hm_com\hm_com` | 1,192 packed, 8,537 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/sound/se/em/em010100/se/em010100.sbkr.json`](/client/02030004-v2/EM/EM010100/sound/se/em/em010100/se/em010100.sbkr.json).

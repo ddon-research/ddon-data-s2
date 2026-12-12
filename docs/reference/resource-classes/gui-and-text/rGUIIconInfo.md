@@ -104,3 +104,5 @@ No value source: the reconstruction's own `load` ran over 3 files of this class,
 | `nativePC/rom/ui/gui_cmn/ui/00_font/ddobtn.gii` | 1,442 | `ui/gui_cmn/ui/00_font` |
 | `nativePC/rom/ui/gui_cmn/ui/00_font/ddobtn_pc.gii` | 1,074 | `ui/gui_cmn/ui/00_font` |
 | `launcher/ui/l_gui_cmn.arc:ui\00_font\ddobtn` | 576 packed, 1,295 unpacked | `launcher/ui` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/launcher/ui/l_gui_cmn/ui/00_font/ddobtn.gii.json`](/client/02030004-v2/launcher/ui/l_gui_cmn/ui/00_font/ddobtn.gii.json).

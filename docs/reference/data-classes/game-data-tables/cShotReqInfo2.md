@@ -56,3 +56,7 @@ No field holds a printed value.
 - The resource class: [`rShotReqInfo2`](../../resource-classes/game-data-tables/rShotReqInfo2.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rShotReqInfo2`](../../resource-classes/game-data-tables/rShotReqInfo2.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010155/obj/em/em010155/params/em010155.sri2.json`](/client/02030004-v2/EM/EM010155/obj/em/em010155/params/em010155.sri2.json).

@@ -240,3 +240,5 @@ On the PS4 `parts` is an 8-byte field at 0x10; the PC file stores it as a 32-bit
 | `character_edit_common.arc:obj\pl\pl000000\param\etc\equip_parts` | 168 packed, 204 unpacked | `.` |
 
 **See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_common/obj/pl/pl000000/param/etc/equip_parts.epi.json`](/client/02030004-v2/character_edit_common/obj/pl/pl000000/param/etc/equip_parts.epi.json).

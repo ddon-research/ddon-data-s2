@@ -43,3 +43,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rErosionSuperInfoRes`](../../resource-classes/game-data-tables/rErosionSuperInfoRes.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rErosionSuperInfoRes`](../../resource-classes/game-data-tables/rErosionSuperInfoRes.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info.json`](/client/02030004-v2/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info.json).

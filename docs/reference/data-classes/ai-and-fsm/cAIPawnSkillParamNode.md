@@ -53,3 +53,7 @@ The names come from the game's message files (`job_name.gmd`), joined to the ids
 - The resource class: [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/pw/pw_skl_prm.aps.json`](/client/02030004-v2/game_common/pw/pw_skl_prm.aps.json).

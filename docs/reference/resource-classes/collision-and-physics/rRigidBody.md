@@ -167,3 +167,5 @@ No value source: the reconstruction's own `load` ran over 83 files of this class
 | `nativePC/rom/om/om502030/obj/om/om502030/etc/om502030_br.rbd` | 2,568 | `om/om502030/obj/om/om502030/etc` |
 | `nativePC/rom/om/om513113/obj/om/om513110/etc/om513113_br.rbd` | 1,308 | `om/om513113/obj/om/om513110/etc` |
 | `om/om502030.arc:obj\om\om502030\etc\om502030_br` | 1,184 packed, 2,568 unpacked | `nativePC/rom/om` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/om/om502030/obj/om/om502030/etc/om502030_br.rbd.json`](/client/02030004-v2/om/om502030/obj/om/om502030/etc/om502030_br.rbd.json).

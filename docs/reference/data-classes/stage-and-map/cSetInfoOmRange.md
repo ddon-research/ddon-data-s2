@@ -46,3 +46,7 @@ The export's `cSetInfoOmRange::load` is a [stub](../../glossary.md#stub); the or
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
 - How a [stage](../../glossary.md#stage) uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [Layout data classes](layout.md)
+
+## Sample
+
+No sample: no stage layout file of the PC client places a record of this kind, so its text dump has none.

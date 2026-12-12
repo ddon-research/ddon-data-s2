@@ -143,3 +143,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/gam
 | `game_common.arc:param\stage_to_spot` | 936 packed, 1,727 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/stage_to_spot.sts.json`](/client/02030004-v2/game_common/param/stage_to_spot.sts.json).

@@ -40,3 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rCharacterEditPresetPalette`](../../resource-classes/game-data-tables/rCharacterEditPresetPalette.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rCharacterEditPresetPalette`](../../resource-classes/game-data-tables/rCharacterEditPresetPalette.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/palette/common/preset_eye.edt_pset_pal.json`](/client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/palette/common/preset_eye.edt_pset_pal.json).

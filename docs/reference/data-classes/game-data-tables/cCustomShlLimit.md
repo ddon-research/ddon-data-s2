@@ -44,3 +44,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rCustimShlLimit`](../../resource-classes/game-data-tables/rCustimShlLimit.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rCustimShlLimit`](../../resource-classes/game-data-tables/rCustimShlLimit.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/shl_limit.csl.json`](/client/02030004-v2/game_common/param/shl_limit.csl.json).

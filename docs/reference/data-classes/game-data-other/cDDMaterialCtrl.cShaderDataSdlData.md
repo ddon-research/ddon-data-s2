@@ -59,3 +59,7 @@ The reconstruction's own `load` ran over no file of the resource classes that ho
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).
+
+## Sample
+
+A file of [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_common/obj/pl/pl000000/param/etc/equip_parts.epi.json`](/client/02030004-v2/character_edit_common/obj/pl/pl000000/param/etc/equip_parts.epi.json).

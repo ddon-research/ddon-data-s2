@@ -129,3 +129,5 @@ No value source: the reconstruction's own `load` ran over 610 files of this clas
 | `nativePC/rom/human_enemy_edit_02/param/hmem/edit/02/hmem_m_04.edt` | 983 | `human_enemy_edit_02/param/hmem/edit/02` |
 
 **See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md) and [Character creation](../../../explanation/features/character-creation.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit/obj/pl/pl000000/edit/preset/body/body_0000_00.edt.json`](/client/02030004-v2/character_edit/obj/pl/pl000000/edit/preset/body/body_0000_00.edt.json).

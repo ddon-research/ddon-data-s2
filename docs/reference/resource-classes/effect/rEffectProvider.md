@@ -679,3 +679,5 @@ rEffectProvider has 17 resource neighbours, too many for one diagram; the catego
 | `nativePC/rom/EM/EM010100/effect/epv/em/em0101/p_em0101.epv` | 11,094 | `EM/EM010100/effect/epv/em/em0101` |
 | `nativePC/rom/om/om513083/effect/epv/om/p_om513083.epv` | 269 | `om/om513083/effect/epv/om` |
 | `Human.arc:effect\epv\pl\pl0000\p_pl0000` | 1,232 packed, 19,570 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/effect/epv/em/em0101/p_em0101.epv.json`](/client/02030004-v2/EM/EM010100/effect/epv/em/em0101/p_em0101.epv.json).

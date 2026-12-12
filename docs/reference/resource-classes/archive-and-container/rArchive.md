@@ -265,3 +265,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Hum
 | `nativePC/rom/Human.arc` | 14,276,208 | `nativePC/rom` |
 | `nativePC/rom/stage/st0509/lot/st0509_02m00n.arc` | 38,040 | `stage/st0509/lot` |
 | `character_edit.arc:rom\edit\bd110009_mod` | 56 packed, 48 unpacked | `nativePC/rom` |
+
+The client's text dump keeps beside each archive's folder a manifest of the archive: its kind, version and entries, each with its path, type id and quality. The manifest of `base.arc`: [`client/02030004-v2/base.arc.json`](/client/02030004-v2/base.arc.json).

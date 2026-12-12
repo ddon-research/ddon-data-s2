@@ -136,3 +136,5 @@ The PC file is 32-bit XFS; the host rewrites it to the PS4's 64-bit layout at st
 | `ui/gui_cmn.arc:ui\00_param\LdParam` | 880 packed, 3,123 unpacked | `ui` |
 
 **See also:** how the game uses this class in [Login, characters, servers and the lobby](../../../explanation/features/session.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/gui_cmn/ui/00_param/LdParam.ldp.json`](/client/02030004-v2/ui/gui_cmn/ui/00_param/LdParam.ldp.json).

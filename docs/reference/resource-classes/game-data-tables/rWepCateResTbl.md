@@ -166,3 +166,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `wep_res_table.arc:etc\wepCateResTbl` | 248 packed, 386 unpacked | rom root |
 
 **See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_select/etc/wepCateResTbl.wcrt.json`](/client/02030004-v2/character_edit_select/etc/wepCateResTbl.wcrt.json).

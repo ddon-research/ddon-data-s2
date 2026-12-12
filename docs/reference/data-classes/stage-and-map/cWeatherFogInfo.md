@@ -55,3 +55,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rWeatherFogInfo`](../../resource-classes/stage-and-map/rWeatherFogInfo.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rWeatherFogInfo`](../../resource-classes/stage-and-map/rWeatherFogInfo.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0210/st0210/scr/sky/fog_def_m_f.wtf.json`](/client/02030004-v2/stage/st0210/st0210/scr/sky/fog_def_m_f.wtf.json).

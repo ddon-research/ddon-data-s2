@@ -161,3 +161,5 @@ The PC files are 32-bit XFS databases; the host widens them with `xfs::to_ps4` a
 | `nativePC/rom/Human/obj/pl/pl000000/ik/human_l_arm.ik` | 3,146 | `Human/obj/pl/pl000000/ik` |
 | `nativePC/rom/em_common/obj/em/emParams/em4leg_l_arm.ik` | 3,146 | `em_common/obj/em/emParams` |
 | `em_common.arc:obj\em\emParams\em2leg_l_leg` | 728 packed, 3,146 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/Human/obj/pl/pl000000/ik/human_l_arm.ik.json`](/client/02030004-v2/Human/obj/pl/pl000000/ik/human_l_arm.ik.json).

@@ -163,3 +163,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `npc/npc_common.arc:obj\npc\npccustom` | 400 packed, 1,064 unpacked | `npc` |
 
 **See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/npc/npc_common/obj/npc/npccustom.ncs.json`](/client/02030004-v2/npc/npc_common/obj/npc/npccustom.ncs.json).

@@ -45,3 +45,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rEnemyLocalShelTable`](../../resource-classes/game-data-tables/rEnemyLocalShelTable.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEnemyLocalShelTable`](../../resource-classes/game-data-tables/rEnemyLocalShelTable.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM011150/obj/em/em011150/params/em011150.esh.json`](/client/02030004-v2/EM/EM011150/obj/em/em011150/params/em011150.esh.json).

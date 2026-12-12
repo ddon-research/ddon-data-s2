@@ -64,3 +64,5 @@ The whole class is PC-only ([PS4 and PC](../../../explanation/resources/ps4-and-
 | `MyRoom.arc:sound\se\id\id_room\wave\id_room_present` | 43,648 packed, 77,104 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM011000/sound/se/hm/vo/em011000/wave/a/em011000_vo_a_dia4.xsew.json`](/client/02030004-v2/EM/EM011000/sound/se/hm/vo/em011000/wave/a/em011000_vo_a_dia4.xsew.json).

@@ -31,3 +31,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 - The resource classes: [`rAIPawnAutoMotionTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoMotionTbl.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rAIPawnAutoMotionTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoMotionTbl.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/pw/talk_m.pam.json`](/client/02030004-v2/game_common/pw/talk_m.pam.json).

@@ -162,3 +162,5 @@ The four table offsets and the `mindex` entries are pointer-sized slots: 4 bytes
 | `nativePC/rom/EM/EM010100/obj/em/em010100/model/em010100.dme` | 6,352 | `EM/EM010100/obj/em/em010100/model` |
 | `nativePC/rom/EM/EM018602/obj/em/em018602/model/em018602.dme` | 1,248 | `EM/EM018602/obj/em/em018602/model` |
 | `event/st0100/st0100ev125.arc:event\montage\em0161\em010161` | 440 packed, 4,176 unpacked | `nativePC/rom/event/st0100` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/model/em010100.dme.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/model/em010100.dme.json).

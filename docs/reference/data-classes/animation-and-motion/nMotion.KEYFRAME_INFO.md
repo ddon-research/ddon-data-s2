@@ -38,3 +38,7 @@ The reconstruction's own `load` ran over 1,818 files of the resource classes tha
 - The resource class: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.lmt.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.lmt.json).

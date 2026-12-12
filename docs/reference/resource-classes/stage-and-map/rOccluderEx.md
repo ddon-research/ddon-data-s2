@@ -136,3 +136,5 @@ The PC files are 32-bit XFS: 4-byte offsets and smaller property records. The ho
 | `nativePC/rom/stage/st0200/st0200/scr/lb/lb000/etc/lb000_occ00.oce` | 2,934 | `stage/st0200/st0200/scr/lb/lb000/etc` |
 | `nativePC/rom/stage/st0213/st0213/scr/lb/lb011/etc/st0213.oce` | 495 | `stage/st0213/st0213/scr/lb/lb011/etc` |
 | `stage/st0200/st0200.arc:scr\lb\lb000\etc\lb000_occ00` | 1,024 packed, 2,934 unpacked | `nativePC/rom/stage/st0200` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0200/st0200/scr/lb/lb000/etc/lb000_occ00.oce.json`](/client/02030004-v2/stage/st0200/st0200/scr/lb/lb000/etc/lb000_occ00.oce.json).

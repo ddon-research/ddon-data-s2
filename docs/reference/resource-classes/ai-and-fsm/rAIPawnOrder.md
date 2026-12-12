@@ -166,3 +166,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `game_common.arc:pw\pw_odr` | 456 packed, 2,416 unpacked | `.` |
 
 **See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/pw/pw_odr.pao.json`](/client/02030004-v2/game_common/pw/pw_odr.pao.json).

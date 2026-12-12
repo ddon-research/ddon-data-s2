@@ -142,3 +142,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `em_common.arc:obj\em\emParams\damageSpAdj` | 24 packed, 16 unpacked | rom root |
 
 **See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/em_common/obj/em/emParams/damageSpAdj.damage_spAdj.json`](/client/02030004-v2/em_common/obj/em/emParams/damageSpAdj.damage_spAdj.json).

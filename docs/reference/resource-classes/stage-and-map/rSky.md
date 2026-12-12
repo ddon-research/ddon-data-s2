@@ -145,3 +145,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `title.arc:scr\sky\st_all_sky_F` | 192 packed, 264 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/edit/character_edit_000/scr/sky/st_all_sky_F.sky.json`](/client/02030004-v2/stage/edit/character_edit_000/scr/sky/st_all_sky_F.sky.json).

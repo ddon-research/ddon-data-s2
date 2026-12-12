@@ -143,3 +143,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `Human.arc:obj\pl\pl000000\param\etc\pl` | 296 packed, 536 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.jnt_order.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.jnt_order.json).

@@ -106,3 +106,5 @@ No value source: the reconstruction's own `load` ran over no file of this class,
 | `title.arc:effect\wep\w_ui004_00_f` | 800 packed, 2,596 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/edit/character_edit_000/effect/wep/w_st0201_c.wep.json`](/client/02030004-v2/stage/edit/character_edit_000/effect/wep/w_st0201_c.wep.json).

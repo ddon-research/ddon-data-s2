@@ -41,3 +41,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rQuestHistoryData`](../../resource-classes/gui-and-text/rQuestHistoryData.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rQuestHistoryData`](../../resource-classes/gui-and-text/rQuestHistoryData.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd.json`](/client/02030004-v2/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd.json).

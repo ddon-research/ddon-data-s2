@@ -43,3 +43,7 @@ The reconstruction's own `load` ran over 18,918 files of the resource classes th
 - The resource class: [`rArchive`](../../resource-classes/archive-and-container/rArchive.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+No sample: `z_stream_s` is zlib's state while an archive's entry is inflated, and no file holds it.

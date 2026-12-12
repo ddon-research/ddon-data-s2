@@ -44,3 +44,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rNpcMeetingPlace`](../../resource-classes/game-data-tables/rNpcMeetingPlace.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rNpcMeetingPlace`](../../resource-classes/game-data-tables/rNpcMeetingPlace.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/npc/npc_common/etc/npc/NpcMeetingPlace.nmp.json`](/client/02030004-v2/npc/npc_common/etc/npc/NpcMeetingPlace.nmp.json).

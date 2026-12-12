@@ -32,3 +32,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 - The resource class: [`rMagicCommandList`](../../resource-classes/game-data-other/rMagicCommandList.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rMagicCommandList`](../../resource-classes/game-data-other/rMagicCommandList.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/job06/obj/pl/pl000000/param/chantcommand/chantcommand.mgcc.json`](/client/02030004-v2/job06/obj/pl/pl000000/param/chantcommand/chantcommand.mgcc.json).

@@ -166,3 +166,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `npc/npc_common.arc:obj\npc\npcjob01` | 448 packed, 1,480 unpacked | `npc` |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam.json`](/client/02030004-v2/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam.json).

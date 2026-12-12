@@ -34,3 +34,7 @@ The layout from [DWARF](../../glossary.md#dwarf): `mRegion` (0x70, `MtAABB`), `m
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded or held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mprWayPoint` @0xc0 (`rAIPathConsecutive*`) |
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

@@ -214,3 +214,5 @@ The PC files are 32-bit XFS databases; the host widens them with `xfs::to_ps4` a
 | `stage/st0100/st0100_00.arc:scr\st0100\etc\st0100_fsm_00` | 3,784 packed, 13,297 unpacked | `nativePC/rom/stage/st0100` |
 
 **See also:** how the game uses this class in [Events, cutscenes and the scenario](../../../explanation/features/events.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0100/st0100_00/scr/st0100/etc/st0100_door_00.sce.json`](/client/02030004-v2/stage/st0100/st0100_00/scr/st0100/etc/st0100_door_00.sce.json).

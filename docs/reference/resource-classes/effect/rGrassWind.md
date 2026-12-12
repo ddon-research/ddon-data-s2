@@ -170,3 +170,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/EM/EM020601/effect/grw/g_cm00_02.grw` | 223 | `EM/EM020601/effect/grw` |
 | `nativePC/rom/event/st0112/st0112ev010/effect/grw/g_cm00_00.grw` | 223 | `event/st0112/st0112ev010/effect/grw` |
 | `game_common.arc:effect\grw\g_cm00_00` | 192 packed, 223 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM020601/effect/grw/g_cm00_02.grw.json`](/client/02030004-v2/EM/EM020601/effect/grw/g_cm00_02.grw.json).

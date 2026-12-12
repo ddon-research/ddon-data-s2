@@ -106,3 +106,5 @@ No value source: the reconstruction's own `load` ran over 141 files of this clas
 | `nativePC/rom/EM/EM010105/obj/em/em010105/params/em010105.eef` | 53 | `EM/EM010105/obj/em/em010105/params` |
 | `nativePC/rom/EM/EM015017/obj/em/em015017/params/em015017.eef` | 12 | `EM/EM015017/obj/em/em015017/params` |
 | `EM/EM010105.arc:obj\em\em010105\params\em010105` | 32 packed, 53 unpacked | `nativePC/rom/EM` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010105/obj/em/em010105/params/em010105.eef.json`](/client/02030004-v2/EM/EM010105/obj/em/em010105/params/em010105.eef.json).

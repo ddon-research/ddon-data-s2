@@ -256,3 +256,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `stage/st0100/st0100.arc:scr\st0100\etc\st0100` | 1,336 packed, 11,960 unpacked | `nativePC/rom/stage/st0100` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0100/st0100/scr/st0100/etc/st0100.sja.json`](/client/02030004-v2/stage/st0100/st0100/scr/st0100/etc/st0100.sja.json).

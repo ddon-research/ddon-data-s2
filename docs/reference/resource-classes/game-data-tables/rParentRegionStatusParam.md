@@ -201,3 +201,5 @@ The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 | `Human.arc:obj\pl\pl000000\param\region\HumanParentRegionParam` | 88 packed, 400 unpacked | rom root |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md), [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.prs.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/params/em010100.prs.json).

@@ -100,3 +100,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rNamedParam`](../../resource-classes/game-data-tables/rNamedParam.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rNamedParam`](../../resource-classes/game-data-tables/rNamedParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/named_param.ndp.json`](/client/02030004-v2/game_common/param/named_param.ndp.json).

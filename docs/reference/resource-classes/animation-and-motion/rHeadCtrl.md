@@ -158,3 +158,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl` | 122 | `EM/EM010100/obj/em/em010100/ik` |
 | `nativePC/rom/EM/EM010601/obj/em/em010600/ik/em010600.head_ctrl` | 155 | `EM/EM010601/obj/em/em010600/ik` |
 | `Human.arc:obj\pl\pl000000\ik\human` | 96 packed, 188 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl.json).

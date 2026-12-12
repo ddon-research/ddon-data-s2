@@ -49,3 +49,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rHumanEnemyParam`](../../resource-classes/game-data-tables/rHumanEnemyParam.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rHumanEnemyParam`](../../resource-classes/game-data-tables/rHumanEnemyParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam.json`](/client/02030004-v2/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam.json).

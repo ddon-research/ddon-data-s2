@@ -159,3 +159,5 @@ The PC files are 32-bit XFS databases; the host widens them with `xfs::to_ps4` a
 | `nativePC/rom/stage/pd001/pd001_ver2_29/sound/se/st/pd001/seq/pd001_far_bird1.ssqr` | 653 | `stage/pd001/pd001_ver2_29/sound/se/st/pd001/seq` |
 | `nativePC/rom/stage/st0430/st0430/sound/se/st/st0430/seq/st0430_night_a.ssqr` | 655 | `stage/st0430/st0430/sound/se/st/st0430/seq` |
 | `stage/pd001/pd001_ver2_29.arc:sound\se\st\pd001\seq\pd001_far_bird1` | 328 packed, 653 unpacked | `nativePC/rom/stage/pd001` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/pd001/pd001_ver2_29/sound/se/st/pd001/seq/pd001_far_bird1.ssqr.json`](/client/02030004-v2/stage/pd001/pd001_ver2_29/sound/se/st/pd001/seq/pd001_far_bird1.ssqr.json).

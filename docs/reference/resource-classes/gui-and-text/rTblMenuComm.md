@@ -136,3 +136,5 @@ The PC files are 32-bit XFS; the host rewrites them to the PS4's 64-bit layout a
 | `nativePC/rom/ui/gui_cmn/ui/00_param/emotion_text.tmc` | 2,794 | `ui/gui_cmn/ui/00_param` |
 | `nativePC/rom/ui/gui_cmn/ui/00_param/simple_text.tmc` | 7,535 | `ui/gui_cmn/ui/00_param` |
 | `ui/gui_cmn.arc:ui\00_param\emotion_text` | 720 packed, 2,794 unpacked | `ui` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/gui_cmn/ui/00_param/emotion_text.tmc.json`](/client/02030004-v2/ui/gui_cmn/ui/00_param/emotion_text.tmc.json).

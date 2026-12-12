@@ -138,3 +138,5 @@ The offsets in the PC file are 4 bytes; the PS4 relocates 8-byte `size_t` slots.
 | `nativePC/rom/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.lmt` | 55,324 | `EM/EM010100/obj/em/em010100/motion/em010100_at` |
 | `nativePC/rom/event/st0120/st0120ev000/event/st0120/ev000/list/motion/npc0013_000.lmt` | 80,724 | `event/st0120/st0120ev000/event/st0120/ev000/list/motion` |
 | `Human.arc:obj\pl\pl000000\motion\m0000\m0000_co\m0000_co` | 436,328 packed, 581,036 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.lmt.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.lmt.json).

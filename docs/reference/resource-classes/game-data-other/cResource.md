@@ -68,3 +68,7 @@ The loads whose class comes from the data, each a call to `load` on a `cResource
 ## Algorithms
 
 Paths inside resource files are game paths without [extension](../../glossary.md#extension), backslash-separated, relative to the rom root, and usually stored beside a `u32` DTI id that picks the class.
+
+## Sample files
+
+No file is of this class alone: it is the base of every resource class, and each class's page links a sample document of its own.

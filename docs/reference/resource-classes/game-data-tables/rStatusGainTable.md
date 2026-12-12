@@ -150,3 +150,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/base/obj/pl/pl000000/param/etc/hp_gain_table.sg_tbl` | 88 | `base/obj/pl/pl000000/param/etc` |
 | `nativePC/rom/base/obj/pl/pl000000/param/etc/lostTimer_gain_table.sg_tbl` | 88 | `base/obj/pl/pl000000/param/etc` |
 | `base.arc:obj\pl\pl000000\param\etc\ability_gain_table` | 32 packed, 48 unpacked | rom root |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/base/obj/pl/pl000000/param/etc/ability_gain_table.sg_tbl.json`](/client/02030004-v2/base/obj/pl/pl000000/param/etc/ability_gain_table.sg_tbl.json).

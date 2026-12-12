@@ -37,3 +37,7 @@ The reconstruction's own `load` ran over 3 files of the resource classes that ho
 - The resource class: [`rGUIIconInfo`](../../resource-classes/gui-and-text/rGUIIconInfo.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rGUIIconInfo`](../../resource-classes/gui-and-text/rGUIIconInfo.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/launcher/ui/l_gui_cmn/ui/00_font/ddobtn.gii.json`](/client/02030004-v2/launcher/ui/l_gui_cmn/ui/00_font/ddobtn.gii.json).

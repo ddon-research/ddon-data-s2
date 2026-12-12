@@ -188,3 +188,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/EM/EM010100/scr/sky/DDCube0_CM.rtex` | 16 | `EM/EM010100/scr/sky` |
 | `nativePC/rom/armor/ac260003_01/scr/sky/DDCube0_CM.rtex` | 16 | `armor/ac260003_01/scr/sky` |
 | `MyRoom.arc:scr\sky\DDCube0_CM` | 24 packed, 16 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/scr/sky/DDCube0_CM.rtex.json`](/client/02030004-v2/EM/EM010100/scr/sky/DDCube0_CM.rtex.json).

@@ -175,3 +175,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `base.arc:event\event_list` | 2,792 packed, 15,479 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Events, cutscenes and the scenario](../../../explanation/features/events.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/base/event/event_list.evp.json`](/client/02030004-v2/base/event/event_list.evp.json).

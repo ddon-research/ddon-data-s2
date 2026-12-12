@@ -137,3 +137,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | --- | --- | --- |
 | `nativePC/rom/ui/gui_cmn/ui/01_hud/emTargetCursorOfs.tco` | 7,588 | `ui/gui_cmn/ui/01_hud` |
 | `ui/gui_cmn.arc:ui\01_hud\emTargetCursorOfs` | 1,144 packed, 7,588 unpacked | `ui` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/gui_cmn/ui/01_hud/emTargetCursorOfs.tco.json`](/client/02030004-v2/ui/gui_cmn/ui/01_hud/emTargetCursorOfs.tco.json).

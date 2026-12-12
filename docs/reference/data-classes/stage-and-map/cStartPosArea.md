@@ -41,3 +41,7 @@ The names come from the game's message files (`area_list.gmd`), joined to the id
 - The resource class: [`rStartPosArea`](../../resource-classes/stage-and-map/rStartPosArea.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rStartPosArea`](../../resource-classes/stage-and-map/rStartPosArea.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/gui_cmn/scr/st0100/etc/st0100.sta.json`](/client/02030004-v2/ui/gui_cmn/scr/st0100/etc/st0100.sta.json).

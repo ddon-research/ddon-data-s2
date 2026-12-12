@@ -189,3 +189,5 @@ The PC files are 32-bit XFS; the host rewrites them to the PS4's 64-bit layout a
 | `nativePC/rom/ui/uGUIOption/ui/00_param/MenuOptionCharacter.tmo` | 6,738 | `ui/uGUIOption/ui/00_param` |
 | `nativePC/rom/ui/uGUIOption/ui/00_param/MenuOptionSys_InTitle_win.tmo` | 5,609 | `ui/uGUIOption/ui/00_param` |
 | `ui/uGUIOption.arc:ui\00_param\MenuOptionSys_InStage_win` | 1,448 packed, 5,508 unpacked | `ui` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/uGUIOption/ui/00_param/MenuOptionCharacter.tmo.json`](/client/02030004-v2/ui/uGUIOption/ui/00_param/MenuOptionCharacter.tmo.json).

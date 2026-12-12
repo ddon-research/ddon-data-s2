@@ -158,3 +158,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `em_common.arc:obj\em\emParams\evaluation` | 80 packed, 148 unpacked | `.` |
 
 **See also:** how the game uses this class in [Achievements, stamps and rankings](../../../explanation/features/achievements.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/em_common/obj/em/emParams/evaluation.evl.json`](/client/02030004-v2/em_common/obj/em/emParams/evaluation.evl.json).

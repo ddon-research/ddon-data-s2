@@ -211,3 +211,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | `stage/st0565/st0565.arc:scr\st0565\etc\st0565` | 184 packed, 2,160 unpacked | `nativePC/rom/stage/st0565` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0565/st0565/scr/st0565/etc/st0565.scc.json`](/client/02030004-v2/stage/st0565/st0565/scr/st0565/etc/st0565.scc.json).

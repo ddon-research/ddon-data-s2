@@ -44,3 +44,7 @@ The names come from the game's message files (`spot_name.gmd`), joined to the id
 - The resource class: [`rStageToSpot`](../../resource-classes/stage-and-map/rStageToSpot.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rStageToSpot`](../../resource-classes/stage-and-map/rStageToSpot.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/stage_to_spot.sts.json`](/client/02030004-v2/game_common/param/stage_to_spot.sts.json).

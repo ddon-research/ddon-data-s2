@@ -107,3 +107,5 @@ The PC file is 32-bit XFS; the host rewrites it to the PS4's 64-bit layout at st
 | --- | --- | --- |
 | `nativePC/rom/effect_common/param/outline.olp` | 48,641 | `effect_common/param` |
 | `effect_common.arc:param\outline` | 4,816 packed, 48,641 unpacked | `.` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/effect_common/param/outline.olp.json`](/client/02030004-v2/effect_common/param/outline.olp.json).

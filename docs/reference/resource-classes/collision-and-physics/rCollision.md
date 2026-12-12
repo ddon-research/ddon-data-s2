@@ -260,3 +260,5 @@ The PC files store `PartsInfo` with 4-byte pointer slots, where the PS4 record h
 | `nativePC/rom/game_common/obj/om/om522540/collision/om522540_h00.sbc` | 686 | `game_common/obj/om/om522540/collision` |
 | `nativePC/rom/stage/pd010/pd010_ver2_12/scr/pd/pd010/collision/pd010_12_e00.sbc` | 227,312 | `stage/pd010/pd010_ver2_12/scr/pd/pd010/collision` |
 | `om/om500000.arc:obj\om\om500000\collision\om500000_h00` | 600 packed, 1,634 unpacked | `nativePC/rom/om` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/obj/om/om522540/collision/om522540_h00.sbc.json`](/client/02030004-v2/game_common/obj/om/om522540/collision/om522540_h00.sbc.json).

@@ -140,3 +140,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | `ui/history/history_data_001.arc:ui\00_param\history\quest_history_001` | 216 packed, 440 unpacked | `ui/history` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd.json`](/client/02030004-v2/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd.json).

@@ -41,3 +41,7 @@ The reconstruction's own `load` ran over 141 files of the resource classes that 
 - The resource class: [`rEmEffectTable`](../../resource-classes/effect/rEmEffectTable.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEmEffectTable`](../../resource-classes/effect/rEmEffectTable.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010105/obj/em/em010105/params/em010105.eef.json`](/client/02030004-v2/EM/EM010105/obj/em/em010105/params/em010105.eef.json).

@@ -165,3 +165,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | --- | --- | --- |
 | `nativePC/rom/stage/st0211/st0211/scr/st0211/etc/st0211_waypoint2.wp2` | 1,864 | `stage/st0211/st0211/scr/st0211/etc` |
 | `stage/st0211/st0211.arc:scr\st0211\etc\st0211_waypoint2` | 744 packed, 1,864 unpacked | `stage/st0211` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0211/st0211/scr/st0211/etc/st0211_waypoint2.wp2.json`](/client/02030004-v2/stage/st0211/st0211/scr/st0211/etc/st0211_waypoint2.wp2.json).

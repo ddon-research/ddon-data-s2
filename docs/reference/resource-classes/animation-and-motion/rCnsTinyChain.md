@@ -189,3 +189,5 @@ No value source: the reconstruction's own `load` ran over 47 files of this class
 | `nativePC/rom/EM/EM010310/obj/em/em010310/model/em010310.ctc` | 1,068 | `EM/EM010310/obj/em/em010310/model` |
 | `nativePC/rom/EM/EM015040/obj/em/em015040/model/em015040.ctc` | 604 | `EM/EM015040/obj/em/em015040/model` |
 | `Human.arc:obj\pl\pl000000\model\pl000000_01` | 192 packed, 604 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010310/obj/em/em010310/model/em010310.ctc.json`](/client/02030004-v2/EM/EM010310/obj/em/em010310/model/em010310.ctc.json).

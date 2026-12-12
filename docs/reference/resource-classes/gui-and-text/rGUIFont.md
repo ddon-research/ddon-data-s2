@@ -235,3 +235,5 @@ No value source: the reconstruction's own `load` ran over 88 files of this class
 | `nativePC/rom/browser_font_win/ui/00_font/ddo_font_jpn_win.gfd` | 117,304 | `browser_font_win/ui/00_font` |
 | `nativePC/rom/ui/uGUIGauge/ui/00_font/ddo_font_vivi02.gfd` | 287 | `ui/uGUIGauge/ui/00_font` |
 | `browser_font_win.arc:ui\00_font\ddo_font_jpn_win` | 27,528 packed, 117,304 unpacked | `.` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/browser_font_win/ui/00_font/ddo_font_jpn_win.gfd.json`](/client/02030004-v2/browser_font_win/ui/00_font/ddo_font_jpn_win.gfd.json).

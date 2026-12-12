@@ -143,3 +143,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/eff
 | --- | --- | --- |
 | `nativePC/rom/effect_common/effect/vfxlightinf.eli` | 520 | `effect_common/effect` |
 | `effect_common.arc:effect\vfxlightinf` | 312 packed, 520 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/effect_common/effect/vfxlightinf.eli.json`](/client/02030004-v2/effect_common/effect/vfxlightinf.eli.json).

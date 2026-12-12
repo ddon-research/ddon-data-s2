@@ -181,3 +181,5 @@ The PC file is 32-bit XFS: 4-byte offsets and smaller property records. The host
 | `base.arc:etc\ddo_texture_detail` | 408 packed, 1,475 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/base/etc/ddo_texture_detail.tde.json`](/client/02030004-v2/base/etc/ddo_texture_detail.tde.json).

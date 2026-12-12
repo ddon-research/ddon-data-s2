@@ -151,3 +151,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `game_common.arc:obj\pl\pl000000\param\etc\dmJobPawnAdj` | 72 packed, 168 unpacked | rom root |
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md) and [Pawns](../../../explanation/features/pawns.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/obj/pl/pl000000/param/etc/dmJobPawnAdj.dja_pawn.json`](/client/02030004-v2/game_common/obj/pl/pl000000/param/etc/dmJobPawnAdj.dja_pawn.json).

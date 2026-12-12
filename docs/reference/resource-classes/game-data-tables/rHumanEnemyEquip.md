@@ -168,3 +168,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `game_common.arc:param\hmem\equiplist` | 608 packed, 2,516 unpacked | `.` |
 
 **See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/param/hmem/equiplist.hmeq.json`](/client/02030004-v2/game_common/param/hmem/equiplist.hmeq.json).

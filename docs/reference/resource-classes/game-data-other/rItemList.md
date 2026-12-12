@@ -1095,3 +1095,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/bas
 | `base.arc:etc\itemlist` | 269,072 packed, 1,257,310 unpacked | `.` |
 
 **See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md) and [Shops, the bazaar, the gacha and GP](../../../explanation/features/shops.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/base/etc/itemlist.ipa.json`](/client/02030004-v2/base/etc/itemlist.ipa.json).

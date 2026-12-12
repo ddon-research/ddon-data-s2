@@ -177,3 +177,5 @@ The PC files are 32-bit XFS databases; the host widens them with `xfs::to_ps4` a
 | `nativePC/rom/EM/EM010100/sound/se/em/em010100/em010100.mser` | 5,753 | `EM/EM010100/sound/se/em/em010100` |
 | `nativePC/rom/EM/EM011068/sound/se/hm/hm.mser` | 40,453 | `EM/EM011068/sound/se/hm` |
 | `Human.arc:sound\se\hm\hm` | 3,832 packed, 40,453 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/sound/se/em/em010100/em010100.mser.json`](/client/02030004-v2/EM/EM010100/sound/se/em/em010100/em010100.mser.json).

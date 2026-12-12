@@ -44,3 +44,5 @@ The PC client's strings name nested classes `rLinkageEnemy::cEmInfo` and `rLinka
 | File | Bytes | Folder |
 | --- | --- | --- |
 | `EM/EM022000.arc:obj\em\em022000\le\em022000` | 72 packed, 154 unpacked | `EM` |
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

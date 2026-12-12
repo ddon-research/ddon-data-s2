@@ -190,3 +190,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyR
 | `quest/q80200000.arc:quest\80200000\q80200000` | 56 packed, 68 unpacked | `quest` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Pawns](../../../explanation/features/pawns.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/MyRoom/etc/npc/PawnQuestTalk.pqt.json`](/client/02030004-v2/MyRoom/etc/npc/PawnQuestTalk.pqt.json).

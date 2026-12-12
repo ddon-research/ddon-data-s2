@@ -57,3 +57,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rShakeCtrl`](../../resource-classes/animation-and-motion/rShakeCtrl.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rShakeCtrl`](../../resource-classes/animation-and-motion/rShakeCtrl.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl.json`](/client/02030004-v2/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl.json).

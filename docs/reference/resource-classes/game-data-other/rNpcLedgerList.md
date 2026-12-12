@@ -236,3 +236,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/npc
 | `npc/npc_common.arc:etc\npc\npc` | 6,152 packed, 20,496 unpacked | `npc` |
 
 **See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/npc/npc_common/etc/npc/npc.nll.json`](/client/02030004-v2/npc/npc_common/etc/npc/npc.nll.json).

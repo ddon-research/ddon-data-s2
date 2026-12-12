@@ -38,3 +38,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rPartsCtrlTable`](../../resource-classes/animation-and-motion/rPartsCtrlTable.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rPartsCtrlTable`](../../resource-classes/animation-and-motion/rPartsCtrlTable.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010300/obj/em/em010300/params/em010300.ptc.json`](/client/02030004-v2/EM/EM010300/obj/em/em010300/params/em010300.ptc.json).

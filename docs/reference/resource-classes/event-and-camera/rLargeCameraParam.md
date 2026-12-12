@@ -142,3 +142,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cam
 | --- | --- | --- |
 | `nativePC/rom/camera/param/em_large_camera.lcp` | 2,337 | `camera/param` |
 | `camera.arc:param\em_large_camera` | 440 packed, 2,337 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/camera/param/em_large_camera.lcp.json`](/client/02030004-v2/camera/param/em_large_camera.lcp.json).

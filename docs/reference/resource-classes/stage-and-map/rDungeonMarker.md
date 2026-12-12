@@ -207,3 +207,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/mar
 | `marker/st0830_marker.arc:scr\st0830\etc\st0830_dungeon` | 64 | `nativePC/rom/marker` |
 
 **See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md) and [Entry board, quick party and raids](../../../explanation/features/entry-board.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/marker/st0830_marker/scr/st0830/etc/st0830_dungeon.dmi.json`](/client/02030004-v2/marker/st0830_marker/scr/st0830/etc/st0830_dungeon.dmi.json).

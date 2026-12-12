@@ -331,3 +331,5 @@ The records that hold these slots differ in size between the two layouts; the PS
 | `nativePC/rom/armor/aa200000_00/obj/aa/aa200000/model/aa200000_00.dmt` | 6,341 | `armor/aa200000_00/obj/aa/aa200000/model` |
 | `nativePC/rom/armor/al230008_01/obj/al/al230008/model/al230008_01.dmt` | 3,365 | `armor/al230008_01/obj/al/al230008/model` |
 | `character_edit.arc:obj\al\al230033\model\al230033_01` | 616 packed, 4,199 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/armor/aa200000_00/obj/aa/aa200000/model/aa200000_00.dmt.json`](/client/02030004-v2/armor/aa200000_00/obj/aa/aa200000/model/aa200000_00.dmt.json).

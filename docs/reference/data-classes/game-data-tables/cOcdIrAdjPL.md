@@ -49,3 +49,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rOcdIrAdjPL`](../../resource-classes/game-data-tables/rOcdIrAdjPL.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rOcdIrAdjPL`](../../resource-classes/game-data-tables/rOcdIrAdjPL.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/em_common/obj/em/emParams/ocdIrAdjPl.ir_adj_pl.json`](/client/02030004-v2/em_common/obj/em/emParams/ocdIrAdjPl.ir_adj_pl.json).

@@ -41,3 +41,7 @@ The names come from the game's message files (`enemy_name.gmd`), joined to the i
 - The resource class: [`rEmBaseInfoSv`](../../resource-classes/game-data-tables/rEmBaseInfoSv.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rEmBaseInfoSv`](../../resource-classes/game-data-tables/rEmBaseInfoSv.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/em_common/obj/em/emParams/emBaseInfo.ebi_sv.json`](/client/02030004-v2/em_common/obj/em/emParams/emBaseInfo.ebi_sv.json).

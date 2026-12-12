@@ -147,3 +147,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM020403/obj/em/em020403/params/em020403.ewp` | 25 | `EM/EM020403/obj/em/em020403/params` |
 | `nativePC/rom/EM/EM020700/obj/em/em020700/params/em020700.ewp` | 42 | `EM/EM020700/obj/em/em020700/params` |
 | `EM/EM020403.arc:obj\em\em020403\params\em020403` | 32 packed, 25 unpacked | `EM` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM020403/obj/em/em020403/params/em020403.ewp.json`](/client/02030004-v2/EM/EM020403/obj/em/em020403/params/em020403.ewp.json).

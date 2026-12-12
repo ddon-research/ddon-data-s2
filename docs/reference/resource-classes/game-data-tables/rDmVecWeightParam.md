@@ -148,3 +148,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/game_common/etc/dmWeightParam.dvw` | 68 | `game_common/etc` |
 
 **See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/etc/dmWeightParam.dvw.json`](/client/02030004-v2/game_common/etc/dmWeightParam.dvw.json).

@@ -156,3 +156,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM020402/obj/em/em020402/params/em020402_blood.ebs` | 36 | `EM/EM020402/obj/em/em020402/params` |
 | `nativePC/rom/EM/EM021000/obj/em/em021000/params/em021000_blood.ebs` | 36 | `EM/EM021000/obj/em/em021000/params` |
 | `EM/EM020402.arc:obj\em\em020402\params\em020402_blood` | 40 packed, 36 unpacked | `EM` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM020402/obj/em/em020402/params/em020402_blood.ebs.json`](/client/02030004-v2/EM/EM020402/obj/em/em020402/params/em020402_blood.ebs.json).

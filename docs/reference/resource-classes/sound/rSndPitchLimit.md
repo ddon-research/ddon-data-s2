@@ -137,3 +137,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cha
 | `nativePC/rom/character_edit_select/sound/etc/voice_pitch.spl` | 392 | `character_edit_select/sound/etc` |
 | `nativePC/rom/character_edit_select/sound/etc/voice_pitch_pawn.spl` | 296 | `character_edit_select/sound/etc` |
 | `character_edit_select.arc:sound\etc\voice_pitch_pawn` | 72 packed, 296 unpacked | `nativePC/rom` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_select/sound/etc/voice_pitch.spl.json`](/client/02030004-v2/character_edit_select/sound/etc/voice_pitch.spl.json).

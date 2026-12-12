@@ -74,3 +74,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rSoundParamOfs`](../../resource-classes/sound/rSoundParamOfs.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rSoundParamOfs`](../../resource-classes/sound/rSoundParamOfs.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sound/sound_game_common/sound/se/hm/hm_offset.spo.json`](/client/02030004-v2/sound/sound_game_common/sound/se/hm/hm_offset.spo.json).

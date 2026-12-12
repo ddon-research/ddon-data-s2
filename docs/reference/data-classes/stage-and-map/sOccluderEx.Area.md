@@ -36,3 +36,7 @@ The reconstruction's own `load` ran over 17 files of the resource classes that h
 - The resource class: [`rOccluderEx`](../../resource-classes/stage-and-map/rOccluderEx.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rOccluderEx`](../../resource-classes/stage-and-map/rOccluderEx.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0200/st0200/scr/lb/lb000/etc/lb000_occ00.oce.json`](/client/02030004-v2/stage/st0200/st0200/scr/lb/lb000/etc/lb000_occ00.oce.json).

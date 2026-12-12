@@ -146,3 +146,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | File | Bytes | Folder |
 | --- | --- | --- |
 | `nativePC/rom/em_common/obj/em/emParams/em.em_scr_adj` | 120 | `em_common/obj/em/emParams` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/em_common/obj/em/emParams/em.em_scr_adj.json`](/client/02030004-v2/em_common/obj/em/emParams/em.em_scr_adj.json).

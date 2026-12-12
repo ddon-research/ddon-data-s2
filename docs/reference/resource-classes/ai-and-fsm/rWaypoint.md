@@ -179,3 +179,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | --- | --- | --- |
 | `nativePC/rom/stage/st0405/st0405/scr/st0405/etc/st0405_waypoint.wpt` | 10,936 | `stage/st0405/st0405/scr/st0405/etc` |
 | `stage/st0405/st0405.arc:scr\st0405\etc\st0405_waypoint` | 4,528 packed, 10,936 unpacked | `stage/st0405` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/stage/st0405/st0405/scr/st0405/etc/st0405_waypoint.wpt.json`](/client/02030004-v2/stage/st0405/st0405/scr/st0405/etc/st0405_waypoint.wpt.json).

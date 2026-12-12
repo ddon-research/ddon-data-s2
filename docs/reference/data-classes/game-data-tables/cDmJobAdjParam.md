@@ -80,3 +80,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md) and [Combat](../../../explanation/features/combat.md).
+
+## Sample
+
+A file of [`rDmJobAdjParam`](../../resource-classes/game-data-tables/rDmJobAdjParam.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/game_common/obj/pl/pl000000/param/etc/dmJobAdj.dja.json`](/client/02030004-v2/game_common/obj/pl/pl000000/param/etc/dmJobAdj.dja.json).

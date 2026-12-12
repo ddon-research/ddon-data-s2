@@ -223,3 +223,5 @@ The request tables hold pointer-sized offsets and pointers: 4 bytes on the PC, 8
 | `Human.arc:sound\se\hm\hm_com\hm_com` | 1,456 packed, 15,504 unpacked | `nativePC/rom` |
 
 **See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010100/sound/se/em/em010100/se/em010100.srqr.json`](/client/02030004-v2/EM/EM010100/sound/se/em/em010100/se/em010100.srqr.json).

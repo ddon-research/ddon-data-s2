@@ -134,3 +134,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | --- | --- | --- |
 | `nativePC/rom/EM/EM010300/obj/em/em010300/params/em010300.ptc` | 76 | `EM/EM010300/obj/em/em010300/params` |
 | `EM/EM010210.arc:obj\em\em010210\params\em010210` | 32 packed, 144 unpacked | `nativePC/rom/EM` |
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/EM/EM010300/obj/em/em010300/params/em010300.ptc.json`](/client/02030004-v2/EM/EM010300/obj/em/em010300/params/em010300.ptc.json).

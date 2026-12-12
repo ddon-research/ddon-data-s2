@@ -40,3 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource class: [`rFatAdjust`](../../resource-classes/game-data-tables/rFatAdjust.md)
 
 <!-- data-model:generated end -->
+
+## Sample
+
+A file of [`rFatAdjust`](../../resource-classes/game-data-tables/rFatAdjust.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust.json`](/client/02030004-v2/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust.json).

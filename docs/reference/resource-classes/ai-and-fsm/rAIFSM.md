@@ -301,3 +301,5 @@ The PC files are 32-bit XFS (pointer-sized fields of 4 bytes). The host rewrites
 | `quest/q00000001.arc:quest\00000001\npc\n0005_st417` | 1,952 packed, 7,056 unpacked | `quest` |
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md), [NPCs and dialogue](../../../explanation/features/npcs.md) and [Events, cutscenes and the scenario](../../../explanation/features/events.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/event/st0100/st0100ev010/event/st0100/ev010/fsm/n0008.fsm.json`](/client/02030004-v2/event/st0100/st0100ev010/event/st0100/ev010/fsm/n0008.fsm.json).

@@ -30,3 +30,7 @@ No function outside the class's own methods names it.
 <!-- data-model:generated end -->
 
 **See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Achievements, stamps and rankings](../../../explanation/features/achievements.md).
+
+## Sample
+
+A file of [`rAchievement`](../../resource-classes/gui-and-text/rAchievement.md), the resource class that holds it, as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/ui/gui_cmn/ui/00_param/achievement.acv.json`](/client/02030004-v2/ui/gui_cmn/ui/00_param/achievement.acv.json).

@@ -198,3 +198,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sg3
 | `sg300000.arc:etc\goods_general` | 112 packed, 747 unpacked | rom root |
 
 **See also:** how the game uses this class in [Shops, the bazaar, the gacha and GP](../../../explanation/features/shops.md).
+
+One file as a JSON document of the client's text dump, with the names the client's own tables give its ids and enum values beside them: [`client/02030004-v2/sg300000/etc/goods_general.spg_tbl.json`](/client/02030004-v2/sg300000/etc/goods_general.spg_tbl.json).

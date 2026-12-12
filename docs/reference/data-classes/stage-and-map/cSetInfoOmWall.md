@@ -39,3 +39,7 @@ A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 15, then its own re
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
 - How a [stage](../../glossary.md#stage) uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [Layout data classes](layout.md)
+
+## Sample
+
+One [rLayout](../../resource-classes/stage-and-map/rLayout.md) file as a JSON document of the client's text dump, the smallest stage layout file holding a record of this kind (7 records in the client's layout files); each record's `info` names its kind (`OmWall`): [`client/02030004-v2/stage/st0113/lot/st0113_07m06n/scr/st0113/etc/st0113_07m06n_p27.lot.json`](/client/02030004-v2/stage/st0113/lot/st0113_07m06n/scr/st0113/etc/st0113_07m06n_p27.lot.json).

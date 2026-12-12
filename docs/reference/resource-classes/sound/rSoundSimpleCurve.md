@@ -36,3 +36,7 @@ A simple curve a sound sub-mixer uses, stored as an [XFS](../../glossary.md#xfs)
 | Direction | Class | Kind |
 | --- | --- | --- |
 | held by | [rSoundSubMixer](rSoundSubMixer.md) | member `mpSimpleCurve[4]` at 0xf8 |
+
+## Sample files
+
+The PC client's archives hold no file of this class, so its text dump has no sample document.

@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 101,
+     "stage_no_name": "Battlefield outside Gritten Fort",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-92768.195, 3772.814, -115166.59],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-96094.766, 2850.0356, -102550.82],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-97651.8, 3412.1003, -104194.766],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-97259.75, 2779.0498, -105948.836],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-96595.14, 3124.3137, -108324.69],
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [-91914.266, 5436.2607, -127568.94],
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [-90250.016, 2305.5918, -119494.79],
+       "group_no": 0,
+       "unique_id": 6
+      },
+      {
+       "pos": [-94916.59, 4162.2334, -113992.08],
+       "group_no": 0,
+       "unique_id": 7
+      },
+      {
+       "pos": [-91535.1, 4091.1367, -117615.25],
+       "group_no": 0,
+       "unique_id": 8
+      },
+      {
+       "pos": [-90026.484, 4197.03, -123811.86],
+       "group_no": 0,
+       "unique_id": 9
+      },
+      {
+       "pos": [-96633.65, 3993.68, -112634.91],
+       "group_no": 0,
+       "unique_id": 10
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_04_AM_NOMIP",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "fade\\NullWhite",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "fade\\fade_in",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_00_AM_NOMIP",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "fade\\white_out",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "fade\\white_in",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "fade\\fade_out",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\button_ps3_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\button_ps3_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\button_ps3_02_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\button_ps3",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_03_AM_NOMIP",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_launcher\\id_launcher",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_launcher\\id_launcher",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddobtn",
+   "type_id": 133654703,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_01_AM_NOMIP",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_05_AM_NOMIP",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_02_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_03_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_04_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_06_AM_NOMIP",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_02_AM_NOMIP",
+   "type_id": 606035435,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 888,
+     "stage_no_name": "静慮の枝〈390〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [7858.6377, 4122.9004, -27189.055],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [594.6975, 4726.1055, -24905.87],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-5295.208, 4718.0273, -21812.02],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-1592.4988, 5925.8867, -37300.508],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [5.886658, 7685.1836, -52007.266],
+       "group_no": 0,
+       "unique_id": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

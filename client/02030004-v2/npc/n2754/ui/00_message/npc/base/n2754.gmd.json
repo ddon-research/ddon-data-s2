@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "やぁ、調子はどうだい",
+      "グリンデュアにはよく行くよ\r\nこの辺りでは満足に資材を集められんからな",
+      "――ちょっと頭が固い奴は多いけど\r\nそれはうちも同じだな",
+      "俺やダレンが集めてきた資材は\r\nギルロイが管理してくれている\r\n欲しい物があれば彼に言ってくれ",
+      "――次に資材を集めに行く時に\r\n欲しいものがあれば俺が取りまとめるんだが\r\nアンタは自由に外に出られるもんな",
+      "しかめっ面になっている者が多いだろう？\r\n外の空気を吸ってみればいいのにな"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 10409,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 10410,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 10411,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 10412,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 10413,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 10414,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

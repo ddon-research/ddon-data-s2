@@ -1,0 +1,49 @@
+{
+ "class": "rCaughtDamageRateTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "caught_damage_rate_tbl": {
+    "V1": {
+     "records": [
+      {
+       "damage_rate": 1.0
+      },
+      {
+       "damage_rate": 1.0
+      },
+      {
+       "damage_rate": 1.1
+      },
+      {
+       "damage_rate": 1.5
+      },
+      {
+       "damage_rate": 1.0
+      },
+      {
+       "damage_rate": 1.0
+      },
+      {
+       "damage_rate": 1.0
+      },
+      {
+       "damage_rate": 1.0
+      },
+      {
+       "damage_rate": 1.0
+      },
+      {
+       "damage_rate": 1.0
+      },
+      {
+       "damage_rate": 1.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "キノザ鉱泉はもともと、騎士団が戦いの傷を\r\n癒す湯治場だったと聞く",
+      "それを一般に開放し、今のような浴場に仕立てた\r\nのがロイの祖父さんだって話だ",
+      "でもま、改装して３つの温泉に分けたのは\r\nロイのヤツだけどな\r\nあいつは商才があるよ",
+      "キノザ名物、お互いしっかり楽しんで\r\nいこうじゃないか\r\nああ、しかし良い湯だ！",
+      "この湯の効果は精力増進！\r\nむふふ、まあその元気をどう使うかは\r\n人それぞれだけどな",
+      "よお、話でもどうだ？"
+     ]
+    }
+   }
+  }
+ }
+}

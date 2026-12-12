@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 586,
+     "stage_no_name": "Betland Underground Passage",
+     "stage_no_area_name": "Northern Betland Plains",
+     "info_list": [
+      {
+       "pos": [632.4045, -1000.0, -11147.557],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [417.73456, -769.5342, -3341.841],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [652.9098, -1000.00586, -17612.215],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [171.42047, -1000.0, -25888.254],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-486.57755, -605.39526, -21663.58],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ハァイ、旅の仲間を集めたいの？\r\n私がお手伝いできると思うわ",
+      "森へ行くのね\r\n気を付けていってらっしゃい！",
+      "森の情報はアルトフェイルに聞いてみて\r\n私たちも、何かあれば\r\nまずアルトフェイルに報告してるから",
+      "森には危険も多いけど\r\n美味しい木の実なんかの恵みも豊富なの！\r\n――今は侵食っていう問題があるけど"
+     ]
+    }
+   }
+  }
+ }
+}

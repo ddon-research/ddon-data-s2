@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 721,
+     "stage_no_name": "Partly-Dug Well",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [447.10925, -1249.3945, -4292.887],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [803.0303, -1249.3945, -12921.556],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1073.0532, -999.99805, -20574.258],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [4022.728, 871.2655, -5336.15],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [4022.728, 871.2655, -12034.983],
+       "group_no": 6,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

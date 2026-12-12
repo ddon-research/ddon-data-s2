@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 515,
+     "stage_no_name": "Cliff Tunnels",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [182.969, -999.99805, -3300.1086],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [939.7792, -1000.0, -12498.23],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1170.7623, -1167.7585, -17036.959],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3200.817, -1017.42993, -21465.121],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-171.91528, -1017.42993, -31083.664],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

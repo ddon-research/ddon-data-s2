@@ -1,0 +1,176 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 13961,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12754,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12755,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12756,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 13531,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 13532,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 14073,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 14074,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 14616,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9005,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9006,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9007,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9008,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9009,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9011,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9012,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9013,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9014,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 11950,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 13043,
+       "start_quest_id": 22,
+       "start_quest_id_name": "The Dwellers of the Golden Land",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 23,
+       "end_quest_id_name": "The Golden Key",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 13044,
+       "start_quest_id": 23,
+       "start_quest_id_name": "The Golden Key",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 24,
+       "end_quest_id_name": "The Great Alchemist",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 14052,
+       "start_quest_id": 24,
+       "start_quest_id_name": "The Great Alchemist",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 30,
+       "end_quest_id_name": "Be Forevermore, White Dragon",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

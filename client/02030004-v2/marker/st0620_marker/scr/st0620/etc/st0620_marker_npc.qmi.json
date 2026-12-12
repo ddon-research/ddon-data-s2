@@ -1,0 +1,79 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 620,
+     "stage_no_name": "Golden Tankard Inn",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [1034.485, -142.03098, -2472.6497],
+       "group_no": 0,
+       "unique_id": 1803
+      },
+      {
+       "pos": [390.46597, -142.03098, -2633.4949],
+       "group_no": 0,
+       "unique_id": 1813
+      },
+      {
+       "pos": [193.2388, 2.349304, -714.99994],
+       "group_no": 0,
+       "unique_id": 1808
+      },
+      {
+       "pos": [1051.2896, 544.7533, -2368.7715],
+       "group_no": 0,
+       "unique_id": 1811
+      },
+      {
+       "pos": [1013.5507, 542.8884, -1906.9028],
+       "group_no": 0,
+       "unique_id": 1810
+      },
+      {
+       "pos": [533.3973, 542.8884, -1912.1979],
+       "group_no": 0,
+       "unique_id": 1812
+      },
+      {
+       "pos": [846.3905, 548.2826, -2658.9385],
+       "group_no": 0,
+       "unique_id": 1814
+      },
+      {
+       "pos": [153.05368, -142.03094, -1621.806],
+       "group_no": 1,
+       "unique_id": 8058
+      },
+      {
+       "pos": [1163.239, -142.03098, -1761.1232],
+       "group_no": 1,
+       "unique_id": 8059
+      },
+      {
+       "pos": [377.62555, 542.8885, -2165.362],
+       "group_no": 1,
+       "unique_id": 8060
+      },
+      {
+       "pos": [-157.26387, 542.8884, -2519.2334],
+       "group_no": 1,
+       "unique_id": 8061
+      },
+      {
+       "pos": [360.05594, 542.8884, -1471.6705],
+       "group_no": 1,
+       "unique_id": 8063
+      }
+     ]
+    }
+   }
+  }
+ }
+}

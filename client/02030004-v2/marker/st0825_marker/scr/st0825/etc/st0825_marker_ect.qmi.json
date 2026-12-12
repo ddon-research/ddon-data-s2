@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 825,
+     "stage_no_name": "Gardnox Wastewater Tunnel",
+     "stage_no_area_name": "Northern Betland Plains",
+     "info_list": [
+      {
+       "pos": [175.34164, -285.29517, -9996.559],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1200.9236, -607.96814, -17957.89],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [441.58545, -826.0327, -25664.326],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1737.5741, -124.11084, -32818.22],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [850.16473, -200.44922, -39337.637],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [849.671, -526.79016, -42296.51],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1041.5858, -880.20294, -53779.695],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [7088.818, 900.0003, -66121.87],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [849.671, -526.79016, -42296.51],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

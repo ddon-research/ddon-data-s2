@@ -1,0 +1,1696 @@
+{
+ "class": "rObjCollision",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "obj_collision": {
+    "V110": {
+     "dmy": 0,
+     "index": {
+      "V110": {
+       "records": [
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 1,
+         "attack": 1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 3,
+         "attack": 3,
+         "link_id": 1,
+         "link_top": true
+        },
+        {
+         "node": 4,
+         "attack": 3,
+         "link_id": 1,
+         "link_top": false
+        },
+        {
+         "node": 5,
+         "attack": 5,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 5,
+         "attack": 6,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 5,
+         "attack": 7,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 9,
+         "attack": 9,
+         "link_id": 2,
+         "link_top": true
+        },
+        {
+         "node": 10,
+         "attack": 9,
+         "link_id": 2,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 13,
+         "attack": 13,
+         "link_id": 3,
+         "link_top": true
+        },
+        {
+         "node": 14,
+         "attack": 13,
+         "link_id": 3,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 16,
+         "attack": 16,
+         "link_id": 4,
+         "link_top": true
+        },
+        {
+         "node": 17,
+         "attack": 16,
+         "link_id": 4,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 19,
+         "attack": 19,
+         "link_id": 5,
+         "link_top": true
+        },
+        {
+         "node": 20,
+         "attack": 19,
+         "link_id": 5,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 22,
+         "attack": 22,
+         "link_id": 6,
+         "link_top": true
+        },
+        {
+         "node": 23,
+         "attack": 22,
+         "link_id": 6,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 25,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 27,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        }
+       ]
+      }
+     },
+     "nodes": {
+      "V110": {
+       "records": [
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 0,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 50.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 0.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 1,
+         "col_node_flag": 264,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 2,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": 0,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 140.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 0.0, 0.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 3,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 140.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 70.0, 50.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": false
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 70.0, 120.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-70.0, 70.0, 120.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 3,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [70.0, 70.0, 120.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 4,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 140.0, 120.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 5,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-70.0, 140.0, 120.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 6,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [70.0, 140.0, 120.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 7,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 0.0, 120.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 8,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-70.0, 0.0, 120.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 9,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [70.0, 0.0, 120.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 10,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 70.0, -20.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 11,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-70.0, 70.0, -20.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 12,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [70.0, 70.0, -20.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 13,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 140.0, -20.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 14,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-70.0, 140.0, -20.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 15,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [70.0, 140.0, -20.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 16,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 0.0, -20.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 17,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-70.0, 0.0, -20.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 18,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [70.0, 0.0, -20.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 4,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 120.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 0.0, 0.0],
+             "offset1": [0.0, 0.0, 100.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 5,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 6,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 7,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 8,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 20.0, 50.0],
+             "offset1": [0.0, 130.0, 50.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 9,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 80.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 30.0, 10.0],
+             "offset1": [0.0, 160.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 10,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 11,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 12,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 20.0, 50.0],
+             "offset1": [0.0, 130.0, 50.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 13,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 80.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 30.0, 10.0],
+             "offset1": [0.0, 160.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 14,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 15,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 20.0, 50.0],
+             "offset1": [0.0, 130.0, 50.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 16,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 80.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 30.0, 10.0],
+             "offset1": [0.0, 160.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 17,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 18,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 20.0, 50.0],
+             "offset1": [0.0, 130.0, 50.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 19,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 80.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 30.0, 10.0],
+             "offset1": [0.0, 160.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 20,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 21,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 20.0, 50.0],
+             "offset1": [0.0, 130.0, 50.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 22,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 80.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 30.0, 10.0],
+             "offset1": [0.0, 160.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 23,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 24,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 65.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 20.0, 10.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 120.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [45.0, 120.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 3,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-45.0, 120.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 4,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 0.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 5,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [45.0, 0.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 6,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-45.0, 0.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 7,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 60.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 8,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [45.0, 60.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 9,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-45.0, 60.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 8,
+         "node_id": 0,
+         "index": 25,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 26,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 65.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 85.0, 10.0],
+             "offset1": [0.0, 182.5, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 200.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [45.0, 200.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 3,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-45.0, 200.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 4,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 65.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 5,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [45.0, 65.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 6,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-45.0, 65.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 7,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [0.0, 130.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 8,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [45.0, 130.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 9,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 45.0,
+             "angle0_x": 0.0,
+             "angle0_y": 0.0,
+             "angle1_x": 0.0,
+             "angle1_y": 0.0,
+             "offset0": [-45.0, 130.0, 30.0],
+             "offset1": [0.0, 100.0, 10.0],
+             "extent": [0.0, 0.0, 0.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 8,
+         "node_id": 0,
+         "index": 27,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        }
+       ]
+      }
+     },
+     "attack": {
+      "V110": {
+       "records": []
+      }
+     }
+    }
+   }
+  }
+ }
+}

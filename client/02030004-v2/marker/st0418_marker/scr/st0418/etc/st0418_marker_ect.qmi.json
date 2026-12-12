@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 418,
+     "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [-10481.105, -334.32654, -30561.2],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-35872.195, 2085.913, -31743.246],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-16463.035, 542.71045, -32800.617],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-13544.307, -694.29193, -30443.135],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-18298.55, 842.02734, -26413.49],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-16978.438, 1218.9409, -21664.715],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-25260.723, 2666.81, -20648.697],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-17681.328, 2459.8364, -29475.578],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-10620.174, 2924.0159, -30529.92],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [-30865.254, 5284.8926, -30830.398],
+       "group_no": 15,
+       "unique_id": 0
+      },
+      {
+       "pos": [-35872.195, 2085.913, -31743.246],
+       "group_no": 16,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

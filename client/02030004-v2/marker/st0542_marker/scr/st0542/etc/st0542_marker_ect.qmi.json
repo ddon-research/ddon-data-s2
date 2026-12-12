@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 542,
+     "stage_no_name": "Village's Abandoned Well",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [-133.06262, -243.66162, -1263.7678],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

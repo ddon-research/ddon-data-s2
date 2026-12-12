@@ -1,0 +1,2076 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25345,
+         "gmd_index": 0,
+         "msg_type": 1,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25347,
+         "gmd_index": 1,
+         "msg_type": 2,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25349,
+         "gmd_index": 2,
+         "msg_type": 3,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25351,
+         "gmd_index": 3,
+         "msg_type": 4,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25353,
+         "gmd_index": 4,
+         "msg_type": 5,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25355,
+         "gmd_index": 5,
+         "msg_type": 6,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25357,
+         "gmd_index": 6,
+         "msg_type": 7,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25359,
+         "gmd_index": 7,
+         "msg_type": 8,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25361,
+         "gmd_index": 8,
+         "msg_type": 9,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25363,
+         "gmd_index": 9,
+         "msg_type": 10,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25365,
+         "gmd_index": 10,
+         "msg_type": 11,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25367,
+         "gmd_index": 11,
+         "msg_type": 12,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25369,
+         "gmd_index": 12,
+         "msg_type": 13,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25371,
+         "gmd_index": 13,
+         "msg_type": 14,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25373,
+         "gmd_index": 14,
+         "msg_type": 15,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25375,
+         "gmd_index": 15,
+         "msg_type": 16,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25377,
+         "gmd_index": 16,
+         "msg_type": 17,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25379,
+         "gmd_index": 17,
+         "msg_type": 18,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25381,
+         "gmd_index": 18,
+         "msg_type": 19,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25383,
+         "gmd_index": 19,
+         "msg_type": 20,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25385,
+         "gmd_index": 20,
+         "msg_type": 21,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25387,
+         "gmd_index": 21,
+         "msg_type": 22,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25389,
+         "gmd_index": 22,
+         "msg_type": 23,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25391,
+         "gmd_index": 23,
+         "msg_type": 24,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25393,
+         "gmd_index": 24,
+         "msg_type": 25,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25395,
+         "gmd_index": 25,
+         "msg_type": 26,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25397,
+         "gmd_index": 26,
+         "msg_type": 27,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25399,
+         "gmd_index": 27,
+         "msg_type": 28,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25401,
+         "gmd_index": 28,
+         "msg_type": 29,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25403,
+         "gmd_index": 29,
+         "msg_type": 30,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25405,
+         "gmd_index": 30,
+         "msg_type": 31,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25407,
+         "gmd_index": 31,
+         "msg_type": 32,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25409,
+         "gmd_index": 32,
+         "msg_type": 33,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25411,
+         "gmd_index": 33,
+         "msg_type": 34,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25413,
+         "gmd_index": 34,
+         "msg_type": 35,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25415,
+         "gmd_index": 35,
+         "msg_type": 36,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25417,
+         "gmd_index": 36,
+         "msg_type": 37,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25419,
+         "gmd_index": 37,
+         "msg_type": 38,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25421,
+         "gmd_index": 38,
+         "msg_type": 39,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25423,
+         "gmd_index": 39,
+         "msg_type": 40,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25343,
+         "gmd_index": 40,
+         "msg_type": 41,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25425,
+         "gmd_index": 41,
+         "msg_type": 42,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25427,
+         "gmd_index": 42,
+         "msg_type": 43,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25429,
+         "gmd_index": 43,
+         "msg_type": 44,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25431,
+         "gmd_index": 44,
+         "msg_type": 45,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25433,
+         "gmd_index": 45,
+         "msg_type": 46,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25435,
+         "gmd_index": 46,
+         "msg_type": 47,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25437,
+         "gmd_index": 47,
+         "msg_type": 48,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25439,
+         "gmd_index": 48,
+         "msg_type": 49,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 25441,
+         "gmd_index": 49,
+         "msg_type": 50,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414223,
+         "gmd_index": 50,
+         "msg_type": 52,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414225,
+         "gmd_index": 51,
+         "msg_type": 53,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414227,
+         "gmd_index": 52,
+         "msg_type": 54,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414229,
+         "gmd_index": 53,
+         "msg_type": 55,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414231,
+         "gmd_index": 54,
+         "msg_type": 56,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414233,
+         "gmd_index": 55,
+         "msg_type": 57,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414235,
+         "gmd_index": 56,
+         "msg_type": 58,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414237,
+         "gmd_index": 57,
+         "msg_type": 59,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414239,
+         "gmd_index": 58,
+         "msg_type": 60,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414241,
+         "gmd_index": 59,
+         "msg_type": 61,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414243,
+         "gmd_index": 60,
+         "msg_type": 62,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414245,
+         "gmd_index": 61,
+         "msg_type": 63,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414247,
+         "gmd_index": 62,
+         "msg_type": 64,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414249,
+         "gmd_index": 63,
+         "msg_type": 65,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414251,
+         "gmd_index": 64,
+         "msg_type": 66,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414253,
+         "gmd_index": 65,
+         "msg_type": 67,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414255,
+         "gmd_index": 66,
+         "msg_type": 68,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414267,
+         "gmd_index": 67,
+         "msg_type": 69,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414269,
+         "gmd_index": 68,
+         "msg_type": 70,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414271,
+         "gmd_index": 69,
+         "msg_type": 71,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414273,
+         "gmd_index": 70,
+         "msg_type": 72,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414275,
+         "gmd_index": 71,
+         "msg_type": 73,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414277,
+         "gmd_index": 72,
+         "msg_type": 74,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414279,
+         "gmd_index": 73,
+         "msg_type": 75,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414281,
+         "gmd_index": 74,
+         "msg_type": 76,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414283,
+         "gmd_index": 75,
+         "msg_type": 77,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414285,
+         "gmd_index": 76,
+         "msg_type": 78,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414287,
+         "gmd_index": 77,
+         "msg_type": 79,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414289,
+         "gmd_index": 78,
+         "msg_type": 80,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414291,
+         "gmd_index": 79,
+         "msg_type": 81,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414293,
+         "gmd_index": 80,
+         "msg_type": 82,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414295,
+         "gmd_index": 81,
+         "msg_type": 83,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414297,
+         "gmd_index": 82,
+         "msg_type": 84,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414299,
+         "gmd_index": 83,
+         "msg_type": 85,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414301,
+         "gmd_index": 84,
+         "msg_type": 86,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414303,
+         "gmd_index": 85,
+         "msg_type": 87,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414305,
+         "gmd_index": 86,
+         "msg_type": 88,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414307,
+         "gmd_index": 87,
+         "msg_type": 89,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414309,
+         "gmd_index": 88,
+         "msg_type": 90,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414311,
+         "gmd_index": 89,
+         "msg_type": 91,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414313,
+         "gmd_index": 90,
+         "msg_type": 92,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414315,
+         "gmd_index": 91,
+         "msg_type": 93,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414317,
+         "gmd_index": 92,
+         "msg_type": 94,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414319,
+         "gmd_index": 93,
+         "msg_type": 95,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 563862,
+         "gmd_index": 94,
+         "msg_type": 96,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414323,
+         "gmd_index": 95,
+         "msg_type": 97,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414325,
+         "gmd_index": 96,
+         "msg_type": 98,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414327,
+         "gmd_index": 97,
+         "msg_type": 99,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414329,
+         "gmd_index": 98,
+         "msg_type": 100,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414331,
+         "gmd_index": 99,
+         "msg_type": 101,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414333,
+         "gmd_index": 100,
+         "msg_type": 102,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414335,
+         "gmd_index": 101,
+         "msg_type": 103,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      },
+      {
+       "group_serial": 0,
+       "npc_id": 0,
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 414337,
+         "gmd_index": 102,
+         "msg_type": 104,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

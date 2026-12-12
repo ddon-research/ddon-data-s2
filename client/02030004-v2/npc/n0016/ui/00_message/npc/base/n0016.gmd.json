@@ -1,0 +1,33 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "死に急ぐか、若造が",
+      "慈悲などやらん、死ね",
+      "木偶どもにはもう飽きたわ",
+      "わからんな――\r\nお前に勝ち目などない",
+      "殺し合いの最中に――\r\n笑わせてくれるわ",
+      "帰れ――殺すぞ？\r\nおまえは好かん",
+      "まだ盾突くか――ならば、死をくれてやる",
+      "殺す、ただ殺す\r\nそれが世界だ",
+      "気づいているだろうが――\r\nおまえらの死は無駄にはならん\r\nふははは！",
+      "その命、よこせ\r\nさあ、よこせ！",
+      "ほう――身の程知らずめ"
+     ]
+    }
+   }
+  }
+ }
+}

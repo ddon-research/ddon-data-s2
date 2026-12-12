@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "素材を扱っていますよ\r\n見ていかれますか？",
+      "植物や鉱石の採取もここでは命がけです\r\nくれぐれも、あなたも警戒を",
+      "バートランド北部にしか自生していない植物や\r\n発見されていない鉱石もかなりの数があります",
+      "南へ行けば、もっと高値で取引き\r\nされるのでしょうね",
+      "薬草一つが命綱となることもあります\r\n特に、ここドラワンのような環境では"
+     ]
+    }
+   }
+  }
+ }
+}

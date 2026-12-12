@@ -1,0 +1,64 @@
+{
+ "class": "rCraftQuality",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "craft_quality": {
+    "V1": {
+     "records": [
+      {
+       "item_no": 8035,
+       "item_no_name": "Attack Upgrade Rock•8035",
+       "item_no_description": "メイン武器の品質を高める精錬材\r\nアイテム生産時に合成することで\r\nクレスト装着数が１（大成功時は２）増える",
+       "bonus": 0,
+       "rank_limit": 255,
+       "lv": 1
+      },
+      {
+       "item_no": 8036,
+       "item_no_name": "Quality Attack Upgrade Rock•8036",
+       "item_no_description": "メイン武器の品質を高める良質の精錬材\r\nアイテム生産時に合成することで\r\nクレスト装着数が２（大成功時は３）増える",
+       "bonus": 0,
+       "rank_limit": 255,
+       "lv": 2
+      },
+      {
+       "item_no": 8052,
+       "item_no_name": "White Dragon Attack Upgrade Rock",
+       "item_no_description": "メイン武器の品質を高める最高級の精錬材\r\n大成功率が高くアイテム生産時に合成することで\r\nクレスト装着数が２（大成功時は３）増える",
+       "bonus": 0,
+       "rank_limit": 255,
+       "lv": 2
+      },
+      {
+       "item_no": 8067,
+       "item_no_name": "Defense Upgrade Rock•8067",
+       "item_no_description": "頭/胴アーマー/腕/脚アーマー用\r\n防具の品質を高める精錬材\r\nアイテム生産時に合成することで\r\nクレスト装着数が１（大成功時は２）増える",
+       "bonus": 0,
+       "rank_limit": 255,
+       "lv": 1
+      },
+      {
+       "item_no": 8068,
+       "item_no_name": "Quality Defense Upgrade Rock•8068",
+       "item_no_description": "頭/胴アーマー/腕/脚アーマー用\r\n防具の品質を高める上質の精錬材\r\nアイテム生産時に合成することで\r\nクレスト装着数が２（大成功時は３）増える",
+       "bonus": 0,
+       "rank_limit": 255,
+       "lv": 2
+      },
+      {
+       "item_no": 8084,
+       "item_no_name": "White Dragon Defense Upgrade Rock",
+       "item_no_description": "頭/胴アーマー/腕/脚アーマー用\r\n防具の品質を高める最高級の精錬材\r\n大成功率が高くアイテム生産時に合成することで\r\nクレスト装着数が２（大成功時は３）増える",
+       "bonus": 0,
+       "rank_limit": 255,
+       "lv": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

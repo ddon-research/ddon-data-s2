@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 824,
+     "stage_no_name": "Moltova Ruins",
+     "stage_no_area_name": "Breya Coast",
+     "info_list": [
+      {
+       "pos": [852.47595, -330.07043, -62988.883],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [2794.0928, -293.8567, -71042.34],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1768.5571, -176.12451, -77767.44],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2269.2966, 322.27658, -35564.312],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-113.74951, -205.80469, -40966.67],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [4879.552, -888.8408, -48763.04],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-132.61584, -627.8215, -21702.396],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [5.800278, 1250.0, -89822.06],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [2269.2966, 322.27658, -35564.312],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

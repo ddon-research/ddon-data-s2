@@ -1,0 +1,62 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 12358,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 14262,
+       "start_quest_id": 13,
+       "start_quest_id_name": "The Stolen Heart",
+       "is_start_quest_id_start": true,
+       "end_quest_id": 14,
+       "end_quest_id_name": "The Roars of a Thousand",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 14264,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9668,
+       "start_quest_id": 1,
+       "start_quest_id_name": "Resolutions and Omens",
+       "is_start_quest_id_start": true,
+       "end_quest_id": 18,
+       "end_quest_id_name": "The Ark, Once More",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9669,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9670,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

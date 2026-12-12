@@ -1,0 +1,106 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\stream\\note\\jp\\n\\n0018\\n0018",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_atk_s_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_atk_s_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_atk_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_atk_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_tame_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_tame_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_breath_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_breath_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_dam_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_dam_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_dam_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_dam_lost",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_dam_die",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_tame_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_mgc_post_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_mgc_post_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\wave\\em020500_vo_mgc_post_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\hm_vo_n0018",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0018\\vo\\hm_vo_n0018",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

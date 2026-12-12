@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 370,
+     "stage_no_name": "Singing Winds Inn",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [666.8664, -5.401764, -685.3516],
+       "group_no": 0,
+       "unique_id": 1500
+      },
+      {
+       "pos": [587.4859, -5.401733, 14.609367],
+       "group_no": 0,
+       "unique_id": 1506
+      },
+      {
+       "pos": [786.2258, -274.07086, 966.55524],
+       "group_no": 0,
+       "unique_id": 1508
+      },
+      {
+       "pos": [444.975, -290.32462, 758.00586],
+       "group_no": 1,
+       "unique_id": 8029
+      }
+     ]
+    }
+   }
+  }
+ }
+}

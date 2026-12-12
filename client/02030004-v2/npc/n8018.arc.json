@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\npc\\base\\n8018",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n8018",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n8018",
+   "type_id": 288661158,
+   "quality": 2
+  }
+ ]
+}

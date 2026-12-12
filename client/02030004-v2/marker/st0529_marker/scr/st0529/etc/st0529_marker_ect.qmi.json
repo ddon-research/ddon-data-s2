@@ -1,0 +1,49 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 529,
+     "stage_no_name": "Moonlight Terrace",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [13606.0625, -1843.1733, -23661.727],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-352.80054, -1443.9414, -11975.448],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1154.6677, -461.5503, -20451.879],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-954.31647, -665.12427, -32806.133],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-954.31647, -665.12427, -32806.133],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [2308.6567, -59.720337, -37068.695],
+       "group_no": 5,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

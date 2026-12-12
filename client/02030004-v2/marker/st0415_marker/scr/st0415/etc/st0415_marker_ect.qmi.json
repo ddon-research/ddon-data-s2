@@ -1,0 +1,34 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 415,
+     "stage_no_name": "Temple of Purification South Chamber",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [-1895.6792, -880.8993, -3527.9001],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [2287.5, -1161.8242, -8039.7764],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [3611.3848, -479.89062, -16112.84],
+       "group_no": 2,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

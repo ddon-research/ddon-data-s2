@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 622,
+     "stage_no_name": "Theodor's Alchemy Workshop",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [1016.05286, 542.89, -2341.4946],
+       "group_no": 204,
+       "unique_id": 0
+      },
+      {
+       "pos": [-100.27652, -142.03091, -1384.664],
+       "group_no": 205,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

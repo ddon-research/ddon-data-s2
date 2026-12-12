@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "fade\\NullWhite",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "fade\\fade_in",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "fade\\white_in",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "fade\\fade_out",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "fade\\white_out",
+   "type_id": 1275967545,
+   "quality": 2
+  }
+ ]
+}

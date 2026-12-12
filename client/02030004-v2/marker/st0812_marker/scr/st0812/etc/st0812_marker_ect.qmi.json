@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 812,
+     "stage_no_name": "Danandell Cave",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-696.65485, -979.2102, -2469.6829],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1362.4589, -831.9797, -12779.031],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1771.0569, 662.0073, -13396.237],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2870.5508, -419.06226, -24792.113],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [4.904205, -1074.803, -34891.383],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [6379.035, -2013.1382, -39201.133],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [361.4724, -637.19727, -69186.95],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [169.91776, -247.36731, -43550.824],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2757.5635, -145.95111, -49334.0],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [540.1174, -118.92279, -60988.76],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [1141.7898, -1390.2178, -50125.434],
+       "group_no": 15,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

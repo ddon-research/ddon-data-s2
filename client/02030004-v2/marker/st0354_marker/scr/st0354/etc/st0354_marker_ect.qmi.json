@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 354,
+     "stage_no_name": "Ruins Site Cellar",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [399.49268, -803.3474, -1080.6348],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [690.36365, -39.840233, -2902.2656],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

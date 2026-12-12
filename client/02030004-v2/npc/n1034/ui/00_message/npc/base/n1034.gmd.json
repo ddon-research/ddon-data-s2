@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ここは《クラフトルーム》です\r\n製作のご用命は中央におられる\r\nソニア様にお伝えください",
+      "《クラフトルーム》では覚者様が旅に\r\n出ている間、ポーンが作業を担当します",
+      "従えているポーンの数が多いほど\r\n沢山のアイテムを同時に作ることが\r\nできますよ",
+      "ようこそ、覚者さま"
+     ]
+    }
+   }
+  }
+ }
+}

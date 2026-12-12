@@ -1,0 +1,171 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\pl\\pl000000\\param\\arcdummy\\dummy",
+   "type_id": 1078391265,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_04",
+   "type_id": 1850079931,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_05",
+   "type_id": 1850079931,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_10",
+   "type_id": 1850079931,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_07",
+   "type_id": 1850079931,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_02",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_01",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\pl\\pl0003\\l_pl0003_cs02_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\epv\\pl\\pl0003\\p_pl0003_cs02",
+   "type_id": 303635361,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_06",
+   "type_id": 1850079931,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\shl_job03_ns_shot_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\shl_job03_ns_shot_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\shl_job03_ns_hit_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\shl_job03_ns_hit_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\shl_job03_ns_fly_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\shl_job03_ns_fly_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\bow_job03_ns_cstm_start",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\bow_job03_tame_comp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\bow_job03_ns_shot_add_lch",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\wave\\bow_job03_ns_shot_add_rch",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_norm\\shl_job_03_norm_com",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_cs_02\\wave\\shl_job03_cs02_shot",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_cs_02\\shl_job_03_cs_02",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\job_03_cs_02\\shl_job_03_cs_02",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_02",
+   "type_id": 1850079931,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_03",
+   "type_id": 1850079931,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\job\\job03_cs\\job03_cs02\\job03_cs02",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_08",
+   "type_id": 1850079931,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02",
+   "type_id": 429676224,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_01",
+   "type_id": 1850079931,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\collision\\job03\\cs02\\cs02_09",
+   "type_id": 1850079931,
+   "quality": 2
+  }
+ ]
+}

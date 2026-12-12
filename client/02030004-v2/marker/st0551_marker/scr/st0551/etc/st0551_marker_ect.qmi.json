@@ -1,0 +1,34 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 551,
+     "stage_no_name": "Valley Chapel",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [-312.06006, -1102.6721, -2125.04],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [1696.8625, -829.3506, -5300.3633],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [355.23907, -930.00745, -10416.616],
+       "group_no": 2,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

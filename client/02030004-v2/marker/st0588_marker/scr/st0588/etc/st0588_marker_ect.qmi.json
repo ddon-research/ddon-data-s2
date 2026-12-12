@@ -1,0 +1,89 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 588,
+     "stage_no_name": "Mergoda Flood Channels",
+     "stage_no_area_name": "Zandora Wastelands",
+     "info_list": [
+      {
+       "pos": [3073.5828, -351.97498, -7880.929],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [878.40576, -581.74493, -15471.792],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1796.4252, -922.854, -16715.072],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [5375.4297, -924.3844, -17844.457],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [216.8086, -1000.0, -24473.117],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [2507.7222, -55.486206, -31209.314],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [957.05164, -1255.8835, -32807.965],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [1366.6547, -1165.5234, -36235.617],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [708.8339, -1476.9768, -47539.547],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [450.0744, -786.593, -55619.586],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [581.1074, -1369.4055, -60156.344],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-220.98242, -1000.0, -69213.31],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [809.85254, -1093.6211, -77196.43],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [3759.7795, -493.10156, -77875.54],
+       "group_no": 14,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

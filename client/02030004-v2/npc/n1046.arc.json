@@ -1,0 +1,95 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\wave\\n1046_vo_atk_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\wave\\n1046_vo_atk_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\wave\\n1046_vo_atk_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\wave\\n1046_vo_tame_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\wave\\n1046_vo_breath",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\wave\\n1046_vo_dam_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\wave\\n1046_vo_dam_lost",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\wave\\n1046_vo_dam_die",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\wave\\n1046_vo_mgc_post_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\hm_vo_n1046",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n1046\\vo\\hm_vo_n1046",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\edit\\n1046_00",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\note\\jp\\n\\n1046\\n1046",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\edit\\n1046_00",
+   "type_id": 1248465736,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n1046",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n1046",
+   "type_id": 288661158,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n1046",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "774928f73762b0d57709b8ba2fc3909d4a0bc9c420ad0534046b1c22ad07e93c",
+    "zlib": "eJylVNtqE1EUHRURCgU/wQ+RQtEiRS0iYvFJEPrsgz74OPtMmksnaVrTNo2xJDExSRM66cVam4v5An/CnTOTPPUX3HufyYWiT4bDJEz2WXvttdY5j54+tG7eumFd/9wNv3/dtqw79P1i7cP71bU3FjppVCVUlasuzM8hNBCa5nnVLaBtBzWQN4eoMvJ+J9ipI7gIWVQJ2mRpr4DQQjhCG4bVT0N73a/tI1CR529+DdQlQhKhwxsgjVClLqqFziE6Z7pwod2c9qi8qfvZUWlfqqoIBOmhijOjIsI297dB2jZQbehEin+rBIKiwkE7OWi3f9u7tBi9g84WUl8H0ClTGybj0Ixf0Gmg06Vm/kkb4SdCOWzGSCE9SyYumv9m5mn60RqqJCrXP876Saop0djzc7qSQJUWBFInIjIVDTuRVOBa8mTqLCZPsqF7JEwzaLpjFn2EPKETmCXzE5ldQfMMC1QRdA6YP01ki1kHTAiao/qmLjd1vqwzNOXHYdUVwJTAsHZTaSLS7YSIDHp9vd2jcv2DzCONCqSh4RJ8K/q75zyGSrPDZjtClOkQ+RkUMt+PV9m+WFuakgCuAHnUzvmMTgxVmd1WFXGC8UdgwNIcGojNzw16GX1pcpKVEleUkiioiUAR3gSuGKQUOnmGtSE43/Jr7iiVR4iPN4yzc4CQMU/dpZ6p4KI49Z0L6759EA42DtpELMqcNBxHvWBx3Mho8S/YOxX1TVI4QqzvGS9KZMcLPhe1V5Gzs+OX4jq6jpAz/koutMrpDAF5wfcjiVNDSLgcCplIfrvC0hX0+y8Xn9x79nz5wdLr5ZWVBRGkIATSM0ckImuG9Ku1d9bKW2sa5f+lT9pOk50MvFKwFeWsUnxZVZFoovCMsORzh1xtDRvHXMU0GyFZlTCqB5GSv5dDqP1F/HAOtDd090Qn9/h+Oe0EOYW2a26fQadjSIR3WUZWTTup8WHgA06Fur/uH1FtjUSR1PB1I5tmNF5dWny8EJrA49DRcq5FhZv8S2+TFXOJSg+CqE+yNRnCdsdXntGiL2QijHzOy5asc0lYaCB0NDtsxqb2Mf2C9QcgoLg1AAAA"
+   }
+  }
+ ]
+}

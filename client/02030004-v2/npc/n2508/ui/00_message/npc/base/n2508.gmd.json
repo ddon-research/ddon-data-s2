@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "私に用か？",
+      "村に外敵が侵入しないように\r\nここで見張っているのだ",
+      "ダナはフィンダムでも知られた勇猛な部族の村だが\r\n子供や年寄り、戦いの苦手な者もいる\r\n彼らを守ってこその部族だ",
+      "ずっと見張りをしていて疲れないのか、だと？\r\nこの程度どうということはない",
+      "私に構ってないで村に入ったらどうだ\r\n大方、ピサルかラザネイルに会いに来たのだろう？",
+      "すまないが、まずは身の証を立てるのが先だろう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ねぇねぇ、こないだぼく見たんだよ！\r\nすっごい大きなエント！！",
+      "見張り塔から眺めてたらほんとにいたんだ\r\nでもそのあとどこかいっちゃって――\r\nホントだよ、ホントに見たんだって！",
+      "なぁ、村からずーっと離れた滝の近くに\r\n古いお墓があるんだ\r\n村のお墓でもないし、誰のお墓なんだろ",
+      "ねぇ、神殿から来たんでしょ！？\r\nいいなー、ぼくも行ってみたいな！",
+      "えっ、なぁに？"
+     ]
+    }
+   }
+  }
+ }
+}

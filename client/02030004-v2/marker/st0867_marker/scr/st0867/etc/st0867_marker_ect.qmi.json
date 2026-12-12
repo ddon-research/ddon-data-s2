@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 867,
+     "stage_no_name": "The Foreigner's Remains",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [43.770386, -337.05945, -4046.04],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1008.0723, -446.1538, -11919.759],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [3465.151, -1446.7998, -18753.916],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1628.6082, -1091.8672, -41602.508],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [2050.0781, -1706.9067, -29521.746],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3410.5322, -835.6958, -61677.43],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-31.386353, -1154.8167, -83003.914],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [50.027344, -4676.493, -52043.723],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [22.480713, -308.9673, -95309.74],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3337.8953, -517.3723, -70283.664],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

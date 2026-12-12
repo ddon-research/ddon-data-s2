@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 960,
+     "stage_no_name": "The Foreigner's Cave",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [30.682373, -434.05762, -5251.6104],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-792.1267, -774.15125, -24040.604],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2059.8796, -801.61865, -37250.85],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [195.50403, -996.5327, -48956.14],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [3863.1091, -980.5901, -60024.375],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1186.853, 0.0, -69128.54],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [52.076046, -714.8906, -87783.96],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-762.8954, -1569.5972, -104518.55],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [-725.0322, -3468.6536, -121452.7],
+       "group_no": 14,
+       "unique_id": 0
+      },
+      {
+       "pos": [860.8065, -1750.564, -141779.95],
+       "group_no": 16,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

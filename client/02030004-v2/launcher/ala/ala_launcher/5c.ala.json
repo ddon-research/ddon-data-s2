@@ -1,0 +1,19 @@
+{
+ "class": "rArchiveListArray",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "archive_list_array": {
+    "V11": {
+     "magic_no": 0,
+     "conv_hash": 0,
+     "target_tag_no": 92,
+     "tags": [],
+     "data": []
+    }
+   }
+  }
+ }
+}

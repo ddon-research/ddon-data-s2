@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 808,
+     "stage_no_name": "Sunlit Underground Cave",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [-3992.293, -345.3108, -33244.46],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4192.83, -1.991455, -5619.8867],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [3281.5852, 6.804749, -19425.566],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4510.151, -279.58923, -16539.604],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1628.7202, -148.27454, -20858.883],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [3972.0767, -576.4845, -26136.719],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-411.4369, -319.00708, -27909.963],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1020.1571, -45.10962, -41912.664],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [188.1687, -295.2234, -12570.357],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

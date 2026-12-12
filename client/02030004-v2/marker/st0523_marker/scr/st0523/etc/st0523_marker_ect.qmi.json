@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 523,
+     "stage_no_name": "Le Karvas Salto",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [1495.7993, -1886.6938, -5547.4395],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1777.5511, -1542.008, -5389.2676],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2802.549, -287.41577, -9809.174],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-9217.464, -1325.002, -10849.742],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2226.0984, -1531.6833, -13785.704],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2096.6367, -1000.0, -20472.8],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [11005.842, -1356.7289, -19609.53],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [7841.94, -1244.2559, -20354.11],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [4292.741, -1064.3191, -25893.299],
+       "group_no": 8,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

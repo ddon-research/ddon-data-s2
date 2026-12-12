@@ -1,0 +1,15 @@
+{
+ "class": "rBrowserFont",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "browser_font": {
+    "V20140000": {
+     "texels": "omitted:base64:2097152-bytes:sha256-of-text:740d2ccf076c7a75"
+    }
+   }
+  }
+ }
+}

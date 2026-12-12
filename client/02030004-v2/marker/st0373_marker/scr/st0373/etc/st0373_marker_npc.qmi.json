@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 373,
+     "stage_no_name": "Lone House in the Valley",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [422.83234, -20.00885, -491.9726],
+       "group_no": 0,
+       "unique_id": 4505
+      }
+     ]
+    }
+   }
+  }
+ }
+}

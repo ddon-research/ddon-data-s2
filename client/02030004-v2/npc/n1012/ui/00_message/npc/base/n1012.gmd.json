@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "いらっしゃーい！\r\n海の見えるテラスでゆっくりしていってね",
+      "今日も稼ぐわよ～！",
+      "覚者さま、お仕事頑張ってね！\r\nいつでも待ってるわ",
+      "はぁい、あたしに何か用？"
+     ]
+    }
+   }
+  }
+ }
+}

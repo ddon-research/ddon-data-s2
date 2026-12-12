@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "どうぞ、ここにある素材を\r\nクラフトにお役立てください",
+      "一般的な素材を中心に\r\n扱っております",
+      "お探しの素材がありましたら\r\nお申し付けください",
+      "覚者様\r\nクラフトのための素材をお探しですか？"
+     ]
+    }
+   }
+  }
+ }
+}

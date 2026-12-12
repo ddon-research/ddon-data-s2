@@ -1,0 +1,71 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 19014,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 19016,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 19017,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 19018,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17855,
+       "start_quest_id": 20170,
+       "start_quest_id_name": "The Village of Soldiers",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20180,
+       "end_quest_id_name": "Homecoming",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17856,
+       "start_quest_id": 20200,
+       "start_quest_id_name": "The Darkness of the Heart",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20210,
+       "end_quest_id_name": "The Spirit Land",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 17938,
+       "start_quest_id": 20240,
+       "start_quest_id_name": "Reason and Bonds",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20250,
+       "end_quest_id_name": "The New Generation",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

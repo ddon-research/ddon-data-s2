@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 844,
+     "stage_no_name": "Wisteria Arbor Withering Well",
+     "stage_no_area_name": "Elan Water Grove",
+     "info_list": [
+      {
+       "pos": [-165.06238, -177.89746, -3678.955],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [929.37354, -550.6873, -14191.902],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-290.72324, -113.18213, -32387.572],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1266.4712, -162.84753, -40979.21],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [260.53284, -959.0303, -49991.523],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2447.8093, -2519.3237, -56181.06],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [1956.8932, -2213.7944, -58307.863],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [3772.162, 0.0, -11192.033],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

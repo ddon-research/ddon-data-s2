@@ -1,0 +1,291 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 8925,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8926,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8927,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8928,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8929,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8930,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8931,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8932,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8933,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8934,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 11942,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12257,
+       "start_quest_id": 1,
+       "start_quest_id_name": "Resolutions and Omens",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 2,
+       "end_quest_id_name": "The Slumbering God",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12313,
+       "start_quest_id": 2,
+       "start_quest_id_name": "The Slumbering God",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 3,
+       "end_quest_id_name": "Envoy of Reconciliation",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12619,
+       "start_quest_id": 3,
+       "start_quest_id_name": "Envoy of Reconciliation",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 4,
+       "end_quest_id_name": "Soldiers of the Rift",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12677,
+       "start_quest_id": 4,
+       "start_quest_id_name": "Soldiers of the Rift",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 26,
+       "end_quest_id_name": "A Servant's Pledge",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12678,
+       "start_quest_id": 26,
+       "start_quest_id_name": "A Servant's Pledge",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 25,
+       "end_quest_id_name": "The Crimson Crystal",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12258,
+       "start_quest_id": 25,
+       "start_quest_id_name": "The Crimson Crystal",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 5,
+       "end_quest_id_name": "The Dull Grey Ark",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12679,
+       "start_quest_id": 5,
+       "start_quest_id_name": "The Dull Grey Ark",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 6,
+       "end_quest_id_name": "The Girl in the Forest",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12680,
+       "start_quest_id": 6,
+       "start_quest_id_name": "The Girl in the Forest",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 27,
+       "end_quest_id_name": "The Goblin King",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12681,
+       "start_quest_id": 27,
+       "start_quest_id_name": "The Goblin King",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 7,
+       "end_quest_id_name": "The House of Steam",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12654,
+       "start_quest_id": 7,
+       "start_quest_id_name": "The House of Steam",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 9,
+       "end_quest_id_name": "The Assailed Fort",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12655,
+       "start_quest_id": 9,
+       "start_quest_id_name": "The Assailed Fort",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 10,
+       "end_quest_id_name": "The Castle of Dusk",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12656,
+       "start_quest_id": 10,
+       "start_quest_id_name": "The Castle of Dusk",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 11,
+       "end_quest_id_name": "The God's Awakening",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12657,
+       "start_quest_id": 11,
+       "start_quest_id_name": "The God's Awakening",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 12,
+       "end_quest_id_name": "The Girl Clad in Darkness",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12658,
+       "start_quest_id": 12,
+       "start_quest_id_name": "The Girl Clad in Darkness",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 13,
+       "end_quest_id_name": "The Stolen Heart",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12659,
+       "start_quest_id": 13,
+       "start_quest_id_name": "The Stolen Heart",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 14,
+       "end_quest_id_name": "The Roars of a Thousand",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12660,
+       "start_quest_id": 14,
+       "start_quest_id_name": "The Roars of a Thousand",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 15,
+       "end_quest_id_name": "Return to Yore",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12661,
+       "start_quest_id": 15,
+       "start_quest_id_name": "Return to Yore",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 16,
+       "end_quest_id_name": "A Friendly Visit",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12662,
+       "start_quest_id": 16,
+       "start_quest_id_name": "A Friendly Visit",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 17,
+       "end_quest_id_name": "The Course of Life",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12663,
+       "start_quest_id": 17,
+       "start_quest_id_name": "The Course of Life",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 28,
+       "end_quest_id_name": "A Brief Respite",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12664,
+       "start_quest_id": 28,
+       "start_quest_id_name": "A Brief Respite",
+       "is_start_quest_id_start": true,
+       "end_quest_id": 18,
+       "end_quest_id_name": "The Ark, Once More",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12665,
+       "start_quest_id": 18,
+       "start_quest_id_name": "The Ark, Once More",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 19,
+       "end_quest_id_name": "Thinking of a Friend",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12666,
+       "start_quest_id": 19,
+       "start_quest_id_name": "Thinking of a Friend",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 29,
+       "end_quest_id_name": "The Beast's Final Moments",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

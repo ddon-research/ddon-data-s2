@@ -1,0 +1,186 @@
+{
+ "class": "rShlLimit",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "shl_limit": {
+    "V2": {
+     "records": [
+      {
+       "shl_max_num": 3,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 2,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 10,
+       "limit_type": 0,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 12,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 4,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 3,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 3,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 8,
+       "limit_type": 0,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 2,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 5,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": 0
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": 0
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": 0
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": 0
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": 0
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": 0
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      },
+      {
+       "shl_max_num": 1,
+       "limit_type": 1,
+       "custom_shl_limit_id": -1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

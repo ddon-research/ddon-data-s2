@@ -1,0 +1,48 @@
+{
+ "class": "rNpcIsNoSetPS3",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "npc_is_no_set_p_s3": {
+    "V1": {
+     "records": [
+      {
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 5,
+       "unit_no": 13,
+       "quest_id": 0
+      },
+      {
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 5,
+       "unit_no": 11,
+       "quest_id": 0
+      },
+      {
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 5,
+       "unit_no": 8,
+       "quest_id": 0
+      },
+      {
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 5,
+       "unit_no": 7,
+       "quest_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

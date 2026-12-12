@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 905,
+     "stage_no_name": "イヴァノスの塔〈400〉",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [-543.8882, 0.0, -2658.707],
+       "group_no": 0,
+       "unique_id": 2750
+      },
+      {
+       "pos": [-1147.3844, 0.0, -1084.2998],
+       "group_no": 0,
+       "unique_id": 2751
+      },
+      {
+       "pos": [1834.2628, 1.0, -698.942],
+       "group_no": 0,
+       "unique_id": 2752
+      },
+      {
+       "pos": [-817.6403, 50.0, 126.63994],
+       "group_no": 0,
+       "unique_id": 2753
+      },
+      {
+       "pos": [-2444.4448, 2100.0002, -642.1631],
+       "group_no": 0,
+       "unique_id": 2754
+      },
+      {
+       "pos": [-2056.4426, 2100.518, 1894.613],
+       "group_no": 0,
+       "unique_id": 2755
+      },
+      {
+       "pos": [-284.94592, 50.0, -281.91446],
+       "group_no": 0,
+       "unique_id": 2756
+      }
+     ]
+    }
+   }
+  }
+ }
+}

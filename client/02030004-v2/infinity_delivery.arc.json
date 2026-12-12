@@ -1,0 +1,15 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\infinity_delivery",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "d9fffa262039bad44d0231d299b11f84bb3b29d5dc222225839d689e708fd7c2",
+    "zlib": "eJxz93VhYGJmZEAGbFDsAcTBQMwOxCGpFSXhqUlgede6j20mqpbdMPUg3QIXf5x1+yRtxQMVYwLi29JTZ0veC6yUgIoxA/HPvO/FJiw1NxWgYixAbCQ86ZqEtySDBlSMFYgtLvkHSadtPGHJMHjBfyBgGAWDFjAykA9YyNTHzEAZYGIYmoCVxuaXFqQklqTGl2TmpjKklqXmlcSX5Jck5jBk5JcWxRfkQujEXIa8/PL4lNSczLLUosr4vNJchmSgtvR8IAeiXiMUbFCKQkpiZk6lQmJRfmleioJqsWqKlaqBUYomgyvIcIUQsOIAXwZHXwa/0tyk1CKF/DQFqMFA3ZklqbnFDBBVAAv5VZEAAAA="
+   }
+  }
+ ]
+}

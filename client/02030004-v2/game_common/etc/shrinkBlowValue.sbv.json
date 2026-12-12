@@ -1,0 +1,448 @@
+{
+ "class": "rShrinkBlowValue",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "shrink_blow_value": {
+    "V2": {
+     "records": [
+      {
+       "damage_type": 0,
+       "damage_type_name": "SHRINK_BLOW_TYPE_SHRINK_S",
+       "lv": 1,
+       "speed_xz": 14.5,
+       "accelerate_xz": -3.25,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 0,
+       "damage_type_name": "SHRINK_BLOW_TYPE_SHRINK_S",
+       "lv": 2,
+       "speed_xz": 35.75,
+       "accelerate_xz": -3.25,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 0,
+       "damage_type_name": "SHRINK_BLOW_TYPE_SHRINK_S",
+       "lv": 3,
+       "speed_xz": 47.75,
+       "accelerate_xz": -3.25,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 1,
+       "damage_type_name": "SHRINK_BLOW_TYPE_SHRINK_L",
+       "lv": 1,
+       "speed_xz": 14.5,
+       "accelerate_xz": -3.25,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 1,
+       "damage_type_name": "SHRINK_BLOW_TYPE_SHRINK_L",
+       "lv": 2,
+       "speed_xz": 35.75,
+       "accelerate_xz": -3.25,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 1,
+       "damage_type_name": "SHRINK_BLOW_TYPE_SHRINK_L",
+       "lv": 3,
+       "speed_xz": 47.75,
+       "accelerate_xz": -3.25,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 2,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_BLOW",
+       "lv": 1,
+       "speed_xz": 22.2,
+       "accelerate_xz": -0.1,
+       "speed_y": 24.9,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 2,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_BLOW",
+       "lv": 2,
+       "speed_xz": 28.75,
+       "accelerate_xz": -0.1,
+       "speed_y": 32.7,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 2,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_BLOW",
+       "lv": 3,
+       "speed_xz": 34.475002,
+       "accelerate_xz": -0.1,
+       "speed_y": 39.0,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 2,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_BLOW",
+       "lv": 4,
+       "speed_xz": 38.75,
+       "accelerate_xz": -0.1,
+       "speed_y": 44.5,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 3,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_LAUNCH",
+       "lv": 1,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 30.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 3,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_LAUNCH",
+       "lv": 2,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 46.25,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 3,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_LAUNCH",
+       "lv": 3,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 58.25,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 3,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_LAUNCH",
+       "lv": 4,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 68.25,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 4,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_SLAM",
+       "lv": 1,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 4,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_SLAM",
+       "lv": 2,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 4,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_SLAM",
+       "lv": 3,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 4,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_SLAM",
+       "lv": 4,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 5,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_COLLAPSE",
+       "lv": 1,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 5,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_COLLAPSE",
+       "lv": 2,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 5,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_COLLAPSE",
+       "lv": 3,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 5,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_COLLAPSE",
+       "lv": 4,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 256,
+       "damage_type_name": "SHTINK_BLOW_AIR_MASK / SHRINK_BLOW_TYPE_SHRINK_S_AIR",
+       "lv": 1,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 15.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 256,
+       "damage_type_name": "SHTINK_BLOW_AIR_MASK / SHRINK_BLOW_TYPE_SHRINK_S_AIR",
+       "lv": 2,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 15.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 256,
+       "damage_type_name": "SHTINK_BLOW_AIR_MASK / SHRINK_BLOW_TYPE_SHRINK_S_AIR",
+       "lv": 3,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 15.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 257,
+       "damage_type_name": "SHRINK_BLOW_TYPE_SHRINK_L_AIR",
+       "lv": 1,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 15.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 257,
+       "damage_type_name": "SHRINK_BLOW_TYPE_SHRINK_L_AIR",
+       "lv": 2,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 15.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 257,
+       "damage_type_name": "SHRINK_BLOW_TYPE_SHRINK_L_AIR",
+       "lv": 3,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 15.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 258,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_BLOW_AIR",
+       "lv": 1,
+       "speed_xz": 22.2,
+       "accelerate_xz": -0.1,
+       "speed_y": 24.9,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 258,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_BLOW_AIR",
+       "lv": 2,
+       "speed_xz": 28.75,
+       "accelerate_xz": -0.1,
+       "speed_y": 32.7,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 258,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_BLOW_AIR",
+       "lv": 3,
+       "speed_xz": 34.475002,
+       "accelerate_xz": -0.1,
+       "speed_y": 39.0,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 258,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_BLOW_AIR",
+       "lv": 4,
+       "speed_xz": 38.75,
+       "accelerate_xz": -0.1,
+       "speed_y": 44.5,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 259,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_LAUNCH_AIR",
+       "lv": 1,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 30.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 259,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_LAUNCH_AIR",
+       "lv": 2,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 46.25,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 259,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_LAUNCH_AIR",
+       "lv": 3,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 58.25,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 259,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_LAUNCH_AIR",
+       "lv": 4,
+       "speed_xz": 3.0,
+       "accelerate_xz": -0.1,
+       "speed_y": 68.25,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 260,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_SLAM_AIR",
+       "lv": 1,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": -25.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 260,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_SLAM_AIR",
+       "lv": 2,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": -50.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 260,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_SLAM_AIR",
+       "lv": 3,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": -75.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 260,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_SLAM_AIR",
+       "lv": 4,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": -100.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 261,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_COLLAPSE_AIR",
+       "lv": 1,
+       "speed_xz": 22.2,
+       "accelerate_xz": -0.1,
+       "speed_y": 24.9,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 261,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_COLLAPSE_AIR",
+       "lv": 2,
+       "speed_xz": 22.2,
+       "accelerate_xz": -0.1,
+       "speed_y": 24.9,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 261,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_COLLAPSE_AIR",
+       "lv": 3,
+       "speed_xz": 22.2,
+       "accelerate_xz": -0.1,
+       "speed_y": 24.9,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 261,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_COLLAPSE_AIR",
+       "lv": 4,
+       "speed_xz": 22.2,
+       "accelerate_xz": -0.1,
+       "speed_y": 24.9,
+       "gravity_y": -4.0
+      },
+      {
+       "damage_type": 6,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_WIND",
+       "lv": 1,
+       "speed_xz": 0.0,
+       "accelerate_xz": 0.0,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 6,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_WIND",
+       "lv": 2,
+       "speed_xz": 44.5,
+       "accelerate_xz": -3.25,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 6,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_WIND",
+       "lv": 3,
+       "speed_xz": 57.7,
+       "accelerate_xz": -3.25,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      },
+      {
+       "damage_type": 6,
+       "damage_type_name": "SHRINK_BLOW_TYPE_BLOW_WIND",
+       "lv": 4,
+       "speed_xz": 68.3,
+       "accelerate_xz": -3.25,
+       "speed_y": 0.0,
+       "gravity_y": -3.25
+      }
+     ]
+    }
+   }
+  }
+ }
+}

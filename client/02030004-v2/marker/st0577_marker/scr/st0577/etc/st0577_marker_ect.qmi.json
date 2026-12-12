@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 577,
+     "stage_no_name": "The Ark's Lower Level",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-6054.747, 280.79797, -8126.8545],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-22.39325, -425.7828, -9261.945],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [17.732828, -899.9998, -17767.984],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [7384.324, -2761.2998, -33986.484],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-471.502, -3248.315, -38599.29],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-37.32467, -4992.203, -67431.05],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [5487.2705, -5525.0, -85568.4],
+       "group_no": 11,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

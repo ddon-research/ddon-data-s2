@@ -1,0 +1,476 @@
+{
+ "class": "rAIPawnAutoMotionTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "a_i_pawn_auto_motion_tbl": {
+    "unused": 6,
+    "unused_2": 1946600510,
+    "array": [
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 1,
+      "group_no": 2,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [2],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 243,
+      "mot_type": 1,
+      "group_no": 3,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [2],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 0,
+      "group_no": 4,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [0],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 246,
+      "mot_type": 1,
+      "group_no": 5,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [2],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 247,
+      "mot_type": 2,
+      "group_no": 6,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [926],
+      "wait_move_type": 1
+     },
+     {
+      "e_mot_action_no": 248,
+      "mot_type": 0,
+      "group_no": 7,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [896],
+      "wait_move_type": 1
+     },
+     {
+      "e_mot_action_no": 251,
+      "mot_type": 2,
+      "group_no": 8,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [542],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 252,
+      "mot_type": 0,
+      "group_no": 9,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [0],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 253,
+      "mot_type": 0,
+      "group_no": 10,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [96],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 254,
+      "mot_type": 2,
+      "group_no": 11,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [2],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 0,
+      "group_no": 12,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [0],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 256,
+      "mot_type": 1,
+      "group_no": 13,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [514],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 257,
+      "mot_type": 2,
+      "group_no": 14,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [2],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 258,
+      "mot_type": 0,
+      "group_no": 15,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [96],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 259,
+      "mot_type": 1,
+      "group_no": 16,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [386],
+      "wait_move_type": 1
+     },
+     {
+      "e_mot_action_no": 260,
+      "mot_type": 0,
+      "group_no": 17,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [96],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 262,
+      "mot_type": 0,
+      "group_no": 18,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [96],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 263,
+      "mot_type": 2,
+      "group_no": 19,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [2],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 264,
+      "mot_type": 4,
+      "group_no": 20,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [2],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 265,
+      "mot_type": 2,
+      "group_no": 21,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [540],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 266,
+      "mot_type": 2,
+      "group_no": 22,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [542],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 267,
+      "mot_type": 0,
+      "group_no": 23,
+      "group_select_type": 1,
+      "begin_min_frame": 300.0,
+      "begin_max_frame": 600.0,
+      "enable_situation": [384],
+      "wait_move_type": 3
+     },
+     {
+      "e_mot_action_no": 274,
+      "mot_type": 1,
+      "group_no": 25,
+      "group_select_type": 1,
+      "begin_min_frame": 300.0,
+      "begin_max_frame": 600.0,
+      "enable_situation": [386],
+      "wait_move_type": 3
+     },
+     {
+      "e_mot_action_no": 273,
+      "mot_type": 0,
+      "group_no": 24,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [384],
+      "wait_move_type": 4
+     },
+     {
+      "e_mot_action_no": 275,
+      "mot_type": 0,
+      "group_no": 26,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [384],
+      "wait_move_type": 5
+     },
+     {
+      "e_mot_action_no": 276,
+      "mot_type": 4,
+      "group_no": 27,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [898],
+      "wait_move_type": 4
+     },
+     {
+      "e_mot_action_no": 278,
+      "mot_type": 0,
+      "group_no": 28,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [896],
+      "wait_move_type": 1
+     },
+     {
+      "e_mot_action_no": 279,
+      "mot_type": 3,
+      "group_no": 29,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [924],
+      "wait_move_type": 1
+     },
+     {
+      "e_mot_action_no": 280,
+      "mot_type": 3,
+      "group_no": 30,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [540],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 4,
+      "group_no": 31,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [0],
+      "wait_move_type": 1
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 4,
+      "group_no": 32,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [0],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 0,
+      "group_no": 33,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [0],
+      "wait_move_type": 5
+     },
+     {
+      "e_mot_action_no": 302,
+      "mot_type": 0,
+      "group_no": 37,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [384],
+      "wait_move_type": 1
+     },
+     {
+      "e_mot_action_no": 286,
+      "mot_type": 0,
+      "group_no": 34,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [384],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 0,
+      "group_no": 35,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [0],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 0,
+      "group_no": 35,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [0],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 0,
+      "group_no": 36,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [0],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 0,
+      "group_no": 36,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [0],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 303,
+      "mot_type": 2,
+      "group_no": 38,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [924],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 305,
+      "mot_type": 2,
+      "group_no": 38,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [924],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 0,
+      "group_no": 39,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [0],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 242,
+      "mot_type": 0,
+      "group_no": 39,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [0],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 352,
+      "mot_type": 1,
+      "group_no": 41,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [2],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 290,
+      "mot_type": 3,
+      "group_no": 40,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [28],
+      "wait_move_type": 0
+     },
+     {
+      "e_mot_action_no": 353,
+      "mot_type": 0,
+      "group_no": 42,
+      "group_select_type": 1,
+      "begin_min_frame": 210.0,
+      "begin_max_frame": 300.0,
+      "enable_situation": [384],
+      "wait_move_type": 2
+     },
+     {
+      "e_mot_action_no": 290,
+      "mot_type": 2,
+      "group_no": 43,
+      "group_select_type": 1,
+      "begin_min_frame": 120.0,
+      "begin_max_frame": 180.0,
+      "enable_situation": [2],
+      "wait_move_type": 0
+     }
+    ]
+   }
+  }
+ }
+}

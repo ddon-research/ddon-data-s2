@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 537,
+     "stage_no_name": "Purified Water Section",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [-1801.6403, -1836.6296, -7413.948],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [307.63574, -1714.2383, -6685.4785],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [2756.8105, 61.947937, -16909.89],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1524.7654, -2135.1992, -19512.367],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2563.107, -2135.1992, -19512.367],
+       "group_no": 7,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

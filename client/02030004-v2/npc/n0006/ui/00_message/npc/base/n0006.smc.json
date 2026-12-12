@@ -1,0 +1,147 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 8965,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8966,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8967,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8968,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8969,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8970,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8971,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8972,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8973,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8974,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 11946,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12950,
+       "start_quest_id": 1,
+       "start_quest_id_name": "Resolutions and Omens",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 2,
+       "end_quest_id_name": "The Slumbering God",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12951,
+       "start_quest_id": 2,
+       "start_quest_id_name": "The Slumbering God",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 3,
+       "end_quest_id_name": "Envoy of Reconciliation",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12957,
+       "start_quest_id": 3,
+       "start_quest_id_name": "Envoy of Reconciliation",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 4,
+       "end_quest_id_name": "Soldiers of the Rift",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12958,
+       "start_quest_id": 4,
+       "start_quest_id_name": "Soldiers of the Rift",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 26,
+       "end_quest_id_name": "A Servant's Pledge",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12952,
+       "start_quest_id": 26,
+       "start_quest_id_name": "A Servant's Pledge",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 25,
+       "end_quest_id_name": "The Crimson Crystal",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12959,
+       "start_quest_id": 10,
+       "start_quest_id_name": "The Castle of Dusk",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 11,
+       "end_quest_id_name": "The God's Awakening",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

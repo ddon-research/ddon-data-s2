@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ん？　何か用かな？",
+      "レスタニア――\r\n不思議な響きだな\r\n新鮮な感じがするよ",
+      "僕は旅好きでね\r\n親には良い顔をされなかったけど\r\nしばらくダナを離れて色んなところを回ったんだ",
+      "いつかレスタニアにも行ってみたいものだな\r\n自分の知らない場所があると思うと\r\nそれだけでワクワクしてくるよ",
+      "いつか、レスタニアの話を\r\nゆっくり聞かせてくれ\r\n君らの手が空いた時でいい"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 901,
+     "stage_no_name": "知恵の小塔〈397〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [1616.244, 7947.512, 4637.0303],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [1988.2308, 5519.421, 448.18567],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [959.14813, 3259.9292, 513.7063],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-646.7488, -389.19983, 627.91754],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2285.7466, 2067.7979, -77.971924],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2063.27, 4342.9463, 1681.1532],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [962.7637, 5650.0615, 3535.091],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2206.2441, 6794.24, 3906.6833],
+       "group_no": 8,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 516,
+     "stage_no_name": "Volden Narrow Tunnels",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [-2413.2668, -819.40845, -3851.2603],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2029.3862, -991.67773, -12400.218],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-845.4003, -983.58105, -21656.549],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-74.98625, -909.4843, -28917.512],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-86.09949, -1000.0, -25527.176],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [6.174377, -2952.226, -41767.652],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [5584.719, 1391.538, -33653.363],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [1522.1984, -695.44275, -18467.54],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1974.0802, -999.35547, -10533.804],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2102.9646, -1344.7076, -32710.277],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

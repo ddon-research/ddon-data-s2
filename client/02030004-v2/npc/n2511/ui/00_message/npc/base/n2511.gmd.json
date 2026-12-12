@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "なによ",
+      "これからは腕力だけじゃやってけないわ\r\n知識よ、あらゆる状況に対応できる知識が必要なの！\r\nみんなわかってないの！",
+      "属性がどうとか弱点がなんだとか\r\nそういう知識だけじゃなくて！\r\nもっと幅広い知識を身に付けたいの――\r\n戦いの役に立つはずよ",
+      "暇なの？\r\nボーッとしてないで、知識を蓄えるなり\r\n身体を鍛えるなりした方がいいんじゃない？",
+      "なんなの、怪しい人ね！\r\n信用してほしいんなら、さっさと身の証を\r\n立ててこればいいじゃない！"
+     ]
+    }
+   }
+  }
+ }
+}

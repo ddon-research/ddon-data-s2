@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 912,
+     "stage_no_name": "緑夜の庵〈402〉",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [477.90884, 3.219254, -43.80066],
+       "group_no": 0,
+       "unique_id": 4511
+      }
+     ]
+    }
+   }
+  }
+ }
+}

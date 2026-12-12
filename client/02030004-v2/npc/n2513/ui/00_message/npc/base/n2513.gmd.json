@@ -1,0 +1,30 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "アンタ――他のミッションを\r\n受けている最中じゃないか",
+      "そちらを先に片づけるか、エントリーを\r\n中止してからまた来るんだね",
+      "さ、用件は何？",
+      "――ふぅん\r\nなかなか鍛えてるね",
+      "大物を狩りに行くなら\r\nレウェラに声をかけて\r\n仲間を集めた方がいいよ",
+      "覚者が何人も居るってことは\r\nポーンもいっぱいいるんだろうね\r\nアンタのところの大陸には",
+      "いざという時の戦力に\r\n余裕がありそうで羨ましいよ",
+      "身の証を立ててから出直してくるんだね"
+     ]
+    }
+   }
+  }
+ }
+}

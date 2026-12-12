@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 910,
+     "stage_no_name": "Protectors' Hut",
+     "stage_no_area_name": "Elan Water Grove",
+     "info_list": [
+      {
+       "pos": [-455.09183, 5.845734, -195.08618],
+       "group_no": 0,
+       "unique_id": 4509
+      },
+      {
+       "pos": [-576.60004, 5.744247, 120.38498],
+       "group_no": 0,
+       "unique_id": 559
+      }
+     ]
+    }
+   }
+  }
+ }
+}

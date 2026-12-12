@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 560,
+     "stage_no_name": "The Rift",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [-607.5916, 324.32104, -54151.688],
+       "group_no": 0,
+       "unique_id": 9000
+      },
+      {
+       "pos": [-813.68646, 324.32104, -54149.367],
+       "group_no": 1,
+       "unique_id": 9001
+      },
+      {
+       "pos": [-429.0147, 324.32104, -54144.613],
+       "group_no": 2,
+       "unique_id": 9002
+      },
+      {
+       "pos": [-1012.2219, 324.32104, -54152.01],
+       "group_no": 3,
+       "unique_id": 9003
+      },
+      {
+       "pos": [-240.1355, 324.32104, -54137.133],
+       "group_no": 4,
+       "unique_id": 9004
+      },
+      {
+       "pos": [-1207.731, 324.32104, -54164.973],
+       "group_no": 5,
+       "unique_id": 9005
+      },
+      {
+       "pos": [-34.982117, 324.3208, -54123.766],
+       "group_no": 6,
+       "unique_id": 9006
+      },
+      {
+       "pos": [-1398.9802, 324.32104, -54167.33],
+       "group_no": 7,
+       "unique_id": 9007
+      },
+      {
+       "pos": [149.15247, 324.3213, -54111.242],
+       "group_no": 8,
+       "unique_id": 9008
+      },
+      {
+       "pos": [-1590.6818, 324.32104, -54154.15],
+       "group_no": 9,
+       "unique_id": 9009
+      },
+      {
+       "pos": [-162.13031, -1409.5825, -34652.887],
+       "group_no": 20,
+       "unique_id": 9010
+      }
+     ]
+    }
+   }
+  }
+ }
+}

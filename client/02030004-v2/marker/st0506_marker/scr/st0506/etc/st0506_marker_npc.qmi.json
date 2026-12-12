@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 506,
+     "stage_no_name": "Betland Cemetery",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [316.47217, 600.0, -1133.0103],
+       "group_no": 0,
+       "unique_id": 531
+      }
+     ]
+    }
+   }
+  }
+ }
+}

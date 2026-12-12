@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "素材はその土地その土地\r\nとれるものが違うんだ",
+      "そうだ、近くを散策して何か拾ったら\r\n持ってきてくれ\r\n使えるものは引きとらせてもらうよ",
+      "どうだい、必要なものはあるかい？",
+      "やぁ、見てってくれ\r\n各種素材を扱ってるよ"
+     ]
+    }
+   }
+  }
+ }
+}

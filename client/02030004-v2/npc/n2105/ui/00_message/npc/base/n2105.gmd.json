@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "何かご用でしょうか、覚者様",
+      "ミスリウ森林の出来事について\r\n関心がおありでしたら\r\nリンウッドのパトリシアをお訪ねください",
+      "この先は鐘楼です\r\n《異界の狭間》が覚者様の来訪を待つ時\r\n霊鐘は自然にその音を響かせましょう",
+      "鐘楼には治癒師の導き手\r\nカミュ様がおられます\r\n癒しの術を学ぶなら、訪ねてみてはいかがでしょう"
+     ]
+    }
+   }
+  }
+ }
+}

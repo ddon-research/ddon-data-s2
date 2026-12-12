@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 513,
+     "stage_no_name": "Roaring Tide Cave",
+     "stage_no_area_name": "Breya Coast",
+     "info_list": [
+      {
+       "pos": [-1556.2651, -888.3428, -4280.3276],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [460.8285, -987.8796, -12332.123],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [5153.8936, -2922.0757, -21513.188],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [4849.979, -2922.0757, -21639.668],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [966.3477, -265.37665, -38567.48],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [880.13605, -1220.3093, -27687.564],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [615.362, -210.30786, -26309.473],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [5612.41, 1525.3667, -12707.177],
+       "group_no": 7,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

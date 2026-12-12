@@ -1,0 +1,103 @@
+{
+ "class": "rAdjustParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "adjust_param": {
+    "V256": {
+     "records": [
+      {
+       "param": 1.0
+      },
+      {
+       "param": 0.0
+      },
+      {
+       "param": 1.0
+      },
+      {
+       "param": 6.5
+      },
+      {
+       "param": 2.0
+      },
+      {
+       "param": 100.0
+      },
+      {
+       "param": 1.0
+      },
+      {
+       "param": 1.0
+      },
+      {
+       "param": 1.2
+      },
+      {
+       "param": 20.0
+      },
+      {
+       "param": 100.0
+      },
+      {
+       "param": 30.0
+      },
+      {
+       "param": -30.0
+      },
+      {
+       "param": 9.0
+      },
+      {
+       "param": 0.1
+      },
+      {
+       "param": 20.0
+      },
+      {
+       "param": 20.0
+      },
+      {
+       "param": 20.0
+      },
+      {
+       "param": 20.0
+      },
+      {
+       "param": 0.0
+      },
+      {
+       "param": 6.0
+      },
+      {
+       "param": 3.0
+      },
+      {
+       "param": 0.1
+      },
+      {
+       "param": 0.1
+      },
+      {
+       "param": 0.8
+      },
+      {
+       "param": 1.3
+      },
+      {
+       "param": 0.7
+      },
+      {
+       "param": 60.0
+      },
+      {
+       "param": 10.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 850,
+     "stage_no_name": "Misty Illusion Terrace",
+     "stage_no_area_name": "Mysree Grove",
+     "info_list": [
+      {
+       "pos": [-987.97003, 548.8167, -16219.086],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [13520.441, -1150.0, -18315.4],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [6476.1226, 350.0005, -26832.256],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-828.2578, -55.1709, -24447.91],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [6476.1226, 350.0005, -26832.256],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-39.28189, 66.696365, -66785.75],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [11216.573, -1383.5874, -69815.52],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [1012.40393, -261.1106, -104265.58],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1670.18, -122.31885, -111601.484],
+       "group_no": 14,
+       "unique_id": 0
+      },
+      {
+       "pos": [10249.915, -675.4376, -110589.64],
+       "group_no": 15,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2664.974, -453.25388, -79577.05],
+       "group_no": 16,
+       "unique_id": 0
+      },
+      {
+       "pos": [-39.28189, 66.696365, -66785.75],
+       "group_no": 17,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

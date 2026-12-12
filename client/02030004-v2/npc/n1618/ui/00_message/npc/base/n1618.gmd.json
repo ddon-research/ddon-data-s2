@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "うーん、本当に良いお湯！！\r\nあたくしのような女に相応しい高級感ざます",
+      "ここはあたくし達セレブな人間にとっての\r\n社交場でもあるんざます",
+      "貴重な情報は価値ある者にのみ、ざます\r\nお～ほほほほ",
+      "どぉ？　この玉のようなお肌！\r\n毎日通ってぴちぴちざます！",
+      "んまっ、ご機嫌あそばせ"
+     ]
+    }
+   }
+  }
+ }
+}

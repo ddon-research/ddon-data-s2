@@ -1,0 +1,97 @@
+{
+ "class": "rJumpParamTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "jump_param_tbl": {
+    "V3": {
+     "records": [
+      {
+       "speed_y": 15.5,
+       "speed_z": -17.5,
+       "gravity": -1.0,
+       "damping_z": 0.2,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.05,
+       "speed_z": 0.0,
+       "gravity": -0.025,
+       "damping_z": 0.55,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 14.5,
+       "speed_z": -7.0,
+       "gravity": -2.0,
+       "damping_z": 0.25,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 14.0,
+       "gravity": -0.05,
+       "damping_z": 0.1,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -2.0,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 8.0,
+       "speed_z": 0.0,
+       "gravity": -0.7,
+       "damping_z": 0.92,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 10.0,
+       "gravity": -1.5,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": -1.5,
+       "speed_z": 0.0,
+       "gravity": -0.035,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": -3.0,
+       "speed_z": 0.0,
+       "gravity": 0.0,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      }
+     ]
+    }
+   }
+  }
+ }
+}

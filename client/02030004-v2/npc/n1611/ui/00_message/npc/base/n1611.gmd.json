@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ふー、いいお湯！\r\nのぼせないようにしないとねぇ",
+      "レスタニアハーブの爽やかな香り\r\n大好きなのよね",
+      "普段使いにはここで十分よ\r\nたまにはもっといいお湯に行きたいけどね",
+      "あら、こんにちは"
+     ]
+    }
+   }
+  }
+ }
+}

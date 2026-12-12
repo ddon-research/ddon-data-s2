@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 591,
+     "stage_no_name": "Demon's Den",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [151.60364, -450.74365, -14104.752],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [14.569763, -226.10132, -2677.9697],
+       "group_no": 0,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

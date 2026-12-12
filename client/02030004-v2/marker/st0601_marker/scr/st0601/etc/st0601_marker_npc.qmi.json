@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 601,
+     "stage_no_name": "Hermit's House",
+     "stage_no_area_name": "Zandora Wastelands",
+     "info_list": [
+      {
+       "pos": [1105.1656, -142.01657, -311.52255],
+       "group_no": 0,
+       "unique_id": 4504
+      }
+     ]
+    }
+   }
+  }
+ }
+}

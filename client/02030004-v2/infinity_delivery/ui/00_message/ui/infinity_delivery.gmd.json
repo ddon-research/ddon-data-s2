@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "da68360d2838785d3ec889996070e9d876ec1def86328f6f27e31179a838fa02"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2263973445,
+       "hash_b": 2335778100,
+       "name": "update_time",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3455635728,
+       "hash_b": 974910022,
+       "name": "event_total",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2610240475,
+       "hash_b": 2035408409,
+       "name": "hour_pm",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1945595641,
+       "hash_b": 3648783412,
+       "name": "hour_am",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3599897394,
+       "hash_b": 1657624,
+       "name": "now_delivery_num",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1380962872,
+       "hash_b": 3367069211,
+       "name": "category_total",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "(Updated daily around %s%d:%02d)",
+      "Event Total",
+      "PM",
+      "AM",
+      "Number of delivered items",
+      "Total"
+     ]
+    }
+   }
+  }
+ }
+}

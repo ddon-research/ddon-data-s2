@@ -1,0 +1,30 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "白竜神殿は我々白衛騎士団が\r\n全力を持ってお守りする\r\n竜の盾たる我々がな",
+      "この神殿は、白竜様に仕える者が集い\r\n守り続けてきた由緒ある尊い場所",
+      "我々白騎団、お前たち覚者隊\r\n双方にとってそれは変わらん",
+      "特に異常はない",
+      "何やら空から光の玉が降ってきたと\r\nいうじゃないか",
+      "つい最近のオーク共の攻撃といい\r\n面倒なことが続くな",
+      "覚者隊からも見張りの担当を\r\n立てて貰いたいものだ",
+      "聞きたい事でもあるのか？"
+     ]
+    }
+   }
+  }
+ }
+}

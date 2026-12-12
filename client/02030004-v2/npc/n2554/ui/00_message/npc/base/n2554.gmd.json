@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "えっと、あの、ナニ？",
+      "ココ、安心ヨ\r\n眠れる、食べれる、怖いことナイ――",
+      "ちゃんと幸せヨ\r\n外出ようと思ワナイ",
+      "え、あの――外は怖いカラ――"
+     ]
+    }
+   }
+  }
+ }
+}

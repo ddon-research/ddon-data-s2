@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "レスタニアニュース以外にも\r\n日々の小さな事件は《クエストボード》に\r\n多く寄せられておりますぞ",
+      "《レスタニアニュース》は\r\n読んで頂いておりますかな？\r\n私が集めた情報の粋を！",
+      "いやぁ、こうして覚者さまの役に\r\n立てることが私の生き甲斐でしてね！\r\nペンで剣を動かすなんて――おっと失礼！",
+      "おお、これは覚者さま！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "はい――\r\nご友人への呼びかけなら、自分がお手伝いします",
+      "この地の動植物は――\r\n変わったものが多いですね――",
+      "時間があれば図鑑でも作って\r\nレスタニアの子供たちに見せたいものです――",
+      "自分は見た目がコレですから――\r\n動物や子供はまず寄ってこないんです――\r\n寄ってくるのはモンスターだけですね――",
+      "時間があれば、この島の植物を摘んで\r\n少し持って帰ろうと思っています――",
+      "この地のものは\r\n色合いの美しいものが多いですから――"
+     ]
+    }
+   }
+  }
+ }
+}

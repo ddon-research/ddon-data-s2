@@ -1,0 +1,49 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 401,
+     "stage_no_name": "Glowworm Cave",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [1099.4382, -2537.4314, 9926.477],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [519.0, -2470.2676, 3968.0],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3999.382, -2332.3406, -1124.1345],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-5920.1, 864.33673, 1509.9004],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-7019.6533, -110.77759, -2499.8984],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3940.1685, -1842.0132, 5811.03],
+       "group_no": 8,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

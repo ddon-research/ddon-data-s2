@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 511,
+     "stage_no_name": "Miners' Secret Route",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [2559.1677, -2506.6836, -8221.592],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [5761.897, -1515.2971, -11186.083],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [6367.9014, -1515.2971, -11186.083],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4451.1016, -993.77734, -19399.42],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [1332.7932, -999.31836, -1793.9888],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1575.9032, -802.83453, -13128.268],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [122.36569, -43.747314, -24176.744],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

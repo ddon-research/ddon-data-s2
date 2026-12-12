@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 517,
+     "stage_no_name": "Bandit Hideout",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [105.62164, -998.0029, -2950.6465],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3538.186, -995.5062, -8001.7056],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1092.268, -383.37427, -15837.574],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [6183.3564, -1000.0, -15869.738],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1919.1368, -1000.0, -22850.516],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [206.3153, -514.6172, -29112.92],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2810.356, -995.66113, -29240.754],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [2716.1287, -977.81445, -30877.3],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [1708.6731, -999.3164, -21727.973],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [3239.4663, -545.01025, -8830.121],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

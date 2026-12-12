@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 380,
+     "stage_no_name": "Red Crystal Inn",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [168.46826, -4.443054, -1056.562],
+       "group_no": 0,
+       "unique_id": 1603
+      },
+      {
+       "pos": [-269.482, 0.0, -819.21075],
+       "group_no": 0,
+       "unique_id": 1606
+      },
+      {
+       "pos": [1800.202, -490.14737, -181.76259],
+       "group_no": 0,
+       "unique_id": 1620
+      },
+      {
+       "pos": [959.80927, -961.711, -678.32587],
+       "group_no": 0,
+       "unique_id": 1608
+      },
+      {
+       "pos": [348.26572, -962.8928, -741.2565],
+       "group_no": 0,
+       "unique_id": 1609
+      },
+      {
+       "pos": [798.6124, -859.65247, -1579.464],
+       "group_no": 0,
+       "unique_id": 1622
+      },
+      {
+       "pos": [405.28094, -5.034119, -428.06433],
+       "group_no": 1,
+       "unique_id": 8035
+      },
+      {
+       "pos": [-105.17742, -959.88464, -529.4676],
+       "group_no": 1,
+       "unique_id": 8036
+      },
+      {
+       "pos": [544.1734, -961.4243, -1170.2391],
+       "group_no": 1,
+       "unique_id": 8037
+      }
+     ]
+    }
+   }
+  }
+ }
+}

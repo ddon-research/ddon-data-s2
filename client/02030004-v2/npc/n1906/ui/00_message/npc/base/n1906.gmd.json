@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "私に用か？",
+      "覚者隊としてここを守るのは神殿のため\r\nだが、私個人の一番の理由は家族のためだ\r\nお前はどうだ？",
+      "白竜様がかつてのお力を取り戻せば\r\nオーク共などすぐに退けられよう\r\nそんな日が早く来るといいのだがな",
+      "まだ、この間のオークの臭いが残っているな\r\nはぁ、鎧や髪にも染みつくようだ"
+     ]
+    }
+   }
+  }
+ }
+}

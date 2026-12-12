@@ -1,0 +1,66 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\stream\\vo\\jp\\np\\m_03\\np_vo_m_03",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\wave\\npc_m_03_vo_atk_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\wave\\npc_m_03_vo_atk_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\wave\\npc_m_03_vo_atk_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\wave\\npc_m_03_vo_tame_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\wave\\npc_m_03_vo_breath",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\wave\\npc_m_03_vo_dam_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\wave\\npc_m_03_vo_dam_lost",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\wave\\npc_m_03_vo_dam_die",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\wave\\npc_m_03_vo_mgc_post_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\np_vo_m_03",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\m_03\\vo\\np_vo_m_03",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

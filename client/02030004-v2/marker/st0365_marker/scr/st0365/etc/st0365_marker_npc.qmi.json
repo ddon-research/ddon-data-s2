@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 365,
+     "stage_no_name": "Lighthouse Keeper's House",
+     "stage_no_area_name": "Breya Coast",
+     "info_list": [
+      {
+       "pos": [208.60101, -19.439682, -925.49713],
+       "group_no": 0,
+       "unique_id": 4500
+      }
+     ]
+    }
+   }
+  }
+ }
+}

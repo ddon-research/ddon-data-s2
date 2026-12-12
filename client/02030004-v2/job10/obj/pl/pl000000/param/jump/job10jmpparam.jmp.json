@@ -1,0 +1,187 @@
+{
+ "class": "rJumpParamTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "jump_param_tbl": {
+    "V3": {
+     "records": [
+      {
+       "speed_y": 15.5,
+       "speed_z": 0.0,
+       "gravity": -2.4,
+       "damping_z": 2.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 25.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 1.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -50.0,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 1.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 20.0,
+       "speed_z": -3.0,
+       "gravity": -2.205,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 32.5,
+       "speed_z": 6.0,
+       "gravity": -2.205,
+       "damping_z": 0.15,
+       "add_move_speed_xz": 2.125,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 17.5,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -40.0,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 32.5,
+       "speed_z": 6.0,
+       "gravity": -2.205,
+       "damping_z": 0.15,
+       "add_move_speed_xz": 2.125,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 17.5,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -40.0,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 16.5,
+       "speed_z": 8.0,
+       "gravity": -2.205,
+       "damping_z": 0.15,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 25.0,
+       "speed_z": 0.0,
+       "gravity": -2.005,
+       "damping_z": 1.0,
+       "add_move_speed_xz": 3.1875,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 25.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 3.1875,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 9.0,
+       "speed_z": 4.0,
+       "gravity": -2.5,
+       "damping_z": 1.0,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 43.0,
+       "speed_z": 6.0,
+       "gravity": -2.205,
+       "damping_z": 0.15,
+       "add_move_speed_xz": 2.125,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -70.0,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 2.125,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 1.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 20.0,
+       "speed_z": -3.0,
+       "gravity": -2.205,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      }
+     ]
+    }
+   }
+  }
+ }
+}

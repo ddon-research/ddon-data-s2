@@ -1,0 +1,228 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 8975,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8976,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8977,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8978,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8979,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8980,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8981,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8982,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8983,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 8984,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 11947,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12960,
+       "start_quest_id": 1,
+       "start_quest_id_name": "Resolutions and Omens",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 2,
+       "end_quest_id_name": "The Slumbering God",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12961,
+       "start_quest_id": 7,
+       "start_quest_id_name": "The House of Steam",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 9,
+       "end_quest_id_name": "The Assailed Fort",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 12962,
+       "start_quest_id": 10,
+       "start_quest_id_name": "The Castle of Dusk",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 11,
+       "end_quest_id_name": "The God's Awakening",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12963,
+       "start_quest_id": 13,
+       "start_quest_id_name": "The Stolen Heart",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 14,
+       "end_quest_id_name": "The Roars of a Thousand",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 12964,
+       "start_quest_id": 16,
+       "start_quest_id_name": "A Friendly Visit",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 17,
+       "end_quest_id_name": "The Course of Life",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12965,
+       "start_quest_id": 18,
+       "start_quest_id_name": "The Ark, Once More",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 19,
+       "end_quest_id_name": "Thinking of a Friend",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12967,
+       "start_quest_id": 19,
+       "start_quest_id_name": "Thinking of a Friend",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 29,
+       "end_quest_id_name": "The Beast's Final Moments",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12968,
+       "start_quest_id": 29,
+       "start_quest_id_name": "The Beast's Final Moments",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20,
+       "end_quest_id_name": "The Entrusted Future",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12969,
+       "start_quest_id": 21,
+       "start_quest_id_name": "The Quandary of Soldiers",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 22,
+       "end_quest_id_name": "The Dwellers of the Golden Land",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12970,
+       "start_quest_id": 22,
+       "start_quest_id_name": "The Dwellers of the Golden Land",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 23,
+       "end_quest_id_name": "The Golden Key",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12971,
+       "start_quest_id": 23,
+       "start_quest_id_name": "The Golden Key",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 24,
+       "end_quest_id_name": "The Great Alchemist",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 14051,
+       "start_quest_id": 24,
+       "start_quest_id_name": "The Great Alchemist",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 30,
+       "end_quest_id_name": "Be Forevermore, White Dragon",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17562,
+       "start_quest_id": 20020,
+       "start_quest_id_name": "The Girl Who Lost Her Memories",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20030,
+       "end_quest_id_name": "The Corruption and the Knights",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17563,
+       "start_quest_id": 20040,
+       "start_quest_id_name": "Exploring the Den of Monsters",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20050,
+       "end_quest_id_name": "Eliminate the Corrosion Infestation",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17564,
+       "start_quest_id": 20060,
+       "start_quest_id_name": "The Man from Another Land",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20070,
+       "end_quest_id_name": "The Fate of Lestania",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

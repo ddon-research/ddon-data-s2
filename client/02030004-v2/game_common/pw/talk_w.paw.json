@@ -1,0 +1,758 @@
+{
+ "class": "rAIPawnAutoWordTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "a_i_pawn_auto_word_tbl": {
+    "V4": {
+     "records": [
+      {
+       "auto_word_situation_id": 1,
+       "auto_common_situation_id": 1,
+       "link_auto_motion_type": 1,
+       "personality_msg_nos": [0, 1, 1, 1, 1, 1, 1, 1, 1],
+       "personality_snd_nos": [0, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      {
+       "auto_word_situation_id": 2,
+       "auto_common_situation_id": 1,
+       "link_auto_motion_type": 1,
+       "personality_msg_nos": [0, 2, 2, 2, 2, 2, 2, 2, 2],
+       "personality_snd_nos": [0, 2, 2, 2, 2, 2, 2, 2, 2]
+      },
+      {
+       "auto_word_situation_id": 3,
+       "auto_common_situation_id": 1,
+       "link_auto_motion_type": 2,
+       "personality_msg_nos": [0, 3, 3, 3, 3, 3, 3, 3, 3],
+       "personality_snd_nos": [0, 3, 3, 3, 3, 3, 3, 3, 3]
+      },
+      {
+       "auto_word_situation_id": 4,
+       "auto_common_situation_id": 1,
+       "link_auto_motion_type": 2,
+       "personality_msg_nos": [0, 4, 4, 4, 4, 4, 4, 4, 4],
+       "personality_snd_nos": [0, 4, 4, 4, 4, 4, 4, 4, 4]
+      },
+      {
+       "auto_word_situation_id": 5,
+       "auto_common_situation_id": 1,
+       "link_auto_motion_type": 4,
+       "personality_msg_nos": [0, 5, 5, 5, 5, 5, 5, 5, 5],
+       "personality_snd_nos": [0, 5, 5, 5, 5, 5, 5, 5, 5]
+      },
+      {
+       "auto_word_situation_id": 6,
+       "auto_common_situation_id": 1,
+       "link_auto_motion_type": 4,
+       "personality_msg_nos": [0, 6, 6, 6, 6, 6, 6, 6, 6],
+       "personality_snd_nos": [0, 6, 6, 6, 6, 6, 6, 6, 6]
+      },
+      {
+       "auto_word_situation_id": 7,
+       "auto_common_situation_id": 2,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 7, 7, 7, 7, 7, 7, 7, 7],
+       "personality_snd_nos": [0, 7, 7, 7, 7, 7, 7, 7, 7]
+      },
+      {
+       "auto_word_situation_id": 8,
+       "auto_common_situation_id": 3,
+       "link_auto_motion_type": 2,
+       "personality_msg_nos": [0, 8, 8, 8, 8, 8, 8, 8, 8],
+       "personality_snd_nos": [0, 8, 8, 8, 8, 8, 8, 8, 8]
+      },
+      {
+       "auto_word_situation_id": 9,
+       "auto_common_situation_id": 3,
+       "link_auto_motion_type": 3,
+       "personality_msg_nos": [0, 9, 9, 9, 9, 9, 9, 9, 9],
+       "personality_snd_nos": [0, 9, 9, 9, 9, 9, 9, 9, 9]
+      },
+      {
+       "auto_word_situation_id": 10,
+       "auto_common_situation_id": 3,
+       "link_auto_motion_type": 4,
+       "personality_msg_nos": [0, 10, 10, 10, 10, 10, 10, 10, 10],
+       "personality_snd_nos": [0, 10, 10, 10, 10, 10, 10, 10, 10]
+      },
+      {
+       "auto_word_situation_id": 11,
+       "auto_common_situation_id": 4,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 11, 11, 11, 11, 11, 11, 11, 11],
+       "personality_snd_nos": [0, 11, 11, 11, 11, 11, 11, 11, 11]
+      },
+      {
+       "auto_word_situation_id": 12,
+       "auto_common_situation_id": 6,
+       "link_auto_motion_type": 2,
+       "personality_msg_nos": [0, 12, 12, 12, 12, 12, 12, 12, 12],
+       "personality_snd_nos": [0, 12, 12, 12, 12, 12, 12, 12, 12]
+      },
+      {
+       "auto_word_situation_id": 13,
+       "auto_common_situation_id": 6,
+       "link_auto_motion_type": 3,
+       "personality_msg_nos": [0, 13, 13, 13, 13, 13, 13, 13, 13],
+       "personality_snd_nos": [0, 13, 13, 13, 13, 13, 13, 13, 13]
+      },
+      {
+       "auto_word_situation_id": 14,
+       "auto_common_situation_id": 6,
+       "link_auto_motion_type": 4,
+       "personality_msg_nos": [0, 14, 14, 14, 14, 14, 14, 14, 14],
+       "personality_snd_nos": [0, 14, 14, 14, 14, 14, 14, 14, 14]
+      },
+      {
+       "auto_word_situation_id": 15,
+       "auto_common_situation_id": 7,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 15, 15, 15, 15, 15, 15, 15, 15],
+       "personality_snd_nos": [0, 15, 15, 15, 15, 15, 15, 15, 15]
+      },
+      {
+       "auto_word_situation_id": 16,
+       "auto_common_situation_id": 7,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 16, 16, 16, 16, 16, 16, 16, 16],
+       "personality_snd_nos": [0, 16, 16, 16, 16, 16, 16, 16, 16]
+      },
+      {
+       "auto_word_situation_id": 17,
+       "auto_common_situation_id": 8,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 17, 17, 17, 17, 17, 17, 17, 17],
+       "personality_snd_nos": [0, 17, 17, 17, 17, 17, 17, 17, 17]
+      },
+      {
+       "auto_word_situation_id": 18,
+       "auto_common_situation_id": 8,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 18, 18, 18, 18, 18, 18, 18, 18],
+       "personality_snd_nos": [0, 18, 18, 18, 18, 18, 18, 18, 18]
+      },
+      {
+       "auto_word_situation_id": 19,
+       "auto_common_situation_id": 8,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 19, 19, 19, 19, 19, 19, 19, 19],
+       "personality_snd_nos": [0, 19, 19, 19, 19, 19, 19, 19, 19]
+      },
+      {
+       "auto_word_situation_id": 20,
+       "auto_common_situation_id": 9,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 20, 20, 20, 20, 20, 20, 20, 20],
+       "personality_snd_nos": [0, 20, 20, 20, 20, 20, 20, 20, 20]
+      },
+      {
+       "auto_word_situation_id": 21,
+       "auto_common_situation_id": 9,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 21, 21, 21, 21, 21, 21, 21, 21],
+       "personality_snd_nos": [0, 21, 21, 21, 21, 21, 21, 21, 21]
+      },
+      {
+       "auto_word_situation_id": 22,
+       "auto_common_situation_id": 10,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 22, 22, 22, 22, 22, 22, 22, 22],
+       "personality_snd_nos": [0, 22, 22, 22, 22, 22, 22, 22, 22]
+      },
+      {
+       "auto_word_situation_id": 23,
+       "auto_common_situation_id": 11,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 23, 23, 23, 23, 23, 23, 23, 23],
+       "personality_snd_nos": [0, 23, 23, 23, 23, 23, 23, 23, 23]
+      },
+      {
+       "auto_word_situation_id": 24,
+       "auto_common_situation_id": 11,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 24, 24, 24, 24, 24, 23, 24, 24],
+       "personality_snd_nos": [0, 24, 24, 24, 24, 24, 23, 24, 24]
+      },
+      {
+       "auto_word_situation_id": 25,
+       "auto_common_situation_id": 12,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 25, 25, 25, 25, 25, 25, 25, 25],
+       "personality_snd_nos": [0, 25, 25, 25, 25, 25, 25, 25, 25]
+      },
+      {
+       "auto_word_situation_id": 26,
+       "auto_common_situation_id": 13,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 26, 26, 26, 26, 26, 26, 26, 26],
+       "personality_snd_nos": [0, 26, 26, 26, 26, 26, 26, 26, 26]
+      },
+      {
+       "auto_word_situation_id": 27,
+       "auto_common_situation_id": 14,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 27, 27, 27, 27, 27, 27, 27, 27],
+       "personality_snd_nos": [0, 27, 27, 27, 27, 27, 27, 27, 27]
+      },
+      {
+       "auto_word_situation_id": 28,
+       "auto_common_situation_id": 14,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 28, 28, 28, 28, 28, 28, 28, 28],
+       "personality_snd_nos": [0, 28, 28, 28, 28, 28, 28, 28, 28]
+      },
+      {
+       "auto_word_situation_id": 29,
+       "auto_common_situation_id": 15,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 29, 29, 29, 29, 29, 29, 29, 29],
+       "personality_snd_nos": [0, 29, 29, 29, 29, 29, 29, 29, 29]
+      },
+      {
+       "auto_word_situation_id": 30,
+       "auto_common_situation_id": 15,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 30, 30, 30, 30, 30, 30, 30, 30],
+       "personality_snd_nos": [0, 30, 30, 30, 30, 30, 30, 30, 30]
+      },
+      {
+       "auto_word_situation_id": 31,
+       "auto_common_situation_id": 15,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 31, 31, 31, 31, 31, 31, 31, 31],
+       "personality_snd_nos": [0, 31, 31, 31, 31, 31, 31, 31, 31]
+      },
+      {
+       "auto_word_situation_id": 32,
+       "auto_common_situation_id": 16,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 32, 32, 32, 32, 32, 32, 32, 32],
+       "personality_snd_nos": [0, 32, 32, 32, 32, 32, 32, 32, 32]
+      },
+      {
+       "auto_word_situation_id": 33,
+       "auto_common_situation_id": 17,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 33, 33, 33, 33, 33, 33, 33, 33],
+       "personality_snd_nos": [0, 33, 33, 33, 33, 33, 33, 33, 33]
+      },
+      {
+       "auto_word_situation_id": 34,
+       "auto_common_situation_id": 18,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 34, 34, 34, 34, 34, 34, 34, 34],
+       "personality_snd_nos": [0, 34, 34, 34, 34, 34, 34, 34, 34]
+      },
+      {
+       "auto_word_situation_id": 35,
+       "auto_common_situation_id": 18,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 35, 35, 35, 35, 35, 35, 35, 35],
+       "personality_snd_nos": [0, 35, 35, 35, 35, 35, 35, 35, 35]
+      },
+      {
+       "auto_word_situation_id": 36,
+       "auto_common_situation_id": 19,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 36, 36, 36, 36, 36, 36, 36, 36],
+       "personality_snd_nos": [0, 36, 36, 36, 36, 36, 36, 36, 36]
+      },
+      {
+       "auto_word_situation_id": 37,
+       "auto_common_situation_id": 19,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 37, 37, 37, 37, 37, 37, 37, 37],
+       "personality_snd_nos": [0, 37, 37, 37, 37, 37, 37, 37, 37]
+      },
+      {
+       "auto_word_situation_id": 38,
+       "auto_common_situation_id": 20,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 38, 38, 38, 38, 38, 38, 38, 38],
+       "personality_snd_nos": [0, 38, 38, 38, 38, 38, 38, 38, 38]
+      },
+      {
+       "auto_word_situation_id": 39,
+       "auto_common_situation_id": 21,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 39, 39, 39, 39, 39, 39, 39, 39],
+       "personality_snd_nos": [0, 39, 39, 39, 39, 39, 39, 39, 39]
+      },
+      {
+       "auto_word_situation_id": 40,
+       "auto_common_situation_id": 22,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 40, 40, 40, 40, 40, 40, 40, 40],
+       "personality_snd_nos": [0, 40, 40, 40, 40, 40, 40, 40, 40]
+      },
+      {
+       "auto_word_situation_id": 41,
+       "auto_common_situation_id": 23,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 41, 41, 41, 41, 41, 41, 41, 41],
+       "personality_snd_nos": [0, 41, 41, 41, 41, 41, 41, 41, 41]
+      },
+      {
+       "auto_word_situation_id": 42,
+       "auto_common_situation_id": 24,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 42, 42, 42, 42, 42, 42, 42, 42],
+       "personality_snd_nos": [0, 42, 42, 42, 42, 42, 42, 42, 42]
+      },
+      {
+       "auto_word_situation_id": 43,
+       "auto_common_situation_id": 25,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 43, 43, 43, 43, 43, 43, 43, 43],
+       "personality_snd_nos": [0, 43, 43, 43, 43, 43, 43, 43, 43]
+      },
+      {
+       "auto_word_situation_id": 44,
+       "auto_common_situation_id": 26,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 44, 44, 44, 44, 44, 44, 44, 44],
+       "personality_snd_nos": [0, 44, 44, 44, 44, 44, 44, 44, 44]
+      },
+      {
+       "auto_word_situation_id": 45,
+       "auto_common_situation_id": 26,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 45, 45, 45, 45, 45, 45, 45, 45],
+       "personality_snd_nos": [0, 45, 45, 45, 45, 45, 45, 45, 45]
+      },
+      {
+       "auto_word_situation_id": 46,
+       "auto_common_situation_id": 26,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 46, 46, 46, 46, 46, 46, 46, 46],
+       "personality_snd_nos": [0, 46, 46, 46, 46, 46, 46, 46, 46]
+      },
+      {
+       "auto_word_situation_id": 47,
+       "auto_common_situation_id": 27,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 47, 47, 47, 47, 47, 47, 47, 47],
+       "personality_snd_nos": [0, 47, 47, 47, 47, 47, 47, 47, 47]
+      },
+      {
+       "auto_word_situation_id": 48,
+       "auto_common_situation_id": 28,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 48, 48, 48, 48, 48, 48, 48, 48],
+       "personality_snd_nos": [0, 48, 48, 48, 48, 48, 48, 48, 48]
+      },
+      {
+       "auto_word_situation_id": 49,
+       "auto_common_situation_id": 28,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 49, 49, 49, 49, 49, 49, 49, 49],
+       "personality_snd_nos": [0, 49, 49, 49, 49, 49, 49, 49, 49]
+      },
+      {
+       "auto_word_situation_id": 50,
+       "auto_common_situation_id": 29,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 50, 50, 50, 50, 50, 50, 50, 50],
+       "personality_snd_nos": [0, 50, 50, 50, 50, 50, 50, 50, 50]
+      },
+      {
+       "auto_word_situation_id": 84,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 83,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 82,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 81,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 80,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 79,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 78,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 77,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 76,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 75,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 74,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 73,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 72,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 71,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 69,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 70,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 51,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 52,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 53,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 54,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 55,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 56,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 57,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 58,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 59,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 60,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 61,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 62,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 63,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 64,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 65,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 66,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 67,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 68,
+       "auto_common_situation_id": 0,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+       "personality_snd_nos": [0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "auto_word_situation_id": 85,
+       "auto_common_situation_id": 32,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 85, 85, 85, 85, 85, 85, 85, 85],
+       "personality_snd_nos": [0, 185, 185, 185, 185, 185, 185, 185, 185]
+      },
+      {
+       "auto_word_situation_id": 86,
+       "auto_common_situation_id": 32,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 86, 86, 86, 86, 86, 86, 86, 86],
+       "personality_snd_nos": [0, 186, 186, 186, 186, 186, 186, 186, 186]
+      },
+      {
+       "auto_word_situation_id": 87,
+       "auto_common_situation_id": 32,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 87, 87, 87, 87, 87, 87, 87, 87],
+       "personality_snd_nos": [0, 187, 187, 187, 187, 187, 187, 187, 187]
+      },
+      {
+       "auto_word_situation_id": 88,
+       "auto_common_situation_id": 34,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 88, 88, 88, 88, 88, 88, 88, 88],
+       "personality_snd_nos": [0, 188, 188, 188, 188, 188, 188, 188, 188]
+      },
+      {
+       "auto_word_situation_id": 89,
+       "auto_common_situation_id": 34,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 89, 89, 89, 89, 89, 89, 89, 89],
+       "personality_snd_nos": [0, 189, 189, 189, 189, 189, 189, 189, 189]
+      },
+      {
+       "auto_word_situation_id": 90,
+       "auto_common_situation_id": 35,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 90, 90, 90, 90, 90, 90, 90, 90],
+       "personality_snd_nos": [0, 190, 190, 190, 190, 190, 190, 190, 190]
+      },
+      {
+       "auto_word_situation_id": 91,
+       "auto_common_situation_id": 35,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 91, 91, 91, 91, 91, 91, 91, 91],
+       "personality_snd_nos": [0, 191, 191, 191, 191, 191, 191, 191, 191]
+      },
+      {
+       "auto_word_situation_id": 92,
+       "auto_common_situation_id": 36,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 92, 92, 92, 92, 92, 92, 92, 92],
+       "personality_snd_nos": [0, 192, 192, 192, 192, 192, 192, 192, 192]
+      },
+      {
+       "auto_word_situation_id": 93,
+       "auto_common_situation_id": 36,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 93, 93, 93, 93, 93, 93, 93, 93],
+       "personality_snd_nos": [0, 193, 193, 193, 193, 193, 193, 193, 193]
+      },
+      {
+       "auto_word_situation_id": 94,
+       "auto_common_situation_id": 37,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 94, 94, 94, 94, 94, 94, 94, 94],
+       "personality_snd_nos": [0, 194, 194, 194, 194, 194, 194, 194, 194]
+      },
+      {
+       "auto_word_situation_id": 95,
+       "auto_common_situation_id": 38,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 95, 95, 95, 95, 95, 95, 95, 95],
+       "personality_snd_nos": [0, 195, 195, 195, 195, 195, 195, 195, 195]
+      },
+      {
+       "auto_word_situation_id": 96,
+       "auto_common_situation_id": 39,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 96, 96, 96, 96, 96, 96, 96, 96],
+       "personality_snd_nos": [0, 196, 196, 196, 196, 196, 196, 196, 196]
+      },
+      {
+       "auto_word_situation_id": 97,
+       "auto_common_situation_id": 40,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 97, 97, 97, 97, 97, 97, 97, 97],
+       "personality_snd_nos": [0, 197, 197, 197, 197, 197, 197, 197, 197]
+      },
+      {
+       "auto_word_situation_id": 98,
+       "auto_common_situation_id": 45,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 98, 98, 98, 98, 98, 98, 98, 98],
+       "personality_snd_nos": [0, 198, 198, 198, 198, 198, 198, 198, 198]
+      },
+      {
+       "auto_word_situation_id": 99,
+       "auto_common_situation_id": 41,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 99, 99, 99, 99, 99, 99, 99, 99],
+       "personality_snd_nos": [0, 199, 199, 199, 199, 199, 199, 199, 199]
+      },
+      {
+       "auto_word_situation_id": 100,
+       "auto_common_situation_id": 42,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 100, 100, 100, 100, 100, 100, 100, 100],
+       "personality_snd_nos": [0, 200, 200, 200, 200, 200, 200, 200, 200]
+      },
+      {
+       "auto_word_situation_id": 101,
+       "auto_common_situation_id": 43,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 101, 101, 101, 101, 101, 101, 101, 101],
+       "personality_snd_nos": [0, 201, 201, 201, 201, 201, 201, 201, 201]
+      },
+      {
+       "auto_word_situation_id": 102,
+       "auto_common_situation_id": 21,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 102, 102, 102, 102, 102, 102, 102, 102],
+       "personality_snd_nos": [0, 202, 202, 202, 202, 202, 202, 202, 202]
+      },
+      {
+       "auto_word_situation_id": 103,
+       "auto_common_situation_id": 44,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 103, 103, 103, 103, 103, 103, 103, 103],
+       "personality_snd_nos": [0, 203, 203, 203, 203, 203, 203, 203, 203]
+      },
+      {
+       "auto_word_situation_id": 104,
+       "auto_common_situation_id": 46,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 48, 48, 48, 48, 48, 48, 48, 48],
+       "personality_snd_nos": [0, 48, 48, 48, 48, 48, 48, 48, 48]
+      },
+      {
+       "auto_word_situation_id": 105,
+       "auto_common_situation_id": 46,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 49, 49, 49, 49, 49, 49, 49, 49],
+       "personality_snd_nos": [0, 49, 49, 49, 49, 49, 49, 49, 49]
+      },
+      {
+       "auto_word_situation_id": 106,
+       "auto_common_situation_id": 47,
+       "link_auto_motion_type": 0,
+       "personality_msg_nos": [0, 50, 50, 50, 50, 50, 50, 50, 50],
+       "personality_snd_nos": [0, 50, 50, 50, 50, 50, 50, 50, 50]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

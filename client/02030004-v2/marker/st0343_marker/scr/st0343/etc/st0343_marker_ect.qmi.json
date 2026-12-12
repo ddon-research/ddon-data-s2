@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 343,
+     "stage_no_name": "Supply Store Ruins",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [-295.22464, -651.03125, 981.2921],
+       "group_no": 0,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

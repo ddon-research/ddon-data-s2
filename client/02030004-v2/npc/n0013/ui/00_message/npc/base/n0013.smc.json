@@ -1,0 +1,300 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 9039,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9040,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9041,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9042,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9043,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9044,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9045,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9046,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9047,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9048,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 11954,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17536,
+       "start_quest_id": 20010,
+       "start_quest_id_name": "The Storm That Brought a Tragedy",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20020,
+       "end_quest_id_name": "The Girl Who Lost Her Memories",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17537,
+       "start_quest_id": 20020,
+       "start_quest_id_name": "The Girl Who Lost Her Memories",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20030,
+       "end_quest_id_name": "The Corruption and the Knights",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17538,
+       "start_quest_id": 20030,
+       "start_quest_id_name": "The Corruption and the Knights",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20040,
+       "end_quest_id_name": "Exploring the Den of Monsters",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17539,
+       "start_quest_id": 20060,
+       "start_quest_id_name": "The Man from Another Land",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20070,
+       "end_quest_id_name": "The Fate of Lestania",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17540,
+       "start_quest_id": 20070,
+       "start_quest_id_name": "The Fate of Lestania",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20080,
+       "end_quest_id_name": "A Fresh Incident",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 17718,
+       "start_quest_id": 20080,
+       "start_quest_id_name": "A Fresh Incident",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20090,
+       "end_quest_id_name": "Negotiations",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17719,
+       "start_quest_id": 20090,
+       "start_quest_id_name": "Negotiations",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20100,
+       "end_quest_id_name": "Loeg's Illness",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17720,
+       "start_quest_id": 20100,
+       "start_quest_id_name": "Loeg's Illness",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20110,
+       "end_quest_id_name": "A Strange Land's Light",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17726,
+       "start_quest_id": 20110,
+       "start_quest_id_name": "A Strange Land's Light",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20120,
+       "end_quest_id_name": "The Lone Arisen",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17727,
+       "start_quest_id": 20120,
+       "start_quest_id_name": "The Lone Arisen",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20130,
+       "end_quest_id_name": "Straying Power",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17728,
+       "start_quest_id": 20130,
+       "start_quest_id_name": "Straying Power",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20140,
+       "end_quest_id_name": "The Entrusted One",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17729,
+       "start_quest_id": 20140,
+       "start_quest_id_name": "The Entrusted One",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20150,
+       "end_quest_id_name": "A New Continent",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 17876,
+       "start_quest_id": 20150,
+       "start_quest_id_name": "A New Continent",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20160,
+       "end_quest_id_name": "The Lost Hometown",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17877,
+       "start_quest_id": 20160,
+       "start_quest_id_name": "The Lost Hometown",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20170,
+       "end_quest_id_name": "The Village of Soldiers",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17878,
+       "start_quest_id": 20170,
+       "start_quest_id_name": "The Village of Soldiers",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20180,
+       "end_quest_id_name": "Homecoming",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17879,
+       "start_quest_id": 20180,
+       "start_quest_id_name": "Homecoming",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20190,
+       "end_quest_id_name": "Gallant Footsteps",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17880,
+       "start_quest_id": 20190,
+       "start_quest_id_name": "Gallant Footsteps",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20200,
+       "end_quest_id_name": "The Darkness of the Heart",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17881,
+       "start_quest_id": 20200,
+       "start_quest_id_name": "The Darkness of the Heart",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20210,
+       "end_quest_id_name": "The Spirit Land",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 17928,
+       "start_quest_id": 20210,
+       "start_quest_id_name": "The Spirit Land",
+       "is_start_quest_id_start": true,
+       "end_quest_id": 20210,
+       "end_quest_id_name": "The Spirit Land",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17929,
+       "start_quest_id": 20210,
+       "start_quest_id_name": "The Spirit Land",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20220,
+       "end_quest_id_name": "Within the Infected Tree",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17930,
+       "start_quest_id": 20220,
+       "start_quest_id_name": "Within the Infected Tree",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20230,
+       "end_quest_id_name": "Restoration Requirements",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17931,
+       "start_quest_id": 20230,
+       "start_quest_id_name": "Restoration Requirements",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20240,
+       "end_quest_id_name": "Reason and Bonds",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17932,
+       "start_quest_id": 20240,
+       "start_quest_id_name": "Reason and Bonds",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20250,
+       "end_quest_id_name": "The New Generation",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

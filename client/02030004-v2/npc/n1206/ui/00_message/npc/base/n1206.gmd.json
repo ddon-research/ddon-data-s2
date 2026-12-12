@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "そ、そうだ！\r\n灯台の方にいくなら、《鳥寄せ岩》の\r\n近くは気を付けたほうがいいよ",
+      "気が立った親ハーピーが巣を作ってて\r\n通りかかった人が襲われることも\r\nあるらしいんだ",
+      "し、心配だ！\r\n海から化け物がきたらどうしよう！　",
+      "ううーん、裏の浜辺から何かの\r\n唸り声が聞こえる気がする――",
+      "見晴らしが良くても敵に見つかり\r\nそうだし、悪くても何か潜んでそうだ\r\nど、どうしたら！",
+      "あ、ああ、僕に何か用？"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 585,
+     "stage_no_name": "Knights' Old Guardhouse",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [768.4735, -991.2383, -2226.9592],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [737.1875, -1000.0137, -4738.0117],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-205.54999, -1101.0911, -16538.914],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [2179.5286, -1970.0005, -15974.735],
+       "group_no": 3,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

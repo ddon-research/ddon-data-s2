@@ -1,0 +1,140 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 17007,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17008,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17009,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17010,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17011,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17012,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17013,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17014,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17015,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 16725,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17894,
+       "start_quest_id": 20200,
+       "start_quest_id_name": "The Darkness of the Heart",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20210,
+       "end_quest_id_name": "The Spirit Land",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 17911,
+       "start_quest_id": 20210,
+       "start_quest_id_name": "The Spirit Land",
+       "is_start_quest_id_start": true,
+       "end_quest_id": 20210,
+       "end_quest_id_name": "The Spirit Land",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17912,
+       "start_quest_id": 20210,
+       "start_quest_id_name": "The Spirit Land",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20220,
+       "end_quest_id_name": "Within the Infected Tree",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17913,
+       "start_quest_id": 20220,
+       "start_quest_id_name": "Within the Infected Tree",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20230,
+       "end_quest_id_name": "Restoration Requirements",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17914,
+       "start_quest_id": 20230,
+       "start_quest_id_name": "Restoration Requirements",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20240,
+       "end_quest_id_name": "Reason and Bonds",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17915,
+       "start_quest_id": 20240,
+       "start_quest_id_name": "Reason and Bonds",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20250,
+       "end_quest_id_name": "The New Generation",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

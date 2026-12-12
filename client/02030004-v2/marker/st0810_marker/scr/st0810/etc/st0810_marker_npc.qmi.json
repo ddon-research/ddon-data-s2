@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 810,
+     "stage_no_name": "Manun Village",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-1605.2854, 1.922104, -3999.0244],
+       "group_no": 0,
+       "unique_id": 2553
+      },
+      {
+       "pos": [200.77441, -673.325, -20504.645],
+       "group_no": 0,
+       "unique_id": 2550
+      },
+      {
+       "pos": [1237.5323, -703.03235, -20693.771],
+       "group_no": 0,
+       "unique_id": 2551
+      },
+      {
+       "pos": [248.48575, -660.1974, -21582.785],
+       "group_no": 0,
+       "unique_id": 2554
+      },
+      {
+       "pos": [2159.1973, -677.06726, -19920.93],
+       "group_no": 0,
+       "unique_id": 2552
+      },
+      {
+       "pos": [892.6709, -664.74286, -19067.615],
+       "group_no": 0,
+       "unique_id": 2556
+      },
+      {
+       "pos": [-180.64606, -70.370766, -14931.909],
+       "group_no": 0,
+       "unique_id": 2555
+      }
+     ]
+    }
+   }
+  }
+ }
+}

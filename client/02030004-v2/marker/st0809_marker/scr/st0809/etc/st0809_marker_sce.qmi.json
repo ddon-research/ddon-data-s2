@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 809,
+     "stage_no_name": "Scorching Blocked Passage",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [1751.2765, 699.4739, -35999.652],
+       "group_no": 0,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

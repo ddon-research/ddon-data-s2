@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ご存知です？\r\nあのニュースの件\r\nほんと、心配ですわね",
+      "噂というのはすぐに立つものですわ\r\nそして、事件と共に移り変わるものですのよ",
+      "覚者さま！　少し前、巨大な何かが\r\n炎に包まれながら落下したそうなのです",
+      "たしか、南の村――テルの方でしたわ\r\n巨大な流れ星が地面に落ちるのを\r\n見た者もいるとか",
+      "もし調査に行かれるのでしたら\r\nこっそり教えてくださらない？\r\n私、口は堅いですわよ",
+      "ご機嫌いかがです？"
+     ]
+    }
+   }
+  }
+ }
+}

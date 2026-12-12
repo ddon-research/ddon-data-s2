@@ -1,0 +1,424 @@
+{
+ "class": "rCycleQuestInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "cycle_quest_info": {
+    "V2": {
+     "cycle_quest_info": [
+      {
+       "cycle_no": 1,
+       "cycle_sub_no": 1001,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 1,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 6,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        },
+        {
+         "situation_no": 7,
+         "situation_name_idx": 9,
+         "situation_state_idx": 10,
+         "situation_detail_idx": 11
+        },
+        {
+         "situation_no": 8,
+         "situation_name_idx": 12,
+         "situation_state_idx": 13,
+         "situation_detail_idx": 14
+        },
+        {
+         "situation_no": 9,
+         "situation_name_idx": 15,
+         "situation_state_idx": 16,
+         "situation_detail_idx": 17
+        },
+        {
+         "situation_no": 10,
+         "situation_name_idx": 18,
+         "situation_state_idx": 19,
+         "situation_detail_idx": 20
+        },
+        {
+         "situation_no": 11,
+         "situation_name_idx": 21,
+         "situation_state_idx": 22,
+         "situation_detail_idx": 23
+        },
+        {
+         "situation_no": 12,
+         "situation_name_idx": 24,
+         "situation_state_idx": 25,
+         "situation_detail_idx": 26
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 27,
+         "situation_state_idx": 28,
+         "situation_detail_idx": 29
+        },
+        {
+         "situation_no": 4,
+         "situation_name_idx": 30,
+         "situation_state_idx": 31,
+         "situation_detail_idx": 32
+        }
+       ],
+       "gather_npc_id": 1027,
+       "gather_npc_id_name": "Alan",
+       "gather_stage_no": 200,
+       "gather_stage_no_name": "The White Dragon Temple",
+       "gather_stage_no_area_name": "Hidell Plains",
+       "gather_start_pos": 51
+      },
+      {
+       "cycle_no": 1,
+       "cycle_sub_no": 1002,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 1,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 6,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        },
+        {
+         "situation_no": 7,
+         "situation_name_idx": 9,
+         "situation_state_idx": 10,
+         "situation_detail_idx": 11
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 12,
+         "situation_state_idx": 13,
+         "situation_detail_idx": 14
+        },
+        {
+         "situation_no": 4,
+         "situation_name_idx": 15,
+         "situation_state_idx": 16,
+         "situation_detail_idx": 17
+        }
+       ],
+       "gather_npc_id": 1035,
+       "gather_npc_id_name": "Zerkin",
+       "gather_stage_no": 203,
+       "gather_stage_no_name": "Cave Harbor",
+       "gather_stage_no_area_name": "Hidell Plains",
+       "gather_start_pos": 6
+      },
+      {
+       "cycle_no": 3,
+       "cycle_sub_no": 3002,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 1,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 6,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        },
+        {
+         "situation_no": 7,
+         "situation_name_idx": 9,
+         "situation_state_idx": 10,
+         "situation_detail_idx": 11
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 12,
+         "situation_state_idx": 13,
+         "situation_detail_idx": 14
+        },
+        {
+         "situation_no": 4,
+         "situation_name_idx": 15,
+         "situation_state_idx": 16,
+         "situation_detail_idx": 17
+        }
+       ],
+       "gather_npc_id": 1017,
+       "gather_npc_id_name": "Logan",
+       "gather_stage_no": 200,
+       "gather_stage_no_name": "The White Dragon Temple",
+       "gather_stage_no_area_name": "Hidell Plains",
+       "gather_start_pos": 52
+      },
+      {
+       "cycle_no": 3,
+       "cycle_sub_no": 3003,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 1,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 6,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        },
+        {
+         "situation_no": 7,
+         "situation_name_idx": 9,
+         "situation_state_idx": 10,
+         "situation_detail_idx": 11
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 12,
+         "situation_state_idx": 13,
+         "situation_detail_idx": 14
+        },
+        {
+         "situation_no": 4,
+         "situation_name_idx": 15,
+         "situation_state_idx": 16,
+         "situation_detail_idx": 17
+        }
+       ],
+       "gather_npc_id": 1020,
+       "gather_npc_id_name": "Hancock",
+       "gather_stage_no": 200,
+       "gather_stage_no_name": "The White Dragon Temple",
+       "gather_stage_no_area_name": "Hidell Plains",
+       "gather_start_pos": 54
+      },
+      {
+       "cycle_no": 3,
+       "cycle_sub_no": 3004,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 1,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 6,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        },
+        {
+         "situation_no": 7,
+         "situation_name_idx": 9,
+         "situation_state_idx": 10,
+         "situation_detail_idx": 11
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 12,
+         "situation_state_idx": 13,
+         "situation_detail_idx": 14
+        },
+        {
+         "situation_no": 4,
+         "situation_name_idx": 15,
+         "situation_state_idx": 16,
+         "situation_detail_idx": 17
+        }
+       ],
+       "gather_npc_id": 1025,
+       "gather_npc_id_name": "Cornelia",
+       "gather_stage_no": 200,
+       "gather_stage_no_name": "The White Dragon Temple",
+       "gather_stage_no_area_name": "Hidell Plains",
+       "gather_start_pos": 53
+      },
+      {
+       "cycle_no": 3,
+       "cycle_sub_no": 3005,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 1,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 6,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        },
+        {
+         "situation_no": 7,
+         "situation_name_idx": 9,
+         "situation_state_idx": 10,
+         "situation_detail_idx": 11
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 12,
+         "situation_state_idx": 13,
+         "situation_detail_idx": 14
+        },
+        {
+         "situation_no": 4,
+         "situation_name_idx": 15,
+         "situation_state_idx": 16,
+         "situation_detail_idx": 17
+        }
+       ],
+       "gather_npc_id": 1017,
+       "gather_npc_id_name": "Logan",
+       "gather_stage_no": 200,
+       "gather_stage_no_name": "The White Dragon Temple",
+       "gather_stage_no_area_name": "Hidell Plains",
+       "gather_start_pos": 52
+      },
+      {
+       "cycle_no": 1,
+       "cycle_sub_no": 1003,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 6,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        }
+       ],
+       "gather_npc_id": 1016,
+       "gather_npc_id_name": "Duke",
+       "gather_stage_no": 200,
+       "gather_stage_no_name": "The White Dragon Temple",
+       "gather_stage_no_area_name": "Hidell Plains",
+       "gather_start_pos": 63
+      },
+      {
+       "cycle_no": 3,
+       "cycle_sub_no": 3006,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 6,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        }
+       ],
+       "gather_npc_id": 503,
+       "gather_npc_id_name": "Travers",
+       "gather_stage_no": 203,
+       "gather_stage_no_name": "Cave Harbor",
+       "gather_stage_no_area_name": "Hidell Plains",
+       "gather_start_pos": 7
+      },
+      {
+       "cycle_no": 1,
+       "cycle_sub_no": 1004,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 6,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        }
+       ],
+       "gather_npc_id": 2513,
+       "gather_npc_id_name": "Deleen",
+       "gather_stage_no": 930,
+       "gather_stage_no_name": "Dana Centrum",
+       "gather_stage_no_area_name": "Farana Plains",
+       "gather_start_pos": 1
+      },
+      {
+       "cycle_no": 3,
+       "cycle_sub_no": 3007,
+       "content_name_idx": 0,
+       "content_info_idx": 1,
+       "gather_info_idx": 2,
+       "situation_info": [
+        {
+         "situation_no": 6,
+         "situation_name_idx": 3,
+         "situation_state_idx": 4,
+         "situation_detail_idx": 5
+        },
+        {
+         "situation_no": 3,
+         "situation_name_idx": 6,
+         "situation_state_idx": 7,
+         "situation_detail_idx": 8
+        }
+       ],
+       "gather_npc_id": 2512,
+       "gather_npc_id_name": "Riagan",
+       "gather_stage_no": 930,
+       "gather_stage_no_name": "Dana Centrum",
+       "gather_stage_no_area_name": "Farana Plains",
+       "gather_start_pos": 6
+      }
+     ]
+    }
+   }
+  }
+ }
+}

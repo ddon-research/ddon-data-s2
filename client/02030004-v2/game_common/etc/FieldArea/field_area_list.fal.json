@@ -1,0 +1,147 @@
+{
+ "class": "rFieldAreaList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_list": {
+    "V2": {
+     "areas": [
+      {
+       "field_area_id": 1,
+       "field_area_id_name": "Lestania",
+       "gmd_idx": 0,
+       "gmd_idx_text": "Lestania",
+       "land_id": 1,
+       "land_id_name": "Lestania",
+       "area_id": 0,
+       "stage_no_list": [100],
+       "stage_no_list_name": [
+        "Lestania"
+       ],
+       "stage_no_list_area_name": [
+        "Hidell Plains"
+       ],
+       "belong_stage_no_list": []
+      },
+      {
+       "field_area_id": 2,
+       "field_area_id_name": "Mergoda Lower Level",
+       "gmd_idx": 1,
+       "gmd_idx_text": "Mergoda Lower Level",
+       "land_id": 1,
+       "land_id_name": "Lestania",
+       "area_id": 12,
+       "area_id_name": "Mergoda Ruins",
+       "stage_no_list": [410],
+       "stage_no_list_name": [
+        "Mergoda Ruins: Lower Level"
+       ],
+       "stage_no_list_area_name": [
+        "Mergoda Ruins"
+       ],
+       "belong_stage_no_list": [602, 611, 621, 622, 625, 843],
+       "belong_stage_no_list_name": [
+        "Specialist Trading Post",
+        "Mergodan Residence",
+        "An Alchemist's Home",
+        "Theodor's Alchemy Workshop",
+        "Mergoda Residential Area",
+        "Secret Proving Ground"
+       ],
+       "belong_stage_no_list_area_name": [
+        "Mergoda Ruins",
+        "Mergoda Ruins",
+        "Mergoda Ruins",
+        "Mergoda Ruins",
+        "Mergoda Ruins",
+        "Mergoda Ruins"
+       ]
+      },
+      {
+       "field_area_id": 3,
+       "field_area_id_name": "Mergoda Royal Palace Level",
+       "gmd_idx": 2,
+       "gmd_idx_text": "Mergoda Royal Palace Level",
+       "land_id": 1,
+       "land_id_name": "Lestania",
+       "area_id": 12,
+       "area_id_name": "Mergoda Ruins",
+       "stage_no_list": [418, 421],
+       "stage_no_list_name": [
+        "Mergoda Ruins: Royal Palace Level",
+        "Mergoda Ruins: Royal Palace Level"
+       ],
+       "stage_no_list_area_name": [
+        "Mergoda Ruins",
+        "Mergoda Ruins"
+       ],
+       "belong_stage_no_list": [578, 612, 623],
+       "belong_stage_no_list_name": [
+        null,
+        "Mergodan Residence",
+        "Elixir Refining Chamber"
+       ],
+       "belong_stage_no_list_area_name": [
+        null,
+        "Mergoda Ruins",
+        "Mergoda Ruins"
+       ]
+      },
+      {
+       "field_area_id": 4,
+       "field_area_id_name": "Bloodbane Isle",
+       "gmd_idx": 3,
+       "gmd_idx_text": "Bloodbane Isle",
+       "land_id": 2,
+       "land_id_name": "Bloodbane Isle",
+       "area_id": 0,
+       "stage_no_list": [110, 111, 112, 113, 114],
+       "stage_no_list_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle Precipice",
+        "Bloodbane Isle Summit",
+        "Bloodbane Isle",
+        "Bloodbane Isle Summit"
+       ],
+       "stage_no_list_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "belong_stage_no_list": []
+      },
+      {
+       "field_area_id": 5,
+       "field_area_id_name": "Phindym",
+       "gmd_idx": 4,
+       "gmd_idx_text": "Phindym",
+       "land_id": 3,
+       "land_id_name": "Phindym",
+       "area_id": 0,
+       "stage_no_list": [120, 121, 122, 123, 124],
+       "stage_no_list_name": [
+        "Farana Plains",
+        "Elan Water Grove",
+        "Kingal Canyon",
+        "Morrow Forest",
+        "Farana Plains"
+       ],
+       "stage_no_list_area_name": [
+        "Farana Plains",
+        "Elan Water Grove",
+        "Kingal Canyon",
+        "Morrow Forest",
+        "Farana Plains"
+       ],
+       "belong_stage_no_list": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

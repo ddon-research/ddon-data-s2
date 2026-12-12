@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 500,
+     "stage_no_name": "Hidell Catacombs",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-45.285217, -901.28064, -4506.21],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2013.3293, -1181.2295, -11686.822],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [2549.9514, -1097.4193, -9812.958],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [792.3237, -1895.9922, -17762.29],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1040.1108, -3107.078, -24478.06],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3291.012, -3474.9238, -23739.885],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [4904.2935, -1873.3059, -26642.416],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [2634.346, -2148.6394, -36811.0],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3239.5127, -1267.4724, -16965.826],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [1696.6553, -3443.121, -47972.49],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ウフ！　お飲み物はいかが？",
+      "美味しい食事にお飲み物！\r\n今日は休んで騒いで\r\nまた明日、冒険を頑張ってねぇ！",
+      "リキュールのブレンド、絶賛研究中よ！\r\n意外な物がお酒の隠し味になるんだから",
+      "あらステキ！　逞しい身体ね\r\n惚れ惚れしちゃうなぁ～"
+     ]
+    }
+   }
+  }
+ }
+}

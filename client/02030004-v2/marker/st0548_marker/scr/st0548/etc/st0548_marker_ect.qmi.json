@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 548,
+     "stage_no_name": "Lighthouse Old Well",
+     "stage_no_area_name": "Breya Coast",
+     "info_list": [
+      {
+       "pos": [748.9402, -1000.0, -3910.163],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [4083.213, 0.0, -5739.944],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1218.3674, -997.5156, -13981.803],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1904.9058, -996.2051, -13148.0],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [3058.7358, -310.64673, -15155.715],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

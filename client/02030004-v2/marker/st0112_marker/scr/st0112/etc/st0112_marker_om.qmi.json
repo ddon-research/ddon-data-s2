@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 112,
+     "stage_no_name": "Bloodbane Isle Summit",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [23815.355, 17901.64, -34811.953],
+       "group_no": 202,
+       "unique_id": 0
+      },
+      {
+       "pos": [23815.355, 17901.64, -34811.953],
+       "group_no": 204,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

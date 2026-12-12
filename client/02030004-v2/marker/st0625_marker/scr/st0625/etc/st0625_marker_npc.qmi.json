@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 625,
+     "stage_no_name": "Mergoda Residential Area",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [440.05682, -142.03094, -2534.4365],
+       "group_no": 0,
+       "unique_id": 2301
+      },
+      {
+       "pos": [1049.5698, 542.8885, -2292.247],
+       "group_no": 0,
+       "unique_id": 2300
+      },
+      {
+       "pos": [975.6837, 542.8885, -1230.1497],
+       "group_no": 0,
+       "unique_id": 2304
+      },
+      {
+       "pos": [913.12445, -142.03104, -1442.0554],
+       "group_no": 0,
+       "unique_id": 2302
+      }
+     ]
+    }
+   }
+  }
+ }
+}

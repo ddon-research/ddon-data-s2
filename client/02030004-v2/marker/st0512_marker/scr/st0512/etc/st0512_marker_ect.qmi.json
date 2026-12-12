@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 512,
+     "stage_no_name": "Forest People's Tunnel",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [731.45825, -1000.0, -3489.1587],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [1297.9026, -239.474, -9829.392],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3484.5386, -858.40735, -13374.892],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [6329.0864, 1418.7908, -16314.393],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-577.48413, -1009.99805, -20896.588],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [3327.5386, -774.4182, -24105.023],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-928.8612, -998.4922, -32168.0],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1514.4987, -1000.0, -19846.873],
+       "group_no": 7,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

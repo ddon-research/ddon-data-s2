@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 872,
+     "stage_no_name": "Mysterious Mausoleum",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [3813.216, -1453.3243, -16051.652],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3295.6836, -1502.5878, -17115.46],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [629.1509, -1332.7051, -21895.62],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [4883.8564, -665.3345, -26622.398],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3704.9602, -1845.311, -37465.49],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [1097.0349, -2353.0347, -39642.406],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4863.4033, -1765.2136, -44790.918],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [9917.362, -2211.0906, -38224.344],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [13.696045, -3037.2024, -63829.355],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-7.349365, -4630.3604, -72093.055],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

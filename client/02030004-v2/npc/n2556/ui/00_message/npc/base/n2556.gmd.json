@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "おお、お客人\r\nワシに何か聞きたいことでも？",
+      "わしは若い頃、一度この集落から出て\r\n他の集落を旅して回ったことがありましてな",
+      "外はどうだったか、ですか？\r\nこうしてまたこの集落に戻り、この歳に\r\nなるまで過ごしているのです\r\n――もう、お分かりでしょう",
+      "この集落の者は他所と少し言葉が違うでしょう\r\n交流が無いまま過ごすとね\r\nこうなるんですよ",
+      "フィンダム全体で見ても\r\nワシは年寄りの部類ですわな\r\nこの洞窟が外部の災厄から守ってくれるお陰です"
+     ]
+    }
+   }
+  }
+ }
+}

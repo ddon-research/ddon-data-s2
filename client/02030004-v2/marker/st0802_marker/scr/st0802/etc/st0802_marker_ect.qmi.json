@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 802,
+     "stage_no_name": "Cesspool of Filth",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [4730.2056, -5.44223, -8573.056],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2998.8984, 5.75322, -16716.219],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4408.864, -940.77246, -25506.938],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1442.2058, -554.62445, -34458.28],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1693.1172, -554.62445, -33017.96],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [231.16943, -920.26855, -42367.43],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [7955.524, -1215.6895, -10457.137],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [7.965088, -276.22314, -11011.602],
+       "group_no": 8,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "class": "rJobMasterCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "job_master_ctrl": {
+    "V256": {
+     "records": [
+      {
+       "job_id": 1,
+       "job_id_name": "Fighter",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 13960,
+       "traning_talk_grp_serial": 14055,
+       "first_order_talk_grp_serial": 0,
+       "job_tutorial_quest_id": 60000003,
+       "job_tutorial_quest_id_name": "Fighter Tactics Trial: A Stubborn Shield",
+       "job_master_tutorial_quest_id": 60000050,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Fighter",
+       "area_id": 1,
+       "area_id_name": "Hidell Plains",
+       "area_rank": 0
+      },
+      {
+       "job_id": 2,
+       "job_id_name": "Seeker",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 13968,
+       "traning_talk_grp_serial": 14066,
+       "first_order_talk_grp_serial": 14065,
+       "job_tutorial_quest_id": 60000005,
+       "job_tutorial_quest_id_name": "Seeker Tactics Trial: A Whirlwind",
+       "job_master_tutorial_quest_id": 60000054,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Seeker",
+       "area_id": 5,
+       "area_id_name": "Dowe Valley",
+       "area_rank": 5
+      },
+      {
+       "job_id": 3,
+       "job_id_name": "Hunter",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 13967,
+       "traning_talk_grp_serial": 14060,
+       "first_order_talk_grp_serial": 0,
+       "job_tutorial_quest_id": 60000007,
+       "job_tutorial_quest_id_name": "Hunter Tactics Trial: An Ambushing Bow",
+       "job_master_tutorial_quest_id": 60000052,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Hunter",
+       "area_id": 4,
+       "area_id_name": "Volden Mines",
+       "area_rank": 0
+      },
+      {
+       "job_id": 4,
+       "job_id_name": "Priest",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 13963,
+       "traning_talk_grp_serial": 14059,
+       "first_order_talk_grp_serial": 0,
+       "job_tutorial_quest_id": 60000004,
+       "job_tutorial_quest_id_name": "Priest Tactics Trial: Purification",
+       "job_master_tutorial_quest_id": 60000051,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Priest",
+       "area_id": 3,
+       "area_id_name": "Mysree Forest",
+       "area_rank": 0
+      },
+      {
+       "job_id": 5,
+       "job_id_name": "Shield Sage",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 13964,
+       "traning_talk_grp_serial": 14057,
+       "first_order_talk_grp_serial": 0,
+       "job_tutorial_quest_id": 60000006,
+       "job_tutorial_quest_id_name": "Shield Sage Tactics Trial: A Magick Shield",
+       "job_master_tutorial_quest_id": 60000053,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Shield Sage",
+       "area_id": 2,
+       "area_id_name": "Breya Coast",
+       "area_rank": 0
+      },
+      {
+       "job_id": 6,
+       "job_id_name": "Sorcerer",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 13965,
+       "traning_talk_grp_serial": 14064,
+       "first_order_talk_grp_serial": 14062,
+       "job_tutorial_quest_id": 60000008,
+       "job_tutorial_quest_id_name": "Sorcer Tactics Trial: A Magick Attack",
+       "job_master_tutorial_quest_id": 60000055,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Sorcerer",
+       "area_id": 3,
+       "area_id_name": "Mysree Forest",
+       "area_rank": 5
+      },
+      {
+       "job_id": 7,
+       "job_id_name": "Warrior",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 13962,
+       "traning_talk_grp_serial": 14072,
+       "first_order_talk_grp_serial": 14071,
+       "job_tutorial_quest_id": 60000010,
+       "job_tutorial_quest_id_name": "Warrior Tactics Trial: A Strong Sword",
+       "job_master_tutorial_quest_id": 60000057,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Warrior",
+       "area_id": 11,
+       "area_id_name": "Eastern Zandora",
+       "area_rank": 3
+      },
+      {
+       "job_id": 8,
+       "job_id_name": "Element Archer",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 13966,
+       "traning_talk_grp_serial": 14068,
+       "first_order_talk_grp_serial": 14067,
+       "job_tutorial_quest_id": 60000009,
+       "job_tutorial_quest_id_name": "Element Archer Tactics Trial: A Magick Bow",
+       "job_master_tutorial_quest_id": 60000056,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Element Archer",
+       "area_id": 7,
+       "area_id_name": "Deenan Woods",
+       "area_rank": 5
+      },
+      {
+       "job_id": 9,
+       "job_id_name": "Alchemist",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 13961,
+       "traning_talk_grp_serial": 14073,
+       "first_order_talk_grp_serial": 14074,
+       "job_tutorial_quest_id": 60000011,
+       "job_tutorial_quest_id_name": "Alchemist Tactics Trial: Alchemy",
+       "job_master_tutorial_quest_id": 60000058,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Alchemist",
+       "area_id": 12,
+       "area_id_name": "Mergoda Ruins",
+       "area_rank": 6
+      },
+      {
+       "job_id": 10,
+       "job_id_name": "Spirit Lancer",
+       "start_job_level": 18,
+       "first_talk_grp_serial": 16886,
+       "traning_talk_grp_serial": 16888,
+       "first_order_talk_grp_serial": 16889,
+       "job_tutorial_quest_id": 60200050,
+       "job_tutorial_quest_id_name": "Spirit Lancer Tactics Trial: A Spirit Lance",
+       "job_master_tutorial_quest_id": 60200051,
+       "job_master_tutorial_quest_id_name": "Seeking the Master: Spirit Lancer",
+       "area_id": 15,
+       "area_id_name": "Farana Plains",
+       "area_rank": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

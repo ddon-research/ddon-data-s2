@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 871,
+     "stage_no_name": "Penitentiary",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [-33.39319, -493.93042, -5001.4043],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-177.71753, -1305.1274, -10126.826],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1059.0809, -1219.9906, -14300.4],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1606.1537, -1306.4216, -20918.35],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [2899.3508, -824.46765, -30274.186],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [119.47644, -1694.2432, -35217.098],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [443.71594, -4098.944, -45298.168],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4128.9404, -2799.0767, -64919.188],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3601.1514, -3636.7524, -41416.02],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

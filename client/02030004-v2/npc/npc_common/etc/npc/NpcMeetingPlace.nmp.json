@@ -1,0 +1,120 @@
+{
+ "class": "rNpcMeetingPlace",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "npc_meeting_place": {
+    "V0": {
+     "records": [
+      {
+       "npc_id": 1027,
+       "npc_id_name": "Alan",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 51
+      },
+      {
+       "npc_id": 1035,
+       "npc_id_name": "Zerkin",
+       "stage_no": 203,
+       "stage_no_name": "Cave Harbor",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 6
+      },
+      {
+       "npc_id": 1017,
+       "npc_id_name": "Logan",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 52
+      },
+      {
+       "npc_id": 1020,
+       "npc_id_name": "Hancock",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 54
+      },
+      {
+       "npc_id": 1025,
+       "npc_id_name": "Cornelia",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 53
+      },
+      {
+       "npc_id": 1013,
+       "npc_id_name": "Seneka",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 55
+      },
+      {
+       "npc_id": 1016,
+       "npc_id_name": "Duke",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 63
+      },
+      {
+       "npc_id": 550,
+       "npc_id_name": "Isaac",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 70
+      },
+      {
+       "npc_id": 1042,
+       "npc_id_name": "Seabell",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 71
+      },
+      {
+       "npc_id": 503,
+       "npc_id_name": "Travers",
+       "stage_no": 203,
+       "stage_no_name": "Cave Harbor",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 7
+      },
+      {
+       "npc_id": 1045,
+       "npc_id_name": "パリスハルト〈865〉",
+       "stage_no": 210,
+       "stage_no_name": "Clan Hall",
+       "stage_no_area_name": "Hidell Plains",
+       "start_pos_no": 2
+      },
+      {
+       "npc_id": 2513,
+       "npc_id_name": "Deleen",
+       "stage_no": 930,
+       "stage_no_name": "Dana Centrum",
+       "stage_no_area_name": "Farana Plains",
+       "start_pos_no": 1
+      },
+      {
+       "npc_id": 2512,
+       "npc_id_name": "Riagan",
+       "stage_no": 930,
+       "stage_no_name": "Dana Centrum",
+       "stage_no_area_name": "Farana Plains",
+       "start_pos_no": 6
+      }
+     ]
+    }
+   }
+  }
+ }
+}

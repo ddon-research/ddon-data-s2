@@ -1,0 +1,89 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 437,
+     "stage_no_name": "Volden Large Tunnels",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [5633.8384, 302.70856, -13392.896],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [5633.8384, 302.70856, -13392.896],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [6066.4805, -500.0, -23038.457],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [6066.4805, -500.0, -23038.457],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [22555.75, -1750.3201, -25351.836],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [22555.75, -1750.3201, -25351.836],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [12051.432, -4102.786, -35628.234],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [12051.432, -4102.786, -35628.234],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [16678.588, -1993.239, -28938.432],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [16678.588, -1993.239, -28938.432],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [5633.8384, 302.70856, -13392.896],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [6066.4805, -500.0, -23038.457],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [22555.75, -1750.3201, -25351.836],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [12051.432, -4102.786, -35628.234],
+       "group_no": 13,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

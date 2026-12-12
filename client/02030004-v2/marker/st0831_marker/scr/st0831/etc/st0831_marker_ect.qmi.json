@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 831,
+     "stage_no_name": "タラーテ集水路〈440〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [86.47168, -276.3059, -25632.969],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1624.7311, -1377.9414, -43235.176],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1677.3372, -1313.9896, -3748.3838],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [69.90735, -263.97577, -12694.637],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [1842.7537, -835.1338, -36003.04],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [888.0393, -739.9551, -50605.64],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1008.81, -1005.0842, -61416.47],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [1765.863, -178.59473, -24804.818],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

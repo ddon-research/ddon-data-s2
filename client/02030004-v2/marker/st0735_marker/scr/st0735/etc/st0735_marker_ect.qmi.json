@@ -1,0 +1,42 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 735,
+     "info_list": [
+      {
+       "pos": [19.267395, -2200.0, -49842.33],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-41.7041, -695.5625, -3391.3862],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1091.0167, -2624.2864, -8673.177],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1063.3909, -1929.604, -25043.516],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-576.7312, -2200.0, -33702.984],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

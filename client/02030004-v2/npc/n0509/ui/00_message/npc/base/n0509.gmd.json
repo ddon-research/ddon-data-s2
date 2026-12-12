@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "やあ、何かご用かな？",
+      "さぁて、そろそろ次の仕入れ支度を\r\n考えないと",
+      "おっと、商品をみたいかい？\r\n申し訳ない、今は準備しきれて\r\nいないものも多くてね"
+     ]
+    }
+   }
+  }
+ }
+}

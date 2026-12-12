@@ -1,0 +1,415 @@
+{
+ "class": "rVibration",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "vibration": {
+    "V20110824": {
+     "base_fps": 60,
+     "list": [
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 0,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 0.0,
+        "high_start_rate": 0.843137,
+        "high_end_rate": 0.843137,
+        "high_time": 66,
+        "single_321c": 0,
+        "low_start_rate": 0.12549,
+        "low_end_rate": 0.0,
+        "low_time": 66,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 0,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 0.0,
+        "high_start_rate": 0.843137,
+        "high_end_rate": 0.843137,
+        "high_time": 100,
+        "single_321c": 0,
+        "low_start_rate": 0.25098,
+        "low_end_rate": 0.0,
+        "low_time": 100,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 0,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 0.0,
+        "high_start_rate": 0.843137,
+        "high_end_rate": 0.843137,
+        "high_time": 133,
+        "single_321c": 0,
+        "low_start_rate": 0.364705,
+        "low_end_rate": 0.0,
+        "low_time": 133,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 0,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 0.0,
+        "high_start_rate": 0.843137,
+        "high_end_rate": 0.843137,
+        "high_time": 166,
+        "single_321c": 0,
+        "low_start_rate": 0.50196,
+        "low_end_rate": 0.0,
+        "low_time": 166,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 0,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 0.0,
+        "high_start_rate": 0.843137,
+        "high_end_rate": 0.843137,
+        "high_time": 200,
+        "single_321c": 0,
+        "low_start_rate": 0.62745,
+        "low_end_rate": 0.0,
+        "low_time": 200,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 0,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 0.0,
+        "high_start_rate": 0.843137,
+        "high_end_rate": 0.843137,
+        "high_time": 233,
+        "single_321c": 0,
+        "low_start_rate": 0.752941,
+        "low_end_rate": 0.0,
+        "low_time": 233,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 0,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 0.0,
+        "high_start_rate": 0.853137,
+        "high_end_rate": 0.843137,
+        "high_time": 266,
+        "single_321c": 0,
+        "low_start_rate": 0.878431,
+        "low_end_rate": 0.0,
+        "low_time": 266,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 0,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 0.0,
+        "high_start_rate": 0.853137,
+        "high_end_rate": 0.843137,
+        "high_time": 9000,
+        "single_321c": 0,
+        "low_start_rate": 0.878431,
+        "low_end_rate": 0.0,
+        "low_time": 9000,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 0,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 0.0,
+        "high_start_rate": 0.853137,
+        "high_end_rate": 0.843137,
+        "high_time": 3000,
+        "single_321c": 0,
+        "low_start_rate": 0.878431,
+        "low_end_rate": 0.0,
+        "low_time": 3000,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 2147483648,
+        "common_3207": 0,
+        "fade_start_dist": 300.0,
+        "fade_end_dist": 500.0,
+        "high_start_rate": 0.1,
+        "high_end_rate": 0.4,
+        "high_time": 600,
+        "single_321c": 0,
+        "low_start_rate": 0.2,
+        "low_end_rate": 0.0,
+        "low_time": 800,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 2147483648,
+        "common_3207": 0,
+        "fade_start_dist": 300.0,
+        "fade_end_dist": 1000.0,
+        "high_start_rate": 0.2,
+        "high_end_rate": 0.6,
+        "high_time": 600,
+        "single_321c": 0,
+        "low_start_rate": 0.2,
+        "low_end_rate": 0.5,
+        "low_time": 500,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 2147483648,
+        "common_3207": 0,
+        "fade_start_dist": 500.0,
+        "fade_end_dist": 1500.0,
+        "high_start_rate": 0.4,
+        "high_end_rate": 0.8,
+        "high_time": 600,
+        "single_321c": 0,
+        "low_start_rate": 0.3,
+        "low_end_rate": 0.7,
+        "low_time": 800,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      },
+      {
+       "pad": {
+        "option_flag": 2147483648,
+        "common_3207": 0,
+        "fade_start_dist": 0.0,
+        "fade_end_dist": 2500.0,
+        "high_start_rate": 0.5,
+        "high_end_rate": 0.8,
+        "high_time": 800,
+        "single_321c": 0,
+        "low_start_rate": 0.5,
+        "low_end_rate": 0.8,
+        "low_time": 1000,
+        "single_322c": 0
+       },
+       "index_3208": 0,
+       "index_320c": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

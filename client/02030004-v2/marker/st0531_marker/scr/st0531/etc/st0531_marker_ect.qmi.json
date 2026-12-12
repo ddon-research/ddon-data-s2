@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 531,
+     "stage_no_name": "Cesspool",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [501.2917, -1000.0, -1819.8654],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [4282.7646, -157.22668, -6021.8374],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1160.964, -2601.0935, -7709.8613],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1145.183, -2457.3545, -7651.3984],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1975.2673, -1000.0, -1096.0867],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 110,
+     "stage_no_name": "Bloodbane Isle",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [11326.229, 4446.551, -6359.623],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-6323.4326, 617.33496, -13118.291],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4625.0264, 711.5082, 3503.6174],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-10421.449, 1356.6643, -4353.6504],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [1335.3962, 3691.8582, -6034.7305],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [8836.269, -1315.7549, 13144.011],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [11460.675, 2214.6924, 2551.7622],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [4049.8337, 2866.9753, -21896.428],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [988.58777, 133.12704, 4893.8965],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [11326.229, 4446.551, -6359.623],
+       "group_no": 11,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

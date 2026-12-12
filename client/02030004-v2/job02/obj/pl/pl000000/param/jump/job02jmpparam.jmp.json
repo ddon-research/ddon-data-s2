@@ -1,0 +1,853 @@
+{
+ "class": "rJumpParamTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "jump_param_tbl": {
+    "V3": {
+     "records": [
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 12.5,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 15.5,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 40.0,
+       "speed_z": 0.0,
+       "gravity": -5.0,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 36.075,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": -20.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 12.5,
+       "speed_z": 20.0,
+       "gravity": -2.205,
+       "damping_z": 1.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 13.0,
+       "speed_z": 40.0,
+       "gravity": -2.205,
+       "damping_z": 2.0,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 45.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 2.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 70.0,
+       "gravity": 0.0,
+       "damping_z": 4.375,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 12.5,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 1.5,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 20.0,
+       "speed_z": 13.95,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": true,
+       "awake_jump_add": 3.82
+      },
+      {
+       "speed_y": 23.82,
+       "speed_z": 13.95,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": true,
+       "awake_jump_add": 0.88
+      },
+      {
+       "speed_y": 24.7,
+       "speed_z": 13.95,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": true,
+       "awake_jump_add": 0.8
+      },
+      {
+       "speed_y": 25.5,
+       "speed_z": 13.95,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": true,
+       "awake_jump_add": 0.8
+      },
+      {
+       "speed_y": 26.3,
+       "speed_z": 13.95,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": true,
+       "awake_jump_add": 0.8
+      },
+      {
+       "speed_y": 27.1,
+       "speed_z": 13.95,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": true,
+       "awake_jump_add": 0.8
+      },
+      {
+       "speed_y": 27.9,
+       "speed_z": 13.95,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": true,
+       "awake_jump_add": 0.8
+      },
+      {
+       "speed_y": 24.7,
+       "speed_z": 22.9,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": true,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 25.0,
+       "speed_z": 27.3,
+       "gravity": -4.41,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 25.0,
+       "speed_z": 27.3,
+       "gravity": -4.41,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 32.1,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 36.04,
+       "speed_z": 0.0,
+       "gravity": -2.42,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 39.980003,
+       "speed_z": 0.0,
+       "gravity": -2.63,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 43.93,
+       "speed_z": 0.0,
+       "gravity": -2.84,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 47.87,
+       "speed_z": 0.0,
+       "gravity": -3.05,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 51.82,
+       "speed_z": 0.0,
+       "gravity": -3.26,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 55.760002,
+       "speed_z": 0.0,
+       "gravity": -3.47,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 59.71,
+       "speed_z": 0.0,
+       "gravity": -3.68,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 63.649998,
+       "speed_z": 0.0,
+       "gravity": -3.88,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 67.6,
+       "speed_z": 0.0,
+       "gravity": -4.1,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": 0.0,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 12.5,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 24.7,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.4,
+       "speed_z": 0.0,
+       "gravity": -2.25,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 28.1,
+       "speed_z": 0.0,
+       "gravity": -2.3,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 29.8,
+       "speed_z": 0.0,
+       "gravity": -2.34,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 31.5,
+       "speed_z": 0.0,
+       "gravity": -2.39,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 33.2,
+       "speed_z": 0.0,
+       "gravity": -2.44,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 34.9,
+       "speed_z": 0.0,
+       "gravity": -2.48,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 36.6,
+       "speed_z": 0.0,
+       "gravity": -2.53,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 38.3,
+       "speed_z": 0.0,
+       "gravity": -2.57,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 40.0,
+       "speed_z": 0.0,
+       "gravity": -2.62,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.625001,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 58.375,
+       "speed_z": 0.0,
+       "gravity": -4.41,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 34.075,
+       "speed_z": 0.0,
+       "gravity": -4.41,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 58.375,
+       "speed_z": 0.0,
+       "gravity": -4.41,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 27.5,
+       "speed_z": 0.0,
+       "gravity": -4.41,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 24.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 14.5,
+       "speed_z": 25.7,
+       "gravity": -2.0,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 14.5,
+       "speed_z": 31.9,
+       "gravity": -2.0,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -3.0,
+       "damping_z": 3.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 22.5,
+       "speed_z": -9.5,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 34.0,
+       "speed_z": -9.5,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -5.0,
+       "damping_z": 1.5,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 5.0,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": -5.0,
+       "speed_z": 0.0,
+       "gravity": -0.5,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 0.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 21.0,
+       "speed_z": 0.0,
+       "gravity": -2.005,
+       "damping_z": 1.5,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 31.0,
+       "speed_z": 0.0,
+       "gravity": -2.968,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 21.0,
+       "speed_z": 0.0,
+       "gravity": -2.005,
+       "damping_z": 1.5,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 33.5,
+       "speed_z": 0.0,
+       "gravity": -2.968,
+       "damping_z": 0.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 26.0,
+       "speed_z": 0.0,
+       "gravity": -1.905,
+       "damping_z": 2.5,
+       "add_move_speed_xz": 2.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 0.0,
+       "gravity": -2.205,
+       "damping_z": 4.0,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 35.0,
+       "speed_z": 42.0,
+       "gravity": -2.205,
+       "damping_z": 0.6,
+       "add_move_speed_xz": 8.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 32.0,
+       "speed_z": 45.0,
+       "gravity": -2.205,
+       "damping_z": 0.5,
+       "add_move_speed_xz": 8.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": 45.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 8.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 15.0,
+       "speed_z": 48.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 8.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 10.0,
+       "speed_z": 48.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 8.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 33.0,
+       "speed_z": 42.0,
+       "gravity": -2.205,
+       "damping_z": 0.6,
+       "add_move_speed_xz": 10.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 30.0,
+       "speed_z": 45.0,
+       "gravity": -2.205,
+       "damping_z": 0.5,
+       "add_move_speed_xz": 10.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 15.0,
+       "speed_z": 45.0,
+       "gravity": -2.205,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 10.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 2.0,
+       "speed_z": 60.0,
+       "gravity": -2.0,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 12.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 0.0,
+       "speed_z": 60.0,
+       "gravity": -1.5,
+       "damping_z": 0.3,
+       "add_move_speed_xz": 13.0,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      },
+      {
+       "speed_y": 23.0,
+       "speed_z": -20.0,
+       "gravity": -2.205,
+       "damping_z": 1.25,
+       "add_move_speed_xz": 4.25,
+       "is_awakening": false,
+       "awake_jump_add": 3.95
+      }
+     ]
+    }
+   }
+  }
+ }
+}

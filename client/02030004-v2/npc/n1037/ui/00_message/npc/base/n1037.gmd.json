@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "船を使った運輸もできれば\r\nより流通も捗るのですが",
+      "白竜神が墜ちてからというもの\r\n大陸を取り巻く海流が変わったそうですよ\r\nヒュージブルの出現もその頃からだとか",
+      "特に問題はありませんね\r\n船の準備も堅調のようです",
+      "こんにちは、覚者隊の方"
+     ]
+    }
+   }
+  }
+ }
+}

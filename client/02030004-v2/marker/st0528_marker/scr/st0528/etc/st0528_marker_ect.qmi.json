@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 528,
+     "stage_no_name": "Sunset Terrace",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [-88.83981, -685.1172, -18030.406],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [7286.5527, -878.92303, -16689.107],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [13727.658, -2150.0, -18491.893],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [14283.704, -2150.0, -18344.297],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2282.374, -328.77338, -26333.629],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4555.4434, -1316.2794, -29019.883],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [13691.043, -1158.6338, -28109.867],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [1380.8358, -589.6284, -31555.953],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [14.046509, -548.1787, -38347.79],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [3425.795, -361.31848, -42447.984],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [10441.561, -923.348, -37808.586],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

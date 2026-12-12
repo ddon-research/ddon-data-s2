@@ -1,0 +1,139 @@
+{
+ "class": "rAdjustParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "adjust_param": {
+    "V256": {
+     "records": [
+      {
+       "param": 1.0
+      },
+      {
+       "param": 4.0
+      },
+      {
+       "param": 3.7
+      },
+      {
+       "param": 7.4
+      },
+      {
+       "param": 7.2
+      },
+      {
+       "param": -0.8
+      },
+      {
+       "param": -0.6
+      },
+      {
+       "param": 0.0
+      },
+      {
+       "param": 0.3
+      },
+      {
+       "param": -0.9
+      },
+      {
+       "param": -0.6
+      },
+      {
+       "param": 0.0
+      },
+      {
+       "param": 0.3
+      },
+      {
+       "param": 0.25
+      },
+      {
+       "param": 0.25
+      },
+      {
+       "param": 0.0
+      },
+      {
+       "param": 60.0
+      },
+      {
+       "param": 120.0
+      },
+      {
+       "param": 180.0
+      },
+      {
+       "param": 240.0
+      },
+      {
+       "param": 300.0
+      },
+      {
+       "param": 360.0
+      },
+      {
+       "param": 420.0
+      },
+      {
+       "param": 480.0
+      },
+      {
+       "param": 600.0
+      },
+      {
+       "param": 450.0
+      },
+      {
+       "param": 435.0
+      },
+      {
+       "param": 420.0
+      },
+      {
+       "param": 405.0
+      },
+      {
+       "param": 390.0
+      },
+      {
+       "param": 375.0
+      },
+      {
+       "param": 360.0
+      },
+      {
+       "param": 345.0
+      },
+      {
+       "param": 330.0
+      },
+      {
+       "param": 315.0
+      },
+      {
+       "param": 1500.0
+      },
+      {
+       "param": 2.25
+      },
+      {
+       "param": 5.0
+      },
+      {
+       "param": 112.5
+      },
+      {
+       "param": 1.15
+      },
+      {
+       "param": 1.38
+      }
+     ]
+    }
+   }
+  }
+ }
+}

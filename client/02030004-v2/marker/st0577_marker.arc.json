@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0577\\etc\\st0577_adjoin",
+   "type_id": 166465326,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0577\\etc\\st0577_marker_ect",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0577\\etc\\st0577_marker_sce",
+   "type_id": 1251156012,
+   "quality": 2
+  }
+ ]
+}

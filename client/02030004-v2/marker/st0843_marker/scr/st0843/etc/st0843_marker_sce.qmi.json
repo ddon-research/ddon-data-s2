@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 843,
+     "stage_no_name": "Secret Proving Ground",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [3734.2993, -156.95728, -41752.676],
+       "group_no": 0,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

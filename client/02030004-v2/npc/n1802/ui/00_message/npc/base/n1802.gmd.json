@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あら、こんにちは！",
+      "あなたも探索者ですか？\r\n上の墓地群や廃墟群はもう行かれました？\r\n私も戦いの心得があったら見学したいです",
+      "私、ここでゾマに集まる物資の保管を\r\nお手伝いしてるんです\r\n《クエストボード》で依頼することも\r\nありますので、よろしくお願いしますね",
+      "ケイシー姉さんの店にはぜひお立ち寄りを！\r\n道具がないと、いざという時困りますよ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 520,
+     "stage_no_name": "Secret Bowmaker's Home",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [-2916.2046, 125.22659, -14711.414],
+       "group_no": 201,
+       "unique_id": 0
+      },
+      {
+       "pos": [2244.5498, 0.0, -16227.017],
+       "group_no": 202,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

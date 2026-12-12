@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 533,
+     "stage_no_name": "Foul Water Channel",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [1983.9574, -592.8076, -1702.3795],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [4968.2373, -993.1035, -7507.9697],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1495.2002, -614.29456, -5733.842],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-71.883766, -532.9567, -11402.324],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2029.1199, -1096.8958, -16665.232],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

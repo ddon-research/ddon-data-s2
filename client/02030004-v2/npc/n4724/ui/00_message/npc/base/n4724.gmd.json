@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "部屋の改装なんかの相談は\r\nいつでも歓迎よ！",
+      "新しい家具、私も探してみようかな",
+      "《マイルーム（仮）》は、覚者さまだけの\r\nプライベート空間よ！",
+      "ポーンとゆっくり過ごして日頃の疲れを\r\n取っていってね",
+      "《マイルーム》のことなら何でも相談してね！"
+     ]
+    }
+   }
+  }
+ }
+}

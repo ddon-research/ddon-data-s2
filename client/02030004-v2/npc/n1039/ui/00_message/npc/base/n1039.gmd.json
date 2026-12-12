@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "危ない場所に行く時は、いつもより\r\n入念に準備してくださいね！",
+      "こちらは道具売り場です\r\n各種お薬、お守りを取りそろえてます！",
+      "お買い忘れはないですか～？\r\n所持品を確認してくださいね",
+      "いらっしゃいませ！\r\n忘れ物があったら大変ですよ\r\n出立前にぜひ確認を！"
+     ]
+    }
+   }
+  }
+ }
+}

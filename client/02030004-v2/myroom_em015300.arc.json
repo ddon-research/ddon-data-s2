@@ -1,0 +1,191 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\em\\em015300_00\\em015300_00",
+   "type_id": 1285711912,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_fs_f1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_fs_f2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_fs_b1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_fs_b2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_mvmt1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_mvmt2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_landing",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_m_l1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_m_l2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_m_r1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_m_r2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_s_left",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_s_right",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_l_left",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_l_right",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_return_left",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\se\\wave\\em015300_wing_return_right",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300_00\\se\\em015300_00",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300_00\\se\\em015300_00",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_breath_s1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_breath_s2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_breath_l1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_breath_l2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_curr1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_curr2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_etc1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_etc2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_roar_s1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_roar_s2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_roar_m1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_roar_m2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_roar_l1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300\\vo\\wave\\em015300_vo_roar_l2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300_00\\vo\\em015300_00_vo",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em015300_00\\vo\\em015300_00_vo",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "はい、覚者様\r\n何なりとご用をお申し付けください",
+      "神殿より、こちらのクランの\r\n世話係を任されております",
+      "ご要望がございましたら\r\n何なりとお申し付けください",
+      "はい、覚者様\r\nお話のお相手ですか？\r\nわたくしでよろしければ、何なりとお話ください",
+      "覚者様のクランをお任せいただけること、\r\n光栄に思っております"
+     ]
+    }
+   }
+  }
+ }
+}

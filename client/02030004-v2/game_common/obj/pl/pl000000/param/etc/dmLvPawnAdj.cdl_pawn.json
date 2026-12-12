@@ -1,0 +1,416 @@
+{
+ "class": "rDmLvPawnAdjParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "dm_lv_pawn_adj_param": {
+    "V2": {
+     "records": [
+      {
+       "key_lv": 1,
+       "lv_adj_rate_base": 10.0,
+       "lv_adj_rate_wep": 10.0
+      },
+      {
+       "key_lv": 2,
+       "lv_adj_rate_base": 9.0,
+       "lv_adj_rate_wep": 9.0
+      },
+      {
+       "key_lv": 3,
+       "lv_adj_rate_base": 8.0,
+       "lv_adj_rate_wep": 8.0
+      },
+      {
+       "key_lv": 4,
+       "lv_adj_rate_base": 7.0,
+       "lv_adj_rate_wep": 7.0
+      },
+      {
+       "key_lv": 5,
+       "lv_adj_rate_base": 6.0,
+       "lv_adj_rate_wep": 6.0
+      },
+      {
+       "key_lv": 6,
+       "lv_adj_rate_base": 5.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 7,
+       "lv_adj_rate_base": 5.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 8,
+       "lv_adj_rate_base": 5.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 9,
+       "lv_adj_rate_base": 5.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 10,
+       "lv_adj_rate_base": 5.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 11,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 12,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 13,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 14,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 15,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 16,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 17,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 18,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 19,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 20,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 21,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 22,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 23,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 24,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 25,
+       "lv_adj_rate_base": 4.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 26,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 27,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 28,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 29,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 30,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 31,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 32,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 33,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 34,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 35,
+       "lv_adj_rate_base": 3.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 36,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 2.0
+      },
+      {
+       "key_lv": 37,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 2.0
+      },
+      {
+       "key_lv": 38,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 2.0
+      },
+      {
+       "key_lv": 39,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 2.0
+      },
+      {
+       "key_lv": 40,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 41,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 42,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 43,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 44,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 45,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 46,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 47,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 48,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 49,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 50,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 2.0
+      },
+      {
+       "key_lv": 51,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 2.0
+      },
+      {
+       "key_lv": 52,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 2.0
+      },
+      {
+       "key_lv": 53,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 2.0
+      },
+      {
+       "key_lv": 54,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 3.0
+      },
+      {
+       "key_lv": 55,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 56,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 57,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 58,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 59,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 60,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 61,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 62,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 63,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 64,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 65,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 66,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 67,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 68,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 69,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 70,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 71,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 72,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 73,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 74,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 75,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 6.0
+      },
+      {
+       "key_lv": 76,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 5.0
+      },
+      {
+       "key_lv": 77,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 78,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 79,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 4.0
+      },
+      {
+       "key_lv": 80,
+       "lv_adj_rate_base": 2.0,
+       "lv_adj_rate_wep": 6.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

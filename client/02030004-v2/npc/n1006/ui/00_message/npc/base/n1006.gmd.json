@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ランタン火種や癒しの薬は\r\n多めに持っておくことをお勧めするぜ",
+      "外へ出かけるなら準備を万全にな\r\n備えあれば憂いなしってやつさ\r\n採取道具の予備を忘れるなよ",
+      "最近はオークとの戦もごたついてるし\r\n道具の需要も高くてな\r\n流通が滞ったら大変だ",
+      "いらっしゃい\r\n冒険の必需品なら当店で！"
+     ]
+    }
+   }
+  }
+ }
+}

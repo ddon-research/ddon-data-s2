@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 865,
+     "stage_no_name": "Grinmel Ruins",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [-1737.2047, 90.41455, -1671.2605],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1518.2189, -911.001, -13309.3125],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [899.4082, -91.21362, -22028.633],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [14.80957, -461.01172, -39441.496],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-150.01685, -1613.1095, -53864.508],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [240.07373, -3774.0005, -53862.15],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-18.936646, -282.06348, -66082.31],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-130.75635, -598.6221, -28989.781],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [14.80957, -461.01172, -39441.496],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [4262.3047, -1236.1, -53396.8],
+       "group_no": 12,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

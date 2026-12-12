@@ -1,0 +1,16 @@
+{
+ "class": "rNpcEditData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "npc_edit_data": {
+    "V3": {
+     "equip": [0, 0, 0, 0, 9507, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "item": 0
+    }
+   }
+  }
+ }
+}

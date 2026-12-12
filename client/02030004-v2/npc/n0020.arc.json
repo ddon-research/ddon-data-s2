@@ -1,0 +1,196 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\np\\np400000\\edit\\n0020_00",
+   "type_id": 1248465736,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\edit\\n0020_01",
+   "type_id": 1248465736,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n0020",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n0020",
+   "type_id": 288661158,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\s2\\n0020\\n0020",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n0020",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_atk_s_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_atk_s_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_atk_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap4",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap5",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap6",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap7",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap8",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap9",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dia_jap10",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_atk_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_tame_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_tame_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_breath_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_breath_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dam_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dam_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dam_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dam_lost",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_dam_die",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_tame_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_mgc_post_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_mgc_post_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\wave\\n0020_vo_mgc_post_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\hm_vo_n0020",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0020\\vo\\hm_vo_n0020",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\s2\\n0020\\n0020",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\edit\\n0020_00",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\note\\jp\\n\\n0020\\n0020",
+   "type_id": 377338879,
+   "quality": 2
+  }
+ ]
+}

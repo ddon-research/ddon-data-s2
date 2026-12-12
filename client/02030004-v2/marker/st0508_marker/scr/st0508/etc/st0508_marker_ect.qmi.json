@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 508,
+     "stage_no_name": "Shrine of Resentment",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [-1707.8248, -1000.0, -10703.725],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-252.47784, -1400.0, -4432.203],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [3025.8428, -858.57715, -13251.546],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [50.631836, -1561.2125, -21019.148],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [4040.8127, -1647.331, -30066.47],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-480.8246, -1681.3901, -29063.047],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [203.28809, -2361.9866, -36921.453],
+       "group_no": 7,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

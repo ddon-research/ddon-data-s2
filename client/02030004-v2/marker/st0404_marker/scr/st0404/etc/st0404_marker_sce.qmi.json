@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 404,
+     "stage_no_name": "Erte Deenan",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [-14414.195, 1756.4911, -26337.959],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-14378.265, -2007.1943, -28083.555],
+       "group_no": 0,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

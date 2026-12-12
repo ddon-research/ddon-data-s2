@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 527,
+     "stage_no_name": "Greenleaf Terrace",
+     "stage_no_area_name": "Mysree Grove",
+     "info_list": [
+      {
+       "pos": [13992.205, -1150.0, -18049.918],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3029.0269, -1403.25, -27789.088],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [13992.205, -1150.0, -18049.918],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1097.9268, -1000.0, -15799.373],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [68.21884, -1000.0, -24055.262],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-7.520251, 0.107072, -33934.55],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2464.0398, -1998.1128, -39449.08],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [12102.04, -2027.1533, -38595.11],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [4372.058, -713.22705, -43738.35],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 575,
+     "stage_no_name": "The Third Ark",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-231.64476, 82.378174, -7469.544],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [4307.4424, 1104.762, -4718.8193],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [85.17386, -1058.1722, -16513.268],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [3000.667, -2037.4808, -25523.54],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [3095.357, -2081.836, -25339.523],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4589.3994, -1008.38196, -21993.152],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1943.7133, -2042.823, -25911.902],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [88.77204, -1907.9894, -37032.53],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1163.9541, -1869.939, -36698.996],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [1869.2614, -3265.143, -45717.508],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 14,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2864.3716, -2830.616, -51919.375],
+       "group_no": 15,
+       "unique_id": 0
+      },
+      {
+       "pos": [9851.9, -3837.153, -51074.68],
+       "group_no": 16,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 17,
+       "unique_id": 0
+      },
+      {
+       "pos": [1656.0217, -3768.9038, -56601.08],
+       "group_no": 18,
+       "unique_id": 0
+      },
+      {
+       "pos": [106.72821, -5038.516, -75831.3],
+       "group_no": 19,
+       "unique_id": 0
+      },
+      {
+       "pos": [-972.7796, -4971.0283, -74045.48],
+       "group_no": 20,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 21,
+       "unique_id": 0
+      },
+      {
+       "pos": [520.36255, -5536.4233, -81404.87],
+       "group_no": 22,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 23,
+       "unique_id": 0
+      },
+      {
+       "pos": [-7142.321, -5919.823, -86471.19],
+       "group_no": 24,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

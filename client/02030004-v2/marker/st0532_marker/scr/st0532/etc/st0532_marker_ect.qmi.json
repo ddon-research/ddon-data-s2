@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 532,
+     "stage_no_name": "Underground Side Entrance",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [90.169556, -1000.0, -3467.1672],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1457.8636, 151.47206, -15257.022],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [2063.0, -999.999, -20130.775],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [4177.834, -345.401, -17296.867],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

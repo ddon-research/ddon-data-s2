@@ -1,0 +1,20 @@
+{
+ "class": "rCalcDamageAtdmAdj",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "calc_damage_atdm_adj": {
+    "V1": {
+     "records": {
+      "elided": "numeric array",
+      "count": 401,
+      "item_shape": "object atdm_rate,damage_adj",
+      "sha256": "9519af60bf55fb7a6add1ec763a64bfaf879ecd2c559ec97528c903d1014b4e1"
+     }
+    }
+   }
+  }
+ }
+}

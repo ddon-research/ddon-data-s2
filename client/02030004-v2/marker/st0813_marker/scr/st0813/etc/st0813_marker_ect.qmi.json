@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 813,
+     "stage_no_name": "Path to Morrow",
+     "stage_no_area_name": "Elan Water Grove",
+     "info_list": [
+      {
+       "pos": [1056.1086, -341.901, -4384.038],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [28.565445, -271.91443, -15806.909],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-60.470154, -1141.8431, -22790.303],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-255.72443, -739.8699, -34005.207],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

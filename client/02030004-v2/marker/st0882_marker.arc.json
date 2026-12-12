@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0882\\etc\\st0882_adjoin",
+   "type_id": 166465326,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0882\\etc\\st0882_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  }
+ ]
+}

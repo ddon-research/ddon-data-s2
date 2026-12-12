@@ -1,0 +1,2313 @@
+{
+ "class": "rKeyCustomParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "key_custom_param": {
+    "V21": {
+     "records": [
+      {
+       "kbc": 28,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 87,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 29,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 83,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 30,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 65,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 31,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 68,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 1,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 32,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 16384,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 2,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 69,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 8192,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 12,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 2,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN"
+       ],
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 32768,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 13,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 2,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN"
+       ],
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 4096,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 9,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 17,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 512,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 10,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 16,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 256,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 3,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 90,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 2,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 8,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 16385,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_LONG_PRESS"
+       ],
+       "key": 66,
+       "btn": 0,
+       "pad_flags": 16385,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_LONG_PRESS"
+       ],
+       "pad": 4,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 4,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 70,
+       "btn": 0,
+       "pad_flags": 65,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_RB"
+       ],
+       "pad": 8192,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 5,
+       "overlap_group": 11,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 81,
+       "btn": 0,
+       "pad_flags": 9,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_LB"
+       ],
+       "pad": 8192,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 14,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 18,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_CTRL"
+       ],
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 65,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_RB"
+       ],
+       "pad": 32768,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 15,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 18,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_CTRL"
+       ],
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 65,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_RB"
+       ],
+       "pad": 4096,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 16,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 34,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_SHIFT"
+       ],
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 9,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_LB"
+       ],
+       "pad": 32768,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 17,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 34,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_SHIFT"
+       ],
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 9,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_LB"
+       ],
+       "pad": 4096,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 18,
+       "overlap_group": 7,
+       "gmd_id": 0,
+       "kbm_flags": 2,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN"
+       ],
+       "key": 0,
+       "btn": 4,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 4,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 23,
+       "overlap_group": 7,
+       "gmd_id": 0,
+       "kbm_flags": 2,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN"
+       ],
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 4096,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 24,
+       "overlap_group": 7,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 81,
+       "btn": 0,
+       "pad_flags": 9,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_LB"
+       ],
+       "pad": 16384,
+       "pad_flags2": 65,
+       "pad_flags2_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_RB"
+       ],
+       "pad2": 16384
+      },
+      {
+       "kbc": 25,
+       "overlap_group": 8,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 70,
+       "btn": 0,
+       "pad_flags": 9,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_LB"
+       ],
+       "pad": 8192,
+       "pad_flags2": 65,
+       "pad_flags2_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_RB"
+       ],
+       "pad2": 8192
+      },
+      {
+       "kbc": 26,
+       "overlap_group": 7,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 70,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 16384,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 27,
+       "overlap_group": 10,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 67,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 2,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 22,
+       "overlap_group": 9,
+       "gmd_id": 0,
+       "kbm_flags": 138,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_TOGGLE"
+       ],
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 256,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 20,
+       "overlap_group": 9,
+       "gmd_id": 0,
+       "kbm_flags": 2,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN"
+       ],
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 1024,
+       "pad_flags2": 1,
+       "pad_flags2_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad2": 2048
+      },
+      {
+       "kbc": 11,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 2,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN"
+       ],
+       "key": 0,
+       "btn": 4,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 4,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 32,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 86,
+       "btn": 0,
+       "pad_flags": 17,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_LT"
+       ],
+       "pad": 2,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 33,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 2,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 34,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 33281,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 38,
+       "btn": 0,
+       "pad_flags": 32769,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 16,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 35,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 33281,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 40,
+       "btn": 0,
+       "pad_flags": 32769,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 64,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 36,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 33281,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 37,
+       "btn": 0,
+       "pad_flags": 32769,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 128,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 37,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 33281,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 39,
+       "btn": 0,
+       "pad_flags": 32769,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 32,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 38,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 3,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE"
+       ],
+       "pad": 65536,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 39,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 3,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE"
+       ],
+       "pad": 262144,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 40,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 3,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE"
+       ],
+       "pad": 524288,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 41,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 3,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE"
+       ],
+       "pad": 131072,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 42,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 3,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE"
+       ],
+       "pad": 1048576,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 43,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 3,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE"
+       ],
+       "pad": 4194304,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 44,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 3,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE"
+       ],
+       "pad": 8388608,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 45,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 3,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE"
+       ],
+       "pad": 2097152,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 60,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 33289,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 69,
+       "btn": 0,
+       "pad_flags": 32769,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 8192,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 59,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 33289,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 27,
+       "btn": 0,
+       "pad_flags": 32769,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 16384,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 46,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 32773,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 27,
+       "btn": 0,
+       "pad_flags": 32771,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 8,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 47,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 32769,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 85,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 48,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 32769,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 73,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 49,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 32769,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 79,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 50,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 32769,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 80,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 51,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 32769,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 72,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 52,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 32769,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 74,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 53,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 32769,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 76,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 54,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 32769,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 77,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 55,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 32769,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 1024,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 56,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 18,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 2048,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 57,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 33281,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 8,
+       "btn": 0,
+       "pad_flags": 32769,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 1,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 58,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 13,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 68,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 112,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 69,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 113,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 70,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 114,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 71,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 115,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 72,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 116,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 73,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 117,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 74,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 118,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 75,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 119,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 76,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 120,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 77,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 121,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 78,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 122,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 79,
+       "overlap_group": 1,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 123,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 61,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33293,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 32,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 8,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 80,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33293,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 8,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 1,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 62,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33293,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 16,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 32768,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 63,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33293,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 17,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 4096,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 64,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33293,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 33,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 256,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 65,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33293,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 34,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 512,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 66,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33293,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 36,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 1024,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 67,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33293,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 35,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 2048,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 81,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 84,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 2,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 82,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 66,
+       "btn": 0,
+       "pad_flags": 32775,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK",
+        "PAD_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "pad": 4,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 84,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33294,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 83,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33294,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 85,
+       "overlap_group": 5,
+       "gmd_id": 0,
+       "kbm_flags": 33294,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 0,
+       "btn": 4,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 86,
+       "overlap_group": 9,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 81,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 4096,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 87,
+       "overlap_group": 14,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 82,
+       "btn": 0,
+       "pad_flags": 9,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_LB"
+       ],
+       "pad": 8192,
+       "pad_flags2": 65,
+       "pad_flags2_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_RB"
+       ],
+       "pad2": 8192
+      },
+      {
+       "kbc": 88,
+       "overlap_group": 13,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 81,
+       "btn": 0,
+       "pad_flags": 65,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_RB"
+       ],
+       "pad": 16384,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 89,
+       "overlap_group": 20,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 82,
+       "btn": 0,
+       "pad_flags": 9,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_LB"
+       ],
+       "pad": 8192,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 90,
+       "overlap_group": 13,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 82,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 1024,
+       "pad_flags2": 1,
+       "pad_flags2_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad2": 2048
+      },
+      {
+       "kbc": 91,
+       "overlap_group": 9,
+       "gmd_id": 0,
+       "kbm_flags": 128,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_TOGGLE"
+       ],
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 92,
+       "overlap_group": 9,
+       "gmd_id": 0,
+       "kbm_flags": 128,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_TOGGLE"
+       ],
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 93,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 83,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 94,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 72,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 95,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 80,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 96,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 84,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 97,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 67,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 98,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 71,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 99,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 69,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 100,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 38,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 101,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 40,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 102,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 37,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 103,
+       "overlap_group": 3,
+       "gmd_id": 0,
+       "kbm_flags": 32845,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK",
+        "KBM_FLAG_BIT_ALT",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 39,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 104,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 1,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY"
+       ],
+       "key": 9,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 105,
+       "overlap_group": 2,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 9,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 1024,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 106,
+       "overlap_group": 6,
+       "gmd_id": 0,
+       "kbm_flags": 513,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_KEY",
+        "KBM_FLAG_BIT_DISABLE_2STROKE"
+       ],
+       "key": 17,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 2048,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 107,
+       "overlap_group": 6,
+       "gmd_id": 0,
+       "kbm_flags": 33282,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 8,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 108,
+       "overlap_group": 6,
+       "gmd_id": 0,
+       "kbm_flags": 33282,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_DISABLE_2STROKE",
+        "KBM_FLAG_BIT_BOTH_INPUT_MODE"
+       ],
+       "key": 0,
+       "btn": 4,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 4,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 109,
+       "overlap_group": 6,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 1024,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 110,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 4096,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 111,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 16384,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 112,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 32768,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 113,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 8192,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 114,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 256,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 115,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 512,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 116,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 4096,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 117,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 8192,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 118,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 16384,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 119,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 32768,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 120,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 16,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 121,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 32,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 122,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 64,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 123,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 128,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 124,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 256,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 125,
+       "overlap_group": 4,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 512,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 126,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 14,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN",
+        "KBM_FLAG_BIT_DISABLE_CHANGE",
+        "KBM_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 7,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD",
+        "PAD_FLAG_BIT_DISABLE_CHANGE",
+        "PAD_FLAG_BIT_DISABLE_BLANK"
+       ],
+       "pad": 4,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 127,
+       "overlap_group": 6,
+       "gmd_id": 0,
+       "kbm_flags": 2,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN"
+       ],
+       "key": 0,
+       "btn": 4096,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 16,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 128,
+       "overlap_group": 6,
+       "gmd_id": 0,
+       "kbm_flags": 2,
+       "kbm_flags_names": [
+        "KBM_FLAG_BIT_VALID_BTN"
+       ],
+       "key": 0,
+       "btn": 8192,
+       "pad_flags": 1,
+       "pad_flags_names": [
+        "PAD_FLAG_BIT_VALID_PAD"
+       ],
+       "pad": 64,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 129,
+       "overlap_group": 7,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

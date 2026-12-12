@@ -1,0 +1,79 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 800,
+     "stage_no_name": "Infected Den",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [77.31201, -371.66333, -13790.355],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [77.31201, -371.66333, -13790.355],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-231.80371, -296.1206, -85178.19],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4182.547, -692.48584, -22165.48],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-582.97406, -402.4048, -25282.004],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [3298.8252, -83.10602, -31698.045],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2198.1426, -585.8202, -32719.16],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [464.12958, -1088.5098, -42650.816],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4729.088, 32.400513, -43601.992],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [4965.1396, -3252.9666, -55546.645],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [1385.4908, -1587.0122, -71226.59],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4745.7666, -79.6499, -29385.086],
+       "group_no": 12,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

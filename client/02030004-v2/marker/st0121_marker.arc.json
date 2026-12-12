@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0121\\etc\\st0121_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0121\\etc\\st0121_marker_sce",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0121\\etc\\st0121_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0121\\etc\\st0121_marker_ect",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0121\\etc\\st0121_adjoin",
+   "type_id": 166465326,
+   "quality": 2
+  }
+ ]
+}

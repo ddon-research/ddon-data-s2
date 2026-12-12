@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "63043a6f4c13e8513ac6a8f7a2ef8045bef30eb3575aa4e172b40a36e64bee6b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3219425626,
+       "hash_b": 3813186366,
+       "name": "ORDER_CONDITION_988",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2911142538,
+       "hash_b": 3215039303,
+       "name": "ORDER_CONDITION_989",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3819260485,
+       "hash_b": 3905139976,
+       "name": "ORDER_CONDITION_994",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4056236437,
+       "hash_b": 3022697841,
+       "name": "ORDER_CONDITION_995",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3345309157,
+       "hash_b": 1360115194,
+       "name": "ORDER_CONDITION_996",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3573896757,
+       "hash_b": 234403203,
+       "name": "ORDER_CONDITION_997",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 958741381,
+       "hash_b": 3402480550,
+       "name": "ORDER_CONDITION_998",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 725954645,
+       "hash_b": 2518989791,
+       "name": "ORDER_CONDITION_999",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3189845060,
+       "hash_b": 3904792890,
+       "name": "ORDER_CONDITION_1000",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2625993077,
+       "hash_b": 2771235366,
+       "name": "ORDER_CONDITION_993",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1547108125,
+       "hash_b": 3923774913,
+       "name": "ORDER_CONDITION_1003",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2880826598,
+       "hash_b": 3952535454,
+       "name": "ORDER_CONDITION_1004",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1130913774,
+       "hash_b": 3948725303,
+       "name": "ORDER_CONDITION_1005",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1235369919,
+       "hash_b": 3939009381,
+       "name": "ORDER_CONDITION_1007",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2500373760,
+       "hash_b": 4008670322,
+       "name": "ORDER_CONDITION_1008",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "None",
+      "Level <QCND 0> in any vocation",
+      "Vocation restriction: <QCND 0>, at least level <QCND 1>",
+      "No party members (pawns not allowed)",
+      "None",
+      "None",
+      "Clear main quest \"<QCND 0>\"",
+      "Clear personal quest \"<QCND 0>\"",
+      "Clear extreme mission \"<QCND 0>\"",
+      "Area rank for <QCND 0> at least <QCND 1>",
+      "No party members (pawns allowed)",
+      "Learn about the Arisen's tactics trial from Renton in the White Dragon Temple",
+      "Learn how to prepare adequate equipment from Iris",
+      "None",
+      "Partner Pawn in party"
+     ]
+    }
+   }
+  }
+ }
+}

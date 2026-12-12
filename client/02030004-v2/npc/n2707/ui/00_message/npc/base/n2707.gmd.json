@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "――なんでしょう？",
+      "遺跡に近づこうなんて思わないでくださいね\r\nあなただけじゃなく、村に災いが\r\n降りかかったらどうするんです",
+      "わたしはね、ビックリするようなことは\r\n何一つ望んでないんですよ\r\n良いことも悪いこともね",
+      "何事も無いのが一番――\r\nだから、外から何かを持ちこまないでくださいね",
+      "若い時は刺激を欲しがりますけどね\r\n何かが変わるのが良いか悪いかなんて\r\n誰も正確に予測できませんよ",
+      "悪い方にいったらどうするんです\r\n今のままで十分――"
+     ]
+    }
+   }
+  }
+ }
+}

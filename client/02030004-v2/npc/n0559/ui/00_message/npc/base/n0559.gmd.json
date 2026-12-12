@@ -1,0 +1,36 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "何か御用？",
+      "ミューセルお姉様は、その、ちょっと――\r\n考え事や調べ物に熱中されがちだから\r\nわたしができることはお手伝いしてるの",
+      "あまりミューセルお姉様の手を\r\n煩わせることはしないでね",
+      "わたしがミューセルお姉様の弟子なのかって？\r\n違うわ\r\n――そうなれたらいいんだけど",
+      "狭いところだけど、旅人さん用の寝床もあるの\r\nお代として<VAL PRICE_INN>もらうけど\r\nいいかしら？",
+      "Yes",
+      "No",
+      "旅人さん用の寝床も\r\n毎日ちゃんと整えてるのよ\r\n泊まっていくの？",
+      "Yes",
+      "No",
+      "《弱化の治療》、ね！\r\nミューセルお姉様に教えてもらったから\r\nちゃんとできるはず――！\r\nお代は<VAL PRICE_WEAK>よ、どうする？",
+      "Yes",
+      "No",
+      "うーん？\r\n弱化してないみたいだけど――\r\n気分が優れないなら\r\n少し休んでいくのはどうかしら"
+     ]
+    }
+   }
+  }
+ }
+}

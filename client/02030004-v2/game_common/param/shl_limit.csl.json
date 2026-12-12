@@ -1,0 +1,28 @@
+{
+ "class": "rCustimShlLimit",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "custim_shl_limit": {
+    "V1": {
+     "records": [
+      {
+       "limit_id": 0,
+       "shl_max_num": 4,
+       "limit_type": 1,
+       "kill_type": 1
+      },
+      {
+       "limit_id": 0,
+       "shl_max_num": 12,
+       "limit_type": 0,
+       "kill_type": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "休憩していってはどうですか？\r\n魚料理もついて、一泊\r\n<VAL PRICE_INN>ですよ！",
+      "Yes",
+      "No",
+      "おお、お疲れですか？\r\nあなたのお部屋は常に準備してますとも！\r\nさ～、どうぞ休憩はご自由に",
+      "Yes",
+      "No",
+      "おや覚者さま、《弱化の治療》ですか\r\nでは代金として\r\n<VAL PRICE_WEAK>ほど、お願いします",
+      "Yes",
+      "No",
+      "おやおや、覚者さまはお元気そうです\r\n《弱化》にはかかっていませんよ！",
+      "この村ローテスは魚が旨い！\r\nワインもテルから取り寄せてます\r\nささ、ゆっくりと滞在していってくださいよ",
+      "覚者さま、冒険者の宿として\r\n一通りの準備はできますよ\r\nご用はありませんかな？",
+      "村で上がった問題は《クエストボード》に\r\n貼っております\r\nぜひ、お力をお貸し頂けるとありがたい！",
+      "ようこそ、海竜亭へ！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 360,
+     "stage_no_name": "House",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [1082.0247, -189.8471, -1123.5588],
+       "group_no": 0,
+       "unique_id": 1502
+      }
+     ]
+    }
+   }
+  }
+ }
+}

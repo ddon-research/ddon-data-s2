@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 522,
+     "stage_no_name": "Le Karvas Lotana",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [-1025.8337, -1562.0101, -16203.443],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [7172.116, -495.4287, -17096.926],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [13860.427, -1741.5869, -18753.354],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [14025.912, -1741.5869, -18351.254],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2048.0225, -495.4287, -27893.832],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [2299.711, -444.0141, -31919.59],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2290.067, -1190.9272, -27289.455],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3168.994, -729.42346, -27908.613],
+       "group_no": 7,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 534,
+     "stage_no_name": "North Drainage Channel",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [420.64096, -1089.0222, -4135.758],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-481.6759, -1086.6674, -5575.835],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1437.9836, -1502.8301, -9443.952],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [344.05566, -1263.5127, -16289.762],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2113.8608, -1263.5127, -16043.036],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 827,
+     "stage_no_name": "Magusas Ancient Watercourse",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [3154.48, -609.1842, -7209.7783],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2922.956, -394.66278, -14687.547],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1088.8494, -707.6317, -23071.592],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1217.8615, -25.312988, -30120.297],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-67.945435, -2439.4275, -45315.84],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [807.021, -992.6481, -70149.14],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [815.9494, -636.68146, -89627.17],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [462.0397, -1707.487, -75375.266],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 829,
+     "stage_no_name": "ハディン地下古道〈422〉",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [-51.036743, 935.5551, -14547.009],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [5587.92, 258.0681, -24189.553],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1083.552, -1189.8693, -50201.977],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, -457.91895, -170.78436],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [711.6745, -512.67456, -6409.3],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-144.32056, -660.754, -40810.625],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [14.761963, -199.51385, -31743.523],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-417.36694, -835.55884, -64324.035],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-75.81448, -881.76855, -56834.19],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [68.21826, -2217.693, -75325.484],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [7335.2373, -449.37427, -25627.125],
+       "group_no": 15,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

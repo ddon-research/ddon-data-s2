@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あら、覚者様",
+      "異国の地でご不便はありませんか？\r\nセントラムに大体のものは揃っているので\r\n何かご用があれば、ぜひ",
+      "旅人がこの村を訪れた時は\r\n親身にもてなそうというのが\r\n族長と族長補佐の方針なんです",
+      "この村の族長はガラダ\r\n族長補佐がモードレッドです\r\nもし責任者と話したい、ということでしたら\r\n彼らのところへどうぞ",
+      "あ、でもエリアマスターの役目は\r\nアルトフェイルが任されているんです！\r\nエリアの情報なら彼に聞いてみてくださいね"
+     ]
+    }
+   }
+  }
+ }
+}

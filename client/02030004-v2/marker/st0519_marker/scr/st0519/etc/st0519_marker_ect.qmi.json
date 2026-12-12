@@ -1,0 +1,84 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 519,
+     "stage_no_name": "Southern Wall Fissure",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [-1757.5219, -999.3164, -7445.397],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3556.426, -335.19495, -16329.28],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [4277.1733, -2696.622, -25516.316],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-837.4199, -57.546997, -34218.973],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2358.449, -727.7217, -50565.48],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1069.1083, -800.6854, -65282.496],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [794.7457, -982.104, -13463.995],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2092.874, -47.17383, -18645.568],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4677.3916, -1825.7139, -43886.89],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [5861.17, 1383.9014, -53018.82],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4467.2646, -1000.416, -50906.16],
+       "group_no": 14,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2927.4463, -569.59033, -54130.617],
+       "group_no": 15,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1069.1083, -800.6854, -65003.3],
+       "group_no": 16,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

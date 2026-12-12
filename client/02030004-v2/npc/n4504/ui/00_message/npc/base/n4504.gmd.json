@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "長くザンドラに滞在し見聞を深めるも\r\n未だ知れぬこと多し",
+      "ザンドラが禁域と呼ばれるは\r\n白竜と神殿の意と伝え聞く",
+      "封じられるべき禁術に人を寄せ付けんがため\r\nしかし、封じられるものを開こうとするもまた\r\n人と知の性",
+      "不慣れであれば、標の祠に向かうのがよい\r\nさすれば、この地の探索も思いのほか\r\n捗ろう",
+      "ほう、何を求めここへ来たるか"
+     ]
+    }
+   }
+  }
+ }
+}

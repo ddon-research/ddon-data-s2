@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 887,
+     "stage_no_name": "悔恨の枝〈389〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-45.68329, -40.03369, -2885.4182],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [79.115845, 2433.541, -16464.754],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4305.4473, 5762.7305, -25099.291],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-60.088623, 6282.5195, -38395.65],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [74.22876, 9170.685, -48958.28],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4891.078, 5762.7305, -25435.906],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [161.85803, 9170.685, -49945.58],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-60.088623, 6282.5195, -37748.266],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-60.088623, 6282.5195, -37748.266],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

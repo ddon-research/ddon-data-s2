@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 840,
+     "stage_no_name": "Pit of Screams",
+     "stage_no_area_name": "Zandora Wastelands",
+     "info_list": [
+      {
+       "pos": [-940.71094, -15.0, -7562.731],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [746.4803, -970.22363, -13267.23],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [4887.39, -734.6733, -20940.973],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [923.79395, -15.000015, -37689.387],
+       "group_no": 5,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

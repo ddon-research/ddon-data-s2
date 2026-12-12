@@ -1,0 +1,79 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 951,
+     "stage_no_name": "ノーザナス侵林〈403〉",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [9260.02, 2356.7178, -12072.519],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [5835.411, -93.640625, 11227.363],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-26089.36, 3039.7354, 16174.402],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [801.8767, 1523.291, -19387.883],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [13718.559, 1435.8291, -6524.8296],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [10361.824, 902.7106, 1429.3317],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-6544.5356, -334.49756, 7824.12],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-18619.152, 880.96265, 5439.511],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [14553.914, -944.01843, 3564.1953],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-5510.1924, -779.93945, -604.35535],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [-27177.74, -127.7063, 4113.19],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [-6544.5356, -334.49756, 7824.12],
+       "group_no": 14,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

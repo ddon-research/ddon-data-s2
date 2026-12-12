@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 815,
+     "stage_no_name": "Jungle Limestone Caves",
+     "stage_no_area_name": "Elan Water Grove",
+     "info_list": [
+      {
+       "pos": [-3695.1895, -2427.5771, -3101.0361],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [5670.756, -480.6126, -11146.787],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-876.692, -629.8705, -38402.258],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-287.02307, -2599.13, -51357.336],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-339.7964, -164.0437, -28311.65],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [141.20264, -60.320007, -15426.569],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [1185.1744, -110.69452, -17090.078],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

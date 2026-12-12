@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "《武霊の庵》のそばにある物見台はサイコーなんだ！\r\nフィンダム全体が見渡せるし\r\n“芯なる樹”がすっごくキレイに見えるよ",
+      "何だよ？　ここはオレの場所だかんな！",
+      "ここからは村の中くらいなら見渡せるよ\r\nでも、やっぱり村の外を眺めたいなぁ――",
+      "村の入り口はワイニが守ってる\r\n万が一魔物が村に入ってきたって\r\nダナは戦士の村だからへっちゃらだ！",
+      "一人前の戦士になったら\r\nワイニみたいに武器を持って村を守りたいんだ",
+      "――怪しい人とはあんまり喋っちゃダメなんだ"
+     ]
+    }
+   }
+  }
+ }
+}

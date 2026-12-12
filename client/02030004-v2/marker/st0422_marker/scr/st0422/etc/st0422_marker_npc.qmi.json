@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 422,
+     "stage_no_name": "The Golden Palace",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [-5509.621, 1250.0, -270.7188],
+       "group_no": 0,
+       "unique_id": 6101
+      },
+      {
+       "pos": [-6169.9043, 1250.0, 5.720818],
+       "group_no": 0,
+       "unique_id": 6000
+      },
+      {
+       "pos": [-5831.3853, 1252.5376, 123.89315],
+       "group_no": 0,
+       "unique_id": 6102
+      },
+      {
+       "pos": [-5241.761, 1271.9077, 317.5146],
+       "group_no": 0,
+       "unique_id": 6103
+      },
+      {
+       "pos": [-9003.773, 1225.107, 654.5147],
+       "group_no": 1,
+       "unique_id": 6000
+      },
+      {
+       "pos": [-9062.785, 1225.0, 236.15237],
+       "group_no": 1,
+       "unique_id": 6101
+      },
+      {
+       "pos": [-8744.287, 1225.0, 400.2647],
+       "group_no": 1,
+       "unique_id": 6102
+      },
+      {
+       "pos": [-8781.653, 1225.0, 96.829834],
+       "group_no": 1,
+       "unique_id": 6103
+      }
+     ]
+    }
+   }
+  }
+ }
+}

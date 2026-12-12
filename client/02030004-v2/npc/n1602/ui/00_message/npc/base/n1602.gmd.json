@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者さん、キノザは白竜神殿ほどじゃ\r\nないにしろ賑やかだろ？",
+      "そういうとこにゃ、商売のチャンスも\r\n多いってことさ",
+      "鉱山へ行くにも森方面へ行くにも\r\nなんせ道具は多い方がいい！",
+      "切らしてるなら補充していきな\r\nじゃんじゃん買ってってくれ",
+      "大浴場のロイは、たまーに奇妙な品を\r\n仕入れてくるんだが\r\n一体ありゃ、どっから手に入れてるんだろなぁ",
+      "よお、らっしゃい！"
+     ]
+    }
+   }
+  }
+ }
+}

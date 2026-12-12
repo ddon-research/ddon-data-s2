@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 518,
+     "stage_no_name": "Fiend's Cavern",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [-289.39197, -997.78125, -7269.9263],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-236.60474, -1531.9453, -12702.17],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

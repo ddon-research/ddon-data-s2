@@ -1,0 +1,89 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 807,
+     "stage_no_name": "The Tunnel across the Bridge",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [759.4115, 0.760864, -2092.564],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1436.5356, -813.9883, -41746.793],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1284.9832, -247.41785, -52229.344],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [51.86137, -501.578, -56388.418],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [1276.7816, -335.79468, -66640.13],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [190.00256, -373.12427, -76294.71],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-57.86743, -546.31934, -79403.625],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4365.5273, -274.83435, -87090.734],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [5945.3657, 1555.6499, -89924.8],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [-604.12164, -300.57812, -90878.76],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [4817.5845, -2153.9353, -99490.04],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [944.7485, -701.13696, -23149.496],
+       "group_no": 14,
+       "unique_id": 0
+      },
+      {
+       "pos": [176.90393, 21.432129, -112903.414],
+       "group_no": 15,
+       "unique_id": 0
+      },
+      {
+       "pos": [759.4115, 0.760864, -2092.564],
+       "group_no": 16,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

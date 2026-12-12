@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 414,
+     "stage_no_name": "Kinoza Mineral Springs",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [11.123016, 420.7511, -10548.432],
+       "group_no": 0,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

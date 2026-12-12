@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 540,
+     "stage_no_name": "Fort's Old Well",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [0.0, -602.0967, -845.0459],
+       "group_no": 0,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

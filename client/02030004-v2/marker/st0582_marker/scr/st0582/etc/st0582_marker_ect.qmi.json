@@ -1,0 +1,49 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 582,
+     "stage_no_name": "Dreed Waterway Ruins",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [218.53317, -996.6406, -2945.1392],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [2272.389, -486.65012, -7264.26],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1602.1399, -560.8511, -6882.2183],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1510.6809, -1000.0117, -14745.49],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1357.9536, -1000.00195, -20406.977],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [1425.2041, -1508.6328, -22320.244],
+       "group_no": 5,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

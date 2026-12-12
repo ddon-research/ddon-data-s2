@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 419,
+     "stage_no_name": "Ancient Place of Rituals",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [-364.62302, 200.00006, 7841.6504],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-181.0933, 200.00006, 7968.027],
+       "group_no": 0,
+       "unique_id": 6000
+      },
+      {
+       "pos": [236.76663, 211.1399, 8168.917],
+       "group_no": 0,
+       "unique_id": 6101
+      },
+      {
+       "pos": [80.99735, 210.01837, 7995.2476],
+       "group_no": 0,
+       "unique_id": 6102
+      },
+      {
+       "pos": [-24.432657, 200.0, 8159.0215],
+       "group_no": 0,
+       "unique_id": 6103
+      }
+     ]
+    }
+   }
+  }
+ }
+}

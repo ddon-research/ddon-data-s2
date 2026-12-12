@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 589,
+     "stage_no_name": "Blue Waterway",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [1365.4744, -653.57495, -1163.9705],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [568.6598, -1260.0, -6524.524],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-11.830963, -936.7178, -10629.3],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [438.68738, -1246.848, -19201.828],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1652.977, -1338.4893, -24603.074],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [5500.888, 303.46118, -25394.3],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [915.8883, -1540.3086, -26082.36],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-59.933105, 250.0, -34775.547],
+       "group_no": 7,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

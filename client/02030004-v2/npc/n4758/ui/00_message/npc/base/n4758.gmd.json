@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "――やることがあるんだ\r\n用が無いなら、放っておいてくれ",
+      "まったく――\r\n私なんかより、無駄話が好きな奴らに\r\n声をかけた方が楽しいんじゃないか",
+      "――何か用でも？",
+      "君は外にいる時も\r\nそんな大声で話すのか？\r\n獲物が逃げるから、静かにした方がいい"
+     ]
+    }
+   }
+  }
+ }
+}

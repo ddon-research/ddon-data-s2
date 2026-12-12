@@ -1,0 +1,94 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 565,
+     "stage_no_name": "The Rift's Inner Depths",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [-763.6309, -1118.6465, -10331.502],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [460.02832, -2590.3838, -12587.179],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [2467.9653, -4107.3193, -17666.871],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [5861.4272, -3076.841, -23435.352],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [127.34564, -620.0825, -19714.662],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-584.64746, 128.77856, -35260.1],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [1084.1792, -573.239, -104070.22],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [1719.4558, -3932.2544, -96423.33],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [4595.409, -3004.9277, -90471.62],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [-9141.035, -1824.2015, -89606.28],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [1762.2292, -454.87097, -93022.3],
+       "group_no": 14,
+       "unique_id": 0
+      },
+      {
+       "pos": [-9141.035, -1824.2015, -89606.28],
+       "group_no": 15,
+       "unique_id": 0
+      },
+      {
+       "pos": [66.35693, -1584.5747, -53417.61],
+       "group_no": 16,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1155.5901, -1777.2725, -73623.84],
+       "group_no": 17,
+       "unique_id": 0
+      },
+      {
+       "pos": [-44.453857, -1022.50977, -68441.4],
+       "group_no": 18,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

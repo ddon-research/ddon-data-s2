@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "うん、何か用かな？",
+      "川を少し北にいったところの河原\r\n《血すすぎ河原》っていうんだが\r\nいつのころからかリザードマンが集まってきてなぁ",
+      "川を泳いでこっちへ来やしないかと\r\n落ち着かんね",
+      "覚者さん、よければそこの黒ブドウ亭\r\nにいるアルフレドに力を貸してやって\r\nくれないか",
+      "はぁ、疲れが溜まりやすくなったな",
+      "やや熱っぽいような気が\r\nい、いやいや気のせいだな",
+      "西側の森に、巨大な何かが落ちてきたんだ\r\n神殿から調査の人も来ていたよ\r\n村の者は恐ろしくて誰も近寄らんね"
+     ]
+    }
+   }
+  }
+ }
+}

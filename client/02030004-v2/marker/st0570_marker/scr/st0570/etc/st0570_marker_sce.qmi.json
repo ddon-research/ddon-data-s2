@@ -1,0 +1,63 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 570,
+     "stage_no_name": "The Ark",
+     "info_list": [
+      {
+       "pos": [27.897598, -3077.1382, -49161.6],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [4974.573, 1336.6653, -6763.7793],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-36.458435, -1900.8014, -27667.08],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [259.49493, -2768.4553, -47296.773],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [96.1033, -3671.7131, -53576.04],
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [-172.31262, -4074.7295, -68093.05],
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [8747.129, -1878.3501, -37859.824],
+       "group_no": 0,
+       "unique_id": 6
+      },
+      {
+       "pos": [3761.849, -3711.853, -56731.04],
+       "group_no": 0,
+       "unique_id": 7
+      },
+      {
+       "pos": [-4864.3877, -2826.3079, -51818.03],
+       "group_no": 0,
+       "unique_id": 8
+      }
+     ]
+    }
+   }
+  }
+ }
+}

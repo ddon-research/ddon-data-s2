@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 818,
+     "stage_no_name": "Elan Quarry Cave",
+     "stage_no_area_name": "Elan Water Grove",
+     "info_list": [
+      {
+       "pos": [-2731.951, -1070.5898, -41966.254],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1094.9403, -408.3017, -26256.93],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-654.32526, -3113.9675, -74551.85],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1214.7333, -298.18616, -3398.1404],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2483.832, -740.8613, -11512.783],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [6274.9453, -1587.605, -17693.07],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-804.22595, -275.69763, -19470.537],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [858.4545, -1105.0713, -38323.89],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-379.4317, -110.0542, -52848.016],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-984.21716, -262.10815, -66293.82],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [1752.3369, -104.526245, -10236.346],
+       "group_no": 15,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

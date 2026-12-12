@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 502,
+     "stage_no_name": "Blocked Passage",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [690.5051, -2000.0, -17706.8],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1485.8004, -6413.3086, -28111.36],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [84.78369, -3316.3193, -39351.805],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-104.69922, -1352.7452, -9474.582],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3178.7295, -74.997314, -16938.045],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [541.2457, -861.9518, -1406.3705],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [690.5051, -2000.0, -17706.8],
+       "group_no": 7,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

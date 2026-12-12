@@ -1,0 +1,82 @@
+{
+ "class": "rCaughtDamageRateRefTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "caught_damage_rate_ref_tbl": {
+    "V1": {
+     "records": [
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 2
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 3
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      },
+      {
+       "reference_index": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

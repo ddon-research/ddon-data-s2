@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 411,
+     "stage_no_name": "Mergoda Security District",
+     "stage_no_area_name": "Zandora Wastelands",
+     "info_list": [
+      {
+       "pos": [386.40088, -1462.3398, 17363.553],
+       "group_no": 10,
+       "unique_id": 5
+      },
+      {
+       "pos": [19.963776, -345.79932, 1768.7976],
+       "group_no": 11,
+       "unique_id": 5
+      }
+     ]
+    }
+   }
+  }
+ }
+}

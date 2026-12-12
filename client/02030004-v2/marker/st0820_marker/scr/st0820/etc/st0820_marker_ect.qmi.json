@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 820,
+     "stage_no_name": "Knights' Depot Ruins",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [-509.7577, -1150.2661, -9050.246],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [506.02686, -947.09894, -12699.9],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [245.21478, -3022.3594, -19781.893],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1782.8423, -133.20337, -25468.537],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1370.0907, -765.64526, -28798.47],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [832.24567, -921.8844, -35705.305],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [7.96769, 0.000137, -44814.38],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [7.96769, 0.000137, -44814.38],
+       "group_no": 8,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "よぉ、買い物か？",
+      "ここの売り物も、皆で必死に集めてきたものだ\r\n無駄遣いはするなよ",
+      "外から来たところ悪いが、節約に協力してくれ\r\n回復薬を次々に飲むより\r\n仲間に回復してもらうようにするとか――",
+      "回復薬一つ仕入れるのに\r\nどれだけ苦労してるか――"
+     ]
+    }
+   }
+  }
+ }
+}

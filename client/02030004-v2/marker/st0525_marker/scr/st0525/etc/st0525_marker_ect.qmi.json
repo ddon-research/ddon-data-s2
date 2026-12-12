@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 525,
+     "stage_no_name": "Dark Green Terrace",
+     "stage_no_area_name": "Mysree Grove",
+     "info_list": [
+      {
+       "pos": [599.8866, -843.2643, -14937.223],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2323.9697, -843.2643, -15560.455],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1550.7744, -334.66357, -23753.186],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [3960.6138, 77.85592, -27333.896],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [12679.384, -1675.0, -22488.023],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

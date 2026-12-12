@@ -1,0 +1,94 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 402,
+     "stage_no_name": "Gardnox Fortress",
+     "stage_no_area_name": "Northern Betland Plains",
+     "info_list": [
+      {
+       "pos": [-346.9519, -382.27618, -6778.5933],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-5317.456, -1008.4488, -6726.4805],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [5149.9873, -1979.2793, -7689.0156],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-730.4581, -502.86966, -11656.45],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2181.1697, -348.63293, -14638.064],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [420.6456, -2906.853, -11382.434],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-794.9518, -2001.4717, -7245.69],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4087.8794, -2132.0203, -10099.575],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [1956.293, 36.97415, -10483.449],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2834.4287, -79.107056, -15035.511],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4855.62, -1984.7245, -5938.7197],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [3049.8174, -1680.8097, -13056.762],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4434.746, -732.7803, -10335.723],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3458.2627, -2142.379, -1334.4587],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [-666.7678, -321.7251, -4105.3994],
+       "group_no": 14,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

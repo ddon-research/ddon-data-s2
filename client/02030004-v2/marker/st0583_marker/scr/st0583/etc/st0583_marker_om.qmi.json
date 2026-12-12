@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 583,
+     "stage_no_name": "Kinoza Flood Control Channel",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [4461.6924, -1710.0, -27742.258],
+       "group_no": 206,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

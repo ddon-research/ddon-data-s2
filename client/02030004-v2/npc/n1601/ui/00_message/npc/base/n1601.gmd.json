@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "良い武器には良い鉱石が要る\r\n当たり前のことだがな！",
+      "材料への妥協は出来への妥協だ",
+      "お前が一流の戦士を目指すなら\r\n武器も一流を目指せ",
+      "だが、肝心なのは身分相応ってやつだ\r\nそれを忘れるなよ",
+      "命を賭けて武器を打ち、命を賭けた勇士が\r\nそれを振るう",
+      "――フフ、これ以上のやり甲斐があろうか！",
+      "ああ、鍛冶の依頼か？\r\n話を聞こう"
+     ]
+    }
+   }
+  }
+ }
+}

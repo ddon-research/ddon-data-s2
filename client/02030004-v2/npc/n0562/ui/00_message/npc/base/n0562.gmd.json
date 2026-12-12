@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "レスタニアの覚者か――",
+      "何か用か？\r\n手合せしたいというなら、手加減はしない",
+      "魔物にできた腫れ物のような、\r\n寄生植物のような――\r\nあの気持ちが悪いものを見たか？",
+      "どうやら、ああなると正気を失ってしまうようだ\r\n気を付けたいものだな",
+      "魔物を異形化させるアレ――\r\n実は、我々もアレを発症する可能性があるらしい\r\nあんな惨い姿にはなりたくないな――"
+     ]
+    }
+   }
+  }
+ }
+}

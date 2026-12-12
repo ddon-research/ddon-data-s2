@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 552,
+     "stage_no_name": "Mysree Grove Shrine",
+     "stage_no_area_name": "Mysree Grove",
+     "info_list": [
+      {
+       "pos": [-263.87097, -1342.481, -4293.6406],
+       "group_no": 0,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

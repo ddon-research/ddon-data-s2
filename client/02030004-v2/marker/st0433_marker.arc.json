@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0433\\etc\\st0433_marker_ect",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0433\\etc\\st0433_marker_sce",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0433\\etc\\st0433_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  }
+ ]
+}

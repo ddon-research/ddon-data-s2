@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 536,
+     "stage_no_name": "Balcony",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [418.912, 1250.0, -11599.828],
+       "group_no": 203,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

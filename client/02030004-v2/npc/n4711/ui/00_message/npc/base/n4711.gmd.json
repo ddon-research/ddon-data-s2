@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "何事も楽しまないと損！\r\nそれから、楽しませないと損よ！",
+      "とっても素敵なお祭りを\r\nレスタニアに広めたくてやって来たの！",
+      "今回も楽しんでくれると\r\n嬉しいわ！\r\n精一杯頑張るからね！",
+      "想いを伝えられたら\r\n何かしらのお返しはしないとね！",
+      "それがどういう意図であってもいいのよ\r\nただ会話のきっかけになるだとか\r\nそういう些細な交流も大切じゃない？",
+      "こんにちは～！\r\n調子はどう？"
+     ]
+    }
+   }
+  }
+ }
+}

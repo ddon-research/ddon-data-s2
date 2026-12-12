@@ -1,0 +1,34 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 546,
+     "stage_no_name": "Keening Well",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [256.37854, -1771.2117, -4140.3447],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1858.6932, -590.6384, -12349.066],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2871.8833, -1009.4346, -14930.219],
+       "group_no": 5,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

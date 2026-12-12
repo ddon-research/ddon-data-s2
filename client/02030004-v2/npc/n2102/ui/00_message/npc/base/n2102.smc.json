@@ -1,0 +1,78 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 12365,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 13527,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9710,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9711,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9712,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 13127,
+       "start_quest_id": 4,
+       "start_quest_id_name": "Soldiers of the Rift",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 26,
+       "end_quest_id_name": "A Servant's Pledge",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 13975,
+       "start_quest_id": 26,
+       "start_quest_id_name": "A Servant's Pledge",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 25,
+       "end_quest_id_name": "The Crimson Crystal",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 14048,
+       "start_quest_id": 24,
+       "start_quest_id_name": "The Great Alchemist",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 30,
+       "end_quest_id_name": "Be Forevermore, White Dragon",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

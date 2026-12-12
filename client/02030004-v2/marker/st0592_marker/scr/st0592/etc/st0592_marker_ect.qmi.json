@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 592,
+     "stage_no_name": "Hunters' Secret Passage",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-555.98267, -1388.934, -6505.417],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3897.6638, -1610.4697, -11248.859],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-17.685669, -1000.0, -26554.475],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1775.5243, -86.51465, -13999.3],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [265.84833, -1282.1024, -26644.047],
+       "group_no": 5,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

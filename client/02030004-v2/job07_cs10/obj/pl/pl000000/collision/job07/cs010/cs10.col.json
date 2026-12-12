@@ -1,0 +1,1449 @@
+{
+ "class": "rObjCollision",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "obj_collision": {
+    "V110": {
+     "dmy": 0,
+     "index": {
+      "V110": {
+       "records": [
+        {
+         "node": 0,
+         "attack": 0,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 1,
+         "attack": 1,
+         "link_id": 1,
+         "link_top": true
+        },
+        {
+         "node": 2,
+         "attack": 1,
+         "link_id": 1,
+         "link_top": false
+        },
+        {
+         "node": 3,
+         "attack": 1,
+         "link_id": 1,
+         "link_top": false
+        },
+        {
+         "node": 4,
+         "attack": 1,
+         "link_id": 1,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 6,
+         "attack": 6,
+         "link_id": 2,
+         "link_top": true
+        },
+        {
+         "node": 7,
+         "attack": 6,
+         "link_id": 2,
+         "link_top": false
+        },
+        {
+         "node": 8,
+         "attack": 6,
+         "link_id": 2,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 10,
+         "attack": 10,
+         "link_id": 3,
+         "link_top": true
+        },
+        {
+         "node": 11,
+         "attack": 10,
+         "link_id": 3,
+         "link_top": false
+        },
+        {
+         "node": 12,
+         "attack": 10,
+         "link_id": 3,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 14,
+         "attack": 14,
+         "link_id": 4,
+         "link_top": true
+        },
+        {
+         "node": 15,
+         "attack": 14,
+         "link_id": 4,
+         "link_top": false
+        },
+        {
+         "node": 16,
+         "attack": 14,
+         "link_id": 4,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 18,
+         "attack": 18,
+         "link_id": 5,
+         "link_top": true
+        },
+        {
+         "node": 19,
+         "attack": 18,
+         "link_id": 5,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 21,
+         "attack": 21,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 22,
+         "attack": 22,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": -1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        }
+       ]
+      }
+     },
+     "nodes": {
+      "V110": {
+       "records": [
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 0,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 40.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 0.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 55.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 55.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 125.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 1,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [105.0, 35.0, 8.0],
+             "offset1": [105.0, 120.0, 8.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [90.0, 35.0, 75.0],
+             "offset1": [90.0, 120.0, 75.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 2,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [35.0, 35.0, 115.0],
+             "offset1": [35.0, 120.0, 115.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-35.0, 35.0, 115.0],
+             "offset1": [-35.0, 120.0, 115.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 3,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-90.0, 35.0, 75.0],
+             "offset1": [-90.0, 120.0, 75.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-105.0, 35.0, 8.0],
+             "offset1": [-105.0, 120.0, 8.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 4,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 5,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 40.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 0.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 55.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 55.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 125.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 6,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [35.0, 35.0, 115.0],
+             "offset1": [35.0, 120.0, 115.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [90.0, 35.0, 75.0],
+             "offset1": [90.0, 120.0, 75.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [105.0, 35.0, 8.0],
+             "offset1": [105.0, 120.0, 8.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 7,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-105.0, 35.0, 8.0],
+             "offset1": [-105.0, 120.0, 8.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-90.0, 35.0, 75.0],
+             "offset1": [-90.0, 120.0, 75.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-35.0, 35.0, 115.0],
+             "offset1": [-35.0, 120.0, 115.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 8,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 9,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 40.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 0.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 55.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 55.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 125.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 10,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-105.0, 35.0, 8.0],
+             "offset1": [-105.0, 120.0, 8.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-90.0, 35.0, 75.0],
+             "offset1": [-90.0, 120.0, 75.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-35.0, 35.0, 115.0],
+             "offset1": [-35.0, 120.0, 115.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 11,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [35.0, 35.0, 115.0],
+             "offset1": [35.0, 120.0, 115.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [90.0, 35.0, 75.0],
+             "offset1": [90.0, 120.0, 75.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [105.0, 35.0, 8.0],
+             "offset1": [105.0, 120.0, 8.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 12,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 13,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 40.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 0.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 55.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 55.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 125.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 14,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-105.0, 35.0, 8.0],
+             "offset1": [-105.0, 120.0, 8.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-90.0, 35.0, 75.0],
+             "offset1": [-90.0, 120.0, 75.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [-35.0, 35.0, 115.0],
+             "offset1": [-35.0, 120.0, 115.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 15,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [35.0, 35.0, 115.0],
+             "offset1": [35.0, 120.0, 115.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [90.0, 35.0, 75.0],
+             "offset1": [90.0, 120.0, 75.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 35.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [105.0, 35.0, 8.0],
+             "offset1": [105.0, 120.0, 8.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 16,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 17,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 40.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 0.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 55.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 55.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 125.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 18,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 125.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 140.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 19,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 20,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 40.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 0.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 1,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 55.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 55.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            },
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 2,
+             "jnt0": 152,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 70.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 125.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 21,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 0,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 175.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 0.0, 140.0],
+             "offset1": [0.0, 0.0, 0.0],
+             "extent": [20.0, 20.0, 20.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 22,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        },
+        {
+         "geometry": {
+          "V110": {
+           "records": []
+          }
+         },
+         "attr": 0,
+         "node_id": 0,
+         "index": 23,
+         "col_node_flag": 0,
+         "hit_collision_flag": 0
+        }
+       ]
+      }
+     },
+     "attack": {
+      "V110": {
+       "records": []
+      }
+     }
+    }
+   }
+  }
+ }
+}

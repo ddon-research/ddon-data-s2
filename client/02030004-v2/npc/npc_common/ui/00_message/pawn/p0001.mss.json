@@ -1,0 +1,310 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 14400,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 55,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 284904,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12312,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184454,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14377,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282167,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14378,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282168,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14379,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282169,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12301,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184439,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14383,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282178,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14384,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282179,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12305,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184445,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14385,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282180,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14386,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282181,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12318,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184463,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14387,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282182,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14388,
+       "npc_id": 5100,
+       "npc_id_name": "ポーン会話用ノーマル〈751〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282183,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

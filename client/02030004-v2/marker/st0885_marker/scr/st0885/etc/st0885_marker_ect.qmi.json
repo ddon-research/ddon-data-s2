@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 885,
+     "stage_no_name": "追憶の枝〈387〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-2241.1182, 1638.8032, -8669.598],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [3619.93, 2161.3916, -18202.465],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [120.25513, 4127.492, -31502.71],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [397.89575, 4641.8115, -42549.49],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [53.31787, 7644.211, -52946.42],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4288.3115, 11164.972, -65062.09],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [4250.8623, 2185.7356, -16638.158],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3047.6543, 11164.971, -66971.266],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-42.62683, 6813.7812, -53972.207],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

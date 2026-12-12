@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 826,
+     "stage_no_name": "ダナウィンの挑堂〈419〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [345.63013, -2065.8606, -25139.533],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [526.3424, -524.79004, -839.3243],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1929.0083, -761.2743, -7902.641],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-989.444, -1137.916, -16151.607],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

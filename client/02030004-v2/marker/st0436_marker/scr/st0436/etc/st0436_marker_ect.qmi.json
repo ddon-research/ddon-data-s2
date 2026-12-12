@@ -1,0 +1,33 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 436,
+     "stage_no_name": "精霊竜のねぐら〈381〉",
+     "info_list": [
+      {
+       "pos": [12.964844, -10119.127, 957.40137],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [12.964844, -10119.127, 957.40137],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [12.964844, -10119.127, 957.40137],
+       "group_no": 2,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

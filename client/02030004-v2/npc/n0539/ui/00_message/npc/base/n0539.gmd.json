@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "調子はどうだ？",
+      "装備はできるだけ軽くしておけよ\r\n足の差はでかいぞ",
+      "大型魔物に登るときは、奴らの動きを\r\nよく観察しろよ"
+     ]
+    }
+   }
+  }
+ }
+}

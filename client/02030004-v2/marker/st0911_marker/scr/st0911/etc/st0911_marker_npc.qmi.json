@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 911,
+     "stage_no_name": "Spirit Arts Hut",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [259.56564, 0.010269, -511.32974],
+       "group_no": 0,
+       "unique_id": 4510
+      }
+     ]
+    }
+   }
+  }
+ }
+}

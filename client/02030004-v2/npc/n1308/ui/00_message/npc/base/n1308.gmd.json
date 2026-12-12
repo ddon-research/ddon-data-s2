@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "はぁーい、旅人さん\r\n聞きたいこと？　なんでも聞いて",
+      "最近できがイマイチだけど\r\nテルはワインが有名よ\r\n一杯どう？",
+      "あんた、裏の廃教会は知ってるかい？\r\nあそこさ、すんごい地下墓地と繋がってるって話よ",
+      "裏の枯れ井戸、たまにすごい臭うのよ\r\nわたしさぁ、村の流行り病と関係\r\nある気がするんだよね、女の勘だけど"
+     ]
+    }
+   }
+  }
+ }
+}

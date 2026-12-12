@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "手塩にかけて育てたっていうのに\r\nあの子ったらちっとも言うこと聞かないで――",
+      "あ、息子のことなんだけどね\r\nもういい年なのにいつまでも落ち着かないんだよ",
+      "うちの息子は無鉄砲なんだけど\r\n運が強いのか、不思議なことに\r\n何をやっても無事なんだよね\r\nはぁ、でもその運もいつまでもつのやら――",
+      "若い頃って、ああいう女が\r\nよく見えるものなのかねぇ――\r\nいや、息子の話なんだけど、困ったもんで",
+      "はぁ、心配ごとって尽きないわね――"
+     ]
+    }
+   }
+  }
+ }
+}

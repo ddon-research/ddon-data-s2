@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 921,
+     "stage_no_name": "Grindua Centrum",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [157.02905, 0.010422, 519.6289],
+       "group_no": 0,
+       "unique_id": 2700
+      },
+      {
+       "pos": [-1005.79803, 0.010559, -583.34204],
+       "group_no": 0,
+       "unique_id": 2702
+      },
+      {
+       "pos": [1947.101, 112.510315, -363.0614],
+       "group_no": 0,
+       "unique_id": 2703
+      },
+      {
+       "pos": [2015.9995, 112.510345, -1926.1864],
+       "group_no": 0,
+       "unique_id": 2701
+      },
+      {
+       "pos": [1506.3954, 753.91235, -393.44617],
+       "group_no": 0,
+       "unique_id": 2704
+      }
+     ]
+    }
+   }
+  }
+ }
+}

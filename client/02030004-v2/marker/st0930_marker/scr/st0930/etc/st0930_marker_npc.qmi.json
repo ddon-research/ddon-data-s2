@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 930,
+     "stage_no_name": "Dana Centrum",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [174.48178, 0.009766, 473.2619],
+       "group_no": 0,
+       "unique_id": 2501
+      },
+      {
+       "pos": [-14.060231, 0.010437, -1104.7693],
+       "group_no": 0,
+       "unique_id": 2503
+      },
+      {
+       "pos": [596.8805, 0.010559, -989.3748],
+       "group_no": 0,
+       "unique_id": 2504
+      },
+      {
+       "pos": [-176.83762, 746.5736, -1483.8182],
+       "group_no": 0,
+       "unique_id": 2502
+      },
+      {
+       "pos": [887.0722, 753.91296, -601.90155],
+       "group_no": 0,
+       "unique_id": 2511
+      },
+      {
+       "pos": [-2995.6594, 171.01553, -1327.9469],
+       "group_no": 0,
+       "unique_id": 2505
+      },
+      {
+       "pos": [-2001.2166, 115.58151, -1896.2871],
+       "group_no": 0,
+       "unique_id": 2513
+      },
+      {
+       "pos": [-648.5396, 752.4834, -1110.3647],
+       "group_no": 0,
+       "unique_id": 2512
+      },
+      {
+       "pos": [-983.3714, 115.58154, -1561.1365],
+       "group_no": 0,
+       "unique_id": 4757
+      }
+     ]
+    }
+   }
+  }
+ }
+}

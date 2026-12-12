@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 886,
+     "stage_no_name": "懐旧の枝〈388〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [354.02124, 1113.2261, -13684.2705],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-10.739014, 4600.7314, -37874.523],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1940.072, 4969.078, -39073.21],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [4486.9844, 10360.098, -61713.633],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-471.26434, 11490.459, -74283.01],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-5349.223, 11741.734, -71271.42],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3994.8389, 11457.986, -71462.2],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [105.89307, 8703.021, -53673.523],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [43.65796, 9368.648, -56996.22],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

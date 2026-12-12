@@ -1,0 +1,310 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 14414,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 55,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 284919,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12422,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184647,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14341,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281947,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14342,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281948,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14343,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281949,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12416,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184637,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14344,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281950,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14345,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281951,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12420,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184643,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14346,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281952,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14347,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281953,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12425,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184653,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14348,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281954,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14349,
+       "npc_id": 5107,
+       "npc_id_name": "ポーン会話用セクシー〈744〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281955,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

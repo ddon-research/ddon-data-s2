@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "うん？　覚者か\r\n任務で来たのか？",
+      "たまに森の獣や魔物が村のすぐ近くまで\r\n来ることがある、十分気をつけろよ",
+      "われわれ白衛騎士団は、各地の衛兵として\r\n大陸全土を守っている",
+      "ここはミスリウ森林の村、リンウッドだ",
+      "森には様々な魔物がいるが\r\n中でも多いのは森小人――\r\nフォレストゴブリン達だ",
+      "村の北東には、やつらの群れる\r\n《森小人の集落》がある\r\nできるだけ近づかんようにな"
+     ]
+    }
+   }
+  }
+ }
+}

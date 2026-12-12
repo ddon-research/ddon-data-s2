@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cf08ee1939bdbd461e2f42701c3ccdcf98760d814606e1e3839b43845bc7d7fa"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4265430364,
+       "hash_b": 2865885501,
+       "name": "FIELD_AREA_INFO_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2377302404,
+       "hash_b": 1384989692,
+       "name": "FIELD_AREA_INFO_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 367478771,
+       "hash_b": 88527427,
+       "name": "FIELD_AREA_INFO_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1789777972,
+       "hash_b": 2034573375,
+       "name": "FIELD_AREA_INFO_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4076363331,
+       "hash_b": 781103488,
+       "name": "FIELD_AREA_INFO_5",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Lestania",
+      "Mergoda Lower Level",
+      "Mergoda Royal Palace Level",
+      "Bloodbane Isle",
+      "Phindym"
+     ]
+    }
+   }
+  }
+ }
+}

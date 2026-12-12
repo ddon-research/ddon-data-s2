@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 725,
+     "stage_no_name": "Deep Water's Edge",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [571.694, -1000.0, -4581.411],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1077.4618, -1031.2852, -15282.08],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

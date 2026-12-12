@@ -1,0 +1,160 @@
+{
+ "class": "rGatheringItem",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "gathering_item": {
+    "V1": {
+     "records": [
+      {
+       "item_no": 58,
+       "item_no_name": "Lumber Knife",
+       "item_no_description": "倒木から素材アイテムを採取するために必要\r\n一定確率で消耗する",
+       "type_": 1
+      },
+      {
+       "item_no": 9402,
+       "item_no_name": "Enhanced Lumber Knife",
+       "item_no_description": "倒木から素材アイテムを採取するために必要\r\n一定確率で消耗する",
+       "type_": 1
+      },
+      {
+       "item_no": 9405,
+       "item_no_name": "Artisan's Lumber Knife",
+       "item_no_description": "倒木から素材アイテムを採取するために必要\r\n一定確率で消耗する",
+       "type_": 1
+      },
+      {
+       "item_no": 9402,
+       "item_no_name": "Enhanced Lumber Knife",
+       "item_no_description": "倒木から素材アイテムを採取するために必要\r\n一定確率で消耗する",
+       "type_": 2
+      },
+      {
+       "item_no": 9405,
+       "item_no_name": "Artisan's Lumber Knife",
+       "item_no_description": "倒木から素材アイテムを採取するために必要\r\n一定確率で消耗する",
+       "type_": 2
+      },
+      {
+       "item_no": 9405,
+       "item_no_name": "Artisan's Lumber Knife",
+       "item_no_description": "倒木から素材アイテムを採取するために必要\r\n一定確率で消耗する",
+       "type_": 3
+      },
+      {
+       "item_no": 57,
+       "item_no_name": "Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 5
+      },
+      {
+       "item_no": 9401,
+       "item_no_name": "Enhanced Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 5
+      },
+      {
+       "item_no": 9404,
+       "item_no_name": "Artisan's Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 5
+      },
+      {
+       "item_no": 9401,
+       "item_no_name": "Enhanced Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 6
+      },
+      {
+       "item_no": 9404,
+       "item_no_name": "Artisan's Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 6
+      },
+      {
+       "item_no": 9404,
+       "item_no_name": "Artisan's Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 7
+      },
+      {
+       "item_no": 57,
+       "item_no_name": "Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 8
+      },
+      {
+       "item_no": 9401,
+       "item_no_name": "Enhanced Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 8
+      },
+      {
+       "item_no": 9404,
+       "item_no_name": "Artisan's Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 8
+      },
+      {
+       "item_no": 9401,
+       "item_no_name": "Enhanced Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 9
+      },
+      {
+       "item_no": 9404,
+       "item_no_name": "Artisan's Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 9
+      },
+      {
+       "item_no": 9404,
+       "item_no_name": "Artisan's Pickaxe",
+       "item_no_description": "鉱脈から素材アイテムを採掘するために必要\r\n一定確率で消耗する",
+       "type_": 10
+      },
+      {
+       "item_no": 59,
+       "item_no_name": "Lockpick",
+       "item_no_description": "鍵付き宝箱を解錠するために必要\r\n一定確率で消耗する",
+       "type_": 12
+      },
+      {
+       "item_no": 9403,
+       "item_no_name": "Enhanced Lockpick",
+       "item_no_description": "鍵付き宝箱を解錠するために必要\r\n一定確率で消耗する",
+       "type_": 12
+      },
+      {
+       "item_no": 9406,
+       "item_no_name": "All-Purpose Lockpick",
+       "item_no_description": "鍵付き宝箱を解錠するために必要\r\n一定確率で消耗する",
+       "type_": 12
+      },
+      {
+       "item_no": 9403,
+       "item_no_name": "Enhanced Lockpick",
+       "item_no_description": "鍵付き宝箱を解錠するために必要\r\n一定確率で消耗する",
+       "type_": 13
+      },
+      {
+       "item_no": 9406,
+       "item_no_name": "All-Purpose Lockpick",
+       "item_no_description": "鍵付き宝箱を解錠するために必要\r\n一定確率で消耗する",
+       "type_": 13
+      },
+      {
+       "item_no": 9406,
+       "item_no_name": "All-Purpose Lockpick",
+       "item_no_description": "鍵付き宝箱を解錠するために必要\r\n一定確率で消耗する",
+       "type_": 14
+      }
+     ]
+    }
+   }
+  }
+ }
+}

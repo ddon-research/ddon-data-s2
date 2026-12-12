@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 122,
+     "stage_no_name": "Kingal Canyon",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [39.80652, 712.56714, -96373.94],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [39.807007, 712.5674, -96373.94],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [17751.143, -2918.4785, -41882.793],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-2232.8306, -5068.121, -53511.89],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [44397.92, -1702.4805, -47502.29],
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [35030.215, 378.89844, -53086.668],
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [45743.906, -332.20312, -73581.11],
+       "group_no": 0,
+       "unique_id": 6
+      },
+      {
+       "pos": [29746.822, 6708.8276, -94114.414],
+       "group_no": 0,
+       "unique_id": 7
+      },
+      {
+       "pos": [37479.62, 7577.906, -86021.81],
+       "group_no": 0,
+       "unique_id": 8
+      },
+      {
+       "pos": [-7330.7495, 5271.7383, -95174.92],
+       "group_no": 0,
+       "unique_id": 9
+      },
+      {
+       "pos": [-2232.8306, -5068.121, -53511.89],
+       "group_no": 0,
+       "unique_id": 10
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,691 @@
+{
+ "class": "rStaminaDecTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stamina_dec_tbl": {
+    "V5": {
+     "lists": [
+      {
+       "stamina_type": 0,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 0,
+       "c_type_name": "TYPE_ALWAYS",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": []
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 100.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 175.0
+        },
+        {
+         "stamina": 175.0
+        },
+        {
+         "stamina": 175.0
+        },
+        {
+         "stamina": 175.0
+        },
+        {
+         "stamina": 175.0
+        },
+        {
+         "stamina": 175.0
+        },
+        {
+         "stamina": 175.0
+        },
+        {
+         "stamina": 175.0
+        },
+        {
+         "stamina": 175.0
+        },
+        {
+         "stamina": 175.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        },
+        {
+         "stamina": 150.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        },
+        {
+         "stamina": 330.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 9,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 1,
+       "execute_type_name": "TYPE_RECOVERY",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 50.0
+        },
+        {
+         "stamina": 70.0
+        },
+        {
+         "stamina": 90.0
+        },
+        {
+         "stamina": 120.0
+        },
+        {
+         "stamina": 140.0
+        },
+        {
+         "stamina": 160.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 110.0
+        },
+        {
+         "stamina": 105.0
+        },
+        {
+         "stamina": 100.0
+        },
+        {
+         "stamina": 95.0
+        },
+        {
+         "stamina": 90.0
+        },
+        {
+         "stamina": 80.0
+        },
+        {
+         "stamina": 75.0
+        },
+        {
+         "stamina": 70.0
+        },
+        {
+         "stamina": 65.0
+        },
+        {
+         "stamina": 60.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        },
+        {
+         "stamina": 250.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 40.0
+        },
+        {
+         "stamina": 40.0
+        },
+        {
+         "stamina": 40.0
+        },
+        {
+         "stamina": 40.0
+        },
+        {
+         "stamina": 40.0
+        },
+        {
+         "stamina": 40.0
+        },
+        {
+         "stamina": 40.0
+        },
+        {
+         "stamina": 40.0
+        },
+        {
+         "stamina": 40.0
+        },
+        {
+         "stamina": 40.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 430.0
+        },
+        {
+         "stamina": 430.0
+        },
+        {
+         "stamina": 430.0
+        },
+        {
+         "stamina": 430.0
+        },
+        {
+         "stamina": 430.0
+        },
+        {
+         "stamina": 430.0
+        },
+        {
+         "stamina": 430.0
+        },
+        {
+         "stamina": 430.0
+        },
+        {
+         "stamina": 430.0
+        },
+        {
+         "stamina": 430.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 3,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 35.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 270.0
+        },
+        {
+         "stamina": 270.0
+        },
+        {
+         "stamina": 270.0
+        },
+        {
+         "stamina": 270.0
+        },
+        {
+         "stamina": 270.0
+        },
+        {
+         "stamina": 270.0
+        },
+        {
+         "stamina": 270.0
+        },
+        {
+         "stamina": 270.0
+        },
+        {
+         "stamina": 270.0
+        },
+        {
+         "stamina": 270.0
+        }
+       ]
+      },
+      {
+       "stamina_type": 2,
+       "value_type": 0,
+       "value_type_name": "TYPE_REAL",
+       "c_type": 1,
+       "c_type_name": "TYPE_ONE_TIME",
+       "execute_type": 0,
+       "execute_type_name": "TYPE_DECREASE",
+       "params": [
+        {
+         "stamina": 0.0
+        },
+        {
+         "stamina": 350.0
+        },
+        {
+         "stamina": 350.0
+        },
+        {
+         "stamina": 350.0
+        },
+        {
+         "stamina": 350.0
+        },
+        {
+         "stamina": 350.0
+        },
+        {
+         "stamina": 350.0
+        },
+        {
+         "stamina": 350.0
+        },
+        {
+         "stamina": 350.0
+        },
+        {
+         "stamina": 350.0
+        },
+        {
+         "stamina": 350.0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

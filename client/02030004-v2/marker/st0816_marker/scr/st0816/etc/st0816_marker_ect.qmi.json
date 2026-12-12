@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 816,
+     "stage_no_name": "侵鬼の洞穴〈417〉",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [-636.4086, -151.07782, -9129.041],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2502.8386, -66.78894, -62063.766],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1598.9694, 805.80225, -71795.44],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-911.7817, -97.1344, -23290.234],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3888.3647, -420.7574, -32267.295],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [569.719, -93.34119, -49691.26],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [2139.2546, 19.941895, -71301.61],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-287.69244, -137.00513, -39175.836],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [3120.7764, 1160.5391, -9740.214],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

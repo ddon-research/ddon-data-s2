@@ -1,0 +1,43 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 572,
+     "stage_no_name": "The Third Ark",
+     "info_list": [
+      {
+       "pos": [135.04819, -1800.0, -29506.836],
+       "group_no": 5,
+       "unique_id": 7
+      },
+      {
+       "pos": [-148.17865, -1800.0, -29711.184],
+       "group_no": 5,
+       "unique_id": 506
+      },
+      {
+       "pos": [-240.135, -1800.0, -29617.68],
+       "group_no": 5,
+       "unique_id": 1019
+      },
+      {
+       "pos": [-172.20296, -4500.0, -74116.28],
+       "group_no": 6,
+       "unique_id": 5
+      },
+      {
+       "pos": [96.27906, -4500.0, -74143.86],
+       "group_no": 6,
+       "unique_id": 7
+      }
+     ]
+    }
+   }
+  }
+ }
+}

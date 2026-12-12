@@ -1,0 +1,75 @@
+{
+ "class": "rDungeonMarker",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "dungeon_marker": {
+    "V1": {
+     "warp_stage_no": 830,
+     "warp_stage_no_name": "Ancient Underground Channels",
+     "warp_stage_no_area_name": "Zandora Wastelands",
+     "warp_info_list": [
+      {
+       "group_no": 0,
+       "target_stage_no": 840,
+       "target_stage_no_name": "Pit of Screams",
+       "target_stage_no_area_name": "Zandora Wastelands",
+       "target_group_no": 1,
+       "pos_index": [
+        {
+         "index": 0
+        }
+       ]
+      },
+      {
+       "group_no": 0,
+       "target_stage_no": 830,
+       "target_stage_no_name": "Ancient Underground Channels",
+       "target_stage_no_area_name": "Zandora Wastelands",
+       "target_group_no": -1,
+       "pos_index": [
+        {
+         "index": 0
+        }
+       ]
+      },
+      {
+       "group_no": 1,
+       "target_stage_no": 840,
+       "target_stage_no_name": "Pit of Screams",
+       "target_stage_no_area_name": "Zandora Wastelands",
+       "target_group_no": 0,
+       "pos_index": [
+        {
+         "index": 1
+        }
+       ]
+      },
+      {
+       "group_no": 1,
+       "target_stage_no": 830,
+       "target_stage_no_name": "Ancient Underground Channels",
+       "target_stage_no_area_name": "Zandora Wastelands",
+       "target_group_no": -1,
+       "pos_index": [
+        {
+         "index": 1
+        }
+       ]
+      }
+     ],
+     "position_list": [
+      {
+       "pos": [1588.0, -185.0, -24954.0]
+      },
+      {
+       "pos": [-287.0, -15.0, -36253.0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

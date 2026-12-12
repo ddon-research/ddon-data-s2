@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\05_title\\capcom_NOMIP",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\05_title\\MTfw_NOMIP",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\05_title\\COG_logo_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\05_title\\copy_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\05_title\\caplogo",
+   "type_id": 580158356,
+   "quality": 2
+  }
+ ]
+}

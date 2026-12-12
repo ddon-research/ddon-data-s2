@@ -1,0 +1,49 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 203,
+     "stage_no_name": "Cave Harbor",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [1100.052, 1012.05597, 777.6142],
+       "group_no": 0,
+       "unique_id": 1038
+      },
+      {
+       "pos": [2821.4597, 256.2531, -408.31665],
+       "group_no": 0,
+       "unique_id": 1039
+      },
+      {
+       "pos": [-788.5956, 231.70076, 988.8609],
+       "group_no": 0,
+       "unique_id": 1036
+      },
+      {
+       "pos": [527.4171, 203.9699, 1604.5634],
+       "group_no": 0,
+       "unique_id": 1035
+      },
+      {
+       "pos": [6953.078, 223.63412, 2070.6687],
+       "group_no": 0,
+       "unique_id": 1037
+      },
+      {
+       "pos": [744.3626, 256.25314, -139.60352],
+       "group_no": 1,
+       "unique_id": 548
+      }
+     ]
+    }
+   }
+  }
+ }
+}

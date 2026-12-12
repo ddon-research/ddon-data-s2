@@ -1,0 +1,632 @@
+{
+ "class": "rHumanEnemyCustomSkill",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "human_enemy_custom_skill": {
+    "V3": {
+     "records": [
+      {
+       "id": 1,
+       "custom_skill0": 2,
+       "custom_skill1": 1,
+       "custom_skill2": 8,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 3,
+       "custom_level3": 0
+      },
+      {
+       "id": 2,
+       "custom_skill0": 2,
+       "custom_skill1": 4,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 4,
+       "custom_skill0": 2,
+       "custom_skill1": 1,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 5,
+       "custom_skill0": 0,
+       "custom_skill1": 0,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 0,
+       "custom_level1": 0,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 6,
+       "custom_skill0": 1,
+       "custom_skill1": 0,
+       "custom_skill2": 5,
+       "custom_skill3": 4,
+       "custom_level0": 3,
+       "custom_level1": 0,
+       "custom_level2": 3,
+       "custom_level3": 3
+      },
+      {
+       "id": 7,
+       "custom_skill0": 4,
+       "custom_skill1": 2,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 8,
+       "custom_skill0": 1,
+       "custom_skill1": 3,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 9,
+       "custom_skill0": 2,
+       "custom_skill1": 1,
+       "custom_skill2": 8,
+       "custom_skill3": 6,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 5
+      },
+      {
+       "id": 10,
+       "custom_skill0": 2,
+       "custom_skill1": 4,
+       "custom_skill2": 3,
+       "custom_skill3": 5,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 5
+      },
+      {
+       "id": 11,
+       "custom_skill0": 2,
+       "custom_skill1": 8,
+       "custom_skill2": 1,
+       "custom_skill3": 5,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 5
+      },
+      {
+       "id": 12,
+       "custom_skill0": 2,
+       "custom_skill1": 0,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 0,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 13,
+       "custom_skill0": 1,
+       "custom_skill1": 6,
+       "custom_skill2": 5,
+       "custom_skill3": 4,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 5
+      },
+      {
+       "id": 14,
+       "custom_skill0": 4,
+       "custom_skill1": 8,
+       "custom_skill2": 2,
+       "custom_skill3": 5,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 5
+      },
+      {
+       "id": 15,
+       "custom_skill0": 1,
+       "custom_skill1": 3,
+       "custom_skill2": 5,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 0
+      },
+      {
+       "id": 16,
+       "custom_skill0": 9,
+       "custom_skill1": 1,
+       "custom_skill2": 8,
+       "custom_skill3": 6,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 7
+      },
+      {
+       "id": 17,
+       "custom_skill0": 9,
+       "custom_skill1": 10,
+       "custom_skill2": 3,
+       "custom_skill3": 5,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 7
+      },
+      {
+       "id": 18,
+       "custom_skill0": 2,
+       "custom_skill1": 8,
+       "custom_skill2": 1,
+       "custom_skill3": 5,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 7
+      },
+      {
+       "id": 19,
+       "custom_skill0": 1,
+       "custom_skill1": 7,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 20,
+       "custom_skill0": 1,
+       "custom_skill1": 6,
+       "custom_skill2": 5,
+       "custom_skill3": 8,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 7
+      },
+      {
+       "id": 21,
+       "custom_skill0": 5,
+       "custom_skill1": 8,
+       "custom_skill2": 6,
+       "custom_skill3": 2,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 0
+      },
+      {
+       "id": 22,
+       "custom_skill0": 6,
+       "custom_skill1": 5,
+       "custom_skill2": 3,
+       "custom_skill3": 4,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 7
+      },
+      {
+       "id": 23,
+       "custom_skill0": 3,
+       "custom_skill1": 5,
+       "custom_skill2": 8,
+       "custom_skill3": 0,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 10,
+       "custom_level3": 0
+      },
+      {
+       "id": 24,
+       "custom_skill0": 0,
+       "custom_skill1": 0,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 0,
+       "custom_level1": 0,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 25,
+       "custom_skill0": 1,
+       "custom_skill1": 8,
+       "custom_skill2": 6,
+       "custom_skill3": 7,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 7
+      },
+      {
+       "id": 26,
+       "custom_skill0": 8,
+       "custom_skill1": 1,
+       "custom_skill2": 5,
+       "custom_skill3": 4,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 7
+      },
+      {
+       "id": 27,
+       "custom_skill0": 2,
+       "custom_skill1": 7,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 28,
+       "custom_skill0": 4,
+       "custom_skill1": 8,
+       "custom_skill2": 6,
+       "custom_skill3": 2,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 7
+      },
+      {
+       "id": 29,
+       "custom_skill0": 10,
+       "custom_skill1": 5,
+       "custom_skill2": 3,
+       "custom_skill3": 4,
+       "custom_level0": 7,
+       "custom_level1": 7,
+       "custom_level2": 7,
+       "custom_level3": 7
+      },
+      {
+       "id": 30,
+       "custom_skill0": 0,
+       "custom_skill1": 0,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 0,
+       "custom_level1": 0,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 31,
+       "custom_skill0": 8,
+       "custom_skill1": 1,
+       "custom_skill2": 5,
+       "custom_skill3": 4,
+       "custom_level0": 10,
+       "custom_level1": 10,
+       "custom_level2": 10,
+       "custom_level3": 10
+      },
+      {
+       "id": 32,
+       "custom_skill0": 4,
+       "custom_skill1": 7,
+       "custom_skill2": 8,
+       "custom_skill3": 5,
+       "custom_level0": 10,
+       "custom_level1": 10,
+       "custom_level2": 10,
+       "custom_level3": 10
+      },
+      {
+       "id": 33,
+       "custom_skill0": 12,
+       "custom_skill1": 1,
+       "custom_skill2": 11,
+       "custom_skill3": 6,
+       "custom_level0": 10,
+       "custom_level1": 10,
+       "custom_level2": 10,
+       "custom_level3": 10
+      },
+      {
+       "id": 34,
+       "custom_skill0": 1,
+       "custom_skill1": 8,
+       "custom_skill2": 8,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 3,
+       "custom_level3": 0
+      },
+      {
+       "id": 35,
+       "custom_skill0": 1,
+       "custom_skill1": 4,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 36,
+       "custom_skill0": 8,
+       "custom_skill1": 1,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 37,
+       "custom_skill0": 0,
+       "custom_skill1": 0,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 0,
+       "custom_level1": 0,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 38,
+       "custom_skill0": 6,
+       "custom_skill1": 4,
+       "custom_skill2": 8,
+       "custom_skill3": 5,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 3,
+       "custom_level3": 3
+      },
+      {
+       "id": 39,
+       "custom_skill0": 4,
+       "custom_skill1": 8,
+       "custom_skill2": 6,
+       "custom_skill3": 2,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 3,
+       "custom_level3": 3
+      },
+      {
+       "id": 40,
+       "custom_skill0": 5,
+       "custom_skill1": 3,
+       "custom_skill2": 4,
+       "custom_skill3": 6,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 3,
+       "custom_level3": 3
+      },
+      {
+       "id": 41,
+       "custom_skill0": 5,
+       "custom_skill1": 8,
+       "custom_skill2": 3,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 10,
+       "custom_level2": 3,
+       "custom_level3": 0
+      },
+      {
+       "id": 42,
+       "custom_skill0": 0,
+       "custom_skill1": 0,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 0,
+       "custom_level1": 0,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 43,
+       "custom_skill0": 1,
+       "custom_skill1": 2,
+       "custom_skill2": 8,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 3,
+       "custom_level3": 0
+      },
+      {
+       "id": 44,
+       "custom_skill0": 2,
+       "custom_skill1": 4,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 45,
+       "custom_skill0": 1,
+       "custom_skill1": 2,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 46,
+       "custom_skill0": 0,
+       "custom_skill1": 0,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 0,
+       "custom_level1": 0,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 47,
+       "custom_skill0": 1,
+       "custom_skill1": 5,
+       "custom_skill2": 4,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 3,
+       "custom_level3": 0
+      },
+      {
+       "id": 48,
+       "custom_skill0": 4,
+       "custom_skill1": 2,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 49,
+       "custom_skill0": 1,
+       "custom_skill1": 3,
+       "custom_skill2": 5,
+       "custom_skill3": 0,
+       "custom_level0": 3,
+       "custom_level1": 3,
+       "custom_level2": 3,
+       "custom_level3": 0
+      },
+      {
+       "id": 50,
+       "custom_skill0": 2,
+       "custom_skill1": 6,
+       "custom_skill2": 1,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 0
+      },
+      {
+       "id": 51,
+       "custom_skill0": 9,
+       "custom_skill1": 2,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 52,
+       "custom_skill0": 1,
+       "custom_skill1": 2,
+       "custom_skill2": 5,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 0
+      },
+      {
+       "id": 53,
+       "custom_skill0": 1,
+       "custom_skill1": 7,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 54,
+       "custom_skill0": 6,
+       "custom_skill1": 5,
+       "custom_skill2": 1,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 0
+      },
+      {
+       "id": 55,
+       "custom_skill0": 4,
+       "custom_skill1": 2,
+       "custom_skill2": 8,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 0
+      },
+      {
+       "id": 56,
+       "custom_skill0": 3,
+       "custom_skill1": 1,
+       "custom_skill2": 0,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 0,
+       "custom_level3": 0
+      },
+      {
+       "id": 57,
+       "custom_skill0": 3,
+       "custom_skill1": 5,
+       "custom_skill2": 8,
+       "custom_skill3": 0,
+       "custom_level0": 5,
+       "custom_level1": 5,
+       "custom_level2": 5,
+       "custom_level3": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

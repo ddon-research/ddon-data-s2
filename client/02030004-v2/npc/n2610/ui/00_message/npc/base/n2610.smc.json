@@ -1,0 +1,100 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 16916,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 19783,
+       "start_quest_id": 20170,
+       "start_quest_id_name": "The Village of Soldiers",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20180,
+       "end_quest_id_name": "Homecoming",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 19784,
+       "start_quest_id": 20170,
+       "start_quest_id_name": "The Village of Soldiers",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20180,
+       "end_quest_id_name": "Homecoming",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 21064,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 21065,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17888,
+       "start_quest_id": 20180,
+       "start_quest_id_name": "Homecoming",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20190,
+       "end_quest_id_name": "Gallant Footsteps",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17889,
+       "start_quest_id": 20190,
+       "start_quest_id_name": "Gallant Footsteps",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20200,
+       "end_quest_id_name": "The Darkness of the Heart",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 17890,
+       "start_quest_id": 20200,
+       "start_quest_id_name": "The Darkness of the Heart",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20210,
+       "end_quest_id_name": "The Spirit Land",
+       "is_end_quest_id_start": true
+      },
+      {
+       "group_serial": 17918,
+       "start_quest_id": 20210,
+       "start_quest_id_name": "The Spirit Land",
+       "is_start_quest_id_start": true,
+       "end_quest_id": 20210,
+       "end_quest_id_name": "The Spirit Land",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17917,
+       "start_quest_id": 20240,
+       "start_quest_id_name": "Reason and Bonds",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20250,
+       "end_quest_id_name": "The New Generation",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 884,
+     "stage_no_name": "Valtable Hall",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-25.127037, 4362.0293, -16339.221],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-127.466576, 8971.779, -42213.598],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-348.55673, 4707.4746, -28422.137],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-50.989227, 1031.0223, -2861.7373],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4533.8066, 20865.111, -96523.06],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1883.2548, 19783.361, -92681.67],
+       "group_no": 15,
+       "unique_id": 0
+      },
+      {
+       "pos": [553.9666, 20849.002, -100311.695],
+       "group_no": 16,
+       "unique_id": 0
+      },
+      {
+       "pos": [1599.7716, 14969.955, -68596.09],
+       "group_no": 18,
+       "unique_id": 0
+      },
+      {
+       "pos": [55.7108, 15510.541, -76640.055],
+       "group_no": 19,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4.445058, 16926.45, -83920.5],
+       "group_no": 20,
+       "unique_id": 0
+      },
+      {
+       "pos": [-159.72852, 7699.912, -54897.742],
+       "group_no": 21,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 381,
+     "stage_no_name": "Sleeping Wolf Inn",
+     "stage_no_area_name": "Northern Betland Plains",
+     "info_list": [
+      {
+       "pos": [139.10565, 3.423462, -1055.374],
+       "group_no": 0,
+       "unique_id": 1700
+      },
+      {
+       "pos": [1754.7175, -490.5144, 83.62544],
+       "group_no": 0,
+       "unique_id": 1708
+      },
+      {
+       "pos": [798.0021, -958.56024, -1687.3698],
+       "group_no": 0,
+       "unique_id": 1701
+      },
+      {
+       "pos": [973.30835, -962.8928, -885.283],
+       "group_no": 0,
+       "unique_id": 1705
+      },
+      {
+       "pos": [-272.42694, -5.034119, -839.2947],
+       "group_no": 0,
+       "unique_id": 1706
+      },
+      {
+       "pos": [418.84933, -962.8928, -806.58496],
+       "group_no": 1,
+       "unique_id": 8054
+      },
+      {
+       "pos": [-201.87045, -952.66614, -795.00745],
+       "group_no": 1,
+       "unique_id": 8055
+      }
+     ]
+    }
+   }
+  }
+ }
+}

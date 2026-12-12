@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 722,
+     "stage_no_name": "Groaning Old Well",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [486.36157, -997.5117, -6801.392],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [486.36157, -997.5117, -4955.77],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

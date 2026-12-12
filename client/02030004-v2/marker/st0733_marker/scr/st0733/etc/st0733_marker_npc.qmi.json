@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 733,
+     "stage_no_name": "冥き大地下墓地〈293〉",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-290.60992, 595.4953, -1066.5514],
+       "group_no": 0,
+       "unique_id": 12
+      },
+      {
+       "pos": [-154.28143, 600.0, -519.13855],
+       "group_no": 0,
+       "unique_id": 6100
+      },
+      {
+       "pos": [-172.4084, 762.5, -35.37494],
+       "group_no": 0,
+       "unique_id": 6101
+      },
+      {
+       "pos": [-83.80571, 762.5, 62.052887],
+       "group_no": 0,
+       "unique_id": 6102
+      },
+      {
+       "pos": [6.394756, 712.4637, -226.37497],
+       "group_no": 0,
+       "unique_id": 6103
+      }
+     ]
+    }
+   }
+  }
+ }
+}

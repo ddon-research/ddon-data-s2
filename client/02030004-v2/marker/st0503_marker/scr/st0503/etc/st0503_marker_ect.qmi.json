@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 503,
+     "stage_no_name": "Small Cave Tombs",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [367.74683, -504.65814, -3618.1501],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [55.71335, -1400.0, -11515.609],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2092.8984, -1187.4707, -14030.047],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [697.4347, -1822.7039, -21839.66],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4594.3545, -1800.0, -29786.34],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [2107.1765, -1800.0, -23569.088],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2535.7913, -2206.414, -29585.182],
+       "group_no": 6,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

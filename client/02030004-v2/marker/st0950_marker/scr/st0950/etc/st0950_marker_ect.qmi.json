@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 950,
+     "stage_no_name": "Sauzanel Infected Woods",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [-7410.121, 394.70807, 7796.2397],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-5428.255, -496.2204, -732.73346],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [6299.943, 152.75671, 10899.232],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [6539.5405, 1244.3656, -1751.2587],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-5086.198, -62.45752, -15721.908],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-12092.512, -336.41693, -6781.7676],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [6539.5405, 1244.3655, -1751.2587],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [2621.794, 1344.5576, -4868.3965],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [12547.01, -538.75, 4089.1345],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

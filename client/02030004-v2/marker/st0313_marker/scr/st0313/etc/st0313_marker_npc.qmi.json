@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 313,
+     "stage_no_name": "Yanks' Weapon Shop",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [230.655, 27.903625, -291.18427],
+       "group_no": 0,
+       "unique_id": 1401
+      },
+      {
+       "pos": [-381.2435, 14.240112, 260.7427],
+       "group_no": 1,
+       "unique_id": 8015
+      }
+     ]
+    }
+   }
+  }
+ }
+}

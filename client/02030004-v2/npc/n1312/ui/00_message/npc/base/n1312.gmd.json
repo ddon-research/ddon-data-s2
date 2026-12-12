@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ああ、何だ？",
+      "この間の大水で橋が壊れしまってな\r\nミスリウ森林方面に用があるなら\r\n今は別の道をいくしかないな",
+      "テル村のすぐ西にある《狩人の抜け穴》\r\nという洞窟を通れば\r\n《ポーン郷》や《リンウッド》へ行くことができるぞ",
+      "どうにも、木の橋は大水に弱いなぁ\r\n流されたら修理も一苦労だよ",
+      "ここはたまに森の魔物も出るんだ\r\nお前も注意しろよ",
+      "石の橋ならちょっとやそっとじゃ\r\n壊れないだろうになぁ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "白竜様は休養中である\r\nむやみに触れる、用もなく話しかけるなど\r\n無礼は慎むように",
+      "だから、私語は慎むように",
+      "謁見の間では、くれぐれも騒がぬように",
+      "私語は慎むように"
+     ]
+    }
+   }
+  }
+ }
+}

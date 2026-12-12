@@ -1,0 +1,89 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 801,
+     "stage_no_name": "Expedition Garrison",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [-3863.8845, 0.684052, -8475.411],
+       "group_no": 203,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3762.8545, 0.68399, -8574.114],
+       "group_no": 204,
+       "unique_id": 0
+      },
+      {
+       "pos": [-376.89935, 0.593506, -2804.2314],
+       "group_no": 205,
+       "unique_id": 0
+      },
+      {
+       "pos": [-482.45007, 0.689178, -1356.8828],
+       "group_no": 206,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4508.361, 0.369904, -8239.201],
+       "group_no": 207,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4596.319, 0.0, -8414.65],
+       "group_no": 208,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4625.487, 0.457275, -8615.678],
+       "group_no": 209,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3863.8845, 0.684052, -8475.411],
+       "group_no": 210,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3762.8545, 0.68399, -8574.114],
+       "group_no": 211,
+       "unique_id": 0
+      },
+      {
+       "pos": [-376.89935, 0.593506, -2804.2314],
+       "group_no": 212,
+       "unique_id": 0
+      },
+      {
+       "pos": [-482.45007, 0.689178, -1356.8828],
+       "group_no": 213,
+       "unique_id": 0
+      },
+      {
+       "pos": [-964.6127, 1.278076, -2022.0446],
+       "group_no": 214,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4596.319, 0.0, -8414.65],
+       "group_no": 215,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4625.487, 0.457275, -8615.678],
+       "group_no": 216,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "class": "rJobTutorialQuestList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "job_tutorial_quest_list": {
+    "V1": {
+     "job_tutorial_list": [
+      {
+       "quest_id": 60000001,
+       "quest_id_name": "Fighter Tactics Trial: Break Attack"
+      },
+      {
+       "quest_id": 60000003,
+       "quest_id_name": "Fighter Tactics Trial: A Stubborn Shield"
+      },
+      {
+       "quest_id": 60000004,
+       "quest_id_name": "Priest Tactics Trial: Purification"
+      },
+      {
+       "quest_id": 60000005,
+       "quest_id_name": "Seeker Tactics Trial: A Whirlwind"
+      },
+      {
+       "quest_id": 60000006,
+       "quest_id_name": "Shield Sage Tactics Trial: A Magick Shield"
+      },
+      {
+       "quest_id": 60000007,
+       "quest_id_name": "Hunter Tactics Trial: An Ambushing Bow"
+      },
+      {
+       "quest_id": 60000008,
+       "quest_id_name": "Sorcer Tactics Trial: A Magick Attack"
+      },
+      {
+       "quest_id": 60000009,
+       "quest_id_name": "Element Archer Tactics Trial: A Magick Bow"
+      },
+      {
+       "quest_id": 60000010,
+       "quest_id_name": "Warrior Tactics Trial: A Strong Sword"
+      },
+      {
+       "quest_id": 60000017,
+       "quest_id_name": "Priest Tactics Trial: Break Attack"
+      },
+      {
+       "quest_id": 60000018,
+       "quest_id_name": "Shield Sage Tactics Trial: Break Attack"
+      },
+      {
+       "quest_id": 60000019,
+       "quest_id_name": "Hunter Tactics Trial: Break Attack"
+      },
+      {
+       "quest_id": 60000011,
+       "quest_id_name": "Alchemist Tactics Trial: Alchemy"
+      },
+      {
+       "quest_id": 60200050,
+       "quest_id_name": "Spirit Lancer Tactics Trial: A Spirit Lance"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

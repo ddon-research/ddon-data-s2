@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 952,
+     "stage_no_name": "ディプニエ大侵林〈404〉",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [9234.732, 2158.0664, -12226.265],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-11094.816, -384.02783, -6404.576],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-18203.889, -1402.2047, -17729.707],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [9564.892, 1101.2441, 2065.037],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [963.9373, 1461.862, -16493.613],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-5640.782, -1033.1162, -15917.482],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-9826.99, 1602.5945, -16040.0625],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [14749.03, -722.71387, 3325.394],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-11094.816, -384.02783, -6404.576],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

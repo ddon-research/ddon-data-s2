@@ -1,0 +1,336 @@
+{
+ "class": "rPlayerExpTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "player_exp_table": {
+    "V2": {
+     "records": [
+      {
+       "need_exp": 0,
+       "gain_job_point": 0
+      },
+      {
+       "need_exp": 300,
+       "gain_job_point": 200
+      },
+      {
+       "need_exp": 800,
+       "gain_job_point": 200
+      },
+      {
+       "need_exp": 1600,
+       "gain_job_point": 300
+      },
+      {
+       "need_exp": 2800,
+       "gain_job_point": 300
+      },
+      {
+       "need_exp": 4500,
+       "gain_job_point": 400
+      },
+      {
+       "need_exp": 6800,
+       "gain_job_point": 400
+      },
+      {
+       "need_exp": 9800,
+       "gain_job_point": 500
+      },
+      {
+       "need_exp": 13600,
+       "gain_job_point": 600
+      },
+      {
+       "need_exp": 18300,
+       "gain_job_point": 700
+      },
+      {
+       "need_exp": 24000,
+       "gain_job_point": 700
+      },
+      {
+       "need_exp": 30800,
+       "gain_job_point": 800
+      },
+      {
+       "need_exp": 38800,
+       "gain_job_point": 1000
+      },
+      {
+       "need_exp": 48100,
+       "gain_job_point": 1200
+      },
+      {
+       "need_exp": 58800,
+       "gain_job_point": 1400
+      },
+      {
+       "need_exp": 71000,
+       "gain_job_point": 1600
+      },
+      {
+       "need_exp": 84800,
+       "gain_job_point": 1800
+      },
+      {
+       "need_exp": 100300,
+       "gain_job_point": 2000
+      },
+      {
+       "need_exp": 117600,
+       "gain_job_point": 2300
+      },
+      {
+       "need_exp": 136800,
+       "gain_job_point": 2600
+      },
+      {
+       "need_exp": 158000,
+       "gain_job_point": 2900
+      },
+      {
+       "need_exp": 181300,
+       "gain_job_point": 3300
+      },
+      {
+       "need_exp": 206800,
+       "gain_job_point": 3500
+      },
+      {
+       "need_exp": 234600,
+       "gain_job_point": 3800
+      },
+      {
+       "need_exp": 264800,
+       "gain_job_point": 3800
+      },
+      {
+       "need_exp": 297500,
+       "gain_job_point": 4000
+      },
+      {
+       "need_exp": 332800,
+       "gain_job_point": 4000
+      },
+      {
+       "need_exp": 370800,
+       "gain_job_point": 4500
+      },
+      {
+       "need_exp": 411600,
+       "gain_job_point": 4500
+      },
+      {
+       "need_exp": 455300,
+       "gain_job_point": 5000
+      },
+      {
+       "need_exp": 502000,
+       "gain_job_point": 5000
+      },
+      {
+       "need_exp": 551800,
+       "gain_job_point": 5500
+      },
+      {
+       "need_exp": 604800,
+       "gain_job_point": 5800
+      },
+      {
+       "need_exp": 661100,
+       "gain_job_point": 5800
+      },
+      {
+       "need_exp": 720800,
+       "gain_job_point": 6500
+      },
+      {
+       "need_exp": 784000,
+       "gain_job_point": 6500
+      },
+      {
+       "need_exp": 850800,
+       "gain_job_point": 6800
+      },
+      {
+       "need_exp": 921300,
+       "gain_job_point": 6800
+      },
+      {
+       "need_exp": 995600,
+       "gain_job_point": 8000
+      },
+      {
+       "need_exp": 1073800,
+       "gain_job_point": 8000
+      },
+      {
+       "need_exp": 1226300,
+       "gain_job_point": 9000
+      },
+      {
+       "need_exp": 1413400,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 1623400,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 1858700,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 2121900,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 2389600,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 2661900,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 2938900,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 3220700,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 3507400,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 3799100,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 4095900,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 4397900,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 4705200,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 5017900,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 5336100,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 5659900,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 5989400,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 6324700,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 6665900,
+       "gain_job_point": 10000
+      },
+      {
+       "need_exp": 7422500,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 8185200,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 8954100,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 9729300,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 10510900,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 11299000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 12284000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 13369000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 14554000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 15889000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 17424000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 19159000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 21094000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 23279000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 25714000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 28449000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 31484000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 34819000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 38504000,
+       "gain_job_point": 20000
+      },
+      {
+       "need_exp": 42539000,
+       "gain_job_point": 20000
+      }
+     ]
+    }
+   }
+  }
+ }
+}

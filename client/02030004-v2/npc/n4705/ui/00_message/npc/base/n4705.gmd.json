@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者さんにゃ\r\n常日頃から世話になってるね",
+      "まぁ必要なものがあれば買ってってくれ",
+      "アクセサリーはつけているかい？\r\nおっと、お洒落の話だけじゃないよ",
+      "指輪やピアスを身に付ければ\r\n心身にもいい影響がある\r\n興味があれば見ていってくれ",
+      "この神殿は人も物も集まるな\r\nとくに重大任務が発布される時は\r\n俺達商人にとっちゃ、かきいれ時さ",
+      "おお、いらっしゃい！\r\nぜひ見ていってくれ\r\n役に立つ商品を揃えているつもりだよ"
+     ]
+    }
+   }
+  }
+ }
+}

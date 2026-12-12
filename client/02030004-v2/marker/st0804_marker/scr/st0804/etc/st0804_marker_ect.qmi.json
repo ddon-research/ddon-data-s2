@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 804,
+     "stage_no_name": "Picturesque Grotto",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [-654.2746, -176.8728, -5562.8843],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1638.501, -64.170715, -12560.591],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [200.09854, -622.8699, -19632.076],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [3278.1184, -153.91833, -27132.787],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2861.7622, -335.59253, -27976.94],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [2005.0764, -734.9934, -35559.29],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2691.792, -159.02979, -39676.723],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-614.0814, -1284.3296, -48506.28],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [4963.7783, -1908.1643, -52004.695],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [3278.1184, -153.91833, -27132.787],
+       "group_no": 11,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

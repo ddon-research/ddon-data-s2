@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "同行者を探したいなら手を貸そう",
+      "遺跡には近寄るなよ\r\n村の者にはよく言い聞かせてある\r\n異国の覚者とて例外ではない",
+      "自分が異国から来たからといって\r\nここの掟を軽んじないことだ",
+      "遺跡に近づく者あらば災いが起こる――\r\nそう言い伝えられているのだ",
+      "先人の知恵を無視して\r\n村の平穏は無い"
+     ]
+    }
+   }
+  }
+ }
+}

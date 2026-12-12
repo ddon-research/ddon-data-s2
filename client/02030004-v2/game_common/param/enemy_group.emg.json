@@ -1,0 +1,3817 @@
+{
+ "class": "rEnemyGroup",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_group": {
+    "V1": {
+     "records": [
+      {
+       "enemy_group_id": 1,
+       "enemy_group_id_name": "Goblin",
+       "msg_index": 0,
+       "msg_index_text": "Goblin",
+       "em_list": [
+        {
+         "em_id": 65792,
+         "em_id_name": "Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 2,
+       "enemy_group_id_name": "Goblin Fighter",
+       "msg_index": 1,
+       "msg_index_text": "Goblin Fighter",
+       "em_list": [
+        {
+         "em_id": 65793,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544784,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544785,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544786,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544787,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544788,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544789,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544790,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544791,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544792,
+         "em_id_name": "Goblin Fighter"
+        },
+        {
+         "em_id": 544793,
+         "em_id_name": "Goblin Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 3,
+       "enemy_group_id_name": "Shield Goblin",
+       "msg_index": 2,
+       "msg_index_text": "Shield Goblin",
+       "em_list": [
+        {
+         "em_id": 65794,
+         "em_id_name": "Shield Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 4,
+       "enemy_group_id_name": "Sling Goblin",
+       "msg_index": 3,
+       "msg_index_text": "Sling Goblin",
+       "em_list": [
+        {
+         "em_id": 65795,
+         "em_id_name": "Sling Goblin"
+        },
+        {
+         "em_id": 65797,
+         "em_id_name": "Sling Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 5,
+       "enemy_group_id_name": "Goblin Leader",
+       "msg_index": 4,
+       "msg_index_text": "Goblin Leader",
+       "em_list": [
+        {
+         "em_id": 65796,
+         "em_id_name": "Goblin Leader"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 6,
+       "enemy_group_id_name": "Hobgoblin",
+       "msg_index": 5,
+       "msg_index_text": "Hobgoblin",
+       "em_list": [
+        {
+         "em_id": 65808,
+         "em_id_name": "Hobgoblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 7,
+       "enemy_group_id_name": "Hobgoblin Fighter",
+       "msg_index": 6,
+       "msg_index_text": "Hobgoblin Fighter",
+       "em_list": [
+        {
+         "em_id": 65809,
+         "em_id_name": "Hobgoblin Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 8,
+       "enemy_group_id_name": "Sling Hobgoblin",
+       "msg_index": 7,
+       "msg_index_text": "Sling Hobgoblin",
+       "em_list": [
+        {
+         "em_id": 65810,
+         "em_id_name": "Sling Hobgoblin"
+        },
+        {
+         "em_id": 65812,
+         "em_id_name": "Sling Hobgoblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 9,
+       "enemy_group_id_name": "Hobgoblin Leader",
+       "msg_index": 8,
+       "msg_index_text": "Hobgoblin Leader",
+       "em_list": [
+        {
+         "em_id": 65811,
+         "em_id_name": "Hobgoblin Leader"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 10,
+       "enemy_group_id_name": "Gigant Machina",
+       "msg_index": 9,
+       "msg_index_text": "Gigant Machina",
+       "em_list": [
+        {
+         "em_id": 88144,
+         "em_id_name": "Gigant Machina"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 11,
+       "enemy_group_id_name": "Mogok",
+       "msg_index": 10,
+       "msg_index_text": "Mogok",
+       "em_list": [
+        {
+         "em_id": 88128,
+         "em_id_name": "Mogok"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 12,
+       "enemy_group_id_name": "General Orc",
+       "msg_index": 11,
+       "msg_index_text": "General Orc",
+       "em_list": [
+        {
+         "em_id": 88112,
+         "em_id_name": "General Orc"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 13,
+       "enemy_group_id_name": "Captain Orc",
+       "msg_index": 12,
+       "msg_index_text": "Captain Orc",
+       "em_list": [
+        {
+         "em_id": 88096,
+         "em_id_name": "Captain Orc"
+        },
+        {
+         "em_id": 544772,
+         "em_id_name": "Captain Orc"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 14,
+       "enemy_group_id_name": "Orc Battler",
+       "msg_index": 13,
+       "msg_index_text": "Orc Battler",
+       "em_list": [
+        {
+         "em_id": 88080,
+         "em_id_name": "Orc Battler"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 15,
+       "enemy_group_id_name": "Orc Soldier",
+       "msg_index": 14,
+       "msg_index_text": "Orc Soldier",
+       "em_list": [
+        {
+         "em_id": 88064,
+         "em_id_name": "Orc Soldier"
+        },
+        {
+         "em_id": 544768,
+         "em_id_name": "Orc Soldier"
+        },
+        {
+         "em_id": 544769,
+         "em_id_name": "Orc Soldier"
+        },
+        {
+         "em_id": 544770,
+         "em_id_name": "Orc Soldier"
+        },
+        {
+         "em_id": 544771,
+         "em_id_name": "Orc Soldier"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 16,
+       "enemy_group_id_name": "Slime",
+       "msg_index": 15,
+       "msg_index_text": "Slime",
+       "em_list": [
+        {
+         "em_id": 67840,
+         "em_id_name": "Slime"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 17,
+       "enemy_group_id_name": "Deep Slime",
+       "msg_index": 16,
+       "msg_index_text": "Deep Slime",
+       "em_list": [
+        {
+         "em_id": 67841,
+         "em_id_name": "Deep Slime"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 18,
+       "enemy_group_id_name": "Blob",
+       "msg_index": 17,
+       "msg_index_text": "Blob",
+       "em_list": [
+        {
+         "em_id": 67856,
+         "em_id_name": "Blob"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 19,
+       "enemy_group_id_name": "Glutton Ooze",
+       "msg_index": 18,
+       "msg_index_text": "Glutton Ooze",
+       "em_list": [
+        {
+         "em_id": 67843,
+         "em_id_name": "Glutton Ooze"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 20,
+       "enemy_group_id_name": "Ooze",
+       "msg_index": 19,
+       "msg_index_text": "Ooze",
+       "em_list": [
+        {
+         "em_id": 67842,
+         "em_id_name": "Ooze"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 21,
+       "enemy_group_id_name": "Mist Wyrm",
+       "msg_index": 20,
+       "msg_index_text": "Mist Wyrm",
+       "em_list": [
+        {
+         "em_id": 87825,
+         "em_id_name": "Mist Wyrm"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 22,
+       "enemy_group_id_name": "Mist Drake",
+       "msg_index": 21,
+       "msg_index_text": "Mist Drake",
+       "em_list": [
+        {
+         "em_id": 87824,
+         "em_id_name": "Mist Drake"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 23,
+       "enemy_group_id_name": "Behemoth",
+       "msg_index": 22,
+       "msg_index_text": "Behemoth",
+       "em_list": [
+        {
+         "em_id": 87817,
+         "em_id_name": "Behemoth"
+        },
+        {
+         "em_id": 461104,
+         "em_id_name": "Behemoth"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 24,
+       "enemy_group_id_name": "Angules",
+       "msg_index": 23,
+       "msg_index_text": "Angules",
+       "em_list": [
+        {
+         "em_id": 87816,
+         "em_id_name": "Angules"
+        },
+        {
+         "em_id": 461088,
+         "em_id_name": "Angules"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 25,
+       "enemy_group_id_name": "Lindwurm",
+       "msg_index": 24,
+       "msg_index_text": "Lindwurm",
+       "em_list": [
+        {
+         "em_id": 87815,
+         "em_id_name": "Lindwurm"
+        },
+        {
+         "em_id": 461120,
+         "em_id_name": "Lindwurm"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 26,
+       "enemy_group_id_name": "Wyrm",
+       "msg_index": 25,
+       "msg_index_text": "Wyrm",
+       "em_list": [
+        {
+         "em_id": 87809,
+         "em_id_name": "Wyrm"
+        },
+        {
+         "em_id": 461072,
+         "em_id_name": "Wyrm"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 27,
+       "enemy_group_id_name": "Drake",
+       "msg_index": 26,
+       "msg_index_text": "Drake",
+       "em_list": [
+        {
+         "em_id": 87808,
+         "em_id_name": "Drake"
+        },
+        {
+         "em_id": 461056,
+         "em_id_name": "Drake"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 180,
+       "enemy_group_id_name": "Damned Wolf",
+       "msg_index": 27,
+       "msg_index_text": "Damned Wolf",
+       "em_list": [
+        {
+         "em_id": 66056,
+         "em_id_name": "Damned Wolf"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 28,
+       "enemy_group_id_name": "Alchemized Wolf",
+       "msg_index": 28,
+       "msg_index_text": "Alchemized Wolf",
+       "em_list": [
+        {
+         "em_id": 66055,
+         "em_id_name": "Alchemized Wolf"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 29,
+       "enemy_group_id_name": "Shadow Wolf",
+       "msg_index": 29,
+       "msg_index_text": "Shadow Wolf",
+       "em_list": [
+        {
+         "em_id": 66054,
+         "em_id_name": "Shadow Wolf"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 30,
+       "enemy_group_id_name": "Grimwarg",
+       "msg_index": 30,
+       "msg_index_text": "Grimwarg",
+       "em_list": [
+        {
+         "em_id": 66053,
+         "em_id_name": "Grimwarg"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 31,
+       "enemy_group_id_name": "Direwolf",
+       "msg_index": 31,
+       "msg_index_text": "Direwolf",
+       "em_list": [
+        {
+         "em_id": 66049,
+         "em_id_name": "Direwolf"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 32,
+       "enemy_group_id_name": "Wolf",
+       "msg_index": 32,
+       "msg_index_text": "Wolf",
+       "em_list": [
+        {
+         "em_id": 66048,
+         "em_id_name": "Wolf"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 33,
+       "enemy_group_id_name": "Alchemized Skeleton",
+       "msg_index": 33,
+       "msg_index_text": "Alchemized Skeleton",
+       "em_list": [
+        {
+         "em_id": 66322,
+         "em_id_name": "Alchemized Skeleton"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 34,
+       "enemy_group_id_name": "Ghost Mail",
+       "msg_index": 34,
+       "msg_index_text": "Ghost Mail",
+       "em_list": [
+        {
+         "em_id": 66321,
+         "em_id_name": "Ghost Mail"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 35,
+       "enemy_group_id_name": "Death Knight",
+       "msg_index": 35,
+       "msg_index_text": "Death Knight",
+       "em_list": [
+        {
+         "em_id": 66320,
+         "em_id_name": "Death Knight"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 36,
+       "enemy_group_id_name": "Skeleton Sorcerer",
+       "msg_index": 36,
+       "msg_index_text": "Skeleton Sorcerer",
+       "em_list": [
+        {
+         "em_id": 66313,
+         "em_id_name": "Skeleton Sorcerer"
+        },
+        {
+         "em_id": 479537,
+         "em_id_name": "Skeleton Sorcerer"
+        },
+        {
+         "em_id": 479536,
+         "em_id_name": "Skeleton Sorcerer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 37,
+       "enemy_group_id_name": "Skeleton Mage",
+       "msg_index": 37,
+       "msg_index_text": "Skeleton Mage",
+       "em_list": [
+        {
+         "em_id": 66312,
+         "em_id_name": "Skeleton Mage"
+        },
+        {
+         "em_id": 479520,
+         "em_id_name": "Skeleton Mage"
+        },
+        {
+         "em_id": 479521,
+         "em_id_name": "Skeleton Mage"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 38,
+       "enemy_group_id_name": "Skeleton Warrior",
+       "msg_index": 38,
+       "msg_index_text": "Skeleton Warrior",
+       "em_list": [
+        {
+         "em_id": 66306,
+         "em_id_name": "Skeleton Warrior"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 39,
+       "enemy_group_id_name": "Skeleton Knight",
+       "msg_index": 39,
+       "msg_index_text": "Skeleton Knight",
+       "em_list": [
+        {
+         "em_id": 66305,
+         "em_id_name": "Skeleton Knight"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 40,
+       "enemy_group_id_name": "Skeleton",
+       "msg_index": 40,
+       "msg_index_text": "Skeleton",
+       "em_list": [
+        {
+         "em_id": 66304,
+         "em_id_name": "Skeleton"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 41,
+       "enemy_group_id_name": "Blue Newt",
+       "msg_index": 41,
+       "msg_index_text": "Blue Newt",
+       "em_list": [
+        {
+         "em_id": 66656,
+         "em_id_name": "Blue Newt"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 42,
+       "enemy_group_id_name": "Rock Saurian",
+       "msg_index": 42,
+       "msg_index_text": "Rock Saurian",
+       "em_list": [
+        {
+         "em_id": 66640,
+         "em_id_name": "Rock Saurian"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 43,
+       "enemy_group_id_name": "Giant Sulfur Saurian",
+       "msg_index": 43,
+       "msg_index_text": "Giant Sulfur Saurian",
+       "em_list": [
+        {
+         "em_id": 66577,
+         "em_id_name": "Giant Sulfur Saurian"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 44,
+       "enemy_group_id_name": "Sulfur Saurian",
+       "msg_index": 44,
+       "msg_index_text": "Sulfur Saurian",
+       "em_list": [
+        {
+         "em_id": 66576,
+         "em_id_name": "Sulfur Saurian"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 45,
+       "enemy_group_id_name": "Giant Saurian",
+       "msg_index": 45,
+       "msg_index_text": "Giant Saurian",
+       "em_list": [
+        {
+         "em_id": 66561,
+         "em_id_name": "Giant Saurian"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 46,
+       "enemy_group_id_name": "Saurian",
+       "msg_index": 46,
+       "msg_index_text": "Saurian",
+       "em_list": [
+        {
+         "em_id": 66560,
+         "em_id_name": "Saurian"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 47,
+       "enemy_group_id_name": "Frost Corpse Torturer",
+       "msg_index": 47,
+       "msg_index_text": "Frost Corpse Torturer",
+       "em_list": [
+        {
+         "em_id": 66834,
+         "em_id_name": "Frost Corpse Torturer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 48,
+       "enemy_group_id_name": "Frost Corpse Punisher",
+       "msg_index": 48,
+       "msg_index_text": "Frost Corpse Punisher",
+       "em_list": [
+        {
+         "em_id": 66833,
+         "em_id_name": "Frost Corpse Punisher"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 49,
+       "enemy_group_id_name": "Sludgeman",
+       "msg_index": 49,
+       "msg_index_text": "Sludgeman",
+       "em_list": [
+        {
+         "em_id": 66832,
+         "em_id_name": "Sludgeman"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 50,
+       "enemy_group_id_name": "Mudman",
+       "msg_index": 50,
+       "msg_index_text": "Mudman",
+       "em_list": [
+        {
+         "em_id": 66825,
+         "em_id_name": "Mudman"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 51,
+       "enemy_group_id_name": "Warrior Undead",
+       "msg_index": 51,
+       "msg_index_text": "Warrior Undead",
+       "em_list": [
+        {
+         "em_id": 66820,
+         "em_id_name": "Warrior Undead"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 52,
+       "enemy_group_id_name": "Sword Undead",
+       "msg_index": 52,
+       "msg_index_text": "Sword Undead",
+       "em_list": [
+        {
+         "em_id": 66819,
+         "em_id_name": "Sword Undead"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 53,
+       "enemy_group_id_name": "Stout Undead",
+       "msg_index": 53,
+       "msg_index_text": "Stout Undead",
+       "em_list": [
+        {
+         "em_id": 66818,
+         "em_id_name": "Stout Undead"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 54,
+       "enemy_group_id_name": "Undead",
+       "msg_index": 54,
+       "msg_index_text": "Undead",
+       "em_list": [
+        {
+         "em_id": 66817,
+         "em_id_name": "Undead"
+        },
+        {
+         "em_id": 66816,
+         "em_id_name": "Undead"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 55,
+       "enemy_group_id_name": "Shadow Harpy",
+       "msg_index": 55,
+       "msg_index_text": "Shadow Harpy",
+       "em_list": [
+        {
+         "em_id": 67079,
+         "em_id_name": "Shadow Harpy"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 56,
+       "enemy_group_id_name": "Alchemized Harpy",
+       "msg_index": 56,
+       "msg_index_text": "Alchemized Harpy",
+       "em_list": [
+        {
+         "em_id": 67078,
+         "em_id_name": "Alchemized Harpy"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 57,
+       "enemy_group_id_name": "Snow Harpy",
+       "msg_index": 57,
+       "msg_index_text": "Snow Harpy",
+       "em_list": [
+        {
+         "em_id": 67073,
+         "em_id_name": "Snow Harpy"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 58,
+       "enemy_group_id_name": "Harpy",
+       "msg_index": 58,
+       "msg_index_text": "Harpy",
+       "em_list": [
+        {
+         "em_id": 67072,
+         "em_id_name": "Harpy"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 59,
+       "enemy_group_id_name": "Mist Alchemist",
+       "msg_index": 59,
+       "msg_index_text": "Mist Alchemist",
+       "em_list": []
+      },
+      {
+       "enemy_group_id": 60,
+       "enemy_group_id_name": "Mist Warrior",
+       "msg_index": 60,
+       "msg_index_text": "Mist Warrior",
+       "em_list": [
+        {
+         "em_id": 69684,
+         "em_id_name": "Mist Warrior"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 61,
+       "enemy_group_id_name": "Mist Sorcerer",
+       "msg_index": 61,
+       "msg_index_text": "Mist Sorcerer",
+       "em_list": [
+        {
+         "em_id": 69683,
+         "em_id_name": "Mist Sorcerer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 62,
+       "enemy_group_id_name": "Mist Priest",
+       "msg_index": 62,
+       "msg_index_text": "Mist Priest",
+       "em_list": [
+        {
+         "em_id": 69682,
+         "em_id_name": "Mist Priest"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 63,
+       "enemy_group_id_name": "Mist Hunter",
+       "msg_index": 63,
+       "msg_index_text": "Mist Hunter",
+       "em_list": [
+        {
+         "em_id": 69681,
+         "em_id_name": "Mist Hunter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 64,
+       "enemy_group_id_name": "Mist Fighter",
+       "msg_index": 64,
+       "msg_index_text": "Mist Fighter",
+       "em_list": [
+        {
+         "em_id": 69680,
+         "em_id_name": "Mist Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 65,
+       "enemy_group_id_name": "Mergan Seeker",
+       "msg_index": 65,
+       "msg_index_text": "Mergan Seeker",
+       "em_list": [
+        {
+         "em_id": 69665,
+         "em_id_name": "Mergan Seeker"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 66,
+       "enemy_group_id_name": "Banded Fighter",
+       "msg_index": 66,
+       "msg_index_text": "Banded Fighter",
+       "em_list": [
+        {
+         "em_id": 69648,
+         "em_id_name": "Banded Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 67,
+       "enemy_group_id_name": "Rogue Fighter",
+       "msg_index": 67,
+       "msg_index_text": "Rogue Fighter",
+       "em_list": [
+        {
+         "em_id": 69632,
+         "em_id_name": "Rogue Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 68,
+       "enemy_group_id_name": "Leech",
+       "msg_index": 68,
+       "msg_index_text": "Leech",
+       "em_list": [
+        {
+         "em_id": 67600,
+         "em_id_name": "Leech"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 69,
+       "enemy_group_id_name": "Worm",
+       "msg_index": 69,
+       "msg_index_text": "Worm",
+       "em_list": [
+        {
+         "em_id": 67584,
+         "em_id_name": "Worm"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 70,
+       "enemy_group_id_name": "Cyclops",
+       "msg_index": 70,
+       "msg_index_text": "Cyclops",
+       "em_list": [
+        {
+         "em_id": 86016,
+         "em_id_name": "Cyclops"
+        },
+        {
+         "em_id": 86017,
+         "em_id_name": "Cyclops"
+        },
+        {
+         "em_id": 545040,
+         "em_id_name": "Cyclops"
+        },
+        {
+         "em_id": 545041,
+         "em_id_name": "Cyclops"
+        },
+        {
+         "em_id": 545042,
+         "em_id_name": "Cyclops"
+        },
+        {
+         "em_id": 545043,
+         "em_id_name": "Cyclops"
+        },
+        {
+         "em_id": 545044,
+         "em_id_name": "Cyclops"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 71,
+       "enemy_group_id_name": "Mole Troll",
+       "msg_index": 71,
+       "msg_index_text": "Mole Troll",
+       "em_list": [
+        {
+         "em_id": 86081,
+         "em_id_name": "Mole Troll"
+        },
+        {
+         "em_id": 459792,
+         "em_id_name": "Mole Troll"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 72,
+       "enemy_group_id_name": "Troll",
+       "msg_index": 72,
+       "msg_index_text": "Troll",
+       "em_list": [
+        {
+         "em_id": 86080,
+         "em_id_name": "Troll"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 73,
+       "enemy_group_id_name": "Ent",
+       "msg_index": 73,
+       "msg_index_text": "Ent",
+       "em_list": [
+        {
+         "em_id": 86065,
+         "em_id_name": "Ent"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 74,
+       "enemy_group_id_name": "Grand Ent",
+       "msg_index": 74,
+       "msg_index_text": "Grand Ent",
+       "em_list": [
+        {
+         "em_id": 86064,
+         "em_id_name": "Grand Ent"
+        },
+        {
+         "em_id": 524800,
+         "em_id_name": "Grand Ent"
+        },
+        {
+         "em_id": 460048,
+         "em_id_name": "Grand Ent"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 75,
+       "enemy_group_id_name": "Colossus",
+       "msg_index": 75,
+       "msg_index_text": "Colossus",
+       "em_list": [
+        {
+         "em_id": 86048,
+         "em_id_name": "Colossus"
+        },
+        {
+         "em_id": 458817,
+         "em_id_name": "Colossus"
+        },
+        {
+         "em_id": 458818,
+         "em_id_name": "Colossus"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 76,
+       "enemy_group_id_name": "Armored Cyclops",
+       "msg_index": 76,
+       "msg_index_text": "Armored Cyclops",
+       "em_list": [
+        {
+         "em_id": 86019,
+         "em_id_name": "Armored Cyclops"
+        },
+        {
+         "em_id": 86018,
+         "em_id_name": "Armored Cyclops"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 77,
+       "enemy_group_id_name": "Shadow Chimera",
+       "msg_index": 77,
+       "msg_index_text": "Shadow Chimera",
+       "em_list": [
+        {
+         "em_id": 86531,
+         "em_id_name": "Shadow Chimera"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 78,
+       "enemy_group_id_name": "White Chimera",
+       "msg_index": 78,
+       "msg_index_text": "White Chimera",
+       "em_list": [
+        {
+         "em_id": 86530,
+         "em_id_name": "White Chimera"
+        },
+        {
+         "em_id": 460816,
+         "em_id_name": "White Chimera"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 79,
+       "enemy_group_id_name": "Chimera",
+       "msg_index": 79,
+       "msg_index_text": "Chimera",
+       "em_list": [
+        {
+         "em_id": 86528,
+         "em_id_name": "Chimera"
+        },
+        {
+         "em_id": 460800,
+         "em_id_name": "Chimera"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 80,
+       "enemy_group_id_name": "Geo Golem",
+       "msg_index": 80,
+       "msg_index_text": "Geo Golem",
+       "em_list": [
+        {
+         "em_id": 86276,
+         "em_id_name": "Geo Golem"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 81,
+       "enemy_group_id_name": "Damned Golem",
+       "msg_index": 81,
+       "msg_index_text": "Damned Golem",
+       "em_list": [
+        {
+         "em_id": 86275,
+         "em_id_name": "Damned Golem"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 82,
+       "enemy_group_id_name": "Goliath",
+       "msg_index": 82,
+       "msg_index_text": "Goliath",
+       "em_list": [
+        {
+         "em_id": 86274,
+         "em_id_name": "Goliath"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 83,
+       "enemy_group_id_name": "Golem",
+       "msg_index": 83,
+       "msg_index_text": "Golem",
+       "em_list": [
+        {
+         "em_id": 86272,
+         "em_id_name": "Golem"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 84,
+       "enemy_group_id_name": "Griffin",
+       "msg_index": 84,
+       "msg_index_text": "Griffin",
+       "em_list": [
+        {
+         "em_id": 86784,
+         "em_id_name": "Griffin"
+        },
+        {
+         "em_id": 460288,
+         "em_id_name": "Griffin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 85,
+       "enemy_group_id_name": "Cockatrice",
+       "msg_index": 85,
+       "msg_index_text": "Cockatrice",
+       "em_list": [
+        {
+         "em_id": 86785,
+         "em_id_name": "Cockatrice"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 86,
+       "enemy_group_id_name": "Nightmare",
+       "msg_index": 86,
+       "msg_index_text": "Nightmare",
+       "em_list": [
+        {
+         "em_id": 86789,
+         "em_id_name": "Nightmare"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 87,
+       "enemy_group_id_name": "Alchemized Griffin",
+       "msg_index": 87,
+       "msg_index_text": "Alchemized Griffin",
+       "em_list": [
+        {
+         "em_id": 86788,
+         "em_id_name": "Alchemized Griffin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 88,
+       "enemy_group_id_name": "Black Griffin",
+       "msg_index": 88,
+       "msg_index_text": "Black Griffin",
+       "em_list": [
+        {
+         "em_id": 86787,
+         "em_id_name": "Black Griffin"
+        },
+        {
+         "em_id": 460304,
+         "em_id_name": "Black Griffin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 89,
+       "enemy_group_id_name": "Sphinx",
+       "msg_index": 89,
+       "msg_index_text": "Sphinx",
+       "em_list": [
+        {
+         "em_id": 86786,
+         "em_id_name": "Sphinx"
+        },
+        {
+         "em_id": 460544,
+         "em_id_name": "Sphinx"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 90,
+       "enemy_group_id_name": "Alchemy Eye",
+       "msg_index": 90,
+       "msg_index_text": "Alchemy Eye",
+       "em_list": [
+        {
+         "em_id": 87072,
+         "em_id_name": "Alchemy Eye"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 91,
+       "enemy_group_id_name": "Emerald Eye",
+       "msg_index": 91,
+       "msg_index_text": "Emerald Eye",
+       "em_list": [
+        {
+         "em_id": 87059,
+         "em_id_name": "Emerald Eye"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 92,
+       "enemy_group_id_name": "Lapis Eye",
+       "msg_index": 92,
+       "msg_index_text": "Lapis Eye",
+       "em_list": [
+        {
+         "em_id": 87058,
+         "em_id_name": "Lapis Eye"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 93,
+       "enemy_group_id_name": "Ruby Eye",
+       "msg_index": 93,
+       "msg_index_text": "Ruby Eye",
+       "em_list": [
+        {
+         "em_id": 87057,
+         "em_id_name": "Ruby Eye"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 94,
+       "enemy_group_id_name": "Crystal Eye",
+       "msg_index": 94,
+       "msg_index_text": "Crystal Eye",
+       "em_list": [
+        {
+         "em_id": 87056,
+         "em_id_name": "Crystal Eye"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 95,
+       "enemy_group_id_name": "Brute Ape",
+       "msg_index": 95,
+       "msg_index_text": "Brute Ape",
+       "em_list": [
+        {
+         "em_id": 87300,
+         "em_id_name": "Brute Ape"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 96,
+       "enemy_group_id_name": "Ghoul",
+       "msg_index": 96,
+       "msg_index_text": "Ghoul",
+       "em_list": [
+        {
+         "em_id": 87299,
+         "em_id_name": "Ghoul"
+        },
+        {
+         "em_id": 459264,
+         "em_id_name": "Ghoul"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 97,
+       "enemy_group_id_name": "Dread Ape",
+       "msg_index": 97,
+       "msg_index_text": "Dread Ape",
+       "em_list": [
+        {
+         "em_id": 87298,
+         "em_id_name": "Dread Ape"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 98,
+       "enemy_group_id_name": "Ogre",
+       "msg_index": 98,
+       "msg_index_text": "Ogre",
+       "em_list": [
+        {
+         "em_id": 87296,
+         "em_id_name": "Ogre"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 99,
+       "enemy_group_id_name": "Empress Ghost",
+       "msg_index": 99,
+       "msg_index_text": "Empress Ghost",
+       "em_list": [
+        {
+         "em_id": 87557,
+         "em_id_name": "Empress Ghost"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 100,
+       "enemy_group_id_name": "Witch",
+       "msg_index": 100,
+       "msg_index_text": "Witch",
+       "em_list": [
+        {
+         "em_id": 87556,
+         "em_id_name": "Witch"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 101,
+       "enemy_group_id_name": "Wight",
+       "msg_index": 101,
+       "msg_index_text": "Wight",
+       "em_list": [
+        {
+         "em_id": 87552,
+         "em_id_name": "Wight"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 102,
+       "enemy_group_id_name": "Golgorran",
+       "msg_index": 102,
+       "msg_index_text": "Golgorran",
+       "em_list": [
+        {
+         "em_id": 135170,
+         "em_id_name": "Golgorran"
+        },
+        {
+         "em_id": 524544,
+         "em_id_name": "Golgorran"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 103,
+       "enemy_group_id_name": "Elder Dragon",
+       "msg_index": 103,
+       "msg_index_text": "Elder Dragon",
+       "em_list": [
+        {
+         "em_id": 135169,
+         "em_id_name": "Elder Dragon"
+        },
+        {
+         "em_id": 524288,
+         "em_id_name": "Elder Dragon"
+        },
+        {
+         "em_id": 463104,
+         "em_id_name": "Elder Dragon"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 104,
+       "enemy_group_id_name": "The White Dragon",
+       "msg_index": 104,
+       "msg_index_text": "The White Dragon",
+       "em_list": [
+        {
+         "em_id": 135168,
+         "em_id_name": "The White Dragon"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 105,
+       "enemy_group_id_name": "Diamantes",
+       "msg_index": 105,
+       "msg_index_text": "Diamantes",
+       "em_list": [
+        {
+         "em_id": 132352,
+         "em_id_name": "Diamantes"
+        },
+        {
+         "em_id": 69697,
+         "em_id_name": "Diamantes"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 106,
+       "enemy_group_id_name": "Zuhl",
+       "msg_index": 106,
+       "msg_index_text": "Zuhl",
+       "em_list": [
+        {
+         "em_id": 132098,
+         "em_id_name": "Zuhl"
+        },
+        {
+         "em_id": 525056,
+         "em_id_name": "Zuhl"
+        },
+        {
+         "em_id": 463616,
+         "em_id_name": "Zuhl"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 107,
+       "enemy_group_id_name": "Spider",
+       "msg_index": 107,
+       "msg_index_text": "Spider",
+       "em_list": [
+        {
+         "em_id": 100352,
+         "em_id_name": "Spider"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 108,
+       "enemy_group_id_name": "Pig",
+       "msg_index": 108,
+       "msg_index_text": "Pig",
+       "em_list": [
+        {
+         "em_id": 99841,
+         "em_id_name": "Pig"
+        },
+        {
+         "em_id": 99843,
+         "em_id_name": "Pig"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 109,
+       "enemy_group_id_name": "Boar",
+       "msg_index": 109,
+       "msg_index_text": "Boar",
+       "em_list": [
+        {
+         "em_id": 99840,
+         "em_id_name": "Boar"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 110,
+       "enemy_group_id_name": "Giant Rat",
+       "msg_index": 110,
+       "msg_index_text": "Giant Rat",
+       "em_list": [
+        {
+         "em_id": 99329,
+         "em_id_name": "Giant Rat"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 111,
+       "enemy_group_id_name": "Ox",
+       "msg_index": 111,
+       "msg_index_text": "Ox",
+       "em_list": [
+        {
+         "em_id": 99072,
+         "em_id_name": "Ox"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 112,
+       "enemy_group_id_name": "Doe",
+       "msg_index": 112,
+       "msg_index_text": "Doe",
+       "em_list": [
+        {
+         "em_id": 98817,
+         "em_id_name": "Doe"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 113,
+       "enemy_group_id_name": "Buck",
+       "msg_index": 113,
+       "msg_index_text": "Buck",
+       "em_list": [
+        {
+         "em_id": 98816,
+         "em_id_name": "Buck"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 114,
+       "enemy_group_id_name": "Rabbit",
+       "msg_index": 114,
+       "msg_index_text": "Rabbit",
+       "em_list": [
+        {
+         "em_id": 98304,
+         "em_id_name": "Rabbit"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 115,
+       "enemy_group_id_name": "Skull Lord",
+       "msg_index": 115,
+       "msg_index_text": "Skull Lord",
+       "em_list": [
+        {
+         "em_id": 66323,
+         "em_id_name": "Skull Lord"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 116,
+       "enemy_group_id_name": "Alchemized Goblin Fighter",
+       "msg_index": 116,
+       "msg_index_text": "Alchemized Goblin Fighter",
+       "em_list": [
+        {
+         "em_id": 69921,
+         "em_id_name": "Alchemized Goblin Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 117,
+       "enemy_group_id_name": "Iris",
+       "msg_index": 117,
+       "msg_index_text": "Iris",
+       "em_list": [
+        {
+         "em_id": 69696,
+         "em_id_name": "Iris"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 118,
+       "enemy_group_id_name": "Leo",
+       "msg_index": 118,
+       "msg_index_text": "Leo",
+       "em_list": [
+        {
+         "em_id": 69698,
+         "em_id_name": "Leo"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 119,
+       "enemy_group_id_name": "Pawn Fighter",
+       "msg_index": 119,
+       "msg_index_text": "Pawn Fighter",
+       "em_list": [
+        {
+         "em_id": 69712,
+         "em_id_name": "Pawn Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 120,
+       "enemy_group_id_name": "Pawn Seeker",
+       "msg_index": 120,
+       "msg_index_text": "Pawn Seeker",
+       "em_list": [
+        {
+         "em_id": 69713,
+         "em_id_name": "Pawn Seeker"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 121,
+       "enemy_group_id_name": "Pawn Hunter",
+       "msg_index": 121,
+       "msg_index_text": "Pawn Hunter",
+       "em_list": [
+        {
+         "em_id": 69714,
+         "em_id_name": "Pawn Hunter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 122,
+       "enemy_group_id_name": "Pawn Healer",
+       "msg_index": 122,
+       "msg_index_text": "Pawn Healer",
+       "em_list": [
+        {
+         "em_id": 69715,
+         "em_id_name": "Pawn Healer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 123,
+       "enemy_group_id_name": "Pawn Defender",
+       "msg_index": 123,
+       "msg_index_text": "Pawn Defender",
+       "em_list": [
+        {
+         "em_id": 69716,
+         "em_id_name": "Pawn Defender"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 124,
+       "enemy_group_id_name": "Pawn Mage",
+       "msg_index": 124,
+       "msg_index_text": "Pawn Mage",
+       "em_list": [
+        {
+         "em_id": 69717,
+         "em_id_name": "Pawn Mage"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 125,
+       "enemy_group_id_name": "Pawn Warrior",
+       "msg_index": 125,
+       "msg_index_text": "Pawn Warrior",
+       "em_list": [
+        {
+         "em_id": 69718,
+         "em_id_name": "Pawn Warrior"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 126,
+       "enemy_group_id_name": "Pawn Element Archer",
+       "msg_index": 126,
+       "msg_index_text": "Pawn Element Archer",
+       "em_list": [
+        {
+         "em_id": 69719,
+         "em_id_name": "Pawn Element Archer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 127,
+       "enemy_group_id_name": "Pawn Alchemist",
+       "msg_index": 127,
+       "msg_index_text": "Pawn Alchemist",
+       "em_list": []
+      },
+      {
+       "enemy_group_id": 128,
+       "enemy_group_id_name": "Forest Goblin",
+       "msg_index": 128,
+       "msg_index_text": "Forest Goblin",
+       "em_list": [
+        {
+         "em_id": 69888,
+         "em_id_name": "Forest Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 129,
+       "enemy_group_id_name": "Forest Goblin Fighter",
+       "msg_index": 129,
+       "msg_index_text": "Forest Goblin Fighter",
+       "em_list": [
+        {
+         "em_id": 69889,
+         "em_id_name": "Forest Goblin Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 130,
+       "enemy_group_id_name": "Sling Forest Goblin",
+       "msg_index": 130,
+       "msg_index_text": "Sling Forest Goblin",
+       "em_list": [
+        {
+         "em_id": 69890,
+         "em_id_name": "Sling Forest Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 131,
+       "enemy_group_id_name": "Redcap",
+       "msg_index": 131,
+       "msg_index_text": "Redcap",
+       "em_list": [
+        {
+         "em_id": 69904,
+         "em_id_name": "Redcap"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 132,
+       "enemy_group_id_name": "Redcap Fighter",
+       "msg_index": 132,
+       "msg_index_text": "Redcap Fighter",
+       "em_list": [
+        {
+         "em_id": 69905,
+         "em_id_name": "Redcap Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 133,
+       "enemy_group_id_name": "Sling Redcap",
+       "msg_index": 133,
+       "msg_index_text": "Sling Redcap",
+       "em_list": [
+        {
+         "em_id": 69906,
+         "em_id_name": "Sling Redcap"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 134,
+       "enemy_group_id_name": "Alchemized Goblin",
+       "msg_index": 134,
+       "msg_index_text": "Alchemized Goblin",
+       "em_list": [
+        {
+         "em_id": 69920,
+         "em_id_name": "Alchemized Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 135,
+       "enemy_group_id_name": "Mergan Alchemist",
+       "msg_index": 135,
+       "msg_index_text": "Mergan Alchemist",
+       "em_list": []
+      },
+      {
+       "enemy_group_id": 136,
+       "enemy_group_id_name": "Rogue Seeker",
+       "msg_index": 136,
+       "msg_index_text": "Rogue Seeker",
+       "em_list": [
+        {
+         "em_id": 69633,
+         "em_id_name": "Rogue Seeker"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 137,
+       "enemy_group_id_name": "Rogue Hunter",
+       "msg_index": 137,
+       "msg_index_text": "Rogue Hunter",
+       "em_list": [
+        {
+         "em_id": 69634,
+         "em_id_name": "Rogue Hunter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 138,
+       "enemy_group_id_name": "Rogue Healer",
+       "msg_index": 138,
+       "msg_index_text": "Rogue Healer",
+       "em_list": [
+        {
+         "em_id": 69635,
+         "em_id_name": "Rogue Healer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 139,
+       "enemy_group_id_name": "Rogue Defender",
+       "msg_index": 139,
+       "msg_index_text": "Rogue Defender",
+       "em_list": [
+        {
+         "em_id": 69636,
+         "em_id_name": "Rogue Defender"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 140,
+       "enemy_group_id_name": "Rogue Mage",
+       "msg_index": 140,
+       "msg_index_text": "Rogue Mage",
+       "em_list": [
+        {
+         "em_id": 69637,
+         "em_id_name": "Rogue Mage"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 141,
+       "enemy_group_id_name": "Rogue Warrior",
+       "msg_index": 141,
+       "msg_index_text": "Rogue Warrior",
+       "em_list": [
+        {
+         "em_id": 69638,
+         "em_id_name": "Rogue Warrior"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 142,
+       "enemy_group_id_name": "Banded Seeker",
+       "msg_index": 142,
+       "msg_index_text": "Banded Seeker",
+       "em_list": [
+        {
+         "em_id": 69649,
+         "em_id_name": "Banded Seeker"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 143,
+       "enemy_group_id_name": "Banded Hunter",
+       "msg_index": 143,
+       "msg_index_text": "Banded Hunter",
+       "em_list": [
+        {
+         "em_id": 69650,
+         "em_id_name": "Banded Hunter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 144,
+       "enemy_group_id_name": "Banded Healer",
+       "msg_index": 144,
+       "msg_index_text": "Banded Healer",
+       "em_list": [
+        {
+         "em_id": 69651,
+         "em_id_name": "Banded Healer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 145,
+       "enemy_group_id_name": "Banded Defender",
+       "msg_index": 145,
+       "msg_index_text": "Banded Defender",
+       "em_list": [
+        {
+         "em_id": 69652,
+         "em_id_name": "Banded Defender"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 146,
+       "enemy_group_id_name": "Banded Mage",
+       "msg_index": 146,
+       "msg_index_text": "Banded Mage",
+       "em_list": [
+        {
+         "em_id": 69653,
+         "em_id_name": "Banded Mage"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 147,
+       "enemy_group_id_name": "Banded Warrior",
+       "msg_index": 147,
+       "msg_index_text": "Banded Warrior",
+       "em_list": [
+        {
+         "em_id": 69654,
+         "em_id_name": "Banded Warrior"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 148,
+       "enemy_group_id_name": "Mergan Hunter",
+       "msg_index": 148,
+       "msg_index_text": "Mergan Hunter",
+       "em_list": [
+        {
+         "em_id": 69666,
+         "em_id_name": "Mergan Hunter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 149,
+       "enemy_group_id_name": "Mergan Healer",
+       "msg_index": 149,
+       "msg_index_text": "Mergan Healer",
+       "em_list": [
+        {
+         "em_id": 69667,
+         "em_id_name": "Mergan Healer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 150,
+       "enemy_group_id_name": "Mergan Defender",
+       "msg_index": 150,
+       "msg_index_text": "Mergan Defender",
+       "em_list": [
+        {
+         "em_id": 69668,
+         "em_id_name": "Mergan Defender"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 151,
+       "enemy_group_id_name": "Mergan Mage",
+       "msg_index": 151,
+       "msg_index_text": "Mergan Mage",
+       "em_list": [
+        {
+         "em_id": 69669,
+         "em_id_name": "Mergan Mage"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 152,
+       "enemy_group_id_name": "Mergan Warrior",
+       "msg_index": 152,
+       "msg_index_text": "Mergan Warrior",
+       "em_list": [
+        {
+         "em_id": 69670,
+         "em_id_name": "Mergan Warrior"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 153,
+       "enemy_group_id_name": "Mergan Element Archer",
+       "msg_index": 153,
+       "msg_index_text": "Mergan Element Archer",
+       "em_list": [
+        {
+         "em_id": 69671,
+         "em_id_name": "Mergan Element Archer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 154,
+       "enemy_group_id_name": "Living Armor",
+       "msg_index": 154,
+       "msg_index_text": "Living Armor",
+       "em_list": [
+        {
+         "em_id": 66310,
+         "em_id_name": "Living Armor"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 155,
+       "enemy_group_id_name": "Orc Aimer",
+       "msg_index": 155,
+       "msg_index_text": "Orc Aimer",
+       "em_list": [
+        {
+         "em_id": 88065,
+         "em_id_name": "Orc Aimer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 156,
+       "enemy_group_id_name": "Orc Banger",
+       "msg_index": 156,
+       "msg_index_text": "Orc Banger",
+       "em_list": [
+        {
+         "em_id": 88066,
+         "em_id_name": "Orc Banger"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 157,
+       "enemy_group_id_name": "Orc Bringer",
+       "msg_index": 157,
+       "msg_index_text": "Orc Bringer",
+       "em_list": [
+        {
+         "em_id": 88081,
+         "em_id_name": "Orc Bringer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 158,
+       "enemy_group_id_name": "Orc Trooper",
+       "msg_index": 158,
+       "msg_index_text": "Orc Trooper",
+       "em_list": [
+        {
+         "em_id": 88082,
+         "em_id_name": "Orc Trooper"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 159,
+       "enemy_group_id_name": "Killer Bee",
+       "msg_index": 159,
+       "msg_index_text": "Killer Bee",
+       "em_list": [
+        {
+         "em_id": 70144,
+         "em_id_name": "Killer Bee"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 160,
+       "enemy_group_id_name": "Shadow Goblin Leader",
+       "msg_index": 160,
+       "msg_index_text": "Shadow Goblin Leader",
+       "em_list": [
+        {
+         "em_id": 69984,
+         "em_id_name": "Shadow Goblin Leader"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 161,
+       "enemy_group_id_name": "Goblin Bomber",
+       "msg_index": 161,
+       "msg_index_text": "Goblin Bomber",
+       "em_list": [
+        {
+         "em_id": 69968,
+         "em_id_name": "Goblin Bomber"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 162,
+       "enemy_group_id_name": "Goblin King",
+       "msg_index": 162,
+       "msg_index_text": "Goblin King",
+       "em_list": [
+        {
+         "em_id": 69952,
+         "em_id_name": "Goblin King"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 163,
+       "enemy_group_id_name": "Shadow Sling Goblin",
+       "msg_index": 163,
+       "msg_index_text": "Shadow Sling Goblin",
+       "em_list": [
+        {
+         "em_id": 69938,
+         "em_id_name": "Shadow Sling Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 164,
+       "enemy_group_id_name": "Shadow Goblin Fighter",
+       "msg_index": 164,
+       "msg_index_text": "Shadow Goblin Fighter",
+       "em_list": [
+        {
+         "em_id": 69937,
+         "em_id_name": "Shadow Goblin Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 165,
+       "enemy_group_id_name": "Shadow Goblin",
+       "msg_index": 165,
+       "msg_index_text": "Shadow Goblin",
+       "em_list": [
+        {
+         "em_id": 69936,
+         "em_id_name": "Shadow Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 166,
+       "enemy_group_id_name": "Damned Goblin Fighter",
+       "msg_index": 166,
+       "msg_index_text": "Damned Goblin Fighter",
+       "em_list": [
+        {
+         "em_id": 69925,
+         "em_id_name": "Damned Goblin Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 167,
+       "enemy_group_id_name": "Damned Sling Goblin",
+       "msg_index": 167,
+       "msg_index_text": "Damned Sling Goblin",
+       "em_list": [
+        {
+         "em_id": 69924,
+         "em_id_name": "Damned Sling Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 168,
+       "enemy_group_id_name": "Damned Goblin",
+       "msg_index": 168,
+       "msg_index_text": "Damned Goblin",
+       "em_list": [
+        {
+         "em_id": 69923,
+         "em_id_name": "Damned Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 169,
+       "enemy_group_id_name": "Alchemized Sling Goblin",
+       "msg_index": 169,
+       "msg_index_text": "Alchemized Sling Goblin",
+       "em_list": [
+        {
+         "em_id": 69922,
+         "em_id_name": "Alchemized Sling Goblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 170,
+       "enemy_group_id_name": "Silver Roar",
+       "msg_index": 170,
+       "msg_index_text": "Silver Roar",
+       "em_list": [
+        {
+         "em_id": 87301,
+         "em_id_name": "Silver Roar"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 171,
+       "enemy_group_id_name": "Rock Saurian Spinel",
+       "msg_index": 171,
+       "msg_index_text": "Rock Saurian Spinel",
+       "em_list": [
+        {
+         "em_id": 66641,
+         "em_id_name": "Rock Saurian Spinel"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 172,
+       "enemy_group_id_name": "Piglet",
+       "msg_index": 172,
+       "msg_index_text": "Piglet",
+       "em_list": [
+        {
+         "em_id": 99842,
+         "em_id_name": "Piglet"
+        },
+        {
+         "em_id": 99844,
+         "em_id_name": "Piglet"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 173,
+       "enemy_group_id_name": "Giant Unspeakable Meat",
+       "msg_index": 173,
+       "msg_index_text": "Giant Unspeakable Meat",
+       "em_list": [
+        {
+         "em_id": 196865,
+         "em_id_name": "Giant Unspeakable Meat"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 174,
+       "enemy_group_id_name": "Unspeakable Meat",
+       "msg_index": 174,
+       "msg_index_text": "Unspeakable Meat",
+       "em_list": [
+        {
+         "em_id": 196864,
+         "em_id_name": "Unspeakable Meat"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 175,
+       "enemy_group_id_name": "Mergan Fighter",
+       "msg_index": 175,
+       "msg_index_text": "Mergan Fighter",
+       "em_list": [
+        {
+         "em_id": 69664,
+         "em_id_name": "Mergan Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 179,
+       "enemy_group_id_name": "???",
+       "msg_index": 176,
+       "msg_index_text": "???",
+       "em_list": [
+        {
+         "em_id": 69699,
+         "em_id_name": "???"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 292,
+       "enemy_group_id_name": "Pixie",
+       "msg_index": 177,
+       "msg_index_text": "Pixie",
+       "em_list": [
+        {
+         "em_id": 65872,
+         "em_id_name": "Pixie"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 181,
+       "enemy_group_id_name": "Pixie Jabber",
+       "msg_index": 178,
+       "msg_index_text": "Pixie Jabber",
+       "em_list": [
+        {
+         "em_id": 65877,
+         "em_id_name": "Pixie Jabber"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 182,
+       "enemy_group_id_name": "Infected Hobgoblin",
+       "msg_index": 179,
+       "msg_index_text": "Infected Hobgoblin",
+       "em_list": [
+        {
+         "em_id": 65888,
+         "em_id_name": "Infected Hobgoblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 184,
+       "enemy_group_id_name": "Warg",
+       "msg_index": 180,
+       "msg_index_text": "Warg",
+       "em_list": [
+        {
+         "em_id": 66051,
+         "em_id_name": "Warg"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 185,
+       "enemy_group_id_name": "Infected Direwolf",
+       "msg_index": 181,
+       "msg_index_text": "Infected Direwolf",
+       "em_list": [
+        {
+         "em_id": 66057,
+         "em_id_name": "Infected Direwolf"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 186,
+       "enemy_group_id_name": "Green Guardian",
+       "msg_index": 182,
+       "msg_index_text": "Green Guardian",
+       "em_list": [
+        {
+         "em_id": 66064,
+         "em_id_name": "Green Guardian"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 187,
+       "enemy_group_id_name": "Bolt Grimwarg",
+       "msg_index": 183,
+       "msg_index_text": "Bolt Grimwarg",
+       "em_list": [
+        {
+         "em_id": 66065,
+         "em_id_name": "Bolt Grimwarg"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 188,
+       "enemy_group_id_name": "Severely Infected Warg",
+       "msg_index": 184,
+       "msg_index_text": "Severely Infected Warg",
+       "em_list": [
+        {
+         "em_id": 66080,
+         "em_id_name": "Severely Infected Warg"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 189,
+       "enemy_group_id_name": "Skeleton Brute",
+       "msg_index": 185,
+       "msg_index_text": "Skeleton Brute",
+       "em_list": [
+        {
+         "em_id": 66311,
+         "em_id_name": "Skeleton Brute"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 190,
+       "enemy_group_id_name": "Flame Skeleton",
+       "msg_index": 186,
+       "msg_index_text": "Flame Skeleton",
+       "em_list": [
+        {
+         "em_id": 66324,
+         "em_id_name": "Flame Skeleton"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 191,
+       "enemy_group_id_name": "Frost Skeleton",
+       "msg_index": 187,
+       "msg_index_text": "Frost Skeleton",
+       "em_list": [
+        {
+         "em_id": 66325,
+         "em_id_name": "Frost Skeleton"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 192,
+       "enemy_group_id_name": "Bolt Skeleton",
+       "msg_index": 188,
+       "msg_index_text": "Bolt Skeleton",
+       "em_list": [
+        {
+         "em_id": 66326,
+         "em_id_name": "Bolt Skeleton"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 193,
+       "enemy_group_id_name": "Lux Skeleton",
+       "msg_index": 189,
+       "msg_index_text": "Lux Skeleton",
+       "em_list": [
+        {
+         "em_id": 66327,
+         "em_id_name": "Lux Skeleton"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 194,
+       "enemy_group_id_name": "Dark Skeleton",
+       "msg_index": 190,
+       "msg_index_text": "Dark Skeleton",
+       "em_list": [
+        {
+         "em_id": 66328,
+         "em_id_name": "Dark Skeleton"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 195,
+       "enemy_group_id_name": "Flame Skeleton Brute",
+       "msg_index": 191,
+       "msg_index_text": "Flame Skeleton Brute",
+       "em_list": [
+        {
+         "em_id": 66336,
+         "em_id_name": "Flame Skeleton Brute"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 196,
+       "enemy_group_id_name": "Frost Skeleton Brute",
+       "msg_index": 192,
+       "msg_index_text": "Frost Skeleton Brute",
+       "em_list": [
+        {
+         "em_id": 66337,
+         "em_id_name": "Frost Skeleton Brute"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 197,
+       "enemy_group_id_name": "Bolt Skeleton Brute",
+       "msg_index": 193,
+       "msg_index_text": "Bolt Skeleton Brute",
+       "em_list": [
+        {
+         "em_id": 66338,
+         "em_id_name": "Bolt Skeleton Brute"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 198,
+       "enemy_group_id_name": "Lux Skeleton Brute",
+       "msg_index": 194,
+       "msg_index_text": "Lux Skeleton Brute",
+       "em_list": [
+        {
+         "em_id": 66339,
+         "em_id_name": "Lux Skeleton Brute"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 199,
+       "enemy_group_id_name": "Dark Skeleton Brute",
+       "msg_index": 195,
+       "msg_index_text": "Dark Skeleton Brute",
+       "em_list": [
+        {
+         "em_id": 66340,
+         "em_id_name": "Dark Skeleton Brute"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 200,
+       "enemy_group_id_name": "Large Newt",
+       "msg_index": 196,
+       "msg_index_text": "Large Newt",
+       "em_list": [
+        {
+         "em_id": 66657,
+         "em_id_name": "Large Newt"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 201,
+       "enemy_group_id_name": "Foot-Biter",
+       "msg_index": 197,
+       "msg_index_text": "Foot-Biter",
+       "em_list": [
+        {
+         "em_id": 70912,
+         "em_id_name": "Foot-Biter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 202,
+       "enemy_group_id_name": "Eliminator",
+       "msg_index": 198,
+       "msg_index_text": "Eliminator",
+       "em_list": [
+        {
+         "em_id": 66824,
+         "em_id_name": "Eliminator"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 203,
+       "enemy_group_id_name": "Flame Corpse Punisher",
+       "msg_index": 199,
+       "msg_index_text": "Flame Corpse Punisher",
+       "em_list": [
+        {
+         "em_id": 66835,
+         "em_id_name": "Flame Corpse Punisher"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 204,
+       "enemy_group_id_name": "Bolt Corpse Punisher",
+       "msg_index": 200,
+       "msg_index_text": "Bolt Corpse Punisher",
+       "em_list": [
+        {
+         "em_id": 66836,
+         "em_id_name": "Bolt Corpse Punisher"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 205,
+       "enemy_group_id_name": "Lux Corpse Punisher",
+       "msg_index": 201,
+       "msg_index_text": "Lux Corpse Punisher",
+       "em_list": [
+        {
+         "em_id": 66837,
+         "em_id_name": "Lux Corpse Punisher"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 206,
+       "enemy_group_id_name": "Dark Corpse Punisher",
+       "msg_index": 202,
+       "msg_index_text": "Dark Corpse Punisher",
+       "em_list": [
+        {
+         "em_id": 66838,
+         "em_id_name": "Dark Corpse Punisher"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 207,
+       "enemy_group_id_name": "Flame Corpse Torturer",
+       "msg_index": 203,
+       "msg_index_text": "Flame Corpse Torturer",
+       "em_list": [
+        {
+         "em_id": 66839,
+         "em_id_name": "Flame Corpse Torturer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 208,
+       "enemy_group_id_name": "Bolt Corpse Torturer",
+       "msg_index": 204,
+       "msg_index_text": "Bolt Corpse Torturer",
+       "em_list": [
+        {
+         "em_id": 66840,
+         "em_id_name": "Bolt Corpse Torturer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 209,
+       "enemy_group_id_name": "Lux Corpse Torturer",
+       "msg_index": 205,
+       "msg_index_text": "Lux Corpse Torturer",
+       "em_list": [
+        {
+         "em_id": 66841,
+         "em_id_name": "Lux Corpse Torturer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 210,
+       "enemy_group_id_name": "Dark Corpse Torturer",
+       "msg_index": 206,
+       "msg_index_text": "Dark Corpse Torturer",
+       "em_list": [
+        {
+         "em_id": 66848,
+         "em_id_name": "Dark Corpse Torturer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 211,
+       "enemy_group_id_name": "Gargoyle",
+       "msg_index": 207,
+       "msg_index_text": "Gargoyle",
+       "em_list": [
+        {
+         "em_id": 67075,
+         "em_id_name": "Gargoyle"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 212,
+       "enemy_group_id_name": "Siren",
+       "msg_index": 208,
+       "msg_index_text": "Siren",
+       "em_list": [
+        {
+         "em_id": 67077,
+         "em_id_name": "Siren"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 213,
+       "enemy_group_id_name": "Stymphalídes",
+       "msg_index": 209,
+       "msg_index_text": "Stymphalídes",
+       "em_list": [
+        {
+         "em_id": 67089,
+         "em_id_name": "Stymphalídes"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 214,
+       "enemy_group_id_name": "Strix",
+       "msg_index": 210,
+       "msg_index_text": "Strix",
+       "em_list": [
+        {
+         "em_id": 67088,
+         "em_id_name": "Strix"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 215,
+       "enemy_group_id_name": "Infected Snow Harpy",
+       "msg_index": 211,
+       "msg_index_text": "Infected Snow Harpy",
+       "em_list": [
+        {
+         "em_id": 67090,
+         "em_id_name": "Infected Snow Harpy"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 216,
+       "enemy_group_id_name": "Severely Infected Stymphalídes",
+       "msg_index": 212,
+       "msg_index_text": "Severely Infected Stymphalídes",
+       "em_list": [
+        {
+         "em_id": 67092,
+         "em_id_name": "Severely Infected Stymphalídes"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 217,
+       "enemy_group_id_name": "ヨロイムシ",
+       "msg_index": 213,
+       "msg_index_text": "ヨロイムシ",
+       "em_list": [
+        {
+         "em_id": 67616,
+         "em_id_name": "ヨロイムシ"
+        },
+        {
+         "em_id": 67617,
+         "em_id_name": "ヨロイムシ"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 219,
+       "enemy_group_id_name": "Aqua Jelly",
+       "msg_index": 214,
+       "msg_index_text": "Aqua Jelly",
+       "em_list": [
+        {
+         "em_id": 67844,
+         "em_id_name": "Aqua Jelly"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 220,
+       "enemy_group_id_name": "Pyro Slime",
+       "msg_index": 215,
+       "msg_index_text": "Pyro Slime",
+       "em_list": [
+        {
+         "em_id": 67845,
+         "em_id_name": "Pyro Slime"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 221,
+       "enemy_group_id_name": "Freezing Slime",
+       "msg_index": 216,
+       "msg_index_text": "Freezing Slime",
+       "em_list": [
+        {
+         "em_id": 67846,
+         "em_id_name": "Freezing Slime"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 222,
+       "enemy_group_id_name": "Electric Slime",
+       "msg_index": 217,
+       "msg_index_text": "Electric Slime",
+       "em_list": [
+        {
+         "em_id": 67847,
+         "em_id_name": "Electric Slime"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 223,
+       "enemy_group_id_name": "Photon Slime",
+       "msg_index": 218,
+       "msg_index_text": "Photon Slime",
+       "em_list": [
+        {
+         "em_id": 67848,
+         "em_id_name": "Photon Slime"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 224,
+       "enemy_group_id_name": "Dim Slime",
+       "msg_index": 219,
+       "msg_index_text": "Dim Slime",
+       "em_list": [
+        {
+         "em_id": 67849,
+         "em_id_name": "Dim Slime"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 225,
+       "enemy_group_id_name": "Finde Fighter",
+       "msg_index": 220,
+       "msg_index_text": "Finde Fighter",
+       "em_list": [
+        {
+         "em_id": 69728,
+         "em_id_name": "Finde Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 226,
+       "enemy_group_id_name": "Finde Seeker",
+       "msg_index": 221,
+       "msg_index_text": "Finde Seeker",
+       "em_list": [
+        {
+         "em_id": 69729,
+         "em_id_name": "Finde Seeker"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 227,
+       "enemy_group_id_name": "Finde Hunter",
+       "msg_index": 222,
+       "msg_index_text": "Finde Hunter",
+       "em_list": [
+        {
+         "em_id": 69730,
+         "em_id_name": "Finde Hunter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 228,
+       "enemy_group_id_name": "Finde Priest",
+       "msg_index": 223,
+       "msg_index_text": "Finde Priest",
+       "em_list": [
+        {
+         "em_id": 69731,
+         "em_id_name": "Finde Priest"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 229,
+       "enemy_group_id_name": "Finde Defender",
+       "msg_index": 224,
+       "msg_index_text": "Finde Defender",
+       "em_list": [
+        {
+         "em_id": 69732,
+         "em_id_name": "Finde Defender"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 230,
+       "enemy_group_id_name": "Finde Warrior",
+       "msg_index": 225,
+       "msg_index_text": "Finde Warrior",
+       "em_list": [
+        {
+         "em_id": 69734,
+         "em_id_name": "Finde Warrior"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 231,
+       "enemy_group_id_name": "Finde Sorcerer",
+       "msg_index": 226,
+       "msg_index_text": "Finde Sorcerer",
+       "em_list": [
+        {
+         "em_id": 69733,
+         "em_id_name": "Finde Sorcerer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 232,
+       "enemy_group_id_name": "Finde Element Archer",
+       "msg_index": 227,
+       "msg_index_text": "Finde Element Archer",
+       "em_list": [
+        {
+         "em_id": 69735,
+         "em_id_name": "Finde Element Archer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 235,
+       "enemy_group_id_name": "Moth",
+       "msg_index": 228,
+       "msg_index_text": "Moth",
+       "em_list": [
+        {
+         "em_id": 70160,
+         "em_id_name": "Moth"
+        },
+        {
+         "em_id": 70161,
+         "em_id_name": "Moth"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 237,
+       "enemy_group_id_name": "Mandragora",
+       "msg_index": 229,
+       "msg_index_text": "Mandragora",
+       "em_list": [
+        {
+         "em_id": 70400,
+         "em_id_name": "Mandragora"
+        },
+        {
+         "em_id": 70401,
+         "em_id_name": "Mandragora"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 239,
+       "enemy_group_id_name": "Gorecyclops",
+       "msg_index": 230,
+       "msg_index_text": "Gorecyclops",
+       "em_list": [
+        {
+         "em_id": 86032,
+         "em_id_name": "Gorecyclops"
+        },
+        {
+         "em_id": 458832,
+         "em_id_name": "Gorecyclops"
+        },
+        {
+         "em_id": 458833,
+         "em_id_name": "Gorecyclops"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 240,
+       "enemy_group_id_name": "Infected Gorecyclops",
+       "msg_index": 231,
+       "msg_index_text": "Infected Gorecyclops",
+       "em_list": [
+        {
+         "em_id": 86034,
+         "em_id_name": "Infected Gorecyclops"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 241,
+       "enemy_group_id_name": "Severely Infected Gorecyclops",
+       "msg_index": 232,
+       "msg_index_text": "Severely Infected Gorecyclops",
+       "em_list": [
+        {
+         "em_id": 86039,
+         "em_id_name": "Severely Infected Gorecyclops"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 242,
+       "enemy_group_id_name": "Manticore",
+       "msg_index": 233,
+       "msg_index_text": "Manticore",
+       "em_list": [
+        {
+         "em_id": 86544,
+         "em_id_name": "Manticore"
+        },
+        {
+         "em_id": 460848,
+         "em_id_name": "Manticore"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 244,
+       "enemy_group_id_name": "Gorechimera",
+       "msg_index": 234,
+       "msg_index_text": "Gorechimera",
+       "em_list": [
+        {
+         "em_id": 86529,
+         "em_id_name": "Gorechimera"
+        },
+        {
+         "em_id": 460832,
+         "em_id_name": "Gorechimera"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 245,
+       "enemy_group_id_name": "Severely Infected Griffin",
+       "msg_index": 235,
+       "msg_index_text": "Severely Infected Griffin",
+       "em_list": [
+        {
+         "em_id": 86800,
+         "em_id_name": "Severely Infected Griffin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 246,
+       "enemy_group_id_name": "Infected Griffin",
+       "msg_index": 236,
+       "msg_index_text": "Infected Griffin",
+       "em_list": [
+        {
+         "em_id": 86790,
+         "em_id_name": "Infected Griffin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 249,
+       "enemy_group_id_name": "Maneater",
+       "msg_index": 237,
+       "msg_index_text": "Maneater",
+       "em_list": [
+        {
+         "em_id": 70656,
+         "em_id_name": "Maneater"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 250,
+       "enemy_group_id_name": "Spineback",
+       "msg_index": 238,
+       "msg_index_text": "Spineback",
+       "em_list": [
+        {
+         "em_id": 87302,
+         "em_id_name": "Spineback"
+        },
+        {
+         "em_id": 459280,
+         "em_id_name": "Spineback"
+        },
+        {
+         "em_id": 459281,
+         "em_id_name": "Spineback"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 251,
+       "enemy_group_id_name": "Medusa",
+       "msg_index": 239,
+       "msg_index_text": "Medusa",
+       "em_list": [
+        {
+         "em_id": 87568,
+         "em_id_name": "Medusa"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 252,
+       "enemy_group_id_name": "Ghost",
+       "msg_index": 240,
+       "msg_index_text": "Ghost",
+       "em_list": [
+        {
+         "em_id": 87584,
+         "em_id_name": "Ghost"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 253,
+       "enemy_group_id_name": "Cursed Dragon",
+       "msg_index": 241,
+       "msg_index_text": "Cursed Dragon",
+       "em_list": [
+        {
+         "em_id": 87814,
+         "em_id_name": "Cursed Dragon"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 254,
+       "enemy_group_id_name": "Infected Behemoth",
+       "msg_index": 242,
+       "msg_index_text": "Infected Behemoth",
+       "em_list": [
+        {
+         "em_id": 87826,
+         "em_id_name": "Infected Behemoth"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 255,
+       "enemy_group_id_name": "Severely Infected Behemoth",
+       "msg_index": 243,
+       "msg_index_text": "Severely Infected Behemoth",
+       "em_list": [
+        {
+         "em_id": 87831,
+         "em_id_name": "Severely Infected Behemoth"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 257,
+       "enemy_group_id_name": "Infected Orc Soldier",
+       "msg_index": 244,
+       "msg_index_text": "Infected Orc Soldier",
+       "em_list": [
+        {
+         "em_id": 88083,
+         "em_id_name": "Infected Orc Soldier"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 258,
+       "enemy_group_id_name": "Tarasque",
+       "msg_index": 245,
+       "msg_index_text": "Tarasque",
+       "em_list": [
+        {
+         "em_id": 87840,
+         "em_id_name": "Tarasque"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 259,
+       "enemy_group_id_name": "Frost Machina",
+       "msg_index": 246,
+       "msg_index_text": "Frost Machina",
+       "em_list": [
+        {
+         "em_id": 88145,
+         "em_id_name": "Frost Machina"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 260,
+       "enemy_group_id_name": "Grigori",
+       "msg_index": 247,
+       "msg_index_text": "Grigori",
+       "em_list": [
+        {
+         "em_id": 88320,
+         "em_id_name": "Grigori"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 261,
+       "enemy_group_id_name": "Severely Infected Demon",
+       "msg_index": 248,
+       "msg_index_text": "Severely Infected Demon",
+       "em_list": [
+        {
+         "em_id": 88336,
+         "em_id_name": "Severely Infected Demon"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 264,
+       "enemy_group_id_name": "Chicken",
+       "msg_index": 249,
+       "msg_index_text": "Chicken",
+       "em_list": [
+        {
+         "em_id": 102400,
+         "em_id_name": "Chicken"
+        },
+        {
+         "em_id": 102401,
+         "em_id_name": "Chicken"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 266,
+       "enemy_group_id_name": "Goat",
+       "msg_index": 250,
+       "msg_index_text": "Goat",
+       "em_list": [
+        {
+         "em_id": 102656,
+         "em_id_name": "Goat"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 267,
+       "enemy_group_id_name": "Frog",
+       "msg_index": 251,
+       "msg_index_text": "Frog",
+       "em_list": [
+        {
+         "em_id": 102912,
+         "em_id_name": "Frog"
+        },
+        {
+         "em_id": 102913,
+         "em_id_name": "Frog"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 269,
+       "enemy_group_id_name": "Wild Boar",
+       "msg_index": 252,
+       "msg_index_text": "Wild Boar",
+       "em_list": [
+        {
+         "em_id": 103168,
+         "em_id_name": "Wild Boar"
+        },
+        {
+         "em_id": 103169,
+         "em_id_name": "Wild Boar"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 271,
+       "enemy_group_id_name": "Altered Zuhl",
+       "msg_index": 253,
+       "msg_index_text": "Altered Zuhl",
+       "em_list": [
+        {
+         "em_id": 132099,
+         "em_id_name": "Altered Zuhl"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 272,
+       "enemy_group_id_name": "Scourge",
+       "msg_index": 254,
+       "msg_index_text": "Scourge",
+       "em_list": [
+        {
+         "em_id": 132609,
+         "em_id_name": "Scourge"
+        },
+        {
+         "em_id": 463632,
+         "em_id_name": "Scourge"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 274,
+       "enemy_group_id_name": "Black Knight",
+       "msg_index": 255,
+       "msg_index_text": "Black Knight",
+       "em_list": [
+        {
+         "em_id": 132864,
+         "em_id_name": "Black Knight"
+        },
+        {
+         "em_id": 525569,
+         "em_id_name": "Black Knight"
+        },
+        {
+         "em_id": 525570,
+         "em_id_name": "Black Knight"
+        },
+        {
+         "em_id": 1048836,
+         "em_id_name": "Black Knight"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 275,
+       "enemy_group_id_name": "Phantasmic Great Dragon",
+       "msg_index": 256,
+       "msg_index_text": "Phantasmic Great Dragon",
+       "em_list": [
+        {
+         "em_id": 135171,
+         "em_id_name": "Phantasmic Great Dragon"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 276,
+       "enemy_group_id_name": "Spirit Dragon Willmia",
+       "msg_index": 257,
+       "msg_index_text": "Spirit Dragon Willmia",
+       "em_list": [
+        {
+         "em_id": 139264,
+         "em_id_name": "Spirit Dragon Willmia"
+        },
+        {
+         "em_id": 525312,
+         "em_id_name": "Spirit Dragon Willmia"
+        },
+        {
+         "em_id": 1048837,
+         "em_id_name": "Spirit Dragon Willmia"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 277,
+       "enemy_group_id_name": "Saurian Sage",
+       "msg_index": 258,
+       "msg_index_text": "Saurian Sage",
+       "em_list": [
+        {
+         "em_id": 66608,
+         "em_id_name": "Saurian Sage"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 278,
+       "enemy_group_id_name": "Infected Hobgoblin Fighter",
+       "msg_index": 259,
+       "msg_index_text": "Infected Hobgoblin Fighter",
+       "em_list": [
+        {
+         "em_id": 65889,
+         "em_id_name": "Infected Hobgoblin Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 279,
+       "enemy_group_id_name": "Infected Sling Hobgoblin",
+       "msg_index": 260,
+       "msg_index_text": "Infected Sling Hobgoblin",
+       "em_list": [
+        {
+         "em_id": 65890,
+         "em_id_name": "Infected Sling Hobgoblin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 280,
+       "enemy_group_id_name": "Phindymian Ent",
+       "msg_index": 261,
+       "msg_index_text": "Phindymian Ent",
+       "em_list": [
+        {
+         "em_id": 86066,
+         "em_id_name": "Phindymian Ent"
+        },
+        {
+         "em_id": 460064,
+         "em_id_name": "Phindymian Ent"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 281,
+       "enemy_group_id_name": "White Griffin",
+       "msg_index": 262,
+       "msg_index_text": "White Griffin",
+       "em_list": [
+        {
+         "em_id": 86816,
+         "em_id_name": "White Griffin"
+        },
+        {
+         "em_id": 460320,
+         "em_id_name": "White Griffin"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 282,
+       "enemy_group_id_name": "Bifrest",
+       "msg_index": 263,
+       "msg_index_text": "Bifrest",
+       "em_list": [
+        {
+         "em_id": 86817,
+         "em_id_name": "Bifrest"
+        },
+        {
+         "em_id": 460352,
+         "em_id_name": "Bifrest"
+        },
+        {
+         "em_id": 460353,
+         "em_id_name": "Bifrest"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 284,
+       "enemy_group_id_name": "Infected Orc Aimer",
+       "msg_index": 264,
+       "msg_index_text": "Infected Orc Aimer",
+       "em_list": [
+        {
+         "em_id": 88084,
+         "em_id_name": "Infected Orc Aimer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 285,
+       "enemy_group_id_name": "Infected Orc Banger",
+       "msg_index": 265,
+       "msg_index_text": "Infected Orc Banger",
+       "em_list": [
+        {
+         "em_id": 88085,
+         "em_id_name": "Infected Orc Banger"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 286,
+       "enemy_group_id_name": "Wisened Tarasque",
+       "msg_index": 266,
+       "msg_index_text": "Wisened Tarasque",
+       "em_list": [
+        {
+         "em_id": 87841,
+         "em_id_name": "Wisened Tarasque"
+        },
+        {
+         "em_id": 525824,
+         "em_id_name": "Wisened Tarasque"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 287,
+       "enemy_group_id_name": "Bearded Grigori",
+       "msg_index": 267,
+       "msg_index_text": "Bearded Grigori",
+       "em_list": [
+        {
+         "em_id": 88352,
+         "em_id_name": "Bearded Grigori"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 288,
+       "enemy_group_id_name": "Pixie Biff",
+       "msg_index": 268,
+       "msg_index_text": "Pixie Biff",
+       "em_list": [
+        {
+         "em_id": 65873,
+         "em_id_name": "Pixie Biff"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 289,
+       "enemy_group_id_name": "Pixie Din",
+       "msg_index": 269,
+       "msg_index_text": "Pixie Din",
+       "em_list": [
+        {
+         "em_id": 65874,
+         "em_id_name": "Pixie Din"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 290,
+       "enemy_group_id_name": "Pixie Pow",
+       "msg_index": 270,
+       "msg_index_text": "Pixie Pow",
+       "em_list": [
+        {
+         "em_id": 65875,
+         "em_id_name": "Pixie Pow"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 291,
+       "enemy_group_id_name": "Severely Infected Pixie",
+       "msg_index": 271,
+       "msg_index_text": "Severely Infected Pixie",
+       "em_list": [
+        {
+         "em_id": 65904,
+         "em_id_name": "Severely Infected Pixie"
+        },
+        {
+         "em_id": 65905,
+         "em_id_name": "Severely Infected Pixie"
+        },
+        {
+         "em_id": 65906,
+         "em_id_name": "Severely Infected Pixie"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 294,
+       "enemy_group_id_name": "High Pixie Biff",
+       "msg_index": 272,
+       "msg_index_text": "High Pixie Biff",
+       "em_list": [
+        {
+         "em_id": 65936,
+         "em_id_name": "High Pixie Biff"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 295,
+       "enemy_group_id_name": "High Pixie Zolda",
+       "msg_index": 273,
+       "msg_index_text": "High Pixie Zolda",
+       "em_list": [
+        {
+         "em_id": 65937,
+         "em_id_name": "High Pixie Zolda"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 296,
+       "enemy_group_id_name": "High Pixie Pow",
+       "msg_index": 274,
+       "msg_index_text": "High Pixie Pow",
+       "em_list": [
+        {
+         "em_id": 65938,
+         "em_id_name": "High Pixie Pow"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 297,
+       "enemy_group_id_name": "Pixie King",
+       "msg_index": 275,
+       "msg_index_text": "Pixie King",
+       "em_list": [
+        {
+         "em_id": 65941,
+         "em_id_name": "Pixie King"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 298,
+       "enemy_group_id_name": "Goblin Orc",
+       "msg_index": 276,
+       "msg_index_text": "Goblin Orc",
+       "em_list": [
+        {
+         "em_id": 544777,
+         "em_id_name": "Goblin Orc"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 299,
+       "enemy_group_id_name": "Acid Blob",
+       "msg_index": 277,
+       "msg_index_text": "Acid Blob",
+       "em_list": [
+        {
+         "em_id": 67857,
+         "em_id_name": "Acid Blob"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 300,
+       "enemy_group_id_name": "Oil Jelly",
+       "msg_index": 278,
+       "msg_index_text": "Oil Jelly",
+       "em_list": [
+        {
+         "em_id": 67872,
+         "em_id_name": "Oil Jelly"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 301,
+       "enemy_group_id_name": "Scarlet Fighter",
+       "msg_index": 279,
+       "msg_index_text": "Scarlet Fighter",
+       "em_list": [
+        {
+         "em_id": 69744,
+         "em_id_name": "Scarlet Fighter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 302,
+       "enemy_group_id_name": "Scarlet Seeker",
+       "msg_index": 280,
+       "msg_index_text": "Scarlet Seeker",
+       "em_list": [
+        {
+         "em_id": 69745,
+         "em_id_name": "Scarlet Seeker"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 303,
+       "enemy_group_id_name": "Scarlet Hunter",
+       "msg_index": 281,
+       "msg_index_text": "Scarlet Hunter",
+       "em_list": [
+        {
+         "em_id": 69746,
+         "em_id_name": "Scarlet Hunter"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 304,
+       "enemy_group_id_name": "Scarlet Healer",
+       "msg_index": 282,
+       "msg_index_text": "Scarlet Healer",
+       "em_list": [
+        {
+         "em_id": 69747,
+         "em_id_name": "Scarlet Healer"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 305,
+       "enemy_group_id_name": "Scarlet Defender",
+       "msg_index": 283,
+       "msg_index_text": "Scarlet Defender",
+       "em_list": [
+        {
+         "em_id": 69748,
+         "em_id_name": "Scarlet Defender"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 306,
+       "enemy_group_id_name": "Scarlet Mage",
+       "msg_index": 284,
+       "msg_index_text": "Scarlet Mage",
+       "em_list": [
+        {
+         "em_id": 69749,
+         "em_id_name": "Scarlet Mage"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 307,
+       "enemy_group_id_name": "Scarlet Warrior",
+       "msg_index": 285,
+       "msg_index_text": "Scarlet Warrior",
+       "em_list": [
+        {
+         "em_id": 69750,
+         "em_id_name": "Scarlet Warrior"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 308,
+       "enemy_group_id_name": "Giant Saurian Sage",
+       "msg_index": 286,
+       "msg_index_text": "Giant Saurian Sage",
+       "em_list": [
+        {
+         "em_id": 66609,
+         "em_id_name": "Giant Saurian Sage"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 309,
+       "enemy_group_id_name": "Little Spine",
+       "msg_index": 287,
+       "msg_index_text": "Little Spine",
+       "em_list": [
+        {
+         "em_id": 87303,
+         "em_id_name": "Little Spine"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 310,
+       "enemy_group_id_name": "祈りの竜晶",
+       "msg_index": 288,
+       "msg_index_text": "祈りの竜晶",
+       "em_list": [
+        {
+         "em_id": 196868,
+         "em_id_name": "祈りの竜晶"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 311,
+       "enemy_group_id_name": "うめきの竜晶",
+       "msg_index": 289,
+       "msg_index_text": "うめきの竜晶",
+       "em_list": [
+        {
+         "em_id": 196869,
+         "em_id_name": "うめきの竜晶"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 312,
+       "enemy_group_id_name": "Eliminator Slay",
+       "msg_index": 290,
+       "msg_index_text": "Eliminator Slay",
+       "em_list": [
+        {
+         "em_id": 66864,
+         "em_id_name": "Eliminator Slay"
+        }
+       ]
+      },
+      {
+       "enemy_group_id": 313,
+       "enemy_group_id_name": "Black Knight Phantom",
+       "msg_index": 291,
+       "msg_index_text": "Black Knight Phantom",
+       "em_list": [
+        {
+         "em_id": 525568,
+         "em_id_name": "Black Knight Phantom"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

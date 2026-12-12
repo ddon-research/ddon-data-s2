@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "いたたたた――！　こ、腰がっ！\r\nくそ、キノザの湯にさえ行ければ――",
+      "うーむ、どっかにいい薬はないものか\r\n腰さえ治れば谷を降りるんだがなぁ――",
+      "景色は良いんだが、いかんせん\r\nジンゲンは道が険しいだろう\r\nどうにもそれがなぁ",
+      "あぁ、いたた！　腰に響く"
+     ]
+    }
+   }
+  }
+ }
+}

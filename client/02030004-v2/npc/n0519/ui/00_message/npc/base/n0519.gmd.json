@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "はぁい、何か用？",
+      "わたしは各地を旅して回ってんの\r\nまぁ、一応これでも\r\nトレジャーハンターのはしくれよ",
+      "お宝情報があったら交換しましょ",
+      "まだまだ行った事のない洞窟や遺跡は\r\nたくさんあるのよね"
+     ]
+    }
+   }
+  }
+ }
+}

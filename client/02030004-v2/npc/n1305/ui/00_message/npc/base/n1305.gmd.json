@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あぁ、どうかしたか？",
+      "ハイデルもそう住みよいとはいえないよ\r\n神殿が近いと言っても――",
+      "特に、橋を渡ってしばらく進んだところに\r\n野盗達が居付いてるだろう\r\n《黒狼団》といったかな",
+      "村の近くやローテスへ続く街道まで現れて\r\nあのローグ達は本当に困るよ",
+      "例の病に効く薬はないのか\r\nペドロのような重症者がまた出たら――",
+      "悪い時期に来たね、冒険者さん\r\n今年は良いワインができそうにないよ",
+      "空から降ってきた物体に病気に――\r\nくそ！　何かできる事はないのか"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1755 @@
+{
+ "class": "rStageAdjoinList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_adjoin_list": {
+    "V4": {
+     "stage_no": 0,
+     "stage_no_name": "st0000 テストステージ〈174〉",
+     "adjoins": [
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      },
+      {
+       "indices": [],
+       "destination_stage_no": 0,
+       "destination_stage_no_name": "st0000 テストステージ〈174〉",
+       "next_stage_no": 0,
+       "next_stage_no_name": "st0000 テストステージ〈174〉",
+       "priority": 0
+      }
+     ],
+     "jump_positions": []
+    }
+   }
+  }
+ }
+}

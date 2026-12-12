@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "これはこれは、レスタニアの覚者様",
+      "レスタニアの方の目には\r\nフィンダムはどのように映るのですか？",
+      "私はフィンダムが気に入っていますよ\r\nいえ、他の地に赴いたことはありませんが――",
+      "ここを離れることはおろか\r\nフィンダム以外の地があることすら知りませんでした\r\n私にとっての唯一の場所なのです",
+      "視線が気になりますか？\r\n何せ我々はレスタニアの人々を初めて見るもので――"
+     ]
+    }
+   }
+  }
+ }
+}

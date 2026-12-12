@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 573,
+     "stage_no_name": "The Ark",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [1692.7031, 187.7229, -5143.229],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-532.55005, -1134.2417, -19104.646],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [155.07689, -2207.5737, -27531.71],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4706.303, -1976.0647, -35860.84],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [3383.3604, -3090.6216, -36398.79],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [840.03326, -3404.831, -49561.316],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

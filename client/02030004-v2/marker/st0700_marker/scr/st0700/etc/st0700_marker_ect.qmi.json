@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 700,
+     "stage_no_name": "Sacred Tree Terrace",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [-271.53802, -1000.0, -16287.729],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-197.04236, -615.2489, -23495.785],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [3809.9233, -304.92395, -27567.855],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [10422.572, -1152.847, -22723.71],
+       "group_no": 3,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

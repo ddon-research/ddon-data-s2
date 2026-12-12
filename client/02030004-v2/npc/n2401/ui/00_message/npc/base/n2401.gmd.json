@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "――なんだ、欲しいものでもあるのか",
+      "おい、回復薬とランタンの火種は\r\n多めに持っとけよ",
+      "わざわざこんなところまで\r\n運んできてやってんだ――無いと困るだろうが",
+      "いいか、普段見ねぇものを見ても慌てるんじゃねぇ\r\n慌てるとロクなことがねぇからな",
+      "だからと言って、自分の知っているものに当てはめて\r\nナメてかかっても痛い目を見る――",
+      "つまり、大切なのは平常心だ\r\n落ち着いてさえいれば何とかなるからよ",
+      "洞窟の中で過ごすっていうのも\r\n悪くはねぇもんだな"
+     ]
+    }
+   }
+  }
+ }
+}

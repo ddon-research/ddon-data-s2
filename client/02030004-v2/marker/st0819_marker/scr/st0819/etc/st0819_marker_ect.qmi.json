@@ -1,0 +1,79 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 819,
+     "stage_no_name": "旧船頭寄合所〈451〉",
+     "stage_no_area_name": "Elan Water Grove",
+     "info_list": [
+      {
+       "pos": [369.1275, -463.41895, -30300.271],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1129.0778, -447.26465, -45298.47],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-153.23859, -834.4126, -79953.766],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1377.0853, -574.17676, -4072.504],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [3268.2798, -422.29077, -12151.318],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4720.959, -249.28894, -9071.016],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [5503.1626, 883.2919, -25372.838],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [849.2129, -1074.8079, -96629.81],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2779.7231, -241.23523, -41870.047],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-8252.771, 623.7964, -64656.367],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [66.60962, -318.0074, -69088.336],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [1461.0792, -496.0057, -46117.637],
+       "group_no": 15,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

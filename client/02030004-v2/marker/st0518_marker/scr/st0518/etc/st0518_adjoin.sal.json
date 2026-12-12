@@ -1,0 +1,2793 @@
+{
+ "class": "rStageAdjoinList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_adjoin_list": {
+    "V4": {
+     "stage_no": 518,
+     "stage_no_name": "Fiend's Cavern",
+     "stage_no_area_name": "Volden Mines",
+     "adjoins": [
+      {
+       "indices": [0],
+       "destination_stage_no": 100,
+       "destination_stage_no_name": "Lestania",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 200,
+       "destination_stage_no_name": "The White Dragon Temple",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 201,
+       "destination_stage_no_name": "Audience Chamber",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 202,
+       "destination_stage_no_name": "Craft Room",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 203,
+       "destination_stage_no_name": "Cave Harbor",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 300,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 301,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 302,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 303,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 304,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 305,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 306,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 307,
+       "destination_stage_no_name": "Flavell's Shop",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 308,
+       "destination_stage_no_name": "Lone House in the Forest",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 310,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 311,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 312,
+       "destination_stage_no_name": "Pedro's General Store",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 313,
+       "destination_stage_no_name": "Yanks' Weapon Shop",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 314,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 315,
+       "destination_stage_no_name": "Ivan's Lodge",
+       "destination_stage_no_area_name": "Mysree Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 321,
+       "destination_stage_no_name": "Eterna's Outfitter",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 322,
+       "destination_stage_no_name": "White Deer Inn",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 330,
+       "destination_stage_no_name": "Black Grape Inn",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 331,
+       "destination_stage_no_name": "Sea Dragon Inn",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 340,
+       "destination_stage_no_name": "Supply Store",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 341,
+       "destination_stage_no_name": "Forest Ruins Cellar",
+       "destination_stage_no_area_name": "Mysree Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 342,
+       "destination_stage_no_name": "Abandoned House Cellar",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 343,
+       "destination_stage_no_name": "Supply Store Ruins",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 344,
+       "destination_stage_no_name": "Wine Cellar Ruins",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 345,
+       "destination_stage_no_name": "Lighthouse Underground Stores",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 350,
+       "destination_stage_no_name": "Seaside Cellar",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 351,
+       "destination_stage_no_name": "Beach Underground Stores",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 352,
+       "destination_stage_no_name": "Underground Stores",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 353,
+       "destination_stage_no_name": "Cell",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 354,
+       "destination_stage_no_name": "Ruins Site Cellar",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 355,
+       "destination_stage_no_name": "Plains Abandoned House Cellar",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 356,
+       "destination_stage_no_name": "Ruins Cellar",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 357,
+       "destination_stage_no_name": "Dry Underground Stores",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 358,
+       "destination_stage_no_name": "Ruins Site Cellar",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 360,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 361,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 362,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 363,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 364,
+       "destination_stage_no_name": "House",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 365,
+       "destination_stage_no_name": "Lighthouse Keeper's House",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 370,
+       "destination_stage_no_name": "Singing Winds Inn",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 371,
+       "destination_stage_no_name": "Raul's Arms and Armor Workshop",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 372,
+       "destination_stage_no_name": "Brandon's Armor Shop",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 373,
+       "destination_stage_no_name": "Lone House in the Valley",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 380,
+       "destination_stage_no_name": "Red Crystal Inn",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 381,
+       "destination_stage_no_name": "Sleeping Wolf Inn",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 600,
+       "destination_stage_no_name": "Casey's General Store",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 601,
+       "destination_stage_no_name": "Hermit's House",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 602,
+       "destination_stage_no_name": "Specialist Trading Post",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 610,
+       "destination_stage_no_name": "Oswald's Armor Shop",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 611,
+       "destination_stage_no_name": "Mergodan Residence",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 612,
+       "destination_stage_no_name": "Mergodan Residence",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 613,
+       "destination_stage_no_name": "Old Capital Ruins",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 620,
+       "destination_stage_no_name": "Golden Tankard Inn",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 621,
+       "destination_stage_no_name": "An Alchemist's Home",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 622,
+       "destination_stage_no_name": "Theodor's Alchemy Workshop",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 623,
+       "destination_stage_no_name": "Elixir Refining Chamber",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 624,
+       "destination_stage_no_name": "Old Capital Ruins",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 400,
+       "destination_stage_no_name": "Gritten Fort",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 401,
+       "destination_stage_no_name": "Glowworm Cave",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 402,
+       "destination_stage_no_name": "Gardnox Fortress",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 403,
+       "destination_stage_no_name": "Dreed Castle",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 404,
+       "destination_stage_no_name": "Erte Deenan",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 405,
+       "destination_stage_no_name": "Gritten Fort",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 406,
+       "destination_stage_no_name": "Volden Large Tunnels",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 407,
+       "destination_stage_no_name": "Dragon's Nest",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 408,
+       "destination_stage_no_name": "Temple of Purification",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 409,
+       "destination_stage_no_name": "The Golden Palace",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 410,
+       "destination_stage_no_name": "Mergoda Ruins: Lower Level",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 411,
+       "destination_stage_no_name": "Mergoda Security District",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 412,
+       "destination_stage_no_name": "Pawn Cathedral",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 413,
+       "destination_stage_no_name": "Ancient Place of Rituals",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 414,
+       "destination_stage_no_name": "Kinoza Mineral Springs",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 415,
+       "destination_stage_no_name": "Temple of Purification South Chamber",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 416,
+       "destination_stage_no_name": "Ancient Place of Rituals",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 417,
+       "destination_stage_no_name": "Gritten Fort",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 418,
+       "destination_stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 500,
+       "destination_stage_no_name": "Hidell Catacombs",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 501,
+       "destination_stage_no_name": "Abandoned Boneyard",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 502,
+       "destination_stage_no_name": "Blocked Passage",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 503,
+       "destination_stage_no_name": "Small Cave Tombs",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 504,
+       "destination_stage_no_name": "Abandoned Underground Passage",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 505,
+       "destination_stage_no_name": "Catacombs",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 506,
+       "destination_stage_no_name": "Betland Cemetery",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 507,
+       "destination_stage_no_name": "Dead Lord's Labyrinth",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 508,
+       "destination_stage_no_name": "Shrine of Resentment",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 509,
+       "destination_stage_no_name": "Empty Chapel",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 510,
+       "destination_stage_no_name": "Hobolic Cave",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 511,
+       "destination_stage_no_name": "Miners' Secret Route",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 512,
+       "destination_stage_no_name": "Forest People's Tunnel",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 513,
+       "destination_stage_no_name": "Roaring Tide Cave",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 514,
+       "destination_stage_no_name": "Howling Wind Cave",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 515,
+       "destination_stage_no_name": "Cliff Tunnels",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 516,
+       "destination_stage_no_name": "Volden Narrow Tunnels",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 517,
+       "destination_stage_no_name": "Bandit Hideout",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 519,
+       "destination_stage_no_name": "Southern Wall Fissure",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 520,
+       "destination_stage_no_name": "Secret Bowmaker's Home",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 521,
+       "destination_stage_no_name": "Le Karvas Patiro",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 522,
+       "destination_stage_no_name": "Le Karvas Lotana",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 523,
+       "destination_stage_no_name": "Le Karvas Salto",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 524,
+       "destination_stage_no_name": "Le Karvas Arma",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 525,
+       "destination_stage_no_name": "Dark Green Terrace",
+       "destination_stage_no_area_name": "Mysree Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 526,
+       "destination_stage_no_name": "Sacred Spring Terrace",
+       "destination_stage_no_area_name": "Mysree Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 527,
+       "destination_stage_no_name": "Greenleaf Terrace",
+       "destination_stage_no_area_name": "Mysree Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 528,
+       "destination_stage_no_name": "Sunset Terrace",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 529,
+       "destination_stage_no_name": "Moonlight Terrace",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 530,
+       "destination_stage_no_name": "Dreed Drainage Channels",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 531,
+       "destination_stage_no_name": "Cesspool",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 532,
+       "destination_stage_no_name": "Underground Side Entrance",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 533,
+       "destination_stage_no_name": "Foul Water Channel",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 534,
+       "destination_stage_no_name": "North Drainage Channel",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 535,
+       "destination_stage_no_name": "Knights' Old Route",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 536,
+       "destination_stage_no_name": "Balcony",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 537,
+       "destination_stage_no_name": "Purified Water Section",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 538,
+       "destination_stage_no_name": "Knights' Old Storehouse",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 539,
+       "destination_stage_no_name": "Lakeside Cellar",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 540,
+       "destination_stage_no_name": "Fort's Old Well",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 541,
+       "destination_stage_no_name": "Tel's Withered Well",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 542,
+       "destination_stage_no_name": "Village's Abandoned Well",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 543,
+       "destination_stage_no_name": "旧鉱泉湧き口〈128〉",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 544,
+       "destination_stage_no_name": "Common Waterhole",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 545,
+       "destination_stage_no_name": "Decaying Well",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 546,
+       "destination_stage_no_name": "Keening Well",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 547,
+       "destination_stage_no_name": "Sage's Old Well",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 548,
+       "destination_stage_no_name": "Lighthouse Old Well",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 549,
+       "destination_stage_no_name": "Abandoned Well on Hidell Road",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 550,
+       "destination_stage_no_name": "Training Chapel",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 551,
+       "destination_stage_no_name": "Valley Chapel",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 552,
+       "destination_stage_no_name": "Mysree Grove Shrine",
+       "destination_stage_no_area_name": "Mysree Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 553,
+       "destination_stage_no_name": "Summit Chapel",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 554,
+       "destination_stage_no_name": "Zandora Wastelands Shrine",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 560,
+       "destination_stage_no_name": "The Rift",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 562,
+       "destination_stage_no_name": "The Rift",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 571,
+       "destination_stage_no_name": "The Second Ark",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 572,
+       "destination_stage_no_name": "The Third Ark",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 573,
+       "destination_stage_no_name": "The Ark",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 574,
+       "destination_stage_no_name": "The Second Ark",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 575,
+       "destination_stage_no_name": "The Third Ark",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 580,
+       "destination_stage_no_name": "Lakebottom Connecting Passage",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 581,
+       "destination_stage_no_name": "War Demons' Hideout",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 582,
+       "destination_stage_no_name": "Dreed Waterway Ruins",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 583,
+       "destination_stage_no_name": "Kinoza Flood Control Channel",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 584,
+       "destination_stage_no_name": "Lynwood Underground Waterway",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 585,
+       "destination_stage_no_name": "Knights' Old Guardhouse",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 586,
+       "destination_stage_no_name": "Betland Underground Passage",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 587,
+       "destination_stage_no_name": "Tegor Flood Control Channel",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 588,
+       "destination_stage_no_name": "Mergoda Flood Channels",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 589,
+       "destination_stage_no_name": "Blue Waterway",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 590,
+       "destination_stage_no_name": "Mysree Limestone Cave",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 591,
+       "destination_stage_no_name": "Demon's Den",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 592,
+       "destination_stage_no_name": "Hunters' Secret Passage",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 700,
+       "destination_stage_no_name": "Sacred Tree Terrace",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 701,
+       "destination_stage_no_name": "Divine Blossom Terrace",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 710,
+       "destination_stage_no_name": "Old Underground Laboratory",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 720,
+       "destination_stage_no_name": "Sealed Old Well",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 721,
+       "destination_stage_no_name": "Partly-Dug Well",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 722,
+       "destination_stage_no_name": "Groaning Old Well",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 723,
+       "destination_stage_no_name": "Neophyte's Cellar",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 724,
+       "destination_stage_no_name": "Water Channel Ruins",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 725,
+       "destination_stage_no_name": "Deep Water's Edge",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 726,
+       "destination_stage_no_name": "Bower Old Well",
+       "destination_stage_no_area_name": "Mysree Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 727,
+       "destination_stage_no_name": "Fairy's Withered Well",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 730,
+       "destination_stage_no_name": "Underground Crypt",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 728,
+       "destination_stage_no_name": "旧水汲み場〈231〉",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 625,
+       "destination_stage_no_name": "Mergoda Residential Area",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 731,
+       "destination_stage_no_name": "Hidell Catacombs Depths",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 732,
+       "destination_stage_no_name": "Hidell Catacombs Innermost Depths",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 576,
+       "destination_stage_no_name": "The Ark",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 419,
+       "destination_stage_no_name": "Ancient Place of Rituals",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 421,
+       "destination_stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 422,
+       "destination_stage_no_name": "The Golden Palace",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 702,
+       "destination_stage_no_name": "青静の遺跡〈290〉",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 733,
+       "destination_stage_no_name": "冥き大地下墓地〈293〉",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 424,
+       "destination_stage_no_name": "Mergoda Security District",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 800,
+       "destination_stage_no_name": "Infected Den",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 801,
+       "destination_stage_no_name": "Expedition Garrison",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 802,
+       "destination_stage_no_name": "Cesspool of Filth",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 803,
+       "destination_stage_no_name": "Waterfall Echo Cavern",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 804,
+       "destination_stage_no_name": "Picturesque Grotto",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 805,
+       "destination_stage_no_name": "Infected Den Depths",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 806,
+       "destination_stage_no_name": "Fungal Colony Caves",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 820,
+       "destination_stage_no_name": "Knights' Depot Ruins",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 821,
+       "destination_stage_no_name": "Frigid Ancient Passage",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 822,
+       "destination_stage_no_name": "Crypt of Murmurs",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 823,
+       "destination_stage_no_name": "Dreed Connecting Passage",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 824,
+       "destination_stage_no_name": "Moltova Ruins",
+       "destination_stage_no_area_name": "Breya Coast",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 825,
+       "destination_stage_no_name": "Gardnox Wastewater Tunnel",
+       "destination_stage_no_area_name": "Northern Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 110,
+       "destination_stage_no_name": "Bloodbane Isle",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 111,
+       "destination_stage_no_name": "Bloodbane Isle Precipice",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 112,
+       "destination_stage_no_name": "Bloodbane Isle Summit",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 910,
+       "destination_stage_no_name": "Protectors' Hut",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 920,
+       "destination_stage_no_name": "Morfall Centrum",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 930,
+       "destination_stage_no_name": "Dana Centrum",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 940,
+       "destination_stage_no_name": "Leo's Hideout",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 210,
+       "destination_stage_no_name": "Clan Hall",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 211,
+       "destination_stage_no_name": "Arisen's Room",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 212,
+       "destination_stage_no_name": "Training Room",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 213,
+       "destination_stage_no_name": "Mayleaf's Bedroom",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 430,
+       "destination_stage_no_name": "Vortex of Stagnation",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 431,
+       "destination_stage_no_name": "Vortex of Stagnation",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 840,
+       "destination_stage_no_name": "Pit of Screams",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 841,
+       "destination_stage_no_name": "Forsaken Well",
+       "destination_stage_no_area_name": "Dowe Valley",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 842,
+       "destination_stage_no_name": "Dried Well by the Tower",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 860,
+       "destination_stage_no_name": "Farana Ruins",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 861,
+       "destination_stage_no_name": "聖河の遺跡〈367〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 862,
+       "destination_stage_no_name": "Nebula Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 863,
+       "destination_stage_no_name": "アンビュロス大遺跡 〈369〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 120,
+       "destination_stage_no_name": "Farana Plains",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 121,
+       "destination_stage_no_name": "Elan Water Grove",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 122,
+       "destination_stage_no_name": "Kingal Canyon",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 123,
+       "destination_stage_no_name": "Morrow Forest",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 433,
+       "destination_stage_no_name": "Shadolean Great Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 432,
+       "destination_stage_no_name": "Shadolean Great Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 921,
+       "destination_stage_no_name": "Grindua Centrum",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 950,
+       "destination_stage_no_name": "Sauzanel Infected Woods",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 434,
+       "destination_stage_no_name": "聖雫の間〈379〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 435,
+       "destination_stage_no_name": "精霊竜のねぐら〈380〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 880,
+       "destination_stage_no_name": "始まりの洞〈382〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 881,
+       "destination_stage_no_name": "始まりの洞〈383〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 882,
+       "destination_stage_no_name": "始まりの洞　集いの間　〈384〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 883,
+       "destination_stage_no_name": "Vegasa Corridor",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 884,
+       "destination_stage_no_name": "Valtable Hall",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 885,
+       "destination_stage_no_name": "追憶の枝〈387〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 886,
+       "destination_stage_no_name": "懐旧の枝〈388〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 887,
+       "destination_stage_no_name": "悔恨の枝〈389〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 888,
+       "destination_stage_no_name": "静慮の枝〈390〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 901,
+       "destination_stage_no_name": "知恵の小塔〈397〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 905,
+       "destination_stage_no_name": "イヴァノスの塔〈400〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 911,
+       "destination_stage_no_name": "Spirit Arts Hut",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 912,
+       "destination_stage_no_name": "緑夜の庵〈402〉",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 951,
+       "destination_stage_no_name": "ノーザナス侵林〈403〉",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 952,
+       "destination_stage_no_name": "ディプニエ大侵林〈404〉",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 565,
+       "destination_stage_no_name": "The Rift's Inner Depths",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 577,
+       "destination_stage_no_name": "The Ark's Lower Level",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 807,
+       "destination_stage_no_name": "The Tunnel across the Bridge",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 808,
+       "destination_stage_no_name": "Sunlit Underground Cave",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 809,
+       "destination_stage_no_name": "Scorching Blocked Passage",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 810,
+       "destination_stage_no_name": "Manun Village",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 811,
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 812,
+       "destination_stage_no_name": "Danandell Cave",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 813,
+       "destination_stage_no_name": "Path to Morrow",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 814,
+       "destination_stage_no_name": "Dancing Rainbow Cave",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 815,
+       "destination_stage_no_name": "Jungle Limestone Caves",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 816,
+       "destination_stage_no_name": "侵鬼の洞穴〈417〉",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 817,
+       "destination_stage_no_name": "Morrow Cavern",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 826,
+       "destination_stage_no_name": "ダナウィンの挑堂〈419〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 827,
+       "destination_stage_no_name": "Magusas Ancient Watercourse",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 829,
+       "destination_stage_no_name": "ハディン地下古道〈422〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 830,
+       "destination_stage_no_name": "Ancient Underground Channels",
+       "destination_stage_no_area_name": "Zandora Wastelands",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 843,
+       "destination_stage_no_name": "Secret Proving Ground",
+       "destination_stage_no_area_name": "Mergoda Ruins",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 844,
+       "destination_stage_no_name": "Wisteria Arbor Withering Well",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 845,
+       "destination_stage_no_name": "Stream Alley",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 850,
+       "destination_stage_no_name": "Misty Illusion Terrace",
+       "destination_stage_no_area_name": "Mysree Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 851,
+       "destination_stage_no_name": "Heavenly Terrace",
+       "destination_stage_no_area_name": "Deenan Woods",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 865,
+       "destination_stage_no_name": "Grinmel Ruins",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 870,
+       "destination_stage_no_name": "Ancient Burial Mound",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 871,
+       "destination_stage_no_name": "Penitentiary",
+       "destination_stage_no_area_name": "Betland Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 872,
+       "destination_stage_no_name": "Mysterious Mausoleum",
+       "destination_stage_no_area_name": "Eastern Zandora",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 113,
+       "destination_stage_no_name": "Bloodbane Isle",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 913,
+       "destination_stage_no_name": "ダナ族長の家〈434〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 914,
+       "destination_stage_no_name": "Morfall Chieftan's Home",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 818,
+       "destination_stage_no_name": "Elan Quarry Cave",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 831,
+       "destination_stage_no_name": "タラーテ集水路〈440〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 437,
+       "destination_stage_no_name": "Volden Large Tunnels",
+       "destination_stage_no_area_name": "Volden Mines",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 832,
+       "destination_stage_no_name": "Gurgling Meditation Temple",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 114,
+       "destination_stage_no_name": "Bloodbane Isle Summit",
+       "destination_stage_no_area_name": "Bloodbane Isle",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 866,
+       "destination_stage_no_name": "古代地下宮〈448〉",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 819,
+       "destination_stage_no_name": "旧船頭寄合所〈451〉",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 438,
+       "destination_stage_no_name": "Ancient Place of Rituals",
+       "destination_stage_no_area_name": "Mysree Forest",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 847,
+       "destination_stage_no_name": "タラーテ集水路〈454〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 439,
+       "destination_stage_no_name": "Shadolean Great Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 890,
+       "destination_stage_no_name": "始まりの洞〈472〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 100,
+       "next_stage_no_name": "Lestania",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      }
+     ],
+     "jump_positions": [
+      {
+       "pos": [25.49208, 0.0, -11.111938],
+       "quest_id": 0,
+       "flag_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

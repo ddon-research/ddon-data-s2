@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 321,
+     "stage_no_name": "Eterna's Outfitter",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [338.66556, 27.903625, -926.4087],
+       "group_no": 0,
+       "unique_id": 1303
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 710,
+     "stage_no_name": "Old Underground Laboratory",
+     "stage_no_area_name": "Zandora Wastelands",
+     "info_list": [
+      {
+       "pos": [-195.01486, -1000.0, -8341.801],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [229.44705, -1000.0, -13235.099],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [447.11008, -558.4673, -12967.039],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [137.68347, 250.0, -24306.887],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-63.329224, 250.0, -24120.404],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

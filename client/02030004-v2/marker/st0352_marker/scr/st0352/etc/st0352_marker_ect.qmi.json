@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 352,
+     "stage_no_name": "Underground Stores",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [428.26855, -852.0051, -1084.7081],
+       "group_no": 0,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

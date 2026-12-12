@@ -1,0 +1,99 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 433,
+     "stage_no_name": "Shadolean Great Temple",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [3326.1304, -1500.0, 18930.027],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [3326.1304, -1500.0, 18930.027],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [3326.1304, -1500.0, 18930.027],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3319.8694, -1500.0, 18820.268],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3319.8694, -1500.0, 18820.268],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3319.8694, -1500.0, 18820.268],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [5580.74, -1500.0, 13660.2],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-5656.5654, -1500.0, 13642.858],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [6091.0396, -1500.0001, 7650.97],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [6091.0396, -1500.0001, 7650.97],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-6403.4883, -1500.0001, 7650.97],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [-6403.4883, -1500.0001, 7650.97],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [73.560715, 979.20056, -1657.007],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [-0.511475, 0.0, -1652.9254],
+       "group_no": 14,
+       "unique_id": 0
+      },
+      {
+       "pos": [-13.812683, 982.516, 5380.3965],
+       "group_no": 15,
+       "unique_id": 0
+      },
+      {
+       "pos": [6.245041, 500.0, 11952.111],
+       "group_no": 16,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

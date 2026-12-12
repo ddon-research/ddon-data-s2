@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この《侵食》を私なりに理解しようとしてるの\r\nふふふ、だからここにいるのよ",
+      "理解には観察が必要で\r\n観察するにはより近い場所にいた方が\r\nいいでしょう？",
+      "昼は外に出て侵食された木や土を\r\n採ってきて調べているわ",
+      "そして、夜は侵食魔の口から溢れる\r\n呻き声を聞きながら眠るのよ",
+      "あら、足元には気を付けて\r\n本を蹴り飛ばさないようにね",
+      "え？　本がいっぱい落ちてる、ですって？\r\nこれは“落ちてる”んじゃなくて“置いてある”のよ"
+     ]
+    }
+   }
+  }
+ }
+}

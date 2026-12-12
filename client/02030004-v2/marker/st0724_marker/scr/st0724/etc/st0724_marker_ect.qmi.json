@@ -1,0 +1,34 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 724,
+     "stage_no_name": "Water Channel Ruins",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [895.38135, -659.3633, -4299.3926],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [895.38135, -659.3633, -14850.719],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [4281.9805, 916.3093, -5810.046],
+       "group_no": 2,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

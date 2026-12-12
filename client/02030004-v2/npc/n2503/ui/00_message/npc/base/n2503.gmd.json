@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ハーイ、色々揃えてるわよ\r\nどうぞ見て行ってね",
+      "ピサルとラザネイル、素敵でしょ？\r\nああいう夫婦が理想なのよね",
+      "たくさん覚者がいたら\r\n一人一人が受けられる竜力が少なくならない？\r\n何人もの覚者より、強い覚者が一人いた方が\r\n安心できると思うんだけど",
+      "あれ？　何も買っていかないの？",
+      "あ――もしかして、騒ぎになってた\r\n異国の覚者さん？",
+      "――まずは身の証を立ててから\r\n買い物しに来てくれるとうれしいわ\r\nちょっと信用できないもの"
+     ]
+    }
+   }
+  }
+ }
+}

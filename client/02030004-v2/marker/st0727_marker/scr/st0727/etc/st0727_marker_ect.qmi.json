@@ -1,0 +1,34 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 727,
+     "stage_no_name": "Fairy's Withered Well",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [-1630.4633, -414.62396, -6488.6465],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [3112.0117, -1356.8848, -8637.57],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [3136.179, 544.77466, -4886.9414],
+       "group_no": 2,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

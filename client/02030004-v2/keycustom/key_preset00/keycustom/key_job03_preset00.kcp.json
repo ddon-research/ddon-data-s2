@@ -1,0 +1,172 @@
+{
+ "class": "rKeyCustomParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "key_custom_param": {
+    "V21": {
+     "records": [
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 81,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 8192,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 4096,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 82,
+       "btn": 0,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 1,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 4,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      },
+      {
+       "kbc": 0,
+       "overlap_group": 0,
+       "gmd_id": 0,
+       "kbm_flags": 0,
+       "key": 0,
+       "btn": 2,
+       "pad_flags": 0,
+       "pad": 0,
+       "pad_flags2": 0,
+       "pad2": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

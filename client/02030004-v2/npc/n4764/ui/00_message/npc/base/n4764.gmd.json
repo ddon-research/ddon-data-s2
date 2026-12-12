@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ホッホッホ、メリークリスマス！",
+      "ホッホッホ！\r\n順調に幸せの挨拶が\r\n広まっているようでなにより――",
+      "ん？　この笑い声かね？\r\n実はわしは声が大きい方らしくて――\r\n大口を開けて笑うと、子供たちが怖がってしまう\r\nそこで口をすぼめて笑っているのだ",
+      "従者たちも、わしの任務には大賛成だ\r\nそれぞれ楽しみながら勤めてくれている",
+      "人の笑顔を見ることほど楽しく、嬉しいことはない\r\nもうずいぶんと生きているが\r\nこれは変わらんものだなぁ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,412 @@
+{
+ "class": "rNpcIsUseJobParamEx",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "npc_is_use_job_param_ex": {
+    "V1": {
+     "records": [
+      {
+       "stage_no": 500,
+       "stage_no_name": "Hidell Catacombs",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200100,
+       "quest_id_name": "Skill Augmentation: Fighter Trial 1"
+      },
+      {
+       "stage_no": 508,
+       "stage_no_name": "Shrine of Resentment",
+       "stage_no_area_name": "Eastern Zandora",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200101,
+       "quest_id_name": "Skill Augmentation: Fighter Trial 2"
+      },
+      {
+       "stage_no": 577,
+       "stage_no_name": "The Ark's Lower Level",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200102,
+       "quest_id_name": "Skill Augmentation: Fighter Trial 3"
+      },
+      {
+       "stage_no": 821,
+       "stage_no_name": "Frigid Ancient Passage",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200103,
+       "quest_id_name": "戦技の継承　ファイター求道試練４"
+      },
+      {
+       "stage_no": 503,
+       "stage_no_name": "Small Cave Tombs",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200104,
+       "quest_id_name": "Skill Augmentation: Priest Trial 1"
+      },
+      {
+       "stage_no": 731,
+       "stage_no_name": "Hidell Catacombs Depths",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200105,
+       "quest_id_name": "Skill Augmentation: Priest Trial 2"
+      },
+      {
+       "stage_no": 809,
+       "stage_no_name": "Scorching Blocked Passage",
+       "stage_no_area_name": "Volden Mines",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200106,
+       "quest_id_name": "Skill Augmentation: Priest Trial 3"
+      },
+      {
+       "stage_no": 822,
+       "stage_no_name": "Crypt of Murmurs",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200107,
+       "quest_id_name": "戦技の継承　プリースト求道試練４"
+      },
+      {
+       "stage_no": 519,
+       "stage_no_name": "Southern Wall Fissure",
+       "stage_no_area_name": "Volden Mines",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200108,
+       "quest_id_name": "Skill Augmentation: Hunter Trial 1"
+      },
+      {
+       "stage_no": 710,
+       "stage_no_name": "Old Underground Laboratory",
+       "stage_no_area_name": "Zandora Wastelands",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200109,
+       "quest_id_name": "Skill Augmentation: Hunter Trial 2"
+      },
+      {
+       "stage_no": 850,
+       "stage_no_name": "Misty Illusion Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200110,
+       "quest_id_name": "Skill Augmentation: Hunter Trial 3"
+      },
+      {
+       "stage_no": 804,
+       "stage_no_name": "Picturesque Grotto",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200111,
+       "quest_id_name": "戦技の継承　ハンター求道試練４"
+      },
+      {
+       "stage_no": 506,
+       "stage_no_name": "Betland Cemetery",
+       "stage_no_area_name": "Betland Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200112,
+       "quest_id_name": "Skill Augmentation: Shield Sage Trial 1"
+      },
+      {
+       "stage_no": 581,
+       "stage_no_name": "War Demons' Hideout",
+       "stage_no_area_name": "Betland Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200113,
+       "quest_id_name": "Skill Augmentation: Shield Sage Trial 2"
+      },
+      {
+       "stage_no": 824,
+       "stage_no_name": "Moltova Ruins",
+       "stage_no_area_name": "Breya Coast",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200114,
+       "quest_id_name": "Skill Augmentation: Shield Sage Trial 3"
+      },
+      {
+       "stage_no": 802,
+       "stage_no_name": "Cesspool of Filth",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200115,
+       "quest_id_name": "戦技の継承　シールドセージ求道試練４"
+      },
+      {
+       "stage_no": 515,
+       "stage_no_name": "Cliff Tunnels",
+       "stage_no_area_name": "Dowe Valley",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200116,
+       "quest_id_name": "Skill Augmentation: Seeker Trial 1"
+      },
+      {
+       "stage_no": 512,
+       "stage_no_name": "Forest People's Tunnel",
+       "stage_no_area_name": "Deenan Woods",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200117,
+       "quest_id_name": "Skill Augmentation: Seeker Trial 2"
+      },
+      {
+       "stage_no": 841,
+       "stage_no_name": "Forsaken Well",
+       "stage_no_area_name": "Dowe Valley",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200118,
+       "quest_id_name": "Skill Augmentation: Seeker Trial 3"
+      },
+      {
+       "stage_no": 807,
+       "stage_no_name": "The Tunnel across the Bridge",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200119,
+       "quest_id_name": "戦技の継承　シーカー求道試練４"
+      },
+      {
+       "stage_no": 401,
+       "stage_no_name": "Glowworm Cave",
+       "stage_no_area_name": "Mysree Forest",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200120,
+       "quest_id_name": "Skill Augmentation: Sorcerer Trial 1"
+      },
+      {
+       "stage_no": 528,
+       "stage_no_name": "Sunset Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200121,
+       "quest_id_name": "Skill Augmentation: Sorcerer Trial 2"
+      },
+      {
+       "stage_no": 870,
+       "stage_no_name": "Ancient Burial Mound",
+       "stage_no_area_name": "Mysree Forest",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200122,
+       "quest_id_name": "Skill Augmentation: Sorcerer Trial 3"
+      },
+      {
+       "stage_no": 842,
+       "stage_no_name": "Dried Well by the Tower",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200123,
+       "quest_id_name": "戦技の継承　ソーサラー求道試練４"
+      },
+      {
+       "stage_no": 527,
+       "stage_no_name": "Greenleaf Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200124,
+       "quest_id_name": "Skill Augmentation: Element Archer Trial 1"
+      },
+      {
+       "stage_no": 730,
+       "stage_no_name": "Underground Crypt",
+       "stage_no_area_name": "Northern Betland Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200125,
+       "quest_id_name": "Skill Augmentation: Element Archer Trial 2"
+      },
+      {
+       "stage_no": 825,
+       "stage_no_name": "Gardnox Wastewater Tunnel",
+       "stage_no_area_name": "Northern Betland Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200126,
+       "quest_id_name": "Skill Augmentation: Element Archer Trial 3"
+      },
+      {
+       "stage_no": 803,
+       "stage_no_name": "Waterfall Echo Cavern",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200127,
+       "quest_id_name": "戦技の継承　エレメントアーチャ―求道試練４"
+      },
+      {
+       "stage_no": 504,
+       "stage_no_name": "Abandoned Underground Passage",
+       "stage_no_area_name": "Dowe Valley",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200128,
+       "quest_id_name": "Skill Augmentation: Warrior Trial 1"
+      },
+      {
+       "stage_no": 587,
+       "stage_no_name": "Tegor Flood Control Channel",
+       "stage_no_area_name": "Northern Betland Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200129,
+       "quest_id_name": "Skill Augmentation: Warrior Trial 2"
+      },
+      {
+       "stage_no": 872,
+       "stage_no_name": "Mysterious Mausoleum",
+       "stage_no_area_name": "Eastern Zandora",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200130,
+       "quest_id_name": "Skill Augmentation: Warrior Trial 3"
+      },
+      {
+       "stage_no": 806,
+       "stage_no_name": "Fungal Colony Caves",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200131,
+       "quest_id_name": "戦技の継承　ウォリアー求道試練４"
+      },
+      {
+       "stage_no": 573,
+       "stage_no_name": "The Ark",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200132,
+       "quest_id_name": "Skill Augmentation: Alchemist Trial 1"
+      },
+      {
+       "stage_no": 575,
+       "stage_no_name": "The Third Ark",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200133,
+       "quest_id_name": "Skill Augmentation: Alchemist Trial 2"
+      },
+      {
+       "stage_no": 843,
+       "stage_no_name": "Secret Proving Ground",
+       "stage_no_area_name": "Mergoda Ruins",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200134,
+       "quest_id_name": "Skill Augmentation: Alchemist Trial 3"
+      },
+      {
+       "stage_no": 800,
+       "stage_no_name": "Infected Den",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200135,
+       "quest_id_name": "戦技の継承　アルケミスト求道試練４"
+      },
+      {
+       "stage_no": 840,
+       "stage_no_name": "Pit of Screams",
+       "stage_no_area_name": "Zandora Wastelands",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200136,
+       "quest_id_name": "Skill Augmentation: Spirit Lancer Trial 1"
+      },
+      {
+       "stage_no": 871,
+       "stage_no_name": "Penitentiary",
+       "stage_no_area_name": "Betland Plains",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200137,
+       "quest_id_name": "Skill Augmentation: Spirit Lancer Trial 2"
+      },
+      {
+       "stage_no": 808,
+       "stage_no_name": "Sunlit Underground Cave",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200138,
+       "quest_id_name": "Skill Augmentation: Spirit Lancer Trial 3"
+      },
+      {
+       "stage_no": 805,
+       "stage_no_name": "Infected Den Depths",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unit_no": 1,
+       "quest_id": 60200139,
+       "quest_id_name": "戦技の継承　スピリットランサー求道試練４"
+      },
+      {
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 4,
+       "unit_no": 0,
+       "quest_id": 60214003,
+       "quest_id_name": "Elan Water Grove Trial: 緑の妄執"
+      },
+      {
+       "stage_no": 861,
+       "stage_no_name": "聖河の遺跡〈367〉",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 3,
+       "unit_no": 0,
+       "quest_id": 60215003,
+       "quest_id_name": "Farana Plains Trial: もう一つの枝"
+      },
+      {
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 3,
+       "unit_no": 0,
+       "quest_id": 60216003,
+       "quest_id_name": "Morrow Forest Trial: 苦難のきざし"
+      },
+      {
+       "stage_no": 863,
+       "stage_no_name": "アンビュロス大遺跡 〈369〉",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 3,
+       "unit_no": 0,
+       "quest_id": 60217003,
+       "quest_id_name": "Kingal Canyon Trial: 置き去りの記憶"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

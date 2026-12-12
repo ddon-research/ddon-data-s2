@@ -1,0 +1,51 @@
+{
+ "class": "rDungeonMarker",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "dungeon_marker": {
+    "V1": {
+     "warp_stage_no": 840,
+     "warp_stage_no_name": "Pit of Screams",
+     "warp_stage_no_area_name": "Zandora Wastelands",
+     "warp_info_list": [
+      {
+       "group_no": -1,
+       "target_stage_no": 840,
+       "target_stage_no_name": "Pit of Screams",
+       "target_stage_no_area_name": "Zandora Wastelands",
+       "target_group_no": 0,
+       "pos_index": [
+        {
+         "index": 0
+        }
+       ]
+      },
+      {
+       "group_no": -1,
+       "target_stage_no": 840,
+       "target_stage_no_name": "Pit of Screams",
+       "target_stage_no_area_name": "Zandora Wastelands",
+       "target_group_no": 1,
+       "pos_index": [
+        {
+         "index": 1
+        }
+       ]
+      }
+     ],
+     "position_list": [
+      {
+       "pos": [2572.0, 800.0, -606.0]
+      },
+      {
+       "pos": [3453.0, 51.0, -13503.0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "param\\hmem\\edit\\06\\hmem_f_04",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "param\\hmem\\edit\\06\\hmem_f_05",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "param\\hmem\\edit\\06\\hmem_f_02",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "param\\hmem\\edit\\06\\hmem_f_03",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "param\\hmem\\edit\\06\\hmem_f_01",
+   "type_id": 1049186279,
+   "quality": 2
+  }
+ ]
+}

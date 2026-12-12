@@ -1,0 +1,34 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "何かご用かな？",
+      "戦技というものは奥が深い\r\n常に学ばせていただく身だよ",
+      "宿泊だったら<VAL PRICE_INN>だよ\r\nハーブで編んだ特製の寝床を\r\n用意してあるけど、どうかな？",
+      "Yes",
+      "No",
+      "ハーブの香りを楽しめる寝床を用意してある\r\n疲れていたら泊まっていくといいよ",
+      "Yes",
+      "No",
+      "ふむ――この《弱化の治療》には\r\n<VAL PRICE_WEAK>かかりそうだ\r\nいいかな？",
+      "Yes",
+      "No",
+      "おや、弱化していないようだね\r\n元気で何よりだ"
+     ]
+    }
+   }
+  }
+ }
+}

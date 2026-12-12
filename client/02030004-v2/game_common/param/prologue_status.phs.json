@@ -1,0 +1,96 @@
+{
+ "class": "rPrologueHmStatus",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "prologue_hm_status": {
+    "V0": {
+     "records": [
+      {
+       "job": 1,
+       "job_name": "Fighter",
+       "lv": 15,
+       "atk": 72,
+       "def": 24,
+       "m_atk": 48,
+       "m_def": 19,
+       "custom_id1": 1,
+       "custom_id1_lv": 1,
+       "custom_id2": 6,
+       "custom_id2_lv": 1,
+       "custom_id3": 2,
+       "custom_id3_lv": 1,
+       "custom_id4": 5,
+       "custom_id4_lv": 1,
+       "normal_id1": 2,
+       "normal_id2": 3,
+       "normal_id3": 0
+      },
+      {
+       "job": 3,
+       "job_name": "Hunter",
+       "lv": 15,
+       "atk": 75,
+       "def": 20,
+       "m_atk": 50,
+       "m_def": 20,
+       "custom_id1": 1,
+       "custom_id1_lv": 1,
+       "custom_id2": 8,
+       "custom_id2_lv": 1,
+       "custom_id3": 2,
+       "custom_id3_lv": 1,
+       "custom_id4": 5,
+       "custom_id4_lv": 1,
+       "normal_id1": 1,
+       "normal_id2": 3,
+       "normal_id3": 0
+      },
+      {
+       "job": 4,
+       "job_name": "Priest",
+       "lv": 15,
+       "atk": 48,
+       "def": 9,
+       "m_atk": 72,
+       "m_def": 24,
+       "custom_id1": 1,
+       "custom_id1_lv": 1,
+       "custom_id2": 3,
+       "custom_id2_lv": 1,
+       "custom_id3": 5,
+       "custom_id3_lv": 1,
+       "custom_id4": 7,
+       "custom_id4_lv": 1,
+       "normal_id1": 1,
+       "normal_id2": 3,
+       "normal_id3": 0
+      },
+      {
+       "job": 5,
+       "job_name": "Shield Sage",
+       "lv": 15,
+       "atk": 78,
+       "def": 31,
+       "m_atk": 78,
+       "m_def": 31,
+       "custom_id1": 1,
+       "custom_id1_lv": 1,
+       "custom_id2": 3,
+       "custom_id2_lv": 1,
+       "custom_id3": 5,
+       "custom_id3_lv": 1,
+       "custom_id4": 7,
+       "custom_id4_lv": 1,
+       "normal_id1": 1,
+       "normal_id2": 2,
+       "normal_id3": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

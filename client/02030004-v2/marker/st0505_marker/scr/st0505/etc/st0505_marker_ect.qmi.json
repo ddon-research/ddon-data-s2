@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 505,
+     "stage_no_name": "Catacombs",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [2174.7275, -1400.0, -6656.661],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [2174.7275, -1400.0, -2920.0183],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [2321.9688, -1197.2656, -16203.893],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-455.7511, -1969.9023, -27148.473],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-455.7511, -1969.9023, -27493.064],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-116.9281, -2600.0, -41437.11],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [1043.7924, -2600.0, -35038.523],
+       "group_no": 7,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 830,
+     "stage_no_name": "Ancient Underground Channels",
+     "stage_no_area_name": "Zandora Wastelands",
+     "info_list": [
+      {
+       "pos": [-636.3364, -166.68274, -528.01306],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [113.0412, -260.0, -5696.3403],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1293.6294, -184.58667, -13482.685],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [6815.4097, 900.0005, -14820.91],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1.112549, 413.6787, -24314.068],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [6815.4097, 900.0005, -14820.91],
+       "group_no": 6,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

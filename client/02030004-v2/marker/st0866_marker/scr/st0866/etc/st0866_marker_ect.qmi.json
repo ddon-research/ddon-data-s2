@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 866,
+     "stage_no_name": "古代地下宮〈448〉",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [1396.0917, -1658.0955, -44534.527],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1955.0852, -760.29395, -27882.752],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [347.64502, -4486.335, -69308.77],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-328.8755, -600.51965, -15835.465],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2919.8704, -223.85437, -37290.863],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-184.36792, -450.77386, -58846.07],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [797.1052, -1768.0698, -69547.836],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-378.1287, -619.9557, -46067.08],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1652 @@
+{
+ "class": "rQuestSequenceList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "quest_sequence_list": {
+    "V256": {
+     "records": [
+      {
+       "seq_no": 0,
+       "qst_id": 1,
+       "qst_id_name": "Resolutions and Omens"
+      },
+      {
+       "seq_no": 1,
+       "qst_id": 2,
+       "qst_id_name": "The Slumbering God"
+      },
+      {
+       "seq_no": 2,
+       "qst_id": 3,
+       "qst_id_name": "Envoy of Reconciliation"
+      },
+      {
+       "seq_no": 3,
+       "qst_id": 4,
+       "qst_id_name": "Soldiers of the Rift"
+      },
+      {
+       "seq_no": 4,
+       "qst_id": 5,
+       "qst_id_name": "The Dull Grey Ark"
+      },
+      {
+       "seq_no": 5,
+       "qst_id": 6,
+       "qst_id_name": "The Girl in the Forest"
+      },
+      {
+       "seq_no": 6,
+       "qst_id": 7,
+       "qst_id_name": "The House of Steam"
+      },
+      {
+       "seq_no": 7,
+       "qst_id": 9,
+       "qst_id_name": "The Assailed Fort"
+      },
+      {
+       "seq_no": 8,
+       "qst_id": 10,
+       "qst_id_name": "The Castle of Dusk"
+      },
+      {
+       "seq_no": 9,
+       "qst_id": 11,
+       "qst_id_name": "The God's Awakening"
+      },
+      {
+       "seq_no": 10,
+       "qst_id": 12,
+       "qst_id_name": "The Girl Clad in Darkness"
+      },
+      {
+       "seq_no": 11,
+       "qst_id": 13,
+       "qst_id_name": "The Stolen Heart"
+      },
+      {
+       "seq_no": 12,
+       "qst_id": 14,
+       "qst_id_name": "The Roars of a Thousand"
+      },
+      {
+       "seq_no": 13,
+       "qst_id": 15,
+       "qst_id_name": "Return to Yore"
+      },
+      {
+       "seq_no": 14,
+       "qst_id": 16,
+       "qst_id_name": "A Friendly Visit"
+      },
+      {
+       "seq_no": 15,
+       "qst_id": 17,
+       "qst_id_name": "The Course of Life"
+      },
+      {
+       "seq_no": 16,
+       "qst_id": 18,
+       "qst_id_name": "The Ark, Once More"
+      },
+      {
+       "seq_no": 17,
+       "qst_id": 19,
+       "qst_id_name": "Thinking of a Friend"
+      },
+      {
+       "seq_no": 18,
+       "qst_id": 20,
+       "qst_id_name": "The Entrusted Future"
+      },
+      {
+       "seq_no": 19,
+       "qst_id": 21,
+       "qst_id_name": "The Quandary of Soldiers"
+      },
+      {
+       "seq_no": 20,
+       "qst_id": 22,
+       "qst_id_name": "The Dwellers of the Golden Land"
+      },
+      {
+       "seq_no": 21,
+       "qst_id": 23,
+       "qst_id_name": "The Golden Key"
+      },
+      {
+       "seq_no": 22,
+       "qst_id": 24,
+       "qst_id_name": "The Great Alchemist"
+      },
+      {
+       "seq_no": 23,
+       "qst_id": 25,
+       "qst_id_name": "The Crimson Crystal"
+      },
+      {
+       "seq_no": 24,
+       "qst_id": 26,
+       "qst_id_name": "A Servant's Pledge"
+      },
+      {
+       "seq_no": 25,
+       "qst_id": 27,
+       "qst_id_name": "The Goblin King"
+      },
+      {
+       "seq_no": 26,
+       "qst_id": 28,
+       "qst_id_name": "A Brief Respite"
+      },
+      {
+       "seq_no": 27,
+       "qst_id": 29,
+       "qst_id_name": "The Beast's Final Moments"
+      },
+      {
+       "seq_no": 28,
+       "qst_id": 5004
+      },
+      {
+       "seq_no": 29,
+       "qst_id": 20010,
+       "qst_id_name": "The Storm That Brought a Tragedy"
+      },
+      {
+       "seq_no": 30,
+       "qst_id": 20020,
+       "qst_id_name": "The Girl Who Lost Her Memories"
+      },
+      {
+       "seq_no": 31,
+       "qst_id": 20030,
+       "qst_id_name": "The Corruption and the Knights"
+      },
+      {
+       "seq_no": 32,
+       "qst_id": 20040,
+       "qst_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "seq_no": 33,
+       "qst_id": 20050,
+       "qst_id_name": "Eliminate the Corrosion Infestation"
+      },
+      {
+       "seq_no": 34,
+       "qst_id": 20060,
+       "qst_id_name": "The Man from Another Land"
+      },
+      {
+       "seq_no": 35,
+       "qst_id": 20070,
+       "qst_id_name": "The Fate of Lestania"
+      },
+      {
+       "seq_no": 36,
+       "qst_id": 20080,
+       "qst_id_name": "A Fresh Incident"
+      },
+      {
+       "seq_no": 37,
+       "qst_id": 20090,
+       "qst_id_name": "Negotiations"
+      },
+      {
+       "seq_no": 38,
+       "qst_id": 20100,
+       "qst_id_name": "Loeg's Illness"
+      },
+      {
+       "seq_no": 39,
+       "qst_id": 20110,
+       "qst_id_name": "A Strange Land's Light"
+      },
+      {
+       "seq_no": 40,
+       "qst_id": 20120,
+       "qst_id_name": "The Lone Arisen"
+      },
+      {
+       "seq_no": 41,
+       "qst_id": 20130,
+       "qst_id_name": "Straying Power"
+      },
+      {
+       "seq_no": 42,
+       "qst_id": 20140,
+       "qst_id_name": "The Entrusted One"
+      },
+      {
+       "seq_no": 43,
+       "qst_id": 20150,
+       "qst_id_name": "A New Continent"
+      },
+      {
+       "seq_no": 44,
+       "qst_id": 20160,
+       "qst_id_name": "The Lost Hometown"
+      },
+      {
+       "seq_no": 45,
+       "qst_id": 20170,
+       "qst_id_name": "The Village of Soldiers"
+      },
+      {
+       "seq_no": 46,
+       "qst_id": 20180,
+       "qst_id_name": "Homecoming"
+      },
+      {
+       "seq_no": 47,
+       "qst_id": 20190,
+       "qst_id_name": "Gallant Footsteps"
+      },
+      {
+       "seq_no": 48,
+       "qst_id": 20200,
+       "qst_id_name": "The Darkness of the Heart"
+      },
+      {
+       "seq_no": 49,
+       "qst_id": 20210,
+       "qst_id_name": "The Spirit Land"
+      },
+      {
+       "seq_no": 50,
+       "qst_id": 20220,
+       "qst_id_name": "Within the Infected Tree"
+      },
+      {
+       "seq_no": 51,
+       "qst_id": 20230,
+       "qst_id_name": "Restoration Requirements"
+      },
+      {
+       "seq_no": 52,
+       "qst_id": 20240,
+       "qst_id_name": "Reason and Bonds"
+      },
+      {
+       "seq_no": 53,
+       "qst_id": 30010
+      },
+      {
+       "seq_no": 54,
+       "qst_id": 30020
+      },
+      {
+       "seq_no": 55,
+       "qst_id": 30030
+      },
+      {
+       "seq_no": 56,
+       "qst_id": 30040
+      },
+      {
+       "seq_no": 57,
+       "qst_id": 30050
+      },
+      {
+       "seq_no": 58,
+       "qst_id": 30060
+      },
+      {
+       "seq_no": 59,
+       "qst_id": 30070
+      },
+      {
+       "seq_no": 60,
+       "qst_id": 20000000,
+       "qst_id_name": "A Calamity at the Cathedral Ruins"
+      },
+      {
+       "seq_no": 61,
+       "qst_id": 20000001,
+       "qst_id_name": "The Woes of a Merchant"
+      },
+      {
+       "seq_no": 62,
+       "qst_id": 20000002,
+       "qst_id_name": "A Transporter's Tragedy"
+      },
+      {
+       "seq_no": 63,
+       "qst_id": 20000003,
+       "qst_id_name": "An Assistant's Assistant"
+      },
+      {
+       "seq_no": 64,
+       "qst_id": 20000004,
+       "qst_id_name": "A Petition to Rid of Demons in Ruins"
+      },
+      {
+       "seq_no": 65,
+       "qst_id": 20000005,
+       "qst_id_name": "The Mysterious Monolith"
+      },
+      {
+       "seq_no": 66,
+       "qst_id": 20000006,
+       "qst_id_name": "The Evil Lurking in the Tombs"
+      },
+      {
+       "seq_no": 67,
+       "qst_id": 20000007,
+       "qst_id_name": "Crackdown on Store Vandals"
+      },
+      {
+       "seq_no": 68,
+       "qst_id": 20000008,
+       "qst_id_name": "The Raiding Orc Platoon"
+      },
+      {
+       "seq_no": 69,
+       "qst_id": 20000009,
+       "qst_id_name": "Request for Medicine"
+      },
+      {
+       "seq_no": 70,
+       "qst_id": 20000010,
+       "qst_id_name": "The Traveler's Scout"
+      },
+      {
+       "seq_no": 71,
+       "qst_id": 20000011,
+       "qst_id_name": "A Concern for Artifacts"
+      },
+      {
+       "seq_no": 72,
+       "qst_id": 20000012,
+       "qst_id_name": "Seeking Peace"
+      },
+      {
+       "seq_no": 73,
+       "qst_id": 20000013,
+       "qst_id_name": "Beloved Forest"
+      },
+      {
+       "seq_no": 74,
+       "qst_id": 20000014,
+       "qst_id_name": "A Heart Throbs Once More"
+      },
+      {
+       "seq_no": 75,
+       "qst_id": 20000015,
+       "qst_id_name": "Knight and Arisen"
+      },
+      {
+       "seq_no": 76,
+       "qst_id": 20000016,
+       "qst_id_name": "The Price of Honor"
+      },
+      {
+       "seq_no": 77,
+       "qst_id": 20000017,
+       "qst_id_name": "Fabio's Collectibles"
+      },
+      {
+       "seq_no": 78,
+       "qst_id": 20000018,
+       "qst_id_name": "Fabio and Monster-Slaying"
+      },
+      {
+       "seq_no": 79,
+       "qst_id": 20005012,
+       "qst_id_name": "Urgent Inspection: Hidell Plains Treasure Expedition"
+      },
+      {
+       "seq_no": 80,
+       "qst_id": 20005013,
+       "qst_id_name": "【怪盗乱魔】狂騒の兆し"
+      },
+      {
+       "seq_no": 81,
+       "qst_id": 20010000,
+       "qst_id_name": "Beach Bandits"
+      },
+      {
+       "seq_no": 82,
+       "qst_id": 20010001,
+       "qst_id_name": "Boat's Buddy"
+      },
+      {
+       "seq_no": 83,
+       "qst_id": 20010002,
+       "qst_id_name": "The Waterfall of Mystery"
+      },
+      {
+       "seq_no": 84,
+       "qst_id": 20010003,
+       "qst_id_name": "The Sea-Watcher's Hand"
+      },
+      {
+       "seq_no": 85,
+       "qst_id": 20010004,
+       "qst_id_name": "A Malice in the Dark"
+      },
+      {
+       "seq_no": 86,
+       "qst_id": 20010005,
+       "qst_id_name": "The Mystery of the Wasted Ruins"
+      },
+      {
+       "seq_no": 87,
+       "qst_id": 20010006,
+       "qst_id_name": "Along the Faraway Sea"
+      },
+      {
+       "seq_no": 88,
+       "qst_id": 20015006,
+       "qst_id_name": "Urgent Inspection: Breya Coast Treasure Expedition"
+      },
+      {
+       "seq_no": 89,
+       "qst_id": 20020000,
+       "qst_id_name": "The Fort's Supply Problems"
+      },
+      {
+       "seq_no": 90,
+       "qst_id": 20020001,
+       "qst_id_name": "The Missing Report"
+      },
+      {
+       "seq_no": 91,
+       "qst_id": 20020002,
+       "qst_id_name": "Unexpected Training"
+      },
+      {
+       "seq_no": 92,
+       "qst_id": 20020003,
+       "qst_id_name": "A Commotion in the Cellar"
+      },
+      {
+       "seq_no": 93,
+       "qst_id": 20020004,
+       "qst_id_name": "Lise's Lost Property"
+      },
+      {
+       "seq_no": 94,
+       "qst_id": 20020005,
+       "qst_id_name": "A Gathering of Demons in the Old Temple"
+      },
+      {
+       "seq_no": 95,
+       "qst_id": 20020006,
+       "qst_id_name": "Urgent Directive! Eliminate the Demons to the North"
+      },
+      {
+       "seq_no": 96,
+       "qst_id": 20020007,
+       "qst_id_name": "A Situation on the Mountain Road"
+      },
+      {
+       "seq_no": 97,
+       "qst_id": 20020008,
+       "qst_id_name": "The Gathering Menace"
+      },
+      {
+       "seq_no": 98,
+       "qst_id": 20020009,
+       "qst_id_name": "The Residents of Darkness"
+      },
+      {
+       "seq_no": 99,
+       "qst_id": 20020010,
+       "qst_id_name": "The Stolen Treasure"
+      },
+      {
+       "seq_no": 100,
+       "qst_id": 20020011,
+       "qst_id_name": "Reclaiming the Route"
+      },
+      {
+       "seq_no": 101,
+       "qst_id": 20025010,
+       "qst_id_name": "Urgent Inspection: Betland Plains Treasure Expedition"
+      },
+      {
+       "seq_no": 102,
+       "qst_id": 20030000,
+       "qst_id_name": "A Nest of Labor and Love"
+      },
+      {
+       "seq_no": 103,
+       "qst_id": 20030001,
+       "qst_id_name": "The Curious Gourmand"
+      },
+      {
+       "seq_no": 104,
+       "qst_id": 20030002,
+       "qst_id_name": "Historical Mementos"
+      },
+      {
+       "seq_no": 105,
+       "qst_id": 20030003,
+       "qst_id_name": "The Timeless Castle"
+      },
+      {
+       "seq_no": 106,
+       "qst_id": 20030004,
+       "qst_id_name": "Undying Pride"
+      },
+      {
+       "seq_no": 107,
+       "qst_id": 20030005,
+       "qst_id_name": "A Petty Thief's Woes"
+      },
+      {
+       "seq_no": 108,
+       "qst_id": 20030006,
+       "qst_id_name": "The Incapable Courier"
+      },
+      {
+       "seq_no": 109,
+       "qst_id": 20030007,
+       "qst_id_name": "The Spectator"
+      },
+      {
+       "seq_no": 110,
+       "qst_id": 20030008,
+       "qst_id_name": "No Unexpected Guests"
+      },
+      {
+       "seq_no": 111,
+       "qst_id": 20030009,
+       "qst_id_name": "風鳴りと共に"
+      },
+      {
+       "seq_no": 112,
+       "qst_id": 20040000,
+       "qst_id_name": "A Stylish Consideration"
+      },
+      {
+       "seq_no": 113,
+       "qst_id": 20040001,
+       "qst_id_name": "The Mysterious Living Treasure"
+      },
+      {
+       "seq_no": 114,
+       "qst_id": 20040002,
+       "qst_id_name": "A Territorial Dispute"
+      },
+      {
+       "seq_no": 115,
+       "qst_id": 20040003,
+       "qst_id_name": "A Burden of Procurement"
+      },
+      {
+       "seq_no": 116,
+       "qst_id": 20040004,
+       "qst_id_name": "The Cause of the Hot Springs Blockage"
+      },
+      {
+       "seq_no": 117,
+       "qst_id": 20040005,
+       "qst_id_name": "The Tempting Lights"
+      },
+      {
+       "seq_no": 118,
+       "qst_id": 20040006,
+       "qst_id_name": "A Grim Pilgrimage"
+      },
+      {
+       "seq_no": 119,
+       "qst_id": 20040007,
+       "qst_id_name": "A Miner's Lifeline"
+      },
+      {
+       "seq_no": 120,
+       "qst_id": 20040008,
+       "qst_id_name": "Volden Poisonous Springs Investigation"
+      },
+      {
+       "seq_no": 121,
+       "qst_id": 20040009,
+       "qst_id_name": "Wounded Honor"
+      },
+      {
+       "seq_no": 122,
+       "qst_id": 20045007,
+       "qst_id_name": "Urgent Inspection: Volden Mines Treasure Expedition"
+      },
+      {
+       "seq_no": 123,
+       "qst_id": 20045008,
+       "qst_id_name": "【怪盗乱魔】情念の追跡隊"
+      },
+      {
+       "seq_no": 124,
+       "qst_id": 20050000,
+       "qst_id_name": "迫る敵意"
+      },
+      {
+       "seq_no": 125,
+       "qst_id": 20050001,
+       "qst_id_name": "In the Darkness"
+      },
+      {
+       "seq_no": 126,
+       "qst_id": 20050002,
+       "qst_id_name": "Crisis within a Cave"
+      },
+      {
+       "seq_no": 127,
+       "qst_id": 20050003,
+       "qst_id_name": "Defending Lynwood"
+      },
+      {
+       "seq_no": 128,
+       "qst_id": 20050004,
+       "qst_id_name": "Flowers Bathed in Light"
+      },
+      {
+       "seq_no": 129,
+       "qst_id": 20050005,
+       "qst_id_name": "Echoing Footsteps in the Cave"
+      },
+      {
+       "seq_no": 130,
+       "qst_id": 20050006,
+       "qst_id_name": "The Witch of the Forest"
+      },
+      {
+       "seq_no": 131,
+       "qst_id": 20050007,
+       "qst_id_name": "An Ancient Gathering"
+      },
+      {
+       "seq_no": 132,
+       "qst_id": 20050008,
+       "qst_id_name": "A Gourmand's Forest Protection"
+      },
+      {
+       "seq_no": 133,
+       "qst_id": 20050009,
+       "qst_id_name": "The Bridges of Our Livelihood"
+      },
+      {
+       "seq_no": 134,
+       "qst_id": 20055006,
+       "qst_id_name": "Urgent Inspection: Mysree Grove Treasure Expedition"
+      },
+      {
+       "seq_no": 135,
+       "qst_id": 20055007,
+       "qst_id_name": "【怪盗乱魔】粗暴なる思慕"
+      },
+      {
+       "seq_no": 136,
+       "qst_id": 20060000,
+       "qst_id_name": "The Remains of Green"
+      },
+      {
+       "seq_no": 137,
+       "qst_id": 20060001,
+       "qst_id_name": "The Inias Monster"
+      },
+      {
+       "seq_no": 138,
+       "qst_id": 20060002,
+       "qst_id_name": "The Grieving Underling"
+      },
+      {
+       "seq_no": 139,
+       "qst_id": 20060003,
+       "qst_id_name": "The Thugs of the Forest"
+      },
+      {
+       "seq_no": 140,
+       "qst_id": 20065005,
+       "qst_id_name": "Urgent Inspection: Mysree Grove Treasure Expedition"
+      },
+      {
+       "seq_no": 141,
+       "qst_id": 20070001,
+       "qst_id_name": "A Dubious Remedy"
+      },
+      {
+       "seq_no": 142,
+       "qst_id": 20070002,
+       "qst_id_name": "A Dangerous Wager"
+      },
+      {
+       "seq_no": 143,
+       "qst_id": 20070003,
+       "qst_id_name": "To Steal from Orcs"
+      },
+      {
+       "seq_no": 144,
+       "qst_id": 20070004,
+       "qst_id_name": "The Perfect Warrior"
+      },
+      {
+       "seq_no": 145,
+       "qst_id": 20070005,
+       "qst_id_name": "The Temptation of Thievery"
+      },
+      {
+       "seq_no": 146,
+       "qst_id": 20070006,
+       "qst_id_name": "From One Thing to Another"
+      },
+      {
+       "seq_no": 147,
+       "qst_id": 20075009,
+       "qst_id_name": "Urgent Inspection: Northern Betland Plains Treasure Expedition"
+      },
+      {
+       "seq_no": 148,
+       "qst_id": 20080000,
+       "qst_id_name": "The Lovely Vintage"
+      },
+      {
+       "seq_no": 149,
+       "qst_id": 20080001,
+       "qst_id_name": "The Bound Spirit"
+      },
+      {
+       "seq_no": 150,
+       "qst_id": 20080002,
+       "qst_id_name": "The Sole Sign"
+      },
+      {
+       "seq_no": 151,
+       "qst_id": 20080003,
+       "qst_id_name": "The Perilous Labyrinth"
+      },
+      {
+       "seq_no": 152,
+       "qst_id": 20080004,
+       "qst_id_name": "An Irreplaceable Treasure"
+      },
+      {
+       "seq_no": 153,
+       "qst_id": 20080005,
+       "qst_id_name": "The Wings of Darkness"
+      },
+      {
+       "seq_no": 154,
+       "qst_id": 20080006,
+       "qst_id_name": "The Uninvited Ones"
+      },
+      {
+       "seq_no": 155,
+       "qst_id": 20080007,
+       "qst_id_name": "The Evil Draws Near"
+      },
+      {
+       "seq_no": 156,
+       "qst_id": 20090000,
+       "qst_id_name": "The Dead City's Chronicles"
+      },
+      {
+       "seq_no": 157,
+       "qst_id": 20090001,
+       "qst_id_name": "The One Called \"Knight-Devourer\""
+      },
+      {
+       "seq_no": 158,
+       "qst_id": 20090002,
+       "qst_id_name": "禁じられし知識"
+      },
+      {
+       "seq_no": 159,
+       "qst_id": 20090003,
+       "qst_id_name": "帰りを祈って――"
+      },
+      {
+       "seq_no": 160,
+       "qst_id": 20095000,
+       "qst_id_name": "The Fiery Titan"
+      },
+      {
+       "seq_no": 161,
+       "qst_id": 20095001,
+       "qst_id_name": "A Thirst for Knowledge"
+      },
+      {
+       "seq_no": 162,
+       "qst_id": 20095002,
+       "qst_id_name": "The Dark Shadow Covering the Sky"
+      },
+      {
+       "seq_no": 163,
+       "qst_id": 20095004,
+       "qst_id_name": "The Forgotten Guardian"
+      },
+      {
+       "seq_no": 164,
+       "qst_id": 20095010,
+       "qst_id_name": "A Clash with the Orc Elite Corps"
+      },
+      {
+       "seq_no": 165,
+       "qst_id": 20095014,
+       "qst_id_name": "Urgent Inspection: Zandora Wastelands Treasure Expedition"
+      },
+      {
+       "seq_no": 166,
+       "qst_id": 20100000,
+       "qst_id_name": "Expedition Preparations"
+      },
+      {
+       "seq_no": 167,
+       "qst_id": 20100001,
+       "qst_id_name": "The Gourmand's Mushroom Hunt"
+      },
+      {
+       "seq_no": 168,
+       "qst_id": 20100002,
+       "qst_id_name": "The Remains of Splendor"
+      },
+      {
+       "seq_no": 169,
+       "qst_id": 20100003,
+       "qst_id_name": "The Wicked Pursuer"
+      },
+      {
+       "seq_no": 170,
+       "qst_id": 20990000,
+       "qst_id_name": "おそるべき被造物"
+      },
+      {
+       "seq_no": 171,
+       "qst_id": 20990001,
+       "qst_id_name": "Separation and Completion"
+      },
+      {
+       "seq_no": 172,
+       "qst_id": 20990002,
+       "qst_id_name": "A Deathly Wisdom"
+      },
+      {
+       "seq_no": 173,
+       "qst_id": 20990003,
+       "qst_id_name": "Inherited Experience"
+      },
+      {
+       "seq_no": 174,
+       "qst_id": 20990004,
+       "qst_id_name": "The Lost Golden Child"
+      },
+      {
+       "seq_no": 175,
+       "qst_id": 20995004,
+       "qst_id_name": "The Abandoned Giant Warrior"
+      },
+      {
+       "seq_no": 176,
+       "qst_id": 20995005,
+       "qst_id_name": "An Altered Beast Attacks!"
+      },
+      {
+       "seq_no": 177,
+       "qst_id": 20995006,
+       "qst_id_name": "A Training Requirement"
+      },
+      {
+       "seq_no": 178,
+       "qst_id": 20995012,
+       "qst_id_name": "Urgent Inspection: Mergoda Ruins Treasure Expedition"
+      },
+      {
+       "seq_no": 179,
+       "qst_id": 21000007,
+       "qst_id_name": "Expected Results"
+      },
+      {
+       "seq_no": 180,
+       "qst_id": 21000008,
+       "qst_id_name": "The Tyrant of the Cave"
+      },
+      {
+       "seq_no": 181,
+       "qst_id": 21000012,
+       "qst_id_name": "村に光を"
+      },
+      {
+       "seq_no": 182,
+       "qst_id": 21000020,
+       "qst_id_name": "A Lakeside Danger"
+      },
+      {
+       "seq_no": 183,
+       "qst_id": 21000022,
+       "qst_id_name": "騎士の誇りに懸けて"
+      },
+      {
+       "seq_no": 184,
+       "qst_id": 21000036,
+       "qst_id_name": "No Regrets"
+      },
+      {
+       "seq_no": 185,
+       "qst_id": 21000038,
+       "qst_id_name": "一人の戦士として"
+      },
+      {
+       "seq_no": 186,
+       "qst_id": 21000042,
+       "qst_id_name": "職人気質"
+      },
+      {
+       "seq_no": 187,
+       "qst_id": 21000052,
+       "qst_id_name": "分不相応の相手"
+      },
+      {
+       "seq_no": 188,
+       "qst_id": 21000058,
+       "qst_id_name": "身近に潜みし魔"
+      },
+      {
+       "seq_no": 189,
+       "qst_id": 21000060,
+       "qst_id_name": "騎士として"
+      },
+      {
+       "seq_no": 190,
+       "qst_id": 21000066,
+       "qst_id_name": "A Deathly Black Shadow"
+      },
+      {
+       "seq_no": 191,
+       "qst_id": 21000069,
+       "qst_id_name": "猪突猛進"
+      },
+      {
+       "seq_no": 192,
+       "qst_id": 21000073,
+       "qst_id_name": "Secure the Outpost"
+      },
+      {
+       "seq_no": 193,
+       "qst_id": 21000083,
+       "qst_id_name": "命知らずの地"
+      },
+      {
+       "seq_no": 194,
+       "qst_id": 21000088,
+       "qst_id_name": "懐かしき日"
+      },
+      {
+       "seq_no": 195,
+       "qst_id": 21000096,
+       "qst_id_name": "A Sign of Nightmares"
+      },
+      {
+       "seq_no": 196,
+       "qst_id": 21014001,
+       "qst_id_name": "Fount of Nostalgia"
+      },
+      {
+       "seq_no": 197,
+       "qst_id": 21014004,
+       "qst_id_name": "通商の先駆け"
+      },
+      {
+       "seq_no": 198,
+       "qst_id": 21014010,
+       "qst_id_name": "振り向いてはいけない"
+      },
+      {
+       "seq_no": 199,
+       "qst_id": 21014012,
+       "qst_id_name": "Searching for a Partner!"
+      },
+      {
+       "seq_no": 200,
+       "qst_id": 21014013,
+       "qst_id_name": "覚者隊の失態"
+      },
+      {
+       "seq_no": 201,
+       "qst_id": 21014014,
+       "qst_id_name": "Water Grove Wayfarers"
+      },
+      {
+       "seq_no": 202,
+       "qst_id": 21014016,
+       "qst_id_name": "類猿の血族"
+      },
+      {
+       "seq_no": 203,
+       "qst_id": 21014018,
+       "qst_id_name": "エラニック・コントラスト"
+      },
+      {
+       "seq_no": 204,
+       "qst_id": 21014019,
+       "qst_id_name": "毒秘めし同胞"
+      },
+      {
+       "seq_no": 205,
+       "qst_id": 21014020,
+       "qst_id_name": "蔦覆い隠す呼び声"
+      },
+      {
+       "seq_no": 206,
+       "qst_id": 21014021,
+       "qst_id_name": "踏み砕かれた心"
+      },
+      {
+       "seq_no": 207,
+       "qst_id": 21015012,
+       "qst_id_name": "A Foreign Investigation"
+      },
+      {
+       "seq_no": 208,
+       "qst_id": 21015013,
+       "qst_id_name": "The Troubled Fortification"
+      },
+      {
+       "seq_no": 209,
+       "qst_id": 21015014,
+       "qst_id_name": "消えた僚友"
+      },
+      {
+       "seq_no": 210,
+       "qst_id": 21015016,
+       "qst_id_name": "水路を焦がす稲妻"
+      },
+      {
+       "seq_no": 211,
+       "qst_id": 21015018,
+       "qst_id_name": "残酷なる翼影"
+      },
+      {
+       "seq_no": 212,
+       "qst_id": 21015019,
+       "qst_id_name": "猛き尾と芳しき翼"
+      },
+      {
+       "seq_no": 213,
+       "qst_id": 21015020,
+       "qst_id_name": "無縫の墓荒らし"
+      },
+      {
+       "seq_no": 214,
+       "qst_id": 21016011,
+       "qst_id_name": "理解への茨道"
+      },
+      {
+       "seq_no": 215,
+       "qst_id": 21016012,
+       "qst_id_name": "Rampage of Old Soldiers"
+      },
+      {
+       "seq_no": 216,
+       "qst_id": 21016013,
+       "qst_id_name": "鈍腕の好学者"
+      },
+      {
+       "seq_no": 217,
+       "qst_id": 21016016,
+       "qst_id_name": "侵鬼の手招き"
+      },
+      {
+       "seq_no": 218,
+       "qst_id": 21016020,
+       "qst_id_name": "彷徨う傀儡"
+      },
+      {
+       "seq_no": 219,
+       "qst_id": 21017013,
+       "qst_id_name": "消えた足音に気付く時"
+      },
+      {
+       "seq_no": 220,
+       "qst_id": 21017014,
+       "qst_id_name": "Concealed Kindliness"
+      },
+      {
+       "seq_no": 221,
+       "qst_id": 21017016,
+       "qst_id_name": "スクラップ・メイカー"
+      },
+      {
+       "seq_no": 222,
+       "qst_id": 21017018,
+       "qst_id_name": "闇獣使いの魔女"
+      },
+      {
+       "seq_no": 223,
+       "qst_id": 21017019,
+       "qst_id_name": "凍て付きし業炎"
+      },
+      {
+       "seq_no": 224,
+       "qst_id": 21017020,
+       "qst_id_name": "旧知の宿敵"
+      },
+      {
+       "seq_no": 225,
+       "qst_id": 50203000,
+       "qst_id_name": "大地の怒り"
+      },
+      {
+       "seq_no": 226,
+       "qst_id": 50203001,
+       "qst_id_name": "大地の怒り・限界域"
+      },
+      {
+       "seq_no": 227,
+       "qst_id": 50206000
+      },
+      {
+       "seq_no": 228,
+       "qst_id": 60000001,
+       "qst_id_name": "Fighter Tactics Trial: Break Attack"
+      },
+      {
+       "seq_no": 229,
+       "qst_id": 60000003,
+       "qst_id_name": "Fighter Tactics Trial: A Stubborn Shield"
+      },
+      {
+       "seq_no": 230,
+       "qst_id": 60000004,
+       "qst_id_name": "Priest Tactics Trial: Purification"
+      },
+      {
+       "seq_no": 231,
+       "qst_id": 60000005,
+       "qst_id_name": "Seeker Tactics Trial: A Whirlwind"
+      },
+      {
+       "seq_no": 232,
+       "qst_id": 60000006,
+       "qst_id_name": "Shield Sage Tactics Trial: A Magick Shield"
+      },
+      {
+       "seq_no": 233,
+       "qst_id": 60000007,
+       "qst_id_name": "Hunter Tactics Trial: An Ambushing Bow"
+      },
+      {
+       "seq_no": 234,
+       "qst_id": 60000008,
+       "qst_id_name": "Sorcer Tactics Trial: A Magick Attack"
+      },
+      {
+       "seq_no": 235,
+       "qst_id": 60000009,
+       "qst_id_name": "Element Archer Tactics Trial: A Magick Bow"
+      },
+      {
+       "seq_no": 236,
+       "qst_id": 60000010,
+       "qst_id_name": "Warrior Tactics Trial: A Strong Sword"
+      },
+      {
+       "seq_no": 237,
+       "qst_id": 60000011,
+       "qst_id_name": "Alchemist Tactics Trial: Alchemy"
+      },
+      {
+       "seq_no": 238,
+       "qst_id": 60000012,
+       "qst_id_name": "The Arisen's Abilities"
+      },
+      {
+       "seq_no": 239,
+       "qst_id": 60000016,
+       "qst_id_name": "Crafted Token of the Heart"
+      },
+      {
+       "seq_no": 240,
+       "qst_id": 60000017,
+       "qst_id_name": "Priest Tactics Trial: Break Attack"
+      },
+      {
+       "seq_no": 241,
+       "qst_id": 60000018,
+       "qst_id_name": "Shield Sage Tactics Trial: Break Attack"
+      },
+      {
+       "seq_no": 242,
+       "qst_id": 60000019,
+       "qst_id_name": "Hunter Tactics Trial: Break Attack"
+      },
+      {
+       "seq_no": 243,
+       "qst_id": 60200000,
+       "qst_id_name": "Living with the Partner Pawn"
+      },
+      {
+       "seq_no": 244,
+       "qst_id": 60200002,
+       "qst_id_name": "Dangerous Footsteps"
+      },
+      {
+       "seq_no": 245,
+       "qst_id": 60200003,
+       "qst_id_name": "Signs of Chaos"
+      },
+      {
+       "seq_no": 246,
+       "qst_id": 60200005,
+       "qst_id_name": "Banging the Gates of the Clan Hall"
+      },
+      {
+       "seq_no": 247,
+       "qst_id": 60200010,
+       "qst_id_name": "The Stirring Ground"
+      },
+      {
+       "seq_no": 248,
+       "qst_id": 60200011,
+       "qst_id_name": "蠢きし影"
+      },
+      {
+       "seq_no": 249,
+       "qst_id": 60200015,
+       "qst_id_name": "Light a Pumpkin Lantern?"
+      },
+      {
+       "seq_no": 250,
+       "qst_id": 60200016,
+       "qst_id_name": "Light a Pumpkin Lantern?"
+      },
+      {
+       "seq_no": 251,
+       "qst_id": 60200021,
+       "qst_id_name": "With Great Desire to Gift (Lower)"
+      },
+      {
+       "seq_no": 252,
+       "qst_id": 60200022,
+       "qst_id_name": "クリスマスイベントNPCセット用"
+      },
+      {
+       "seq_no": 253,
+       "qst_id": 60200026,
+       "qst_id_name": "Shape of Love for Someone"
+      },
+      {
+       "seq_no": 254,
+       "qst_id": 60200030,
+       "qst_id_name": "White Day Gift Return: Elliot and Gurdolin"
+      },
+      {
+       "seq_no": 255,
+       "qst_id": 60200031,
+       "qst_id_name": "White Day Gift Return: Klaus"
+      },
+      {
+       "seq_no": 256,
+       "qst_id": 60200032
+      },
+      {
+       "seq_no": 257,
+       "qst_id": 60200050,
+       "qst_id_name": "Spirit Lancer Tactics Trial: A Spirit Lance"
+      },
+      {
+       "seq_no": 258,
+       "qst_id": 60200100,
+       "qst_id_name": "Skill Augmentation: Fighter Trial 1"
+      },
+      {
+       "seq_no": 259,
+       "qst_id": 60200101,
+       "qst_id_name": "Skill Augmentation: Fighter Trial 2"
+      },
+      {
+       "seq_no": 260,
+       "qst_id": 60200102,
+       "qst_id_name": "Skill Augmentation: Fighter Trial 3"
+      },
+      {
+       "seq_no": 261,
+       "qst_id": 60200103,
+       "qst_id_name": "戦技の継承　ファイター求道試練４"
+      },
+      {
+       "seq_no": 262,
+       "qst_id": 60200104,
+       "qst_id_name": "Skill Augmentation: Priest Trial 1"
+      },
+      {
+       "seq_no": 263,
+       "qst_id": 60200105,
+       "qst_id_name": "Skill Augmentation: Priest Trial 2"
+      },
+      {
+       "seq_no": 264,
+       "qst_id": 60200106,
+       "qst_id_name": "Skill Augmentation: Priest Trial 3"
+      },
+      {
+       "seq_no": 265,
+       "qst_id": 60200107,
+       "qst_id_name": "戦技の継承　プリースト求道試練４"
+      },
+      {
+       "seq_no": 266,
+       "qst_id": 60200108,
+       "qst_id_name": "Skill Augmentation: Hunter Trial 1"
+      },
+      {
+       "seq_no": 267,
+       "qst_id": 60200109,
+       "qst_id_name": "Skill Augmentation: Hunter Trial 2"
+      },
+      {
+       "seq_no": 268,
+       "qst_id": 60200110,
+       "qst_id_name": "Skill Augmentation: Hunter Trial 3"
+      },
+      {
+       "seq_no": 269,
+       "qst_id": 60200111,
+       "qst_id_name": "戦技の継承　ハンター求道試練４"
+      },
+      {
+       "seq_no": 270,
+       "qst_id": 60200112,
+       "qst_id_name": "Skill Augmentation: Shield Sage Trial 1"
+      },
+      {
+       "seq_no": 271,
+       "qst_id": 60200113,
+       "qst_id_name": "Skill Augmentation: Shield Sage Trial 2"
+      },
+      {
+       "seq_no": 272,
+       "qst_id": 60200114,
+       "qst_id_name": "Skill Augmentation: Shield Sage Trial 3"
+      },
+      {
+       "seq_no": 273,
+       "qst_id": 60200115,
+       "qst_id_name": "戦技の継承　シールドセージ求道試練４"
+      },
+      {
+       "seq_no": 274,
+       "qst_id": 60200116,
+       "qst_id_name": "Skill Augmentation: Seeker Trial 1"
+      },
+      {
+       "seq_no": 275,
+       "qst_id": 60200117,
+       "qst_id_name": "Skill Augmentation: Seeker Trial 2"
+      },
+      {
+       "seq_no": 276,
+       "qst_id": 60200118,
+       "qst_id_name": "Skill Augmentation: Seeker Trial 3"
+      },
+      {
+       "seq_no": 277,
+       "qst_id": 60200119,
+       "qst_id_name": "戦技の継承　シーカー求道試練４"
+      },
+      {
+       "seq_no": 278,
+       "qst_id": 60200120,
+       "qst_id_name": "Skill Augmentation: Sorcerer Trial 1"
+      },
+      {
+       "seq_no": 279,
+       "qst_id": 60200121,
+       "qst_id_name": "Skill Augmentation: Sorcerer Trial 2"
+      },
+      {
+       "seq_no": 280,
+       "qst_id": 60200122,
+       "qst_id_name": "Skill Augmentation: Sorcerer Trial 3"
+      },
+      {
+       "seq_no": 281,
+       "qst_id": 60200123,
+       "qst_id_name": "戦技の継承　ソーサラー求道試練４"
+      },
+      {
+       "seq_no": 282,
+       "qst_id": 60200124,
+       "qst_id_name": "Skill Augmentation: Element Archer Trial 1"
+      },
+      {
+       "seq_no": 283,
+       "qst_id": 60200125,
+       "qst_id_name": "Skill Augmentation: Element Archer Trial 2"
+      },
+      {
+       "seq_no": 284,
+       "qst_id": 60200126,
+       "qst_id_name": "Skill Augmentation: Element Archer Trial 3"
+      },
+      {
+       "seq_no": 285,
+       "qst_id": 60200127,
+       "qst_id_name": "戦技の継承　エレメントアーチャ―求道試練４"
+      },
+      {
+       "seq_no": 286,
+       "qst_id": 60200128,
+       "qst_id_name": "Skill Augmentation: Warrior Trial 1"
+      },
+      {
+       "seq_no": 287,
+       "qst_id": 60200129,
+       "qst_id_name": "Skill Augmentation: Warrior Trial 2"
+      },
+      {
+       "seq_no": 288,
+       "qst_id": 60200130,
+       "qst_id_name": "Skill Augmentation: Warrior Trial 3"
+      },
+      {
+       "seq_no": 289,
+       "qst_id": 60200131,
+       "qst_id_name": "戦技の継承　ウォリアー求道試練４"
+      },
+      {
+       "seq_no": 290,
+       "qst_id": 60200132,
+       "qst_id_name": "Skill Augmentation: Alchemist Trial 1"
+      },
+      {
+       "seq_no": 291,
+       "qst_id": 60200133,
+       "qst_id_name": "Skill Augmentation: Alchemist Trial 2"
+      },
+      {
+       "seq_no": 292,
+       "qst_id": 60200134,
+       "qst_id_name": "Skill Augmentation: Alchemist Trial 3"
+      },
+      {
+       "seq_no": 293,
+       "qst_id": 60200135,
+       "qst_id_name": "戦技の継承　アルケミスト求道試練４"
+      },
+      {
+       "seq_no": 294,
+       "qst_id": 60200136,
+       "qst_id_name": "Skill Augmentation: Spirit Lancer Trial 1"
+      },
+      {
+       "seq_no": 295,
+       "qst_id": 60200137,
+       "qst_id_name": "Skill Augmentation: Spirit Lancer Trial 2"
+      },
+      {
+       "seq_no": 296,
+       "qst_id": 60200138,
+       "qst_id_name": "Skill Augmentation: Spirit Lancer Trial 3"
+      },
+      {
+       "seq_no": 297,
+       "qst_id": 60200139,
+       "qst_id_name": "戦技の継承　スピリットランサー求道試練４"
+      },
+      {
+       "seq_no": 298,
+       "qst_id": 60200200,
+       "qst_id_name": "誰が一番？"
+      },
+      {
+       "seq_no": 299,
+       "qst_id": 60200201,
+       "qst_id_name": "メイリーフと小鳥の報せ"
+      },
+      {
+       "seq_no": 300,
+       "qst_id": 60200202,
+       "qst_id_name": "クラウスとジョゼフ"
+      },
+      {
+       "seq_no": 301,
+       "qst_id": 60200203,
+       "qst_id_name": "レオの遺せし物"
+      },
+      {
+       "seq_no": 302,
+       "qst_id": 60214001,
+       "qst_id_name": "Elan Water Grove Trial: 友の足取り"
+      },
+      {
+       "seq_no": 303,
+       "qst_id": 60214003,
+       "qst_id_name": "Elan Water Grove Trial: 緑の妄執"
+      },
+      {
+       "seq_no": 304,
+       "qst_id": 60214006,
+       "qst_id_name": "Elan Water Grove Trial: 無秩序なる訪れ"
+      },
+      {
+       "seq_no": 305,
+       "qst_id": 60215001,
+       "qst_id_name": "Farana Plains Trial: 栄誉の守り番"
+      },
+      {
+       "seq_no": 306,
+       "qst_id": 60215003,
+       "qst_id_name": "Farana Plains Trial: もう一つの枝"
+      },
+      {
+       "seq_no": 307,
+       "qst_id": 60215005,
+       "qst_id_name": "Farana Plains Trial: 対岸に揺らぐ影"
+      },
+      {
+       "seq_no": 308,
+       "qst_id": 60215006,
+       "qst_id_name": "Farana Plains Trial: 赤き妖光の謎"
+      },
+      {
+       "seq_no": 309,
+       "qst_id": 60216001,
+       "qst_id_name": "Morrow Forest Trial: 変わり果てた同胞に宛てて"
+      },
+      {
+       "seq_no": 310,
+       "qst_id": 60216003,
+       "qst_id_name": "Morrow Forest Trial: 苦難のきざし"
+      },
+      {
+       "seq_no": 311,
+       "qst_id": 60217001,
+       "qst_id_name": "Kingal Canyon Trial: 悪逆の証明"
+      },
+      {
+       "seq_no": 312,
+       "qst_id": 60217003,
+       "qst_id_name": "Kingal Canyon Trial: 置き去りの記憶"
+      },
+      {
+       "seq_no": 313,
+       "qst_id": 70000001
+      },
+      {
+       "seq_no": 314,
+       "qst_id": 70002001
+      },
+      {
+       "seq_no": 315,
+       "qst_id": 70003001
+      },
+      {
+       "seq_no": 316,
+       "qst_id": 70004001
+      },
+      {
+       "seq_no": 317,
+       "qst_id": 70020001
+      },
+      {
+       "seq_no": 318,
+       "qst_id": 70021001
+      },
+      {
+       "seq_no": 319,
+       "qst_id": 70022001
+      },
+      {
+       "seq_no": 320,
+       "qst_id": 70023001
+      },
+      {
+       "seq_no": 321,
+       "qst_id": 70030001
+      },
+      {
+       "seq_no": 322,
+       "qst_id": 90000205,
+       "qst_id_name": "The Crucible of Demons: Heat Wave"
+      },
+      {
+       "seq_no": 323,
+       "qst_id": 90000206,
+       "qst_id_name": "The Crucible of Demons: Blaze"
+      },
+      {
+       "seq_no": 324,
+       "qst_id": 90000207,
+       "qst_id_name": "The Crucible of Demons: Inferno"
+      },
+      {
+       "seq_no": 325,
+       "qst_id": 90020201,
+       "qst_id_name": "Bloodbane Isle's Feast of Madness"
+      },
+      {
+       "seq_no": 326,
+       "qst_id": 90020202,
+       "qst_id_name": "Bloodbane Isle's Feast of Madness"
+      },
+      {
+       "seq_no": 327,
+       "qst_id": 90020303,
+       "qst_id_name": "Ancient Temple's Death Struggle: Minor"
+      },
+      {
+       "seq_no": 328,
+       "qst_id": 90020304,
+       "qst_id_name": "Ancient Temple's Death Struggle: Severe"
+      },
+      {
+       "seq_no": 329,
+       "qst_id": 90020305,
+       "qst_id_name": "Ancient Temple's Death Struggle: Peril"
+      },
+      {
+       "seq_no": 330,
+       "qst_id": 90020401,
+       "qst_id_name": "呼び覚まされし竜"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

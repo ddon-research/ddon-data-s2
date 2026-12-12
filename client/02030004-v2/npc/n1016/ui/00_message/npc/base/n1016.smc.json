@@ -1,0 +1,62 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 9320,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9321,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 9322,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 12277,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17567,
+       "start_quest_id": 20020,
+       "start_quest_id_name": "The Girl Who Lost Her Memories",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20030,
+       "end_quest_id_name": "The Corruption and the Knights",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17568,
+       "start_quest_id": 20040,
+       "start_quest_id_name": "Exploring the Den of Monsters",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20050,
+       "end_quest_id_name": "Eliminate the Corrosion Infestation",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

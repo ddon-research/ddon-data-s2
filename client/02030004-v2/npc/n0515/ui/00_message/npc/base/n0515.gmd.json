@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ああ、素晴らしきかな食事！\r\n料理とはあらゆる素材と料理人の手が\r\n織りなす究極のハーモニーなのだ！",
+      "珍しい食材について知っていたら\r\n教えてくれたまえ",
+      "ふむ――意外とあの魔物の肉は\r\n焼いたらいけるかもしれんな"
+     ]
+    }
+   }
+  }
+ }
+}

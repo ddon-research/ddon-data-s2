@@ -1,0 +1,131 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_atk_s_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_atk_s_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_atk_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_atk_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_tame_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_tame_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_breath_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_breath_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_dam_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_dam_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_dam_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_dam_lost",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_dam_die",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_tame_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_mgc_post_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_mgc_post_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\wave\\em020500_vo_mgc_post_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\hm_vo_n0009",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0009\\vo\\hm_vo_n0009",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\edit\\n0009_00",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\note\\jp\\n\\n0009\\n0009",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\edit\\n0009_00",
+   "type_id": 1248465736,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n0009",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n0009",
+   "type_id": 288661158,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\npc\\base\\n0009",
+   "type_id": 606843546,
+   "quality": 2
+  }
+ ]
+}

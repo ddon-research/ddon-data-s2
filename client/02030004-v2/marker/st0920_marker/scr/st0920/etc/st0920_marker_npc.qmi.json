@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 920,
+     "stage_no_name": "Morfall Centrum",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [-117.7161, 0.011719, 549.0834],
+       "group_no": 0,
+       "unique_id": 2600
+      },
+      {
+       "pos": [2674.9917, 117.07956, -790.6796],
+       "group_no": 0,
+       "unique_id": 2603
+      },
+      {
+       "pos": [943.91284, 55.1882, 736.42944],
+       "group_no": 0,
+       "unique_id": 2601
+      },
+      {
+       "pos": [690.6594, 750.7855, -1336.8221],
+       "group_no": 0,
+       "unique_id": 2602
+      },
+      {
+       "pos": [1417.1864, 746.57306, -536.8189],
+       "group_no": 0,
+       "unique_id": 2606
+      }
+     ]
+    }
+   }
+  }
+ }
+}

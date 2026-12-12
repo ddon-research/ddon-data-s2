@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 538,
+     "stage_no_name": "Knights' Old Storehouse",
+     "stage_no_area_name": "Northern Betland Plains",
+     "info_list": [
+      {
+       "pos": [367.11688, -883.6946, -5021.416],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [503.04163, -1038.1953, -17565.707],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

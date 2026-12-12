@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "村から見えるドリード城、あなたは行った？",
+      "私のいい人もあそこに行ってるんだ\r\n財宝を見つけるまで戻らないって息巻いてね――",
+      "しっかりお金を貯めて、店と家を大きくするの！\r\nうーん、でもここ、お客さん少ないのよね",
+      "あーあ、あの人早く戻らないかしら\r\n私が稼ぐから、財宝なんかいいのに",
+      "はぁい、いい取引をしましょう！\r\nできればなるべくたくさんね"
+     ]
+    }
+   }
+  }
+ }
+}

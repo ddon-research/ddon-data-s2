@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fd58c1c947c616d5886b8cbb14bbfc94d23f1eb80625afe98fa5d16ba826a077"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 563882389,
+       "hash_b": 1683676055,
+       "name": "NPC_TALK_ITEM_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2438843613,
+       "hash_b": 3350398892,
+       "name": "NPC_TALK_ITEM_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1211264474,
+       "hash_b": 272322170,
+       "name": "NPC_TALK_ITEM_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 732889100,
+       "hash_b": 1527888283,
+       "name": "NPC_TALK_ITEM_4",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Talk",
+      "Quest Information",
+      "Gossip",
+      "Grand Mission Information"
+     ]
+    }
+   }
+  }
+ }
+}

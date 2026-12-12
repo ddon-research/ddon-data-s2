@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "何か？",
+      "敵を倒し、物を造る\r\nそれが主に求められし私の務め",
+      "《異界の狭間》はあまりに冷たく、そして静かだ\r\nそこに長く居すぎたポーンが\r\n己の存在意味を失ってしまうほどに",
+      "主が我々ポーンをどう見ているのか\r\nそれは、我々が考えても詮なきこと"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "class": "rTutorialQuestGroup",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_quest_group": {
+    "V1": {
+     "groups": [
+      {
+       "group_id": 1,
+       "quest_ids": [
+        {
+         "id": 60000001
+        },
+        {
+         "id": 60000017
+        },
+        {
+         "id": 60000018
+        },
+        {
+         "id": 60000019
+        },
+        {
+         "id": 60000011
+        },
+        {
+         "id": 60000005
+        },
+        {
+         "id": 60000008
+        },
+        {
+         "id": 60000009
+        },
+        {
+         "id": 60000010
+        },
+        {
+         "id": 60200050
+        }
+       ]
+      },
+      {
+       "group_id": 2,
+       "quest_ids": [
+        {
+         "id": 60000016
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

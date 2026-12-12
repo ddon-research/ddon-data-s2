@@ -1,0 +1,1485 @@
+{
+ "class": "rStageToSpot",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "stage_to_spot": {
+    "V0": {
+     "records": [
+      {
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 814,
+       "spot_id_name": "Wing Wind Plateau",
+       "recommend_level": 63
+      },
+      {
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 735,
+       "spot_id_name": "Corrupted Ground Facing the Waterfall",
+       "recommend_level": 61
+      },
+      {
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 683,
+       "spot_id_name": "Bloodbane Isle",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 736,
+       "spot_id_name": "Predators' Lowland",
+       "recommend_level": 62
+      },
+      {
+       "stage_no": 111,
+       "stage_no_name": "Bloodbane Isle Precipice",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 684,
+       "spot_id_name": "Bloodbane Isle Precipice",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 685,
+       "spot_id_name": "Bloodbane Isle Summit",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 765,
+       "recommend_level": 72
+      },
+      {
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 771,
+       "spot_id_name": "眺樹の丘〈771〉",
+       "recommend_level": 77
+      },
+      {
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 744,
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 739,
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 743,
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 754,
+       "recommend_level": 72
+      },
+      {
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 758,
+       "recommend_level": 77
+      },
+      {
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 757,
+       "recommend_level": 76
+      },
+      {
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 756,
+       "recommend_level": 75
+      },
+      {
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 755,
+       "recommend_level": 73
+      },
+      {
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 753,
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 790,
+       "recommend_level": 76
+      },
+      {
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 795,
+       "recommend_level": 78
+      },
+      {
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 746,
+       "recommend_level": 72
+      },
+      {
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 792,
+       "recommend_level": 76
+      },
+      {
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 779,
+       "recommend_level": 77
+      },
+      {
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 781,
+       "recommend_level": 1
+      },
+      {
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 780,
+       "recommend_level": 1
+      },
+      {
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 745,
+       "recommend_level": 71
+      },
+      {
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 775,
+       "recommend_level": 72
+      },
+      {
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 777,
+       "recommend_level": 73
+      },
+      {
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 450,
+       "spot_id_name": "The White Dragon Temple",
+       "recommend_level": 1
+      },
+      {
+       "stage_no": 315,
+       "stage_no_name": "Ivan's Lodge",
+       "stage_no_area_name": "Mysree Grove",
+       "spot_id": 575,
+       "spot_id_name": "Ivan's Lodge",
+       "recommend_level": 33
+      },
+      {
+       "stage_no": 341,
+       "stage_no_name": "Forest Ruins Cellar",
+       "stage_no_area_name": "Mysree Grove",
+       "spot_id": 592,
+       "spot_id_name": "Forest Ruins Cellar",
+       "recommend_level": 35
+      },
+      {
+       "stage_no": 342,
+       "stage_no_name": "Abandoned House Cellar",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 582,
+       "spot_id_name": "Abandoned House Cellar",
+       "recommend_level": 4
+      },
+      {
+       "stage_no": 343,
+       "stage_no_name": "Supply Store Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 588,
+       "spot_id_name": "Supply Store Ruins",
+       "recommend_level": 28
+      },
+      {
+       "stage_no": 344,
+       "stage_no_name": "Wine Cellar Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 589,
+       "spot_id_name": "Wine Cellar Ruins",
+       "recommend_level": 29
+      },
+      {
+       "stage_no": 345,
+       "stage_no_name": "Lighthouse Underground Stores",
+       "stage_no_area_name": "Eastern Zandora",
+       "spot_id": 605,
+       "spot_id_name": "Lighthouse Underground Stores",
+       "recommend_level": 48
+      },
+      {
+       "stage_no": 350,
+       "stage_no_name": "Seaside Cellar",
+       "stage_no_area_name": "Breya Coast",
+       "spot_id": 585,
+       "spot_id_name": "Seaside Cellar",
+       "recommend_level": 14
+      },
+      {
+       "stage_no": 351,
+       "stage_no_name": "Beach Underground Stores",
+       "stage_no_area_name": "Breya Coast",
+       "spot_id": 586,
+       "spot_id_name": "Beach Underground Stores",
+       "recommend_level": 19
+      },
+      {
+       "stage_no": 354,
+       "stage_no_name": "Ruins Site Cellar",
+       "stage_no_area_name": "Eastern Zandora",
+       "spot_id": 526,
+       "spot_id_name": "East Zandora Ruins",
+       "recommend_level": 47
+      },
+      {
+       "stage_no": 355,
+       "stage_no_name": "Plains Abandoned House Cellar",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 581,
+       "spot_id_name": "Plains Abandoned House Cellar",
+       "recommend_level": 14
+      },
+      {
+       "stage_no": 356,
+       "stage_no_name": "Ruins Cellar",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 599,
+       "spot_id_name": "Ruins Cellar",
+       "recommend_level": 37
+      },
+      {
+       "stage_no": 357,
+       "stage_no_name": "Dry Underground Stores",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 600,
+       "spot_id_name": "Dry Underground Stores",
+       "recommend_level": 38
+      },
+      {
+       "stage_no": 373,
+       "stage_no_name": "Lone House in the Valley",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 576,
+       "spot_id_name": "Lone House in the Valley",
+       "recommend_level": 30
+      },
+      {
+       "stage_no": 400,
+       "stage_no_name": "Gritten Fort",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 471,
+       "spot_id_name": "Gritten Fort",
+       "recommend_level": 10
+      },
+      {
+       "stage_no": 401,
+       "stage_no_name": "Glowworm Cave",
+       "stage_no_area_name": "Mysree Forest",
+       "spot_id": 472,
+       "spot_id_name": "Glowworm Cave",
+       "recommend_level": 17
+      },
+      {
+       "stage_no": 402,
+       "stage_no_name": "Gardnox Fortress",
+       "stage_no_area_name": "Northern Betland Plains",
+       "spot_id": 730,
+       "spot_id_name": "War Demons' Encampment",
+       "recommend_level": 65
+      },
+      {
+       "stage_no": 402,
+       "stage_no_name": "Gardnox Fortress",
+       "stage_no_area_name": "Northern Betland Plains",
+       "spot_id": 473,
+       "spot_id_name": "Gardnox Fortress",
+       "recommend_level": 44
+      },
+      {
+       "stage_no": 403,
+       "stage_no_name": "Dreed Castle",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 474,
+       "spot_id_name": "Dreed Castle",
+       "recommend_level": 35
+      },
+      {
+       "stage_no": 404,
+       "stage_no_name": "Erte Deenan",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 475,
+       "spot_id_name": "Erte Deenan",
+       "recommend_level": 42
+      },
+      {
+       "stage_no": 406,
+       "stage_no_name": "Volden Large Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 476,
+       "spot_id_name": "Volden Large Tunnels",
+       "recommend_level": 28
+      },
+      {
+       "stage_no": 406,
+       "stage_no_name": "Volden Large Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 721,
+       "spot_id_name": "鉱山の大踊り場〈721〉",
+       "recommend_level": 63
+      },
+      {
+       "stage_no": 408,
+       "stage_no_name": "Temple of Purification",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 478,
+       "spot_id_name": "Temple of Purification",
+       "recommend_level": 38
+      },
+      {
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 610,
+       "spot_id_name": "Alchemy Laboratory",
+       "recommend_level": 51
+      },
+      {
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 611,
+       "spot_id_name": "Palace Plaza",
+       "recommend_level": 57
+      },
+      {
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 480,
+       "spot_id_name": "Mergoda Ruins",
+       "recommend_level": 50
+      },
+      {
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 667,
+       "spot_id_name": "Mergoda Ruins: Lower Level",
+       "recommend_level": 50
+      },
+      {
+       "stage_no": 411,
+       "stage_no_name": "Mergoda Security District",
+       "stage_no_area_name": "Zandora Wastelands",
+       "spot_id": 481,
+       "spot_id_name": "Mergoda Security District",
+       "recommend_level": 49
+      },
+      {
+       "stage_no": 412,
+       "stage_no_name": "Pawn Cathedral",
+       "stage_no_area_name": "Mysree Forest",
+       "spot_id": 482,
+       "spot_id_name": "Pawn Cathedral",
+       "recommend_level": 6
+      },
+      {
+       "stage_no": 413,
+       "stage_no_name": "Ancient Place of Rituals",
+       "stage_no_area_name": "Mysree Forest",
+       "spot_id": 652,
+       "spot_id_name": "Ancient Place of Rituals",
+       "recommend_level": 18
+      },
+      {
+       "stage_no": 413,
+       "stage_no_name": "Ancient Place of Rituals",
+       "stage_no_area_name": "Mysree Forest",
+       "spot_id": 485,
+       "spot_id_name": "Ancient Place of Rituals",
+       "recommend_level": 18
+      },
+      {
+       "stage_no": 414,
+       "stage_no_name": "Kinoza Mineral Springs",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 483,
+       "spot_id_name": "Kinoza Mineral Springs",
+       "recommend_level": 21
+      },
+      {
+       "stage_no": 415,
+       "stage_no_name": "Temple of Purification South Chamber",
+       "stage_no_area_name": "Eastern Zandora",
+       "spot_id": 484,
+       "spot_id_name": "Temple of Purification South Chamber",
+       "recommend_level": 46
+      },
+      {
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 668,
+       "spot_id_name": "Mergoda Ruins: Royal Palace Level",
+       "recommend_level": 52
+      },
+      {
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 480,
+       "spot_id_name": "Mergoda Ruins",
+       "recommend_level": 50
+      },
+      {
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 612,
+       "spot_id_name": "Mergan Alchemdia",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 432,
+       "stage_no_name": "Shadolean Great Temple",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 787,
+       "recommend_level": 72
+      },
+      {
+       "stage_no": 432,
+       "stage_no_name": "Shadolean Great Temple",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 788,
+       "recommend_level": 73
+      },
+      {
+       "stage_no": 500,
+       "stage_no_name": "Hidell Catacombs",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 486,
+       "spot_id_name": "Hidell Catacombs",
+       "recommend_level": 13
+      },
+      {
+       "stage_no": 502,
+       "stage_no_name": "Blocked Passage",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 579,
+       "spot_id_name": "Blocked Passage",
+       "recommend_level": 18
+      },
+      {
+       "stage_no": 503,
+       "stage_no_name": "Small Cave Tombs",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 541,
+       "spot_id_name": "Small Cave Tombs",
+       "recommend_level": 10
+      },
+      {
+       "stage_no": 504,
+       "stage_no_name": "Abandoned Underground Passage",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 542,
+       "spot_id_name": "Abandoned Underground Passage",
+       "recommend_level": 38
+      },
+      {
+       "stage_no": 505,
+       "stage_no_name": "Catacombs",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 492,
+       "spot_id_name": "Catacombs",
+       "recommend_level": 38
+      },
+      {
+       "stage_no": 506,
+       "stage_no_name": "Betland Cemetery",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 598,
+       "spot_id_name": "Betland Cemetery",
+       "recommend_level": 40
+      },
+      {
+       "stage_no": 507,
+       "stage_no_name": "Dead Lord's Labyrinth",
+       "stage_no_area_name": "Eastern Zandora",
+       "spot_id": 500,
+       "spot_id_name": "Dead Lord's Labyrinth",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 508,
+       "stage_no_name": "Shrine of Resentment",
+       "stage_no_area_name": "Eastern Zandora",
+       "spot_id": 543,
+       "spot_id_name": "Shrine of Resentment",
+       "recommend_level": 48
+      },
+      {
+       "stage_no": 509,
+       "stage_no_name": "Empty Chapel",
+       "stage_no_area_name": "Eastern Zandora",
+       "spot_id": 544,
+       "spot_id_name": "Empty Chapel",
+       "recommend_level": 50
+      },
+      {
+       "stage_no": 510,
+       "stage_no_name": "Hobolic Cave",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 456,
+       "spot_id_name": "Hobolic Cave",
+       "recommend_level": 19
+      },
+      {
+       "stage_no": 511,
+       "stage_no_name": "Miners' Secret Route",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 545,
+       "spot_id_name": "Miners' Secret Route",
+       "recommend_level": 27
+      },
+      {
+       "stage_no": 512,
+       "stage_no_name": "Forest People's Tunnel",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 546,
+       "spot_id_name": "Forest People's Tunnel",
+       "recommend_level": 41
+      },
+      {
+       "stage_no": 513,
+       "stage_no_name": "Roaring Tide Cave",
+       "stage_no_area_name": "Breya Coast",
+       "spot_id": 547,
+       "spot_id_name": "Roaring Tide Cave",
+       "recommend_level": 33
+      },
+      {
+       "stage_no": 514,
+       "stage_no_name": "Howling Wind Cave",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 548,
+       "spot_id_name": "Howling Wind Cave",
+       "recommend_level": 33
+      },
+      {
+       "stage_no": 515,
+       "stage_no_name": "Cliff Tunnels",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 549,
+       "spot_id_name": "Cliff Tunnels",
+       "recommend_level": 31
+      },
+      {
+       "stage_no": 516,
+       "stage_no_name": "Volden Narrow Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 550,
+       "spot_id_name": "Volden Narrow Tunnels",
+       "recommend_level": 23
+      },
+      {
+       "stage_no": 517,
+       "stage_no_name": "Bandit Hideout",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 551,
+       "spot_id_name": "Bandit Hideout",
+       "recommend_level": 35
+      },
+      {
+       "stage_no": 518,
+       "stage_no_name": "Fiend's Cavern",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 552,
+       "spot_id_name": "Fiend's Cavern",
+       "recommend_level": 26
+      },
+      {
+       "stage_no": 519,
+       "stage_no_name": "Southern Wall Fissure",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 491,
+       "spot_id_name": "Southern Wall Fissure",
+       "recommend_level": 24
+      },
+      {
+       "stage_no": 523,
+       "stage_no_name": "Le Karvas Salto",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 523,
+       "spot_id_name": "Le Karvas Salto",
+       "recommend_level": 44
+      },
+      {
+       "stage_no": 524,
+       "stage_no_name": "Le Karvas Arma",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 495,
+       "spot_id_name": "Le Karvas Arma",
+       "recommend_level": 45
+      },
+      {
+       "stage_no": 525,
+       "stage_no_name": "Dark Green Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "spot_id": 557,
+       "spot_id_name": "Dark Green Terrace",
+       "recommend_level": 35
+      },
+      {
+       "stage_no": 526,
+       "stage_no_name": "Sacred Spring Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "spot_id": 613,
+       "spot_id_name": "聖獣の間〈613〉",
+       "recommend_level": 42
+      },
+      {
+       "stage_no": 526,
+       "stage_no_name": "Sacred Spring Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "spot_id": 558,
+       "spot_id_name": "Sacred Spring Terrace",
+       "recommend_level": 38
+      },
+      {
+       "stage_no": 527,
+       "stage_no_name": "Greenleaf Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "spot_id": 493,
+       "spot_id_name": "Greenleaf Terrace",
+       "recommend_level": 40
+      },
+      {
+       "stage_no": 528,
+       "stage_no_name": "Sunset Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 559,
+       "spot_id_name": "Sunset Terrace",
+       "recommend_level": 41
+      },
+      {
+       "stage_no": 529,
+       "stage_no_name": "Moonlight Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 560,
+       "spot_id_name": "Moonlight Terrace",
+       "recommend_level": 42
+      },
+      {
+       "stage_no": 533,
+       "stage_no_name": "Foul Water Channel",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 607,
+       "spot_id_name": "Foul Water Channel",
+       "recommend_level": 42
+      },
+      {
+       "stage_no": 535,
+       "stage_no_name": "Knights' Old Route",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 562,
+       "spot_id_name": "Knights' Old Route",
+       "recommend_level": 36
+      },
+      {
+       "stage_no": 538,
+       "stage_no_name": "Knights' Old Storehouse",
+       "stage_no_area_name": "Northern Betland Plains",
+       "spot_id": 563,
+       "spot_id_name": "Knights' Old Storehouse",
+       "recommend_level": 43
+      },
+      {
+       "stage_no": 539,
+       "stage_no_name": "Lakeside Cellar",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 564,
+       "spot_id_name": "Lakeside Cellar",
+       "recommend_level": 39
+      },
+      {
+       "stage_no": 541,
+       "stage_no_name": "Tel's Withered Well",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 583,
+       "spot_id_name": "Tel's Withered Well",
+       "recommend_level": 5
+      },
+      {
+       "stage_no": 545,
+       "stage_no_name": "Decaying Well",
+       "stage_no_area_name": "Northern Betland Plains",
+       "spot_id": 602,
+       "spot_id_name": "Decaying Well",
+       "recommend_level": 44
+      },
+      {
+       "stage_no": 546,
+       "stage_no_name": "Keening Well",
+       "stage_no_area_name": "Eastern Zandora",
+       "spot_id": 669,
+       "spot_id_name": "Keening Well",
+       "recommend_level": 46
+      },
+      {
+       "stage_no": 548,
+       "stage_no_name": "Lighthouse Old Well",
+       "stage_no_area_name": "Breya Coast",
+       "spot_id": 717,
+       "spot_id_name": "腐臭の溜まり場〈717〉",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 548,
+       "stage_no_name": "Lighthouse Old Well",
+       "stage_no_area_name": "Breya Coast",
+       "spot_id": 522,
+       "spot_id_name": "Lighthouse Old Well",
+       "recommend_level": 12
+      },
+      {
+       "stage_no": 549,
+       "stage_no_name": "Abandoned Well on Hidell Road",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 580,
+       "spot_id_name": "Abandoned Well on Hidell Road",
+       "recommend_level": 6
+      },
+      {
+       "stage_no": 550,
+       "stage_no_name": "Training Chapel",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 569,
+       "spot_id_name": "Training Chapel",
+       "recommend_level": 3
+      },
+      {
+       "stage_no": 551,
+       "stage_no_name": "Valley Chapel",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 570,
+       "spot_id_name": "Valley Chapel",
+       "recommend_level": 32
+      },
+      {
+       "stage_no": 552,
+       "stage_no_name": "Mysree Grove Shrine",
+       "stage_no_area_name": "Mysree Grove",
+       "spot_id": 571,
+       "spot_id_name": "Mysree Grove Shrine",
+       "recommend_level": 33
+      },
+      {
+       "stage_no": 553,
+       "stage_no_name": "Summit Chapel",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 572,
+       "spot_id_name": "Summit Chapel",
+       "recommend_level": 30
+      },
+      {
+       "stage_no": 565,
+       "stage_no_name": "The Rift's Inner Depths",
+       "stage_no_area_name": "Mysree Forest",
+       "spot_id": 825,
+       "spot_id_name": "The Rift's Inner Depths",
+       "recommend_level": 59
+      },
+      {
+       "stage_no": 573,
+       "stage_no_name": "The Ark",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 517,
+       "spot_id_name": "The Ark",
+       "recommend_level": 16
+      },
+      {
+       "stage_no": 574,
+       "stage_no_name": "The Second Ark",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 601,
+       "spot_id_name": "Boulder (The Ark)",
+       "recommend_level": 45
+      },
+      {
+       "stage_no": 577,
+       "stage_no_name": "The Ark's Lower Level",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 689,
+       "spot_id_name": "The Ark's Lower Level",
+       "recommend_level": 57
+      },
+      {
+       "stage_no": 580,
+       "stage_no_name": "Lakebottom Connecting Passage",
+       "stage_no_area_name": "Eastern Zandora",
+       "spot_id": 608,
+       "spot_id_name": "Lakebottom Connecting Passage",
+       "recommend_level": 52
+      },
+      {
+       "stage_no": 581,
+       "stage_no_name": "War Demons' Hideout",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 496,
+       "spot_id_name": "War Demons' Hideout",
+       "recommend_level": 45
+      },
+      {
+       "stage_no": 582,
+       "stage_no_name": "Dreed Waterway Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 565,
+       "spot_id_name": "Dreed Waterway Ruins",
+       "recommend_level": 35
+      },
+      {
+       "stage_no": 583,
+       "stage_no_name": "Kinoza Flood Control Channel",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 566,
+       "spot_id_name": "Kinoza Flood Control Channel",
+       "recommend_level": 21
+      },
+      {
+       "stage_no": 584,
+       "stage_no_name": "Lynwood Underground Waterway",
+       "stage_no_area_name": "Mysree Forest",
+       "spot_id": 489,
+       "spot_id_name": "Lynwood Underground Waterway",
+       "recommend_level": 20
+      },
+      {
+       "stage_no": 585,
+       "stage_no_name": "Knights' Old Guardhouse",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 591,
+       "spot_id_name": "Knights' Old Guardhouse",
+       "recommend_level": 30
+      },
+      {
+       "stage_no": 586,
+       "stage_no_name": "Betland Underground Passage",
+       "stage_no_area_name": "Northern Betland Plains",
+       "spot_id": 497,
+       "spot_id_name": "Betland Underground Passage",
+       "recommend_level": 44
+      },
+      {
+       "stage_no": 587,
+       "stage_no_name": "Tegor Flood Control Channel",
+       "stage_no_area_name": "Northern Betland Plains",
+       "spot_id": 567,
+       "spot_id_name": "Tegor Flood Control Channel",
+       "recommend_level": 50
+      },
+      {
+       "stage_no": 588,
+       "stage_no_name": "Mergoda Flood Channels",
+       "stage_no_area_name": "Zandora Wastelands",
+       "spot_id": 499,
+       "spot_id_name": "Mergoda Flood Channels",
+       "recommend_level": 53
+      },
+      {
+       "stage_no": 589,
+       "stage_no_name": "Blue Waterway",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 595,
+       "spot_id_name": "Blue Waterway",
+       "recommend_level": 43
+      },
+      {
+       "stage_no": 590,
+       "stage_no_name": "Mysree Limestone Cave",
+       "stage_no_area_name": "Mysree Forest",
+       "spot_id": 553,
+       "spot_id_name": "Mysree Limestone Cave",
+       "recommend_level": 32
+      },
+      {
+       "stage_no": 591,
+       "stage_no_name": "Demon's Den",
+       "stage_no_area_name": "Mysree Forest",
+       "spot_id": 554,
+       "spot_id_name": "Demon's Den",
+       "recommend_level": 16
+      },
+      {
+       "stage_no": 592,
+       "stage_no_name": "Hunters' Secret Passage",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 555,
+       "spot_id_name": "Hunters' Secret Passage",
+       "recommend_level": 5
+      },
+      {
+       "stage_no": 601,
+       "stage_no_name": "Hermit's House",
+       "stage_no_area_name": "Zandora Wastelands",
+       "spot_id": 577,
+       "spot_id_name": "Hermit's House",
+       "recommend_level": 47
+      },
+      {
+       "stage_no": 621,
+       "stage_no_name": "An Alchemist's Home",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 501,
+       "spot_id_name": "An Alchemist's Home",
+       "recommend_level": 51
+      },
+      {
+       "stage_no": 622,
+       "stage_no_name": "Theodor's Alchemy Workshop",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 664,
+       "spot_id_name": "Theodor's Alchemy Workshop",
+       "recommend_level": 50
+      },
+      {
+       "stage_no": 623,
+       "stage_no_name": "Elixir Refining Chamber",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 502,
+       "spot_id_name": "Elixir Refining Chamber",
+       "recommend_level": 53
+      },
+      {
+       "stage_no": 700,
+       "stage_no_name": "Sacred Tree Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 561,
+       "spot_id_name": "Sacred Tree Terrace",
+       "recommend_level": 41
+      },
+      {
+       "stage_no": 701,
+       "stage_no_name": "Divine Blossom Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 494,
+       "spot_id_name": "Divine Blossom Terrace",
+       "recommend_level": 43
+      },
+      {
+       "stage_no": 710,
+       "stage_no_name": "Old Underground Laboratory",
+       "stage_no_area_name": "Zandora Wastelands",
+       "spot_id": 568,
+       "spot_id_name": "Old Underground Laboratory",
+       "recommend_level": 48
+      },
+      {
+       "stage_no": 720,
+       "stage_no_name": "Sealed Old Well",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 590,
+       "spot_id_name": "Sealed Old Well",
+       "recommend_level": 30
+      },
+      {
+       "stage_no": 721,
+       "stage_no_name": "Partly-Dug Well",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 663,
+       "spot_id_name": "Partly-Dug Well",
+       "recommend_level": 28
+      },
+      {
+       "stage_no": 722,
+       "stage_no_name": "Groaning Old Well",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 596,
+       "spot_id_name": "Groaning Old Well",
+       "recommend_level": 40
+      },
+      {
+       "stage_no": 723,
+       "stage_no_name": "Neophyte's Cellar",
+       "stage_no_area_name": "Zandora Wastelands",
+       "spot_id": 604,
+       "spot_id_name": "Neophyte's Cellar",
+       "recommend_level": 48
+      },
+      {
+       "stage_no": 730,
+       "stage_no_name": "Underground Crypt",
+       "stage_no_area_name": "Northern Betland Plains",
+       "spot_id": 498,
+       "spot_id_name": "Underground Crypt",
+       "recommend_level": 45
+      },
+      {
+       "stage_no": 731,
+       "stage_no_name": "Hidell Catacombs Depths",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 487,
+       "spot_id_name": "Hidell Catacombs Depths",
+       "recommend_level": 28
+      },
+      {
+       "stage_no": 732,
+       "stage_no_name": "Hidell Catacombs Innermost Depths",
+       "stage_no_area_name": "Hidell Plains",
+       "spot_id": 488,
+       "spot_id_name": "Hidell Catacombs Innermost Depths",
+       "recommend_level": 30
+      },
+      {
+       "stage_no": 800,
+       "stage_no_name": "Infected Den",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 704,
+       "spot_id_name": "Infected Den",
+       "recommend_level": 57
+      },
+      {
+       "stage_no": 801,
+       "stage_no_name": "Expedition Garrison",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 687,
+       "spot_id_name": "Expedition Garrison",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 802,
+       "stage_no_name": "Cesspool of Filth",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 706,
+       "spot_id_name": "Cesspool of Filth",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 803,
+       "stage_no_name": "Waterfall Echo Cavern",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 710,
+       "spot_id_name": "Waterfall Echo Cavern",
+       "recommend_level": 68
+      },
+      {
+       "stage_no": 804,
+       "stage_no_name": "Picturesque Grotto",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 708,
+       "spot_id_name": "Picturesque Grotto",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 805,
+       "stage_no_name": "Infected Den Depths",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 709,
+       "spot_id_name": "Infected Den Depths",
+       "recommend_level": 65
+      },
+      {
+       "stage_no": 806,
+       "stage_no_name": "Fungal Colony Caves",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 714,
+       "spot_id_name": "Fungal Colony Caves",
+       "recommend_level": 68
+      },
+      {
+       "stage_no": 807,
+       "stage_no_name": "The Tunnel across the Bridge",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 713,
+       "spot_id_name": "The Tunnel across the Bridge",
+       "recommend_level": 65
+      },
+      {
+       "stage_no": 808,
+       "stage_no_name": "Sunlit Underground Cave",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 712,
+       "spot_id_name": "Sunlit Underground Cave",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 809,
+       "stage_no_name": "Scorching Blocked Passage",
+       "stage_no_area_name": "Volden Mines",
+       "spot_id": 693,
+       "spot_id_name": "Scorching Blocked Passage",
+       "recommend_level": 63
+      },
+      {
+       "stage_no": 810,
+       "stage_no_name": "Manun Village",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 798,
+       "recommend_level": 74
+      },
+      {
+       "stage_no": 811,
+       "spot_id": 763,
+       "recommend_level": 71
+      },
+      {
+       "stage_no": 812,
+       "stage_no_name": "Danandell Cave",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 761,
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 813,
+       "stage_no_name": "Path to Morrow",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 749,
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 813,
+       "stage_no_name": "Path to Morrow",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 752,
+       "recommend_level": 71
+      },
+      {
+       "stage_no": 815,
+       "stage_no_name": "Jungle Limestone Caves",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 751,
+       "recommend_level": 72
+      },
+      {
+       "stage_no": 816,
+       "stage_no_name": "侵鬼の洞穴〈417〉",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 774,
+       "recommend_level": 72
+      },
+      {
+       "stage_no": 817,
+       "stage_no_name": "Morrow Cavern",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 778,
+       "recommend_level": 74
+      },
+      {
+       "stage_no": 820,
+       "stage_no_name": "Knights' Depot Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 675,
+       "spot_id_name": "Knights' Depot Ruins",
+       "recommend_level": 66
+      },
+      {
+       "stage_no": 821,
+       "stage_no_name": "Frigid Ancient Passage",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 705,
+       "spot_id_name": "Frigid Ancient Passage",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 822,
+       "stage_no_name": "Crypt of Murmurs",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 707,
+       "spot_id_name": "Crypt of Murmurs",
+       "recommend_level": 63
+      },
+      {
+       "stage_no": 823,
+       "stage_no_name": "Dreed Connecting Passage",
+       "stage_no_area_name": "Dowe Valley",
+       "spot_id": 696,
+       "spot_id_name": "Dreed Connecting Passage",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 824,
+       "stage_no_name": "Moltova Ruins",
+       "stage_no_area_name": "Breya Coast",
+       "spot_id": 690,
+       "spot_id_name": "Moltova Ruins",
+       "recommend_level": 60
+      },
+      {
+       "stage_no": 825,
+       "stage_no_name": "Gardnox Wastewater Tunnel",
+       "stage_no_area_name": "Northern Betland Plains",
+       "spot_id": 703,
+       "spot_id_name": "Gardnox Wastewater Tunnel",
+       "recommend_level": 65
+      },
+      {
+       "stage_no": 826,
+       "stage_no_name": "ダナウィンの挑堂〈419〉",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 762,
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 827,
+       "stage_no_name": "Magusas Ancient Watercourse",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 768,
+       "recommend_level": 73
+      },
+      {
+       "stage_no": 828,
+       "spot_id": 793,
+       "recommend_level": 77
+      },
+      {
+       "stage_no": 829,
+       "stage_no_name": "ハディン地下古道〈422〉",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 794,
+       "recommend_level": 78
+      },
+      {
+       "stage_no": 832,
+       "stage_no_name": "Gurgling Meditation Temple",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 823,
+       "spot_id_name": "Gurgling Meditation Temple",
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 840,
+       "stage_no_name": "Pit of Screams",
+       "stage_no_area_name": "Zandora Wastelands",
+       "spot_id": 700,
+       "spot_id_name": "Pit of Screams",
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 842,
+       "stage_no_name": "Dried Well by the Tower",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 711,
+       "spot_id_name": "Dried Well by the Tower",
+       "recommend_level": 63
+      },
+      {
+       "stage_no": 842,
+       "stage_no_name": "Dried Well by the Tower",
+       "stage_no_area_name": "Bloodbane Isle",
+       "spot_id": 698,
+       "spot_id_name": "Forsaken Well",
+       "recommend_level": 68
+      },
+      {
+       "stage_no": 843,
+       "stage_no_name": "Secret Proving Ground",
+       "stage_no_area_name": "Mergoda Ruins",
+       "spot_id": 702,
+       "spot_id_name": "Secret Proving Ground",
+       "recommend_level": 68
+      },
+      {
+       "stage_no": 844,
+       "stage_no_name": "Wisteria Arbor Withering Well",
+       "stage_no_area_name": "Elan Water Grove",
+       "spot_id": 750,
+       "recommend_level": 71
+      },
+      {
+       "stage_no": 850,
+       "stage_no_name": "Misty Illusion Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "spot_id": 692,
+       "spot_id_name": "Misty Illusion Terrace",
+       "recommend_level": 63
+      },
+      {
+       "stage_no": 851,
+       "stage_no_name": "Heavenly Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "spot_id": 697,
+       "spot_id_name": "Heavenly Terrace",
+       "recommend_level": 68
+      },
+      {
+       "stage_no": 860,
+       "stage_no_name": "Farana Ruins",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 760,
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 861,
+       "stage_no_name": "聖河の遺跡〈367〉",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 769,
+       "recommend_level": 74
+      },
+      {
+       "stage_no": 862,
+       "stage_no_name": "Nebula Temple",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 789,
+       "recommend_level": 74
+      },
+      {
+       "stage_no": 863,
+       "stage_no_name": "アンビュロス大遺跡 〈369〉",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 797,
+       "recommend_level": 79
+      },
+      {
+       "stage_no": 864,
+       "spot_id": 791,
+       "recommend_level": 76
+      },
+      {
+       "stage_no": 865,
+       "stage_no_name": "Grinmel Ruins",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 786,
+       "recommend_level": 72
+      },
+      {
+       "stage_no": 870,
+       "stage_no_name": "Ancient Burial Mound",
+       "stage_no_area_name": "Mysree Forest",
+       "spot_id": 691,
+       "spot_id_name": "Ancient Burial Mound",
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 871,
+       "stage_no_name": "Penitentiary",
+       "stage_no_area_name": "Betland Plains",
+       "spot_id": 694,
+       "spot_id_name": "Penitentiary",
+       "recommend_level": 63
+      },
+      {
+       "stage_no": 872,
+       "stage_no_name": "Mysterious Mausoleum",
+       "stage_no_area_name": "Eastern Zandora",
+       "spot_id": 701,
+       "spot_id_name": "Mysterious Mausoleum",
+       "recommend_level": 65
+      },
+      {
+       "stage_no": 901,
+       "stage_no_name": "知恵の小塔〈397〉",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 766,
+       "recommend_level": 71
+      },
+      {
+       "stage_no": 902,
+       "spot_id": 767,
+       "recommend_level": 72
+      },
+      {
+       "stage_no": 904,
+       "spot_id": 785,
+       "recommend_level": 79
+      },
+      {
+       "stage_no": 905,
+       "stage_no_name": "イヴァノスの塔〈400〉",
+       "stage_no_area_name": "Kingal Canyon",
+       "spot_id": 784,
+       "recommend_level": 77
+      },
+      {
+       "stage_no": 911,
+       "stage_no_name": "Spirit Arts Hut",
+       "stage_no_area_name": "Farana Plains",
+       "spot_id": 759,
+       "spot_id_name": "Spirit Arts Hut",
+       "recommend_level": 70
+      },
+      {
+       "stage_no": 912,
+       "stage_no_name": "緑夜の庵〈402〉",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 773,
+       "recommend_level": 78
+      },
+      {
+       "stage_no": 950,
+       "stage_no_name": "Sauzanel Infected Woods",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 776,
+       "recommend_level": 73
+      },
+      {
+       "stage_no": 951,
+       "stage_no_name": "ノーザナス侵林〈403〉",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 782,
+       "recommend_level": 76
+      },
+      {
+       "stage_no": 952,
+       "stage_no_name": "ディプニエ大侵林〈404〉",
+       "stage_no_area_name": "Morrow Forest",
+       "spot_id": 783,
+       "recommend_level": 78
+      }
+     ]
+    }
+   }
+  }
+ }
+}

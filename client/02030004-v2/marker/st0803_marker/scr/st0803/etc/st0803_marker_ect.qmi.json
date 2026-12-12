@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 803,
+     "stage_no_name": "Waterfall Echo Cavern",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [-2658.3936, -2164.7537, -2898.034],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [677.96533, -118.81592, -74568.01],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1043.6372, -1067.9324, -56052.22],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [223.17639, -30.902893, -66074.695],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [1027.9224, -691.3015, -39262.594],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [4795.0625, -2611.4644, -23090.277],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [223.17639, -30.902893, -66074.695],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2143.0254, -973.49365, -11801.168],
+       "group_no": 8,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_sp\\np400000_sp_lite",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_ss\\np400000_ss_lite",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_ss\\np400000_ss_lite",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_co\\np400000_co_lite",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_co\\np400000_co_lite",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_sp\\np400000_sp_lite",
+   "type_id": 1988234625,
+   "quality": 2
+  }
+ ]
+}

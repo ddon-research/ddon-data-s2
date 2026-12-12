@@ -1,0 +1,79 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 580,
+     "stage_no_name": "Lakebottom Connecting Passage",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [-43.89543, -648.44763, -1606.5771],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [93.30762, -1000.0, -3234.6562],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1744.4165, -743.10205, -10591.367],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [3996.9673, -493.0996, -11948.279],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2029.4596, -911.3877, -16589.572],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [732.28394, -411.7976, -21924.059],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-113.22156, -468.99783, -31106.504],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [4502.8877, -82.885254, -35354.56],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [1140.1602, -2000.0, -36686.406],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1806.0896, -1435.9978, -36608.715],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [1518.4774, -894.2861, -46425.426],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [1122.9064, -1000.0, -49074.594],
+       "group_no": 13,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

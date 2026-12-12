@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "エリクシルとは錬金の真髄\r\n事象の本質を抽出し、凝縮し、そして\r\n解放する――\r\n錬金を学べば分かることですよ。ウフフ――",
+      "あなた、地上から来た人ですね――？\r\nだってその格好、見たことありませんから",
+      "ああ、この次は何を錬成いたしましょう\r\nあれか、これか――\r\n悩ましいですね――ウフフ",
+      "――あら、私に何かご用でしょうか？"
+     ]
+    }
+   }
+  }
+ }
+}

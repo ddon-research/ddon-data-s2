@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 863,
+     "stage_no_name": "アンビュロス大遺跡 〈369〉",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [2713.4934, -972.9492, -19896.973],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3408.61, -448.18414, -33823.344],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [30.047852, -313.02698, -56407.92],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [295.23224, -1180.897, -3652.6343],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [2292.9487, -1370.8232, -12006.094],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [555.85645, -702.2029, -27542.832],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1762.8118, -3338.5244, -43186.367],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [30.047852, -313.02698, -56407.92],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [3404.1797, -243.40613, -22271.734],
+       "group_no": 12,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

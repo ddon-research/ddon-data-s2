@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あら、レスタニアの方\r\n河を渡りたいのかしら？",
+      "トレアサにはもうお会いになった？\r\n彼女、少し人見知りなんだけど\r\n本当はとっても良い人なのよ\r\n真面目で、温厚で、仕事熱心で――",
+      "ここ、エラン水林は\r\n綺麗なところでしょう？\r\n空気も清浄で――",
+      "やっぱり水が多いからなのかしら？\r\nね、船の上で深呼吸してみて\r\nきっと気持ちがいいわ",
+      "はぁ、何だかお腹減ってきちゃった――\r\n結構力仕事なのよねぇ"
+     ]
+    }
+   }
+  }
+ }
+}

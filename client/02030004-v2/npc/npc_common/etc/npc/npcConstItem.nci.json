@@ -1,0 +1,120 @@
+{
+ "class": "rNpcConstItem",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "npc_const_item": {
+    "V2": {
+     "records": [
+      {
+       "m_tag": 0,
+       "offset": 0
+      },
+      {
+       "m_tag": 594,
+       "offset": 1
+      },
+      {
+       "m_tag": 595,
+       "offset": 1
+      },
+      {
+       "m_tag": 596,
+       "offset": 7
+      },
+      {
+       "m_tag": 597,
+       "offset": 1
+      },
+      {
+       "m_tag": 598,
+       "offset": 2
+      },
+      {
+       "m_tag": 599,
+       "offset": 2
+      },
+      {
+       "m_tag": 600,
+       "offset": 1
+      },
+      {
+       "m_tag": 601,
+       "offset": 1
+      },
+      {
+       "m_tag": 602,
+       "offset": 1
+      },
+      {
+       "m_tag": 603,
+       "offset": 1
+      },
+      {
+       "m_tag": 604,
+       "offset": 1
+      },
+      {
+       "m_tag": 605,
+       "offset": 1
+      },
+      {
+       "m_tag": 606,
+       "offset": 3
+      },
+      {
+       "m_tag": 615,
+       "offset": 1
+      },
+      {
+       "m_tag": 618,
+       "offset": 1
+      },
+      {
+       "m_tag": 615,
+       "offset": 4
+      },
+      {
+       "m_tag": 615,
+       "offset": 5
+      },
+      {
+       "m_tag": 632,
+       "offset": 6
+      },
+      {
+       "m_tag": 621,
+       "offset": 1
+      },
+      {
+       "m_tag": 1033,
+       "offset": 2
+      },
+      {
+       "m_tag": 618,
+       "offset": 8
+      },
+      {
+       "m_tag": 1089,
+       "offset": 9
+      },
+      {
+       "m_tag": 618,
+       "offset": 1
+      },
+      {
+       "m_tag": 1089,
+       "offset": 10
+      },
+      {
+       "m_tag": 1089,
+       "offset": 11
+      }
+     ]
+    }
+   }
+  }
+ }
+}

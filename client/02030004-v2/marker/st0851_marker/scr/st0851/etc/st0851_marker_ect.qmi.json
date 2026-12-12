@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 851,
+     "stage_no_name": "Heavenly Terrace",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [3318.8416, -1849.3926, -6962.1514],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [75.94467, 0.0, -13705.391],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3377.2134, -403.25385, -20780.824],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [223.02698, -59.677124, -28531.916],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [5799.0444, 26.074432, -32402.562],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [11615.689, -675.0, -55669.066],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [-7276.2734, -447.39447, -10312.242],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3377.2134, -403.25385, -20780.824],
+       "group_no": 14,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

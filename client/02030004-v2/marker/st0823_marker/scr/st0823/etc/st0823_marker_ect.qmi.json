@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 823,
+     "stage_no_name": "Dreed Connecting Passage",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [712.12646, -186.48706, -2173.0623],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [4340.4, 325.15063, -7814.8867],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1214.6171, -1194.698, -9541.59],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [886.32025, -1487.9377, -16934.525],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [784.6654, -631.8301, -25044.557],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4018.5361, -433.27295, -26048.727],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [49.658813, -1064.48, -78138.72],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [1723.9474, -233.45605, -34270.25],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2498.412, -1027.499, -32292.887],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [1181.9146, -2190.038, -44582.137],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 12336,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184487,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14403,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 55,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 284905,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14368,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282154,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14369,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282155,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14370,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282156,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12327,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184474,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14371,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282161,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14372,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282162,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12332,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184481,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14373,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282163,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14374,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282164,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12340,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184494,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14375,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282165,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14376,
+       "npc_id": 5101,
+       "npc_id_name": "ポーン会話用シャイ〈750〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 282166,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

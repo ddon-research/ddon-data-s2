@@ -1,0 +1,89 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 121,
+     "stage_no_name": "Elan Water Grove",
+     "stage_no_area_name": "Elan Water Grove",
+     "info_list": [
+      {
+       "pos": [-66864.65, 4514.446, 25659.402],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-52047.39, 6771.244, 36854.176],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-93849.5, 2897.7373, 46134.4],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-102572.05, 2347.7832, 38175.832],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-104974.055, 5890.062, 53733.945],
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [-94980.125, 3533.3516, 47134.785],
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [-92423.47, 6493.137, 64165.46],
+       "group_no": 0,
+       "unique_id": 6
+      },
+      {
+       "pos": [-78330.41, 3389.2637, 19235.531],
+       "group_no": 0,
+       "unique_id": 7
+      },
+      {
+       "pos": [-63317.977, 5423.0176, 34728.934],
+       "group_no": 0,
+       "unique_id": 8
+      },
+      {
+       "pos": [-54139.902, 7709.519, 36131.445],
+       "group_no": 0,
+       "unique_id": 9
+      },
+      {
+       "pos": [-100170.82, 2505.8616, 31617.48],
+       "group_no": 0,
+       "unique_id": 10
+      },
+      {
+       "pos": [-81278.26, 2838.8447, 13995.724],
+       "group_no": 0,
+       "unique_id": 11
+      },
+      {
+       "pos": [-76336.73, 2799.4438, 36863.6],
+       "group_no": 0,
+       "unique_id": 12
+      },
+      {
+       "pos": [-91891.66, 1558.9883, 30870.928],
+       "group_no": 0,
+       "unique_id": 13
+      }
+     ]
+    }
+   }
+  }
+ }
+}

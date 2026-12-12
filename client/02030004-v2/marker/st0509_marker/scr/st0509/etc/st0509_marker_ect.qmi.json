@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 509,
+     "stage_no_name": "Empty Chapel",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [-118.71924, -1892.7142, -4331.09],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2138.474, -3677.1438, -14026.396],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [2945.034, -2171.5376, -24768.824],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [11407.613, -1837.5039, -25674.281],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1012.6765, -2923.8816, -35636.53],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

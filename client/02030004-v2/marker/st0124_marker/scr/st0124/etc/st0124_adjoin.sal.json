@@ -1,0 +1,294 @@
+{
+ "class": "rStageAdjoinList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_adjoin_list": {
+    "V4": {
+     "stage_no": 124,
+     "stage_no_name": "Farana Plains",
+     "stage_no_area_name": "Farana Plains",
+     "adjoins": [
+      {
+       "indices": [0],
+       "destination_stage_no": 910,
+       "destination_stage_no_name": "Protectors' Hut",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 920,
+       "destination_stage_no_name": "Morfall Centrum",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 930,
+       "destination_stage_no_name": "Dana Centrum",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 860,
+       "destination_stage_no_name": "Farana Ruins",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 862,
+       "destination_stage_no_name": "Nebula Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 120,
+       "destination_stage_no_name": "Farana Plains",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 121,
+       "destination_stage_no_name": "Elan Water Grove",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 122,
+       "destination_stage_no_name": "Kingal Canyon",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 123,
+       "destination_stage_no_name": "Morrow Forest",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 432,
+       "destination_stage_no_name": "Shadolean Great Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 921,
+       "destination_stage_no_name": "Grindua Centrum",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 950,
+       "destination_stage_no_name": "Sauzanel Infected Woods",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 911,
+       "destination_stage_no_name": "Spirit Arts Hut",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 811,
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 812,
+       "destination_stage_no_name": "Danandell Cave",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 813,
+       "destination_stage_no_name": "Path to Morrow",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 814,
+       "destination_stage_no_name": "Dancing Rainbow Cave",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 815,
+       "destination_stage_no_name": "Jungle Limestone Caves",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 816,
+       "destination_stage_no_name": "侵鬼の洞穴〈417〉",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 817,
+       "destination_stage_no_name": "Morrow Cavern",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 826,
+       "destination_stage_no_name": "ダナウィンの挑堂〈419〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 827,
+       "destination_stage_no_name": "Magusas Ancient Watercourse",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 844,
+       "destination_stage_no_name": "Wisteria Arbor Withering Well",
+       "destination_stage_no_area_name": "Elan Water Grove",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 865,
+       "destination_stage_no_name": "Grinmel Ruins",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 913,
+       "destination_stage_no_name": "ダナ族長の家〈434〉",
+       "destination_stage_no_area_name": "Farana Plains",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 914,
+       "destination_stage_no_name": "Morfall Chieftan's Home",
+       "destination_stage_no_area_name": "Morrow Forest",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      },
+      {
+       "indices": [0],
+       "destination_stage_no": 439,
+       "destination_stage_no_name": "Shadolean Great Temple",
+       "destination_stage_no_area_name": "Kingal Canyon",
+       "next_stage_no": 812,
+       "next_stage_no_name": "Danandell Cave",
+       "next_stage_no_area_name": "Farana Plains",
+       "priority": 0
+      }
+     ],
+     "jump_positions": [
+      {
+       "pos": [-24463.613, -85.519684, -9421.293],
+       "quest_id": 0,
+       "flag_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

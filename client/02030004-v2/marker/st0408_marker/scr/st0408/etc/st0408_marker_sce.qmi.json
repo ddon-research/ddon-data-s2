@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 408,
+     "stage_no_name": "Temple of Purification",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [94.71619, -1996.4537, -29348.762],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [11426.353, 2539.582, -19847.057],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-11387.522, 2539.5825, -19837.588],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-2.439575, 0.107086, 1386.6282],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [931.1789, -2275.314, -29580.105],
+       "group_no": 0,
+       "unique_id": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

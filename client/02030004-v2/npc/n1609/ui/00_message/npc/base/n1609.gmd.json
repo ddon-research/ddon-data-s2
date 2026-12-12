@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ふう、貴重な宝石の原石を探しに\r\nここへ来たのだけれど、魔物が邪魔で\r\nなかなか思うように探せないわ",
+      "ねぇあなた、《ボルド大坑道》へは行った？\r\n閉鎖されてから、中はどうなっているのかしら",
+      "巨人出現って、サイクロプスかコロッサス\r\nでも出たのかしら",
+      "魔物の中には、宝石を身体に生やした\r\nステキな生き物もいるそうなの",
+      "まるで宝石そのもの、みたいな魔物も\r\nいるらしいわ",
+      "なんとか生け捕りにできないかしら",
+      "その様子、あなたも探索者かしら？"
+     ]
+    }
+   }
+  }
+ }
+}

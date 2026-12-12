@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 940,
+     "stage_no_name": "Leo's Hideout",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [108.90991, -45.1911, -2604.8857],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

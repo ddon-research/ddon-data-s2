@@ -1,0 +1,96 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_pour_water1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_pour_water2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_put_glass1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_put_glass2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_hammer_a1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_hammer_a2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_hammer_b1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_hammer_b2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_wp_polishing1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\wave\\np_sp_wp_polishing2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\np40000_sp",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\np40000_sp\\np40000_sp",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_ss\\np400000_ss",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_ss\\np400000_ss",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_sp\\np400000_sp_fsm",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_fsm\\np400000_fsm",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_sp\\np400000_sp_fsm",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\motion\\np400000_fsm\\np400000_fsm",
+   "type_id": 1988234625,
+   "quality": 2
+  }
+ ]
+}

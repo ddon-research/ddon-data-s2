@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 418,
+     "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [-11388.371, -1014.05835, -30842.068],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-18396.893, 2963.6821, -31104.074],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-28286.344, 5760.056, -30953.871],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-10848.04, -300.8941, -30551.453],
+       "group_no": 0,
+       "unique_id": 3
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者がわざわざボルド地方まで任務か\r\nまぁ、大かた温泉目当てだろう？",
+      "キノザは鉱石と武具の町でもある\r\n白竜神殿や、我ら白騎団\r\nそれに覚者にとっても重要な拠点だ",
+      "だからその、なんだ\r\nお前ら覚者が見張りになってもいいと\r\n思うんだがな",
+      "ハインツ副団長にあったらよろしく伝えてくれ\r\nあと、そろそろ配置変えはどうか、とな",
+      "うん？　覚者か"
+     ]
+    }
+   }
+  }
+ }
+}

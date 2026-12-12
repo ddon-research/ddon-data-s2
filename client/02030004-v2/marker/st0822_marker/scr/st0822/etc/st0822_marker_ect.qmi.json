@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 822,
+     "stage_no_name": "Crypt of Murmurs",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [-937.8352, -832.8281, -12544.389],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-883.84546, 446.42334, -13387.475],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [1662.3447, -97.31677, -21632.969],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2317.1196, -1116.3444, -20577.809],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [1104.7836, -163.52214, -30259.506],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-697.72546, -780.5718, -36403.637],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [22.863281, -1944.356, -44220.312],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2518.329, -404.47345, -33785.44],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [22.863281, -1944.356, -44220.312],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

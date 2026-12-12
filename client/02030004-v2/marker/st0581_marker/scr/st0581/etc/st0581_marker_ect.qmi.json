@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 581,
+     "stage_no_name": "War Demons' Hideout",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [1468.1427, -1000.0, -3012.858],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [861.1487, -791.1143, -14681.477],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [256.01453, -270.7373, -34667.844],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1433.8523, -1000.00684, -4543.159],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [812.4529, -550.4663, -21095.69],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-12.764771, -742.5484, -12842.129],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-139.91663, -1000.00195, -25658.848],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [256.01453, -270.7373, -34667.844],
+       "group_no": 9,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

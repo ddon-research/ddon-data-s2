@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 308,
+     "stage_no_name": "Lone House in the Forest",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [193.33948, 27.903625, -661.59515],
+       "group_no": 0,
+       "unique_id": 4501
+      }
+     ]
+    }
+   }
+  }
+ }
+}

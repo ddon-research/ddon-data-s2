@@ -1,0 +1,126 @@
+{
+ "class": "rArchiveListArray",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "archive_list_array": {
+    "V11": {
+     "magic_no": 2491790050,
+     "conv_hash": 0,
+     "target_tag_no": 22,
+     "tags": [
+      {
+       "arc_path": 360,
+       "tag_id": 232632470,
+       "group": 0,
+       "kind": 0,
+       "node_num": 15,
+       "node_array": 0
+      }
+     ],
+     "data": [
+      {
+       "Nodes": [
+        {
+         "search_id": 18276034,
+         "tag_id": 0,
+         "res_id": 2602902376424142921,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 414863833,
+         "tag_id": 0,
+         "res_id": 2602902376262948915,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 651357507,
+         "tag_id": 0,
+         "res_id": 3262336762414089212,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 1692103682,
+         "tag_id": 0,
+         "res_id": 2602902374768698160,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 2105015065,
+         "tag_id": 0,
+         "res_id": 2602902374631621450,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 2139546158,
+         "tag_id": 0,
+         "res_id": 574042580988682170,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 2174073628,
+         "tag_id": 0,
+         "res_id": 2003056637200448996,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 2618900404,
+         "tag_id": 0,
+         "res_id": 2602902374683349879,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 2957186119,
+         "tag_id": 0,
+         "res_id": 3262336764087108896,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 3063161236,
+         "tag_id": 0,
+         "res_id": 5480238878729761814,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 3233849326,
+         "tag_id": 0,
+         "res_id": 5480238880400045294,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 3731846253,
+         "tag_id": 0,
+         "res_id": 5480238879712168454,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 3765967471,
+         "tag_id": 0,
+         "res_id": 2602902376481433716,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 3861290556,
+         "tag_id": 0,
+         "res_id": 5480238877274782024,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 4191458676,
+         "tag_id": 0,
+         "res_id": 2602902376341407758,
+         "dbg_res_data": 0
+        }
+       ]
+      },
+      {
+       "Path": "launcher\\ui\\l_gui_cmn"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

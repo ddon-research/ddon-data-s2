@@ -1,0 +1,46 @@
+{
+ "class": "rAdjustParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "adjust_param": {
+    "V256": {
+     "records": [
+      {
+       "param": 225.0
+      },
+      {
+       "param": 1.0
+      },
+      {
+       "param": 2700.0
+      },
+      {
+       "param": 0.0
+      },
+      {
+       "param": 0.25
+      },
+      {
+       "param": 0.0
+      },
+      {
+       "param": 0.5
+      },
+      {
+       "param": 1.0
+      },
+      {
+       "param": 1.0
+      },
+      {
+       "param": 1.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

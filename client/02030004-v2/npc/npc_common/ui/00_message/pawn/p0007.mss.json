@@ -1,0 +1,310 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 14413,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 55,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 284918,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12408,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184624,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14332,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281932,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14333,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281933,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14334,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281934,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12402,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184614,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14335,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281935,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14336,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281936,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12403,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184617,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14337,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281937,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14338,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281938,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12412,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 387003,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14339,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281939,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14340,
+       "npc_id": 5106,
+       "npc_id_name": "ポーン会話用ワイルド〈745〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281940,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

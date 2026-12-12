@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あら、レスタニアの方ね？",
+      "実は、侵食魔のあの腫れ物のようなアレ――\r\nプリーストの祈りによって治らないか\r\n試してみたことがあるのよ",
+      "まぁ、治らなかったわね",
+      "侵食魔にばかり目をとられがちだけど\r\n植物や土の状態もひどいものよ",
+      "侵食魔が噴き出しているあの“胞子”――\r\nあまり吸い込まないようにした方がいいわ"
+     ]
+    }
+   }
+  }
+ }
+}

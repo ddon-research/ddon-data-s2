@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 590,
+     "stage_no_name": "Mysree Limestone Cave",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [-50.95642, -25.549683, -2427.9868],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [3546.3638, -799.4576, -28525.516],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [7783.3276, -604.1464, -37315.785],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [276.46796, -61.614624, -58946.914],
+       "group_no": 0,
+       "unique_id": 3
+      }
+     ]
+    }
+   }
+  }
+ }
+}

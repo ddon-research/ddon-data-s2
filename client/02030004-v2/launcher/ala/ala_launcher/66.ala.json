@@ -1,0 +1,42 @@
+{
+ "class": "rArchiveListArray",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "archive_list_array": {
+    "V11": {
+     "magic_no": 2371988487,
+     "conv_hash": 0,
+     "target_tag_no": 102,
+     "tags": [
+      {
+       "arc_path": 24,
+       "tag_id": 2117759718,
+       "group": 0,
+       "kind": 0,
+       "node_num": 1,
+       "node_array": 0
+      }
+     ],
+     "data": [
+      {
+       "Nodes": [
+        {
+         "search_id": 254228769,
+         "tag_id": 0,
+         "res_id": 2491761169509369221,
+         "dbg_res_data": 0
+        }
+       ]
+      },
+      {
+       "Path": "launcher\\ui\\l_uGUIDbgPrint"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

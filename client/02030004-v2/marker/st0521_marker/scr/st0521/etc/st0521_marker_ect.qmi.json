@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 521,
+     "stage_no_name": "Le Karvas Patiro",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [1018.17725, -887.2871, -14504.615],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2718.4995, -1090.0485, -23362.275],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2836.7908, -1029.6556, -24458.352],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1504.1885, -1000.0, -23820.307],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [2270.377, -985.8938, -28044.275],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

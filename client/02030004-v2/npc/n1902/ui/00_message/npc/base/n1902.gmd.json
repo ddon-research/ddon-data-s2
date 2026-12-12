@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "よぉ！　御同輩",
+      "ハイデル平原の北、\r\n砦裏の《バートランド平原》は\r\nまだオーク共の影響下だ",
+      "危険が大きいからなぁ\r\nかなりの武功、もしくは任務でもなけりゃ\r\n裏へ抜けることはできねぇぜ",
+      "まぁ、《ダウ渓谷》のエリアマスター\r\nヘイデンに認められりゃ、\r\nダウ渓谷側の関所からあっちの方へ\r\n抜けられるらしいがな",
+      "オーク野郎どもは、今日も休みらしいぜ\r\n来たらぶった斬ってやるのによ",
+      "ヴァネッサ副隊長に挨拶くらいしてけよな",
+      "ハハハ！\r\n騎士団の腰ぬけにゃ、まぁこの砦は\r\n守れんだろうさ"
+     ]
+    }
+   }
+  }
+ }
+}

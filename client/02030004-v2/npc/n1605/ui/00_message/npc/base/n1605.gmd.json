@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "いやぁ、温泉は最高だよ！\r\nまさに命の湯、生き返るね！",
+      "キノザに来たら、一回はほら\r\n行きたいだろ！？　《豊穣の泉》！！\r\nしかしアレだよ、料金がなぁ",
+      "ふー、湯の後は酒場で一杯！\r\nお陰でここを離れられないよ",
+      "やあ、何かな？"
+     ]
+    }
+   }
+  }
+ }
+}

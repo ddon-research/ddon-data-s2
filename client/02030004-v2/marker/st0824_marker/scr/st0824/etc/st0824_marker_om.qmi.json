@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 824,
+     "stage_no_name": "Moltova Ruins",
+     "stage_no_area_name": "Breya Coast",
+     "info_list": [
+      {
+       "pos": [4295.4478, 500.0001, -37260.133],
+       "group_no": 202,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

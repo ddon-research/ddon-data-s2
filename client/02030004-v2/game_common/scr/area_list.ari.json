@@ -1,0 +1,118 @@
+{
+ "class": "rAreaInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "area_info": {
+    "V2": {
+     "area_info": [
+      {
+       "area_id": 1,
+       "area_id_name": "Hidell Plains",
+       "pos_x": -55,
+       "pos_y": -15
+      },
+      {
+       "area_id": 2,
+       "area_id_name": "Breya Coast",
+       "pos_x": -85,
+       "pos_y": 10
+      },
+      {
+       "area_id": 3,
+       "area_id_name": "Mysree Forest",
+       "pos_x": -30,
+       "pos_y": 72
+      },
+      {
+       "area_id": 4,
+       "area_id_name": "Volden Mines",
+       "pos_x": 80,
+       "pos_y": 80
+      },
+      {
+       "area_id": 5,
+       "area_id_name": "Dowe Valley",
+       "pos_x": 51,
+       "pos_y": 25
+      },
+      {
+       "area_id": 6,
+       "area_id_name": "Mysree Grove",
+       "pos_x": -2,
+       "pos_y": 120
+      },
+      {
+       "area_id": 7,
+       "area_id_name": "Deenan Woods",
+       "pos_x": -4,
+       "pos_y": 150
+      },
+      {
+       "area_id": 8,
+       "area_id_name": "Betland Plains",
+       "pos_x": -10,
+       "pos_y": -32
+      },
+      {
+       "area_id": 9,
+       "area_id_name": "Northern Betland Plains",
+       "pos_x": -70,
+       "pos_y": -64
+      },
+      {
+       "area_id": 11,
+       "area_id_name": "Eastern Zandora",
+       "pos_x": 69,
+       "pos_y": -76
+      },
+      {
+       "area_id": 10,
+       "area_id_name": "Zandora Wastelands",
+       "pos_x": 25,
+       "pos_y": -120
+      },
+      {
+       "area_id": 12,
+       "area_id_name": "Mergoda Ruins",
+       "pos_x": 66,
+       "pos_y": -190
+      },
+      {
+       "area_id": 13,
+       "area_id_name": "Bloodbane Isle",
+       "pos_x": 44,
+       "pos_y": -26
+      },
+      {
+       "area_id": 14,
+       "area_id_name": "Elan Water Grove",
+       "pos_x": -55,
+       "pos_y": 86
+      },
+      {
+       "area_id": 15,
+       "area_id_name": "Farana Plains",
+       "pos_x": -36,
+       "pos_y": -12
+      },
+      {
+       "area_id": 16,
+       "area_id_name": "Morrow Forest",
+       "pos_x": -61,
+       "pos_y": -46
+      },
+      {
+       "area_id": 17,
+       "area_id_name": "Kingal Canyon",
+       "pos_x": 56,
+       "pos_y": -82
+      }
+     ]
+    }
+   }
+  }
+ }
+}

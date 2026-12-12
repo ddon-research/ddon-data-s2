@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 817,
+     "stage_no_name": "Morrow Cavern",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [248.75732, -275.95245, -6145.8555],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [114.33508, -325.65967, -17039.047],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [650.0885, -1337.6172, -57680.707],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [5211.0215, -2317.9077, -37774.0],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1326.9484, -195.36926, -27967.617],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-342.89917, -170.49268, -82209.07],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [650.0885, -1337.6172, -57680.707],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-289.40698, -2728.7021, -97998.06],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [270.57513, -214.11731, -42348.04],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [296.71338, -30.62732, -41809.098],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

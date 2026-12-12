@@ -1,0 +1,32 @@
+{
+ "class": "rLanguageResIDConverter",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "language_res_id_converter": {
+    "V1": {
+     "top_ofs": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "db0a3864d19c482969b8bac41ca2063ea938e977702a0767bd2d4e8903056fe7"
+     },
+     "node_num": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "18c830c1711acc87df0619018e234a0b446c800f0b61802ee59502046738c313"
+     },
+     "resources": {
+      "elided": "numeric array",
+      "count": 33717,
+      "item_shape": "object dti_id,hash_base,hash_lng",
+      "sha256": "22bb71628fa08d49a398c97b257ee7445bce396a3e04f38dfad56b5a207d19b0"
+     }
+    }
+   }
+  }
+ }
+}

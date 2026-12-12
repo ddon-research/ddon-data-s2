@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あっ、レスタニアの覚者さん！",
+      "ボク、鳥を飼ってたんだ\r\nでも連れてこられなくて――\r\n元気にしてるかなぁ――",
+      "ボクもおばあちゃんも、別の村に住んでたんだ\r\n侵食のせいで住めなくなっちゃって――\r\nそれでここに逃げてきたんだよ",
+      "おばあちゃんはいつか帰れるっていうけど\r\nホントかな――",
+      "角が珍しい？\r\n触ってもいいよ",
+      "――レスタニアの人って\r\n角が無くて困らないの？\r\n何かスカスカした感じ、しない？"
+     ]
+    }
+   }
+  }
+ }
+}

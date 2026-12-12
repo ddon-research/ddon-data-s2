@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 123,
+     "stage_no_name": "Morrow Forest",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [-61362.105, -142.21867, -37784.2],
+       "group_no": 0,
+       "unique_id": 2604
+      },
+      {
+       "pos": [-62020.605, -123.53038, -35737.43],
+       "group_no": 0,
+       "unique_id": 2605
+      },
+      {
+       "pos": [-60437.58, 911.6946, -32979.25],
+       "group_no": 0,
+       "unique_id": 2607
+      },
+      {
+       "pos": [-58728.45, -159.34003, -34612.633],
+       "group_no": 0,
+       "unique_id": 2609
+      },
+      {
+       "pos": [-57861.32, -26.865913, -38719.45],
+       "group_no": 0,
+       "unique_id": 2608
+      }
+     ]
+    }
+   }
+  }
+ }
+}

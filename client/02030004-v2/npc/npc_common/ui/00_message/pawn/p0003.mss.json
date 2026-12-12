@@ -1,0 +1,310 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 14405,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 55,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 284914,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12352,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184512,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14359,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281965,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14360,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281966,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14361,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 25,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281967,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12344,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184500,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14362,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281968,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14363,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 26,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281969,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12348,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184506,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14364,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281970,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14365,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 29,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281971,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 12356,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 184519,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14366,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281972,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 14367,
+       "npc_id": 5102,
+       "npc_id_name": "ポーン会話用アクティブ〈749〉",
+       "group_name_serial": 0,
+       "group_type": 27,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 281973,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

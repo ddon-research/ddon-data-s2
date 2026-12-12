@@ -1,0 +1,1409 @@
+{
+ "class": "rMagicCommandList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "magic_command_list": {
+    "lists": [
+     {
+      "easy": [
+       {
+        "degree": 0.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 0.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 0.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 67.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 157.0
+       },
+       {
+        "degree": 247.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 157.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 247.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 157.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 247.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 111.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 111.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 247.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 45.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 45.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 111.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 45.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 225.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 225.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 225.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 67.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 202.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 202.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 202.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 135.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 135.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 135.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 202.0
+       },
+       {
+        "degree": 180.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 180.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 111.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 180.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 67.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 157.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 157.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 157.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 315.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 315.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 202.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 315.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 90.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 90.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 90.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 225.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 125.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 225.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 157.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 225.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 45.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 45.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 157.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 45.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 111.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 111.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 111.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 111.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 111.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 157.0
+       },
+       {
+        "degree": 111.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 22.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 22.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 22.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 157.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 202.0
+       },
+       {
+        "degree": 157.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 157.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 180.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 180.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 180.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 111.0
+       },
+       {
+        "degree": 157.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 111.0
+       },
+       {
+        "degree": 202.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 67.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 202.0
+       },
+       {
+        "degree": 45.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 45.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 0.0
+       },
+       {
+        "degree": 90.0
+       },
+       {
+        "degree": 180.0
+       },
+       {
+        "degree": 45.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 157.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 157.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 270.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 157.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 90.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 202.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 90.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 292.0
+       },
+       {
+        "degree": 111.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 90.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 157.0
+       },
+       {
+        "degree": 67.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 247.0
+       },
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 337.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 135.0
+       },
+       {
+        "degree": 157.0
+       },
+       {
+        "degree": 67.0
+       }
+      ]
+     },
+     {
+      "easy": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 180.0
+       }
+      ],
+      "normal": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 180.0
+       }
+      ],
+      "hard": [
+       {
+        "degree": 315.0
+       },
+       {
+        "degree": 45.0
+       },
+       {
+        "degree": 22.0
+       },
+       {
+        "degree": 67.0
+       },
+       {
+        "degree": 111.0
+       },
+       {
+        "degree": 225.0
+       },
+       {
+        "degree": 180.0
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

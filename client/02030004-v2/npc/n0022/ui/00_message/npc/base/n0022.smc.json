@@ -1,0 +1,133 @@
+{
+ "class": "rSituationMsgCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "situation_msg_ctrl": {
+    "V2": {
+     "array": [
+      {
+       "group_serial": 16983,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 16984,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 16985,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 16986,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 16987,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 16988,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 16989,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 16990,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 16722,
+       "start_quest_id": 0,
+       "is_start_quest_id_start": false,
+       "end_quest_id": 0,
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17826,
+       "start_quest_id": 20090,
+       "start_quest_id_name": "Negotiations",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20100,
+       "end_quest_id_name": "Loeg's Illness",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17827,
+       "start_quest_id": 20100,
+       "start_quest_id_name": "Loeg's Illness",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20110,
+       "end_quest_id_name": "A Strange Land's Light",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17828,
+       "start_quest_id": 20110,
+       "start_quest_id_name": "A Strange Land's Light",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20120,
+       "end_quest_id_name": "The Lone Arisen",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17829,
+       "start_quest_id": 20120,
+       "start_quest_id_name": "The Lone Arisen",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20130,
+       "end_quest_id_name": "Straying Power",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17830,
+       "start_quest_id": 20130,
+       "start_quest_id_name": "Straying Power",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20140,
+       "end_quest_id_name": "The Entrusted One",
+       "is_end_quest_id_start": false
+      },
+      {
+       "group_serial": 17870,
+       "start_quest_id": 20150,
+       "start_quest_id_name": "A New Continent",
+       "is_start_quest_id_start": false,
+       "end_quest_id": 20160,
+       "end_quest_id_name": "The Lost Hometown",
+       "is_end_quest_id_start": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

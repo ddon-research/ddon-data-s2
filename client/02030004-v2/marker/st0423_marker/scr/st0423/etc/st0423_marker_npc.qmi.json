@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 423,
+     "stage_no_name": "Gritten Fort",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [249.30211, 0.0, -1616.0315],
+       "group_no": 5,
+       "unique_id": 11
+      },
+      {
+       "pos": [-163.02109, -1.691406, -6006.066],
+       "group_no": 5,
+       "unique_id": 1904
+      },
+      {
+       "pos": [-434.4745, 148.23653, -3769.553],
+       "group_no": 5,
+       "unique_id": 1905
+      },
+      {
+       "pos": [-295.43106, -879.6478, -9338.644],
+       "group_no": 5,
+       "unique_id": 1906
+      },
+      {
+       "pos": [256.57904, -831.2625, -9147.6045],
+       "group_no": 5,
+       "unique_id": 529
+      },
+      {
+       "pos": [467.8932, 0.0, -446.10754],
+       "group_no": 10,
+       "unique_id": 5
+      },
+      {
+       "pos": [-315.4548, 0.0, -488.19885],
+       "group_no": 10,
+       "unique_id": 6
+      },
+      {
+       "pos": [-155.73477, 147.97704, -4141.5967],
+       "group_no": 10,
+       "unique_id": 1900
+      },
+      {
+       "pos": [-73.55603, -301.0114, -6964.825],
+       "group_no": 10,
+       "unique_id": 1901
+      }
+     ]
+    }
+   }
+  }
+ }
+}

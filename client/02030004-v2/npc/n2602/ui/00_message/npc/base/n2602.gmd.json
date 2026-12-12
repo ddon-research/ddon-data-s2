@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "おや、何か必要なものがあるのか？\r\nここにあるといいんだが――",
+      "討伐に行くにしろ、採取を楽しむにしろ\r\n出発前の準備は大切だ\r\nその時々に必要なものを選別することだ",
+      "ここ、モルフォール付近の森では\r\n質の良いハーブがよく採れる\r\n我々はそれを生活に役立てているんだ",
+      "採取が目当ての場合でも\r\n回復薬は多めに持っておくんだ\r\n森では何が起こるかわからないぞ"
+     ]
+    }
+   }
+  }
+ }
+}

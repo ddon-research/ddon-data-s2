@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 845,
+     "stage_no_name": "Stream Alley",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [-865.06525, -0.000015, -6924.5073],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [709.57227, -1578.8563, -13589.307],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-818.0154, -181.3872, -19394.496],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-402.3607, -2028.0895, -25144.166],
+       "group_no": 5,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

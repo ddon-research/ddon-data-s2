@@ -1,0 +1,262 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "651f4057673de19c64b664301376d4811c2d6345a39c543e220d7b86e8e19e25"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 103969061,
+       "hash_b": 3149592972,
+       "name": "lnc_signout_reboot_lnc",
+       "link": 19
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 457809902,
+       "hash_b": 3314578498,
+       "name": "lnc_non_connect_lan_reboot_lnc_common",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 719022574,
+       "hash_b": 4023305916,
+       "name": "lnc_network_cancel_reboot_lnc_common",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2232272517,
+       "hash_b": 333278690,
+       "name": "lnc_network_error_common",
+       "link": 23
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3881535985,
+       "hash_b": 4082780477,
+       "name": "lnc_network_error_reboot_lnc_common",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 198170480,
+       "hash_b": 373400544,
+       "name": "lnc_ng_parentallock",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3132410131,
+       "hash_b": 3967362821,
+       "name": "lnc_ng_chatlimit",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 55129763,
+       "hash_b": 3930257061,
+       "name": "lnc_ng_ugc",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2463607840,
+       "hash_b": 3831694133,
+       "name": "lnc_check_hdd_common",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2833460982,
+       "hash_b": 948869966,
+       "name": "lnc_ng_hdd_lack_common",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 990326718,
+       "hash_b": 607180213,
+       "name": "lnc_check_trophy",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 704219027,
+       "hash_b": 2640735502,
+       "name": "lnc_creating_savedata",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 586409782,
+       "hash_b": 1275466082,
+       "name": "lnc_ng_savedata_clash_common",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2508426061,
+       "hash_b": 4271247470,
+       "name": "lnc_ng_savedata_load_common",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2122140687,
+       "hash_b": 1722741673,
+       "name": "lnc_ng_savedata_user_common",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 688673631,
+       "hash_b": 246156795,
+       "name": "lnc_ng_savedata_creating_return_l_common",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 300516643,
+       "hash_b": 3693546732,
+       "name": "lnc_ng_savedata_error_common",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 314420943,
+       "hash_b": 718611961,
+       "name": "lnc_check_savedata",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2508847031,
+       "hash_b": 2863838739,
+       "name": "lnc_ng_hdd_error_return_l_common",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2010941731,
+       "hash_b": 2022817681,
+       "name": "lnc_ng_trophy_error_return_l_common",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1163474506,
+       "hash_b": 4237381554,
+       "name": "lnc_network_ng_reboot_lnc_common",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2386646254,
+       "hash_b": 1403997673,
+       "name": "lnc_network_starting_common",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1787891712,
+       "hash_b": 4235176224,
+       "name": "lnc_launcher_reboot",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3512506874,
+       "hash_b": 2392629810,
+       "name": "lnc_server_timeout",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3587703292,
+       "hash_b": 236057528,
+       "name": "lnc_server_communication",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3210145567,
+       "hash_b": 2358892165,
+       "name": "lnc_titlename_jp",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "認証サーバーとの接続が切れました。\r\nランチャーを再起動します。",
+      "インターネットへの接続が確認できません。\r\nインターネット接続が切断されたか、\r\n接続されていない可能性があります。\r\n\r\nこのゲームをプレイするにはインターネットへの\r\n接続が必要となりますので接続状況をご確認ください。\r\nランチャーを再起動いたします。",
+      "",
+      "通信エラーが発生しました。",
+      "通信エラーが発生しました。\r\nランチャー画面を再起動します。",
+      "パレンタルロックが設定されているため\r\nこのゲームを利用できません。",
+      "チャット制限が設定されているため\r\nこのゲームを利用できません。",
+      "ユーザー作成メディア制限が設定されているため\r\nこのゲームを利用できません。",
+      "ハードディスクドライブの容量をチェックしています。",
+      "ハードディスクドライブの空き容量が不足しています。\r\nゲームを開始するためには %s 以上の空き容量が必要です。\r\nゲームを終了して空き容量を確保してください。",
+      "",
+      "新規にセーブデータを作成しています。\r\nPC本体の電源を切らないでください。",
+      "セーブデータが破損しているため、ロードができません。\r\nセーブデータを破棄して新規に作成します。",
+      "セーブデータをロードできませんでした。\r\nセーブデータを破棄して新規に作成します。",
+      "他のユーザーのセーブデータを使用することはできません。\r\nセーブデータを破棄して新規に作成します。",
+      "セーブデータを準備できませんでした。\r\nランチャーに戻ります。",
+      "セーブデータの保存に失敗しました。",
+      "セーブデータをチェックしています。\r\nPC本体の電源を切らないでください。",
+      "ハードディスクドライブ容量のチェックに失敗しました。\r\nランチャーに戻ります。",
+      "トロフィーデータの準備に失敗しました。\r\nランチャーに戻ります。",
+      "ネットワークの開始処理に失敗しました。",
+      "ネットワークの開始処理をしています。",
+      "更新データが見つかりました。\r\nアップデートする必要がありますので\r\nランチャー画面へ戻ります。",
+      "サーバーとの通信がタイムアウトになりました。",
+      "サーバーと通信中です",
+      "ドラゴンズドグマ オンライン"
+     ]
+    }
+   }
+  }
+ }
+}

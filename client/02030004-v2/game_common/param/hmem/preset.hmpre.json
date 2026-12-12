@@ -1,0 +1,529 @@
+{
+ "class": "rHumanEnemyPreset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "human_enemy_preset": {
+    "V7": {
+     "records": [
+      {
+       "id": 45,
+       "custom_skill_list_id": 1,
+       "equip_list_id": 2,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 46,
+       "custom_skill_list_id": 2,
+       "equip_list_id": 13,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 47,
+       "custom_skill_list_id": 4,
+       "equip_list_id": 14,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 48,
+       "custom_skill_list_id": 5,
+       "equip_list_id": 15,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 49,
+       "custom_skill_list_id": 6,
+       "equip_list_id": 16,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 50,
+       "custom_skill_list_id": 7,
+       "equip_list_id": 17,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 51,
+       "custom_skill_list_id": 8,
+       "equip_list_id": 18,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 52,
+       "custom_skill_list_id": 9,
+       "equip_list_id": 19,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 53,
+       "custom_skill_list_id": 10,
+       "equip_list_id": 20,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 54,
+       "custom_skill_list_id": 11,
+       "equip_list_id": 21,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 55,
+       "custom_skill_list_id": 12,
+       "equip_list_id": 22,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 56,
+       "custom_skill_list_id": 13,
+       "equip_list_id": 23,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 57,
+       "custom_skill_list_id": 14,
+       "equip_list_id": 24,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 58,
+       "custom_skill_list_id": 15,
+       "equip_list_id": 25,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 59,
+       "custom_skill_list_id": 16,
+       "equip_list_id": 26,
+       "edit_type": 2,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 60,
+       "custom_skill_list_id": 17,
+       "equip_list_id": 27,
+       "edit_type": 2,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 61,
+       "custom_skill_list_id": 18,
+       "equip_list_id": 28,
+       "edit_type": 2,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 62,
+       "custom_skill_list_id": 19,
+       "equip_list_id": 29,
+       "edit_type": 2,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 63,
+       "custom_skill_list_id": 20,
+       "equip_list_id": 30,
+       "edit_type": 2,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 64,
+       "custom_skill_list_id": 21,
+       "equip_list_id": 31,
+       "edit_type": 2,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 65,
+       "custom_skill_list_id": 22,
+       "equip_list_id": 32,
+       "edit_type": 2,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 66,
+       "custom_skill_list_id": 23,
+       "equip_list_id": 33,
+       "edit_type": 2,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 67,
+       "custom_skill_list_id": 24,
+       "equip_list_id": 34,
+       "edit_type": 2,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 68,
+       "custom_skill_list_id": 25,
+       "equip_list_id": 19,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 69,
+       "custom_skill_list_id": 26,
+       "equip_list_id": 21,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 70,
+       "custom_skill_list_id": 27,
+       "equip_list_id": 22,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 71,
+       "custom_skill_list_id": 28,
+       "equip_list_id": 24,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 72,
+       "custom_skill_list_id": 29,
+       "equip_list_id": 25,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 73,
+       "custom_skill_list_id": 30,
+       "equip_list_id": 34,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 74,
+       "custom_skill_list_id": 31,
+       "equip_list_id": 41,
+       "edit_type": 3,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 75,
+       "custom_skill_list_id": 32,
+       "equip_list_id": 42,
+       "edit_type": 5,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": true
+      },
+      {
+       "id": 76,
+       "custom_skill_list_id": 33,
+       "equip_list_id": 43,
+       "edit_type": 4,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 77,
+       "custom_skill_list_id": 1,
+       "equip_list_id": 2,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 78,
+       "custom_skill_list_id": 2,
+       "equip_list_id": 13,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 79,
+       "custom_skill_list_id": 4,
+       "equip_list_id": 14,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 80,
+       "custom_skill_list_id": 5,
+       "equip_list_id": 15,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 81,
+       "custom_skill_list_id": 6,
+       "equip_list_id": 16,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 82,
+       "custom_skill_list_id": 7,
+       "equip_list_id": 17,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 83,
+       "custom_skill_list_id": 8,
+       "equip_list_id": 18,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 84,
+       "custom_skill_list_id": 41,
+       "equip_list_id": 51,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 85,
+       "custom_skill_list_id": 42,
+       "equip_list_id": 40,
+       "edit_type": 1,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 86,
+       "custom_skill_list_id": 31,
+       "equip_list_id": 53,
+       "edit_type": 3,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": true,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 87,
+       "custom_skill_list_id": 43,
+       "equip_list_id": 54,
+       "edit_type": 6,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 88,
+       "custom_skill_list_id": 44,
+       "equip_list_id": 55,
+       "edit_type": 6,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 89,
+       "custom_skill_list_id": 45,
+       "equip_list_id": 56,
+       "edit_type": 6,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 90,
+       "custom_skill_list_id": 46,
+       "equip_list_id": 57,
+       "edit_type": 6,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 91,
+       "custom_skill_list_id": 47,
+       "equip_list_id": 58,
+       "edit_type": 6,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 92,
+       "custom_skill_list_id": 48,
+       "equip_list_id": 59,
+       "edit_type": 6,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 93,
+       "custom_skill_list_id": 49,
+       "equip_list_id": 60,
+       "edit_type": 6,
+       "is_disable_montage_randam": false,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 94,
+       "custom_skill_list_id": 50,
+       "equip_list_id": 61,
+       "edit_type": 7,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 95,
+       "custom_skill_list_id": 51,
+       "equip_list_id": 62,
+       "edit_type": 7,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 96,
+       "custom_skill_list_id": 52,
+       "equip_list_id": 63,
+       "edit_type": 7,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 97,
+       "custom_skill_list_id": 53,
+       "equip_list_id": 64,
+       "edit_type": 7,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 98,
+       "custom_skill_list_id": 54,
+       "equip_list_id": 65,
+       "edit_type": 7,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 99,
+       "custom_skill_list_id": 55,
+       "equip_list_id": 66,
+       "edit_type": 7,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 100,
+       "custom_skill_list_id": 56,
+       "equip_list_id": 67,
+       "edit_type": 7,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      },
+      {
+       "id": 101,
+       "custom_skill_list_id": 57,
+       "equip_list_id": 68,
+       "edit_type": 7,
+       "is_disable_montage_randam": true,
+       "is_disable_begin_battle_voice": false,
+       "is_original_custom_skill_arc": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

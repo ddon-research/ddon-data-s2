@@ -1,0 +1,94 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 504,
+     "stage_no_name": "Abandoned Underground Passage",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [-2207.4531, -1471.9749, -12940.045],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [549.3301, -1375.6553, -21872.555],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3760.8901, -3016.318, -19599.738],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-59.289062, -2332.0986, -29428.602],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [3262.1387, -2710.2476, -36438.285],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [11416.486, -2718.75, -38049.36],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [2489.4253, -2803.2383, -37409.754],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-785.17896, -4182.33, -47075.168],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [1183.353, -3400.002, -60494.61],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [707.0323, -3400.0, -60503.133],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [96.25757, -3697.8008, -67897.914],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [-982.39075, -4593.8477, -77489.195],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3252.3555, -1705.1351, -22794.125],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [4573.7964, -1804.4888, -22663.463],
+       "group_no": 13,
+       "unique_id": 0
+      },
+      {
+       "pos": [-948.27686, -4200.004, -85666.086],
+       "group_no": 14,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

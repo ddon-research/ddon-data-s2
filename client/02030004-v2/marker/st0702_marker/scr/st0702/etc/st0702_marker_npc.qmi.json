@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 702,
+     "stage_no_name": "青静の遺跡〈290〉",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [8395.67, -2175.0, -9031.372],
+       "group_no": 0,
+       "unique_id": 11
+      },
+      {
+       "pos": [8445.822, -2175.0, -8901.226],
+       "group_no": 0,
+       "unique_id": 6000
+      },
+      {
+       "pos": [8319.243, -2175.0, -8762.459],
+       "group_no": 0,
+       "unique_id": 6101
+      },
+      {
+       "pos": [8099.071, -2099.204, -8840.0],
+       "group_no": 0,
+       "unique_id": 6102
+      },
+      {
+       "pos": [8189.275, -2140.892, -8670.237],
+       "group_no": 0,
+       "unique_id": 6103
+      }
+     ]
+    }
+   }
+  }
+ }
+}

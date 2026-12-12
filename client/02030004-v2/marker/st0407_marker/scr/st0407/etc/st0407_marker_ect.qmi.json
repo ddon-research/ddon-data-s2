@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 407,
+     "stage_no_name": "Dragon's Nest",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [15155.008, -4788.296, -5107.317],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-365.4746, -1201.6987, -16484.828],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [7380.131, -3300.438, -15900.584],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-352.93564, -1665.9199, -4676.946],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [4379.4463, -3657.4265, -12149.949],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [16896.154, -3205.7651, -13929.902],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-6520.789, -797.1407, -9743.385],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [6194.038, -2317.1729, -6356.4863],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [12543.842, -3205.7651, -17554.37],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

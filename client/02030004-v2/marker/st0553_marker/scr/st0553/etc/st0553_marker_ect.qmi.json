@@ -1,0 +1,34 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 553,
+     "stage_no_name": "Summit Chapel",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [148.88196, -1000.08984, -2728.498],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [148.88196, -1000.08984, -14322.982],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [51.05664, -816.98737, -8546.185],
+       "group_no": 2,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

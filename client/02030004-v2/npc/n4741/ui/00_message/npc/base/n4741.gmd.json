@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ああ、これほど狭くなったメルゴダだが\r\n立ち入れぬ場所は多い\r\n困ったものだよ",
+      "君たちがここへきてくれたことは\r\n我々にとっても大きな変化だ\r\nそれが良いのか、悪いのかはまだ分からないが",
+      "少しでも資源を集め、錬魔を防がなければ――\r\n居住区すらいつまでも安全とは限らないからね",
+      "ああ、何か用かな？"
+     ]
+    }
+   }
+  }
+ }
+}

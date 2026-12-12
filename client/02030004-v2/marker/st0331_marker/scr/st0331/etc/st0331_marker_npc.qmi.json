@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 331,
+     "stage_no_name": "Sea Dragon Inn",
+     "stage_no_area_name": "Breya Coast",
+     "info_list": [
+      {
+       "pos": [200.86182, 0.0, -467.34232],
+       "group_no": 0,
+       "unique_id": 1202
+      },
+      {
+       "pos": [-257.8658, 0.0, -203.64413],
+       "group_no": 0,
+       "unique_id": 1205
+      },
+      {
+       "pos": [380.94324, -996.9654, -63.501648],
+       "group_no": 0,
+       "unique_id": 1203
+      },
+      {
+       "pos": [817.9966, -996.96545, -462.44498],
+       "group_no": 0,
+       "unique_id": 1204
+      },
+      {
+       "pos": [-1045.1469, -1000.0138, -816.8815],
+       "group_no": 0,
+       "unique_id": 1212
+      },
+      {
+       "pos": [-254.33508, -996.9654, -786.40155],
+       "group_no": 0,
+       "unique_id": 1213
+      },
+      {
+       "pos": [-652.9574, -994.83673, -466.42822],
+       "group_no": 1,
+       "unique_id": 8013
+      },
+      {
+       "pos": [637.1541, -996.9654, -621.73303],
+       "group_no": 1,
+       "unique_id": 8014
+      }
+     ]
+    }
+   }
+  }
+ }
+}

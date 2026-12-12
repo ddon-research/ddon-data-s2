@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "こんにちは\r\n道具類は足りてるかしら？",
+      "自分の身は自分で守る\r\nそれがここの鉄則よ\r\n何かあっても自分を恨むしかないからね",
+      "私は禁域が開かれる少し前から\r\nここにいるの\r\nバートランドから禊の神殿の\r\n《湖底連絡路》を通ってね",
+      "バートランドからオークに追われ\r\nこっちへ移ってきた人は他にもいるわ",
+      "連絡路には恐ろしい魔物もいるし\r\nここしばらく封鎖されてたようだけど",
+      "良ければイザベルの話も聞いてやってね\r\nあの子にはよく店を手伝ってもらうの"
+     ]
+    }
+   }
+  }
+ }
+}

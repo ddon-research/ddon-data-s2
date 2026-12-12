@@ -1,0 +1,84 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 701,
+     "stage_no_name": "Divine Blossom Terrace",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [6016.327, -2475.0, -8800.674],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-731.3457, -1497.7524, -5327.6377],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1870.7916, -290.51117, -11926.693],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1143.0226, -509.95374, -20138.63],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4787.1714, -252.78662, -23294.89],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [4290.6016, 199.06445, -21772.357],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [13220.281, -485.91113, -20357.773],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [-4545.105, -556.265, -31726.834],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3372.7598, -610.9565, -31817.316],
+       "group_no": 9,
+       "unique_id": 0
+      },
+      {
+       "pos": [-270.75488, -714.5794, -43318.07],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [3340.8313, -123.39148, -47536.227],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [10499.49, -942.0781, -42774.79],
+       "group_no": 12,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

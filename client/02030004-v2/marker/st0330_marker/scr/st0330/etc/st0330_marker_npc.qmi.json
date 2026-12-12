@@ -1,0 +1,59 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 330,
+     "stage_no_name": "Black Grape Inn",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [381.4258, 0.0, -465.13702],
+       "group_no": 0,
+       "unique_id": 1302
+      },
+      {
+       "pos": [-1008.4209, -996.9654, 85.159355],
+       "group_no": 0,
+       "unique_id": 1310
+      },
+      {
+       "pos": [-23.583776, -996.9654, -606.2444],
+       "group_no": 0,
+       "unique_id": 1307
+      },
+      {
+       "pos": [820.14026, -996.96533, -426.95337],
+       "group_no": 0,
+       "unique_id": 1308
+      },
+      {
+       "pos": [111.88633, 0.0, -465.61884],
+       "group_no": 0,
+       "unique_id": 1313
+      },
+      {
+       "pos": [-1009.98816, 0.0, 176.68962],
+       "group_no": 1,
+       "unique_id": 8006
+      },
+      {
+       "pos": [-233.26541, -996.9654, 161.11246],
+       "group_no": 1,
+       "unique_id": 8007
+      },
+      {
+       "pos": [-595.35394, -996.9654, -282.5271],
+       "group_no": 1,
+       "unique_id": 8008
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "おっ、何か用かよ？",
+      "武器の手入れはいつでも万全だ！\r\n早いとこ戦いに出て手柄を立てたいぜ",
+      "俺だってダナの戦士\r\n狩りでもいい働きをしているはずだ！",
+      "族長が狩りに行く時にでも\r\n同行させてもらえりゃ早いんだけどな――\r\n中々アピールするタイミングが――",
+      "盾も剣も、毎日点検しては磨いてるんだぜ\r\nもちろん鍛錬も欠かさねぇ！",
+      "てめぇ、まずは身の証を立ててからにしろよな\r\nこの村で怪しげなことしたら承知しねぇぞ"
+     ]
+    }
+   }
+  }
+ }
+}

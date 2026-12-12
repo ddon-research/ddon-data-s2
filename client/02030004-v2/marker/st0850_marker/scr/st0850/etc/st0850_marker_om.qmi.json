@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 850,
+     "stage_no_name": "Misty Illusion Terrace",
+     "stage_no_area_name": "Mysree Grove",
+     "info_list": [
+      {
+       "pos": [190.95688, -190.73969, -66562.31],
+       "group_no": 202,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

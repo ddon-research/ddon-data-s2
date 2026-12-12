@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あら、覚者さま\r\nそれではご一緒に！\r\nメリークリスマース！",
+      "寒い冬だからこそ\r\n心温まる挨拶や行動で\r\n幸せを共有することが大切なんです！",
+      "この恰好で寒くないのか、ですか？\r\nだーいじょうぶ！\r\n心はいつもホッカホカです！",
+      "それに、主のお傍にいると\r\n何となく温かいんですよね！\r\nこれ、あたしが主のポーンだからって\r\nわけじゃないと思うんですけど",
+      "幸せの挨拶、続けてますか？\r\nメリークリスマース！"
+     ]
+    }
+   }
+  }
+ }
+}

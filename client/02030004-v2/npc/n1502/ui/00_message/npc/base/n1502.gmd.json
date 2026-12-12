@@ -1,0 +1,30 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あんたもモノ好きね\r\nこんなとこ、何しに来たの",
+      "ふー、だるいわね",
+      "散策場所、多いでしょ、ここ\r\n地下墓地とか遺跡とか",
+      "あんた、全部行くの？",
+      "うん、何？",
+      "そういえばさ、怖い話があったっけ\r\n村の北に《歌姫の崖座》っていう\r\n場所があんの",
+      "恐ろしげな女の声が響いた時\r\n外に出てた村人――半分くらいが\r\n「持って行かれた」んだってさ",
+      "相当前の話らしいけどさ"
+     ]
+    }
+   }
+  }
+ }
+}

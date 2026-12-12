@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 862,
+     "stage_no_name": "Nebula Temple",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [-3253.1113, -482.3932, -2672.7717],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-29.812988, -580.45557, -14339.524],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [2958.433, 160.0, -21893.377],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2955.8462, -505.4851, -44214.297],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-936.3463, -5264.1777, -35814.22],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [20.120483, -149.2854, -70346.03],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3.961629, -178.41081, -58510.7],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [18.172852, -901.0648, -70567.12],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3160.232, -916.8284, -29469.227],
+       "group_no": 10,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

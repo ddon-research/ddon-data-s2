@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "グー！？　むらさきピカピカ、王集メテル\r\nニンゲン、持ってキタノカ？",
+      "ニンゲン！　王の機嫌損ねるナ！\r\n言ウ事従エ！　イイナ！！",
+      "王、ニンゲン嫌イ言ウ\r\n覚者嫌イ言ウ\r\nケド、オデ知ってル",
+      "王、イロイロ集める好キ\r\nニンゲンの道具モ、集める好キ",
+      "王、覚者倒ス\r\nソレ、むらさきピカピカ取るタメ\r\n覚者、むらさきピカピカ渡ス、王、喜ブ！",
+      "グー！　コンナとこ、ナゼ来タ？"
+     ]
+    }
+   }
+  }
+ }
+}

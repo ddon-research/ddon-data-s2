@@ -1,0 +1,36 @@
+{
+ "class": "rStageAdjoinList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_adjoin_list": {
+    "V4": {
+     "stage_no": 907,
+     "stage_no_name": "The Foreigner's Tower",
+     "stage_no_area_name": "Hidell Plains",
+     "adjoins": [
+      {
+       "indices": [0],
+       "destination_stage_no": 906,
+       "destination_stage_no_name": "The Foreigner's Tower",
+       "destination_stage_no_area_name": "Hidell Plains",
+       "next_stage_no": 906,
+       "next_stage_no_name": "The Foreigner's Tower",
+       "next_stage_no_area_name": "Hidell Plains",
+       "priority": 0
+      }
+     ],
+     "jump_positions": [
+      {
+       "pos": [306.60522, 0.0, -2444.275],
+       "quest_id": 0,
+       "flag_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

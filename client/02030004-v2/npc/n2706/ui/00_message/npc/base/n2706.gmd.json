@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ああ、異国の覚者さんか",
+      "もっと遠くに採掘に行けたらなぁ――\r\n村も潤うし、いいこと尽くめなのにな――",
+      "この村では遠出は禁じられているんだ\r\n俺の脚なら遠出しても\r\nその日のうちに帰ってこられるのに――",
+      "覚者さんも何か言われなかったかい",
+      "遺跡に近寄るなー、災いがふりかかるぞー\r\n――とかさ"
+     ]
+    }
+   }
+  }
+ }
+}

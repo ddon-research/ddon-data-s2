@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 535,
+     "stage_no_name": "Knights' Old Route",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [2646.0293, -159.90295, -3393.7432],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [2307.7795, -237.2691, -1681.3528],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1124.6501, -1242.4524, -6882.9194],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-76.316895, -1000.00195, -13640.441],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [418.1123, -691.9698, -17671.852],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [1123.7175, -525.87146, -20370.607],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [5277.812, 86.373535, -6201.5225],
+       "group_no": 6,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

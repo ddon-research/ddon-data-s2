@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 884,
+     "stage_no_name": "Valtable Hall",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [92.11325, 9600.107, -41142.68],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-235.50745, 7965.1216, -41508.09],
+       "group_no": 0,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 602,
+     "stage_no_name": "Specialist Trading Post",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [1413.3036, -142.01659, -1381.3555],
+       "group_no": 0,
+       "unique_id": 2303
+      }
+     ]
+    }
+   }
+  }
+ }
+}

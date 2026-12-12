@@ -1,0 +1,54 @@
+{
+ "class": "rArchiveListArray",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "archive_list_array": {
+    "V11": {
+     "magic_no": 2733213570,
+     "conv_hash": 0,
+     "target_tag_no": 9,
+     "tags": [
+      {
+       "arc_path": 72,
+       "tag_id": 3129132169,
+       "group": 0,
+       "kind": 0,
+       "node_num": 3,
+       "node_array": 0
+      }
+     ],
+     "data": [
+      {
+       "Nodes": [
+        {
+         "search_id": 651357507,
+         "tag_id": 0,
+         "res_id": 3262336764133474513,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 3610902307,
+         "tag_id": 0,
+         "res_id": 2602902373874982572,
+         "dbg_res_data": 0
+        },
+        {
+         "search_id": 3931756179,
+         "tag_id": 0,
+         "res_id": 2602902376589415704,
+         "dbg_res_data": 0
+        }
+       ]
+      },
+      {
+       "Path": "launcher\\browser_font_win"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

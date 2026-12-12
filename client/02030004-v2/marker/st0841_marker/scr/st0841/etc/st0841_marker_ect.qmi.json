@@ -1,0 +1,49 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 841,
+     "stage_no_name": "Forsaken Well",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [-120.52252, -367.48242, -5778.2754],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [477.23505, 0.0, -13369.41],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-6.432861, -302.93823, -20572.11],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [1015.96075, -15.0, -28495.52],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [575.11255, -288.26123, -35751.44],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2663.699, -2253.541, -45242.72],
+       "group_no": 6,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

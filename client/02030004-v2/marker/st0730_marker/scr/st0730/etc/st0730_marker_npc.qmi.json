@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 730,
+     "stage_no_name": "Underground Crypt",
+     "stage_no_area_name": "Northern Betland Plains",
+     "info_list": [
+      {
+       "pos": [334.85684, 600.0, -785.91174],
+       "group_no": 0,
+       "unique_id": 507
+      }
+     ]
+    }
+   }
+  }
+ }
+}

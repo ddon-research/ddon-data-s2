@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ふむ、何か必要なものでも？",
+      "フィンダムにあるものは\r\n全て精霊竜様の恵みの賜物だ\r\n何一つとて無駄にしてよいものは無いと心得よ",
+      "何だ、用も無いのに話しかけたのか？",
+      "ここに保管してある資材を数え直さねば――"
+     ]
+    }
+   }
+  }
+ }
+}

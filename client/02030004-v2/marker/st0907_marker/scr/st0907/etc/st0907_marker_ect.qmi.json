@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 907,
+     "stage_no_name": "The Foreigner's Tower",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [-446.22565, -950.0, 539.818],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 8,
+       "unique_id": 0
+      },
+      {
+       "pos": [1841.3848, 3265.0544, -78.5636],
+       "group_no": 10,
+       "unique_id": 0
+      },
+      {
+       "pos": [1164.5935, 4700.0, 1612.4624],
+       "group_no": 11,
+       "unique_id": 0
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 12,
+       "unique_id": 0
+      },
+      {
+       "pos": [2066.7512, 7044.5703, 4541.393],
+       "group_no": 13,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

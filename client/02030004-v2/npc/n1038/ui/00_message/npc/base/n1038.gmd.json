@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "やぁ、船の見学かい？\r\n毎回破損しちゃうから、修理も大変だよ",
+      "深い水に入らないよう気を付けなよ\r\n液体みたいな赤い魔物、ヒュージブルに\r\nやられるぜ",
+      "なぁ、知ってるか？\r\n船長はさ、実は昔《竜の巣》で――\r\nいや！　何でもない忘れてくれ",
+      "やぁ！　覚者さん"
+     ]
+    }
+   }
+  }
+ }
+}

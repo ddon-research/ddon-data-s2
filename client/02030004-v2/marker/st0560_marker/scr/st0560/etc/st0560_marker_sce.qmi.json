@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 560,
+     "stage_no_name": "The Rift",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [3643.4685, 15.001282, -900.4726],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-10.935669, 145.48016, -8588.673],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-101.70624, -59.13434, -15512.033],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [9.944611, -681.09247, -27934.393],
+       "group_no": 0,
+       "unique_id": 3
+      }
+     ]
+    }
+   }
+  }
+ }
+}

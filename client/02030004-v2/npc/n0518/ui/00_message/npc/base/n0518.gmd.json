@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "やあ、君も探索かね？\r\nこの辺りはなかなか興味深いと思わないか",
+      "私は人を試すのが趣味でね――\r\nいやいや、悪くとらないでくれたまえ",
+      "単に人に興味があるだけだよ\r\nある者が何を目指し、何を思い、何を成すかね",
+      "君は、なかなか腕に自信がありそうだ\r\n――時に思うことはないかな？",
+      "己の力量は、真にどれほどのものか――とね",
+      "おお、私に何か用かね？"
+     ]
+    }
+   }
+  }
+ }
+}

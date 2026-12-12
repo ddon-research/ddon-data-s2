@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 526,
+     "stage_no_name": "Sacred Spring Terrace",
+     "stage_no_area_name": "Mysree Grove",
+     "info_list": [
+      {
+       "pos": [4863.3213, -2475.0, -9187.918],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2331.0498, -696.6575, -5341.2954],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3341.6758, -1220.0878, -9874.828],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-10757.506, -1705.1067, -10003.096],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [162.01385, -1000.0, -13768.629],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [547.21875, -1000.0, -16300.849],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [-3260.225, -1430.2988, -21319.389],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [1920.7036, -210.38348, -25029.77],
+       "group_no": 7,
+       "unique_id": 0
+      },
+      {
+       "pos": [1439.4467, -1640.1165, -5713.5845],
+       "group_no": 8,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

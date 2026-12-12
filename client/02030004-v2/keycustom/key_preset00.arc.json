@@ -1,0 +1,61 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "keycustom\\key_job07_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_job03_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_job04_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_job08_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_common_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_job02_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_job06_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_job05_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_job01_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_job09_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  },
+  {
+   "path": "keycustom\\key_job10_preset00",
+   "type_id": 1983601729,
+   "quality": 2
+  }
+ ]
+}

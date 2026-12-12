@@ -1,0 +1,32 @@
+{
+ "class": "rCalcDamageAtdmAdjRate",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "calc_damage_atdm_adj_rate": {
+    "V1": {
+     "records": [
+      {
+       "key_value": 100.0,
+       "atdm_adj_rate": 1.0
+      },
+      {
+       "key_value": 200.0,
+       "atdm_adj_rate": 1.0
+      },
+      {
+       "key_value": 300.0,
+       "atdm_adj_rate": 1.0
+      },
+      {
+       "key_value": 400.0,
+       "atdm_adj_rate": 1.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

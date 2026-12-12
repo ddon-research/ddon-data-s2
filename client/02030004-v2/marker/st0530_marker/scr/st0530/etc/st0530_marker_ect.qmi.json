@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 530,
+     "stage_no_name": "Dreed Drainage Channels",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [2056.6436, -720.4169, -819.09814],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [205.66016, -1445.7596, -8550.564],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1559.8163, -1509.2285, -16684.117],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-15.624023, -1563.7942, -3072.9282],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [692.67755, -1529.9506, -15540.408],
+       "group_no": 4,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

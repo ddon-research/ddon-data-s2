@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 821,
+     "stage_no_name": "Frigid Ancient Passage",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [1804.9722, -288.9839, -3038.5552],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1321.4103, -398.83594, -10080.998],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [2761.9717, 600.00006, -17596.703],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [34.367676, 915.8624, -26941.906],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-126.7164, -1164.8865, -40314.07],
+       "group_no": 5,
+       "unique_id": 0
+      },
+      {
+       "pos": [6842.955, 900.0005, -53287.906],
+       "group_no": 6,
+       "unique_id": 0
+      },
+      {
+       "pos": [3005.2075, -1023.28375, -18527.55],
+       "group_no": 7,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

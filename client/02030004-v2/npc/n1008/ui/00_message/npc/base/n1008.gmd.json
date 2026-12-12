@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "お探しのものが出品されてると\r\nいいですね",
+      "バザーは品物との出会いと別れの場\r\nあなたにとって不要になった品も\r\n必要とする人は必ずいますよ",
+      "私はただの出会いの仲介者\r\nほんの少しの手数料をいただくだけ",
+      "いらっしゃいませ\r\n本日の品揃えをご覧くださいな"
+     ]
+    }
+   }
+  }
+ }
+}

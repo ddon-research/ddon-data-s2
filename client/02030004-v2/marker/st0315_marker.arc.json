@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0315\\etc\\st0315_adjoin",
+   "type_id": 166465326,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0315\\etc\\st0315_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0315\\etc\\st0315_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  }
+ ]
+}

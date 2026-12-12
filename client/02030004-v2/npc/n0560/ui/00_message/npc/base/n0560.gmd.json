@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "レスタニアの覚者か\r\nどうかしたか？",
+      "レスタニアには覚者がたくさんいるって？\r\n――レスタニアの竜は、覚者を一人に\r\n選びきれなかったのか？",
+      "俺は覚者ではないが、\r\n精霊竜とフィンダムを守るための\r\n鍛練は欠かしたことがない",
+      "覚者こそは竜に選ばれし者だが、\r\n選ばれなくたって竜を敬う気持ちに\r\n変わりはないからな",
+      "何だ？　俺が珍しいのか？\r\nここではお前たちの方がよっぽど珍しいが――"
+     ]
+    }
+   }
+  }
+ }
+}

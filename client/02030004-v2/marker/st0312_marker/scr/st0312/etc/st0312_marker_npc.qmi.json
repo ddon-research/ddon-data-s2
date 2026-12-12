@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 312,
+     "stage_no_name": "Pedro's General Store",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [298.07617, 27.903625, -287.48294],
+       "group_no": 0,
+       "unique_id": 1300
+      },
+      {
+       "pos": [437.91754, 96.00339, -1035.065],
+       "group_no": 0,
+       "unique_id": 1301
+      }
+     ]
+    }
+   }
+  }
+ }
+}

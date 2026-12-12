@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "――ウゥゥ？",
+      "剣怖イ、切らレル、イタイ\r\nニンゲン、ぶき、しまっテおいテクレ――",
+      "ここ、安全\r\nゴブリン王　ギルスタン強イ！\r\nデモここあたり、怖イ魔物多イ\r\n城取らレル、しんぱい――",
+      "しんぱい、タクサン\r\nジブン弱イ、怖イ、タクサンあル"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ほほ！　どうです、ワシの演奏は！\r\n神殿の詩人にも引けをとらんでしょう",
+      "ふんふ～ん～　青い海～　白い砂～\r\n潮風薫る浜辺の夢～",
+      "ローテス！　ローテ～ス！\r\n一度はおいでませ～～～",
+      "はんは～ん～　るるる～\r\n青い水辺に潜む罠～\r\n赤いべとべと忍び寄る～～",
+      "気づけば足元ヒュージブル～～\r\n油断大敵ヒュージブル～～～！",
+      "ほっほっほ！　くつろいで下され！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "今日の晩ご飯のお魚なにかな",
+      "海沿い歩くの大好き！\r\n水が気持ちいいよね",
+      "知ってる？　崖の上の灯台\r\nかなり昔からあるんだって",
+      "こんにちは！"
+     ]
+    }
+   }
+  }
+ }
+}

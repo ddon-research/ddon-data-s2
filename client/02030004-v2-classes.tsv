@@ -147,7 +147,7 @@ rBakeJoint	bjt	4	2080	4	0	0
 rCharacterEditVoicePalette	edt_voice_pal	4	956	4	0	0
 rEnemyBloodStain	ebs	4	144	4	0	0
 rStatusGainTable	sg_tbl	4	312	4	0	0
-0x53dec7d3	53dec7d3	3	386	0	0	3
+rLinkageEnemy	lae	3	386	3	0	0
 rAcquirement-rAbilityAddData	aad	3	57162	3	0	0
 rCharacterEditColorDef	edt_color_def	3	14199	3	0	0
 rCharacterEditPresetPalette	edt_pset_pal	3	2040	3	0	0

@@ -1,7 +1,4 @@
 archive	entry	class	size	result	reason
-EM/EM022000.arc	obj/em/em022000/le/em022000.53dec7d3	0x53dec7d3	154	not-read	the schema reads no file of this class or extension
-EM/EM080400.arc	obj/em/em080400/le/em080400.53dec7d3	0x53dec7d3	213	not-read	the schema reads no file of this class or extension
-EM/EM080500.arc	obj/em/em080500/le/em080500.53dec7d3	0x53dec7d3	19	not-read	the schema reads no file of this class or extension
 character_edit.arc	rom/armor/aa200003_00.arc	rArchive	80	not-read	a nested ARCS archive (resource id list): no manifest written for it in an archive batch; export reads no archive
 character_edit.arc	rom/armor/aa200003_01.arc	rArchive	80	not-read	a nested ARCS archive (resource id list): no manifest written for it in an archive batch; export reads no archive
 character_edit.arc	rom/armor/aa200004_00.arc	rArchive	80	not-read	a nested ARCS archive (resource id list): no manifest written for it in an archive batch; export reads no archive

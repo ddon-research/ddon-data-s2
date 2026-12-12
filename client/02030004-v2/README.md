@@ -91,10 +91,11 @@ lists it on an `unnamed` line (`*.export.log`, in the run logs kept outside the 
 ## Counts
 
 - 319,558 archive entries in 18,918 archives (the explorer's `find` index over `nativePC`).
-- 317,560 exported as documents, 1,168 nested `ARCS` archives kept as their id-list manifest,
-  830 not read, 0 failed: the exporter reported no finding.
+- 317,563 exported as documents, 1,168 nested `ARCS` archives kept as their id-list manifest,
+  827 not read, 0 failed: the exporter reported no finding.
 - Not read: 827 nested `ARCS` archives (resource-id lists, 80 to 300 bytes) for which no manifest
-  was written, and 3 entries of the unregistered class hash `0x53dec7d3` (`obj/em/*/le/*.53dec7d3`).
+  was written. The 3 `rLinkageEnemy` entries (`obj/em/*/le/*.lae`), which the 2.3 client lists
+  only by the class hash `0x53dec7d3`, are read by that hash (LINKAGE-ENEMY-S2-1).
 - 1,965,066 names resolved beside their values; 3,470 values the client's tables do not name
   (the `unnamed` lines in the export logs).
 - 342,252 files, 3.35 GiB on disk: 114,555 files and 227,697 symbolic links. Expanded, the
@@ -206,8 +207,7 @@ describes (`docs/how-to/extract-the-full-client.md` in the ddon-data-s2 reposito
 ## How it differs from the old dump (`../02030004`)
 
 - The old dump has about 11,400 JSON files for the classes its extractor read; this one has a
-  document for 317,560 of the 319,558 entries, every class in the index but the unregistered hash
-  `0x53dec7d3` (292 of 293).
+  document for 317,563 of the 319,558 entries, every class in the index (293 of 293).
 - Documents carry the explorer's envelope (class, layout, build) and the resolved names inline
   beside their fields, as the old extractor did, instead of the old extractor's format; field names
   are the schema's.

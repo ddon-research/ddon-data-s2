@@ -62920,7 +62920,7 @@ EM/EM022000.arc	obj/em/em022000/collision/em022000_atk.col	rObjCollision	col	259
 EM/EM022000.arc	obj/em/em022000/collision/em022000_shl.col	rObjCollision	col	15560	exported	
 EM/EM022000.arc	obj/em/em022000/ik/em022000.head_ctrl	rHeadCtrl	head_ctrl	188	exported	
 EM/EM022000.arc	obj/em/em022000/ik/em022000.ikctrl	rIKCtrl	ikctrl	64	exported	
-EM/EM022000.arc	obj/em/em022000/le/em022000.53dec7d3	0x53dec7d3	53dec7d3	154	not-read	the schema reads no file of this class or extension
+EM/EM022000.arc	obj/em/em022000/le/em022000.lae	rLinkageEnemy	lae	154	exported	
 EM/EM022000.arc	obj/em/em022000/model/damage00_d_MM.tex	rTexture	tex	699112	exported	
 EM/EM022000.arc	obj/em/em022000/model/damage_wing_d_MM.tex	rTexture	tex	174820	exported	
 EM/EM022000.arc	obj/em/em022000/model/em022000.ctc	rCnsTinyChain	ctc	2460	exported	
@@ -75491,7 +75491,7 @@ EM/EM080400.arc	obj/em/em022000/params/workrateBit.btb	rBitTable	btb	32	exported
 EM/EM080400.arc	obj/em/em030105/model/em030105_BM.tex	rTexture	tex	699112	exported	
 EM/EM080400.arc	obj/em/em030105/model/em030105_MM.tex	rTexture	tex	174820	exported	
 EM/EM080400.arc	obj/em/em030105/model/em030105_NM.tex	rTexture	tex	1398168	exported	
-EM/EM080400.arc	obj/em/em080400/le/em080400.53dec7d3	0x53dec7d3	53dec7d3	213	not-read	the schema reads no file of this class or extension
+EM/EM080400.arc	obj/em/em080400/le/em080400.lae	rLinkageEnemy	lae	213	exported	
 EM/EM080400.arc	obj/em/em080400/params/em080400.cpe	rCharParamEnemy	cpe	329	exported	
 EM/EM080400.arc	obj/em/em080400/params/em080400.dtt	rEmDmgTimerTbl	dtt	40	exported	
 EM/EM080400.arc	obj/em/em080400/params/em080400.prs	rParentRegionStatusParam	prs	986	exported	
@@ -75924,7 +75924,7 @@ EM/EM080500.arc	obj/em/em020700/params/em020700.sri2	rShotReqInfo2	sri2	9992	exp
 EM/EM080500.arc	obj/em/em020700/params/em020700_jnt.jnt_info	rJointInfo	jnt_info	74	exported	
 EM/EM080500.arc	obj/em/em020700/params/em_020700_00.shl	rShlParamList	shl	222835	exported	
 EM/EM080500.arc	obj/em/em080500/collision/em080500.col	rObjCollision	col	9535	exported	
-EM/EM080500.arc	obj/em/em080500/le/em080500.53dec7d3	0x53dec7d3	53dec7d3	19	not-read	the schema reads no file of this class or extension
+EM/EM080500.arc	obj/em/em080500/le/em080500.lae	rLinkageEnemy	lae	19	exported	
 EM/EM080500.arc	obj/em/em080500/motion/em080500_dm_3/em080500_dm_3.lmt	rMotionList	lmt	445880	exported	
 EM/EM080500.arc	obj/em/em080500/params/em0805.sn2	rAISensor	sn2	124	exported	
 EM/EM080500.arc	obj/em/em080500/params/em080500.cpe	rCharParamEnemy	cpe	289	exported	

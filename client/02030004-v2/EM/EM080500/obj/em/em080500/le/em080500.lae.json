@@ -1,0 +1,26 @@
+{
+  "class": "rLinkageEnemy",
+  "layout": "pc",
+  "build": "02030004",
+  "enriched": true,
+  "data": {
+    "class": {
+      "linkage_enemy": {
+        "V1": {
+          "infos": [],
+          "params": [
+            {
+              "param_id": 1
+            },
+            {
+              "param_id": 2
+            },
+            {
+              "param_id": 3
+            }
+          ]
+        }
+      }
+    }
+  }
+}

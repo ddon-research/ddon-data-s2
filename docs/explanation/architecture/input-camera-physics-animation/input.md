@@ -44,3 +44,5 @@ A vibration is a resource, [rVibration](../../../reference/resource-classes/effe
 
 - How `sPadExt::cPadInfo::update` turns the masks into the game's own button types (`PAD_BTN_TYPE`), and how long a hold must be for the game's hold actions.
 - The dead-zone values the game sets.
+
+Checked again against the newest reconstruction: `sPadExt::cPadInfo::update` is still one of the [stubs](../../../reference/glossary.md#stub), and no file of the PC client's text dump names a dead-zone value, so the values are not data the files give.

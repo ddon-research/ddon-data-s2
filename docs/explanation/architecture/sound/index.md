@@ -89,3 +89,5 @@ A bank names its sources by type id: `rSoundBank` creates each element's source 
 - How the update thread orders its work within one audio frame: `resolveEntry`, `executeSoundFrame` and the extraction functions are stubs.
 - The ATRAC9 sources' container on the PS4: no PS4 data file is part of the evidence.
 - How the platform layer is routed at start-up for each output (stereo, 5.1, 7.1): `NGS2System::setRouting` and `NGS2RoutingReverbEQ::setRouting` are stubs.
+
+Checked again against the newest reconstruction: `sSound::resolveEntry`, `sSound::executeSoundFrame`, `sSound::NGS2System::setRouting` and `sSound::NGS2RoutingReverbEQ::setRouting` are still [stubs](../../../reference/glossary.md#stub). The PC client's text dump holds no ATRAC9 source either: its sound sources are all MS ADPCM (`rSoundSourceMSADPCM`, 90,483 entries).

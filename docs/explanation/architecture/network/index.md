@@ -37,5 +37,5 @@ Beside the game protocol the client calls Capcom's web services through `sCaplin
 
 ## What is still unknown
 
-- How the game server's address and the session key from the login server are handed to the game server's connection: the login flow's bodies are mostly stubs.
+- How the game server's address and the session key from the login server are handed to the game server's connection inside the client: the login flow's bodies are mostly stubs. The packets of the hand-off are known from a real 2.3 client run against a server: the login server names the next server in `L2C_NEXT_CONNECT_SERVER_NTC`, the client asks for a game session key (`C2L_GET_GAME_SESSION_KEY_REQ`, answered by `L2C_GET_GAME_SESSION_KEY_RES`), logs out of the login server and sends that key in its login request to the next server. Which members carry the address and the key between the two connections is still open.
 - What the framework's peer sessions (`nNetwork::Session`, `MtNetP2p`) carry in this game, if anything: voice chat is a likely use *(inferred from `nNetwork::VoiceChat`)*.

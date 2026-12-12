@@ -112,3 +112,5 @@ The same engine runs both clients, and the differences show in the PS4's DWARF a
 - What `execute2` does with each kind of command in detail, and how `distributeTags` chooses its slices: both are stubs, read here only in outline.
 - Which passes a typical stage uses each frame, and how many tags a frame records.
 - What the render detail level lowers when the frame rate drops.
+
+Checked again against the newest reconstruction: `sRender::execute2` is still one of the [stubs](../../../reference/glossary.md#stub).

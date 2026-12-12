@@ -52,5 +52,5 @@ The stage's weather sets the fog through its fog files, which give the distances
 ## What is still unknown
 
 - Whether any unit uses the ambient occlusion switch: no class in DWARF is named for it.
-- Where each stage's filters are placed and how their values are animated: the layout and scheduler entries that create them.
+- Where each stage's filters are placed and how their values are animated, in part. The stages' scheduler files (`.sdl`) name filters among the units they animate and key their values over time: in the PC client, 98 distinct scheduler files name one, most often a depth-of-field filter (`DOFFilter`), then `ImagePlaneFilter`, `ColorCorrectFilter`, `BloomFilter` and `MotionBlurFilter`, for example [`st_model_sdl.sdl.json`](/client/02030004-v2/stage/edit/character_edit_000/scr/sky/st_model_sdl.sdl.json) with its colour-correction, depth-of-field and god-ray filters. Which layout or scheduler entry creates each filter unit is still open.
 - The order the filters take within the filter pass, from their priorities.

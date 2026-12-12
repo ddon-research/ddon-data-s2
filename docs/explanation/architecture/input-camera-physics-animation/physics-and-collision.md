@@ -62,3 +62,5 @@ The game uses it for breakable objects, whose pieces are described per object in
 - The solver's method and iteration counts: `ConstraintSolver` has no members in DWARF, and its step is not read here.
 - How `adjustPosition` resolves a body caught between several surfaces.
 - The meaning of the 22 filter bits in the game's terms: which surfaces each kind of body sees.
+
+Checked again against the newest reconstruction: both overloads of `sCollision::adjustPosition` (for a sphere and for a capsule) are still [stubs](../../../reference/glossary.md#stub).

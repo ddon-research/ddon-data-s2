@@ -26,7 +26,7 @@ The screens and what they show: GUI layouts ([rGUI](../gui-and-text/rGUI.md)), f
 | [rGUIFont](rGUIFont.md) | `.gfd` | reconstructed | a GUI bitmap font |
 | [rGUIIconInfo](rGUIIconInfo.md) | `.gii` | reconstructed | button icons text can embed |
 | [rGUIMessage](rGUIMessage.md) | `.gmd` | reconstructed | a message package |
-| [rGUIPhotoFrame](rGUIPhotoFrame.md) | unknown | partial | a photo frame (name and [DTI](../../glossary.md#dti) only) |
+| [rGUIPhotoFrame](rGUIPhotoFrame.md) | `.pho` | partial | photo frames: code only, no file |
 | [rKeyConfigTextTable](rKeyConfigTextTable.md) | `.kctt` | reconstructed | the key configuration rows |
 | [rLoadingParam](rLoadingParam.md) | `.ldp` | reconstructed | loading screen settings |
 | [rMsgSet](rMsgSet.md) | `.mss` | reconstructed | a conversation script |

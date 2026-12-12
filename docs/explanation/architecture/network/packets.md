@@ -67,6 +67,6 @@ The list also has `L2C_LOGIN_WAIT_NUM_NTC` (a queue position, by its name) and `
 
 ## What is still unknown
 
-- The numbers of the packets the client sends: each `Send_<name>` writes one, but no table names them.
+- The numbers of the packets the PS4 client sends: each `Send_<name>` writes one, but no table names them. In the [PC client](../../../reference/glossary.md#pc-client) the numbers are known: every sender passes its packet's group, id and sub as constants to one packet writer, which puts them in the header, so its 501 client packets each have their number (sub 1 for a request, 2 for a client's answer, 16 for a notice). The PS4 senders were not read for the same constants.
 - How long a request waits before its slot times out.
 - How the readers that are stubs mark their request as done when one answer serves several requests.

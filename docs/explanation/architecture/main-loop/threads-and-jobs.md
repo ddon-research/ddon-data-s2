@@ -51,5 +51,5 @@ The browser thread is used the same way: the frame wakes it for the browser's st
 ## What is still unknown
 
 - What the physics threads do between the frame's physics `begin` and `end`, and how the rendering thread's work is split from the main thread's.
-- How many delayed-job threads run, and which systems queue delayed jobs.
+- How many delayed-job threads run, in part, and which systems queue delayed jobs. `sMain::createDelayJobThread` starts at most six: it takes the count it is given, caps it at 6, and waits until each thread reports itself active; the count is the same value that sets the job threads (`mJobThreadNum`, which is one less when it is above 3), and where that value comes from is still open. Four places queue a delayed job through `sMain::addDelayJob`: the AI's tasks (`cAITask::moveTask` and `moveJobOnDelayJob`), the creation of a JPEG texture (`rTextureJpeg::createTextureJpeg`) and the geometry groups' move (`uGeometry2Group::move`).
 - Which systems queue their own job batches outside the four the frame names.

@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `s32` |  | The stage the light belongs to, a stage number of `stage_list.slt` *(inferred from the name; the two `actorlight.alix` files' values are not decoded yet)*. |
+| 0x8 | `mStageNo` | `s32` |  | The stage the light belongs to, a stage number of `stage_list.slt` *(inferred from the name)*. The file does not carry it: each 44-byte record on disk holds only the colour, balance, shadow attenuation, position and the start and end distances (38 records in the 1,684-byte file), so what sets the stage number is still open. |
 | 0x10 | `mName` | `MtString` | 8 | The light's name *(inferred from the name)*. |
 | 0x20 | `mColor` | `MtVector3` | 16 | The light's colour, RGB in x, y, z *(inferred from the name and type)*. |
 | 0x30 | `mBalance` | `f32` |  | A blend weight of the light against the stage's own lighting *(inferred from the name)*. |

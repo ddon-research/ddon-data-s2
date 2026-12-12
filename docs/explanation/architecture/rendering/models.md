@@ -52,6 +52,6 @@ A model unit records a model the way any unit records its draw ([Rendering](inde
 
 ## What is still unknown
 
-- How a model unit chooses its level of detail from `middist` and `lowdist`, and what a primitive's `shape`, `bridge` and `connect_id` change.
+- How a model unit chooses its level of detail from `middist` and `lowdist`, and what a primitive's `shape`, `bridge` and `connect_id` change. The values themselves are read: of the PC client's 4,877 distinct models, 4,116 keep `middist` 1000 and `lowdist` 3000, and the rest set other pairs, most often 3000 and 6000 (the first pair, for example, in [`m_cm01_00_00.mod.json`](/client/02030004-v2/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00.mod.json)).
 - What the letters of the layout names stand for, read from the elements of each layout in the effect file.
 - How the fetch decoders are applied on the PS4.

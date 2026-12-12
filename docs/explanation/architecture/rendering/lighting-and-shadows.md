@@ -79,6 +79,6 @@ The sun's shadow fades with the day. In IDA's decompilation, `uSkyStableShadow::
 
 ## What is still unknown
 
-- How `calcMatrices` turns `mShadowDistribution` and the thresholds into the split distances, and the values the stages' weather files give them.
+- How `calcMatrices` turns `mShadowDistribution` and the thresholds into the split distances. The values come from the stages' scheduler files (`.sdl`), not their weather files: in the PC client only four scheduler files set `mShadowDistribution`, to 0.25 for the first character-editor stage and 0.1 for the second and for two levels of the pd011 dungeon (stages 880 and 881), for example [`st_model_sdl.sdl.json`](/client/02030004-v2/stage/edit/character_edit_000/scr/sky/st_model_sdl.sdl.json); no other file of the client names it.
 - How the deferred light buffer's two channels are divided between diffuse and specular for each `DEFERRED_LIGHTING_LIGHT_TYPE`.
 - How a light chooses between its dynamic and its approximate parameter sets.

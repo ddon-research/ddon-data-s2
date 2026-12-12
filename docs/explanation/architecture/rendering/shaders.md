@@ -87,3 +87,5 @@ These files were read in place, without changing them. The PS4's packages are no
 - When the PS4 client turns dynamic loading on, and where its `.sch` files would come from.
 - The meaning of the effect file's major version, 0x4035.
 - Which areas have a segment package of their own; the PC client has only the root and the launcher's.
+
+Checked again against the newest reconstruction: `sShader2::calcShaderID` is still one of the [stubs](../../../reference/glossary.md#stub). The PC client's text dump confirms the last point for that build: its shader packages are the root's and the launcher's alone (`sa/DX9/root` and `sa/DX9/launcher`).

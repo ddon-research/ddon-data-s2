@@ -46,3 +46,5 @@ When the battle or a quest takes over, the stage's music is not restarted afterw
 - The length of the win and escape judgements: `mBattleWinJudgeTime` and `mBattleEscapeJudgeTime` are constants whose values the reconstruction does not show.
 - What the scripted-sequence layer (`FSM_STATE`) serves, and which scripts start it.
 - What the second system and lobby sets (`mpr20System`, `mpr20Lobby`) are for: a later version's music is likely *(inferred from the names)*.
+
+Checked again: the PS4 client has no symbol for `mBattleWinJudgeTime` or `mBattleEscapeJudgeTime`, so their values were folded into the code that uses them, and no file of the PC client's text dump names them.

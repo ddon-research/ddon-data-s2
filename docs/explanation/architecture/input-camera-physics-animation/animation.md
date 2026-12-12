@@ -52,3 +52,5 @@ Some parts of a body or the world move by simulation rather than by animation. A
 - How the eight layers are combined per joint: `updateMotionJointParam` and `updateMotionJointParamEx` are stubs.
 - How the packed key formats are decoded in detail, beyond their record layouts: the key functions (`MotionKeyFunction`, `CurveKeyFunction`) are not read here.
 - Which game flags each sequence page carries for each kind of body.
+
+Checked again against the newest reconstruction: `uModel::updateMotionJointParam` and `updateMotionJointParamEx` are still [stubs](../../../reference/glossary.md#stub).

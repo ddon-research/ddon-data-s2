@@ -36,7 +36,9 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 
 ## Data model
 
-An enemy's think tables: up to 128 tables of rows, each row a set of ranges (distance, angle, height to the target), up to three condition functions and the action it picks when they hold. The names show this much; the values over the 381 files are not decoded here. *(inferred)*
+An enemy's think tables: up to 128 tables of rows, each row a set of ranges (distance, angle, height to the target), up to three condition functions and the action it picks when they hold. The names show this much. *(inferred)*
+
+The values are now read over every file. The 381 entries are 78 distinct files, since many enemies ship the same think file; together they fill 3,622 tables with 60,727 rows, from 10 to 120 tables per file. Which action each `action_no` starts and what each condition function (`functype`, `funcno`) tests are still open: the files give the numbers, and the code that runs them is not read here.
 
 <!-- data-model:generated begin -->
 The classes `rkThinkData` holds its data in: 2 types with 28 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.

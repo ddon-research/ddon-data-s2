@@ -34,7 +34,7 @@ A free-form table of tagged float values, kept as one block in memory: [pawn](..
 
 ## Data model
 
-A table of named float values: each tag names a value and its type. The names show this much; what the tags stand for is not decoded here.
+A table of named float values: each tag names a value and its type. The two files are read: `weather/scr/sky/weather_info.f2p` holds three tags, each of kind 1 and pointing at one float (0.25, 1.0 and 1.35), and `game_common/pw/pw_info.f2p` holds the [pawns](../../glossary.md#pawn)' values, with tags of kinds 1 and 4. Each tag is a 32-bit number, and no instruction of the PS4 client carries any of the tags checked as a constant, so the names they stand for are still open.
 
 <!-- data-model:generated begin -->
 The classes `rFreeF32Tbl` holds its data in: 3 types with 6 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.

@@ -50,3 +50,5 @@ Above the effects sits the game's mix: a sub-mixer state ([rSoundSubMixer](../..
 - How the panner divides a source between two speakers: `cSoundPanner`'s gain functions are not read here.
 - How the intersect volumes that the game can set per voice and per speaker (`VoiceAccessor::setIntersectVolume`, `setSpeakerIntersectVolume`) are computed by the game: an occlusion by walls is likely but not shown *(inferred from the names)*.
 - The routing graph NGS2 is given for each output layout.
+
+Checked again against the newest reconstruction: `cSoundPanner::getGains` is still one of the [stubs](../../../reference/glossary.md#stub).

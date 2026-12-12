@@ -4,24 +4,30 @@ status: partial
 
 # rGUIPhotoFrame
 
-A photo frame for the GUI, by its name *([inferred](../../glossary.md#inferred): the name is all the evidence holds)*. It is not one of the [census](../../glossary.md#census)'s 291 [roots](../../glossary.md#root): no file of it was found, and the reconstruction's sources hold no header for it.
+A table of photo frames for the GUI: each record names a frame and the resource that draws it *(the purpose is [inferred](../../glossary.md#inferred) from the class and member names)*. It is not one of the [census](../../glossary.md#census)'s 291 [roots](../../glossary.md#root): no file of it was found, and the reconstruction's sources hold no header for it.
 
 ## At a glance
 
 | | |
 | --- | --- |
+| Extension | `.pho` (`rGUIPhotoFrame::getExt`) |
+| Version | 1 (`rGUIPhotoFrame::getDataVersion`) |
 | [DTI](../../glossary.md#dti) id | `0x689cd6d5` (in `lng_jpn.lrc`; it matches the DTI rule below) |
 | Category | [GUI and text](index.md) |
 
 ## Status
 
 !!! warning "Partial"
-    Only a DTI id is known: the language resource table names it, and no file, layout or load code for it is in the evidence.
+    The class's code is in the PS4 client, but no file of it was found: the language resource table names its DTI, the census found no `.pho` file, and the PC client's archives hold none.
 
 | | |
 | --- | --- |
 | In scope | not a root |
-| Status | name and DTI only |
+| Status | code read, no file |
+
+## Inner workings
+
+`rGUIPhotoFrame` is an `rTbl2` of `cGUIPhotoFrameRes` records (24 bytes: `MtObject`, then `mFrameName` and `mResourceName`, both `MtString`). `rGUIPhotoFrame::loadData` (0x67db70) reads a record as two strings of up to 256 bytes, the frame's name and then the resource's name. Which screen loads a `.pho` file is still open: the photo screen, `uGUIPhoto`, loads its frame (`mPhotoFrame`) through a texture archive loader, and whether that path reaches this class was not traced.
 
 ## References
 

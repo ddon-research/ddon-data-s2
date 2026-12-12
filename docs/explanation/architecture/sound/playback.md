@@ -67,3 +67,5 @@ The game's voices for characters go through a stream path of their own: `sSoundE
 - How `resolveEntry` orders the ring's entries against the voices' commands within one audio frame.
 - How a stream voice's buffer is sized and how far ahead the load thread reads.
 - Where the game sets the priorities that decide voice stealing, beyond the request element's own.
+
+Checked again against the newest reconstruction: `sSound::resolveEntry` is still one of the [stubs](../../../reference/glossary.md#stub).

@@ -46,7 +46,7 @@ A record, `cActorLight`, as [DWARF](../../glossary.md#dwarf) lays it out in memo
 
 ## Data model
 
-An `rActorLight` is a list of `cActorLight` records, each one light that a stage adds for its characters: the stage number, a name, an RGB colour, a balance against the stage light, shadow attenuation, a position and a start and end distance *(inferred from the members' names)*. The values of the two `actorlight.alix` files are not decoded yet, and no code beyond the load reads a field, so the names are all the evidence there is.
+An `rActorLight` is a list of `cActorLight` records, each one light that a stage adds for its characters: the stage number, a name, an RGB colour, a balance against the stage light, shadow attenuation, a position and a start and end distance *(inferred from the members' names)*. The two files are the same 1,684 bytes: a 12-byte header and 38 records of 44 bytes each. A record on disk holds only the colour, the balance, the two shadow attenuation values, the position and the start and end distances; the stage number and the name are not in the file. The values read as lights: colours up to about 1.8 per channel, balances of -0.1, 0 and 0.5, and fade-out distances of 100, 150 and 250. No code beyond the load reads a field, so what each light is for, and what sets its stage number, is still open.
 
 <!-- data-model:generated begin -->
 The classes `rActorLight` holds its data in: 2 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.

@@ -65,7 +65,7 @@ The game's voices for characters go through a stream path of their own: `sSoundE
 ## What is still unknown
 
 - How `resolveEntry` orders the ring's entries against the voices' commands within one audio frame.
-- How a stream voice's buffer is sized and how far ahead the load thread reads.
-- Where the game sets the priorities that decide voice stealing, beyond the request element's own.
+- How large a stream voice's buffer is and its refill mark: both are constants of each voice (`STREAM_BUFFER_SIZE`, `STREAM_BUFFER_LOWER_SIZE`) set where the voice is built, which IDA shows inlined, and are not read here. How far ahead the load thread reads is now read (IDA, PS4, `NativeVoiceStreamPS4::loadBuffer`): the buffer is a ring, and whenever less than the lower size remains unplayed, the thread reads the stream's next waveform blocks into it, block by block, until the ring is full again or the stream ends.
+- Where the game sets the priorities that decide voice stealing, beyond the request element's own. Checked again in IDA (PS4): the stealing picks the lowest-priority effect or stream voice (`sSound::getLowPrioritySeVoice`, `getLowPriorityStreamVoice`), and no other function of the sound system sets a voice's priority by name.
 
 Checked again against the newest reconstruction: `sSound::resolveEntry` is still one of the [stubs](../../../reference/glossary.md#stub).

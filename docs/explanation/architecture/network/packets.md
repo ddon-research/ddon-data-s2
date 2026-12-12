@@ -34,7 +34,7 @@ The game asks the game server through `cNetGameServer`'s wrappers, such as `reqP
 2. if the connection is connected and logged in, sends the packet (`mpConnection->Send_C2S_PARTY_MEMBER_SET_VALUE_REQ(…)`);
 3. if that succeeded, sets the status to requested (`NET_STAT_REQ`), cancels the reserved dialog, and starts the slot's timer from 0.
 
-So a request that cannot leave shows the error at once, and one that left waits for its answer. A slot's status is one of `sNetworkExt::NET_STAT`: none, requested, success, cancelled, error. The game polls it: a screen that asked for a list waits until its slot says success or error, and the timer lets a request that is never answered time out *(the timeout's use is inferred from the member; the code that compares it is not read here)*.
+So a request that cannot leave shows the error at once, and one that left waits for its answer. A slot's status is one of `sNetworkExt::NET_STAT`: none, requested, success, cancelled, error. The game polls it: a screen that asked for a list waits until its slot says success or error, and the timer lets a request that is never answered time out. Each frame `cNetGameServer::updateComTimer` (IDA, PS4) adds the frame's time to every requested slot's timer: past 2 seconds the screen shows the communication indicator, and past 45 seconds the slot's status turns to error.
 
 Some actions need several requests in order, such as creating a party and then joining it. They are *flows*: `cNetGameServer` runs six (`mFlow[6]`: nothing, final party, create party, join party, quick match, change server) and `cNetLoginServer` two (nothing, connect to a server), each a `cCtrlFlow` with two step counters, a command and an error. `reqCreateParty` (a rendered body) only resets the flow's record; `createPartyFlow` (a rendered body) is the state machine, which sends the next request on each step and moves on when it answers.
 
@@ -68,5 +68,5 @@ The list also has `L2C_LOGIN_WAIT_NUM_NTC` (a queue position, by its name) and `
 ## What is still unknown
 
 - The numbers of the packets the PS4 client sends: each `Send_<name>` writes one, but no table names them. In the [PC client](../../../reference/glossary.md#pc-client) the numbers are known: every sender passes its packet's group, id and sub as constants to one packet writer, which puts them in the header, so its 501 client packets each have their number (sub 1 for a request, 2 for a client's answer, 16 for a notice). The PS4 senders were not read for the same constants.
-- How long a request waits before its slot times out.
+- What the game does after a request times out beyond marking its slot: the timeout path aborts the session commands and changes the connection's state for one slot, number 3, and reports a client time-out error for the others, which is not followed further here.
 - How the readers that are stubs mark their request as done when one answer serves several requests.

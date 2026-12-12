@@ -47,4 +47,4 @@ Each child page names its files; their headers, read on the [PC client](../../..
 ## What is still unknown
 
 - Under which conditions the frame skips one of these steps ([The order of a frame](../main-loop/frame.md#what-is-still-unknown)).
-- Whether a physics thread works between the physics system's begin and end, and how.
+- How the physics solver computes each pair's impulse, and how a body caught between several surfaces is resolved ([Physics and collision](physics-and-collision.md#what-is-still-unknown)). The physics system's own thread is now read: `begin` wakes it for one simulation step and `end` waits for it.

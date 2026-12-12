@@ -25,4 +25,4 @@ The order is the design. Input is read before anything acts on it, the units mov
 ## What is still unknown
 
 - The conditions under which the frame skips a step, and the details of the units' passes per move line ([The order of a frame](frame.md#what-is-still-unknown)).
-- What the physics and render threads do between their frame's begin and end ([Threads and jobs](threads-and-jobs.md#what-is-still-unknown)).
+- How the render thread's work is split from the main thread's ([Threads and jobs](threads-and-jobs.md#what-is-still-unknown)). The physics thread's part is now read: it runs one simulation step between the frame's physics `begin` and `end`.

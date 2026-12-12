@@ -28,7 +28,9 @@ In IDA's decompilation of `cnvPS4Pad`, the conversion from the platform's read (
 
 **Auto-repeat.** A held button repeats, as a held key does on a keyboard. Each of 24 buttons has a timer (`PAD_REPEAT::Timer[24]`) that grows by the frame's time while the button is held; when it reaches the start delay (`Start`) it is set back to `Next2` and the button's `Rep` bit is set for that frame, so the first repeat comes after `Start` and each next one after `Start − Next2`. A press always counts as a repeat (`Rep |= Trg`). `sPad::setRepeat(no, start, next)` (a rendered body) sets the two times.
 
-Small movements of a stick near its centre are ignored within a dead zone (`PAD_FREE`: `Analog_free`, `Analog_cross_free`, and thresholds for pressure and triggers) *(the role is inferred from the names)*.
+Small movements of a stick near its centre are ignored within a dead zone (`PAD_FREE`: `Analog_free`, `Analog_cross_free`, and thresholds for pressure and triggers) *(the role is inferred from the names)*. The pad system sets the same values for every pad when it starts (IDA, `sPad::sPad`): `Analog_free` 0x3FFF (16,383, half a stick's travel), `Analog_cross_free` 86, `Press_free` 8 and `Trigger_free` 0x80 (half a trigger's 0 to 255 depth). Neither the pad's read nor its conversion compares a stick with them: the conversion uses its own fixed quarter-travel bounds for the direction bits, as above.
+
+**The game's view of a pad.** Each frame `sPadExt::cPadInfo::update` (IDA) copies the pad's `On`, `Trg` and `Rel` masks as they are; it does not turn them into the game's button types. It keeps two timers of its own for a held button, counted in frames: a repeat (`Rep`) after 12 frames and then every 3, and a faster one (`acl`) after 42 frames and then every frame. The four directions are gathered from the direction buttons and the stick's direction bits into one direction set (`mBtnUDRL`), the buttons taking precedence, so a menu reads up, down, left and right whichever the player used. The sticks become −1 to 1 (divided by 32,767), the triggers 0 to 1 (divided by 255), and each button's pressure 0 or 1. While the game refuses input, the masks read as empty (`getBtnInfoOn`).
 
 ## The player's key configuration
 
@@ -42,7 +44,7 @@ A vibration is a resource, [rVibration](../../../reference/resource-classes/effe
 
 ## What is still unknown
 
-- How `sPadExt::cPadInfo::update` turns the masks into the game's own button types (`PAD_BTN_TYPE`), and how long a hold must be for the game's hold actions.
-- The dead-zone values the game sets.
+- Where the game's own button types (`PAD_BTN_TYPE`) are made from the masks, and how long a hold must be for the game's hold actions: `sPadExt::cPadInfo::update` only repeats and gathers the masks (above), and the hold actions' own timers are not read here.
+- Whether any code reads the dead-zone values the pad system sets.
 
-Checked again against the newest reconstruction: `sPadExt::cPadInfo::update` is still one of the [stubs](../../../reference/glossary.md#stub), and no file of the PC client's text dump names a dead-zone value, so the values are not data the files give.
+Checked again in IDA's decompilation of the PS4 client: `sPad::sPad` sets the dead-zone values and `sPadExt::cPadInfo::update` keeps the masks, as described above. `update` is still one of the [stubs](../../../reference/glossary.md#stub) in the newest reconstruction, and no file of the PC client's text dump names a dead-zone value.

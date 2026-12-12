@@ -148,3 +148,5 @@ After an accepted response the handler sets the state 2 and the login continues:
 - The check cipher's algorithm and key in this build, behind protected code.
 - Which of the challenge response's first two numbers is the error and which the result.
 - Whether any protected code reads `LVer`, `RVer` or the launcher's version.
+
+Checked again: the PS4 client has no string `LVer` or `RVer` (IDA), as it has no launcher, so only the PC client can answer these, and its protected code is not read. A real 2.3 client has logged in against the season 2 server with the server answering both numbers of the challenge response as 0, which the client accepts but which does not tell the two apart; the season 2 server records the check cipher's key as unverified.

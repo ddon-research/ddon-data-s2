@@ -51,6 +51,6 @@ The stage's weather sets the fog through its fog files, which give the distances
 
 ## What is still unknown
 
-- Whether any unit uses the ambient occlusion switch: no class in DWARF is named for it.
+- Whether any unit uses the ambient occlusion switch: no class in DWARF is named for it, and the PS4 client has no symbol named for one either (IDA: no `SSAO`, `AmbientOcclusion` or `AOFilter`); the one name with ambient occlusion in it is a weather value for grass (`sWeatherManager::mGrassDayAmbientOcclusion`).
 - Where each stage's filters are placed and how their values are animated, in part. The stages' scheduler files (`.sdl`) name filters among the units they animate and key their values over time: in the PC client, 98 distinct scheduler files name one, most often a depth-of-field filter (`DOFFilter`), then `ImagePlaneFilter`, `ColorCorrectFilter`, `BloomFilter` and `MotionBlurFilter`, for example [`st_model_sdl.sdl.json`](/client/02030004-v2/stage/edit/character_edit_000/scr/sky/st_model_sdl.sdl.json) with its colour-correction, depth-of-field and god-ray filters. Which layout or scheduler entry creates each filter unit is still open.
-- The order the filters take within the filter pass, from their priorities.
+- The order the filters take within the filter pass, from their priorities: whether a lower priority draws first, and whether the stages' files change them. Each filter's starting values are now read from its constructor (IDA, PS4): every filter starts in the filter pass (`PASS_FILTER`) on screen layer 0, with the priority 1 (the base `uFilter`, chromatic aberration, image plane, tone map control), 2 (motion blur), 16 (bokeh), 1,024 (god rays), 4,129 (blur) or 26,000 (colour correction).

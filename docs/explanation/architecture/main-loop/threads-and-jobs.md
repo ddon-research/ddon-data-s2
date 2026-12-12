@@ -18,7 +18,7 @@ The threads that work beside the main one, and the three ways the main thread ha
 | resource loader | `sResource::mLoaderThreadHandle`, fed by `mpLoadList[1024]` ([Resource lifecycle](../../resources/lifecycle.md)) |
 | resource decode, up to 4 | `sResource::mDecodeThread[4]` with their event flags |
 | sound, update and load | `sSound::UpdateThread`, `sSound::LoadThread` ([Sound](../sound/index.md)) |
-| physics | `nPhysics::Thread`, `nPhysics::System` *(the class names; the threads they start are not read here)* |
+| physics | `nPhysics::System`'s own main thread and job threads, three tasks in all, synchronized by the event flag `PhysicsEventFlag` (IDA, `nPhysics::System::create_thread`) |
 
 ## Jobs
 
@@ -50,6 +50,6 @@ The browser thread is used the same way: the frame wakes it for the browser's st
 
 ## What is still unknown
 
-- What the physics threads do between the frame's physics `begin` and `end`, and how the rendering thread's work is split from the main thread's.
+- How the rendering thread's work is split from the main thread's. The physics side is now read (IDA, `nPhysics::System::create_thread`, `MainThreadFunction`, `job_thread_function`): the physics system makes its own threads, a main one that waits for `begin`, runs one simulation step over the frame's time and signals `end`, and job threads that run the solver's shares, three tasks in all (`mNumUseTask = 3`), each woken by its bit in the event flag `PhysicsEventFlag` ([Physics and collision](../input-camera-physics-animation/physics-and-collision.md#rigid-bodies)).
 - How many delayed-job threads run, in part, and which systems queue delayed jobs. `sMain::createDelayJobThread` starts at most six: it takes the count it is given, caps it at 6, and waits until each thread reports itself active; the count is the same value that sets the job threads (`mJobThreadNum`, which is one less when it is above 3), and where that value comes from is still open. Four places queue a delayed job through `sMain::addDelayJob`: the AI's tasks (`cAITask::moveTask` and `moveJobOnDelayJob`), the creation of a JPEG texture (`rTextureJpeg::createTextureJpeg`) and the geometry groups' move (`uGeometry2Group::move`).
-- Which systems queue their own job batches outside the four the frame names.
+- What each system's job batch holds. Which systems run one is now known: besides the frame itself (`sDDOMain::move`), IDA shows `sMain::executeJob` called by the units' passes and drawing (`sUnit::move`, `moveAfter`, `draw`), the AI (`sAI::move`), the collision system's contacts, object collision setup and skinned meshes (`sCollision`), the dynamic scenery collision (`uDynamicSbc::updateCollision`), the area hits (`sAreaHit::move`), the display control list (`sControlManager::updateDispCtrlList`), the objects (`sOmManager::move`), the placement of enemies, NPCs, objects and general points (`sSetManager::move`, `moveEnemy` and its four lot managers), the primitives (`sPrimitive::endBranch`) and the draw commands (`cDraw::endCommand`).

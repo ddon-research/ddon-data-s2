@@ -47,8 +47,8 @@ Above the effects sits the game's mix: a sub-mixer state ([rSoundSubMixer](../..
 
 ## What is still unknown
 
-- How the panner divides a source between two speakers: `cSoundPanner`'s gain functions are not read here.
-- How the intersect volumes that the game can set per voice and per speaker (`VoiceAccessor::setIntersectVolume`, `setSpeakerIntersectVolume`) are computed by the game: an occlusion by walls is likely but not shown *(inferred from the names)*.
-- The routing graph NGS2 is given for each output layout.
+- How the panner divides a source among four, six or eight speakers (`cSoundPanner::pan4ch`, `pan51ch`, `pan71ch`, not read here). For two speakers it is now read (IDA, PS4, `cSoundPanner::getGains`): the source is turned into the listener's space, a source behind the listener is mirrored to the front, and a source outside the two speakers' angles goes wholly to the nearer one. Between them the source's direction is written as a sum of the two speakers' directions, the two weights are scaled to length 1, and each speaker's gain is its weight squared, so the two gains always add up to 1.
+- How the intersect volume for a voice in the world is computed. Who sets these volumes is now read (IDA, PS4): only the sound extension does, from three places. Its ambient and weather volume changes (`sSoundExt::moveAmbientVolumeChange`, `moveWeatherVolumeChange`) lower a voice by a given number of decibels spread over an hour of game time, per viewport; and a voice callback (`intersectVolume`) applies the player's option volume and works with the sound occlusion segments (`uSoundOcclusion`), whose reading is not followed here.
+- The routing graph NGS2 is given for each output layout. The two routing functions are not stubs in IDA but are not read in full: the system's connects the mastering rack's voices, and the reverb and EQ one connects a compressor and limiter, a master EQ, the reverbs with their silence-detect filters, and the EQs before and after the reverb.
 
 Checked again against the newest reconstruction: `cSoundPanner::getGains` is still one of the [stubs](../../../reference/glossary.md#stub).

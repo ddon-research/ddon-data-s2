@@ -111,6 +111,6 @@ The same engine runs both clients, and the differences show in the PS4's DWARF a
 
 - What `execute2` does with each kind of command in detail, and how `distributeTags` chooses its slices: both are stubs, read here only in outline.
 - Which passes a typical stage uses each frame, and how many tags a frame records.
-- What the render detail level lowers when the frame rate drops.
+- What the render detail level lowers when the frame rate drops. Checked again in IDA (PS4): the getters of the level (`getRenderDetailLevel`, `getRenderDetailChanged`) have no function of their own, so their readers inlined them and are not found by name; the control is switched by the stage's start and end (`aStage::init`, `final`) as well as by the character editor and the photo mode.
 
 Checked again against the newest reconstruction: `sRender::execute2` is still one of the [stubs](../../../reference/glossary.md#stub).

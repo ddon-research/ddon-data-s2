@@ -77,6 +77,6 @@ The two connections differ only in their virtual functions (rendered bodies, exc
 
 ## What is still unknown
 
-- How the common key is derived: what the certificate notices carry and what the client's answer holds.
-- Why the cipher has an exemption that no connection uses: an earlier protocol or a debugging aid is likely *(inferred)*.
-- The timeouts: how long a state waits before it fails.
+- How the common key is derived, in part. A real 2.3 client logged in against the season 2 server, which shows what the first two packets carry: the server's certificate is a 2,048-bit RSA public key and a 20-byte digest of it, sent under a fixed key with no packet header; the client checks the digest, draws a 48-character key of its own ([The challenge request](start.md#the-challenge-request)), wraps it with the RSA key and sends it back the same way, and from the server's answer on both sides encrypt with that key. Still open, because it runs in protected code: which 32 of the 48 characters key the cipher, and how the blocks and the RSA wrap are padded.
+- Why the cipher has an exemption that no connection uses: an earlier protocol or a debugging aid is likely *(inferred)*. Checked again in IDA's decompilation of the PS4 client: `cSeedServerConnection::isNoCipher` returns false for every command, and neither the login nor the game connection overrides it.
+- How long the resolving, connecting and handshaking states may wait. `moveConnecting` waits for the socket's own result and `moveHandShaking` counts no time (IDA, PS4), so any limit there is the socket's. Once connected, the one timer of the connection is the read buffer's: when more than 256 KiB (0x3FFFF bytes) wait unread for 60 seconds, the connection discards them (`moveConnected`, `garbageReadStream`). A request's own wait is 45 seconds ([Packets](packets.md#requests-and-their-slots)).

@@ -45,6 +45,6 @@ A cut scene does not use the game camera's sets: it plays camera cuts from its c
 
 - The springs' constants and how a set's control curve shapes the stick's turn.
 - How `cCamImpTarget` frames two subjects at once, in part. Its move step is now recovered: it aims at one subject (the set's target type, offset, joint, group and id) and places the camera relative to another (`mCameraTarget` and `mCameraOffset`), and it holds the player's turn to between -10° and 30° up and down and ±45° sideways (`mCtrlX`, `mCtrlY`; the axes *[inferred](../../../reference/glossary.md#inferred)* from the names). Its control and blending steps (`ctrlSub`, `interporateSub`) are still [stubs](../../../reference/glossary.md#stub).
-- When the game camera hands over to a motion camera and back.
+- What creates the unit that takes the camera over for a motion camera. The hand-over itself is now read (IDA, PS4): only the offset motion camera unit calls it, `uOfsMotionCamera`'s constructor asking for the motion camera (`sCameraExt::setMotionCamera`) and its `kill` handing the camera back (`cancelMotionCamera`). That unit is made only by its class name, through its type information, and no file of the PC client's text dump names it.
 
 Checked again: no file of the PC client's text dump names a camera spring. Each set's control curve is data: every camera parameter list (`.cpl`) holds a `mCtrlCurve` per set, for example [`em010205.cpl.json`](/client/02030004-v2/EM/EM010205/camera/cam/em/em010205.cpl.json), but the code that applies it to the stick is not read here.

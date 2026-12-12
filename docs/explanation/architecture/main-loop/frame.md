@@ -56,6 +56,6 @@ Every unit is stepped three times a frame, `move`, `sync` and `moveAfter`, each 
 
 ## What is still unknown
 
-- What each sync point is for: the definitions are opened and closed, and what listens to them is not read here.
+- Which systems listen at each sync point. What a sync point does is now read (IDA, `nSyncPoint::cSyncPointDefinition`, `sSyncPoint::updateStatus`): opening one records it as the current point and runs, in the order they were queued, the one-time callbacks waiting for it, each an object's method (run only if the object still says it is valid) or a plain function, and clears them. The points are opened by the frame (`sMain::move`), the start of rendering (`sRender::begin`) and the units' passes and drawing (`sUnit::move`, `sync`, `moveAfter`, `draw`); the code that queues the callbacks is inlined into its callers and is not traced here.
 - Under which conditions a step is skipped: several are guarded by a system's presence or a flag that is not traced here.
 - How the units' passes divide their work among the move lines' units in detail: the per-line step is in `sUnit`'s rendered bodies but not summarized here.

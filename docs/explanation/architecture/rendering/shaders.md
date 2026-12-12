@@ -83,8 +83,8 @@ These files were read in place, without changing them. The PS4's packages are no
 
 ## What is still unknown
 
-- The exact hash `calcShaderID` computes, so that a request could be matched to a package entry by hand.
-- When the PS4 client turns dynamic loading on, and where its `.sch` files would come from.
+- The words the hash reads for each shader, so that a request could be matched to a package entry by hand. The hash itself is now read (IDA, PS4, `sShader2::calcShaderID`): it lists 32-bit words, the upper 20 bits of each vertex layout's handle with its slot number (0 to 3) in the low bits, then the encode targets, then for each shader stage of the pass (vertex, hull, domain, geometry, pixel, compute) the upper bits of its handle and of the shader states it uses (`addShaderCRC`). The ID is a 32-bit Fowler–Noll–Vo hash of those words (the variant that multiplies before it mixes each byte in), each first XORed with 0x14DA14DA; a second, high ID is a CRC-32 of the same words. What the handles' upper bits hold is not read here.
+- When the PS4 client turns dynamic loading on, and where its `.sch` files would come from. Checked again in IDA (PS4): the shader cache resource (`rShaderCache`) has a loader but no direct caller, as a resource is made by its type, and the shader segment is changed only from the shader system's own move (`sShader2::changeShaderSegment`, called by `sShader2::move`); the PC client's text dump holds no `.sch` file.
 - The meaning of the effect file's major version, 0x4035.
 - Which areas have a segment package of their own; the PC client has only the root and the launcher's.
 

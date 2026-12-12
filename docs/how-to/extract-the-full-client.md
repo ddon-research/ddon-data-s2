@@ -1,0 +1,72 @@
+# Extract the full client
+
+Turn your own copy of the [PC client](../reference/glossary.md#pc-client) into text documents, with nothing left out: every entry the [client explorer](https://ddon-research.github.io/ddon-client-explorer/) reads as a JSON document, its textures' pixels, its shaders' programs and their decompiled HLSL. The published dump omits some of this to stay small (its `README.md` lists what); this page gives you the whole of it.
+
+You need:
+
+- the PC client of season 2, build 02030004 (its `nativePC` folder);
+- the explorer's command-line program, `ddon-client-explorer.exe`, built as its [README](https://github.com/ddon-research/ddon-client-explorer#readme) says. It carries the PC client's archive key, so you supply none. Its [commands](https://ddon-research.github.io/ddon-client-explorer/manual/reference/commands/) page lists every option used below;
+- for the shaders, the Windows 10 SDK's `fxc.exe` (`10.0.22621.0/x64/fxc.exe`);
+- about 70 GB free for the result, and room beside it for the extracted entries while you work.
+
+The commands are PowerShell. They write `ddon-client-explorer`: run them from the folder that holds the program, or put that folder on your `PATH`.
+
+1. **Name your folders.** `$N` is the client's `nativePC`, `$W` a work folder for the extracted entries, `$T` the folder the documents go to:
+
+    ```powershell
+    $N = "C:\Games\DDON\nativePC"
+    $W = "D:\ddon-work"
+    $T = "D:\ddon-client-text"
+    $FXC = "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\fxc.exe"
+    ```
+
+2. **Extract the archives.** `extract` takes an archive or a folder of them and writes each entry at its path inside the archive, with the archive's [manifest](https://ddon-research.github.io/ddon-client-explorer/reference/glossary/#manifest) beside it:
+
+    ```powershell
+    ddon-client-explorer extract "$N\rom" "$W\rom"
+    ddon-client-explorer extract "$N\sa" "$W\sa"
+    ```
+
+3. **Export every entry as a document.** `export --to json --enrich` writes one JSON document per entry it reads, with names, messages and ids resolved from the client's own tables (the `rom` folder it is given), each name written right after the field it names (`item_id`, then `item_id_name`):
+
+    ```powershell
+    ddon-client-explorer export --to json --enrich "$N\rom" --out "$T" "$W\rom"
+    ddon-client-explorer export --to json --enrich "$N\rom" --out "$T\system" "$N\system"
+    ddon-client-explorer export --to json --enrich "$N\rom" --out "$T\usershader" "$N\usershader"
+    ```
+
+    A texture's document comes with its pixels in a `.pixels` file beside it.
+
+4. **Decompile the shaders.** For each shader package, the programs with their disassembly, the decompiled HLSL and its WGSL translation:
+
+    ```powershell
+    foreach ($pkg in "root", "launcher") {
+        $spkg = "$W\sa\DX9\$pkg\sc\DX9\$pkg.spkg"
+        $out = "$T\sa\DX9\$pkg\sc\DX9\$pkg.spkg"
+        ddon-client-explorer shader extract --disasm --fxc $FXC --client $N -o "$out.programs" $spkg
+        ddon-client-explorer shader hlsl --fxc $FXC -o "$out.hlsl" $spkg
+        ddon-client-explorer shader naga -o "$out.wgsl" $spkg
+    }
+    ```
+
+    Then the effect file, as HLSL in both dialects and as compiled programs:
+
+    ```powershell
+    $mfx = "$N\usershader\DDOShaderPackage.mfx"
+    ddon-client-explorer shader source --dialect tree -o "$T\usershader\DDOShaderPackage.mfx.tree.hlsl" $mfx
+    ddon-client-explorer shader source --dialect d3d9 -o "$T\usershader\DDOShaderPackage.mfx.d3d9.hlsl" $mfx
+    ddon-client-explorer shader programs --fxc $FXC --package "$W\sa\DX9\root\sc\DX9\root.spkg" -o "$T\usershader\DDOShaderPackage.mfx.programs" $mfx
+    ```
+
+5. **Remove the work folder** once the exports are done: `Remove-Item -Recurse $W`.
+
+The result is about 354,000 documents and other files and about 70 GB: 22 GB of documents as the published dump had them before its numeric arrays were elided, about 8 GB more for the inline byte fields it cut (5.9 GB of bytes, written as base64), and 40 GB of pixels. The published dump was made with these commands, split into 2,603 batches (one per archive under `EM` and `om`, one per folder under `stage`, one per other top-level folder, one per top-level archive) run eight at a time: about 11 minutes on a 16-core machine. Unlike the published dump, every document is whole, so `import` and `pack` can read it back.
+
+## If you use the published dump instead
+
+The published dump keeps each document once: a file that is byte-identical to another (228,050 of them, mostly effect lists, motions and parameter files that every enemy's or stage's archive ships) is a relative [symbolic link](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coresymlinks) to the first copy. On Windows, Git checks those out as links only when you can create them and ask for them:
+
+1. Turn on Developer Mode (Settings > System > For developers), which lets you create symbolic links without administrator rights.
+2. Clone with links on: `git clone -c core.symlinks=true <the repository's URL>`.
+
+If you can't, clone as usual and then run `dump-compact expand client\02030004-v2`: it turns every link, and every small text file Git wrote in place of one, into a copy of the file it names. The dump's `README.md` says where `dump-compact` lives.

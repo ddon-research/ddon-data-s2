@@ -286,6 +286,7 @@ nav = [
     { "Find a class" = "how-to/find-a-class.md" },
     { "Read an rTbl2 table's head" = "how-to/read-an-rtbl2-table.md" },
     { "List an archive's header" = "how-to/list-an-archive.md" },
+    { "Extract the full client" = "how-to/extract-the-full-client.md" },
   ] },
 ]
 
